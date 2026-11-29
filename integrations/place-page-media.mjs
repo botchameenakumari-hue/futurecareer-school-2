@@ -777,7 +777,18 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       };
       const sourceTables = Array.isArray(block.sourceTables) ? block.sourceTables : [];
       const allTables = [...tables, ...sourceTables];
-      if (!visible) return `${answer}${allTables.map((table) => renderTable(table)).join('')}${stepsHtml}${renderSupporting()}`;
+      if (!visible) {
+        const uniqueTables = allTables.map((table) => {
+          const rows = (Array.isArray(table.rows) ? table.rows : []).filter((row) => {
+            const text = (row || []).join(' ');
+            if (collidesWithEarlierPanel(text)) return false;
+            registerPhrases(text);
+            return true;
+          });
+          return renderTable(table, rows);
+        });
+        return `${answer}${uniqueTables.join('')}${stepsHtml}${renderSupporting()}`;
+      }
       const visibleTables = [];
       const deferredTables = [];
       let deferred = false;
@@ -786,7 +797,17 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         const rows = Array.isArray(table.rows) ? table.rows : [];
         if (!columns.length || !rows.length) continue;
         const headerWords = visualWordCount(columns.join(' '));
-        if (visibleWordCount + headerWords + 2 > maxVisibleWords || collidesWithEarlierPanel(columns.join(' '))) { deferred = true; deferredTables.push(table); continue; }
+        if (visibleWordCount + headerWords + 2 > maxVisibleWords || collidesWithEarlierPanel(columns.join(' '))) {
+          deferred = true;
+          const uniqueRows = rows.filter((row) => {
+            const text = (row || []).join(' ');
+            if (collidesWithEarlierPanel(text)) return false;
+            registerPhrases(text);
+            return true;
+          });
+          if (uniqueRows.length) deferredTables.push({ ...table, rows: uniqueRows });
+          continue;
+        }
         const visibleRows = [];
         const deferredRows = [];
         for (const row of rows) {
@@ -795,7 +816,14 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
           const rowWords = visualWordCount((row || []).join(' ')) + visualWordCount(columns.join(' '));
           const cellsFit = (row || []).slice(0, 3).every((cell) => visualWordCount(cell) <= 6 && !isIncompleteTableCell(cell));
           const firstRowHeaderWords = visibleRows.length ? 0 : headerWords;
-          if (!cellsFit || visibleWordCount + rowWords + firstRowHeaderWords > maxVisibleWords || collidesWithEarlierPanel((row || []).join(' '))) { deferred = true; deferredRows.push(row); continue; }
+          const rowText = (row || []).join(' ');
+          if (collidesWithEarlierPanel(rowText)) { deferred = true; continue; }
+          if (!cellsFit || visibleWordCount + rowWords + firstRowHeaderWords > maxVisibleWords) {
+            deferred = true;
+            deferredRows.push(row);
+            registerPhrases(rowText);
+            continue;
+          }
           visibleWordCount += rowWords + firstRowHeaderWords;
           registerPhrases((row || []).join(' '));
           visibleRows.push(row);
@@ -908,7 +936,12 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         return true;
       });
       const sources = [...new Set(figures.map((figure) => String(figure.source || '').trim()).filter(Boolean))];
-      const sourceNotes = sources.length ? `<details class="article-live-sources"><summary>Sources</summary>${sources.map((source) => `<p><small>${escapeVisualText(source)}</small></p>`).join('')}</details>` : '';
+      const uniqueSources = visible ? sources : sources.filter((source) => {
+        if (collidesWithEarlierPanel(source)) return false;
+        registerPhrases(source);
+        return true;
+      });
+      const sourceNotes = uniqueSources.length ? `<details class="article-live-sources"><summary>Sources</summary>${uniqueSources.map((source) => `<p><small>${escapeVisualText(source)}</small></p>`).join('')}</details>` : '';
       if (visible && sources.length) visibleWordCount += 1;
       const renderFigure = (figure, compact = false, labelOverride = '') => {
         const value = cleanVisualText(figure.value || '');
@@ -919,18 +952,27 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       };
       const shown = [];
       const deferred = [];
-      if (!visible) shown.push(...figures.map((figure) => ({ figure, label: cleanVisualText(figure.label || '') })));
+      if (!visible) for (const figure of figures) {
+        const label = cleanVisualText(figure.label || '');
+        const text = `${cleanVisualText(figure.value || '')} ${label}`;
+        if (collidesWithEarlierPanel(text)) continue;
+        registerPhrases(text);
+        shown.push({ figure, label });
+      }
       else for (const figure of figures) {
         const value = cleanVisualText(figure.value || '');
         let label = cleanVisualText(figure.label || '');
         if (collidesWithEarlierPanel(`${value} ${label}`)) label = compactVisualLabel(label);
-        if (collidesWithEarlierPanel(`${value} ${label}`)) { deferred.push(figure); continue; }
+        if (collidesWithEarlierPanel(`${value} ${label}`)) continue;
         const words = visualWordCount(value) + visualWordCount(label);
         if (visibleWordCount + words <= maxVisibleWords) {
           shown.push({ figure, label });
           visibleWordCount += words;
           registerPhrases(`${value} ${label}`);
-        } else deferred.push(figure);
+        } else {
+          deferred.push(figure);
+          registerPhrases(`${value} ${label}`);
+        }
       }
       if (visible && deferred.length) {
         while (shown.length && visibleWordCount + 2 > maxVisibleWords) {
@@ -953,14 +995,21 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       let text = cleanVisualText(item.text || '').replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
       if (text && !/[.!?]$/.test(text)) text += '.';
       const itemHeading = cleanVisualText(item.heading || '').replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
-      if (!visible) return `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`;
+      const itemCopy = `${itemHeading} ${text}`;
+      if (!visible) {
+        if (collidesWithEarlierPanel(itemCopy)) return '';
+        registerPhrases(itemCopy);
+        return `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`;
+      }
       const itemWords = visualWordCount(itemHeading) + visualWordCount(text);
-      if (visibleWordCount + itemWords + 2 <= maxVisibleWords && !collidesWithEarlierPanel(`${itemHeading} ${text}`)) {
+      if (collidesWithEarlierPanel(itemCopy)) return '';
+      if (visibleWordCount + itemWords + 2 <= maxVisibleWords) {
         visibleWordCount += visualWordCount(itemHeading) + visualWordCount(text);
-        registerPhrases(`${itemHeading} ${text}`);
+        registerPhrases(itemCopy);
         return `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`;
       }
       deferredItems.push({ itemHeading, text });
+      registerPhrases(itemCopy);
       return '';
     });
     const itemsHtml = visibleItems.some(Boolean) ? `<${listTag} class="article-live-items${listClass}">${visibleItems.join('')}</${listTag}>` : '';
@@ -1018,13 +1067,18 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     if (!text || (!/[.!?]$/.test(text) && isIncompleteTableCell(text))) return '';
     text = text.replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
     if (!/[.!?]$/.test(text)) text += '.';
-    if (!visible) return `<p class="${className}">${escapeVisualText(text)}</p>`;
+    if (!visible) {
+      if (collidesWithEarlierPanel(text)) return '';
+      registerPhrases(text);
+      return `<p class="${className}">${escapeVisualText(text)}</p>`;
+    }
     const words = visualWordCount(text);
     if (visibleWordCount + words <= maxVisibleWords && !collidesWithEarlierPanel(text)) {
       visibleWordCount += words;
       registerPhrases(text);
       return `<p class="${className}">${escapeVisualText(text)}</p>`;
     }
+    if (collidesWithEarlierPanel(text)) return '';
     const sectionLabel = plainText(sourceBlock?.sourceSectionTitle || sourceBlock?.heading || visual.heading || '').trim();
     const usableSectionLabel = sectionLabel && visualWordCount(sectionLabel) <= 7 && !isIncompleteVisualHeading(sectionLabel)
       ? sectionLabel
@@ -1034,12 +1088,14 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     if (visibleWordCount + labelWords > maxVisibleWords) return '';
     visibleWordCount += labelWords;
     registerPhrases(label);
+    registerPhrases(text);
     return `<details class="article-live-compact-detail"><summary class="${className}">${escapeVisualText(label)}</summary><p>${escapeVisualText(text)}</p></details>`;
   };
   const first = blocks[0] ? `<div class="article-live-primary">${renderBlock(blocks[0])}</div>` : '';
   const singleProofFigure = visual.type === 'proof'
     && (first.match(/class="article-live-stat"/g) || []).length === 1
     && !first.includes('article-live-table-wrap');
+  for (const key of panelPhrases) pagePhraseState.add(key);
   const more = remaining.length
     ? `<details class="article-live-more"><summary>${escapeVisualText(moreSummary)}</summary>${remaining.map((block) => `<details class="article-live-need"><summary>${escapeVisualText(block.heading || 'Section details')}</summary>${renderBlock(block, false)}</details>`).join('')}</details>`
     : '';
@@ -1053,6 +1109,85 @@ function visualFigure(visual, pageTitle, index, className) {
   const image = `<img src="${visual.src}" alt="${escapeAttr(visual.alt || visual.label)}" title="${escapeAttr(visual.title || visual.label)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
   const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}">${image}</picture>` : image;
   return `<figure class="${className}" data-visual-type="${visual.type}">${picture}<figcaption>${escapeAttr(visual.caption || visual.label)}</figcaption></figure>`;
+}
+
+function removeRepeatedDetailCopy(html) {
+  const document = parse(html, { sourceCodeLocationInfo: true });
+  const figures = [];
+  const walkFigures = (node) => {
+    if (node.tagName === 'figure' && classes(node).includes('article-live-visual')) figures.push(node);
+    for (const child of node.childNodes || []) walkFigures(child);
+  };
+  walkFigures(document);
+  if (!figures.length) return html;
+
+  const textContent = (node) => node.nodeName === '#text'
+    ? node.value || ''
+    : (node.childNodes || []).map(textContent).join(' ');
+  const phraseKeys = (value) => {
+    const words = plainText(String(value || '')).toLocaleLowerCase().match(/[\p{L}\p{N}₹%]+/gu) || [];
+    const keys = [];
+    for (let i = 0; i + 5 <= words.length; i += 1) keys.push(words.slice(i, i + 5).join(' '));
+    return keys;
+  };
+  const visiblePhrases = new Set();
+  const detailBlocks = [];
+  for (const figure of figures) {
+    const visibleText = [];
+    const collect = (node, detailDepth = 0) => {
+      const isDetail = node.tagName === 'details';
+      const depth = detailDepth + (isDetail ? 1 : 0);
+      if (node.nodeName === '#text' && detailDepth === 0) visibleText.push(node.value || '');
+      const classList = classes(node);
+      const isBlock = depth > 0 && (
+        node.tagName === 'tr'
+        || node.tagName === 'p'
+        || node.tagName === 'li'
+        || (node.tagName === 'div' && classList.includes('article-live-stat'))
+      );
+      if (isBlock) {
+        detailBlocks.push(node);
+        return;
+      }
+      for (const child of node.childNodes || []) collect(child, depth);
+    };
+    collect(figure);
+    for (const key of phraseKeys(visibleText.join(' '))) visiblePhrases.add(key);
+  }
+
+  const removals = [];
+  for (const block of detailBlocks) {
+    const keys = phraseKeys(textContent(block));
+    if (keys.some((key) => visiblePhrases.has(key))) {
+      const location = block.sourceCodeLocation;
+      if (location?.startOffset != null && location?.endOffset != null) removals.push([location.startOffset, location.endOffset]);
+      continue;
+    }
+    for (const key of keys) visiblePhrases.add(key);
+  }
+  for (const [start, end] of removals.sort((a, b) => b[0] - a[0])) html = html.slice(0, start) + html.slice(end);
+
+  const cleanedDocument = parse(html, { sourceCodeLocationInfo: true });
+  const emptyDisclosureRanges = [];
+  const detailBodyText = (node) => {
+    if (node.tagName === 'summary') return '';
+    return node.nodeName === '#text'
+      ? node.value || ''
+      : (node.childNodes || []).map(detailBodyText).join(' ');
+  };
+  const collectEmptyDetails = (node, insideLiveFigure = false) => {
+    const liveFigure = node.tagName === 'figure' && classes(node).includes('article-live-visual');
+    const inFigure = insideLiveFigure || liveFigure;
+    if (inFigure && node.tagName === 'details' && !detailBodyText(node).trim()) {
+      const location = node.sourceCodeLocation;
+      if (location?.startOffset != null && location?.endOffset != null) emptyDisclosureRanges.push([location.startOffset, location.endOffset]);
+      return;
+    }
+    for (const child of node.childNodes || []) collectEmptyDetails(child, inFigure);
+  };
+  collectEmptyDetails(cleanedDocument);
+  for (const [start, end] of emptyDisclosureRanges.sort((a, b) => b[0] - a[0])) html = html.slice(0, start) + html.slice(end);
+  return html;
 }
 
 function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords) {
@@ -1104,7 +1239,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
     out = insertAfterHeading(out, liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText), keywords[visual.type] || keywords.detail || [], used);
     index += 1;
   }
-  return out;
+  return removeRepeatedDetailCopy(out);
 }
 
 function replaceBlogVisuals(html, publicDir, category, pageSlug) {
