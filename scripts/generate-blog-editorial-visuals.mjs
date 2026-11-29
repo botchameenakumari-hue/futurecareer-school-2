@@ -435,9 +435,48 @@ function heroTopic(topic, route = '') { const override = heroTopicOverrides.get(
 function pageContextHeading(value, topic, slug) { return shortHeading(clean(value) || compactTopic(topic), compactTopic(topic)); }
 function proofHeading(items, fallback, topic) { const figures = items.map(figureFromItem).filter(Boolean); const labels = [...new Set(figures.map((figure) => figure.label).filter(Boolean))]; const context = compactTopic(topic); return `${labels.slice(0, 2).join(' & ') || 'Key Figures'} for ${context}`; }
 function heroEditorialLabel(topic) { const value = String(topic || '').toLowerCase(); if (/salary|pay|fee|cost|income|budget|earn/.test(value)) return 'Work and Pay'; if (/course|college|degree|exam|admission|study|stream|school|mba/.test(value)) return 'Study Choices'; if (/skill|portfolio|resume|interview|job search|freelanc|business/.test(value)) return 'Skills in Practice'; if (/guidance|counsel|confusion|choose|choice|decision/.test(value)) return 'Career Decisions'; return 'Career Routes'; }function typeTopLabel(type) { return ({ hero: 'Career Snapshot', summary: 'Key Ideas', matrix: 'Compare Clearly', chain: 'Try The Path', checklist: 'Check First', proof: 'Numbers In Context', detail: 'Read The Evidence' })[type] || 'Career Evidence'; }
-function visualTitle(type, heading, topic, pageTitle) { return type === 'hero' ? clean(pageTitle) || `${compactTopic(topic)} career overview` : shortHeading(heading, topic); }
+const conciseHeroTitleOverrides = new Map([
+  ["Career counselling for study abroad when country, cost, and the return-versus-stay decision all feel unresolved", "Study-abroad career counselling: costs, countries and return options"],
+  ["Career counselling for engineering students before a branch, company, or skill decision gets expensive", "Career counselling for engineering students"],
+  ["Career counselling benefits for students: stream, college, and timeline decisions before a wrong turn gets expensive", "Career counselling benefits for students"],
+  ["Career counselling for MBA graduates when the specialization, ROI, or salary jump did not turn out the way you expected", "Career counselling for MBA graduates"],
+  ["Career development workshop online for building a high-value skill direction, not just talking about one", "Online career development workshop for high-value skills"],
+  ["The best career counselling for students isn't the best-reviewed platform in general, it's the one built around a student's actual situation", "Career counselling for students: choose support that fits"],
+  ["Career counselling for first-generation graduates figuring out the corporate world with no one at home who's done it before", "Career counselling for first-generation graduates"],
+  ["Career counselling for students with backlogs who still want a strong placement and earlier financial freedom", "Career counselling for students with backlogs"],
+  ["The best online career guidance isn't judged by the provider alone, it's judged by whether the online format itself actually works", "Online career guidance: compare the format and support"],
+  ["Career coaching for IT professionals to turn a pivot, promotion push, or skill upgrade you have already decided on into consistent action", "Career coaching for IT professionals: plan your next move"],
+  ["Career coaching for mid-career professionals when promotions have slowed and the next move is not obvious", "Career coaching for mid-career professionals"],
+  ["Career guidance after 12th for computer science students before a hard-won seat becomes an expensive assumption", "Career guidance after Class 12 for computer science students"],
+  ["The best career counselling online isn't about the platform or the guidance format, it's about whether one live session actually resolves your decision", "Online career counselling: what one session can resolve"],
+  ["The best skill development platform depends on a decision most people skip: which skill is actually worth building first", "Skill development platforms: choose the right skill"],
+  ["A career guidance platform review of Future Career School, written the way an honest review should be, including what to expect and what falls short", "Future Career School review: services and limitations"],
+  ["The best career counselling platform isn't the one with the biggest ad budget, here's how to actually tell", "Career counselling platforms: how to compare providers"],
+  ["Career counselling for BDS graduates when NEET-MDS, practice setup, or an abroad route feels like the real decision", "Career counselling for BDS graduates"],
+  ["The best career aptitude test measures reasoning and ability, not just what you like or how you behave", "Career aptitude tests: reasoning, ability and interests"],
+  ["Career counselling for college students who want the degree years to build proof, not just a certificate", "Career counselling for college students"],
+  ["The best career counsellor isn't the platform with the most reviews, it's the specific person who actually talks to you", "How to choose a career counsellor"],
+  ["Career coaching for career change when you are ready to switch industries or roles, not just this job", "Career coaching for a career change"],
+  ["The top career coaching services aren't the ones with the best pep talk, they're the ones that hold you accountable to a plan", "Career coaching services: accountability and action plans"],
+  ["Career counselling for low CGPA students who still want a strong placement and a real shot at earlier financial freedom", "Career counselling for students with a low CGPA"],
+  ["The best career assessment platform isn't the flashiest quiz, it's the one that holds up on five checks", "Career assessment platforms: five checks to compare"],
+  ["Career counselling for MBA students while the specialization, internship, and placement decisions are still open", "Career counselling for MBA students"],
+  ["Career counselling for IT professionals when layoffs, AI pressure, or a pivot decision make staying put feel risky", "Career counselling for IT professionals: layoffs and career pivots"],
+  ["Career counselling for tier 2 college students who are ready to out-build the college name on their resume", "Career counselling for Tier 2 college students"],
+  ["The best career guidance website isn't the most polished one, it's the one that gives you something real before it asks for anything", "Career guidance websites: what useful guidance offers"]
+]);
+const heroTitleOverridesByRoute = new Map([
+  ['/services/assessments/aptitude/', 'Career aptitude test: assess your strengths'],
+  ['/services/assessments/career-aptitude-test-online/', 'Online career aptitude test'],
+  ['/services/assessments/career-test-online/', 'Online career test for informed choices'],
+  ['/services/assessments/free-job-career-test/', 'Free career test for job seekers'],
+  ['/services/assessments/job-aptitude-test/', 'Job aptitude test: explore role fit'],
+  ['/services/assessments/job-career-aptitude-test/', 'Career aptitude test for job options'],
+  ['/services/assessments/psychometric/', 'Psychometric career assessment']
+]);
+function visualTitle(type, heading, topic, pageTitle, route = '') { if (type !== 'hero') return shortHeading(heading, topic); const title = heroTitleOverridesByRoute.get(route) || clean(pageTitle) || (compactTopic(topic) + ' career overview'); return conciseHeroTitleOverrides.get(title) || title; }
 function visualAlt(type, heading, topic) { const subject = clean(heading || compactTopic(topic)); return ({ summary: `A summary of the main points about ${subject}.`, matrix: `A comparison table for ${subject}.`, chain: `A sequence of practical steps for ${subject}.`, checklist: `A checklist for evaluating ${subject}.`, proof: `Key figures and source labels for ${subject}.`, detail: `A concise evidence card about ${subject}.` })[type] || `A career decision visual about ${subject}.`; }
-function heroAlt(topic, answer, pageTitle, route = '') { if (route === '/blog/career-guidance/how-to-choose-a-career-after-12th/') return 'Career choice after 12th: a role-first plan, employability context, and job-description review.'; const subject = words(heroTopic(topic, route)).slice(0, 6).join(' ') || compactTopic(topic); return `Career decision graphic for ${subject}.`; }
+function heroAlt(topic, answer, pageTitle, route = '') { const subject = heroTitleOverridesByRoute.get(route) || clean(pageTitle) || compactTopic(heroTopic(topic, route)); const title = conciseHeroTitleOverrides.get(subject) || subject; return `Career infographic: ${title}.`; }
 function threeWordFigureLabel(label, source = '', value = '') {
   const original = clean(label).replace(/\s+/g, ' ');
   const key = original.toLowerCase();
@@ -2460,7 +2499,7 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
     if (key && headingKeys.has(key)) {
       visual.heading = uniqueHeadingFor(visual);
       visual.caption = `${visual.heading}: ${visualCaption(visual.type, 0)}`;
-      visual.title = visualTitle(visual.type, visual.heading, topic, title);
+      visual.title = visualTitle(visual.type, visual.heading, topic, title, route);
     }
     headingKeys.add(String(visual.heading || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim());
   }
@@ -2484,7 +2523,7 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
   for (const visual of manifest) {
     if (visual.type === 'hero') continue;
     visual.alt = uniqueAlt(visualAlt(visual.type, visual.heading, topic), finalAltUsed);
-    visual.title = visualTitle(visual.type, visual.heading, topic, title);
+    visual.title = visualTitle(visual.type, visual.heading, topic, title, route);
     visual.caption = visualCaption(visual.type, 0, visual.heading);
   }
   const removeUnvaluedFigures = (node) => {
