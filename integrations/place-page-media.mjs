@@ -1278,6 +1278,10 @@ function replaceBlogVisuals(html, publicDir, category, pageSlug) {
     )
     .replace(/<img\b(?=[^>]*(?:src|srcset)="[^"]*\/images\/blog\/generated\/)[^>]*>/gi, '')
     .replace(/<picture\b[^>]*>\s*<\/picture>/gi, '');
+  // Page-specific art is reviewed as a set. Keep it intact instead of replacing it
+  // with the generated fallback pack; the marker is added only after page review.
+  const hasReviewedArtworkSet = /<figure\b(?=[^>]*class="[^"]*\barticle-cover-visual\b")(?=[^>]*data-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(withoutLegacyGeneratedImages);
+  if (hasReviewedArtworkSet) return withoutLegacyGeneratedImages.replace(/\sdata-visual-set="authored"/i, "");
   return placeGeneratedVisuals(withoutLegacyGeneratedImages, publicDir, generatedBlogFiles(publicDir, category, pageSlug), pageTitle, 'article-visual', {
     summary: ['overview', 'why', 'what', 'meaning'], matrix: ['compare', 'comparison', 'options', 'paths', 'difference'], chain: ['steps', 'process', 'roadmap', 'plan', 'become', 'build'], checklist: ['checklist', 'questions', 'mistakes', 'avoid', 'choose'], proof: ['salary', 'pay', 'cost', 'fee', 'money', 'budget', 'time', 'years'], detail: ['background', 'context', 'why', 'what', 'overview'],
   });
@@ -1326,11 +1330,12 @@ export default function placePageMedia() {
             const hasArticleImages = /<img\b[^>]*\ssrc="(?:https?:\/\/futurecareerschool\.com)?\/images\/blog\//i.test(html);
             const category = route.split('/')[2];
             const pageSlug = route.split('/')[3];
+            const hasReviewedArtworkSet = /data-visual-set="authored"/i.test(html);
             const hasGeneratedPack = generatedBlogFiles(publicDir, category, pageSlug).length > 0;
             if (hasGeneratedPack) {
               html = replaceBlogVisuals(html, publicDir, category, pageSlug);
               const social = generatedBlogSocial(publicDir, category, pageSlug);
-              if (social) {
+              if (social && !hasReviewedArtworkSet) {
                 html = setMeta(html, 'og:image', SITE + social);
                 html = setMeta(html, 'twitter:image', SITE + social);
               }

@@ -20,6 +20,7 @@ export interface Props {
   category: string;
   noindex?: boolean;
   publishedAt?: string;
+  modifiedAt?: string;
   publishedLabel?: string;
   authorName?: string;
   authorUrl?: string;
@@ -41,6 +42,7 @@ const {
   category,
   noindex = false,
   publishedAt,
+  modifiedAt,
   publishedLabel,
   authorName,
   authorUrl,
@@ -159,7 +161,7 @@ const jsonLd = [
     url: canonical,
     inLanguage: 'en-IN',
     ...(publishedAt ? { datePublished: publishedAt } : {}),
-    ...(publishedAt ? { dateModified: publishedAt } : {}),
+    ...(modifiedAt || publishedAt ? { dateModified: modifiedAt ?? publishedAt } : {}),
     ...(ogImage
       ? {
           image: {
