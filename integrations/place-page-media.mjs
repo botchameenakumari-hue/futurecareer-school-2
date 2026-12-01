@@ -593,14 +593,16 @@ function replaceRouteVisualsLegacy(html, publicDir, route) {
 }
 
 function visualDescriptor(src, publicDir, pageTitle) {
-  const mobile = src.replace(/\.webp$/i, '-mobile.webp');
   const meta = generatedVisualMeta(publicDir, src);
+  const mobileFile = typeof meta?.mobile === 'string' && meta.mobile.trim()
+    ? `${path.posix.dirname(src)}/${path.basename(meta.mobile)}`
+    : src.replace(/\.webp$/i, '-mobile.webp');
   const type = meta?.type || visualType(src);
-  const mobileSize = fs.existsSync(path.join(publicDir, mobile.slice(1))) ? imageSize(publicDir, mobile) : null;
+  const mobileSize = fs.existsSync(path.join(publicDir, mobileFile.slice(1))) ? imageSize(publicDir, mobileFile) : null;
   return {
     src,
     type,
-    mobile: fs.existsSync(path.join(publicDir, mobile.slice(1))) ? mobile : null,
+    mobile: fs.existsSync(path.join(publicDir, mobileFile.slice(1))) ? mobileFile : null,
     mobileWidth: mobileSize?.w || null,
     mobileHeight: mobileSize?.h || null,
     label: meta?.alt || generatedVisualLabel(type, pageTitle),
