@@ -291,15 +291,23 @@ function categoryFiles(publicDir, category, pageSlug) {
   return [];
 }
 
+function generatedBlogRoot(publicDir, category, pageSlug) {
+  const key = generatedBlogKey(category, pageSlug);
+  for (const version of ['generated-r12', 'generated-r11']) {
+    const root = path.join(publicDir, 'images', 'blog', version, key);
+    if (fs.existsSync(path.join(root, 'index.json'))) return root;
+  }
+  return path.join(publicDir, 'images', 'blog', 'generated-r11', key);
+}
 function generatedBlogFiles(publicDir, category, pageSlug) {
-  const root = path.join(publicDir, 'images', 'blog', 'generated-r11', generatedBlogKey(category, pageSlug));
+  const root = generatedBlogRoot(publicDir, category, pageSlug);
   if (!fs.existsSync(root)) return [];
   const manifestPath = path.join(root, 'index.json');
   if (fs.existsSync(manifestPath)) {
     try {
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
       return (manifest.visuals || [])
-        .slice(0, 5)
+        .slice(0, 8)
         // Support visuals with structured content render as responsive HTML;
         // their old raster twins are not part of the page and need not exist.
         .filter((visual) => typeof visual.file === 'string'
@@ -334,7 +342,7 @@ function generatedBlogKey(category, pageSlug) {
 }
 
 function generatedBlogSocial(publicDir, category, pageSlug) {
-  const file = path.join(publicDir, 'images', 'blog', 'generated-r11', generatedBlogKey(category, pageSlug), `${pageSlug}-social.jpg`);
+  const file = path.join(generatedBlogRoot(publicDir, category, pageSlug), pageSlug + '-social.jpg');
   return fs.existsSync(file) ? '/' + path.relative(publicDir, file).split(path.sep).join('/') : null;
 }
 
@@ -355,7 +363,7 @@ function visualType(src) {
 }
 
 function generatedDetailFiles(publicDir, category, pageSlug) {
-  const root = path.join(publicDir, 'images', 'blog', 'generated-r11', generatedBlogKey(category, pageSlug));
+  const root = generatedBlogRoot(publicDir, category, pageSlug);
   if (!fs.existsSync(root)) return [];
   return fs.readdirSync(root).filter((name) => new RegExp(`^${pageSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-detail-\\d{2}\\.webp$`).test(name)).sort()
     .map((name) => '/' + path.relative(publicDir, path.join(root, name)).split(path.sep).join('/'));
@@ -586,18 +594,23 @@ function replaceRouteVisualsLegacy(html, publicDir, route) {
 
 function visualDescriptor(src, publicDir, pageTitle) {
   const mobile = src.replace(/\.webp$/i, '-mobile.webp');
-  const type = visualType(src);
   const meta = generatedVisualMeta(publicDir, src);
+  const type = meta?.type || visualType(src);
+  const mobileSize = fs.existsSync(path.join(publicDir, mobile.slice(1))) ? imageSize(publicDir, mobile) : null;
   return {
     src,
     type,
     mobile: fs.existsSync(path.join(publicDir, mobile.slice(1))) ? mobile : null,
+    mobileWidth: mobileSize?.w || null,
+    mobileHeight: mobileSize?.h || null,
     label: meta?.alt || generatedVisualLabel(type, pageTitle),
     alt: meta?.alt || generatedVisualLabel(type, pageTitle),
     title: meta?.title || `${pageTitle}: ${meta?.alt || generatedVisualLabel(type, pageTitle)}`,
     caption: meta?.caption || meta?.alt || generatedVisualLabel(type, pageTitle),
     heading: meta?.heading || '',
     content: meta?.content || null,
+    placement: meta?.placement || null,
+    sourceSections: Array.isArray(meta?.sourceSections) ? meta.sourceSections : meta?.sourceSectionId ? [meta.sourceSectionId] : [],
     width: imageSize(publicDir, src)?.w || 1000,
     height: imageSize(publicDir, src)?.h || 1500,
   };
@@ -702,7 +715,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const content = visual.content;
   if (!content) return visualFigure(visual, '', index, className);
   const heading = plainText(visual.heading || visual.caption || 'Career evidence').replace(/[:;]+$/, '').trim();
-  const maxVisibleWords = 38;
+  const maxVisibleWords = Number.POSITIVE_INFINITY;
   const normalizeHeading = (value) => plainText(value).toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const contentBlocks = content.kind === 'bundle' ? Array.isArray(content.blocks) ? content.blocks : [] : [content];
   const blocks = visual.type === 'matrix'
@@ -776,7 +789,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         return `<div class="article-live-table-wrap"><table><thead><tr>${columns.map((column) => `<th scope="col">${escapeVisualText(cellText(column))}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${columns.map((column, columnIndex) => `<td data-label="${escapeAttr(cleanVisualText(column))}">${escapeVisualText(cellText(row?.[columnIndex]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       };
       const sourceTables = Array.isArray(block.sourceTables) ? block.sourceTables : [];
-      const allTables = [...tables, ...sourceTables];
+      const allTables = sourceTables.length ? sourceTables : tables;
       if (!visible) {
         const uniqueTables = allTables.map((table) => {
           const rows = (Array.isArray(table.rows) ? table.rows : []).filter((row) => {
@@ -814,7 +827,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
           // Mobile renders each column name beside its cell, so include those
           // repeated labels in the visible-word budget before adding a row.
           const rowWords = visualWordCount((row || []).join(' ')) + visualWordCount(columns.join(' '));
-          const cellsFit = (row || []).slice(0, 3).every((cell) => visualWordCount(cell) <= 6 && !isIncompleteTableCell(cell));
+          const cellsFit = (row || []).slice(0, 3).every((cell) => cleanVisualText(cell).trim() && !isIncompleteTableCell(cell));
           const firstRowHeaderWords = visibleRows.length ? 0 : headerWords;
           const rowText = (row || []).join(' ');
           if (collidesWithEarlierPanel(rowText)) { deferred = true; continue; }
@@ -900,7 +913,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       if (deferred) {
         visibleWordCount += 2;
         const remaining = deferredTables.map((table) => renderTable(table)).join('');
-        return `${answer}${preview}<details class="article-live-source-tables"><summary>More rows</summary>${remaining}</details>${stepsHtml}${renderSupporting()}`;
+        return `${answer}${preview}${remaining}${stepsHtml}${renderSupporting()}`;
       }
       return `${answer}${preview}${stepsHtml}${renderSupporting()}`;
     }
@@ -1053,11 +1066,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const shortDisclosure = disclosureWords.length <= 4
     ? compactDisclosure
     : disclosureWords.slice(0, 4).join(' ').replace(/\b(?:a|an|the|and|or|but|with|for|to|of|in|on|by|from|at|as|which|that|who|what|how)$/i, '').trim();
-  const moreSummaryCandidate = `Explore ${shortDisclosure || 'the next section'}`;
-  const currentPanelPhrases = new Set([...pagePhraseState, ...phraseKeys(displayHeading), ...phraseKeys(uniqueCaption)]);
-  const moreSummary = remaining.length
-    ? (phraseKeys(moreSummaryCandidate).some((key) => currentPanelPhrases.has(key)) ? 'Explore the next section' : moreSummaryCandidate)
-    : '';
+  const moreSummary = '';
   let visibleWordCount = visualWordCount(displayHeading) + visualWordCount(uniqueCaption) + visualWordCount(moreSummary);
   registerPhrases(displayHeading);
   registerPhrases(uniqueCaption);
@@ -1096,9 +1105,11 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     && (first.match(/class="article-live-stat"/g) || []).length === 1
     && !first.includes('article-live-table-wrap');
   for (const key of panelPhrases) pagePhraseState.add(key);
-  const more = remaining.length
-    ? `<details class="article-live-more"><summary>${escapeVisualText(moreSummary)}</summary>${remaining.map((block) => `<details class="article-live-need"><summary>${escapeVisualText(block.heading || 'Section details')}</summary>${renderBlock(block, false)}</details>`).join('')}</details>`
-    : '';
+  const more = remaining.map((block) => {
+    const sectionHeading = plainText(block.heading || block.sourceSectionTitle || '').trim();
+    const sectionHeadingHtml = sectionHeading ? '<h4>' + escapeVisualText(sectionHeading) + '</h4>' : '';
+    return '<section class="article-live-section">' + sectionHeadingHtml + renderBlock(block, false) + '</section>';
+  }).join('');
   const body = `<div class="article-live-bundle">${first}${more}</div>`;
   const ariaLabel = displayHeading || firstAnswer || caption;
   const headingHtml = displayHeading ? `<h3>${escapeVisualText(displayHeading)}</h3>` : '';
@@ -1107,8 +1118,10 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
 }
 function visualFigure(visual, pageTitle, index, className) {
   const image = `<img src="${visual.src}" alt="${escapeAttr(visual.alt || visual.label)}" title="${escapeAttr(visual.title || visual.label)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
-  const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}">${image}</picture>` : image;
-  return `<figure class="${className}" data-visual-type="${visual.type}">${picture}<figcaption>${escapeAttr(visual.caption || visual.label)}</figcaption></figure>`;
+  const sourceAttr = visual.sourceSections?.length ? ' data-source-sections="' + escapeAttr(visual.sourceSections.join(',')) + '"' : '';
+  const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}" width="${visual.mobileWidth || visual.width}" height="${visual.mobileHeight || visual.height}">${image}</picture>` : image;
+  const heroClass = index === 0 && className === 'article-visual' ? ' article-visual--hero' : '';
+  return `<figure class="${className}${heroClass}" data-visual-type="${visual.type}"${sourceAttr}>${picture}<figcaption>${escapeAttr(visual.caption || visual.label)}</figcaption></figure>`;
 }
 
 function removeRepeatedDetailCopy(html) {
@@ -1236,7 +1249,16 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   }
   const used = new Set(); let index = 1;
   for (const visual of placedVisuals) {
-    out = insertAfterHeading(out, liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText), keywords[visual.type] || keywords.detail || [], used);
+    const figure = visual.content
+      ? liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText)
+      : visualFigure(visual, pageTitle, index, className);
+    if (visual.placement === 'before-first-h2') {
+      const firstH2 = /<h2\b/i.exec(out);
+      if (firstH2) out = out.slice(0, firstH2.index) + figure + '\n' + out.slice(firstH2.index);
+      else out = insertAfterHeading(out, figure, [], used);
+    } else {
+      out = insertAfterHeading(out, figure, keywords[visual.type] || keywords.detail || [], used);
+    }
     index += 1;
   }
   return removeRepeatedDetailCopy(out);

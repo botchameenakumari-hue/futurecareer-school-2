@@ -124,7 +124,7 @@ for (const file of walk(dist)) {
     const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover-visual|compass-cover-visual)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
     const liveFigures = visualFigures.filter((match) => /\barticle-live-visual\b/.test(match[0]));
     if (!route.startsWith('/blog/assessments/')) {
-      if (visualFigures.length > 5) fail('blog page has more than five generated/editorial visuals', route, `${visualFigures.length} figures`);
+      if (visualFigures.length > 7) fail('blog page has more than seven generated/editorial visuals', route, `${visualFigures.length} figures`);
       if (visualFigures.length < 4) fail('blog page has fewer than four generated/editorial visuals', route, `${visualFigures.length} figures`);
       for (const match of liveFigures) {
         if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
