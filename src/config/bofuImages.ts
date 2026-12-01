@@ -10,7 +10,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-online-session": "A one-on-one online career counselling session on video",
   "hero-pricing": "Simple plan cards and a notebook showing career counselling pricing",
   "hero-evaluation": "A four-point checklist beside a laptop for judging a career guidance provider",
-  "hero-assessment": "A student taking an online career assessment on a tablet",
+  "hero-assessment": "A student considers several career routes on a hand-drawn map",
   "hero-hub": "The career counselling and guidance service shown as a path from confusion to a next step",
   "hero-career-counselling": "A career counsellor and a client reviewing a decision together",
   "hero-career-guidance": "A guidance roadmap from options to a skill-first plan",
