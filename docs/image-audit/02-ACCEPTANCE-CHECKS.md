@@ -45,10 +45,25 @@ Automated pass results do not establish that a visual is useful or well designed
 - Keep claims and numbers traceable to the article and cited source. Label each sample and its limits. Do not imply that unrelated measures prove one another.
 - Keep visible headings and captions useful to readers. Alt text describes the image's meaningful content; title attributes are concise and specific, not keyword strings or generic scene narration.
 - Preserve an existing image when it is more relevant, readable, and well composed than its proposed replacement. Compare both before replacing it.
-- Confirm the text is readable at the actual rendered width on a 390 px viewport, all useful content is visible without a disclosure, and the image keeps its correct aspect ratio at 390 px and 1280 px. Confirm captions and nearby copy do not repeat the image verbatim.
+- Confirm text is at least 14px and all useful content is visible without a disclosure at 360, 390, 768 and 1366 px; check the image aspect ratio at each width. Confirm captions and nearby copy do not repeat the image verbatim.
 - A supporting visual must teach enough to stand on its own: include the relevant choices, steps, evidence, trade-offs, or examples from its section, plus the relationship between them. A title and a handful of generic labels do not count as an explanation.
 - Keep cover art visually distinct from explanatory graphics. Covers should work as an editorial feed image and can use a designed human scene when it fits; do not force a diagram onto the cover or use fake-documentary portraits. Text on a cover is optional and must improve the image if present.
 - Do not show a caption, title, or alt that narrates an obvious scene without giving the reader useful context. Do not add SEO-flavoured filler. Metadata should identify the real subject or communicate the concept for assistive technology.
 - Page-specific visuals should not be reused across unrelated topics just to meet a count. Prefer fewer visuals when the page is too short, and preserve any existing visual that already explains the material better.
 - No comparison row, key figure, checklist point, money amount, or step may be hidden behind “More rows,” “More points,” a collapsed disclosure, or another interaction. Render the complete useful content in the image or in the surrounding responsive layout.
 - Before replacing visuals, inspect the old and proposed versions side by side. Reject a replacement if it is less informative, less legible, less relevant, or more generic, even when it passes automated checks.
+## Current go/no-go standard
+
+Apply these checks to every existing and new page in the goal, including pages outside the audit batches:
+
+- Do not replace an existing visual unless the proposed version is clearly more relevant, informative, legible, and well composed when viewed side by side. If the improvement is uncertain, keep the existing visual.
+- A support image must make the nearby section faster to understand by showing real, page-specific content: a sourced figure, a worked example, a complete comparison, a causal relationship, a decision path, or a usable sequence. Generic labels inside decorative boxes do not qualify.
+- Give each support visual enough detail to teach its idea without relying on the article paragraph to explain the diagram. Include all meaningful rows, steps, evidence, caveats, and connections; never hide useful content behind expansion controls.
+- Give covers their own editorial art direction. Make them recognizable, specific to the article, and interesting in a feed. Text is optional; if included, it must add a clear hook or context. Avoid stock-like staged people and template-like AI illustration.
+- Reader-facing titles, captions, and alt text must serve a real purpose. Do not narrate obvious scenes, repeat the headline, or add keyword filler. Keep descriptive image metadata concise and accurate.
+- Before integration, inspect the old and proposed images together, inspect every new image at its actual rendered widths at 360, 390, 768 and 1366 px, verify every visible claim against the page and primary source, and reject any image with clipped, cramped, decorative-only, or unsupported content.
+- If no replacement passes these checks, retain the better existing image and report the gap instead of shipping a weaker design.
+- Do not carry one palette, grid, icon set, or composition across unrelated articles. Choose the visual language from the subject and the evidence; a batch of individually legible panels can still fail when they look like one repeated generator template.
+- Use human imagery only when a person's presence adds meaning. Avoid fake-photo scenes and stock-like posing; prefer object, environment, data, or process visuals when those explain the article more directly.
+- Explanatory visuals need a clear point, not just text. Show the relationships, sequence, comparison, worked example, or evidence that lets a reader understand why the labels matter.
+- Inspect every full visual at the actual rendered desktop and phone sizes. Check all headings, labels, values, annotations, and line breaks for overlap, orphaned marks, weak hierarchy, and missing counterpart data before wiring it into the page.
