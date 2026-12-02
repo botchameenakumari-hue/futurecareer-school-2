@@ -52,6 +52,13 @@ Automated pass results do not establish that a visual is useful or well designed
 - Page-specific visuals should not be reused across unrelated topics just to meet a count. Prefer fewer visuals when the page is too short, and preserve any existing visual that already explains the material better.
 - No comparison row, key figure, checklist point, money amount, or step may be hidden behind “More rows,” “More points,” a collapsed disclosure, or another interaction. Render the complete useful content in the image or in the surrounding responsive layout.
 - Before replacing visuals, inspect the old and proposed versions side by side. Reject a replacement if it is less informative, less legible, less relevant, or more generic, even when it passes automated checks.
+### Specific anti-template rules from the latest review
+
+- Do not default to a cream backdrop with decorative circles, identical rounded cards, colored dots, uppercase labels, and a repeated title / cards / takeaway composition. Use those elements only when they clarify the data; choose the composition from the actual subject and vary it when the ideas differ.
+- Reject fake documentary scenes with synthetic-looking hands or props, unreadable pseudo-text, and staged AI posing. For covers, use purposeful editorial illustration, print or cut-paper collage, an object-led scene, or a real supplied photograph. If a new cover is not convincingly specific and feed-worthy, retain the better existing art and report the gap.
+- A support visual must add more than a shortened copy of the article’s takeaway. Include the concrete role, evidence, example, mechanism, trade-off, or sequence and show how the parts connect. If it only repeats headings or categories, omit or redesign it.
+- Use current, article-backed evidence for any “India signal.” Put the source period and method beside a figure when they affect interpretation. Recheck the article text and linked source before drawing a number into an image.
+- Keep every reader-facing line complete and useful. No ellipses, truncated headings, placeholder text, generic scene narration, or SEO filler inside the image.
 ## Current go/no-go standard
 
 Apply these checks to every existing and new page in the goal, including pages outside the audit batches:
