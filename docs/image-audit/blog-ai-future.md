@@ -285,48 +285,34 @@ The findings, image inventory and recommendations below are historical. Do not t
 
 **H1:** Careers that will survive AI in India: the four kinds of work automation cannot easily take  
 **Category:** ai-future · **Words:** 2267 · **H2 sections:** 9 · **Search priority:** P2 (0 clicks, 56 impressions)  
-**Status: AMBER — AUTHORED** · og:image: /images/blog/ai-future/careers-that-will-survive-ai-india/careers-that-will-survive-ai-cover.webp
+**Current status (reviewed 2026-12-03): REVIEWED — RETAIN CURRENT SET**
 
-> **ON THE OWNER'S EXCLUSION LIST.** This route was explicitly excluded in the earlier visual brief (38 routes, listed in the deleted `BLOG-VISUAL-AUDIT.md`, commit 26b8e33~1). Do not create or replace images here unless the owner confirms. The findings below are for the owner's decision.
+**Current review**
 
-**Findings**
-1. 5 authored images on the page (hero + 4 supporting).
-2. Hero is a four-person illustrated collage; acceptable.
-3. Verify statistics on the entry-level image (20-25% decline, IT services 7.5-8M to 6M by 2031, customer experience 2-2.5M to 1.8M).
-4. Hero is a graphic/flat-lay/illustration rather than a natural human scene. Keep it only if it is clear; otherwise add a natural editorial hero.
-5. 5 of 5 images have no title attribute.
-6. Numbers read from the images (OCR) that do not appear in the article text, verify or remove: `careers-stable-but-entry-level-eroding.webp`: 1.80. OCR can misread, so check by eye.
+The current source has three in-article figures (one cover and two explanatory visuals), two responsive mobile image files, and a separate social preview. I inspected the current images and the prior authored set side by side. The present cover is a distinctive editorial route metaphor and avoids the repeated AI-rendered people in the older collage. The task-boundary table gives concrete examples of what AI can assist with versus the human work and responsibility that remain across four roles. The NITI chart adds evidence and preserves both downside and upside scenarios. The article already presents its comparison table and four career-choice questions in HTML; adding a generic summary card would repeat those sections rather than help readers.
 
-**Current images**
-| File | Real size | Attr size | Loading | Position | Issues |
-|---|---|---|---|---|---|
-| `ai-future/careers-that-will-survive-ai-india/careers-that-will-survive-ai-cover.webp` | 1600x900 | 1600x900 | eager | 21% | no title attr |
-| `ai-future/careers-that-will-survive-ai-india/four-kinds-of-work-ai-struggles-to-replace.webp` | 1122x1402 | 1122x1402 | lazy | 33% | no title attr |
-| `ai-future/careers-that-will-survive-ai-india/careers-stable-but-entry-level-eroding.webp` | 1122x1402 | 1122x1402 | lazy | 46% | no title attr |
-| `ai-future/careers-that-will-survive-ai-india/automation-resistant-vs-absorbed-work.webp` | 1122x1402 | 1122x1402 | lazy | 61% | no title attr |
-| `ai-future/careers-that-will-survive-ai-india/four-filter-career-check.webp` | 1122x1402 | 1122x1402 | lazy | 66% | no title attr |
+The older set had five in-article figures, but several repeated the same four AI-rendered people and scenes. The old entry-level erosion panel showed a 20–25% decline figure that is not in the current article and was not substantiated by the primary source checked for this review. The old scenario graphic showed only downside paths; the current panel also makes the best-case paths visible. The old “passes 2+ filters = resilient position” conclusion implied a validated score, while the article explicitly says the four questions are prompts, not a validated score. These are reasons to keep the current version; they are not a reason to restore the older files.
 
-**Required actions**
-1. HERO: optional upgrade. Keep the current graphic hero if it reads clearly; otherwise add a natural scene hero using the brief below.
-- Reason: current hero is a graphic, not a human scene
-- File: `careers-that-will-survive-ai-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `careers-that-will-survive-ai-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a learner at a laptop with a small project, a school or college corridor bench. Props that belong to “Careers that will survive AI in India: the four kinds of work automation cannot…”: a laptop with a live project, job description printouts, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Careers that will survive AI in India: the four kinds of work…
-- Caption: one sentence tying the scene to the article's decision.
-2. CREATE 1 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `careers-that-will-survive-ai-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Careers that will survive AI in India share four traits: physical dexterity, deep human trust, legal…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "which jobs will AI replace" is the wrong question / The four structural patterns that resist automation / What this looks like inside the Indian job market / Careers that look safe today but are quietly eroding / A structural comparison
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Careers that will survive AI in India: the four kinds of work…”
-- Title attribute: At a glance: Careers that will survive AI in India: the four kinds of…
-- Caption (also keep the key point in the HTML text): Careers that will survive AI in India share four traits: physical dexterity, deep human trust, legal accountability, or genuine creative judgment.
-3. FIX attributes on every kept image: meaningful kebab-case filename; alt that describes what is visible; title attribute; caption (figcaption) for every explanatory image; width/height equal to the real pixel size; `loading="lazy"` below the fold, hero eager with fetchpriority; WebP under 200 KB.
-4. Mobile check at 390px: no horizontal overflow, text inside images readable without zoom (body text on the image at least about 16 px when the image is displayed at 360 px wide), captions wrap.
+**Current assets and placement**
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+| Asset | Dimensions | Bytes | Use and review |
+|---|---:|---:|---|
+| `survive-ai-cover.jpg` | 900×1350 | 238,395 | In-article cover; eager/high priority. Specific, legible editorial illustration; no title overlay or decorative human portrait. |
+| `survive-ai-social.jpg` | 1200×630 | 179,199 | Article social preview. |
+| `ai-task-boundary.jpg` | 900×1125 | 204,253 | Desktop explanatory comparison; four role-specific examples, with concise title and caption. |
+| `ai-task-boundary-mobile.jpg` | 540×1620 | 213,456 | Mobile version of the same comparison; text remains clear in the image inspected at phone scale. |
+| `india-ai-workforce-scenarios.jpg` | 900×1125 | 89,223 | Desktop scenario diagram. |
+| `india-ai-workforce-scenarios-mobile.jpg` | 540×1620 | 74,231 | Mobile scenario diagram. |
+
+The visible figure captions explain the point without making readers depend on image titles. The two supporting images have distinct, useful title attributes; the cover has no redundant title attribute. Alt text describes the illustration/data rather than repeating a generic template.
+
+**Evidence check**
+
+The NITI Aayog *Roadmap for Job Creation in the AI Economy* executive summary identifies 2023 baselines and alternative 2031 paths: tech services 7.5–8.0 million to 6.0 million in the downside case or 10 million in the upside case; customer experience 2.0–2.5 million to 1.8 million or 3.1 million. Those are the figures shown in the current image. The image and caption correctly label them as alternative scenarios, not observed outcomes. Source: [NITI Aayog report, executive summary](https://www.niti.gov.in/sites/default/files/2025-10/Roadmap_for_Job_Creation_in_the_AI_Economy.pdf).
+
+**Review limits:** I inspected the full-resolution and mobile image files and checked the image references, alt text, titles, captions, and placement in source. I did not capture rendered page screenshots at 390px or 1280px, so whole-page layout at those widths remains unverified. No image, image reference, or page layout was changed during this review.
+
+**Historical audit snapshot (superseded):** The findings and image-generation requests that follow were recorded before the current authored set and contain old exclusions, file names, image counts, and recommendations. They are retained only as historical context; they are not current instructions for this route.
 
 ---
 
