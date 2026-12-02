@@ -322,9 +322,13 @@ The NITI Aayog *Roadmap for Job Creation in the AI Economy* executive summary id
 **Category:** ai-future · **Words:** 4654 · **H2 sections:** 13 · **Search priority:** P2 (0 clicks, 112 impressions)  
 **Audit-time status:** RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
 
-**Current implementation (2026-12-03):** Page-specific 2:3 cover and three career explainers remain in the Astro page; an authored-artwork marker prevents the build-time fallback from replacing them, and the stale generated-r11 pack is removed. The social preview points to the page-specific JPG.
+**Current implementation (reviewed 2026-12-03):** Page-specific cover, three explanatory visuals, responsive mobile versions, and a page-specific social preview are wired in the Astro page. The new salary-range graphic below the salary table adds the current candidate-database medians, middle-half ranges, and sample counts. The build-time authored-artwork marker remains; the generated-r11 fallback pack is removed.
 
-The findings and image-count recommendations below describe the audit snapshot. The current set is reviewed against the updated owner direction in `02-ACCEPTANCE-CHECKS.md`; do not recreate removed visuals just to meet the old count.
+**Current visual review:** I compared the current cover and three explanatory visuals with the previous six-image authored set. The previous photo-style cover and panels use repeated AI-rendered people; the summary is crowded, and the older salary card lacks the current source/sample framing. The current editorial cover and three panels are more specific: they map two actual workdays, distinguish realistic first-step routes, and set a useful portfolio proof sequence. I retained them. The current page already has detailed HTML comparisons for entry requirements, daily work, tools, and salary; I added one salary-range chart because it makes the verified medians, profile spread, and sample-size caveat easier to compare without restoring the old unsupported salary summary. The chart uses the article’s exact HyrEzy 2026 data, including the 44-profile senior AI engineer band.
+
+The sources below verify the graphic: [HyrEzy, Tech Salaries in India by Role, 2026](https://hyrezy.com/reports/tech-salaries-by-role-india-2026/) and [HyrEzy, India’s AI and Data Talent Map, 2026](https://hyrezy.com/reports/ai-talent-map-india-2026/). The comparison is a snapshot of recorded candidate CTC by experience band, not an individual career path or offer guarantee.
+
+The findings and image-count recommendations below describe the earlier audit snapshot. The current owner direction in `02-ACCEPTANCE-CHECKS.md` supersedes those old counts and scene instructions; do not recreate removed visuals just to meet the old target.
 
 **Findings**
 1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 14 other articles, with identical alt text and captions, so they say nothing specific about “Data analyst vs AI engineer career India: the real…”.
@@ -332,11 +336,11 @@ The findings and image-count recommendations below describe the audit snapshot. 
 3. 3 auto-generated “page-card” images (`/images/blog/page-cards/ai-future/data-analyst-vs-ai-engineer-career-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Data Analyst”, “Ai Engineer Career India”, “The short answer”, “The entry-barrier gap…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say.
 4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
 
-**Current images**
+**Historical audit-time image inventory (superseded)**
 
 Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 90%, 91%… of the page, i.e. after the article).
 
-**Required actions**
+**Historical requested actions (superseded)**
 1. REMOVE the category images from this route: `ai-future-editorial-cover.webp`, `ai-future-context.webp`, `ai-future-proof.webp`, `ai-future-assistant.webp`, `ai-future-portfolio.webp`, `ai-future-experiment.webp`, `ai-future-at-a-glance.webp`.
 2. REMOVE the three page-card images and delete the generated files for this route: `data-analyst-vs-ai-engineer-career-india.webp`, `data-analyst-vs-ai-engineer-career-india-detail.webp`, `data-analyst-vs-ai-engineer-career-india-action.webp`.
 3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
