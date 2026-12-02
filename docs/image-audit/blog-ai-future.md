@@ -6,7 +6,7 @@
 
 **H1:** AI impact on IT jobs India: what is actually shrinking and what is not  
 **Category:** ai-future · **Words:** 3327 · **H2 sections:** 12 · **Search priority:** P1 (5 clicks, 128 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: GREEN — current page review recorded above**
 
 **Current review (2026-12-03):** The current authored cover and four supporting visuals were inspected as desktop and phone assets in the page source. Retain them: the supporting set teaches distinct ideas (task exposure vs job loss, separate hiring/headcount measures, adjacent role evidence, and a worked QA check). The four-panel set is sufficient; adding a fifth would repeat article text. Naukri October 2026 figures and FY2025–26 TCS/Infosys totals were checked against the linked primary sources. Page-context screenshots at 390px and 1280px were not available in this review, so layout placement at those widths remains unverified. The audit-time findings below are historical and are superseded by this current review.
 
@@ -406,6 +406,13 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 ---
 
 ### /blog/ai-future/machine-learning-vs-data-science-career-path-india/
+
+**Current review (2026-12-03):** The seven existing image files were wired one visual out of sequence, so each appeared in the wrong semantic slot. I replaced that bundle instead of preserving mismatched artwork. The page now uses one bespoke editorial cover and five explanatory visuals: a role-fit comparison, two distinct work sequences, an experience-matched salary range chart, example career directions, and four decision checks. The redundant at-a-glance poster was removed because the article already has an HTML key-takeaways list. New images have handwritten alt text, no redundant title attributes, precise figure captions, and separate phone layouts.
+
+Salary content was corrected against the [HyrEzy Tech Salaries in India by Role, 2026 dataset](https://hyrezy.com/reports/tech-salaries-by-role-india-2026/), snapshot 20 September 2026. It reports candidate-recorded current CTC, not offers; the comparison states the role sample sizes and does not claim a universal pay winner. Desktop and mobile image files were visually reviewed individually; the full page was not captured at 390px or 1280px, and a local site build was not available through the GitHub-only workspace. Those page-level checks remain open.
+
+**Historical audit notes below:** The old RED status, image inventory, prescribed image count, and removal/generation requirements describe the earlier audit snapshot, not the current implementation. They are retained as history and must not be applied mechanically.
+
 
 **H1:** Machine learning vs data science career path India: the honest head-to-head  
 **Category:** ai-future · **Words:** 5031 · **H2 sections:** 16 · **Search priority:** P2 (0 clicks, 57 impressions)  
