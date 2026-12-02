@@ -165,7 +165,9 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Jobs AI Cannot Replace in India: 15 Roles With the Strongest Evidence Right Now  
 **Category:** ai-future · **Words:** 2226 · **H2 sections:** 9 · **Search priority:** P1 (2 clicks, 196 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Audit-time status:** RED — GENERIC FALLBACK ONLY · this is the earlier snapshot, not the current page state.
+
+**Current review (2026-12-03):** Compared the current cover with a new, more coherent painted scene; replaced the crowded cover and its social crop. Inspected all six wired visuals, including the five phone-specific artwork files. Retained the five explainers because they teach distinct role mechanisms, care responses, site diagnosis, teaching feedback, and course-entry checks; the phone artboards show complete copy with no obvious clipping. Source contains the six authored visuals and no category/page-card fallback references. The page itself was not captured in a browser at 390px or 1280px, so final in-layout responsive placement remains unverified. The original findings and recommended actions below describe the prior audit state.
 
 **Findings**
 1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 14 other articles, with identical alt text and captions, so they say nothing specific about “Jobs AI Cannot Replace in India: 15 Roles With the…”.
@@ -177,7 +179,7 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 84%, 85%, 86%… of the page, i.e. after the article).
 
-**Required actions**
+**Original audit recommendations (historical; reassess before reapplying)**
 1. REMOVE the category images from this route: `ai-future-editorial-cover.webp`, `ai-future-context.webp`, `ai-future-proof.webp`, `ai-future-assistant.webp`, `ai-future-portfolio.webp`, `ai-future-experiment.webp`, `ai-future-at-a-glance.webp`.
 2. REMOVE the three page-card images and delete the generated files for this route: `jobs-ai-cannot-replace-india.webp`, `jobs-ai-cannot-replace-india-detail.webp`, `jobs-ai-cannot-replace-india-action.webp`.
 3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
