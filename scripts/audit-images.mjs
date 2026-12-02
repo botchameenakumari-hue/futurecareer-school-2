@@ -99,7 +99,7 @@ for (const file of walk(dist)) {
     if (/\/images\/blog\/page-context\//.test(src)) fail('page-context image used', route, src);
     if (isService && /career-guidance-editorial|at-a-glance/.test(src)) fail('generic blog image on a service page', route, src);
     if (!attr(tag, 'alt') || attr(tag, 'alt').length < 25) fail('alt missing or too short', route, src);
-    if (!attr(tag, 'title')) fail('title attribute missing', route, src);
+    // A title attribute is optional: require one only when it adds reader value, not as SEO filler.
     const w = Number(attr(tag, 'width')); const h = Number(attr(tag, 'height'));
     if (!w || !h) fail('width/height missing', route, src);
     else if (info.w && Math.abs(w / h - info.w / info.h) > 0.05) fail('width/height ratio differs from file', route, `${src} attr ${w}x${h} file ${info.w}x${info.h}`);
