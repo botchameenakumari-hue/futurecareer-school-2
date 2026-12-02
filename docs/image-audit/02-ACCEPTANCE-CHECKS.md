@@ -116,3 +116,13 @@ This applies retroactively to every page and asset already changed in this goal,
 - Apply these rules to all already-updated and untouched pages, not only the pages listed in V12 or a later audit. Work page by page and report what was actually inspected; do not infer full-site coverage from automated checks or commit history.
 - Prefer useful reader-facing headings and captions. Keep alt text factual and concise for screen readers; use a title attribute only when it adds distinct value. Do not expose generic scene descriptions or keyword-heavy SEO filler as editorial copy.
 - Do not create temporary Markdown progress files. Report review findings and completed batches in the conversation unless the project explicitly requires a durable document.
+
+## Owner direction — use judgment and protect good work
+
+Apply this rule throughout the goal, including every page already changed:
+
+- Use the brief and audit as evidence and constraints, not as a script to follow mechanically. Apply design judgment to the page's actual content, reader, and existing layout. Do not invent requirements, claims, or visual formats that the page does not support.
+- Before editing a page, inspect its current source and every current image. Compare the current and proposed result side by side in page context. Preserve parts that already work; do not replace or rewrite them just because the audit mentions them.
+- Do not roll back all earlier work by default. Review changes from the beginning of the goal page by page. Restore an earlier version only when evidence shows it was better, or when the newer change introduced a specific defect. Make the smallest correction that fixes the demonstrated problem.
+- Stop and reconsider a proposed visual if it feels generic, decorative, vague, repetitive, or less useful than the current one. A page with fewer strong visuals is preferable to a page padded with weak ones. If the evidence does not support a good replacement, retain the current version and report the gap honestly.
+- Do not claim an audit, visual comparison, responsive check, build, or page coverage unless it was actually performed. Separate verified findings from open questions and technical limitations.
