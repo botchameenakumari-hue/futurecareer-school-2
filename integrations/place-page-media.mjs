@@ -7,8 +7,7 @@
 //
 // What it does after the build (astro:build:done), by splicing exact source ranges found with parse5:
 //   service pages   move the hero, diagram and context figures to directly after the page hero.
-//   every page      correct width/height on local images to the real file size and add a title
-//                   attribute (copied from alt) when one is missing; point og:image/twitter:image at the
+//   every page      correct width/height on local images to the real file size; point og:image/twitter:image at the
 //                   article's own hero when it has one instead of the generic SVG.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -99,16 +98,10 @@ function setAttr(tag, name, value) {
   return tag.replace(/^<img/, `<img ${name}="${escaped}"`);
 }
 
-function hasNonEmptyAttr(tag, name) {
-  const match = tag.match(new RegExp(`\\s${name}=(?:"([^"]*)"|'([^']*)')`));
-  return Boolean((match?.[1] ?? match?.[2] ?? '').trim());
-}
-
 function fixImageTags(html, publicDir) {
   return html.replace(/<img\b[^>]*>/g, (tag) => {
     const src = (tag.match(/\ssrc="([^"]*)"/) || [])[1];
     if (!src) return tag;
-    const alt = (tag.match(/\salt="([^"]*)"/) || [])[1];
     const local = src.replace(SITE, '');
     let next = tag;
     // The legacy career-landing prototype keeps one deliberately inline hero
@@ -118,14 +111,13 @@ function fixImageTags(html, publicDir) {
       next = setAttr(next, 'height', 1080);
     }
     if (!local.startsWith('/images/') && !local.startsWith('/blog/')) {
-      return alt && !hasNonEmptyAttr(next, 'title') ? setAttr(next, 'title', alt) : next;
+      return next;
     }
     const size = /\.(webp|jpe?g|png)$/.test(local) ? imageSize(publicDir, local) : null;
     if (size) {
       next = setAttr(next, 'width', size.w);
       next = setAttr(next, 'height', size.h);
     }
-    if (alt && !hasNonEmptyAttr(next, 'title')) next = setAttr(next, 'title', alt);
     return next;
   });
 }
@@ -1119,7 +1111,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   return `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}"><div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`;
 }
 function visualFigure(visual, pageTitle, index, className) {
-  const image = `<img src="${visual.src}" alt="${escapeAttr(visual.alt || visual.label)}" title="${escapeAttr(visual.title || visual.label)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
+  const image = `<img src="${visual.src}" alt="${escapeAttr(visual.alt || visual.label)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
   const sourceAttr = visual.sourceSections?.length ? ' data-source-sections="' + escapeAttr(visual.sourceSections.join(',')) + '"' : '';
   const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}" width="${visual.mobileWidth || visual.width}" height="${visual.mobileHeight || visual.height}">${image}</picture>` : image;
   const heroClass = index === 0 && className === 'article-visual' ? ' article-visual--hero' : '';
