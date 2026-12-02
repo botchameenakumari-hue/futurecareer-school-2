@@ -83,6 +83,8 @@ Apply these checks to every existing and new page in the goal, including pages o
 
 ## Latest user direction — apply to every page and all prior image work
 
+This scope supersedes route exclusions recorded in earlier audit notes: review and improve every existing blog and service page in the active goal unless the owner’s latest instruction explicitly excludes a route. Historical exclusions do not remain active by default.
+
 This section is the controlling editorial direction for all pages, including work already shipped earlier in this goal.
 
 - Re-audit every image change made during this goal against the version that existed before that change. Do not assume that a previously shipped replacement is an improvement. For each page, compare the actual old and current visuals and decide: keep, restore the stronger original, or redesign. Restore only when the original is demonstrably more useful or the current image introduced a flaw; do not bulk-revert without page-level evidence.
