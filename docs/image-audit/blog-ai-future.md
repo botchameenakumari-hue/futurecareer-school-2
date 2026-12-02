@@ -234,7 +234,11 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** AI and Human Skills Needed in India: What's Rising and What's Falling  
 **Category:** ai-future · **Words:** 2949 · **H2 sections:** 13 · **Search priority:** P2 (0 clicks, 33 impressions)  
-**Status: AMBER — AUTHORED** · og:image: /images/blog/ai-future/ai-and-human-skills-needed-india/ai-human-skills-needed-india-cover.webp
+**Audit-time status:** AMBER — AUTHORED** · og:image: /images/blog/ai-future/ai-and-human-skills-needed-india/ai-human-skills-needed-india-cover.webp
+
+**Current implementation (2026-12-03):** The authored cover and two distinct evidence visuals are retained; the corrected India-signal graphic and source note remain in the page. The authored-artwork marker prevents fallback replacement, and the stale generated-r11 pack is removed.
+
+The findings and image-count recommendations below describe the audit snapshot. The current set is reviewed against the updated owner direction in `02-ACCEPTANCE-CHECKS.md`; do not recreate removed visuals just to meet the old count.
 
 > **ON THE OWNER'S EXCLUSION LIST.** This route was explicitly excluded in the earlier visual brief (38 routes, listed in the deleted `BLOG-VISUAL-AUDIT.md`, commit 26b8e33~1). Do not create or replace images here unless the owner confirms. The findings below are for the owner's decision.
 
@@ -324,7 +328,11 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Data analyst vs AI engineer career India: the real entry-barrier gap  
 **Category:** ai-future · **Words:** 4654 · **H2 sections:** 13 · **Search priority:** P2 (0 clicks, 112 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Audit-time status:** RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+
+**Current implementation (2026-12-03):** Page-specific 2:3 cover and three career explainers remain in the Astro page; an authored-artwork marker prevents the build-time fallback from replacing them, and the stale generated-r11 pack is removed. The social preview points to the page-specific JPG.
+
+The findings and image-count recommendations below describe the audit snapshot. The current set is reviewed against the updated owner direction in `02-ACCEPTANCE-CHECKS.md`; do not recreate removed visuals just to meet the old count.
 
 **Findings**
 1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 14 other articles, with identical alt text and captions, so they say nothing specific about “Data analyst vs AI engineer career India: the real…”.
@@ -559,7 +567,11 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** How AI Is Changing Digital Marketing Careers in India  
 **Category:** ai-future · **Words:** 3145 · **H2 sections:** 10 · **Search priority:** P3 (0 clicks, 9 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Audit-time status:** RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+
+**Current implementation (2026-12-03):** A new object-led cover and two topic-specific explainers replace the staged cover and repetitive summary/comparison/mistake panels. The data graphic cites the Naukri sources and separates attitude, pay and hiring measures; the authored-artwork marker protects the set, and the stale generated-r11 pack is removed.
+
+The findings and image-count recommendations below describe the audit snapshot. The current set is reviewed against the updated owner direction in `02-ACCEPTANCE-CHECKS.md`; do not recreate removed visuals just to meet the old count.
 
 **Findings**
 1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 14 other articles, with identical alt text and captions, so they say nothing specific about “How AI Is Changing Digital Marketing Careers in India”.
