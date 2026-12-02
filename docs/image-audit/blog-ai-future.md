@@ -240,15 +240,15 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** AI and Human Skills Needed in India: What's Rising and What's Falling  
 **Category:** ai-future · **Words:** 2949 · **H2 sections:** 13 · **Search priority:** P2 (0 clicks, 33 impressions)  
-**Audit-time status:** AMBER — AUTHORED** · og:image: /images/blog/ai-future/ai-and-human-skills-needed-india/ai-human-skills-needed-india-cover.webp
+**Audit-time status:** AMBER — AUTHORED · the count, findings, and image paths below describe an earlier snapshot.
 
-**Current implementation (2026-12-03):** The authored cover and two distinct evidence visuals are retained; the corrected India-signal graphic and source note remain in the page. The authored-artwork marker prevents fallback replacement, and the stale generated-r11 pack is removed.
+**Current review (2026-12-03):** The owner's latest instruction to review all existing pages supersedes the earlier exclusion noted below. I inspected the current page source and all three wired visuals, compared the current cover with the earlier cover, and viewed the six earlier infographic assets from the pre-cleanup snapshot. Keep the current cover and two explainers. The previous cover was a staged desk spread with generated-looking labels; several old panels repeated the same paper-card treatment and included claims that did not match the cited report year. The current cover is a clearer, distinctive screen-print illustration. The first explainer keeps WEF employer expectations, Foundit posting activity and GET test results in separate measures; the second maps LinkedIn's five Indian skill groups to concrete work samples. The figures in the current data graphic were checked against WEF's India profile, Foundit's 2025 tracker and the India Skills Report 2026; the skill groups and methodology window were checked against LinkedIn's 2026 source. In particular, 56.35% and over 1 lakh candidates refer to the 2026 GET report, while 6.5 lakh refers to the 2025 report; WEF's 2025 report states 39% of workers' core skills are expected to change by 2030, not 64%. The current phone-sized artwork was rendered at 390px and reviewed: key labels and examples remain readable, though the smallest source notes are dense. Full browser-page screenshots at 390px and 1280px were not available, so in-layout responsiveness remains open. The live source has one cover and two supporting figures, with no category or page-card fallback references.
 
-The findings and image-count recommendations below describe the audit snapshot. The current set is reviewed against the updated owner direction in `02-ACCEPTANCE-CHECKS.md`; do not recreate removed visuals just to meet the old count.
+**Sources checked:** [WEF India economy profile, p. 148](https://www3.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf#page=148); [Foundit December 2025 tracker](https://www.foundit.in/career-advice/foundit-insights-tracker-dec-2025/); [LinkedIn Skills on the Rise 2026](https://www.linkedin.com/pulse/linkedin-skills-rise-2026-fastest-growing-india-linkedin-news-india-n08sf); [India Skills Report 2026, pp. 7 and 86](https://wheebox.com/assets/pdf/ISR_Report_2026.pdf).
 
-> **ON THE OWNER'S EXCLUSION LIST.** This route was explicitly excluded in the earlier visual brief (38 routes, listed in the deleted `BLOG-VISUAL-AUDIT.md`, commit 26b8e33~1). Do not create or replace images here unless the owner confirms. The findings below are for the owner's decision.
+The findings, image inventory and recommendations below are historical. Do not treat the old exclusion or image-count target as active instructions.
 
-**Findings**
+**Historical findings (earlier audit snapshot)**
 1. 6 authored images on the page (hero + 5 supporting).
 2. Hero is a small illustrated notebook spread, not a natural human scene; acceptable but weakest image on the page.
 3. Infographics carry many statistics (24%, 54.81%, 290,000+, 51%, 64%, 60-73%, 84% Maharashtra, 1 million). Each must be traced to a cited source.
@@ -256,7 +256,7 @@ The findings and image-count recommendations below describe the audit snapshot. 
 5. 6 of 6 images have no title attribute.
 6. Numbers read from the images (OCR) that do not appear in the article text, verify or remove: `india-skills-demand-supply-employability.webp`: 94.81%. OCR can misread, so check by eye.
 
-**Current images**
+**Historical image inventory (earlier audit snapshot)**
 | File | Real size | Attr size | Loading | Position | Issues |
 |---|---|---|---|---|---|
 | `ai-future/ai-and-human-skills-needed-india/ai-human-skills-needed-india-cover.webp` | 1600x900 | 1600x900 | eager | 16% | no title attr |
@@ -266,7 +266,7 @@ The findings and image-count recommendations below describe the audit snapshot. 
 | `ai-future/ai-and-human-skills-needed-india/india-skills-demand-supply-employability.webp` | 1122x1402 | 1122x1402 | lazy | 48% | no title attr |
 | `ai-future/ai-and-human-skills-needed-india/global-vs-india-skills-demand-comparison.webp` | 1122x1402 | 1122x1402 | lazy | 52% | no title attr |
 
-**Required actions**
+**Historical recommendations (superseded by the current review)**
 1. HERO: optional upgrade. Keep the current graphic hero if it reads clearly; otherwise add a natural scene hero using the brief below.
 - Reason: current hero is a graphic, not a human scene
 - File: `ai-and-human-skills-needed-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `ai-and-human-skills-needed-india-social.jpg` 1200×630 and set it as og:image/twitter:image
