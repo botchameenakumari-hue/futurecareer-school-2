@@ -8,6 +8,8 @@
 **Category:** ai-future · **Words:** 3327 · **H2 sections:** 12 · **Search priority:** P1 (5 clicks, 128 impressions)  
 **Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
 
+**Current review (2026-12-03):** The current authored cover and four supporting visuals were inspected as desktop and phone assets in the page source. Retain them: the supporting set teaches distinct ideas (task exposure vs job loss, separate hiring/headcount measures, adjacent role evidence, and a worked QA check). The four-panel set is sufficient; adding a fifth would repeat article text. Naukri October 2026 figures and FY2025–26 TCS/Infosys totals were checked against the linked primary sources. Page-context screenshots at 390px and 1280px were not available in this review, so layout placement at those widths remains unverified. The audit-time findings below are historical and are superseded by this current review.
+
 **Findings**
 1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 14 other articles, with identical alt text and captions, so they say nothing specific about “AI impact on IT jobs India: what is actually shrinking and…”.
 2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
