@@ -81,7 +81,9 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Best career paths for the next 10 years — what the data actually says  
 **Category:** ai-future · **Words:** 7436 · **H2 sections:** 17 · **Search priority:** P1 (21 clicks, 2261 impressions)  
-**Status: AMBER — AUTHORED + GENERIC EXTRAS** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Audit-time status:** AMBER — AUTHORED + GENERIC EXTRAS · the listed status and findings below describe the earlier audit snapshot.
+
+**Current review (2026-12-03):** The current portrait cover and six supporting graphics were inspected in their wired desktop and phone variants. Retain the set: the graphics address distinct questions (forecast scope, work samples by career cluster, India signals, role pivots, portfolio evidence, and entry requirements plus total route cost); no extra summary or filler panel is needed. The phone artwork was rendered at 390px width and reviewed for clipped text and missing rows. Image statistics were checked against the cited WEF, BLS, Naukri, RBI and Economic Survey sources. The full page was not available for 390px/1280px browser screenshots, and exact bitmap font-size measurement was not performed; those checks remain open. The recommendations and file dimensions below are historical and do not describe the current implementation.
 
 **Findings**
 1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 14 other articles, with identical alt text and captions, so they say nothing specific about “Best career paths for the next 10 years — what the data…”.
