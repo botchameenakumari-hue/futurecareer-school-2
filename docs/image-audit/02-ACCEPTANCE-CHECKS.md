@@ -21,7 +21,7 @@ git diff --check
 | og:image is the generic SVG or missing (blog) | 342 pages | 0 |
 | Image file missing | 0 (fixed 2026-10-08) | 0 |
 | Alt missing or too short | see script output | 0 |
-| Title attribute missing | 205+ | 0 |
+| Redundant or missing-value title attribute | title is optional; omit when it adds no distinct reader value | 0 redundant titles |
 | width/height missing or ratio differs from file | 400 | 0 |
 | Image over 250 KB | 297 tags | 0 |
 | Non-meaningful filename `visual-N` | 15 tags | 0 |
