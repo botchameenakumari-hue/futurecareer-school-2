@@ -62,14 +62,14 @@ async function auditRoute(page, route) {
       const result = await page.evaluate(() => {
         const localBroken = [];
         const missingAlt = [];
-        const missingTitle = [];
+        const redundantTitle = [];
         const missingCaption = [];
         const images = [...document.images].map((img) => {
           const src = img.currentSrc || img.src;
           const item = { src, alt: img.alt, title: img.title, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight };
           if (!img.complete || img.naturalWidth === 0) localBroken.push(src);
           if (!img.alt?.trim()) missingAlt.push(src);
-          if (!img.title?.trim()) missingTitle.push(src);
+          if (img.title?.trim() && img.title.trim().replace(/\s+/g, ' ').toLocaleLowerCase() === img.alt.trim().replace(/\s+/g, ' ').toLocaleLowerCase()) redundantTitle.push(src);
           const figure = img.closest('figure');
           if (figure && !figure.querySelector('figcaption') && !/author|avatar|thumb/i.test(src)) missingCaption.push(src);
           return item;
@@ -81,7 +81,7 @@ async function auditRoute(page, route) {
           images,
           localBroken,
           missingAlt,
-          missingTitle,
+          redundantTitle,
           missingCaption,
           figureCount: document.querySelectorAll('figure').length,
           visualCount: document.querySelectorAll('figure img, img.bofu-image, img.blog-visual').length,
@@ -109,13 +109,13 @@ await Promise.all(Array.from({ length: Math.min(workerCount, routes.length) }, (
 await browser.close();
 await mkdir(dirname(outFile), { recursive: true }).catch(() => {});
 await writeFile(outFile, JSON.stringify({ base, routes: routes.length, findings }, null, 2));
-const summary = { routes: routes.length, failed: 0, overflow: 0, brokenImages: 0, missingAlt: 0, missingTitle: 0, missingCaption: 0 };
+const summary = { routes: routes.length, failed: 0, overflow: 0, brokenImages: 0, missingAlt: 0, redundantTitles: 0, missingCaption: 0 };
 for (const item of findings) for (const view of item.viewports) {
   if (view.error || view.status >= 400 || view.status === 0) summary.failed += 1;
   if (view.overflow > 0) summary.overflow += 1;
   summary.brokenImages += view.localBroken?.length ?? 0;
   summary.missingAlt += view.missingAlt?.length ?? 0;
-  summary.missingTitle += view.missingTitle?.length ?? 0;
+  summary.redundantTitles += view.redundantTitle?.length ?? 0;
   summary.missingCaption += view.missingCaption?.length ?? 0;
 }
 console.log(JSON.stringify(summary, null, 2));
