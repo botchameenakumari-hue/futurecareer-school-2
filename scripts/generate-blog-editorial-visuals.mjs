@@ -481,6 +481,7 @@ const customHeroArtworkRoutes = new Set([
   '/career-skills-compass/direction/',
   '/career-skills-compass/careers/',
   '/career-skills-compass/skills/',
+  '/career-resources/multiplier-skill-guide-one-addition-that-doubles-value/',
   '/career-skills-compass/method/',
   '/career-skills-compass/transition/',
   '/career-resources/3-career-profiles-which-type-are-you/',
