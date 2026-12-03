@@ -485,6 +485,7 @@ const customHeroArtworkRoutes = new Set([
   '/blog/ai-future/generative-ai-career-path-india/',
   '/blog/ai-future/how-to-use-ai-at-work-effectively-india/',
   '/blog/ai-future/prompt-engineering-career-india/',
+  '/blog/career-guidance/career-awareness-activities-for-secondary-school-students-india/',
 ]);
 function visualTitle(type, heading, topic, pageTitle, route = '') { if (type !== 'hero') return shortHeading(heading, topic); const title = heroTitleOverridesByRoute.get(route) || clean(pageTitle) || (compactTopic(topic) + ' career overview'); return conciseHeroTitleOverrides.get(title) || title; }
 function visualAlt(type, heading, topic) { const subject = clean(heading || compactTopic(topic)); return ({ summary: `A summary of the main points about ${subject}.`, matrix: `A comparison table for ${subject}.`, chain: `A sequence of practical steps for ${subject}.`, checklist: `A checklist for evaluating ${subject}.`, proof: `Key figures and source labels for ${subject}.`, detail: `A concise evidence card about ${subject}.` })[type] || `A career decision visual about ${subject}.`; }
