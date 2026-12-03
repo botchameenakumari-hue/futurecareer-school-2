@@ -145,6 +145,13 @@ for (const file of walk(dist)) {
         if (!/\baria-label="[^"\s][^"]*"/.test(match[0])) fail('live infographic accessible label missing', route, '');
         const liveCaption = (match[0].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1] || '';
         if (/^(?:key ideas from the article|compare the options side by side|figures and their source notes|questions to use before deciding|questions to consider before choosing|evidence from the article|steps in the order they happen|context from the article|additional article context|a concise article summary|a side by side options comparison|evidence with its source context|a practical set of decision questions|the next steps in order|further evidence from the article)\.?$/i.test(liveCaption.replace(/<[^>]*>/g, '').trim())) fail('generic live infographic caption', route, liveCaption);
+        if (/data-visual-type="matrix"/i.test(match[0])) {
+          const rowCount = [...match[0].matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/gi)]
+            .reduce((count, table) => count + (table[1].match(/<tr\b/gi) || []).length, 0);
+          if (rowCount < 2) fail('comparison visual has fewer than two visible rows', route, `${rowCount} rows`);
+        }
+        if (/<details\b[^>]*>\s*<summary\b[^>]*>\s*More\s+(?:rows|points|checks|steps|figures)\b/i.test(match[0])) fail('essential visual content is folded', route, 'More … disclosure');
+        if (/<(?:a|button)\b[^>]*>\s*Explore\b/i.test(match[0]) || /Explore Strongest Growth First/i.test(match[0])) fail('generic explore action inside infographic', route, 'Explore …');
         if (!/<details\b|<table\b|article-live-stat|article-live-item|class="[^"]*article-live-answer[^"]*"[^>]*>\s*[^<\s]|class="[^"]*article-live-supporting[^"]*"[^>]*>\s*[^<\s]/.test(match[0])) fail('live infographic has no explanatory content', route, '');
       }
     }

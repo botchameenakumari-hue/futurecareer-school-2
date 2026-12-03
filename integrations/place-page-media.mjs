@@ -774,7 +774,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     const steps = Array.isArray(block.steps) ? block.steps.filter(Boolean) : [];
     const stepsHtml = steps.length ? `<ol class="article-live-items article-live-items--chain">${steps.map((step) => `<li class="article-live-item article-live-item--plain">${renderCopy(typeof step === 'string' ? step : [step.title, step.body].filter(Boolean).join(': '), 'article-live-item__text', visible, block)}</li>`).join('')}</ol>` : '';
     if (block.kind === 'table') {
-      const tables = Array.isArray(block.tables) ? block.tables : [block];
+      const tables = Array.isArray(block.tables) && block.tables.length ? block.tables : [block];
       const renderTable = (table, rows = table.rows) => {
         const columns = Array.isArray(table.columns) ? table.columns.slice(0, 3) : [];
         rows = Array.isArray(rows) ? rows : [];
@@ -783,12 +783,15 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         return `<div class="article-live-table-wrap"><table><thead><tr>${columns.map((column) => `<th scope="col">${escapeVisualText(cellText(column))}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${columns.map((column, columnIndex) => `<td data-label="${escapeAttr(cleanVisualText(column))}">${escapeVisualText(cellText(row?.[columnIndex]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       };
       const sourceTables = Array.isArray(block.sourceTables) ? block.sourceTables : [];
-      const allTables = sourceTables.length ? sourceTables : tables;
+      const directTables = tables.filter((table) => Array.isArray(table.rows) && table.rows.length);
+      const blockRowsTable = Array.isArray(block.rows) && block.rows.length ? [{ columns: block.columns, rows: block.rows }] : [];
+      const tableCandidates = [directTables, blockRowsTable, sourceTables.filter((table) => Array.isArray(table.rows) && table.rows.length)];
+      const rowCount = (candidate) => candidate.reduce((count, table) => count + (table.rows?.length || 0), 0);
+      const allTables = tableCandidates.reduce((best, candidate) => rowCount(candidate) > rowCount(best) ? candidate : best, []);
       if (!visible) {
         const uniqueTables = allTables.map((table) => {
           const rows = (Array.isArray(table.rows) ? table.rows : []).filter((row) => {
             const text = (row || []).join(' ');
-            if (collidesWithEarlierPanel(text)) return false;
             registerPhrases(text);
             return true;
           });
@@ -804,7 +807,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         const rows = Array.isArray(table.rows) ? table.rows : [];
         if (!columns.length || !rows.length) continue;
         const headerWords = visualWordCount(columns.join(' '));
-        if (visibleWordCount + headerWords + 2 > maxVisibleWords || collidesWithEarlierPanel(columns.join(' '))) {
+        if (visibleWordCount + headerWords + 2 > maxVisibleWords) {
           deferred = true;
           const uniqueRows = rows.filter((row) => {
             const text = (row || []).join(' ');
@@ -824,7 +827,6 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
           const cellsFit = (row || []).slice(0, 3).every((cell) => cleanVisualText(cell).trim() && !isIncompleteTableCell(cell));
           const firstRowHeaderWords = visibleRows.length ? 0 : headerWords;
           const rowText = (row || []).join(' ');
-          if (collidesWithEarlierPanel(rowText)) { deferred = true; continue; }
           if (!cellsFit || visibleWordCount + rowWords + firstRowHeaderWords > maxVisibleWords) {
             deferred = true;
             deferredRows.push(row);
@@ -896,7 +898,9 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
           }
         }
       }
-      const topicPreview = visual.type === 'matrix' ? topicMatrixPreview(pageTitle) : null;
+      const topicPreview = visual.type === 'matrix' && !allTables.some((table) => Array.isArray(table.rows) && table.rows.length)
+        ? topicMatrixPreview(pageTitle)
+        : null;
       if (topicPreview) {
         preview = renderTable({ columns: topicPreview.columns }, [topicPreview.row]);
         visibleWordCount += visualWordCount(topicPreview.columns.join(' ')) * 2 + visualWordCount(topicPreview.row.join(' '));
