@@ -478,6 +478,11 @@ const heroTitleOverridesByRoute = new Map([
 // article's explanatory visuals are regenerated so the raster art is not
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
+  '/career-skills-compass/direction/',
+  '/career-skills-compass/careers/',
+  '/career-skills-compass/skills/',
+  '/career-skills-compass/method/',
+  '/career-skills-compass/transition/',
   '/career-resources/3-career-profiles-which-type-are-you/',
   '/blog/career-options/btech-biotechnology-career-options/',
   '/blog/career-options/how-to-get-into-event-management-india/',
