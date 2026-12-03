@@ -479,6 +479,7 @@ const heroTitleOverridesByRoute = new Map([
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
   '/blog/career-options/btech-biotechnology-career-options/',
+  '/blog/career-options/how-to-get-into-event-management-india/',
   '/blog/ai-future/artificial-intelligence-career-paths/',
   '/blog/ai-future/careers-that-will-survive-ai-india/',
   '/blog/ai-future/best-career-paths-for-the-next-10-years/',
