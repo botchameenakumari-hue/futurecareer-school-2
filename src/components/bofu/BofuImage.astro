@@ -1,7 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import { BOFU_IMAGE_ALT, BOFU_IMAGE_TITLE, BOFU_PAGE_IMAGES } from '../../config/bofuImages';
+import { BOFU_IMAGE_ALT, BOFU_IMAGE_CAPTION, BOFU_IMAGE_TITLE, BOFU_PAGE_IMAGES } from '../../config/bofuImages';
 
 export interface Props {
   slug?: string;
@@ -19,6 +19,7 @@ const id = pathname === '/services/' || pathname === '/services'
     : BOFU_PAGE_IMAGES[slug];
 const exists = id ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) : false;
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
+const caption = id ? (BOFU_IMAGE_CAPTION[id] ?? alt) : alt;
 const showDiagrams = slug === '' || slug === 'career-guidance';
 ---
 
@@ -34,7 +35,7 @@ const showDiagrams = slug === '' || slug === 'career-guidance';
       fetchpriority={eager ? 'high' : 'auto'}
       decoding="async"
     />
-    <figcaption>{alt}</figcaption>
+    <figcaption>{caption}</figcaption>
   </figure>
 )}
 

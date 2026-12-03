@@ -40,7 +40,7 @@ export const BOFU_IMAGE_TITLE: Record<string, string> = {
   "hero-online-session": "A focused online career guidance conversation",
   "hero-pricing": "Understand the value behind career guidance pricing",
   "hero-evaluation": "Evaluate career guidance by its evidence and follow-through",
-  "hero-assessment": "Use assessment signals as the start of a better decision",
+  "hero-assessment": "Treat an assessment result as a starting clue",
   "hero-hub": "Career guidance from uncertainty to a practical next step",
   "hero-career-counselling": "Build a career decision with context and trade-offs",
   "hero-career-guidance": "Connect career options to skills, proof, and opportunity",
@@ -59,6 +59,10 @@ export const BOFU_IMAGE_TITLE: Record<string, string> = {
   "region-south": "Career guidance for learners across South India",
   "region-east": "Career guidance for learners across East India",
   "region-central": "Career guidance for learners across Central India"
+};
+
+export const BOFU_IMAGE_CAPTION: Record<string, string> = {
+  "hero-assessment": "Use the result as one clue; compare it with real tasks, course requirements and your own constraints.",
 };
 
 export const BOFU_PAGE_IMAGES: Record<string, string> = {
