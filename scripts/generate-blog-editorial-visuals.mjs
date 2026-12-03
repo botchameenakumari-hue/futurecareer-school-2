@@ -483,6 +483,7 @@ const customHeroArtworkRoutes = new Set([
   '/career-skills-compass/skills/',
   '/career-resources/multiplier-skill-guide-one-addition-that-doubles-value/',
   '/career-resources/night-shift-plan-learn-7pm-11pm-without-burning-out/',
+  '/career-resources/prompt-engineering-for-non-technical-professionals/',
   '/career-skills-compass/method/',
   '/career-skills-compass/transition/',
   '/career-resources/3-career-profiles-which-type-are-you/',
