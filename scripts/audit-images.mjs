@@ -121,7 +121,7 @@ for (const file of walk(dist)) {
   if (isBlog) {
     // Authored image covers count toward the per-page visual limit just like
     // generated live cards; their class does not contain `article-visual`.
-    const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover-visual|compass-cover-visual)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
+    const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover|article-cover-visual|compass-cover-visual)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
     const liveFigures = visualFigures.filter((match) => /\barticle-live-visual\b/.test(match[0]));
     if (!route.startsWith('/blog/assessments/')) {
       if (visualFigures.length > 7) fail('blog page has more than seven generated/editorial visuals', route, `${visualFigures.length} figures`);

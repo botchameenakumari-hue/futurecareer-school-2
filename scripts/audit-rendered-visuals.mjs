@@ -8,6 +8,7 @@ const dist = 'dist';
 const waitUntil = process.env.VISUAL_AUDIT_WAIT_UNTIL ?? 'networkidle';
 const scrollForImages = process.env.VISUAL_AUDIT_SCROLL !== '0';
 const excludedPrefixes = (process.env.VISUAL_AUDIT_EXCLUDE_PREFIXES ?? '').split(',').map((value) => value.trim()).filter(Boolean);
+const includedRoutes = new Set((process.env.VISUAL_AUDIT_ROUTES ?? '').split(',').map((value) => value.trim()).filter(Boolean));
 const viewports = (process.env.VISUAL_AUDIT_VIEWPORTS ?? '390x844,768x1024,1280x900,1440x900,1920x1080')
   .split(',')
   .map((value) => {
@@ -29,7 +30,7 @@ async function walk(dir) {
 const routes = (await walk(dist)).map((file) => {
   const path = relative(dist, file).replaceAll('\\', '/');
   return `/${path.replace(/index\.html$/, '')}`;
-}).filter((route) => !route.startsWith('/_') && !excludedPrefixes.some((prefix) => route.startsWith(prefix)));
+}).filter((route) => (!includedRoutes.size || includedRoutes.has(route)) && !route.startsWith('/_') && !excludedPrefixes.some((prefix) => route.startsWith(prefix)));
 
 const browser = await chromium.launch({ headless: true });
 const findings = [];

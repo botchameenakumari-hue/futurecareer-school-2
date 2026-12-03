@@ -1206,13 +1206,13 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   });
   const preserveBofuHero = className === 'resource-visual' && /<figure\b[^>]*class="[^"]*\bbofu-image\b[^"]*"/i.test(html);
   const preserveBofuContext = className === 'resource-visual' && /<figure\b[^>]*class="[^"]*\bbofu-context-visual\b[^"]*"/i.test(html);
-  const coverPattern = /<figure\b[^>]*class="[^"]*\b(?:article-cover-visual|compass-cover-visual)\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i;
+  const coverPattern = /<figure\b[^>]*class="[^"]*\b(?:article-cover|article-cover-visual|compass-cover-visual)\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i;
   const hasEditorialCover = coverPattern.test(html);
   let out = html.replace(/<figure\b[^>]*class="([^"]*)"[^>]*>[\s\S]*?<\/figure>/gi, (figure, classNames) => {
     if (!/(?:^|\s)(?:article-cover|article-visual|resource-visual|bofu-image|bofu-context-visual|compass-visual|locations-hub-visual)(?:\s|$)/i.test(classNames)) return figure;
     if (preserveBofuHero && /(?:^|\s)bofu-image(?:\s|$)/i.test(classNames)) return figure;
     if (preserveBofuContext && /(?:^|\s)bofu-context-visual(?:\s|$)/i.test(classNames)) return figure;
-    if (hasEditorialCover && /(?:^|\s)(?:article-cover-visual|compass-cover-visual)(?:\s|$)/i.test(classNames)) return figure;
+    if (hasEditorialCover && /(?:^|\s)(?:article-cover|article-cover-visual|compass-cover-visual)(?:\s|$)/i.test(classNames)) return figure;
     return '';
   });
   const hero = visuals.find((visual) => visual.type === 'hero') || visuals[0];
@@ -1323,11 +1323,21 @@ export default function placePageMedia() {
             const category = route.split('/')[2];
             const pageSlug = route.split('/')[3];
             const hasReviewedArtworkSet = /data-visual-set="authored"/i.test(html);
+            const hasAuthoredCover = /<figure\b[^>]*class="[^"]*\barticle-cover\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i.test(html);
+            let hasValidAuthoredSocial = false;
+            if (hasAuthoredCover) {
+              const authoredOg = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+              try {
+                const parsedOg = new URL(authoredOg || "", SITE);
+                const authoredSize = parsedOg.origin === new URL(SITE).origin ? imageSize(publicDir, parsedOg.pathname) : null;
+                hasValidAuthoredSocial = authoredSize?.w === 1200 && authoredSize?.h === 630;
+              } catch {}
+            }
             const hasGeneratedPack = generatedBlogFiles(publicDir, category, pageSlug).length > 0;
             if (hasGeneratedPack) {
               html = replaceBlogVisuals(html, publicDir, category, pageSlug);
               const social = generatedBlogSocial(publicDir, category, pageSlug);
-              if (social && !hasReviewedArtworkSet) {
+              if (social && !hasReviewedArtworkSet && !hasValidAuthoredSocial) {
                 html = setMeta(html, 'og:image', SITE + social);
                 html = setMeta(html, 'twitter:image', SITE + social);
               }
