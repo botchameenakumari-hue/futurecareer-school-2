@@ -61,6 +61,7 @@ for (const file of walk(dist)) {
   // applying the route patterns so the checker never reports a false 0 pages.
   const route = '/' + file.slice(dist.length + 1).replaceAll('\\', '/').replace(/index\.html$/, '');
   const isBlog = /^\/blog\/[^/]+\/[^/]+\/$/.test(route);
+  const isInScopeBlog = isBlog && !route.startsWith('/blog/assessments/');
   const isService = route.startsWith('/services/');
   if (scope === 'blog' && !isBlog) continue;
   if (scope === 'services' && !isService) continue;
@@ -68,6 +69,17 @@ for (const file of walk(dist)) {
   if (html.startsWith('<!doctype html><title>Redirecting')) continue;
   pages += 1;
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  if (isInScopeBlog) {
+    const heroFigures = [...body.matchAll(/<figure\b[^>]*\barticle-visual--hero\b[^>]*>[\s\S]*?<\/figure>/gi)].map((match) => match[0]);
+    for (const figure of heroFigures) {
+      if (!/\/images\/blog\/generated-r11\/[^\"]*-hero(?:-mobile)?\.webp/.test(figure)) continue;
+      const imageTag = (figure.match(/<img\b[^>]*>/i) || [])[0] || '';
+      const alt = attr(imageTag, 'alt') || '';
+      if (/^Career infographic:/i.test(alt)) fail('generic generated hero alt', route, alt);
+      const caption = (figure.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1] || '';
+      if (/^Career direction at a glance for /i.test(caption.replace(/<[^>]*>/g, '').trim())) fail('generic generated hero caption', route, caption);
+    }
+  }
   if (/const path = Astro\.|Astro\.url|\{`\/images|\$\{[a-z]+\[0\]\}/.test(body)) fail('component code printed on the page', route, '');
   const imgs = [...body.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => /src="\/images\//.test(t) && !/\/images\/authors\//.test(t));
   const og = (html.match(/property="og:image" content="([^"]*)"/) || [])[1] || '';
@@ -128,7 +140,11 @@ for (const file of walk(dist)) {
       if (visualFigures.length < 4) fail('blog page has fewer than four generated/editorial visuals', route, `${visualFigures.length} figures`);
       for (const match of liveFigures) {
         if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
-        if (!/<figcaption\b[^>]*>\s*\S/.test(match[0])) fail('live infographic caption missing', route, '');
+        const liveHeading = (match[0].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1]?.replace(/<[^>]*>/g, '').trim() || '';
+        if (/\b(?:too|because|although|unless|whether|than|but|and|or|with|for|from|into|to|of|in|on|by|at|as|which|that|who|what|how)$/i.test(liveHeading)) fail('live infographic heading is cut off', route, liveHeading);
+        if (!/\baria-label="[^"\s][^"]*"/.test(match[0])) fail('live infographic accessible label missing', route, '');
+        const liveCaption = (match[0].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1] || '';
+        if (/^(?:key ideas from the article|compare the options side by side|figures and their source notes|questions to use before deciding|questions to consider before choosing|evidence from the article|steps in the order they happen|context from the article|additional article context|a concise article summary|a side by side options comparison|evidence with its source context|a practical set of decision questions|the next steps in order|further evidence from the article)\.?$/i.test(liveCaption.replace(/<[^>]*>/g, '').trim())) fail('generic live infographic caption', route, liveCaption);
         if (!/<details\b|<table\b|article-live-stat|article-live-item|class="[^"]*article-live-answer[^"]*"[^>]*>\s*[^<\s]|class="[^"]*article-live-supporting[^"]*"[^>]*>\s*[^<\s]/.test(match[0])) fail('live infographic has no explanatory content', route, '');
       }
     }

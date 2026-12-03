@@ -1030,31 +1030,15 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     ? [...new Set((content.blocks || []).map((block) => block.sourceSectionId).filter(Boolean))]
     : [content.sourceSectionId].filter(Boolean);
   const sourceAttr = sourceSections.length ? ` data-source-sections="${escapeAttr(sourceSections.join(','))}"` : '';
-  const genericCaption = /^(?:career overview for|a short visual summary of|evidence card about|focused evidence about|summary of|career direction at a glance for|based on article content|more context from the article|further context for this section|key points at a glance|a starting point for comparing routes|compare the listed options)/i;
+  const genericCaption = /^(?:career overview for|a short visual summary of|evidence card about|focused evidence about|summary of|career direction at a glance for|based on article content|more context from the article|further context for this section|key points at a glance|compare the listed options|key ideas from the article|compare the options side by side|figures and their source notes|questions to use before deciding|questions to consider before choosing|evidence from the article|steps in the order they happen|context from the article|additional article context|a concise article summary|a side by side options comparison|evidence with its source context|a practical set of decision questions|the next steps in order|further evidence from the article)/i;
   const captionCandidate = plainText(visual.caption || '').replace(/[:;]+$/, '').trim();
   const repeatsTitle = pageTitle && normalizeHeading(captionCandidate) === normalizeHeading(pageTitle);
-  const captionByType = ({
-    hero: 'Career direction at a glance.',
-    summary: 'Key ideas from the article.',
-    matrix: 'Compare the options side by side.',
-    proof: 'Figures and their source notes.',
-    checklist: 'Questions to consider before choosing.',
-    chain: 'Practical steps in sequence.',
-    detail: 'Evidence from the article.',
-  })[visual.type] || 'Context from the article.';
-  const caption = !captionCandidate || genericCaption.test(captionCandidate) || repeatsTitle || visualWordCount(captionCandidate) > 6 || isIncompleteVisualHeading(captionCandidate)
-    ? captionByType
-    : captionCandidate;
-  const additionalCaptionByType = ({
-    hero: 'Career direction, clearly summarized.',
-    summary: 'A concise article summary.',
-    matrix: 'A side-by-side options comparison.',
-    proof: 'Evidence with its source context.',
-    checklist: 'A practical set of decision questions.',
-    chain: 'The next steps in order.',
-    detail: 'Further evidence from the article.',
-  })[visual.type] || 'Additional article context.';
-  const uniqueCaption = fitHeading(caption, additionalCaptionByType);
+  const captionIsUseful = captionCandidate
+    && !genericCaption.test(captionCandidate)
+    && !repeatsTitle
+    && visualWordCount(captionCandidate) <= 12
+    && !isIncompleteVisualHeading(captionCandidate);
+  const uniqueCaption = captionIsUseful ? fitHeading(captionCandidate, '') : '';
   const compactDisclosure = compactVisualLabel(remainingHeading || 'the next section');
   const disclosureWords = compactDisclosure.split(/\s+/).filter(Boolean);
   const shortDisclosure = disclosureWords.length <= 4
@@ -1110,14 +1094,46 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   for (const key of panelPhrases) pagePhraseState.add(key);
   return `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}"><div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`;
 }
+function generatedBlogHeroCopy(visual, pageTitle) {
+  const blocks = visual.content?.kind === 'bundle'
+    ? (visual.content.blocks || [])
+    : [visual.content || {}];
+  const answer = blocks.map((block) => cleanVisualText(plainText(block.answer || ''))).find(Boolean) || '';
+  const labels = [...new Set(blocks.flatMap((block) => block.figures || [])
+    .map((figure) => cleanVisualText(plainText(figure.label || '')).trim())
+    .filter(Boolean))];
+  const title = cleanVisualText(plainText(pageTitle || visual.title || visual.heading || '')).trim();
+  const topic = title.split(/(?::|\?|!)\s+/)[0].trim() || title;
+  const topicWords = topic.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const stopWords = new Set(['the', 'and', 'for', 'with', 'from', 'after', 'into', 'which', 'what', 'how']);
+  const usefulTopicWords = topicWords.filter((word) => word.length > 2 && !stopWords.has(word)).slice(0, 4);
+  const answerWords = new Set(answer.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
+  const answerHasTopic = usefulTopicWords.filter((word) => answerWords.has(word)).length >= Math.min(2, usefulTopicWords.length);
+  const alt = labels.length
+    ? `${topic}: graphic covering ${labels.slice(0, 3).join(', ')}.`
+    : answerHasTopic || !topic
+      ? answer
+      : `${topic}: ${answer}`;
+  const supporting = blocks.flatMap((block) => block.supporting || [])
+    .map((value) => cleanVisualText(plainText(value)).trim())
+    .find((value) => value.length >= 25);
+  const captionText = labels.length ? answer : supporting || answer || visual.caption || visual.label;
+  const caption = captionText.replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
+  return { alt: alt || visual.alt || visual.label, caption };
+}
+
 function visualFigure(visual, pageTitle, index, className) {
-  const image = `<img src="${visual.src}" alt="${escapeAttr(visual.alt || visual.label)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
+  const useSpecificBlogHeroCopy = className === 'article-visual'
+    && visual.type === 'hero'
+    && /^Career infographic:/i.test(visual.alt || '')
+    && visual.content;
+  const copy = useSpecificBlogHeroCopy ? generatedBlogHeroCopy(visual, pageTitle) : null;
+  const image = `<img src="${visual.src}" alt="${escapeAttr(copy?.alt || visual.alt || visual.label)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
   const sourceAttr = visual.sourceSections?.length ? ' data-source-sections="' + escapeAttr(visual.sourceSections.join(',')) + '"' : '';
   const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}" width="${visual.mobileWidth || visual.width}" height="${visual.mobileHeight || visual.height}">${image}</picture>` : image;
   const heroClass = index === 0 && className === 'article-visual' ? ' article-visual--hero' : '';
-  return `<figure class="${className}${heroClass}" data-visual-type="${visual.type}"${sourceAttr}>${picture}<figcaption>${escapeAttr(visual.caption || visual.label)}</figcaption></figure>`;
+  return `<figure class="${className}${heroClass}" data-visual-type="${visual.type}"${sourceAttr}>${picture}<figcaption>${escapeAttr(copy?.caption || visual.caption || visual.label)}</figcaption></figure>`;
 }
-
 function removeRepeatedDetailCopy(html) {
   const document = parse(html, { sourceCodeLocationInfo: true });
   const figures = [];
