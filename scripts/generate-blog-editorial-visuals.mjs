@@ -491,6 +491,7 @@ const customHeroArtworkRoutes = new Set([
   '/career-resources/linkedin-profile-optimization-the-full-guide/',
   '/career-resources/arts-and-humanities-careers-that-pay-well-today/',
   '/career-resources/creating-a-portfolio-without-work-experience/',
+  '/career-resources/github-for-non-developers-build-a-portfolio-without-code/',
   '/career-resources/copywriting-career-roadmap/',
   '/blog/career-options/btech-biotechnology-career-options/',
   '/blog/career-options/how-to-get-into-event-management-india/',
