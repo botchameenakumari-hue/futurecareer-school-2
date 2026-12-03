@@ -485,6 +485,7 @@ const customHeroArtworkRoutes = new Set([
   '/career-skills-compass/transition/',
   '/career-resources/3-career-profiles-which-type-are-you/',
   '/career-resources/ai-prompt-engineering-roadmap/',
+  '/career-resources/ai-multiplier-skills-for-the-next-decade/',
   '/blog/career-options/btech-biotechnology-career-options/',
   '/blog/career-options/how-to-get-into-event-management-india/',
   '/blog/ai-future/artificial-intelligence-career-paths/',
