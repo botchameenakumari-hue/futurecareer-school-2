@@ -1136,7 +1136,9 @@ function visualFigure(visual, pageTitle, index, className) {
   const sourceAttr = visual.sourceSections?.length ? ' data-source-sections="' + escapeAttr(visual.sourceSections.join(',')) + '"' : '';
   const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}" width="${visual.mobileWidth || visual.width}" height="${visual.mobileHeight || visual.height}">${image}</picture>` : image;
   const heroClass = index === 0 && className === 'article-visual' ? ' article-visual--hero' : '';
-  return `<figure class="${className}${heroClass}" data-visual-type="${visual.type}"${sourceAttr}>${picture}<figcaption>${escapeAttr(copy?.caption || visual.caption || visual.label)}</figcaption></figure>`;
+  const editorialCover = visual.type === 'hero' && /\/images\/blog\/generated-r11\//.test(visual.src || '');
+  const caption = editorialCover ? '' : `<figcaption>${escapeAttr(copy?.caption || visual.caption || visual.label)}</figcaption>`;
+  return `<figure class="${className}${heroClass}" data-visual-type="${visual.type}"${sourceAttr}>${picture}${caption}</figure>`;
 }
 function removeRepeatedDetailCopy(html) {
   const document = parse(html, { sourceCodeLocationInfo: true });

@@ -474,9 +474,36 @@ const heroTitleOverridesByRoute = new Map([
   ['/services/assessments/job-career-aptitude-test/', 'Career aptitude test for job options'],
   ['/services/assessments/psychometric/', 'Psychometric career assessment']
 ]);
+// These covers are authored bitmap illustrations. Preserve them when the
+// article's explanatory visuals are regenerated so the raster art is not
+// replaced by a generated text panel.
+const customHeroArtworkRoutes = new Set([
+  '/blog/career-options/btech-biotechnology-career-options/',
+  '/blog/ai-future/artificial-intelligence-career-paths/',
+  '/blog/ai-future/careers-that-will-survive-ai-india/',
+  '/blog/ai-future/best-career-paths-for-the-next-10-years/',
+  '/blog/ai-future/generative-ai-career-path-india/',
+  '/blog/ai-future/how-to-use-ai-at-work-effectively-india/',
+  '/blog/ai-future/prompt-engineering-career-india/',
+]);
 function visualTitle(type, heading, topic, pageTitle, route = '') { if (type !== 'hero') return shortHeading(heading, topic); const title = heroTitleOverridesByRoute.get(route) || clean(pageTitle) || (compactTopic(topic) + ' career overview'); return conciseHeroTitleOverrides.get(title) || title; }
 function visualAlt(type, heading, topic) { const subject = clean(heading || compactTopic(topic)); return ({ summary: `A summary of the main points about ${subject}.`, matrix: `A comparison table for ${subject}.`, chain: `A sequence of practical steps for ${subject}.`, checklist: `A checklist for evaluating ${subject}.`, proof: `Key figures and source labels for ${subject}.`, detail: `A concise evidence card about ${subject}.` })[type] || `A career decision visual about ${subject}.`; }
-function heroAlt(topic, answer, pageTitle, route = '') { const subject = heroTitleOverridesByRoute.get(route) || clean(pageTitle) || compactTopic(heroTopic(topic, route)); const title = conciseHeroTitleOverrides.get(subject) || subject; return `Career infographic: ${title}.`; }
+function heroAlt(topic, answer, pageTitle, route = '') {
+  const subject = heroTitleOverridesByRoute.get(route) || clean(pageTitle) || compactTopic(heroTopic(topic, route));
+  const title = conciseHeroTitleOverrides.get(subject) || subject;
+  const value = `${topic} ${title}`.toLowerCase();
+  const motif = /biotech|biotechnology|molecular biology/.test(value) ? 'a microscope, petri dish and molecular structure'
+    : /medical|health|doctor|nursing|clinical|pharmacy/.test(value) ? 'a clinical cross and care pathway'
+    : /law|legal|advocate|court/.test(value) ? 'balanced scales and a courtroom arch'
+      : /finance|bank|account|commerce|economics|investment|salary|pay/.test(value) ? 'a ledger, rising figures and a measured balance'
+        : /data|machine learning|software|technology|coding|developer|computer|engineering|artificial intelligence/.test(value) ? 'code marks and connected data points'
+          : /design|animation|illustration|fashion|creative|media|photography/.test(value) ? 'a pencil, layered shapes and a visual grid'
+            : /teaching|education|school|college|study|degree|stream/.test(value) ? 'an open book and branching study paths'
+              : /assessment|test|quiz|aptitude/.test(value) ? 'a marked checklist and a decision path'
+                : /counsel|guidance|confus|choice|decision|career/.test(value) ? 'two branching paths meeting at a decision point'
+                  : 'a branching path with a clear next step';
+  return `Editorial illustration for ${title}, featuring ${motif}.`;
+}
 function threeWordFigureLabel(label, source = '', value = '') {
   const original = clean(label).replace(/\s+/g, ' ');
   const key = original.toLowerCase();
@@ -2054,7 +2081,7 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
       for (const key of phraseKeys(value || '')) usedPhrases.add(key);
     }
     const heroContent = figures.length ? { kind: 'figures', answer, figures, steps: routeLabels, supporting: [] } : routeLabels.length ? { kind: 'items', answer, items: [], steps: routeLabels, supporting: heroSupport.map((item) => item.text) } : { kind: 'items', answer, items: [], steps: [], supporting: heroSupport.map((item) => item.text) };
-    if (preserveHero) {
+    if (preserveHero || customHeroArtworkRoutes.has(route)) {
       const previous = JSON.parse(await readFile(join(dir, 'index.json'), 'utf8'));
       const previousHero = (previous.visuals || []).find((visual) => visual.type === 'hero');
       if (previousHero) manifest.push(previousHero);
@@ -2748,7 +2775,7 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
   // assembled. Re-render the hero from that final data so the raster hero and
   // social preview cannot retain the earlier, incorrect labels.
   const correctedHero = manifest.find((visual) => visual.type === 'hero');
-  if (correctedHero && correctedHero.content) {
+  if (correctedHero && correctedHero.content && !customHeroArtworkRoutes.has(route)) {
     const correctedAnswer = correctedHero.content.answer || answer;
     const correctedFigures = correctedHero.content.figures || [];
     const correctedSteps = correctedHero.content.steps || [];

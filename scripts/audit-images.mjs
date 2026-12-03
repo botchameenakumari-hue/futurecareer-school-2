@@ -127,7 +127,9 @@ for (const file of walk(dist)) {
     }
     if (/article-visual|article-cover/.test(body.slice(Math.max(0, body.indexOf(tag) - 300), body.indexOf(tag)))) {
       articleVisuals += 1;
-      if (!isFigure) fail('explanatory image has no caption', route, src);
+      const captionFreeEditorialCover = /\/images\/blog\/generated-r11\/[^\"]*-hero\.webp$/i.test(src)
+        && attr(tag, 'alt').length >= 25;
+      if (!isFigure && !captionFreeEditorialCover) fail('explanatory image has no caption', route, src);
     }
   }
   if (isBlog) {

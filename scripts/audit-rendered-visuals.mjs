@@ -71,7 +71,11 @@ async function auditRoute(page, route) {
           if (!img.alt?.trim()) missingAlt.push(src);
           if (img.title?.trim() && img.title.trim().replace(/\s+/g, ' ').toLocaleLowerCase() === img.alt.trim().replace(/\s+/g, ' ').toLocaleLowerCase()) redundantTitle.push(src);
           const figure = img.closest('figure');
-          if (figure && !figure.querySelector('figcaption') && !/author|avatar|thumb/i.test(src)) missingCaption.push(src);
+          const intentionallyCaptionFreeCover = figure?.classList.contains('article-visual--hero')
+            && figure.dataset.visualType === 'hero'
+            && /\/images\/blog\/generated-r11\//.test(src)
+            && Boolean(img.alt?.trim());
+          if (figure && !figure.querySelector('figcaption') && !intentionallyCaptionFreeCover && !/author|avatar|thumb/i.test(src)) missingCaption.push(src);
           return item;
         });
         return {
