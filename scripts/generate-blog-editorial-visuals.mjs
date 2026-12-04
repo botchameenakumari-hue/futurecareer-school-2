@@ -479,6 +479,8 @@ const heroTitleOverridesByRoute = new Map([
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
   '/blog/career-options/is-pilot-a-good-career-in-india/',
+  '/blog/career-options/careers-for-people-who-dont-like-desk-jobs-india/',
+  '/blog/skills/best-skills-for-engineers-who-dont-want-to-code/',
   '/career-skills-compass/direction/',
   '/career-skills-compass/careers/',
   '/career-skills-compass/skills/',
@@ -2129,6 +2131,18 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
           previousHero,
           pilotCareerCoverSvg({ width: 1200, height: 630 }),
         ));
+        manifest.push(previousHero);
+      } else if (previousHero && route === '/blog/career-options/careers-for-people-who-dont-like-desk-jobs-india/') {
+        previousHero.alt = 'Illustrated event coordinator moves through an outdoor Indian festival as a team sets up food stalls and a sports court.';
+        previousHero.title = 'A workday shaped by movement and changing tasks';
+        previousHero.caption = 'Tasks, setting and daily rhythm all shape whether a career fits.';
+        previousHero.heading = 'A workday in motion';
+        manifest.push(previousHero);
+      } else if (previousHero && route === '/blog/skills/best-skills-for-engineers-who-dont-want-to-code/') {
+        previousHero.alt = 'Illustrated Indian engineer checks a mechanical assembly with calipers while discussing a design change with a technician in a workshop.';
+        previousHero.title = 'Engineering value beyond coding';
+        previousHero.caption = 'Engineering roles also reward product judgment, clear communication, process thinking and delivery.';
+        previousHero.heading = 'Make the system work';
         manifest.push(previousHero);
       } else if (previousHero) manifest.push(previousHero);
       else await add('hero', { desktop: heroVisual(answer, figures, topic, palette, DESKTOP, heroSupport, routeLabels, route), mobile: heroVisual(answer, figures, topic, palette, PHONE, heroSupport, routeLabels, route), social: socialHeroVisual(answer, figures, topic, palette, heroSupport, route) }, { alt: heroAlt(topic, answer, title, route), caption: `Career direction at a glance for ${compactTopic(topic)}.`, heading: topic, ...(heroContent ? { content: heroContent } : {}) });
