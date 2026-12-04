@@ -1132,7 +1132,8 @@ function visualFigure(visual, pageTitle, index, className) {
     && /^Career infographic:/i.test(visual.alt || '')
     && visual.content;
   const copy = useSpecificBlogHeroCopy ? generatedBlogHeroCopy(visual, pageTitle) : null;
-  const image = `<img src="${visual.src}" alt="${escapeAttr(copy?.alt || visual.alt || visual.label)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
+  const titleAttr = visual.title?.trim() ? ` title="${escapeAttr(visual.title)}"` : '';
+  const image = `<img src="${visual.src}" alt="${escapeAttr(copy?.alt || visual.alt || visual.label)}"${titleAttr} width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
   const sourceAttr = visual.sourceSections?.length ? ' data-source-sections="' + escapeAttr(visual.sourceSections.join(',')) + '"' : '';
   const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}" width="${visual.mobileWidth || visual.width}" height="${visual.mobileHeight || visual.height}">${image}</picture>` : image;
   const heroClass = index === 0 && className === 'article-visual' ? ' article-visual--hero' : '';
