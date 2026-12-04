@@ -99,6 +99,9 @@ function setAttr(tag, name, value) {
 }
 
 function fixImageTags(html, publicDir) {
+  const headingMarkup = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
+  const normalizeTitle = (value) => plainText(String(value || '')).replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+  const pageTitle = normalizeTitle(headingMarkup);
   return html.replace(/<img\b[^>]*>/g, (tag) => {
     const src = (tag.match(/\ssrc="([^"]*)"/) || [])[1];
     if (!src) return tag;
@@ -109,6 +112,10 @@ function fixImageTags(html, publicDir) {
     if (src.startsWith('data:image/jpeg;base64,') && /\bhero-bg\b/.test(tag)) {
       next = setAttr(next, 'width', 1920);
       next = setAttr(next, 'height', 1080);
+    }
+    const imageTitle = (next.match(/\stitle="([^"]*)"/i) || [])[1] || '';
+    if (pageTitle && imageTitle && normalizeTitle(imageTitle) === pageTitle) {
+      next = next.replace(/\s+title="[^"]*"/i, '');
     }
     if (!local.startsWith('/images/') && !local.startsWith('/blog/')) {
       return next;
@@ -599,7 +606,7 @@ function visualDescriptor(src, publicDir, pageTitle) {
     mobileHeight: mobileSize?.h || null,
     label: meta?.alt || generatedVisualLabel(type, pageTitle),
     alt: meta?.alt || generatedVisualLabel(type, pageTitle),
-    title: meta?.title || `${pageTitle}: ${meta?.alt || generatedVisualLabel(type, pageTitle)}`,
+    title: meta?.title || '',
     caption: meta?.caption || meta?.alt || generatedVisualLabel(type, pageTitle),
     heading: meta?.heading || '',
     content: meta?.content || null,
@@ -1132,7 +1139,9 @@ function visualFigure(visual, pageTitle, index, className) {
     && /^Career infographic:/i.test(visual.alt || '')
     && visual.content;
   const copy = useSpecificBlogHeroCopy ? generatedBlogHeroCopy(visual, pageTitle) : null;
-  const titleAttr = visual.title?.trim() ? ` title="${escapeAttr(visual.title)}"` : '';
+  const normalizeTitle = (value) => cleanVisualText(plainText(value || '')).replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+  const titleIsDuplicateHeadline = normalizeTitle(visual.title) === normalizeTitle(pageTitle);
+  const titleAttr = visual.title?.trim() && !titleIsDuplicateHeadline ? ` title="${escapeAttr(visual.title)}"` : '';
   const image = `<img src="${visual.src}" alt="${escapeAttr(copy?.alt || visual.alt || visual.label)}"${titleAttr} width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
   const sourceAttr = visual.sourceSections?.length ? ' data-source-sections="' + escapeAttr(visual.sourceSections.join(',')) + '"' : '';
   const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}" width="${visual.mobileWidth || visual.width}" height="${visual.mobileHeight || visual.height}">${image}</picture>` : image;
