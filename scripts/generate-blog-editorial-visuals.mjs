@@ -2839,6 +2839,83 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
     for (const value of Object.values(node)) if (value && typeof value === 'object') applyFinalNeedHeadingOverrides(value);
   };
   for (const visual of manifest) applyFinalNeedHeadingOverrides(visual.content);
+  if (route === "/blog/study-abroad/uk-vs-australia-for-masters-india/") {
+    const replaceVisual = (type, fields) => {
+      const visual = manifest.find((item) => item.type === type);
+      if (visual) Object.assign(visual, fields);
+    };
+    replaceVisual("summary", {
+      heading: "The decision in five checks",
+      title: "Five checks for comparing study routes",
+      alt: "Five useful comparisons: programme time, total cost, graduate work permission, route after study and fit for a target role.",
+      caption: "Compare the exact course and city on the same five questions.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        type: "summary", heading: "What changes the decision", kind: "items",
+        sourceSectionTitle: "Why the duration difference matters",
+        items: [
+          { heading: "Programme time", text: "Course length affects both the budget and time available for placements and job search." },
+          { heading: "Full cost", text: "Compare tuition and living costs across every year, plus required cover and visa charges." },
+          { heading: "Work permission", text: "Graduate work periods depend on eligibility and the date of application." },
+          { heading: "Route after study", text: "A temporary graduate visa is not permanent residence in either country." },
+          { heading: "Role fit", text: "Check hiring, credential rules and registration for the same target occupation." }
+        ]
+      }] }
+    });
+    const compareColumns = ["Decision factor", "United Kingdom", "Australia"];
+    const compareRows = [
+      ["Course duration", "Many taught master's courses take one year.", "Many coursework master's courses take two years."],
+      ["Cost structure", "Budget for tuition and one year of living costs.", "Budget for tuition and two years of living costs, plus health cover."],
+      ["Graduate work period", "Two years for applications by 31 December 2026; 18 months from 1 January 2027.", "Up to three years for Indian master's graduates under AI-ECTA."],
+      ["Route after graduate permission", "An eligible sponsored role may lead to the Skilled Worker route.", "Skilled routes depend on occupation and visa subclass; points or nomination may matter."],
+      ["Role and credential fit", "Check employers and requirements for your target occupation.", "Check employers, registration and skilled-occupation eligibility for your target role."]
+    ];
+    replaceVisual("matrix", {
+      heading: "Compare the route, not a country stereotype",
+      title: "Five practical differences between UK and Australia study routes",
+      alt: "A five-row comparison of course duration, cost structure, post-study work periods, later visa routes and role eligibility.",
+      caption: "These are starting points; confirm the course, city, application date and occupation rules.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "matrix:curated", type: "matrix", heading: "Compare the route, not a country stereotype",
+        kind: "table", columns: compareColumns, rows: compareRows,
+        tables: [{ columns: compareColumns, rows: compareRows }], sourceTables: [],
+        sourceSectionTitle: ""
+      }] }
+    });
+    const ukVisaSource = "GOV.UK, Graduate visa: two years for applications made before 1 January 2027; 18 months for applications made from that date.";
+    const auVisaSource = "Australian Department of Home Affairs, Temporary Graduate visa (subclass 485): Indian nationals with master's qualifications may stay up to three years under AI-ECTA.";
+    replaceVisual("proof", {
+      heading: "Post-study work periods",
+      title: "Current post-study work periods",
+      alt: "Three verified visa durations: UK Graduate Route periods change on 1 January 2027, while Indian master's graduates may receive up to three years on Australia's subclass 485.",
+      caption: "Check the application date and eligibility directly with each immigration authority.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "proof:curated", type: "proof", heading: "Post-study work periods", kind: "figures",
+        sourceSectionTitle: "",
+        figures: [
+          { value: "2 years", label: "UK Graduate Route · apply by 31 Dec 2026", source: ukVisaSource },
+          { value: "18 months", label: "UK Graduate Route · apply from 1 Jan 2027", source: ukVisaSource },
+          { value: "Up to 3 years", label: "Indian master's graduates · Australia subclass 485", source: auVisaSource }
+        ]
+      }] }
+    });
+    replaceVisual("checklist", {
+      heading: "Before you commit to a course",
+      title: "A course-by-course decision checklist",
+      alt: "A practical checklist for comparing course schedules, full costs, visa timing, later settlement rules and target-role eligibility.",
+      caption: "Complete this for each university, course and intake using current official information.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "checklist:curated", type: "checklist", heading: "Before you commit to a course",
+        kind: "items", sourceSectionTitle: "",
+        items: [
+          { heading: "Course calendar", text: "Ask the university for the exact course schedule and placement dates." },
+          { heading: "Full budget", text: "Build a city-specific budget with tuition, rent, health cover and visa charges." },
+          { heading: "Work permission", text: "Check the Graduate Route period that matches your expected application date." },
+          { heading: "Next status", text: "Map the separate eligibility rules for the route you would use after graduate work." },
+          { heading: "Target role", text: "Check employer demand, registration rules and skilled-occupation eligibility." }
+        ]
+      }] }
+    });
+  }
   // Figure labels and values are corrected after the route-specific content is
   // assembled. Re-render the hero from that final data so the raster hero and
   // social preview cannot retain the earlier, incorrect labels.
