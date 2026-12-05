@@ -479,6 +479,7 @@ const heroTitleOverridesByRoute = new Map([
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
   '/blog/career-options/career-options-for-deaf-and-hard-of-hearing-students-india/',
+  '/blog/career-options/pharma-business-development-and-market-research-careers-india/',
   '/blog/career-options/is-pilot-a-good-career-in-india/',
   '/blog/career-options/careers-for-people-who-dont-like-desk-jobs-india/',
   '/blog/skills/best-skills-for-engineers-who-dont-want-to-code/',
@@ -2840,6 +2841,86 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
     for (const value of Object.values(node)) if (value && typeof value === 'object') applyFinalNeedHeadingOverrides(value);
   };
   for (const visual of manifest) applyFinalNeedHeadingOverrides(visual.content);
+  if (route === "/blog/career-options/pharma-business-development-and-market-research-careers-india/") {
+    const replaceVisual = (type, fields) => {
+      const visual = manifest.find((item) => item.type === type);
+      if (visual) Object.assign(visual, fields);
+      else manifest.push({ type, file: `${slug}-${type}.webp`, mobile: `${slug}-${type}-mobile.webp`, ...fields });
+    };
+    replaceVisual("hero", {
+      heading: "Pharma evidence into market decisions",
+      title: "From product evidence to a market decision",
+      alt: "An unbranded medicine package, research notebook and market notes arranged on a pharmaceutical research desk.",
+      caption: "These careers connect product knowledge, public market evidence and decisions about partnerships or positioning.",
+      content: undefined
+    });
+    replaceVisual("summary", {
+      heading: "From product to market evidence",
+      title: "A four-step path from product knowledge to commercial analysis",
+      alt: "Four steps connect a science base to a market question, evidence from public sources and a recommendation with stated assumptions.",
+      caption: "A clear analysis shows where its evidence ends and its assumptions begin.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        type: "summary", heading: "Move from product to market evidence", kind: "items", sourceSectionTitle: "",
+        items: [
+          { heading: "Understand the product", text: "Learn its life cycle and the therapeutic area it serves." },
+          { heading: "Frame a market question", text: "Choose a question about demand, competitors or a potential partner." },
+          { heading: "Build from public evidence", text: "Record sources, assumptions and limits in a simple analysis." },
+          { heading: "Communicate the decision", text: "Explain what the evidence supports and what still needs checking." }
+        ]
+      }] }
+    });
+    const roleColumns = ["Role", "Typical work", "Skill to demonstrate"];
+    const roleRows = [
+      ["Business development associate", "Find partners and licensing options.", "Analysis and relationship building."],
+      ["Market research analyst", "Study demand, competitors and prescribers.", "Surveys and data analysis."],
+      ["Competitive intelligence analyst", "Track rival products and pipelines.", "Research and synthesis."],
+      ["Portfolio and brand analyst", "Support product decisions.", "Modelling and communication."],
+      ["Alliance and partnership manager", "Manage collaborations.", "Negotiation and governance."],
+      ["Commercial excellence analyst", "Improve sales performance.", "Analytics."]
+    ];
+    replaceVisual("matrix", {
+      heading: "Six roles, six kinds of commercial work",
+      title: "Pharmaceutical business development and market research roles compared",
+      alt: "A six-row role comparison covers business development, market research, competitive intelligence, portfolio and brand analysis, partnerships and commercial excellence.",
+      caption: "Job titles vary by employer; compare the actual responsibilities in current notices.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "matrix:curated", type: "matrix", heading: "Work and evidence of skill", kind: "table",
+        columns: roleColumns, rows: roleRows, tables: [{ columns: roleColumns, rows: roleRows }], sourceTables: [], sourceSectionTitle: ""
+      }] }
+    });
+    replaceVisual("proof", {
+      heading: "Course fees inside an example ₹3 lakh budget",
+      title: "A course-fee rule of thumb for a ₹3 lakh education budget",
+      alt: "An illustrative ₹3 lakh education budget: ₹30,000 is one tenth, ₹60,000 is one fifth and ₹2.7 lakh remains after a ₹30,000 course fee.",
+      caption: "This is an example, not a course price. Treat spending above one fifth as a prompt to demand course-specific evidence.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "proof:curated", type: "proof", heading: "Keep course costs in context", kind: "figures", sourceSectionTitle: "",
+        figures: [
+          { value: "₹3 lakh", label: "Illustrative education budget", source: "Example budget stated in the article; not a quoted fee." },
+          { value: "₹30,000", label: "One-tenth course-fee target", source: "A suggested planning target in the article, not a required fee cap." },
+          { value: "₹60,000", label: "One-fifth caution point", source: "Spending above this share calls for course-specific evidence before paying." },
+          { value: "₹2.7 lakh", label: "Remaining after the target fee", source: "Arithmetic remainder for tools, practice and a reserve in this example." }
+        ]
+      }] }
+    });
+    replaceVisual("checklist", {
+      heading: "Five work samples that show how you think",
+      title: "A pharma market-analysis portfolio built from public evidence",
+      alt: "Five public-data work samples: opportunity assessment, competitor map, market-size model, partner shortlist and a plain-language compliance note.",
+      caption: "Use public information, cite sources and state assumptions; do not use confidential or non-public data.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "checklist:curated", type: "checklist", heading: "Build evidence without proprietary data", kind: "items", sourceSectionTitle: "",
+        sourceSectionId: "proof",
+        items: [
+          { heading: "Opportunity assessment", text: "Assess a public molecule or product for a defined market." },
+          { heading: "Competitor map", text: "Compare five products using public information." },
+          { heading: "Market-size model", text: "Show your sources, assumptions and limits." },
+          { heading: "Partner shortlist", text: "Set criteria and shortlist partners for a sample product." },
+          { heading: "Compliance note", text: "Summarise promotion rules in plain language." }
+        ]
+      }] }
+    });
+  }
   if (route === "/blog/career-options/career-options-for-deaf-and-hard-of-hearing-students-india/") {
     const replaceVisual = (type, fields) => {
       const visual = manifest.find((item) => item.type === type);
