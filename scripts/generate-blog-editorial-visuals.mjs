@@ -478,6 +478,7 @@ const heroTitleOverridesByRoute = new Map([
 // article's explanatory visuals are regenerated so the raster art is not
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
+  '/blog/career-options/career-options-for-deaf-and-hard-of-hearing-students-india/',
   '/blog/career-options/is-pilot-a-good-career-in-india/',
   '/blog/career-options/careers-for-people-who-dont-like-desk-jobs-india/',
   '/blog/skills/best-skills-for-engineers-who-dont-want-to-code/',
@@ -2839,6 +2840,80 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
     for (const value of Object.values(node)) if (value && typeof value === 'object') applyFinalNeedHeadingOverrides(value);
   };
   for (const visual of manifest) applyFinalNeedHeadingOverrides(visual.content);
+  if (route === "/blog/career-options/career-options-for-deaf-and-hard-of-hearing-students-india/") {
+    const replaceVisual = (type, fields) => {
+      const visual = manifest.find((item) => item.type === type);
+      if (visual) Object.assign(visual, fields);
+    };
+    replaceVisual("hero", {
+      heading: "Career options with communication access",
+      title: "Career routes for deaf and hard-of-hearing students",
+      alt: "A deaf student communicates with a classmate beside a captioned laptop in an Indian college setting.",
+      caption: "Choose for the work you want to do, and ask whether the course and workplace can provide communication access.",
+      content: undefined
+    });
+    const supportColumns = ["Setting", "Useful request", "What it helps you do"];
+    const supportRows = [
+      ["Lectures and classes", "Interpreter or live captions; slides and notes in advance.", "Follow lessons, review terminology and connect classwork to exams."],
+      ["Group work", "One speaker at a time, shared chat or written summary, and a note-taker.", "Take part when several people are discussing ideas."],
+      ["Exams", "Written instructions, extra time where allowed and an alternative for listening tasks.", "Show subject knowledge without an avoidable communication barrier."],
+      ["Internships and first jobs", "Written task briefs, captions on calls, chat for quick questions and a named contact.", "Clarify work, ask questions and keep a record of decisions."]
+    ];
+    replaceVisual("summary", {
+      heading: "Plan around access and the actual work",
+      title: "Four planning steps for deaf and hard-of-hearing students",
+      alt: "A four-step guide to choosing a career route: map communication needs, check each setting, request access early and test the work.",
+      caption: "Communication preferences differ; use these steps as prompts for a personal plan.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        type: "summary", heading: "Start with your own communication needs", kind: "items", sourceSectionTitle: "",
+        items: [
+          { heading: "Name your needs", text: "Note how you prefer to communicate in class, group work and interviews." },
+          { heading: "Check the setting", text: "Look at course requirements, exam rules and the actual tasks in the job." },
+          { heading: "Ask early", text: "Put access requests in writing and confirm what the institution can arrange." },
+          { heading: "Test the work", text: "Complete a small project or lesson before committing to a long route." }
+        ]
+      }] }
+    });
+    replaceVisual("matrix", {
+      heading: "Access changes with the setting",
+      title: "Communication access requests for study and early work",
+      alt: "A four-row table matches classes, group work, exams and first jobs with practical communication requests and their purpose.",
+      caption: "These are starting points from the article; agree the right arrangement for your needs and the specific setting.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "matrix:curated", type: "matrix", heading: "Setting, request and purpose", kind: "table",
+        columns: supportColumns, rows: supportRows, tables: [{ columns: supportColumns, rows: supportRows }], sourceTables: [], sourceSectionTitle: ""
+      }] }
+    });
+    replaceVisual("proof", {
+      heading: "Education and job reservations are different",
+      title: "Separate education and public-job reservation provisions",
+      alt: "The RPwD Act sets a 5 percent minimum for seats in government and government-aided higher education, and a separate 4 percent minimum for government vacancies, with a 1 percent deaf and hard-of-hearing category.",
+      caption: "These are statutory minima, not admission or appointment guarantees; check certification, identified posts and current notices.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "proof:curated", type: "proof", heading: "Two separate provisions in the RPwD Act", kind: "figures", sourceSectionTitle: "",
+        figures: [
+          { value: "5%", label: "Higher-education seats", source: "Section 32: at least five percent in government institutions of higher education and other higher-education institutions receiving government aid." },
+          { value: "4%", label: "Government vacancies", source: "Section 34: a minimum share of vacancies in government establishments for persons with benchmark disabilities." },
+          { value: "1%", label: "Deaf and hard-of-hearing category", source: "Section 34 includes a one-percent category for deaf and hard-of-hearing persons within the vacancy reservation." }
+        ]
+      }] }
+    });
+    replaceVisual("checklist", {
+      heading: "Before choosing a course or career route",
+      title: "Four checks for an accessible course and career route",
+      alt: "Check who a course is for, current eligibility, communication access and whether the resulting work fits your skills and preferences.",
+      caption: "Verify course eligibility and accommodations with the institution before paying or applying.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "checklist:curated", type: "checklist", heading: "Check the route before committing", kind: "items", sourceSectionTitle: "",
+        items: [
+          { heading: "Who can apply?", text: "Confirm the course's stated audience and entry requirements with its current admission notice." },
+          { heading: "Is the qualification recognised?", text: "Check the approving body and the registration needed for the work you want." },
+          { heading: "What access is available?", text: "Ask in writing about captions, interpretation, notes or written instructions." },
+          { heading: "Does the work fit?", text: "Try a small task and check real duties, entry routes and workplace communication." }
+        ]
+      }] }
+    });
+  }
   if (route === "/blog/study-abroad/uk-vs-australia-for-masters-india/") {
     const replaceVisual = (type, fields) => {
       const visual = manifest.find((item) => item.type === type);
