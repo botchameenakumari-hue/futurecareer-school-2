@@ -1252,7 +1252,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   const hasExistingCover = hasEditorialCover || preserveBofuHero;
   const placedVisuals = visuals.filter((visual) => visual !== hero);
   const pagePhraseState = new Set();
-  if (hero?.content) {
+  if (hero?.content && !hero.artOnly) {
     const heroBlocks = hero.content.kind === 'bundle' ? hero.content.blocks || [] : [hero.content];
     const heroCopy = heroBlocks.flatMap((block) => [
       block.answer,

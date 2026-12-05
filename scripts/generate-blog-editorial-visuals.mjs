@@ -478,6 +478,7 @@ const heroTitleOverridesByRoute = new Map([
 // article's explanatory visuals are regenerated so the raster art is not
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
+  '/blog/career-guidance/first-job-vs-higher-studies-india/',
   '/blog/career-options/plant-and-agricultural-biotechnology-careers/',
   '/blog/career-options/physical-education-career-options/',
   '/blog/career-options/philosophy-career-options-india/',
