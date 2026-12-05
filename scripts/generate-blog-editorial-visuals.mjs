@@ -478,6 +478,7 @@ const heroTitleOverridesByRoute = new Map([
 // article's explanatory visuals are regenerated so the raster art is not
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
+  '/blog/career-options/philosophy-career-options-india/',
   '/blog/career-options/career-options-for-deaf-and-hard-of-hearing-students-india/',
   '/blog/career-options/pharma-business-development-and-market-research-careers-india/',
   '/blog/career-options/is-pilot-a-good-career-in-india/',
@@ -2917,6 +2918,85 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
           { heading: "Market-size model", text: "Show your sources, assumptions and limits." },
           { heading: "Partner shortlist", text: "Set criteria and shortlist partners for a sample product." },
           { heading: "Compliance note", text: "Summarise promotion rules in plain language." }
+        ]
+      }] }
+    });
+  }
+  if (route === "/blog/career-options/philosophy-career-options-india/") {
+    const replaceVisual = (type, fields) => {
+      const visual = manifest.find((item) => item.type === type);
+      if (visual) Object.assign(visual, fields);
+      else manifest.push({ type, file: `${slug}-${type}.webp`, mobile: `${slug}-${type}-mobile.webp`, ...fields });
+    };
+    replaceVisual("hero", {
+      heading: "Where reasoning can take you",
+      title: "Philosophy skills across law, policy and writing",
+      alt: "An annotated philosophy book opens toward a legal brief, a public policy map and a marked-up manuscript on a university library desk.",
+      caption: "The degree teaches a way to examine difficult questions; a paired skill and finished work show employers how you use it.",
+      content: undefined
+    });
+    replaceVisual("summary", {
+      heading: "Four checks before choosing this path",
+      title: "Four practical checks for a philosophy career decision",
+      alt: "A four-part decision screen checks personal fit, time and money, current job notices and which work still needs human judgment alongside AI.",
+      caption: "Use these checks before committing to a long or expensive route.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        type: "summary", heading: "Test the route against your real life", kind: "items", sourceSectionTitle: "Four questions for this career", sourceSectionId: "checkpoint",
+        items: [
+          { heading: "Fit", text: "Read a difficult essay and write a one-page reply; see whether you want to do it again." },
+          { heading: "Time and money", text: "Count the years and living costs before a master's or doctorate." },
+          { heading: "Hiring", text: "Review ten live notices and note the skills employers ask for." },
+          { heading: "AI exposure", text: "Separate routine summaries from question framing, ethical judgment and persuasive writing." }
+        ]
+      }] }
+    });
+    const routeColumns = ["Route", "Who pays", "Proof to build"];
+    const routeRows = [
+      ["Writing, research and ethics advice", "Firms, startups, institutes", "A decision or policy brief."],
+      ["Policy and public-interest research", "Think tanks, NGOs, funders", "An evidence-backed research note."],
+      ["Law", "Law firms, courts", "A law qualification and moot or clinic work."],
+      ["Consulting and product", "Consultancies, product teams", "A solved case with domain or data skill."],
+      ["Teaching and academia", "Colleges, universities", "A relevant master's, NET and research writing."],
+      ["Civil services", "Government", "Exam preparation plus a parallel skill route."],
+      ["Content and editing", "Publishers, media, platforms", "A focused edited-work portfolio."],
+      ["General entry roles", "Employers across sectors", "Reliability plus a second skill within six months."]
+    ];
+    replaceVisual("matrix", {
+      heading: "Eight routes and the proof each needs",
+      title: "Eight philosophy career routes, buyers and work samples",
+      alt: "An eight-row comparison matches philosophy career routes with likely employers and the work or qualifications that provide evidence of skill.",
+      caption: "The listed buyers are examples; confirm current requirements in live vacancies and official notices.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "matrix:philosophy-routes", type: "matrix", heading: "Route, buyer and useful proof", kind: "table", sourceSectionTitle: "Eight routes, buyers and proof", sourceSectionId: "routes",
+        columns: routeColumns, rows: routeRows, tables: [{ columns: routeColumns, rows: routeRows }], sourceTables: []
+      }] }
+    });
+    replaceVisual("proof", {
+      heading: "The article's ₹8 lakh budget example",
+      title: "Course spending inside an illustrative ₹8 lakh education budget",
+      alt: "The article's example uses ₹8 lakh total: ₹80,000 is one tenth, ₹1.6 lakh is one fifth, and ₹7.2 lakh remains after an ₹80,000 course fee.",
+      caption: "This is the article's planning rule of thumb, not a market price or universal fee cap.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "proof:philosophy-budget", type: "proof", heading: "A fee check, not a quoted course price", kind: "figures", sourceSectionTitle: "An illustrative course budget check", sourceSectionId: "money",
+        figures: [
+          { value: "₹8 lakh", label: "Example education budget", source: "Illustration given in the article; not a quoted fee." },
+          { value: "₹80,000", label: "One-tenth course target", source: "The article's suggested planning share, not a mandatory cap." },
+          { value: "₹1.6 lakh", label: "One-fifth caution point", source: "Ask for course-specific evidence before spending above this share." },
+          { value: "₹7.2 lakh", label: "Left after an ₹80,000 fee", source: "Arithmetic remainder in the article's example budget." }
+        ]
+      }] }
+    });
+    replaceVisual("checklist", {
+      heading: "Three proofs before you commit",
+      title: "Three practical proofs for a philosophy career path",
+      alt: "Three checks: write and test a clear argument, apply it to a work decision, and secure one paid assignment or written reference.",
+      caption: "Remove names and confidential details before sharing a work sample.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "checklist:philosophy-proofs", type: "checklist", heading: "Show thinking, application and demand", kind: "items", sourceSectionTitle: "Three proofs before you commit", sourceSectionId: "gate3",
+        items: [
+          { heading: "Clear thinking", text: "Write a two-page argument on a real decision and ask two people to challenge it." },
+          { heading: "Applied thinking", text: "Use the same method on a policy choice or product trade-off." },
+          { heading: "Buyer evidence", text: "Complete one paid writing, research or analysis task, or earn a written reference." }
         ]
       }] }
     });
