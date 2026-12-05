@@ -478,6 +478,7 @@ const heroTitleOverridesByRoute = new Map([
 // article's explanatory visuals are regenerated so the raster art is not
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
+  '/blog/career-options/physical-education-career-options/',
   '/blog/career-options/philosophy-career-options-india/',
   '/blog/career-options/career-options-for-deaf-and-hard-of-hearing-students-india/',
   '/blog/career-options/pharma-business-development-and-market-research-careers-india/',
@@ -2918,6 +2919,84 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
           { heading: "Market-size model", text: "Show your sources, assumptions and limits." },
           { heading: "Partner shortlist", text: "Set criteria and shortlist partners for a sample product." },
           { heading: "Compliance note", text: "Summarise promotion rules in plain language." }
+        ]
+      }] }
+    });
+  }
+  if (route === "/blog/career-options/physical-education-career-options/") {
+    const replaceVisual = (type, fields) => {
+      const visual = manifest.find((item) => item.type === type);
+      if (visual) Object.assign(visual, fields);
+      else manifest.push({ type, file: `${slug}-${type}.webp`, mobile: `${slug}-${type}-mobile.webp`, ...fields });
+    };
+    replaceVisual("hero", {
+      heading: "Teaching movement, on and off the field",
+      title: "Physical education careers on and off the field",
+      alt: "An illustrated coach demonstrates a safe landing beside a student on a school sports ground, with other students waiting near the court.",
+      caption: "Physical education can lead to teaching, coaching, wellness programmes, academies and sports analysis.",
+      content: undefined
+    });
+    replaceVisual("summary", {
+      heading: "Four questions before you choose",
+      title: "Four checks for a physical education career decision",
+      alt: "A four-part decision screen checks daily fit, family and relocation constraints, real local vacancies, and the human work that remains in coaching.",
+      caption: "Answer these with local evidence before committing to a course or exam route.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        type: "summary", heading: "Fit, life, hiring and human work", kind: "items", sourceSectionTitle: "The four questions, then your skill stack", sourceSectionId: "checkpoint",
+        items: [
+          { heading: "Daily fit", text: "Check your comfort with outdoor sessions, early or late hours and supervising children." },
+          { heading: "Your situation", text: "Count the family runway, possible relocation and any unpaid exam attempts." },
+          { heading: "Local demand", text: "Read three current ads or notices and note each post's exact requirements." },
+          { heading: "Human work", text: "Prioritise safe instruction, feedback and motivation; treat generic plans as replaceable." }
+        ]
+      }] }
+    });
+    const routeColumns = ["Career route", "What the route involves", "Evidence to show"];
+    const routeRows = [
+      ["Online or hybrid coaching", "Coach one sport or fitness niche for clients or families.", "A clear sample session and honest client progress."],
+      ["Academy or fitness studio", "Run safe group batches with a repeat schedule.", "Monthly skill checks, attendance and returning clients."],
+      ["Wellness, school services or events", "Sell a repeatable programme to an institution.", "A short proposal, reference and outcome report."],
+      ["Sports analytics or video review", "Review movement or match patterns for a team.", "A brief analysis with one practical recommendation."],
+      ["School PE teacher", "Teach and supervise within the post's stated rules.", "B.P.Ed where required, lesson plans and skill records."],
+      ["College teaching or sports officer", "Follow the degree, NET and hiring route named in notices.", "Research or teaching work; eligibility alone is not appointment."]
+    ];
+    replaceVisual("matrix", {
+      heading: "Six routes, work and proof",
+      title: "Six physical education careers and the evidence each needs",
+      alt: "A six-row comparison covers online coaching, academies, institutional programmes, sports analytics, school teaching and college roles, with practical proof for each.",
+      caption: "Pay and eligibility vary by employer; check current notices and treat work samples as evidence, not a job guarantee.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "matrix:physical-education-routes", type: "matrix", heading: "Route, actual work and useful proof", kind: "table", sourceSectionTitle: "Six routes, work and proof", sourceSectionId: "options",
+        columns: routeColumns, rows: routeRows, tables: [{ columns: routeColumns, rows: routeRows }], sourceTables: []
+      }] }
+    });
+    manifest.splice(0, manifest.length, ...manifest.filter((item) => item.type !== "proof"));
+    replaceVisual("chain", {
+      heading: "A teaching post has two gates",
+      title: "Two stages between physical education study and a teaching post",
+      alt: "A three-step path shows the course qualification, a separate recruitment round and final appointment; completing the qualification does not guarantee the job.",
+      caption: "The qualification and recruitment notice are separate decisions; read the exact rules for each post.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "chain:physical-education-hiring", type: "chain", heading: "Qualification first, hiring after", kind: "steps", sourceSectionTitle: "Two gates to a teaching post", sourceSectionId: "two-stage",
+        steps: [
+          { title: "Meet the course gate", body: "Complete the qualification named for the teaching route; a B.P.Ed is commonly required for PE posts." },
+          { title: "Enter a separate recruitment", body: "The board or state sets its own test, sports criteria and vacancy notice." },
+          { title: "Wait for appointment", body: "A degree does not secure a post; keep a parallel coaching or data skill active." }
+        ]
+      }] }
+    });
+    replaceVisual("checklist", {
+      heading: "Check the college before you pay",
+      title: "Four checks before paying for a B.P.Ed course",
+      alt: "A four-point B.P.Ed check: confirm NCTE recognition, read current eligibility, count the full course cost and ask for placement numbers against the full batch size.",
+      caption: "The article's 10% target and 20% caution are planning rules of thumb, not official fee limits.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "checklist:physical-education-course", type: "checklist", heading: "Check the course, cost and outcome", kind: "items", sourceSectionTitle: "Four checks before enrolment", sourceSectionId: "money",
+        items: [
+          { heading: "Recognition", text: "Confirm the college and programme against NCTE information before paying." },
+          { heading: "Current rules", text: "Read the current prospectus for eligibility, duration and entrance requirements." },
+          { heading: "Complete cost", text: "Include uniform, equipment and practical materials, not only tuition." },
+          { heading: "Placement evidence", text: "Ask how many graduates were placed out of the whole batch and where they work." }
         ]
       }] }
     });
