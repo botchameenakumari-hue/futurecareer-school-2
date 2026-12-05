@@ -478,6 +478,7 @@ const heroTitleOverridesByRoute = new Map([
 // article's explanatory visuals are regenerated so the raster art is not
 // replaced by a generated text panel.
 const customHeroArtworkRoutes = new Set([
+  '/blog/career-options/plant-and-agricultural-biotechnology-careers/',
   '/blog/career-options/physical-education-career-options/',
   '/blog/career-options/philosophy-career-options-india/',
   '/blog/career-options/career-options-for-deaf-and-hard-of-hearing-students-india/',
@@ -2919,6 +2920,98 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
           { heading: "Market-size model", text: "Show your sources, assumptions and limits." },
           { heading: "Partner shortlist", text: "Set criteria and shortlist partners for a sample product." },
           { heading: "Compliance note", text: "Summarise promotion rules in plain language." }
+        ]
+      }] }
+    });
+  }
+  if (route === "/blog/career-options/plant-and-agricultural-biotechnology-careers/") {
+    const replaceVisual = (type, fields) => {
+      const visual = manifest.find((item) => item.type === type);
+      if (visual) Object.assign(visual, fields);
+      else manifest.push({ type, file: `${slug}-${type}.webp`, mobile: `${slug}-${type}-mobile.webp`, ...fields });
+    };
+    replaceVisual("hero", {
+      heading: "From tissue culture to field trials",
+      title: "Plant biotechnology from culture vessel to crop field",
+      alt: "Layered botanical print illustration linking a plant tissue-culture vessel, crop roots, field rows and seed heads.",
+      caption: "Plant biotechnology moves from controlled propagation and crop research into agricultural production.",
+      content: undefined
+    });
+    replaceVisual("summary", {
+      heading: "Plant focus, wider agricultural field",
+      title: "How plant biotechnology differs from agricultural biotechnology",
+      alt: "A two-part comparison shows plant biotechnology as a crop-focused specialisation within the wider field of agricultural biotechnology.",
+      caption: "The terms overlap, but agricultural biotechnology also reaches beyond plant research.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        type: "summary", heading: "A specialisation inside a wider field", kind: "items", sourceSectionTitle: "Plant biotechnology vs agricultural biotechnology: what's actually different", sourceSectionId: "difference",
+        items: [
+          { heading: "Plant biotechnology", text: "Applies tissue culture, molecular breeding and genome tools to crops and other plants." },
+          { heading: "Agricultural biotechnology", text: "Also covers bio-inputs, animal biotechnology, farm systems, biosafety and policy." },
+          { heading: "Where they overlap", text: "Crop genetics, seed research and plant-health products sit in both fields." }
+        ]
+      }] }
+    });
+    const routeColumns = ["Route", "Day-to-day work", "Useful first proof"];
+    const routeRows = [
+      ["Seed and agritech", "Support breeding, seed testing or crop-trait research.", "A documented crop or lab project."],
+      ["Plant research lab", "Run tissue culture, molecular assays or trait validation.", "A reproducible protocol and results."],
+      ["Bio-input production", "Make and test microbial fertilisers or biopesticides.", "A quality-control or fermentation record."],
+      ["ICAR or SAU research", "Build specialist expertise through research training.", "A relevant MSc, project or fellowship."],
+      ["Public research service", "Compete for teaching or scientist-cadre posts.", "Meet the exact exam and vacancy rules."],
+      ["Agribusiness or policy", "Work in product, regulatory or agricultural analysis.", "A sourced market or policy brief."]
+    ];
+    replaceVisual("matrix", {
+      heading: "Six routes, different evidence",
+      title: "Six plant and agricultural biotechnology career routes",
+      alt: "A six-row comparison links biotechnology career routes to their everyday work and a practical first piece of evidence.",
+      caption: "Use the work and proof columns to test fit; hiring rules and pay vary by employer.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "matrix:plant-biotechnology-routes", type: "matrix", heading: "Route, work and first proof", kind: "table", sourceSectionTitle: "Six routes, work and proof", sourceSectionId: "chart",
+        columns: routeColumns, rows: routeRows, tables: [{ columns: routeColumns, rows: routeRows }], sourceTables: []
+      }] }
+    });
+    replaceVisual("proof", {
+      heading: "The edit changes the oversight route",
+      title: "Genome-editing oversight depends on the edit and DNA evidence",
+      alt: "A regulatory explainer distinguishes SDN-1 and SDN-2 plants with no exogenous DNA from SDN-3 edits and shows the role of biosafety review.",
+      caption: "The exemption is conditional; verify the current DBT guidance before planning research or field work.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "proof:genome-editing-oversight", type: "proof", heading: "Check the edit category and DNA status", kind: "figures", sourceSectionTitle: "Genome editing: category, evidence and oversight", sourceSectionId: "genome-editing",
+        figures: [
+          { value: "SDN-1 / SDN-2", label: "Exemption depends on no exogenous DNA", source: "DBT 2022 guidelines and SOPs; the exemption applies only when the edited plant is demonstrated free of exogenous introduced DNA." },
+          { value: "IBSC → RCGM", label: "Contained research has biosafety oversight", source: "DBT SOPs require IBSC authorisation for contained research and information to RCGM; further handling follows the prescribed review." },
+          { value: "SDN-3", label: "Existing 1989 rules apply", source: "DBT SOPs state that edits outside SDN-1/SDN-2 or plants not free of exogenous introduced DNA remain under existing rules and applicable guidelines." }
+        ]
+      }] }
+    });
+    replaceVisual("chain", {
+      heading: "Test the route before committing",
+      title: "A five-step way to test a biotechnology career route",
+      alt: "A five-step decision path moves from choosing a work setting to checking entry rules and testing the route with a small project.",
+      caption: "A short evidence check can expose a poor fit before a costly course or long exam cycle.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "chain:plant-biotechnology-decision", type: "chain", heading: "From interest to a tested choice", kind: "steps", sourceSectionTitle: "A five-step route test", sourceSectionId: "sprint",
+        steps: [
+          { title: "Choose the work setting", body: "Pick lab, field, production, teaching or policy as your likely day-to-day." },
+          { title: "Shortlist two routes", body: "Compare actual entry requirements and local opportunities." },
+          { title: "Check the evidence", body: "Read current course, exam and employer notices for each route." },
+          { title: "Try one small task", body: "Complete a crop-data, lab-method or policy brief relevant to the work." },
+          { title: "Ask for informed feedback", body: "Show the work to a relevant researcher or practitioner and revise your plan." }
+        ]
+      }] }
+    });
+    replaceVisual("checklist", {
+      heading: "Before paying for a course",
+      title: "Four checks before choosing a plant biotechnology course",
+      alt: "A four-point course check covers lab access, project supervision, full costs and evidence of relevant graduate outcomes.",
+      caption: "Ask for specific records and compare them with the work you want to do.",
+      content: { kind: "bundle", sourceNeedCount: 1, blocks: [{
+        needId: "checklist:plant-biotechnology-course", type: "checklist", heading: "Inspect the training, not the brochure", kind: "items", sourceSectionTitle: "Check training quality before choosing a course", sourceSectionId: "checkpoint",
+        items: [
+          { heading: "Lab access", text: "Ask which methods students perform themselves and how often." },
+          { heading: "Project supervision", text: "Review recent project topics, supervisors and completed work." },
+          { heading: "Total cost", text: "Count tuition, housing, equipment, travel and unpaid training time." },
+          { heading: "Graduate evidence", text: "Request batch size and role-specific outcomes, then check a sample independently." }
         ]
       }] }
     });
