@@ -1313,6 +1313,9 @@ function replaceBlogVisuals(html, publicDir, category, pageSlug) {
 }
 
 function replaceRouteVisuals(html, publicDir, route) {
+  const isNoindexRedirect = /<meta\b(?=[^>]*\bname=["\']robots["\'])(?=[^>]*\bcontent=["\'][^"\']*noindex)[^>]*>/i.test(html)
+    && /<meta\b(?=[^>]*\bhttp-equiv=["\']refresh["\'])[^>]*>/i.test(html);
+  if (isNoindexRedirect) return html;
   const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
   const pageTitle = plainText(h1 || 'this career guide');
   const hasReviewedArtworkSet = /<figure\b(?=[^>]*\bclass="[^"]*\b(?:resource-visual-hero|resources-hub-hero-visual)\b[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(html);
