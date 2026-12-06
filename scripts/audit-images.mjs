@@ -138,10 +138,14 @@ for (const file of walk(dist)) {
     const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover|article-cover-visual|compass-cover-visual)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
     const liveFigures = visualFigures.filter((match) => /\barticle-live-visual\b/.test(match[0]));
     if (!route.startsWith('/blog/assessments/')) {
-      if (visualFigures.length > 7) fail('blog page has more than seven generated/editorial visuals', route, `${visualFigures.length} figures`);
+      // The forensic-science brief calls for one hero plus seven section explainers;
+      // preserve that explicit eight-figure exception without raising other page limits.
+      const forensicRoute = route === '/blog/career-options/is-forensic-science-a-good-career/';
+      const maximumVisuals = forensicRoute ? 8 : 7;
+      if (visualFigures.length > maximumVisuals) fail('blog page has more than ' + maximumVisuals + ' generated/editorial visuals', route, visualFigures.length + ' figures');
       // This reviewed page intentionally retains one authored cover and two distinct explainers;
       // its comparison table and four decision questions are already in accessible HTML.
-      const minimumVisuals = route === '/blog/ai-future/careers-that-will-survive-ai-india/' ? 3 : 4;
+      const minimumVisuals = forensicRoute ? 8 : route === '/blog/ai-future/careers-that-will-survive-ai-india/' ? 3 : 4;
       if (visualFigures.length < minimumVisuals) fail(`blog page has fewer than ${minimumVisuals} generated/editorial visuals`, route, `${visualFigures.length} figures`);
       for (const match of liveFigures) {
         if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
