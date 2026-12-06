@@ -12,10 +12,57 @@ const base = '/services/career-counselling-and-career-guidance/';
 const { slug: slugProp, eager = true } = Astro.props;
 const pathname = Astro.url.pathname;
 const slug = slugProp ?? (pathname.startsWith(base) ? pathname.slice(base.length).replace(/\/$/, '') : '');
+const assessmentSlug = pathname.startsWith('/services/assessments/')
+  ? pathname.slice('/services/assessments/'.length).split('/').filter(Boolean).at(-1) ?? ''
+  : '';
+const assessmentHeroBySlug: Record<string, string> = {
+  // School-stage choices: keep the student and parent context visible.
+  'aptitude-test-for-career-after-10th': 'hero-school-students-parents',
+  'career-aptitude-test-after-10th': 'hero-school-students-parents',
+  'career-aptitude-test-for-class-10': 'hero-school-students-parents',
+  'career-aptitude-test-for-class-9': 'hero-school-students-parents',
+  'career-aptitude-test-for-teens': 'hero-school-students-parents',
+  'career-choosing-test-after-10th': 'hero-school-students-parents',
+  'career-counselling-test-after-10th': 'hero-school-students-parents',
+  'career-counselling-test-for-10th-std-students': 'hero-school-students-parents',
+  'career-guidance-test-after-10th': 'hero-school-students-parents',
+  'class-10-and-below': 'hero-school-students-parents',
+  'confused-about-career-after-10th-test': 'hero-school-students-parents',
+  'stream-selector-test-after-10th': 'hero-stream-specific',
+  // Stream selection: show the actual study areas being compared.
+  'stream-selection-test': 'hero-stream-specific',
+  'stream-selector-test-after-12th': 'hero-stream-specific',
+  // Class 11–12 direction and aptitude tests.
+  'aptitude-test-for-career-after-12th': 'hero-class-11-12',
+  'career-aptitude-test-after-12th': 'hero-class-11-12',
+  'class-11-to-12': 'hero-class-11-12',
+  // College-to-work and early-career readiness.
+  'business-skills-quiz-for-college-students': 'hero-graduates-college',
+  'career-aptitude-test-for-college-students': 'hero-graduates-college',
+  'career-test-after-graduation': 'hero-graduates-college',
+  'computer-skills-self-assessment-test': 'hero-graduates-college',
+  'employability-skills-assessment-test': 'hero-graduates-college',
+  'graduates-and-early-professionals': 'hero-graduates-college',
+  'internship-readiness-self-assessment': 'hero-graduates-college',
+  'placement-aptitude-test': 'hero-graduates-college',
+  'skill-portfolio-tracker': 'hero-graduates-college',
+  // Working life, career change, and professional skill checks.
+  'burnout-self-assessment': 'hero-working-professionals',
+  'career-aptitude-test-for-adults': 'hero-working-professionals',
+  'career-change-test': 'hero-working-professionals',
+  'career-readiness-self-assessment': 'hero-working-professionals',
+  'interview-readiness-self-assessment': 'hero-working-professionals',
+  'job-fit-self-assessment': 'hero-working-professionals',
+  'leadership-skills-self-assessment': 'hero-working-professionals',
+  'promotion-readiness-assessment': 'hero-working-professionals',
+  'professional-skill-assessment': 'hero-working-professionals',
+  'skill-gap-assessment': 'hero-working-professionals',
+  'working-professionals-and-career-changers': 'hero-working-professionals',
+};
 const id = pathname === '/services/' || pathname === '/services'
   ? 'hero-hub'
   : pathname.startsWith('/services/assessments/')
-    ? 'hero-assessment'
+    ? assessmentHeroBySlug[assessmentSlug] ?? 'hero-assessment'
     : BOFU_PAGE_IMAGES[slug];
 const exists = id ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) : false;
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
