@@ -69,10 +69,12 @@
   }
 
   var quizInView = false;
+  var visualInView = false;
+  var visibleVisuals = new Set();
   function updateSticky() {
     if (!stickyEl) return;
     var scrolled = (window.scrollY || window.pageYOffset) > 520;
-    var show = scrolled && !quizInView && !dismissed && !hasResult();
+    var show = scrolled && !quizInView && !visualInView && !dismissed && !hasResult();
     stickyEl.classList.toggle('is-visible', show);
   }
 
@@ -84,6 +86,18 @@
         quizInView = entries[0].isIntersecting;
         updateSticky();
       }, { threshold: 0.15 }).observe(quiz);
+    }
+    var pageVisuals = document.querySelectorAll('.assessment-page-visual');
+    if (pageVisuals.length && 'IntersectionObserver' in window) {
+      var visualObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) visibleVisuals.add(entry.target);
+          else visibleVisuals.delete(entry.target);
+        });
+        visualInView = visibleVisuals.size > 0;
+        updateSticky();
+      }, { threshold: 0.02, rootMargin: '-52px 0px -80px 0px' });
+      pageVisuals.forEach(function (visual) { visualObserver.observe(visual); });
     }
     window.addEventListener('scroll', updateSticky, { passive: true });
     updateSticky();
