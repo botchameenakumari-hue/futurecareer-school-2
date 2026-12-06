@@ -49,6 +49,10 @@ function imageSize(src) {
 }
 
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
+const normalizeVisibleText = (value) => String(value || '')
+  .replace(/<[^>]*>/g, ' ')
+  .replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
+  .toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const rules = new Map();
 const fail = (rule, route, msg) => {
   if (!rules.has(rule)) rules.set(rule, []);
@@ -69,6 +73,7 @@ for (const file of walk(dist)) {
   if (html.startsWith('<!doctype html><title>Redirecting')) continue;
   pages += 1;
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  const sourceSectionHeadings = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((match) => normalizeVisibleText(match[1]));
   if (isInScopeBlog) {
     const heroFigures = [...body.matchAll(/<figure\b[^>]*\barticle-visual--hero\b[^>]*>[\s\S]*?<\/figure>/gi)].map((match) => match[0]);
     for (const figure of heroFigures) {
@@ -150,7 +155,8 @@ for (const file of walk(dist)) {
       for (const match of liveFigures) {
         if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
         const liveHeading = (match[0].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1]?.replace(/<[^>]*>/g, '').trim() || '';
-        if (/\b(?:too|because|although|unless|whether|than|but|and|or|with|for|from|into|to|of|in|on|by|at|as|which|that|who|what|how)$/i.test(liveHeading)) fail('live infographic heading is cut off', route, liveHeading);
+        const isVerbatimSectionHeading = sourceSectionHeadings.includes(normalizeVisibleText(liveHeading));
+        if (!isVerbatimSectionHeading && /\b(?:too|because|although|unless|whether|than|but|and|or|with|for|from|into|to|of|in|on|by|at|as|which|that|who|what|how)$/i.test(liveHeading)) fail('live infographic heading is cut off', route, liveHeading);
         if (!/\baria-label="[^"\s][^"]*"/.test(match[0])) fail('live infographic accessible label missing', route, '');
         const liveCaption = (match[0].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1] || '';
         if (/^(?:key ideas from the article|compare the options side by side|figures and their source notes|questions to use before deciding|questions to consider before choosing|evidence from the article|steps in the order they happen|context from the article|additional article context|a concise article summary|a side by side options comparison|evidence with its source context|a practical set of decision questions|the next steps in order|further evidence from the article)\.?$/i.test(liveCaption.replace(/<[^>]*>/g, '').trim())) fail('generic live infographic caption', route, liveCaption);

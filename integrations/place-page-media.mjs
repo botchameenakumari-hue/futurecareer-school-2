@@ -251,9 +251,7 @@ function escapeHtml(value) {
 
 function cleanVisualText(value) {
   return String(value ?? '')
-    .replace(/\bBBA career options: what the degree actually leads to\b/gi, 'Explore careers after a BBA')
-    .replace(/\bthe\s+entry\s+routes?\s+you\s+start\b/gi, 'ways to qualify')
-    .replace(/\bentry\s+routes?\b/gi, (match) => /^[A-Z]/.test(match) ? 'Qualification path' : 'qualification path');
+    .replace(/\bBBA career options: what the degree actually leads to\b/gi, 'Explore careers after a BBA');
 }
 
 function escapeVisualText(value) {
@@ -385,7 +383,7 @@ function headingTargets(html) {
     start: match.index,
     end: match.index + match[0].length,
     id: (match[0].match(/\bid="([^"]+)"/i) || [])[1] || '',
-    text: plainText(match[1]).toLowerCase(),
+    text: plainText(match[1]).trim(),
   }));
 }
 
@@ -397,6 +395,10 @@ function insertAfterHeading(html, visual, keywords, used) {
     ...[...visual.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)].map((match) => match[1]),
     ...[...visual.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)].map((match) => match[1]),
   ].map(normalize).filter((label) => label && !/^(?:key ideas from this article|section details|explore \d+ sections|open .* details)$/.test(label));
+  const contentWords = new Set(
+    (normalize(plainText(visual)).split(' '))
+      .filter((word) => word.length > 2 && !stopWords.has(word)),
+  );
   const sourceSections = (visual.match(/\bdata-source-sections="([^"]*)"/i)?.[1] || '').split(',').filter(Boolean);
   const sourceTarget = sourceSections
     // Source section IDs are authoritative even when another visual already
@@ -414,20 +416,57 @@ function insertAfterHeading(html, visual, keywords, used) {
       const overlap = [...labelWords].filter((word) => headingWords.has(word)).length;
       score = Math.max(score, overlap);
     }
+    const contentOverlap = [...contentWords].filter((word) => headingWords.has(word)).length;
+    if (contentOverlap >= 2) score = Math.max(score, 10 + contentOverlap);
     return { heading, score };
   }).sort((a, b) => b.score - a.score || a.heading.index - b.heading.index);
   const semantic = scored[0]?.score >= 2 ? scored[0].heading : null;
-  const preferred = sourceTarget || semantic || headings.find((heading) => !used.has(heading.index) && keywords.some((keyword) => heading.text.includes(keyword)));
+  const preferred = sourceTarget || semantic || headings.find((heading) => !used.has(heading.index) && keywords.some((keyword) => normalize(heading.text).includes(normalize(keyword))));
   const target = preferred || headings.find((heading) => !used.has(heading.index));
   if (!target) {
     const closing = /<\/(?:main|article|body)>/i.exec(html);
     return closing ? html.slice(0, closing.index) + visual + '\n' + html.slice(closing.index) : html + visual;
   }
+  let placedVisual = visual;
+  if (target) {
+    const headingTag = (visual.match(/<h3\b[^>]*>[\s\S]*?<\/h3>/i) || [])[0] || '';
+    const innerHeading = (headingTag.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '';
+    const visualWords = plainText(innerHeading).toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+    const sourceWords = normalize(target.text).split(' ').filter(Boolean);
+    const sourceWordSet = new Set(sourceWords);
+    const sharedWords = visualWords.filter((word) => sourceWordSet.has(word));
+    const genericVisualHeadings = new Set([
+      'compare the main options', 'questions worth asking', 'useful figures',
+      'key ideas at a glance', 'key ideas to weigh', 'practical next steps', 'supporting evidence',
+    ]);
+    const normalizedVisualHeading = normalize(plainText(innerHeading));
+    const targetIsContextual = target === sourceTarget
+      || target === semantic
+      || (target === preferred && keywords.some((keyword) => normalize(target.text).includes(normalize(keyword))));
+    // Some authored/generated card headings are clipped at the start or end
+    // (for example, "Me About Yourself Without a Work History"). When the
+    // card's words clearly belong to its selected source section, use that
+    // complete section heading so the visual remains understandable.
+    const headingStartsLowercase = /^\p{Ll}/u.test(plainText(innerHeading).trim());
+    const headingIsIncomplete = isIncompleteVisualHeading(innerHeading);
+    if (headingTag && sourceTarget && (headingStartsLowercase || headingIsIncomplete)) {
+      // A lowercase or unfinished title is usually clipped or stitched.
+      // Use the authored heading for the linked source section instead.
+      placedVisual = visual.replace(headingTag, `<h3>${escapeVisualText(target.text)}</h3>`);
+    } else if (headingTag && visualWords.length >= 3 && sharedWords.length >= 4 && sharedWords.length / visualWords.length >= 0.65) {
+      placedVisual = visual.replace(headingTag, `<h3>${escapeVisualText(target.text)}</h3>`);
+    } else if (headingTag && genericVisualHeadings.has(normalizedVisualHeading) && targetIsContextual) {
+      // Replace repeated type-only headings with the selected article section;
+      // the visual's kicker already identifies whether it is a comparison,
+      // checklist, figure set, summary, sequence, or evidence card.
+      placedVisual = visual.replace(headingTag, `<h3>${escapeVisualText(target.text)}</h3>`);
+    }
+  }
   used.add(target.index);
   const following = html.slice(target.end);
   const adjacentVisuals = /^(?:\s*<figure\b[^>]*\barticle-live-visual\b[^>]*>[\s\S]*?<\/figure>)*/i.exec(following)?.[0] || '';
   const at = target.end + adjacentVisuals.length;
-  return html.slice(0, at) + '\n' + visual + html.slice(at);
+  return html.slice(0, at) + '\n' + placedVisual + html.slice(at);
 }
 
 function pageHeadings(html) {
