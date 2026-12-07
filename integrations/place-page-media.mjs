@@ -819,6 +819,13 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     }).map((text) => renderCopy(text, 'article-live-supporting', visible, block)).join('') : '';
     const steps = Array.isArray(block.steps) ? block.steps.filter(Boolean) : [];
     const stepsHtml = steps.length ? `<ol class="article-live-items article-live-items--chain">${steps.map((step) => `<li class="article-live-item article-live-item--plain">${renderCopy(typeof step === 'string' ? step : [step.title, step.body].filter(Boolean).join(': '), 'article-live-item__text', visible, block)}</li>`).join('')}</ol>` : '';
+    const renderSectionLink = () => {
+      const href = String(block.sectionHref || '');
+      const label = cleanVisualText(block.sectionLinkText || '');
+      return /^#[A-Za-z][\w:-]*$/u.test(href) && label
+        ? `<p class="article-live-section-link"><a href="${escapeAttr(href)}">${escapeVisualText(label)}</a></p>`
+        : '';
+    };
     if (block.kind === 'table') {
       const tables = Array.isArray(block.tables) && block.tables.length ? block.tables : [block];
       const renderTable = (table, rows = table.rows) => {
@@ -843,7 +850,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
           });
           return renderTable(table, rows);
         });
-        return `${answer}${uniqueTables.join('')}${stepsHtml}${renderSupporting()}`;
+        return `${answer}${uniqueTables.join('')}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
       }
       const visibleTables = [];
       const deferredTables = [];
@@ -957,9 +964,9 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       if (deferred) {
         visibleWordCount += 2;
         const remaining = deferredTables.map((table) => renderTable(table)).join('');
-        return `${answer}${preview}${remaining}${stepsHtml}${renderSupporting()}`;
+        return `${answer}${preview}${remaining}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
       }
-      return `${answer}${preview}${stepsHtml}${renderSupporting()}`;
+      return `${answer}${preview}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
     }
     if (block.kind === 'figures') {
       const normalizeFigureIdentity = (value) => plainText(String(value || '')).toLocaleLowerCase()
@@ -1005,7 +1012,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         let label = labelOverride || cleanVisualText(figure.label || '');
         if (compact) label = compactVisualLabel(label);
         const valueTokens = value.split(/(\s+)/).map((token) => /^\s+$/.test(token) ? token : `<span class="article-live-stat__value${token.length > 7 ? ' article-live-stat__value--compact' : ''}">${escapeVisualText(token)}</span>`).join('');
-        return `<div class="article-live-stat"><strong>${valueTokens}</strong><span>${escapeVisualText(label)}</span></div>`;
+        return `<div class="article-live-stat${figure.inlineLabel ? ' article-live-stat--inline' : ''}"><strong>${valueTokens}</strong><span>${escapeVisualText(label)}</span></div>`;
       };
       const shown = [];
       const deferred = [];
@@ -1074,7 +1081,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       ? `<details class="article-live-more"><summary>More ${block.type === 'checklist' ? 'checks' : block.type === 'chain' ? 'steps' : 'points'}</summary><${listTag} class="article-live-items${listClass}">${deferredItems.map(({ itemHeading, text }) => `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`).join('')}</${listTag}></details>`
       : '';
     if (deferredItems.length) visibleWordCount += 2;
-    return `${answer}${itemsHtml}${moreItems}${stepsHtml}${renderSupporting()}`;
+    return `${answer}${itemsHtml}${moreItems}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
   };
   const sourceSections = content.kind === 'bundle'
     ? [...new Set((content.blocks || []).map((block) => block.sourceSectionId).filter(Boolean))]
@@ -1318,10 +1325,16 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
     const figure = visual.content
       ? liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText)
       : visualFigure(visual, pageTitle, index, className);
+    const targetSection = typeof visual.placement === 'string' ? /^before-section:([A-Za-z][\w-]*)$/u.exec(visual.placement) : null;
     if (visual.placement === 'before-first-h2') {
       const firstH2 = /<h2\b/i.exec(out);
       if (firstH2) out = out.slice(0, firstH2.index) + figure + '\n' + out.slice(firstH2.index);
       else out = insertAfterHeading(out, figure, [], used);
+    } else if (targetSection) {
+      const sectionId = targetSection[1];
+      const targetHeading = new RegExp('<h2\\b(?=[^>]*\\bid=(?:"|\\x27)' + sectionId + '(?:"|\\x27))[^>]*>', 'i').exec(out);
+      if (targetHeading) out = out.slice(0, targetHeading.index) + figure + '\n' + out.slice(targetHeading.index);
+      else out = insertAfterHeading(out, figure, keywords[visual.type] || keywords.detail || [], used);
     } else {
       out = insertAfterHeading(out, figure, keywords[visual.type] || keywords.detail || [], used);
     }
