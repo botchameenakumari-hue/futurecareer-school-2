@@ -143,11 +143,12 @@ for (const file of walk(dist)) {
     const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover|article-cover-visual|compass-cover-visual)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
     const liveFigures = visualFigures.filter((match) => /\barticle-live-visual\b/.test(match[0]));
     if (!route.startsWith('/blog/assessments/')) {
-      // These two article briefs explicitly require one cover plus seven section explainers.
+      // These article briefs explicitly require one cover plus seven section explainers.
       // Count that eight-figure set as intended while preserving the seven-figure cap elsewhere.
       const eightFigureBrief = [
         '/blog/career-options/is-forensic-science-a-good-career/',
         '/blog/career-options/life-sciences-and-biological-sciences-career-options/',
+        '/blog/career-options/actuarial-science-careers/',
       ].includes(route);
       const maximumVisuals = eightFigureBrief ? 8 : 7;
       if (visualFigures.length > maximumVisuals) fail('blog page has more than ' + maximumVisuals + ' generated/editorial visuals', route, visualFigures.length + ' figures');
