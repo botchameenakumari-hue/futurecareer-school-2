@@ -499,6 +499,7 @@ const customHeroArtworkRoutes = new Set([
   '/career-resources/video-editing-content-creation-roadmap/',
   '/career-skills-compass/method/',
   '/career-skills-compass/transition/',
+  '/blog/career-options/career-after-phd-in-biotechnology-india/',
   '/career-resources/3-career-profiles-which-type-are-you/',
   '/career-resources/ai-prompt-engineering-roadmap/',
   '/career-resources/ai-multiplier-skills-for-the-next-decade/',
@@ -2158,6 +2159,13 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
         previousHero.heading = 'Two kinds of machine-learning work';
         delete previousHero.content;
         manifest.push(previousHero);
+      } else if (previousHero && route === '/blog/career-options/career-after-phd-in-biotechnology-india/') {
+        previousHero.alt = 'Editorial illustration of a biotechnology research bench with a cell-sketch notebook, sample tubes and a tissue-culture plant by a sunlit window.';
+        previousHero.title = 'Biotechnology research work, from lab notebook to applied roles';
+        previousHero.caption = 'Research skills from a biotechnology PhD can lead into academia, industry, regulation and science communication.';
+        previousHero.heading = 'Research beyond the bench';
+        delete previousHero.content;
+        manifest.push(previousHero);
       } else if (previousHero) manifest.push(previousHero);
       else await add('hero', { desktop: heroVisual(answer, figures, topic, palette, DESKTOP, heroSupport, routeLabels, route), mobile: heroVisual(answer, figures, topic, palette, PHONE, heroSupport, routeLabels, route), social: socialHeroVisual(answer, figures, topic, palette, heroSupport, route) }, { alt: heroAlt(topic, answer, title, route), caption: `Career direction at a glance for ${compactTopic(topic)}.`, heading: topic, ...(heroContent ? { content: heroContent } : {}) });
     } else await add('hero', { desktop: heroVisual(answer, figures, topic, palette, DESKTOP, heroSupport, routeLabels, route), mobile: heroVisual(answer, figures, topic, palette, PHONE, heroSupport, routeLabels, route), social: socialHeroVisual(answer, figures, topic, palette, heroSupport, route) }, { alt: heroAlt(topic, answer, title, route), caption: `Career direction at a glance for ${compactTopic(topic)}.`, heading: topic, ...(heroContent ? { content: heroContent } : {}) });
@@ -2165,6 +2173,62 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
       const manifestPath = join(dir, 'index.json');
       const previous = JSON.parse(await readFile(manifestPath, 'utf8'));
       manifest.push(...(previous.visuals || []).filter((visual) => visual.type !== 'hero'));
+      if (route === '/blog/career-options/career-after-phd-in-biotechnology-india/') {
+        const checks = manifest.find((visual) => visual.type === 'matrix');
+        if (checks) {
+          checks.type = 'checklist';
+          checks.alt = 'Four career-change checks for fit, financial and family constraints, current hiring requirements, and work that still needs human judgment.';
+          checks.title = 'Four checks before choosing a post-PhD career path';
+          checks.caption = 'Check fit, life constraints, current openings and the work that still needs your judgment.';
+          checks.heading = 'Four checks before committing';
+          checks.content = {
+            kind: 'items',
+            sourceSectionId: 'checkpoint',
+            sourceSectionTitle: 'Four checks before committing',
+            items: [
+              { heading: 'Fit', text: 'Which path and working rhythm suit you: academia, industry, writing or a startup?' },
+              { heading: 'Life', text: 'Can your time, finances and family support carry the location and pay?' },
+              { heading: 'Hiring', text: 'Read ten current notices and note the skills employers ask for beyond a thesis.' },
+              { heading: 'Human judgment', text: 'Look for work that still needs research design, interpretation and communication.' },
+            ],
+          };
+        }
+        const proof = manifest.find((visual) => visual.type === 'summary');
+        if (proof) {
+          proof.type = 'chain';
+          proof.alt = 'Three ways to test a career move: create an applied sample, explain it without jargon, and ask people in relevant roles to review it.';
+          proof.title = 'Three proofs to test a post-PhD career move';
+          proof.caption = 'Make a sample, explain it clearly and ask relevant people whether it fits the role.';
+          proof.heading = 'Three proofs before you commit';
+          proof.content = {
+            kind: 'items',
+            sourceSectionId: 'gate3',
+            sourceSectionTitle: 'Three proofs before choosing a path',
+            items: [
+              { heading: 'Show it', text: 'Create an applied sample, such as a short report or project plan for an industry problem.' },
+              { heading: 'Explain it', text: 'Describe the work without jargon in 30 seconds to 2 minutes.' },
+              { heading: 'Get it checked', text: 'Ask three people, such as a scientist, recruiter and mentor, whether it fits the role.' },
+            ],
+          };
+        }
+        const budget = manifest.find((visual) => visual.type === 'proof');
+        if (budget) {
+          budget.alt = 'Illustrative education budget: ₹3 lakh total, ₹30,000 at one tenth for a main course, and ₹60,000 at one fifth as a caution threshold.';
+          budget.title = 'An illustrative course-fee check for a ₹3 lakh budget';
+          budget.caption = 'The article’s example: keep the main course near 10% of the budget; treat spending above 20% with caution.';
+          budget.heading = 'An example budget, not a quoted fee';
+          budget.content = {
+            kind: 'figures',
+            sourceSectionId: 'money',
+            sourceSectionTitle: 'An example budget, not a quoted fee',
+            figures: [
+              { value: '₹3 lakh', label: 'Illustrative education budget' },
+              { value: '₹30,000', label: 'One tenth for the main course' },
+              { value: '₹60,000', label: 'One fifth: review spending above this' },
+            ],
+          };
+        }
+      }
       await writeManifest(manifestPath, JSON.stringify({ ...previous, visuals: manifest }, null, 2));
       visualCount += manifest.length;
       generated += 1;
