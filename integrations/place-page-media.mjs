@@ -251,7 +251,7 @@ function escapeHtml(value) {
 
 function cleanVisualText(value) {
   return String(value ?? '')
-    .replace(/\bBBA career options: what the degree actually leads to\b/gi, 'Explore careers after a BBA');
+    .replace(/\bBBA career options: what the degree actually leads to\b/gi, 'Careers after a BBA');
 }
 
 function escapeVisualText(value) {
@@ -890,7 +890,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     const renderSectionLink = () => {
       const href = String(block.sectionHref || '');
       const label = cleanVisualText(block.sectionLinkText || '');
-      return /^#[A-Za-z][\w:-]*$/u.test(href) && label
+      return /^#[A-Za-z][\w:-]*$/u.test(href) && label && !/^Explore\b/i.test(label)
         ? `<p class="article-live-section-link"><a href="${escapeAttr(href)}">${escapeVisualText(label)}</a></p>`
         : '';
     };
