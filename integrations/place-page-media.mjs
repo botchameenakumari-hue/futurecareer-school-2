@@ -1214,6 +1214,8 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     return '<section class="article-live-section">' + sectionHeadingHtml + renderBlock(block, false) + '</section>';
   }).join('');
   const body = `<div class="article-live-bundle">${first}${more}</div>`;
+  const hasExplanatoryContent = /<table\\b|class="article-live-stat"|class="article-live-item(?:\\s|\\")|class="article-live-answer"|class="article-live-supporting"/i.test(body);
+  if (!hasExplanatoryContent) return '';
   const ariaLabel = displayHeading || firstAnswer || caption;
   const headingHtml = displayHeading ? `<h3>${escapeVisualText(displayHeading)}</h3>` : '';
   for (const key of panelPhrases) pagePhraseState.add(key);
