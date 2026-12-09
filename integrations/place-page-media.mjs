@@ -387,6 +387,74 @@ function headingTargets(html) {
   }));
 }
 
+function sourceTablesForSection(html, sectionTitle) {
+  const normalize = (value) => plainText(String(value || '')).toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+  const target = normalize(sectionTitle);
+  if (!target) return [];
+  const headings = headingTargets(html);
+  const index = headings.findIndex((heading) => normalize(heading.text) === target);
+  if (index < 0) return [];
+  const sectionHtml = html.slice(headings[index].end, headings[index + 1]?.start ?? html.length);
+  const document = parse(sectionHtml);
+  const descendants = (node, tagName) => {
+    const matches = [];
+    const visit = (current) => {
+      for (const child of current.childNodes || []) {
+        if (child.tagName === tagName) matches.push(child);
+        visit(child);
+      }
+    };
+    visit(node);
+    return matches;
+  };
+  const textContent = (node) => node.nodeName === '#text'
+    ? node.value || ''
+    : (node.childNodes || []).map(textContent).join(' ');
+  return descendants(document, 'table').map((table) => {
+    const rows = descendants(table, 'tr');
+    const cellNodes = (row) => (row.childNodes || []).filter((child) => child.tagName === 'th' || child.tagName === 'td');
+    const header = rows.find((row) => cellNodes(row).some((cell) => cell.tagName === 'th'));
+    if (!header) return null;
+    const columns = cellNodes(header).filter((cell) => cell.tagName === 'th').map((cell) => plainText(textContent(cell)));
+    if (!columns.length) return null;
+    const dataRows = rows.filter((row) => cellNodes(row).some((cell) => cell.tagName === 'td')).map((row) => {
+      const cells = cellNodes(row).filter((cell) => cell.tagName === 'td');
+      return cells.map((cell) => plainText(textContent(cell)));
+    });
+    if (!dataRows.length || dataRows.some((row) => row.length !== columns.length || row.some((cell) => !cell))) return null;
+    return { columns, rows: dataRows };
+  }).filter(Boolean);
+}
+
+function restoreSourceTables(visual, html) {
+  if (visual.type !== 'matrix' || !visual.content) return visual;
+  const restore = (block) => {
+    if (block.kind !== 'table' || !block.sourceSectionTitle) return block;
+    const existing = [
+      ...(Array.isArray(block.tables) ? block.tables : []),
+      ...(Array.isArray(block.sourceTables) ? block.sourceTables : []),
+    ];
+    const expectedColumns = Number(block.columns?.length)
+      || Number(existing.find((table) => Array.isArray(table.columns))?.columns?.length)
+      || 0;
+    if (!expectedColumns) return block;
+    const sourceTables = sourceTablesForSection(html, block.sourceSectionTitle)
+      .filter((table) => table.columns.length === expectedColumns);
+    if (!sourceTables.length) return block;
+    return {
+      ...block,
+      columns: sourceTables[0].columns,
+      rows: sourceTables[0].rows,
+      tables: sourceTables,
+      sourceTables,
+    };
+  };
+  if (visual.content.kind === 'bundle' && Array.isArray(visual.content.blocks)) {
+    return { ...visual, content: { ...visual.content, blocks: visual.content.blocks.map(restore) } };
+  }
+  return { ...visual, content: restore(visual.content) };
+}
+
 function insertAfterHeading(html, visual, keywords, used) {
   const headings = headingTargets(html);
   const normalize = (value) => plainText(value).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -1278,7 +1346,7 @@ function removeRepeatedDetailCopy(html) {
 
 function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords) {
   if (!generated.length) return html;
-  const visuals = generated.map((src) => visualDescriptor(src, publicDir, pageTitle));
+  const visuals = generated.map((src) => restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html));
   const pageSourceText = visuals.flatMap((visual) => {
     const blocks = visual.content?.kind === 'bundle' ? (visual.content.blocks || []) : [visual.content].filter(Boolean);
     return blocks.flatMap((block) => Array.isArray(block.figures) ? block.figures.map((item) => item.source || '') : []);
