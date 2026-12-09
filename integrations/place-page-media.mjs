@@ -388,7 +388,7 @@ function headingTargets(html) {
 }
 
 function sourceTablesForSection(html, sectionTitle) {
-  const normalize = (value) => plainText(String(value || '')).toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+  const normalize = (value) => plainText(String(value || '')).toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const target = normalize(sectionTitle);
   if (!target) return [];
   const headings = headingTargets(html);
