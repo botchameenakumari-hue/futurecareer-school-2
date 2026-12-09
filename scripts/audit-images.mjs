@@ -173,6 +173,32 @@ for (const file of walk(dist)) {
         if (/<(?:a|button)\b[^>]*>\s*Explore\b/i.test(match[0]) || /Explore Strongest Growth First/i.test(match[0])) fail('generic explore action inside infographic', route, 'Explore …');
         if (!/<details\b|<table\b|article-live-stat|article-live-item|class="[^"]*article-live-answer[^"]*"[^>]*>\s*[^<\s]|class="[^"]*article-live-supporting[^"]*"[^>]*>\s*[^<\s]/.test(match[0])) fail('live infographic has no explanatory content', route, '');
       }
+      // A sentence repeated across separate cards adds no new explanation.
+      // Compare full normalized sentences from explanatory copy only, and count
+      // distinct figures so repetition inside one card cannot trigger a warning.
+      const repeatedExplanatorySentences = new Map();
+      liveFigures.forEach((figure, figureIndex) => {
+        const copyElements = [...figure[0].matchAll(/<(?:p|span)\b(?=[^>]*\bclass="[^"]*\barticle-live-(?:answer|supporting|item__text)\b[^"]*")[^>]*>([\s\S]*?)<\/(?:p|span)>/gi)];
+        for (const element of copyElements) {
+          const copyText = element[1]
+            .replace(/<[^>]*>/g, ' ')
+            .replace(/&nbsp;|&#160;/gi, ' ')
+            .replace(/&amp;/gi, '&')
+            .replace(/&quot;/gi, '"')
+            .replace(/&#39;|&apos;/gi, "'");
+          for (const fragment of copyText.split(/(?<=[.!?])\s+/u)) {
+            const sentence = normalizeVisibleText(fragment);
+            if (sentence.split(' ').filter(Boolean).length < 8) continue;
+            if (!repeatedExplanatorySentences.has(sentence)) repeatedExplanatorySentences.set(sentence, new Set());
+            repeatedExplanatorySentences.get(sentence).add(figureIndex);
+          }
+        }
+      });
+      for (const [sentence, figureIndexes] of repeatedExplanatorySentences) {
+        if (figureIndexes.size >= 2) {
+          fail('explanatory sentence repeated across cards', route, figureIndexes.size + ' cards: ' + sentence);
+        }
+      }
     }
     const spread = [...body.matchAll(/<img\b[^>]*src="\/images\/blog\/[^"]*"/g)].map((m) => m.index / body.length);
     if (spread.length >= 3 && Math.min(...spread) > 0.8) fail('all images clustered after the article', route, '');
