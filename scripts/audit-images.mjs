@@ -116,6 +116,11 @@ for (const file of walk(dist)) {
     if (/\/images\/blog\/page-context\//.test(src)) fail('page-context image used', route, src);
     if (isService && /career-guidance-editorial|at-a-glance/.test(src)) fail('generic blog image on a service page', route, src);
     if (!attr(tag, 'alt') || attr(tag, 'alt').length < 25) fail('alt missing or too short', route, src);
+    const imageTitle = attr(tag, 'title');
+    if (/\/images\/blog\/generated-r(?:11|12)\//i.test(src) && imageTitle
+      && normalizeVisibleText(imageTitle) === normalizeVisibleText(attr(tag, 'alt'))) {
+      fail('generated image title repeats alt text', route, src);
+    }
     // A title attribute is optional: require one only when it adds reader value, not as SEO filler.
     const w = Number(attr(tag, 'width')); const h = Number(attr(tag, 'height'));
     if (!w || !h) fail('width/height missing', route, src);
