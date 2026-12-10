@@ -1210,7 +1210,8 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   for (const key of panelPhrases) pagePhraseState.add(key);
   const more = remaining.map((block) => {
     const sectionHeading = plainText(block.heading || block.sourceSectionTitle || '').trim();
-    const sectionHeadingHtml = sectionHeading ? '<h4>' + escapeVisualText(sectionHeading) + '</h4>' : '';
+    const genericSectionHeading = /^(?:key ideas from this article|event management career india|video editing career india)$/i.test(sectionHeading);
+    const sectionHeadingHtml = sectionHeading && !genericSectionHeading ? '<h4>' + escapeVisualText(sectionHeading) + '</h4>' : '';
     return '<section class="article-live-section">' + sectionHeadingHtml + renderBlock(block, false) + '</section>';
   }).join('');
   const body = `<div class="article-live-bundle">${first}${more}</div>`;

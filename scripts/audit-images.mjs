@@ -75,6 +75,9 @@ for (const file of walk(dist)) {
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
   const sourceSectionHeadings = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((match) => normalizeVisibleText(match[1]));
   if (isInScopeBlog) {
+    if (/<h4\b[^>]*>\s*(?:Key ideas from this article|Event Management Career India|Video Editing Career India)\s*<\/h4>/i.test(body)) {
+      fail('generic explanatory visual heading', route, 'generic section label');
+    }
     const heroFigures = [...body.matchAll(/<figure\b[^>]*\barticle-visual--hero\b[^>]*>[\s\S]*?<\/figure>/gi)].map((match) => match[0]);
     for (const figure of heroFigures) {
       if (!/\/images\/blog\/generated-r(?:11|12)\/[^\"]*-hero(?:-mobile)?\.(?:webp|jpe?g|png)/i.test(figure)) continue;
