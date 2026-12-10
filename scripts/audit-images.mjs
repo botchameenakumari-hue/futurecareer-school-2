@@ -174,10 +174,10 @@ for (const file of walk(dist)) {
             .reduce((count, table) => count + (table[1].match(/<tr\b/gi) || []).length, 0);
           if (rowCount < 2) fail('comparison visual has fewer than two rows in its HTML', route, `${rowCount} rows`);
         }
-        const visualDisclosureLabels = [...match[0].matchAll(/<(?:button|summary)\\b[^>]*>([\\s\\S]*?)<\\/(?:button|summary)>/gi)]
-          .map((control) => control[1].replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/\\s+/g, ' ').trim());
-        const foldedVisualLabel = visualDisclosureLabels.find((label) => /^More\\s+(?:rows|points|checks|steps|figures)\\b/i.test(label));
-        if (foldedVisualLabel || /<details\\b[^>]*>\\s*<summary\\b[^>]*>\\s*More\\s+(?:rows|points|checks|steps|figures)\\b/i.test(match[0])) {
+        const visualDisclosureLabels = [...match[0].matchAll(/<(?:button|summary)\b[^>]*>([\s\S]*?)<\/(?:button|summary)>/gi)]
+          .map((control) => control[1].replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ').trim());
+        const foldedVisualLabel = visualDisclosureLabels.find((label) => /^More\s+(?:rows|points|checks|steps|figures)\b/i.test(label));
+        if (foldedVisualLabel || /<details\b[^>]*>\s*<summary\b[^>]*>\s*More\s+(?:rows|points|checks|steps|figures)\b/i.test(match[0])) {
           fail('essential visual content is folded', route, foldedVisualLabel || 'More … disclosure');
         }
         if (/<(?:a|button)\b[^>]*>\s*Explore\b/i.test(match[0]) || /Explore Strongest Growth First/i.test(match[0])) fail('generic explore action inside infographic', route, 'Explore …');
