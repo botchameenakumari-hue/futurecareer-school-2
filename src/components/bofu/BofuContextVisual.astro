@@ -1,7 +1,9 @@
 ---
 const path = Astro.url.pathname;
 const isAssessmentPlatformReview = path === '/services/career-counselling-and-career-guidance/best-career-assessment-platform/';
-const visual = isAssessmentPlatformReview ? ['context-assessment-platform', 'Check the method, price, currentness, next action, and stage fit before trusting a result.']
+const isAptitudeTestReview = path === '/services/career-counselling-and-career-guidance/best-career-aptitude-test/';
+const visual = isAptitudeTestReview ? ['context-aptitude-distinctions', 'Aptitude, interest, personality, and skill describe different things. Read each result for the question it can answer.']
+  : isAssessmentPlatformReview ? ['context-assessment-platform', 'Check the method, price, currentness, next action, and stage fit before trusting a result.']
   : path.includes('/assessments') ? ['context-assessment-map', 'A result is a clue to test, not a career verdict.']
   : /neet|bds|medical|healthcare|pcb/.test(path) ? ['context-healthcare-aspirant', 'Patient care, science, and daily duties differ by role.']
   : /government-exam|upsc|low-board-scores|low-cgpa|dropouts|backlogs/.test(path) ? ['context-exam-pressure', 'Protect time, options, and energy while you prepare.']
@@ -33,6 +35,12 @@ const content = {
   'context-engineering-tech': { title: 'From engineering to proof', steps: [['Foundation', 'Use core principles'], ['Project', 'Solve a real problem'], ['Proof', 'Document the build'], ['Role', 'Match evidence to work']] },
   'context-entrepreneur-path': { title: 'A skill-led business path', steps: [['Problem', 'Listen before building'], ['Skill', 'Do the work well'], ['Offer', 'Make the result clear'], ['Revenue', 'Earn through value']] },
   'context-evaluation-checklist': { title: 'Check guidance before you pay', steps: [['Specific', 'Fits your decision'], ['Evidence', 'Shows real work'], ['Trade-offs', 'Names the cost'], ['Next step', 'Tests the direction']] },
+  'context-aptitude-distinctions': { title: 'Aptitude, interest, personality, and skill', comparisonRows: [
+    ['Aptitude', 'How do you reason?', 'A signal about numerical, verbal, logical, or spatial ability.'],
+    ['Interest', 'What draws your attention?', 'A signal about subjects or activities you choose to explore.'],
+    ['Personality', 'How do you tend to work?', 'A signal about behavioural preferences, not an ability score.'],
+    ['Skill', 'What can you do now?', 'A capability built through practice and shown through work.'],
+  ] },
   'context-assessment-platform': { title: 'Five checks before you trust a career assessment', rows: [
     ['Method', 'What is the test based on?', 'A plain-language explanation of what it measures.'],
     ['Price', 'What does paid access add?', 'Price alone is not proof that a test is current or useful.'],
@@ -58,22 +66,25 @@ const content = {
 };
 const panel = content[visual[0]] ?? content['context-holistic-framework'];
 const assessmentRows = 'rows' in panel ? panel.rows : null;
+const comparisonRows = 'comparisonRows' in panel ? panel.comparisonRows : null;
+const tableRows = assessmentRows ?? comparisonRows;
+const isAptitudeComparison = comparisonRows !== null;
 const stepItems = 'steps' in panel ? panel.steps : [];
 ---
 
-<figure class={assessmentRows ? 'bofu-context-visual bofu-context-visual--table' : 'bofu-context-visual'} aria-labelledby="bofu-context-title">
+<figure class={tableRows ? 'bofu-context-visual bofu-context-visual--table' : 'bofu-context-visual'} aria-labelledby="bofu-context-title">
   <div class="bofu-context-card">
     <header class="bofu-context-header">
-      <p class="bofu-context-kicker">{assessmentRows ? 'A five-check assessment screen' : 'A practical way to think it through'}</p>
+      <p class="bofu-context-kicker">{isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : 'A practical way to think it through'}</p>
       <h2 id="bofu-context-title">{panel.title}</h2>
       <p class="bofu-context-intro">{visual[1]}</p>
     </header>
-    {assessmentRows ? (
+    {tableRows ? (
       <table class="bofu-assessment-checks">
-        <thead><tr><th scope="col">Check</th><th scope="col">Ask</th><th scope="col">Look for</th></tr></thead>
+        <thead><tr><th scope="col">{isAptitudeComparison ? 'Dimension' : 'Check'}</th><th scope="col">{isAptitudeComparison ? 'Question' : 'Ask'}</th><th scope="col">{isAptitudeComparison ? 'Useful signal' : 'Look for'}</th></tr></thead>
         <tbody>
-          {assessmentRows.map(([check, question, signal]) => (
-            <tr><th scope="row">{check}</th><td data-label="Ask">{question}</td><td data-label="Look for">{signal}</td></tr>
+          {tableRows.map(([check, question, signal]) => (
+            <tr><th scope="row">{check}</th><td data-label={isAptitudeComparison ? 'Question' : 'Ask'}>{question}</td><td data-label={isAptitudeComparison ? 'Useful signal' : 'Look for'}>{signal}</td></tr>
           ))}
         </tbody>
       </table>
@@ -88,7 +99,7 @@ const stepItems = 'steps' in panel ? panel.steps : [];
       </ol>
     )}
   </div>
-  <figcaption>{assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : stepItems.map(([label]) => label).join(' · ')}</figcaption>
+  <figcaption>{isAptitudeComparison ? 'Use each result only for the question it is designed to answer.' : assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : stepItems.map(([label]) => label).join(' · ')}</figcaption>
 </figure>
 
 <style>
