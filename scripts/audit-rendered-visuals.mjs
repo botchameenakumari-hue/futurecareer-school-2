@@ -1,4 +1,5 @@
 import { chromium } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join, relative, dirname } from 'node:path';
 
@@ -27,7 +28,13 @@ async function walk(dir) {
   return result;
 }
 
-const routes = (await walk(dist)).map((file) => {
+const routes = (await walk(dist)).filter((file) => {
+  // Astro emits static redirect stubs for retired URLs. These immediately
+  // navigate away from the document, destroying Playwright's execution
+  // context before the image and layout checks can run. Their canonical
+  // destination is also built as a real route and is audited separately.
+  return !readFileSync(file, 'utf8').startsWith('<!doctype html><title>Redirecting');
+}).map((file) => {
   const path = relative(dist, file).replaceAll('\\', '/');
   return `/${path.replace(/index\.html$/, '')}`;
 }).filter((route) => (!includedRoutes.size || includedRoutes.has(route)) && !route.startsWith('/_') && !excludedPrefixes.some((prefix) => route.startsWith(prefix)));
