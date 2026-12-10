@@ -1432,7 +1432,7 @@ function replaceBlogVisuals(html, publicDir, category, pageSlug) {
     .replace(/<picture\b[^>]*>\s*<\/picture>/gi, '');
   // Page-specific art is reviewed as a set. Keep it intact instead of replacing it
   // with the generated fallback pack; the marker is added only after page review.
-  const hasReviewedArtworkSet = /<figure\b(?=[^>]*\bclass="[^"]*\b(?:article-cover|article-cover-visual)(?:\s|")[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(withoutLegacyGeneratedImages);
+  const hasReviewedArtworkSet = /<figure\b(?=[^>]*\bclass="[^"]*\b(?:article-cover|article-cover-visual|article-visual)(?:\s|")[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(withoutLegacyGeneratedImages);
   if (hasReviewedArtworkSet) return withoutLegacyGeneratedImages.replace(/\sdata-visual-set="authored"/i, "");
   return placeGeneratedVisuals(withoutLegacyGeneratedImages, publicDir, generatedBlogFiles(publicDir, category, pageSlug), pageTitle, 'article-visual', {
     summary: ['overview', 'why', 'what', 'meaning'], matrix: ['compare', 'comparison', 'options', 'paths', 'difference'], chain: ['steps', 'process', 'roadmap', 'plan', 'become', 'build'], checklist: ['checklist', 'questions', 'mistakes', 'avoid', 'choose'], proof: ['salary', 'pay', 'cost', 'fee', 'money', 'budget', 'time', 'years'], detail: ['background', 'context', 'why', 'what', 'overview'],
