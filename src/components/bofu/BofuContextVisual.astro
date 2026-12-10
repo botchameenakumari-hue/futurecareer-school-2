@@ -2,7 +2,9 @@
 const path = Astro.url.pathname;
 const isAssessmentPlatformReview = path === '/services/career-counselling-and-career-guidance/best-career-assessment-platform/';
 const isAptitudeTestReview = path === '/services/career-counselling-and-career-guidance/best-career-aptitude-test/';
-const visual = isAptitudeTestReview ? ['context-aptitude-distinctions', 'Aptitude, interest, personality, and skill describe different things. Read each result for the question it can answer.']
+const isPsychometricStagePage = path === '/services/career-counselling-and-career-guidance/career-counselling-psychometric-test/';
+const visual = isPsychometricStagePage ? ['context-psychometric-stage-guide', 'The right assessment depends on the decision in front of you, from choosing a stream to planning a career pivot.']
+  : isAptitudeTestReview ? ['context-aptitude-distinctions', 'Aptitude, interest, personality, and skill describe different things. Read each result for the question it can answer.']
   : isAssessmentPlatformReview ? ['context-assessment-platform', 'Check the method, price, currentness, next action, and stage fit before trusting a result.']
   : path.includes('/assessments') ? ['context-assessment-map', 'A result is a clue to test, not a career verdict.']
   : /neet|bds|medical|healthcare|pcb/.test(path) ? ['context-healthcare-aspirant', 'Patient care, science, and daily duties differ by role.']
@@ -41,6 +43,12 @@ const content = {
     ['Personality', 'How do you tend to work?', 'A signal about behavioural preferences, not an ability score.'],
     ['Skill', 'What can you do now?', 'A capability built through practice and shown through work.'],
   ] },
+  'context-psychometric-stage-guide': { title: 'Choose an assessment for your stage', stages: [
+    { audience: 'Class 10 and below', focus: 'Interests, learning style, aptitude signals, and stream direction.', decision: 'Which stream should I explore?' },
+    { audience: 'Class 11 and 12', focus: 'Interests, aptitude, multiple-intelligence profile, and entrance strategy.', decision: 'Which course or next step fits?' },
+    { audience: 'Graduate or early professional', focus: 'Career clarity, role fit, skill readiness, and employability.', decision: 'What should I build for my next role?' },
+    { audience: 'Working professional or career changer', focus: 'Pivot feasibility, income leverage, leadership, remote-work readiness, automation risk, and entrepreneurial aptitude.', decision: 'Which change is realistic and valuable now?' },
+  ] },
   'context-assessment-platform': { title: 'Five checks before you trust a career assessment', rows: [
     ['Method', 'What is the test based on?', 'A plain-language explanation of what it measures.'],
     ['Price', 'What does paid access add?', 'Price alone is not proof that a test is current or useful.'],
@@ -67,19 +75,32 @@ const content = {
 const panel = content[visual[0]] ?? content['context-holistic-framework'];
 const assessmentRows = 'rows' in panel ? panel.rows : null;
 const comparisonRows = 'comparisonRows' in panel ? panel.comparisonRows : null;
+const stageChoices = 'stages' in panel ? panel.stages : null;
 const tableRows = assessmentRows ?? comparisonRows;
 const isAptitudeComparison = comparisonRows !== null;
 const stepItems = 'steps' in panel ? panel.steps : [];
 ---
 
-<figure class={tableRows ? 'bofu-context-visual bofu-context-visual--table' : 'bofu-context-visual'} aria-labelledby="bofu-context-title">
+<figure class={stageChoices ? 'bofu-context-visual bofu-context-visual--stages' : tableRows ? 'bofu-context-visual bofu-context-visual--table' : 'bofu-context-visual'} aria-labelledby="bofu-context-title">
   <div class="bofu-context-card">
     <header class="bofu-context-header">
-      <p class="bofu-context-kicker">{isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : 'A practical way to think it through'}</p>
+      <p class="bofu-context-kicker">{stageChoices ? 'Four starting points for different decisions' : isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : 'A practical way to think it through'}</p>
       <h2 id="bofu-context-title">{panel.title}</h2>
       <p class="bofu-context-intro">{visual[1]}</p>
     </header>
-    {tableRows ? (
+    {stageChoices ? (
+      <div class="bofu-stage-grid">
+        {stageChoices.map(({ audience, focus, decision }) => (
+          <section class="bofu-stage-card">
+            <h3>{audience}</h3>
+            <dl>
+              <div><dt>Assessment focus</dt><dd>{focus}</dd></div>
+              <div><dt>Decision it supports</dt><dd>{decision}</dd></div>
+            </dl>
+          </section>
+        ))}
+      </div>
+    ) : tableRows ? (
       <table class="bofu-assessment-checks">
         <thead><tr><th scope="col">{isAptitudeComparison ? 'Dimension' : 'Check'}</th><th scope="col">{isAptitudeComparison ? 'Question' : 'Ask'}</th><th scope="col">{isAptitudeComparison ? 'Useful signal' : 'Look for'}</th></tr></thead>
         <tbody>
@@ -99,7 +120,7 @@ const stepItems = 'steps' in panel ? panel.steps : [];
       </ol>
     )}
   </div>
-  <figcaption>{isAptitudeComparison ? 'Use each result only for the question it is designed to answer.' : assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : stepItems.map(([label]) => label).join(' · ')}</figcaption>
+  <figcaption>{stageChoices ? 'Choose by the decision you need to make now; a test starts the conversation rather than deciding your whole career.' : isAptitudeComparison ? 'Use each result only for the question it is designed to answer.' : assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : stepItems.map(([label]) => label).join(' · ')}</figcaption>
 </figure>
 
 <style>
@@ -120,6 +141,18 @@ const stepItems = 'steps' in panel ? panel.steps : [];
   .bofu-context-card figcaption { margin-top: 18px; color: #65706d; font-size: 14px; line-height: 1.5; }
   @media (max-width: 850px) { .bofu-context-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 540px) { .bofu-context-visual { width: calc(100% - 28px); margin-top: 24px; } .bofu-context-card { padding: 20px 22px; border-radius: 18px; } .bofu-context-intro { font-size: 16px; } .bofu-context-steps { grid-template-columns: 1fr; gap: 9px; margin-top: 20px; } .bofu-context-steps li { min-height: 0; padding: 14px; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 11px; align-items: start; } .bofu-context-number { grid-row: span 2; } .bofu-context-steps h3 { margin: 0 0 4px; font-size: 17px; } .bofu-context-steps li p { font-size: 15px; } }
+  .bofu-context-visual--stages .bofu-context-card { border-radius: 10px; box-shadow: 0 10px 26px rgba(38, 31, 20, .08); }
+  .bofu-stage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+  .bofu-stage-card { min-width: 0; padding: 20px; border: 1px solid #ded8cc; border-left: 4px solid #9c553f; background: #fffdf7; }
+  .bofu-stage-card:nth-child(2) { border-left-color: #687c68; }
+  .bofu-stage-card:nth-child(3) { border-left-color: #b38c3e; }
+  .bofu-stage-card:nth-child(4) { border-left-color: #264b5c; }
+  .bofu-stage-card h3 { margin: 0 0 15px; color: #203949; font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; }
+  .bofu-stage-card dl { display: grid; gap: 13px; margin: 0; }
+  .bofu-stage-card dl div { min-width: 0; }
+  .bofu-stage-card dt { margin: 0 0 4px; color: #8a513d; font-size: 14px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+  .bofu-stage-card dd { margin: 0; color: #43545a; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+  @media (max-width: 540px) { .bofu-stage-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; } .bofu-stage-card { padding: 16px; } .bofu-stage-card h3 { font-size: 18px; } .bofu-stage-card dd { font-size: 15px; } }
   .bofu-context-visual--table .bofu-context-card { border-radius: 4px; box-shadow: 0 8px 24px rgba(38, 31, 20, .07); }
   .bofu-context-visual--table .bofu-context-intro { max-width: 760px; }
   .bofu-assessment-checks { width: 100%; margin-top: 28px; border-collapse: collapse; table-layout: fixed; color: #283934; }
