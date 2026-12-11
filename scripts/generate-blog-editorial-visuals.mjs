@@ -492,6 +492,8 @@ const customHeroArtworkRoutes = new Set([
   '/blog/college-degrees/mba-options-for-bca-computer-science-commerce-and-medical-graduates-india/',
   '/blog/career-change/rebuild-career-after-layoff-india/',
   '/blog/job-search/how-to-use-your-college-placement-and-career-cell-india/',
+  '/blog/career-options/career-options-for-blind-and-low-vision-students-india/',
+  '/blog/career-options/career-options-for-students-with-dyslexia-and-learning-disabilities/',
   '/career-skills-compass/direction/',
   '/career-skills-compass/careers/',
   '/career-skills-compass/skills/',
