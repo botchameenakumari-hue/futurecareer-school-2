@@ -494,7 +494,6 @@ const customHeroArtworkRoutes = new Set([
   '/blog/job-search/how-to-use-your-college-placement-and-career-cell-india/',
   '/blog/career-options/career-options-for-blind-and-low-vision-students-india/',
   '/blog/career-options/career-options-for-students-with-dyslexia-and-learning-disabilities/',
-  '/services/assessments/career-test/',
   '/career-skills-compass/direction/',
   '/career-skills-compass/careers/',
   '/career-skills-compass/skills/',
