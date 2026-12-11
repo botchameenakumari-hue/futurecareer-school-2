@@ -488,6 +488,10 @@ const customHeroArtworkRoutes = new Set([
   '/blog/career-options/careers-for-people-who-dont-like-desk-jobs-india/',
   '/blog/skills/best-skills-for-engineers-who-dont-want-to-code/',
   '/blog/ai-future/machine-learning-vs-data-science-career-path-india/',
+  '/blog/career-options/career-objective-for-mechanical-civil-electrical-engineering-freshers/',
+  '/blog/college-degrees/mba-options-for-bca-computer-science-commerce-and-medical-graduates-india/',
+  '/blog/career-change/rebuild-career-after-layoff-india/',
+  '/blog/job-search/how-to-use-your-college-placement-and-career-cell-india/',
   '/career-skills-compass/direction/',
   '/career-skills-compass/careers/',
   '/career-skills-compass/skills/',
@@ -527,7 +531,13 @@ function heroAlt(topic, answer, pageTitle, route = '') {
   const subject = heroTitleOverridesByRoute.get(route) || clean(pageTitle) || compactTopic(heroTopic(topic, route));
   const title = conciseHeroTitleOverrides.get(subject) || subject;
   const value = `${topic} ${title}`.toLowerCase();
-  const motif = /biotech|biotechnology|molecular biology/.test(value) ? 'a microscope, petri dish and molecular structure'
+  const routeMotifs = new Map([
+    ['/blog/career-options/career-objective-for-mechanical-civil-electrical-engineering-freshers/', 'a gear, a bridge drawing and a circuit plan'],
+    ['/blog/college-degrees/mba-options-for-bca-computer-science-commerce-and-medical-graduates-india/', 'several study backgrounds converging on a business-school portfolio'],
+    ['/blog/career-change/rebuild-career-after-layoff-india/', 'a work portfolio on a route toward a new office door'],
+    ['/blog/job-search/how-to-use-your-college-placement-and-career-cell-india/', 'a campus careers office, role board and work portfolio'],
+  ]);
+  const motif = routeMotifs.get(route) || (/biotech|biotechnology|molecular biology/.test(value) ? 'a microscope, petri dish and molecular structure'
     : /medical|health|doctor|nursing|clinical|pharmacy/.test(value) ? 'a clinical cross and care pathway'
     : /law|legal|advocate|court/.test(value) ? 'balanced scales and a courtroom arch'
       : /finance|bank|account|commerce|economics|investment|salary|pay/.test(value) ? 'a ledger, rising figures and a measured balance'
@@ -536,7 +546,7 @@ function heroAlt(topic, answer, pageTitle, route = '') {
             : /teaching|education|school|college|study|degree|stream/.test(value) ? 'an open book and branching study paths'
               : /assessment|test|quiz|aptitude/.test(value) ? 'a marked checklist and a decision path'
                 : /counsel|guidance|confus|choice|decision|career/.test(value) ? 'two branching paths meeting at a decision point'
-                  : 'a branching path with a clear next step';
+                  : 'a branching path with a clear next step');
   return `Editorial illustration for ${title}, featuring ${motif}.`;
 }
 function threeWordFigureLabel(label, source = '', value = '') {
