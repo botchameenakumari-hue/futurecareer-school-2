@@ -1243,11 +1243,13 @@ function generatedBlogHeroCopy(visual, pageTitle) {
   const usefulTopicWords = topicWords.filter((word) => word.length > 2 && !stopWords.has(word)).slice(0, 4);
   const answerWords = new Set(answer.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
   const answerHasTopic = usefulTopicWords.filter((word) => answerWords.has(word)).length >= Math.min(2, usefulTopicWords.length);
-  const alt = labels.length
-    ? `${topic}: graphic covering ${labels.slice(0, 3).join(', ')}.`
-    : answerHasTopic || !topic
+  const alt = answer
+    ? answerHasTopic || !topic
       ? answer
-      : `${topic}: ${answer}`;
+      : `${topic}: ${answer}`
+    : labels.length
+      ? `${topic}: key figures include ${labels.slice(0, 3).join(', ')}.`
+      : `${topic}: ${visual.heading || topic}.`;
   const supporting = blocks.flatMap((block) => block.supporting || [])
     .map((value) => cleanVisualText(plainText(value)).trim())
     .find((value) => value.length >= 25);

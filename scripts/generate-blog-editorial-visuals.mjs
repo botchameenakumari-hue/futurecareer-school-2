@@ -507,6 +507,8 @@ const customHeroArtworkRoutes = new Set([
   '/career-skills-compass/method/',
   '/career-skills-compass/transition/',
   '/blog/career-options/career-after-phd-in-biotechnology-india/',
+  '/blog/career-options/is-cloud-engineer-a-good-career-in-india/',
+  '/blog/medical-careers/physiotherapy-career-scope-salary-india/',
   '/career-resources/3-career-profiles-which-type-are-you/',
   '/career-resources/ai-prompt-engineering-roadmap/',
   '/career-resources/ai-multiplier-skills-for-the-next-decade/',
@@ -3400,6 +3402,286 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
           { heading: "Target role", text: "Check employer demand, registration rules and skilled-occupation eligibility." }
         ]
       }] }
+    });
+  }
+  if (category === 'career-options' && slug === 'is-cloud-engineer-a-good-career-in-india') {
+    const hero = manifest.find((visual) => visual.type === 'hero');
+    if (hero) Object.assign(hero, {
+      alt: 'A rack server cabinet connects by copper cable to a sketched service network.',
+      title: 'Trace how cloud services connect to live systems',
+      caption: 'Cloud engineering is hands-on when you trace connected services and keep a live system reliable.',
+      heading: 'Cloud systems, mapped to live infrastructure'
+    });
+    const summary = manifest.find((visual) => visual.type === 'summary');
+    if (summary) Object.assign(summary, {
+      heading: 'Before paying, test the work and costs',
+      title: 'What the cloud career test should prove',
+      alt: 'Four decision checks link pay evidence, practical proof, learning cost and cloud career growth paths.',
+      caption: 'A small, documented project is a better career test than a certificate alone.',
+      content: {
+        kind: 'items',
+        answer: 'A running system is a stronger test than a certificate alone.',
+        items: [
+          { heading: 'Pay', text: 'No dependable current pay figures were verified; this guide quotes none.' },
+          { heading: 'Proof', text: 'Show how you diagnose a fault and document the fix.' },
+          { heading: 'Cost', text: 'Use a free tier and set billing alerts before you build.' },
+          { heading: 'Growth', text: 'Build toward DevOps, security or client service as your evidence grows.' }
+        ],
+        steps: [],
+        supporting: []
+      }
+    });
+    const matrix = manifest.find((visual) => visual.type === 'matrix');
+    if (matrix) Object.assign(matrix, {
+      heading: 'Compare proof before choosing a cloud route',
+      title: 'Cloud project proof and adjacent career routes',
+      alt: 'Two comparisons weigh project evidence against certificates and show trade-offs in software, security and data engineering.',
+      caption: 'A running project strengthens entry evidence; adjacent routes ask for different skills and working conditions.',
+      content: {
+        kind: 'bundle',
+        sourceNeedCount: 2,
+        blocks: [
+          {
+            needId: 'matrix:cloud-proof', type: 'matrix', kind: 'table',
+            heading: 'What proves you can work with cloud systems',
+            sourceSectionId: 'verdict',
+            sourceSectionTitle: 'Proof for cloud work',
+            columns: ['Starting point', 'Assessment', 'Evidence or trade-off'],
+            rows: [
+              ['Linux, networking and infrastructure-as-code projects', 'Stronger proof', 'Shows you can help keep systems running.'],
+              ['Developer adding cloud skills', 'Good adjacent route', 'Teams value people who ship and run their work.'],
+              ['Certificate with no running project', 'Weak evidence', 'Certificates are widely held; no system is shown.'],
+              ['Small-firm cloud service', 'Potential business path', 'Client systems bring security and contract responsibility.']
+            ],
+            tables: [{
+              columns: ['Starting point', 'Assessment', 'Evidence or trade-off'],
+              rows: [
+                ['Linux, networking and infrastructure-as-code projects', 'Stronger proof', 'Shows you can help keep systems running.'],
+                ['Developer adding cloud skills', 'Good adjacent route', 'Teams value people who ship and run their work.'],
+                ['Certificate with no running project', 'Weak evidence', 'Certificates are widely held; no system is shown.'],
+                ['Small-firm cloud service', 'Potential business path', 'Client systems bring security and contract responsibility.']
+              ]
+            }],
+            sourceTables: []
+          },
+          {
+            needId: 'matrix:cloud-alternatives', type: 'matrix', kind: 'table',
+            heading: 'When another engineering path may fit better',
+            sourceSectionId: 'better',
+            sourceSectionTitle: 'Alternatives with different trade-offs',
+            columns: ['Alternative', 'Why consider it', 'Catch'],
+            rows: [
+              ['Software engineering', 'More openings and clearer pay ladders.', 'Needs deeper coding.'],
+              ['Cybersecurity', 'Work on finding and fixing weak spots.', 'Needs careful, ethical practice.'],
+              ['Data engineering', 'A separate route into data pipelines.', 'Needs SQL and pipeline skills.']
+            ],
+            tables: [{
+              columns: ['Alternative', 'Why consider it', 'Catch'],
+              rows: [
+                ['Software engineering', 'More openings and clearer pay ladders.', 'Needs deeper coding.'],
+                ['Cybersecurity', 'Work on finding and fixing weak spots.', 'Needs careful, ethical practice.'],
+                ['Data engineering', 'A separate route into data pipelines.', 'Needs SQL and pipeline skills.']
+              ]
+            }],
+            sourceTables: []
+          }
+        ]
+      }
+    });
+    const learning = manifest.find((visual) => visual.type === 'checklist');
+    if (learning) Object.assign(learning, {
+      type: 'chain',
+      file: 'is-cloud-engineer-a-good-career-in-india-chain.webp',
+      mobile: 'is-cloud-engineer-a-good-career-in-india-chain-mobile.webp',
+      heading: 'Four weeks to a working cloud project',
+      title: 'Turn free learning into a reviewable cloud project',
+      alt: 'Four-week sequence moves from free-tier learning to a deployed app, runbook and engineer feedback.',
+      caption: 'The project, monitoring and runbook give an employer something concrete to assess.',
+      content: {
+        kind: 'items',
+        sourceNeedCount: 1,
+        sourceSectionId: 'learn',
+        sourceSectionTitle: 'Four weeks to a working cloud project',
+        steps: [
+          '01. Turn on billing alerts, then use official documentation and a free tier.',
+          '02. Practise Linux, networking and programming with free lessons.',
+          '03. Deploy a small app with automation, a backup and a monitoring alert.',
+          '04. Write a one-page runbook; ask two engineers for one correction each.'
+        ],
+        items: []
+      }
+    });
+    const upsertVisual = (type, visual) => {
+      const existing = manifest.find((item) => item.type === type && item.content?.sourceSectionId === visual.content?.sourceSectionId);
+      if (existing) Object.assign(existing, visual);
+      else manifest.push(visual);
+    };
+    upsertVisual('detail', {
+      type: 'detail',
+      file: 'is-cloud-engineer-a-good-career-in-india-ai-boundary.webp',
+      mobile: 'is-cloud-engineer-a-good-career-in-india-ai-boundary-mobile.webp',
+      heading: 'AI drafts; engineers own risk',
+      title: 'What cloud engineers remain accountable for',
+      alt: 'Three cloud tasks pair AI drafting or error help with the engineer’s review and responsibility.',
+      caption: 'AI can shorten routine work, but people still own design, security, cost and incident decisions.',
+      content: {
+        kind: 'table',
+        sourceNeedCount: 1,
+        sourceSectionId: 'ai',
+        sourceSectionTitle: 'AI drafts; engineers own risk',
+        columns: ['AI can assist with', 'Engineer remains responsible for'],
+        rows: [
+          ['Drafting routine infrastructure code', 'Reading and reviewing every change before applying it'],
+          ['Explaining errors and suggesting fixes', 'Checking the cause and understanding how systems fail'],
+          ['Basic setup and routine scripts', 'Design, security, cost control and incident handling']
+        ]
+      }
+    });
+    upsertVisual('proof', {
+      type: 'proof',
+      file: 'is-cloud-engineer-a-good-career-in-india-budget-rule.webp',
+      mobile: 'is-cloud-engineer-a-good-career-in-india-budget-rule-mobile.webp',
+      heading: 'Course fees against your budget',
+      title: 'Use a budget rule before buying a course',
+      alt: 'Worked example applies the article’s 10% course-fee guideline and 20% caution threshold to an ₹8 lakh budget.',
+      caption: 'These amounts illustrate a planning rule; they are not cloud-course price data.',
+      content: {
+        kind: 'table',
+        sourceNeedCount: 1,
+        sourceSectionId: 'money',
+        sourceSectionTitle: 'Course fees against your budget',
+        columns: ['Budget check', 'Worked example', 'What the rule means'],
+        rows: [
+          ['Total education budget', '₹8 lakh', 'Illustrative amount, not a real fee'],
+          ['Near 10% for a course', '₹80,000', 'Suggested main-course limit'],
+          ['Around 20%', '₹1.6 lakh', 'Serious caution; seek course-specific evidence']
+        ]
+      }
+    });
+  }
+  if (category === 'medical-careers' && slug === 'physiotherapy-career-scope-salary-india') {
+    const hero = manifest.find((visual) => visual.type === 'hero');
+    if (hero) {
+      hero.file = 'physiotherapy-career-scope-salary-india-hero-v2.webp';
+      hero.mobile = 'physiotherapy-career-scope-salary-india-hero-v2-mobile.webp';
+      hero.alt = 'Editorial illustration of a physiotherapist guiding a patient through a knee exercise with a resistance band in a clinic.';
+      hero.caption = 'Clinical work is the base; employer setting and specialisation shape the career and income path.';
+      hero.heading = 'Physiotherapy in practice';
+      hero.width = 1000;
+      hero.height = 1500;
+      hero.mobileWidth = 600;
+      hero.mobileHeight = 900;
+      delete hero.title;
+      delete hero.content;
+    }
+  }
+  if (category === 'medical-careers' && slug === 'physiotherapy-career-scope-salary-india') {
+    const summary = manifest.find((visual) => visual.type === 'summary');
+    if (summary) Object.assign(summary, {
+      heading: 'What shapes a physiotherapy career',
+      title: 'Four choices that shape physiotherapy work',
+      alt: 'BPT entry, professional registration, specialisation and employer setting shape a physiotherapy career.',
+      caption: 'A regulated degree opens entry; clinical proof and work setting shape the next steps.',
+      content: {
+        kind: 'items',
+        items: [
+          { heading: 'Entry', text: 'BPT takes 4.5–5 years, including a compulsory internship.' },
+          { heading: 'Practice', text: 'A recognised degree and professional registration are required to practise.' },
+          { heading: 'Specialise', text: 'MPT adds two years and can open specialist roles; it is not required for every path.' },
+          { heading: 'Choose a setting', text: 'Clinics, hospitals, sports teams and home care bring different work and income patterns.' }
+        ]
+      }
+    });
+
+    const matrix = manifest.find((visual) => visual.type === 'matrix');
+    if (matrix) Object.assign(matrix, {
+      heading: 'Four tracks, four kinds of clinical work',
+      title: 'Compare physiotherapy specialisations by daily work',
+      alt: 'Orthopaedic, neuro, sports and paediatric physiotherapy compared by patient need and work trade-off.',
+      caption: 'Choose by the patients and work you want to do, then check local roles.',
+      content: {
+        kind: 'table',
+        sourceNeedCount: 1,
+        sourceSectionId: 'specializations',
+        sourceSectionTitle: 'Four tracks, four kinds of clinical work',
+        columns: ['Track', 'Typical focus', 'Trade-off to consider'],
+        rows: [
+          ['Orthopaedic', 'Post-surgical rehab, joint replacement and back pain', 'Broad patient volume; steady case work'],
+          ['Neurological', 'Stroke, spinal injury, Parkinson’s and cerebral palsy', 'Longer relationships and slower recovery work'],
+          ['Sports', 'Injury care and return-to-play work', 'Visible field, but fewer team openings'],
+          ['Paediatric', 'Developmental delay and childhood conditions', 'Consistent need; often lower headline pay']
+        ]
+      }
+    });
+
+    const proof = manifest.find((visual) => visual.type === 'proof');
+    if (proof) Object.assign(proof, {
+      heading: 'Clinic setup and early solo income',
+      title: 'Compare clinic costs with early patient income',
+      alt: 'The article estimates clinic setup at ₹5–20 lakh and early solo income near ₹10,000–20,000 a month.',
+      caption: 'These are article estimates; equipment, location and referrals change the actual numbers.',
+      content: {
+        kind: 'figures',
+        sourceNeedCount: 1,
+        sourceSectionId: 'own-practice',
+        sourceSectionTitle: 'Clinic setup and early solo income',
+        figures: [
+          {
+            value: '₹5–20 lakh',
+            label: 'Reported clinic setup cost',
+            source: 'Basic setup costs for a private physiotherapy clinic in India typically run ₹5–20 lakh, depending on equipment quality and location.',
+            text: 'Basic setup costs for a private physiotherapy clinic in India typically run ₹5–20 lakh, depending on equipment quality and location.'
+          },
+          {
+            value: '₹10,000–20,000/month',
+            label: 'Reported early solo income',
+            source: 'Without an established referral relationship, a beginner solo clinic often earns close to ₹10,000–20,000 a month in its early stretch.',
+            text: 'Without an established referral relationship, a beginner solo clinic often earns close to ₹10,000–20,000 a month in its early stretch.'
+          }
+        ]
+      }
+    });
+
+    const checklist = manifest.find((visual) => visual.type === 'checklist');
+    if (checklist) Object.assign(checklist, {
+      heading: 'Test a track before you commit',
+      title: 'Small projects to test physiotherapy tracks',
+      alt: 'Four small research tasks help compare orthopaedic, sports, neuro and home-care physiotherapy work.',
+      caption: 'One focused observation or research task can make a specialisation easier to judge.',
+      content: {
+        kind: 'items',
+        sourceNeedCount: 1,
+        sourceSectionId: 'proof',
+        sourceSectionTitle: 'Test a track before you commit',
+        items: [
+          { heading: 'Orthopaedic', text: 'Observe a post-surgical session with permission and note the exercise progression.' },
+          { heading: 'Sports', text: 'Write a sourced, plain-language return-to-play explainer for one common injury.' },
+          { heading: 'Neuro', text: 'Summarise a credible source on physiotherapy in early stroke recovery.' },
+          { heading: 'Home care', text: 'Compare a platform’s visit model and geography with a clinic role.' }
+        ]
+      }
+    });
+
+    manifest.push({
+      type: 'chain',
+      file: 'physiotherapy-career-scope-salary-india-salary-path.webp',
+      mobile: 'physiotherapy-career-scope-salary-india-salary-path-mobile.webp',
+      heading: 'Build the evidence behind better roles',
+      title: 'How clinical evidence can support career progression',
+      alt: 'A physiotherapy progression path links specialisation, supervised case work, documented outcomes and referral trust.',
+      caption: 'These steps can strengthen applications; none guarantees a higher salary.',
+      content: {
+        kind: 'items',
+        sourceNeedCount: 1,
+        sourceSectionId: 'salary-ladder',
+        sourceSectionTitle: 'Build the evidence behind better roles',
+        steps: [
+          'Choose a clinical track that fits the work you want to do.',
+          'Add supervised case experience and relevant specialist training.',
+          'Record patient outcomes responsibly and with consent.',
+          'Use that evidence to pursue stronger settings and referral relationships.'
+        ]
+      }
     });
   }
   // Figure labels and values are corrected after the route-specific content is

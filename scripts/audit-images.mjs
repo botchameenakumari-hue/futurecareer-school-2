@@ -83,7 +83,7 @@ for (const file of walk(dist)) {
       if (!/\/images\/blog\/generated-r(?:11|12)\/[^\"]*-hero(?:-mobile)?\.(?:webp|jpe?g|png)/i.test(figure)) continue;
       const imageTag = (figure.match(/<img\b[^>]*>/i) || [])[0] || '';
       const alt = attr(imageTag, 'alt') || '';
-      if (/^Career infographic:/i.test(alt)) fail('generic generated hero alt', route, alt);
+      if (/^(?:Career infographic:|[^:]+:\s*graphic covering\b)/i.test(alt)) fail('generic generated hero alt', route, alt);
       const caption = (figure.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1] || '';
       if (/^Career direction at a glance for /i.test(caption.replace(/<[^>]*>/g, '').trim())) fail('generic generated hero caption', route, caption);
     }
