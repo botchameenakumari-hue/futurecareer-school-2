@@ -79,12 +79,13 @@ const stageChoices = 'stages' in panel ? panel.stages : null;
 const tableRows = assessmentRows ?? comparisonRows;
 const isAptitudeComparison = comparisonRows !== null;
 const stepItems = 'steps' in panel ? panel.steps : [];
+const kicker = stageChoices ? 'Four starting points for different decisions' : isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : null;
 ---
 
 <figure class={stageChoices ? 'bofu-context-visual bofu-context-visual--stages' : tableRows ? 'bofu-context-visual bofu-context-visual--table' : 'bofu-context-visual'} aria-labelledby="bofu-context-title">
   <div class="bofu-context-card">
     <header class="bofu-context-header">
-      <p class="bofu-context-kicker">{stageChoices ? 'Four starting points for different decisions' : isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : 'A practical way to think it through'}</p>
+      {kicker && <p class="bofu-context-kicker">{kicker}</p>}
       <h2 id="bofu-context-title">{panel.title}</h2>
       <p class="bofu-context-intro">{visual[1]}</p>
     </header>
