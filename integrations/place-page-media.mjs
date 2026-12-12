@@ -1402,6 +1402,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
       ? liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText)
       : visualFigure(visual, pageTitle, index, className);
     const targetSection = typeof visual.placement === 'string' ? /^before-section:([A-Za-z][\w-]*)$/u.exec(visual.placement) : null;
+    const afterTargetSection = typeof visual.placement === 'string' ? /^after-section:([A-Za-z][\w-]*)$/u.exec(visual.placement) : null;
     if (visual.placement === 'before-first-h2') {
       const firstH2 = /<h2\b/i.exec(out);
       if (firstH2) out = out.slice(0, firstH2.index) + figure + '\n' + out.slice(firstH2.index);
@@ -1410,6 +1411,10 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
       const sectionId = targetSection[1];
       const targetHeading = new RegExp('<h2\\b(?=[^>]*\\bid=(?:"|\\x27)' + sectionId + '(?:"|\\x27))[^>]*>', 'i').exec(out);
       if (targetHeading) out = out.slice(0, targetHeading.index) + figure + '\n' + out.slice(targetHeading.index);
+      else out = insertAfterHeading(out, figure, keywords[visual.type] || keywords.detail || [], used);
+    } else if (afterTargetSection) {
+      const targetHeading = headingTargets(out).find((heading) => heading.id === afterTargetSection[1]);
+      if (targetHeading) out = out.slice(0, targetHeading.end) + '\n' + figure + out.slice(targetHeading.end);
       else out = insertAfterHeading(out, figure, keywords[visual.type] || keywords.detail || [], used);
     } else {
       out = insertAfterHeading(out, figure, keywords[visual.type] || keywords.detail || [], used);
