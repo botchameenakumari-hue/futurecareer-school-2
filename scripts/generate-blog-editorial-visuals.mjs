@@ -3684,6 +3684,12 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
       }
     });
   }
+  if (category === 'career-guidance' && slug === 'choosing-a-career-path-during-college-india') {
+    // This route already has an authored cover and three authored explainers.
+    // Its generated-r11 hero was orphaned from the rendered page and duplicated
+    // the headline inside an empty three-step graphic, so retain no generated set.
+    manifest.splice(0, manifest.length);
+  }
   // Figure labels and values are corrected after the route-specific content is
   // assembled. Re-render the hero from that final data so the raster hero and
   // social preview cannot retain the earlier, incorrect labels.
@@ -3714,7 +3720,7 @@ const selectedHeroFigures = heroWithoutFigures.has(route) ? [] : routeHeroFigure
   // responsive HTML. Their former raster twins are not used by the page, so
   // remove any left by earlier generator versions instead of retaining dead
   // WebP files in the repository.
-  const retainedAssets = new Set([`${slug}-social.jpg`]);
+  const retainedAssets = new Set(manifest.some((visual) => visual.type === 'hero') ? [`${slug}-social.jpg`] : []);
   for (const visual of manifest) {
     if (visual.type !== 'hero' && visual.content) continue;
     for (const asset of [visual.file, visual.mobile]) if (asset) retainedAssets.add(asset);
