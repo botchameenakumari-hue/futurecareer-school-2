@@ -514,6 +514,7 @@ function insertAfterHeading(html, visual, keywords, used) {
     const genericVisualHeadings = new Set([
       'compare the main options', 'questions worth asking', 'useful figures',
       'key ideas at a glance', 'key ideas to weigh', 'practical next steps', 'supporting evidence',
+      'evidence to keep in view',
     ]);
     const normalizedVisualHeading = normalize(plainText(innerHeading));
     const targetIsContextual = target === sourceTarget
@@ -531,11 +532,17 @@ function insertAfterHeading(html, visual, keywords, used) {
       placedVisual = visual.replace(headingTag, `<h3>${escapeVisualText(target.text)}</h3>`);
     } else if (headingTag && visualWords.length >= 3 && sharedWords.length >= 4 && sharedWords.length / visualWords.length >= 0.65) {
       placedVisual = visual.replace(headingTag, `<h3>${escapeVisualText(target.text)}</h3>`);
-    } else if (headingTag && genericVisualHeadings.has(normalizedVisualHeading) && targetIsContextual) {
+    } else if (headingTag && genericVisualHeadings.has(normalizedVisualHeading) && targetIsContextual
+      && !genericVisualHeadings.has(normalize(target.text))) {
       // Replace repeated type-only headings with the selected article section;
       // the visual's kicker already identifies whether it is a comparison,
       // checklist, figure set, summary, sequence, or evidence card.
       placedVisual = visual.replace(headingTag, `<h3>${escapeVisualText(target.text)}</h3>`);
+    }
+    const finalHeadingHtml = (placedVisual.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || '';
+    const finalHeading = plainText(finalHeadingHtml).trim();
+    if (finalHeading && /\baria-label="[^"]*"/i.test(placedVisual)) {
+      placedVisual = placedVisual.replace(/\baria-label="[^"]*"/i, `aria-label="${escapeAttr(finalHeading)}"`);
     }
   }
   used.add(target.index);
@@ -864,7 +871,12 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     return fallback;
   };
   const registerPhrases = (value) => { for (const key of phraseKeys(value)) panelPhrases.add(key); };
-  const headingFallback = ({ hero: 'A Clearer Decision', summary: 'Key Ideas to Weigh', matrix: 'Compare the Main Options', proof: 'Useful Figures', checklist: 'Questions Worth Asking', chain: 'Practical Next Steps', detail: 'Supporting Evidence' })[visual.type] || 'Career Evidence';
+  const detailHeadingIsSpecific = visual.type === 'detail'
+    && heading
+    && !/^(?:supporting evidence|evidence to keep in view|career evidence)$/i.test(heading);
+  const headingFallback = detailHeadingIsSpecific
+    ? heading
+    : ({ hero: 'A Clearer Decision', summary: 'Key Ideas to Weigh', matrix: 'Compare the Main Options', proof: 'Useful Figures', checklist: 'Questions Worth Asking', chain: 'Practical Next Steps', detail: 'Supporting Evidence' })[visual.type] || 'Career Evidence';
   const initialHeadingWords = visualWordCount(initialHeading);
   const headingTooLong = initialHeadingWords > (visual.type === 'hero' ? 14 : 7);
   const headingIsPageTitle = visual.type !== 'hero' && normalizeHeading(initialHeading) === normalizeHeading(pageTitle);
@@ -894,7 +906,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       return normalized && !sourceText.some((source) => source === normalized || source.includes(normalized));
     }).map((text) => renderCopy(text, 'article-live-supporting', visible, block)).join('') : '';
     const steps = Array.isArray(block.steps) ? block.steps.filter(Boolean) : [];
-    const stepsHtml = steps.length ? `<ol class="article-live-items article-live-items--chain">${steps.map((step) => `<li class="article-live-item article-live-item--plain">${renderCopy(typeof step === 'string' ? step : [step.title, step.body].filter(Boolean).join(': '), 'article-live-item__text', visible, block)}</li>`).join('')}</ol>` : '';
+    const stepsHtml = steps.length ? `<ol class="article-live-items article-live-items--chain">${steps.map((step) => { const text = typeof step === 'string' ? step : [step.title, step.body].filter(Boolean).join(': '); const content = block.allowSourceRepeat ? `<p class="article-live-item__text">${escapeVisualText(text)}</p>` : renderCopy(text, 'article-live-item__text', visible, block); return `<li class="article-live-item article-live-item--plain">${content}</li>`; }).join('')}</ol>` : '';
     const renderSectionLink = () => {
       const href = String(block.sectionHref || '');
       const label = cleanVisualText(block.sectionLinkText || '');
@@ -1091,7 +1103,6 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         return `<div class="article-live-stat${figure.inlineLabel ? ' article-live-stat--inline' : ''}"><strong>${valueTokens}</strong><span>${escapeVisualText(label)}</span></div>`;
       };
       const shown = [];
-      const deferred = [];
       if (!visible) for (const figure of figures) {
         const label = cleanVisualText(figure.label || '');
         const text = `${cleanVisualText(figure.value || '')} ${label}`;
@@ -1105,32 +1116,16 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         if (collidesWithEarlierPanel(`${value} ${label}`)) label = compactVisualLabel(label);
         if (collidesWithEarlierPanel(`${value} ${label}`)) continue;
         const words = visualWordCount(value) + visualWordCount(label);
-        if (visibleWordCount + words <= maxVisibleWords) {
-          shown.push({ figure, label });
-          visibleWordCount += words;
-          registerPhrases(`${value} ${label}`);
-        } else {
-          deferred.push(figure);
-          registerPhrases(`${value} ${label}`);
-        }
-      }
-      if (visible && deferred.length) {
-        while (shown.length && visibleWordCount + 2 > maxVisibleWords) {
-          const { figure, label } = shown.pop();
-          const words = visualWordCount(figure.value || '') + visualWordCount(label || '');
-          visibleWordCount -= words;
-          deferred.unshift(figure);
-        }
-        visibleWordCount += 2;
+        shown.push({ figure, label });
+        visibleWordCount += words;
+        registerPhrases(`${value} ${label}`);
       }
       const stats = shown.length ? `<div class="article-live-stats">${shown.map(({ figure, label }) => renderFigure(figure, false, label)).join('')}</div>` : '';
-      const moreStats = deferred.length ? `<details class="article-live-more-figures"><summary>More figures</summary><div class="article-live-stats">${deferred.map((figure) => renderFigure(figure, true)).join('')}</div></details>` : '';
-      return `${answer}${stats}${moreStats}${sourceNotes}${stepsHtml}${renderSupporting()}`;
+      return `${answer}${stats}${sourceNotes}${stepsHtml}${renderSupporting()}`;
     }
     const items = Array.isArray(block.items) ? block.items : [];
     const listTag = block.type === 'chain' ? 'ol' : 'ul';
     const listClass = block.type === 'checklist' ? ' article-live-items--checklist' : block.type === 'chain' ? ' article-live-items--chain' : '';
-    const deferredItems = [];
     const visibleItems = items.map((item) => {
       let text = cleanVisualText(item.text || '').replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
       if (text && !/[.!?]$/.test(text)) text += '.';
@@ -1143,21 +1138,12 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       }
       const itemWords = visualWordCount(itemHeading) + visualWordCount(text);
       if (collidesWithEarlierPanel(itemCopy)) return '';
-      if (visibleWordCount + itemWords + 2 <= maxVisibleWords) {
-        visibleWordCount += visualWordCount(itemHeading) + visualWordCount(text);
-        registerPhrases(itemCopy);
-        return `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`;
-      }
-      deferredItems.push({ itemHeading, text });
+      visibleWordCount += itemWords;
       registerPhrases(itemCopy);
-      return '';
+      return `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`;
     });
     const itemsHtml = visibleItems.some(Boolean) ? `<${listTag} class="article-live-items${listClass}">${visibleItems.join('')}</${listTag}>` : '';
-    const moreItems = deferredItems.length
-      ? `<details class="article-live-more"><summary>More ${block.type === 'checklist' ? 'checks' : block.type === 'chain' ? 'steps' : 'points'}</summary><${listTag} class="article-live-items${listClass}">${deferredItems.map(({ itemHeading, text }) => `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`).join('')}</${listTag}></details>`
-      : '';
-    if (deferredItems.length) visibleWordCount += 2;
-    return `${answer}${itemsHtml}${moreItems}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
+    return `${answer}${itemsHtml}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
   };
   const sourceSections = content.kind === 'bundle'
     ? [...new Set((content.blocks || []).map((block) => block.sourceSectionId).filter(Boolean))]
@@ -1193,23 +1179,10 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       return `<p class="${className}">${escapeVisualText(text)}</p>`;
     }
     const words = visualWordCount(text);
-    if (visibleWordCount + words <= maxVisibleWords && !collidesWithEarlierPanel(text)) {
-      visibleWordCount += words;
-      registerPhrases(text);
-      return `<p class="${className}">${escapeVisualText(text)}</p>`;
-    }
     if (collidesWithEarlierPanel(text)) return '';
-    const sectionLabel = plainText(sourceBlock?.sourceSectionTitle || sourceBlock?.heading || visual.heading || '').trim();
-    const usableSectionLabel = sectionLabel && visualWordCount(sectionLabel) <= 7 && !isIncompleteVisualHeading(sectionLabel)
-      ? sectionLabel
-      : 'Open the full detail';
-    const label = fitHeading(usableSectionLabel, 'Open the full detail');
-    const labelWords = visualWordCount(label);
-    if (visibleWordCount + labelWords > maxVisibleWords) return '';
-    visibleWordCount += labelWords;
-    registerPhrases(label);
+    visibleWordCount += words;
     registerPhrases(text);
-    return `<details class="article-live-compact-detail"><summary class="${className}">${escapeVisualText(label)}</summary><p>${escapeVisualText(text)}</p></details>`;
+    return `<p class="${className}">${escapeVisualText(text)}</p>`;
   };
   const first = blocks[0] ? `<div class="article-live-primary">${renderBlock(blocks[0])}</div>` : '';
   const singleProofFigure = visual.type === 'proof'
