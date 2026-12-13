@@ -152,17 +152,19 @@ function processService(html, doc) {
   const kids = elementChildren(body);
   const media = kids.filter((el) => ['bofu-image', 'bofu-diagrams', 'bofu-context-visual'].some((c) => classes(el).includes(c)));
   if (!media.length) return null;
-  // The nav can sit directly in <body> or inside the <main id="page-content"> wrapper that assessment pages use.
+  // Place service visuals after the authored hero so the H1 and lead copy remain first.
+  const hero = findFirst(body, (el) => attr(el, 'id') === 'hero');
   const navEl = findFirst(body, (el) => el.tagName === 'header' && attr(el, 'id') === 'nav');
   const navSiblings = navEl && navEl.parentNode ? elementChildren(navEl.parentNode) : [];
   const navIndex = navSiblings.indexOf(navEl);
   const operations = [];
   const target = navIndex >= 0 ? navSiblings[navIndex + 1] : null;
-  if (media.length && target && !media.includes(target)) {
+  if (media.length && !media.includes(hero)) {
     const mediaHtml = media.map((m) => html.slice(m.sourceCodeLocation.startOffset, m.sourceCodeLocation.endOffset)).join('\n');
     for (const m of media) operations.push({ start: m.sourceCodeLocation.startOffset, end: m.sourceCodeLocation.endOffset, text: '' });
-    const at = ['article', 'main'].includes(target.tagName) ? insertionPointInside(target, html) : target.sourceCodeLocation.endOffset;
-    operations.push({ start: at, end: at, text: '\n' + mediaHtml + '\n' });
+    const at = hero?.sourceCodeLocation?.endOffset
+      ?? (target ? (['article', 'main'].includes(target.tagName) ? insertionPointInside(target, html) : target.sourceCodeLocation.endOffset) : null);
+    if (at !== null) operations.push({ start: at, end: at, text: '\n' + mediaHtml + '\n' });
   }
   return splice(html, operations);
 }
