@@ -1363,9 +1363,14 @@ function enrichThinBlogVisuals(html) {
     find(n);
     if (fragment.length < 20) continue;
     const prefix = fragment.replace(/[.!?]+$/, '').toLowerCase();
-    const match = source.find((s) => ['p', 'li'].includes(s.tag) && s.text.toLowerCase().startsWith(prefix) && s.text.length > fragment.length + 35);
+    const match = source.find((s) => {
+      if (!['p', 'li'].includes(s.tag)) return false;
+      const at = s.text.toLowerCase().indexOf(prefix);
+      return at >= 0 && (at === 0 || /[.!?]\s*$/u.test(s.text.slice(0, at))) && s.text.length > at + prefix.length + 35;
+    });
     if (!match) continue;
-    const tail = match.text.slice(prefix.length).replace(/^[.!?\s]+/, '');
+    const offset = match.text.toLowerCase().indexOf(prefix);
+    const tail = match.text.slice(offset + prefix.length).replace(/^[.!?\s]+/, '');
     const sentence = tail.match(/^.{35,220}?[.!?](?:\s|$)/u)?.[0]?.trim();
     if (!sentence || /[\d₹%]/u.test(sentence) || used.some((v, j) => j !== i && v.includes(sentence.toLowerCase()))) continue;
     let figure = html.slice(loc.startOffset, loc.endOffset);
