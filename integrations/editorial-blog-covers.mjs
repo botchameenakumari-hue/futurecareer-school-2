@@ -53,7 +53,55 @@ const categoryCovers = {
   'skill-roadmaps':'skills',skills:'skills','stream-selection':'college','study-abroad':'abroad',
   'portfolio-proof-of-work':'skills',
 };
+// Reviewed interview covers use the work of the profession as the subject.
+const interviewCovers = {
+  "why-did-you-choose-accounting-as-a-career-interview-answer-india": [
+    "interview-accounting",
+    "An open ledger, calculator and pencil on a wooden desk."
+  ],
+  "why-did-you-choose-ca-as-a-career-interview-answer-india": [
+    "interview-accounting",
+    "A ruled ledger and calculator sit beside a pencil and brass ruler."
+  ],
+  "why-did-you-choose-civil-engineering-as-a-career-interview-answer-india": [
+    "interview-civil",
+    "A bridge pier and exposed reinforcement appear above a structural drawing."
+  ],
+  "why-did-you-choose-cyber-security-as-a-career-interview-answer-india": [
+    "interview-cyber",
+    "A server rack and laptop in a dark equipment room."
+  ],
+  "why-did-you-choose-data-science-as-a-career-interview-answer-india": [
+    "interview-data",
+    "A scatter plot and printed charts sit beside a pencil."
+  ],
+  "why-did-you-choose-graphic-design-as-a-career-interview-answer-india": [
+    "interview-design",
+    "Printed geometric color studies and a ruler on a design desk."
+  ],
+  "why-did-you-choose-nursing-as-a-career-interview-answer-india": [
+    "interview-nursing",
+    "Folded nursing scrubs and a stethoscope beside a hospital window."
+  ],
+  "why-did-you-choose-law-as-a-career-interview-answer-india": [
+    "interview-law",
+    "An open law book and notes in a wood-panelled library."
+  ],
+  "why-did-you-choose-software-testing-or-qa-as-a-career-interview-answer-india": [
+    "interview-testing",
+    "A laptop interface beside a testing checklist and stopwatch."
+  ],
+  "why-did-you-choose-technical-writing-as-a-career-interview-answer-india": [
+    "interview-writing",
+    "An illustrated technical manual and a ruled notebook with a pencil."
+  ]
+};
 export function editorialBlogCover(category, slug) {
+  if (category === 'interviews' && Object.hasOwn(interviewCovers, slug)) {
+    const [key, alt] = interviewCovers[slug];
+    const base = '/images/blog/editorial-covers/' + key;
+    return { key, src: base + '.webp', social: base + '-social.jpg', alt, width: 720, height: 1080 };
+  }
   if (category === 'career-change' && slug === 'it-to-non-it-career-switch-india') {
     const base = '/images/blog/editorial-covers/it-to-non-it';
     return {
