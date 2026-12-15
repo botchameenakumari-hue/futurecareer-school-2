@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
+import { applyArticlePortrait } from './article-portrait-covers.mjs';
 import { editorialBlogCover } from './editorial-blog-covers.mjs';
 import { addArticleComparison } from './article-comparison-art.mjs';
 import { addArticleSequence } from './article-sequence-art.mjs';
@@ -1555,6 +1556,12 @@ export default function placePageMedia() {
               html = setMeta(html, 'og:image', SITE + social);
               html = setMeta(html, 'twitter:image', SITE + social);
               stats.blogBaseline += 1;
+            }
+            const portrait = applyArticlePortrait(html, route);
+            if (portrait) {
+              html = portrait.html;
+              html = setMeta(html, 'og:image', SITE + portrait.social);
+              html = setMeta(html, 'twitter:image', SITE + portrait.social);
             }
             const coverKey = html.match(/data-cover-art="([a-z-]+)"/)?.[1];
             if (coverKey) {

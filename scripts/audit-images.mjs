@@ -145,9 +145,12 @@ for (const file of walk(dist)) {
         && attr(tag, 'alt').length >= 25;
       const coverKey = body.match(/<figure\b[^>]*\bdata-cover-art="([a-z-]+)"[^>]*>/)?.[1];
       const illustratedCover = Boolean(coverKey && src === '/images/blog/editorial-covers/' + coverKey + '.webp' && info.w >= 480 && info.w * 3 === info.h * 2 && attr(tag, 'alt').length >= 25);
+      const portraitKey = body.match(/<figure\b[^>]*\bdata-portrait-cover="([a-z0-9-]+)"[^>]*>/)?.[1];
+      const portraitCover = Boolean(portraitKey && src === '/images/blog/individual-portraits/' + portraitKey + '.webp'
+        && info.w * 3 === info.h * 2 && attr(tag, 'alt').length >= 25);
       const comparisonArt = /^\/images\/blog\/section-comparisons\//.test(src) &&
         /<div class="article-comparison-art" data-source-comparison="[\w-]+"><picture>[^]*$/i.test(body.slice(Math.max(0, body.indexOf(tag) - 300), body.indexOf(tag)));
-      if (!isFigure && !captionFreeEditorialCover && !illustratedCover && !comparisonArt) fail('explanatory image has no caption', route, src);
+      if (!isFigure && !captionFreeEditorialCover && !illustratedCover && !portraitCover && !comparisonArt) fail('explanatory image has no caption', route, src);
     }
   }
   if (isBlog) {
