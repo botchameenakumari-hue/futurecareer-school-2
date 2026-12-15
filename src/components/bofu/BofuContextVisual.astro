@@ -5,7 +5,10 @@ const path = Astro.url.pathname;
 const isAssessmentPlatformReview = path === '/services/career-counselling-and-career-guidance/best-career-assessment-platform/';
 const isAptitudeTestReview = path === '/services/career-counselling-and-career-guidance/best-career-aptitude-test/';
 const isPsychometricStagePage = path === '/services/career-counselling-and-career-guidance/career-counselling-psychometric-test/';
-const visual = isPsychometricStagePage ? ['context-psychometric-stage-guide', 'The right assessment depends on the decision in front of you, from choosing a stream to planning a career pivot.']
+const serviceSlug = /^\/services\/career-counselling-and-career-guidance\/([^/]+)\/$/.exec(path)?.[1] ?? '';
+const tailoredKey = 'service-' + serviceSlug;
+const tailoredEntry = (serviceContextArt as Record<string, { title?: string; caption?: string; steps: string[][] }>)[tailoredKey];
+const visual = tailoredEntry?.title ? [tailoredKey, tailoredEntry.caption ?? tailoredEntry.title] : (isPsychometricStagePage ? ['context-psychometric-stage-guide', 'The right assessment depends on the decision in front of you, from choosing a stream to planning a career pivot.']
   : isAptitudeTestReview ? ['context-aptitude-distinctions', 'Aptitude, interest, personality, and skill describe different things. Read each result for the question it can answer.']
   : isAssessmentPlatformReview ? ['context-assessment-platform', 'Check the method, price, currentness, next action, and stage fit before trusting a result.']
   : path.includes('/assessments') ? ['context-assessment-map', 'A result is a clue to test, not a career verdict.']
@@ -29,7 +32,7 @@ const visual = isPsychometricStagePage ? ['context-psychometric-stage-guide', 'T
   : /after-12th|11th|12th|stream|pcm|pcb|commerce|arts/.test(path) ? ['context-after-12th', 'Choose the work first; then compare routes.']
   : /graduate|graduation|freshers|college|b-tech|bba|bcom|bsc|mba/.test(path) ? ['context-graduate-pathway', 'Close the gap between study and work with proof.']
   : /professional|career-change|executive|adult|women-returning|entrepreneur/.test(path) ? ['context-professional-pivot', 'Carry proven strengths while learning what the new role needs.']
-  : ['context-holistic-framework', 'Fit, opportunity, skills, and money belong together.'];
+  : ['context-holistic-framework', 'Fit, opportunity, skills, and money belong together.']);
 
 const content = {
   'context-after-12th': { title: 'After Class 12', steps: [['Destination', 'Picture the work'], ['Route', 'Degree or skill'], ['Capability', 'Build what is needed'], ['Evidence', 'Show what you can do']] },
@@ -74,7 +77,7 @@ const content = {
   'context-study-abroad': { title: 'Compare study abroad with the full cost', steps: [['Course', 'Check recognition'], ['Cost', 'Count the full spend'], ['Outcome', 'Verify work options'], ['Fit', 'Compare the life']] },
   'context-women-returning': { title: 'Return to work with proof and choice', steps: [['Experience', 'Name what you bring'], ['Refresh', 'Update one skill'], ['Proof', 'Show recent work'], ['Return', 'Choose the right role']] },
 };
-const panel = content[visual[0]] ?? content['context-holistic-framework'];
+const panel = content[visual[0]] ?? (tailoredEntry?.title ? { title: tailoredEntry.title, steps: tailoredEntry.steps } : content['context-holistic-framework']);
 const assessmentRows = 'rows' in panel ? panel.rows : null;
 const comparisonRows = 'comparisonRows' in panel ? panel.comparisonRows : null;
 const stageChoices = 'stages' in panel ? panel.stages : null;
