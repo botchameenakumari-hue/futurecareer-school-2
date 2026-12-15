@@ -8,7 +8,11 @@ const covers = new Map([
   ['/blog/career-options/actuarial-science-careers/', ['actuarial', 'A house key and closed umbrella lie beside risk ledgers and a curved plot']],
   ['/blog/skill-roadmaps/full-stack-developer-roadmap-india/', ['full-stack', 'A laptop sits beneath translucent layers showing an interface, a server and a database']],
   ['/blog/stream-selection/career-chart-after-10th/', ['after-class-10', 'A student draws a geometric construction beside a pressed leaf in an exercise book']],
-  ['/blog/study-abroad/canada-vs-germany-for-masters-india/', ['canada-germany', 'Two travel notebooks and a globe sit on a desk by a window']]
+  ['/blog/study-abroad/canada-vs-germany-for-masters-india/', ['canada-germany', 'Two travel notebooks and a globe sit on a desk by a window']],
+  ["/blog/career-options/career-after-bcom-in-india/",["bcom","An open commerce ledger and calculator sit beside financial charts and working papers"]],
+  ["/blog/career-options/career-after-civil-engineering-in-india/",["civil-engineering","A bridge model stands on a drafting table beside structural plans and a scale ruler"]],
+  ["/blog/career-options/biotechnology-career-options/",["biotechnology","A microscope, cell culture dish and botanical specimen sit on a laboratory bench"]],
+  ["/blog/career-options/career-options-after-12th/",["after-12th","A student looks toward a university courtyard from a desk with science and project notebooks"]]
 ]);
 
 export function applyArticlePortrait(html, route) {
