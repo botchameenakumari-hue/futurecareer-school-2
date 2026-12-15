@@ -5,7 +5,8 @@ import sharp from 'sharp';
 const data = JSON.parse(await fs.readFile('src/config/serviceContextArt.json', 'utf8'));
 const out = 'public/images/service-context';
 await fs.mkdir(out, { recursive: true });
-const sizes = {};
+const only = new Set((process.env.SERVICE_ART_KEYS || '').split(',').filter(Boolean));
+const sizes = only.size ? JSON.parse(await fs.readFile('src/config/serviceContextArtSizes.json', 'utf8')) : {};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const measure = (s, size) => [...s].reduce((n, c) => n + (/[ilI.,:;'!| ]/.test(c) ? .36 : /[MW@%₹]/.test(c) ? 1.02 : /[A-Z]/.test(c) ? .76 : .65), 0) * size;
 function wrap(s, w, size) {
@@ -73,6 +74,7 @@ function draw(panel, mobile) {
   return { svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+rect(0,0,w,h,paper)+shapes+'</svg>' };
 }
 for (const [key,panel] of Object.entries(data)) {
+  if (only.size && !only.has(key)) continue;
   sizes[key] = {};
   for (const mobile of [false,true]) {
     const result = await sharp(Buffer.from(draw(panel,mobile).svg)).resize({width:mobile?1080:1600}).webp({quality:82,effort:6}).toBuffer({resolveWithObject:true});
