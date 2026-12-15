@@ -96,6 +96,28 @@ const interviewCovers = {
     "An illustrated technical manual and a ruled notebook with a pencil."
   ]
 };
+const furtherInterviewCovers = {
+  "why-did-you-choose-bpo-as-a-career-interview-answer-india": "bpo",
+  "why-did-you-choose-business-analyst-as-a-career-interview-answer-india": "data-work",
+  "why-did-you-choose-business-development-as-a-career-interview-answer-india": "workplace",
+  "why-did-you-choose-business-management-as-a-career-interview-answer-india": "workplace",
+  "why-did-you-choose-international-business-as-a-career-interview-answer-india": "workplace",
+  "why-did-you-choose-sales-as-a-career-interview-answer-india": "workplace",
+  "why-did-you-choose-finance-as-a-career-interview-answer-india": "finance",
+  "why-did-you-choose-digital-marketing-as-a-career-interview-answer-india": "design",
+  "why-did-you-choose-hotel-management-as-a-career-interview-answer-india": "interview-hospitality",
+  "why-did-you-choose-logistics-as-a-career-interview-answer-india": "interview-logistics",
+  "why-did-you-choose-mechanical-engineering-as-a-career-interview-answer-india": "engineering",
+  "why-did-you-choose-pharmacy-as-a-career-interview-answer-india": "medicine",
+  "why-did-you-choose-pharmacovigilance-as-a-career-interview-answer-india": "medicine",
+  "why-did-you-choose-project-management-as-a-career-interview-answer-india": "work-planning",
+  "why-did-you-choose-real-estate-as-a-career-interview-answer-india": "architecture",
+  "why-did-you-choose-hr-as-a-career-interview-answer-india": "interview-recruitment",
+  "why-did-you-choose-recruitment-as-a-career-interview-answer-india": "interview-recruitment",
+  "why-did-you-choose-salesforce-as-a-career-interview-answer-india": "software",
+  "why-did-you-choose-sap-as-a-career-interview-answer-india": "software",
+  "why-did-you-choose-teaching-as-a-career-interview-answer-india": "teaching"
+};
 export function editorialBlogCover(category, slug) {
   if (category === 'interviews' && Object.hasOwn(interviewCovers, slug)) {
     const [key, alt] = interviewCovers[slug];
@@ -125,6 +147,17 @@ export function editorialBlogCover(category, slug) {
       alt: 'A hand places a code component into a software interface beside technical plans.',
       width: 768, height: 1152
     };
+  }
+  if (category === 'interviews' && Object.hasOwn(furtherInterviewCovers, slug)) {
+    const key = furtherInterviewCovers[slug];
+    const base = '/images/blog/editorial-covers/' + key;
+    const extra = {
+      'interview-hospitality': 'A brass bell and reservation book at a hotel reception desk.',
+      'interview-logistics': 'Shipping containers and a route map at a warehouse dispatch desk.',
+      'interview-recruitment': 'Candidate portfolios and interview notes on a hiring desk.'
+    };
+    const large = key.startsWith('interview-') || Object.hasOwn(newCoverDescriptions, key);
+    return { key, src: base + '.webp', social: base + '-social.jpg', alt: extra[key] || covers[key], width: large ? 720 : 512, height: large ? 1080 : 768 };
   }
   const reviewed = studyCoverKey(category, slug) || educationCoverKey(category, slug) || reviewedCoverKey(category, slug);
   if (reviewed && covers[reviewed]) {
