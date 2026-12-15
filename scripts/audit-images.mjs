@@ -18,7 +18,8 @@ const walk = (dir) =>
 const sizeCache = new Map();
 function imageSize(src) {
   if (sizeCache.has(src)) return sizeCache.get(src);
-  const file = join(pub, src);
+  const publicFile = join(pub, src);
+  const file = existsSync(publicFile) ? publicFile : join(dist, src);
   let out = null;
   if (existsSync(file)) {
     const b = readFileSync(file);
@@ -144,7 +145,9 @@ for (const file of walk(dist)) {
         && attr(tag, 'alt').length >= 25;
       const coverKey = body.match(/<figure\b[^>]*\bdata-cover-art="([a-z-]+)"[^>]*>/)?.[1];
       const illustratedCover = Boolean(coverKey && src === '/images/blog/editorial-covers/' + coverKey + '.webp' && info.w === 512 && info.h === 768 && attr(tag, 'alt').length >= 25);
-      if (!isFigure && !captionFreeEditorialCover && !illustratedCover) fail('explanatory image has no caption', route, src);
+      const comparisonArt = /^\/images\/blog\/section-comparisons\//.test(src) &&
+        /<div class="article-comparison-art" data-source-comparison="[\w-]+"><picture>[^]*$/i.test(body.slice(Math.max(0, body.indexOf(tag) - 300), body.indexOf(tag)));
+      if (!isFigure && !captionFreeEditorialCover && !illustratedCover && !comparisonArt) fail('explanatory image has no caption', route, src);
     }
   }
   if (isBlog) {
