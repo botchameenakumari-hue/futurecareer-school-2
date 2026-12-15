@@ -32,7 +32,13 @@ const covers = new Map([
   ["/blog/government-jobs/government-job-vs-startup-job-stability-india/",["government-startup","A civic building and a small startup studio face the same busy street"]],
   ["/blog/study-abroad/education-loan-for-study-abroad-india/",["education-loan","A student and bank adviser review a tuition estimate and admission letter"]],
   ["/blog/college-degrees/best-mba-specializations-india/",["mba-specializations","Business students work through case materials around a seminar table"]],
-  ["/blog/college-degrees/certificate-courses-for-law-students/",["law-courses","A law student studies a casebook in a university moot court"]]
+  ["/blog/college-degrees/certificate-courses-for-law-students/",["law-courses","A law student studies a casebook in a university moot court"]],
+  ["/blog/career-guidance/what-is-career-counselling/",["counselling","A student and counsellor compare a small project with notes at a desk"]],
+  ["/blog/career-guidance/what-to-do-after-12th-confused/",["after-school","A student arranges course notebooks and a small model on a desk"]],
+  ["/blog/career-guidance/why-career-counseling-is-important/",["counselling-value","A decision notebook, bridge model and folded maps sit on a blue worktable"]],
+  ["/blog/career-options/bio-student-career-options-after-12th-without-neet/",["biology-paths","A microscope and botanical specimens fill a biology workbench"]],
+  ["/blog/career-options/career-options-after-12th-commerce/",["commerce-paths","A learner works through a ledger and receipts at a shop counter"]],
+  ["/blog/career-options/career-options-after-12th-science/",["science-paths","A student uses a prism beside an experiment notebook"]],
 ]);
 
 export function applyArticlePortrait(html, route) {
