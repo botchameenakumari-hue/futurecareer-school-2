@@ -125,6 +125,18 @@ const covers = new Map([
   ["/blog/career-options/mba-after-bcom-worth-it-in-india/",["mba-specializations","A business seminar group reviews case notes together"]],
   ["/blog/college-degrees/job-oriented-courses-for-ece-students/",["electrical-engineering","Hands test a circuit board with a multimeter and schematic nearby"]],
   ["/blog/college-degrees/courses-for-pcm-mpc-science-students-after-12th/",["science-paths","A learner explores a prism experiment beside a science notebook"]],
+  ["/blog/career-options/career-chart-after-12th/",["chart-after-12","A geometry notebook and college prospectus lie on a student’s desk"]],
+  ["/blog/career-options/career-options-after-12th-except-engineering/",["beyond-engineering","A student considers an architecture model, a ledger and a camera"]],
+  ["/blog/career-options/career-options-after-12th-except-medical/",["beyond-medicine","An optometry lens and anatomy model sit beside a microscope"]],
+  ["/blog/career-options/career-options-after-12th-pcm/",["pcm-pathways","A student draws a geometric structure beside a mechanical model"]],
+  ["/blog/career-options/career-options-for-multitaskers-india/",["multitasker","Hands arrange project materials and a calendar in priority order"]],
+  ["/blog/career-options/information-science-career-opportunities/",["information-science","A library catalogue desk connects to a computer workstation"]],
+  ["/blog/career-options/is-biomedical-engineering-a-good-career/",["biomedical-engineering","An engineer examines a medical monitor beside a circuit board"]],
+  ["/blog/career-options/research-scientist-career-options/",["research-scientist","A scientist studies experimental plots beside samples and an optical instrument"]],
+  ["/blog/career-options/science-museum-and-science-centre-careers-india/",["science-museum","A museum educator demonstrates a mechanical exhibit to students"]],
+  ["/blog/career-options/project-manager-career-india-pmp-certification-worth-it/",["project-management","Hands arrange work cards, a milestone calendar and a budget sheet"]],
+  ["/blog/career-options/social-science-career-options/",["social-science","A researcher interviews a participant beside a field notebook and survey papers"]],
+  ["/blog/government-jobs/government-jobs-after-engineering-india/",["government-engineer","A civil engineer reviews bridge plans in a public works site office"]],
 ]);
 
 export function applyArticlePortrait(html, route) {
