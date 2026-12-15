@@ -62,56 +62,76 @@ const designs = [
     ['Licensed pharmacy','Patient-facing care','Consider dispensing, counselling and professional accountability.']
   ], end:'Verify the qualification and registration rules for the role.'}
 ];
-function render(d,mobile) {
+export function render(d,mobile) {
+  // Keep the ink readable while varying accents with the subject.
+  const palette = /GENAI|GENERATIVE AI|ROLE COMPARISON|TOOL MAP|ENTRY ROUTE|PORTFOLIO PROOF/.test(d.kicker)
+    ? { accents:['#315e79','#8d493e','#476e59','#755c37'], fills:['#dce8ed','#f0e0d7','#e0e9de','#eee5d1'] }
+    : /FIRST WEEK|MONEY FIRST|SKILL-GAP|DIRECTION TEST|RESKILLING/.test(d.kicker)
+    ? { accents:['#356259','#a14c36','#435c78','#755729'], fills:['#dfe9df','#f0dfd3','#e0e7ee','#eee4ce'] }
+    : /BCOM|POSTGRADUATE|ENTRY RULES|DECISION TEST|COST AND EVIDENCE|CA OR LAW|LOW-COST|ILLUSTRATIVE BUDGET/.test(d.kicker)
+    ? { accents:['#405e79','#99503d','#526849','#745b35'], fills:['#dfe7eb','#efe0d5','#e1e8d9','#eee4d0'] }
+    : { accents, fills };
+  const colors=palette.accents, shades=palette.fills;
   const W=mobile?320:900, pad=mobile?16:32, inner=W-pad*2;
   let y=pad, svg='';
   function add(x,baseline,s,w,size,color,bold=false,serif=false) {const t=text(x,baseline,s,w,size,color,bold,serif);svg+=t.svg;return t.next;}
-  y=add(pad,y+17,d.kicker,inner,mobile?15:18,accents[1],true)+8;
+  y=add(pad,y+17,d.kicker,inner,mobile?15:18,colors[1],true)+8;
   y=add(pad,y+24,d.title,inner,mobile?25:36,ink,true,true)+8;
   y=add(pad,y+16,d.intro,inner,mobile?16:21,muted)+20;
   const card=(item,x,top,w,i)=>{
     const p=mobile?13:20, tw=w-2*p;
     let parts='', cy=top+p;
     const put=(s,size,c,b=false,ser=false)=>{let t=text(x+p,cy+size,s,tw,size,c,b,ser);parts+=t.svg;cy=t.next+5;};
-    if(d.kind==='pairs') {put(item[0],mobile?17:21,accents[i%4],true);put(item[1],mobile?19:24,ink,true,true);}
-    else if(d.kind==='stats') {put(item[0],mobile?23:30,accents[i%4],true,true);put(item[1],mobile?18:22,ink,true);}
-    else {put(item[0],mobile?15:18,accents[i%4],true);put(item[1],mobile?19:24,ink,true,true);}
+    if(d.kind==='pairs') {put(item[0],mobile?17:21,colors[i%4],true);put(item[1],mobile?19:24,ink,true,true);}
+    else if(d.kind==='stats') {put(item[0],mobile?23:30,colors[i%4],true,true);put(item[1],mobile?18:22,ink,true);}
+    else {put(item[0],mobile?15:18,colors[i%4],true);put(item[1],mobile?19:24,ink,true,true);}
     put(item[2],mobile?16:20,muted);
     const h=cy-top+p-4;
-    return {h,svg:rect(x,top,w,h,fills[i%4],'none',8)+parts};
+    return {h,svg:rect(x,top,w,h,shades[i%4],'none',8)+parts};
   };
   if(d.kind==='grid'||d.kind==='pairs') {
     const cols=mobile?1:2, gap=mobile?12:16, w=(inner-gap*(cols-1))/cols;
     for(let i=0;i<d.items.length;i+=cols) {
-      const cells=d.items.slice(i,i+cols).map((item,j)=>card(item,pad+j*(w+gap),y,w,i+j));
+      const row=d.items.slice(i,i+cols);
+      const cells=row.map((item,j)=>card(item,pad+j*(w+gap),y,row.length===1?inner:w,i+j));
       svg+=cells.map(c=>c.svg).join('');y+=Math.max(...cells.map(c=>c.h))+gap;
     }
   } else {
     for(let i=0;i<d.items.length;i++) {
       const item=d.items[i];
+      if(d.kind==='flow' && !mobile) {
+        const x=pad+48, tw=inner-48, top=y;
+        y=add(x,y+19,item[0],tw,18,colors[i%4],true)+2;
+        y=add(x,y+23,item[1],tw,25,ink,true,true)+3;
+        y=add(x,y+20,item[2],tw,20,muted)+20;
+        svg+=line(pad+15,top+27,pad+15,y-3,rule);
+        svg+='<circle cx="'+(pad+15)+'" cy="'+(top+15)+'" r="15" fill="'+colors[i%4]+'"/>';
+        svg+=text(pad+8,top+20,String(i+1),22,15,'#ffffff',true).svg;
+      } else {
       svg+=line(pad,y,W-pad,y);
       if(d.kind==='stats' || mobile) {
         if(d.kind==='stats') {
-          y=add(pad,y+28,item[0],inner,mobile?24:32,accents[i%4],true,true)+2;
+          y=add(pad,y+28,item[0],inner,mobile?24:32,colors[i%4],true,true)+2;
           y=add(pad,y+19,item[1],inner,mobile?18:23,ink,true)+3;
           y=add(pad,y+16,item[2],inner,mobile?16:20,muted)+16;
         } else {
-          y=add(pad,y+20,item[0],inner,mobile?15:18,accents[i%4],true)+2;
+          y=add(pad,y+20,item[0],inner,mobile?15:18,colors[i%4],true)+2;
           y=add(pad,y+20,item[1],inner,mobile?19:24,ink,true,true)+2;
           y=add(pad,y+16,item[2],inner,mobile?16:20,muted)+16;
         }
       } else {
         let x=pad, widths=[175,230,inner-405], max=0;
-        item.forEach((s,j)=>{let t=text(x,y+27,s,widths[j]-14,j===0?19:20,j===0?accents[i%4]:ink,j<2,j===1);svg+=t.svg;max=Math.max(max,t.next-y);x+=widths[j];});
+        item.forEach((s,j)=>{let t=text(x,y+27,s,widths[j]-14,j===0?19:20,j===0?colors[i%4]:ink,j<2,j===1);svg+=t.svg;max=Math.max(max,t.next-y);x+=widths[j];});
         y+=max+16;
+      }
       }
     }
   }
-  y+=4; svg+=line(pad,y,W-pad,y,accents[0]); y+=8;
-  y=add(pad,y+18,d.end,inner,mobile?16:20,accents[0],true)+pad;
+  y+=4; svg+=line(pad,y,W-pad,y,colors[0]); y+=8;
+  y=add(pad,y+18,d.end,inner,mobile?16:20,colors[0],true)+pad;
   return {width:W,height:Math.ceil(y),svg};
 }
-for(const d of designs) for(const mobile of [false,true]) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) for(const d of designs) for(const mobile of [false,true]) {
   const r=render(d,mobile);
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${r.width}" height="${r.height}">${rect(0,0,r.width,r.height,paper)}${r.svg}</svg>`;
   await sharp(Buffer.from(svg)).resize({width:r.width*2}).webp({quality:85,effort:6}).toFile(path.join(dir,slug+'-'+d.suffix+(mobile?'-mobile':'')+'.webp'));
