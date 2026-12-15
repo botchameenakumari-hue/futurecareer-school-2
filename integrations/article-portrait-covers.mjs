@@ -94,6 +94,18 @@ const covers = new Map([
   ["/blog/career-options/is-pharmacy-a-good-career-in-india/",["pharmacy","A pharmacist checks a medicine package against a prescription"]],
   ["/blog/career-options/journalism-vs-content-writing-career-india/",["journalism-writing","A reporter’s notebook and recorder sit beside a laptop draft and newspaper"]],
   ["/blog/career-options/polymer-science-careers/",["polymer-science","A materials scientist examines polymer sheets and pellets beside a testing instrument"]],
+  ["/blog/career-options/is-doctor-a-good-career-in-india/",["medicine-doctor","A physician listens to a patient beside case notes in a clinic"]],
+  ["/blog/career-options/is-fashion-designing-a-good-career-in-india/",["fashion-design","A dress form stands beside fabric swatches and pattern paper"]],
+  ["/blog/career-options/is-food-technology-a-good-career-in-india/",["food-technology","A gloved hand checks grain samples on a food laboratory bench"]],
+  ["/blog/career-options/is-graphic-design-a-good-career-in-india/",["graphic-design","A designer arranges poster studies and ink swatches on a studio table"]],
+  ["/blog/career-options/is-marine-engineering-a-good-career/",["marine-engineering","A technician checks a gauge in a ship’s engine room"]],
+  ["/blog/career-options/is-medical-coding-a-good-career-in-india/",["medical-coding","A clinical chart sits beside an electronic record on a coder’s desk"]],
+  ["/blog/career-options/is-microbiology-a-good-career/",["microbiology","A microscope and petri dishes sit on a university laboratory bench"]],
+  ["/blog/career-options/is-optometry-a-good-career/",["optometry","An optometrist adjusts a phoropter during an eye examination"]],
+  ["/blog/career-options/is-physiotherapy-a-good-career-in-india/",["physiotherapy","A physiotherapist guides a shoulder exercise in a rehabilitation studio"]],
+  ["/blog/career-options/is-veterinary-a-good-career/",["veterinary","A veterinarian examines a dog on a clinic table"]],
+  ["/blog/career-options/is-video-editing-a-good-career/",["video-editing","A video timeline sits on a monitor beside headphones and shot sketches"]],
+  ["/blog/career-options/library-and-information-science-career-options/",["library-science","A librarian sorts books beside archive shelves and an open catalogue"]],
 ]);
 
 export function applyArticlePortrait(html, route) {
