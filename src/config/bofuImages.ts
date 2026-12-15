@@ -2,6 +2,10 @@
 // Files live at public/images/bofu/<id>.webp. See docs/BOFU_IMAGE_PLAN.md for prompts, sizes, and which pages share each image.
 // A new page picks its image id from the group it belongs to; add one line here. Pages whose file does not exist yet render no image.
 export const BOFU_IMAGE_ALT: Record<string, string> = {
+  "service-counselling": "An adviser and a learner discuss a project sample at a desk",
+  "service-helpline": "A hand holds a phone with a chat beside an open notebook",
+  "service-guidance": "A learner and mentor review project samples on a studio pinboard",
+  "service-locations": "An illustrated tree-lined street with a corner storefront and people walking past",
   "hero-school-students-parents": "A parent and student discuss their notes at a home study table",
   "hero-class-11-12": "A student compares open books at a study desk",
   "hero-stream-specific": "A botanical specimen, geometric compass, ledger and brushes share a drawing table",
@@ -207,10 +211,10 @@ export const BOFU_PAGE_IMAGES: Record<string, string> = {
   "best-career-assessment-platform": "hero-assessment",
   "career-counselling-psychometric-test": "hero-assessment",
   "": "hero-hub",
-  "career-counselling": "hero-career-counselling",
-  "career-guidance": "hero-career-guidance",
-  "career-counselling-helpline": "hero-helpline-whatsapp",
-  "locations": "hero-locations-hub",
+  "career-counselling": "service-counselling",
+  "career-guidance": "service-guidance",
+  "career-counselling-helpline": "service-helpline",
+  "locations": "service-locations",
   "career-counselling-in-delhi-after-10th": "hero-school-students-parents",
   "career-counselling-in-mumbai-after-10th": "hero-school-students-parents",
   "locations/career-counselling-in-delhi": "city-delhi",
@@ -267,6 +271,10 @@ export const BOFU_PAGE_IMAGES: Record<string, string> = {
 
 // Portrait artwork uses the same reviewed group assignments as the service pages.
 export const BOFU_PORTRAIT_IDS = new Set([
+  "service-counselling",
+  "service-helpline",
+  "service-guidance",
+  "service-locations",
   "hero-graduates-college",
   "hero-online-session",
   "hero-working-professionals",
