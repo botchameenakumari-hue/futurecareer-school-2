@@ -2,16 +2,16 @@
 // Files live at public/images/bofu/<id>.webp. See docs/BOFU_IMAGE_PLAN.md for prompts, sizes, and which pages share each image.
 // A new page picks its image id from the group it belongs to; add one line here. Pages whose file does not exist yet render no image.
 export const BOFU_IMAGE_ALT: Record<string, string> = {
-  "hero-school-students-parents": "A Class 10 student and a parent comparing stream options at a desk",
-  "hero-class-11-12": "A Class 11-12 student choosing between Science, Commerce and Arts paths",
-  "hero-stream-specific": "Four study streams shown side by side: biology, maths, commerce and arts",
-  "hero-graduates-college": "A graduate with a laptop planning a skill roadmap after college",
-  "hero-working-professionals": "A working professional weighing a career move at a desk",
-  "hero-online-session": "A one-on-one online career counselling session on video",
-  "hero-pricing": "Simple plan cards and a notebook showing career counselling pricing",
-  "hero-evaluation": "Check the provider’s method, the evidence used and what support continues after the session.",
-  "hero-assessment": "A student considers several career routes on a hand-drawn map",
-  "hero-hub": "The career counselling and guidance service shown as a path from confusion to a next step",
+  "hero-school-students-parents": "A parent and student discuss their notes at a home study table",
+  "hero-class-11-12": "A student compares open books at a study desk",
+  "hero-stream-specific": "A botanical specimen, geometric compass, ledger and brushes share a drawing table",
+  "hero-graduates-college": "A graduate builds a small model beside a portfolio of project work",
+  "hero-working-professionals": "A professional compares a work sample with notes for a new project",
+  "hero-online-session": "A student discusses an open notebook with an adviser on a video call",
+  "hero-pricing": "A calculator and pencil lie beside a receipt and two folders",
+  "hero-evaluation": "A magnifier rests on an open comparison notebook beside two reports",
+  "hero-assessment": "A wooden puzzle and a range of work samples sit beside an open sketchbook",
+  "hero-hub": "A learner and counsellor review an open notebook together in a quiet studio",
   "hero-career-counselling": "A career counsellor and a client reviewing a decision together",
   "hero-career-guidance": "A guidance roadmap from options to a skill-first plan",
   "hero-helpline-whatsapp": "A WhatsApp chat with a career counsellor on a phone",
@@ -264,3 +264,17 @@ export const BOFU_PAGE_IMAGES: Record<string, string> = {
   "locations/career-counselling-in-nagpur": "region-central",
   "locations/career-counselling-in-raipur": "region-central"
 };
+
+// Portrait artwork uses the same reviewed group assignments as the service pages.
+export const BOFU_PORTRAIT_IDS = new Set([
+  "hero-graduates-college",
+  "hero-online-session",
+  "hero-working-professionals",
+  "hero-assessment",
+  "hero-school-students-parents",
+  "hero-class-11-12",
+  "hero-stream-specific",
+  "hero-pricing",
+  "hero-evaluation",
+  "hero-hub"
+]);

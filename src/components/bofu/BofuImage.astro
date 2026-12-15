@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ASSESSMENT_COVER_GROUPS, ASSESSMENT_COVERS } from '../../config/assessmentPracticeVisuals';
-import { BOFU_IMAGE_ALT, BOFU_PAGE_IMAGES } from '../../config/bofuImages';
+import { BOFU_IMAGE_ALT, BOFU_PAGE_IMAGES, BOFU_PORTRAIT_IDS } from '../../config/bofuImages';
 
 export interface Props {
   slug?: string;
@@ -69,17 +69,18 @@ const coverGroup = ASSESSMENT_COVER_GROUPS[assessmentSlug];
 const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
 const exists = cover ? true : id ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) : false;
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
+const portraitCover = !!id && BOFU_PORTRAIT_IDS.has(id);
 const geographicCover = !!id && /^(city|region)-/.test(id);
 const showDiagrams = pathname === '/services/' || pathname === '/services' || pathname === base || (pathname.startsWith(base) && slug === 'career-guidance');
 ---
 
 {exists && (
-  <figure class:list={["bofu-image", { "bofu-image--portrait": !!cover || geographicCover }]}>
+  <figure class:list={["bofu-image", { "bofu-image--portrait": !!cover || geographicCover || portraitCover }]}>
     <img
-      src={coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : `/images/bofu/${id}.webp`}
+      src={coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
       alt={cover?.alt ?? alt}
-      width={geographicCover ? 512 : cover ? 800 : 1600}
-      height={geographicCover ? 768 : cover ? 1200 : 900}
+      width={portraitCover && !cover ? 720 : geographicCover ? 512 : cover ? 800 : 1600}
+      height={portraitCover && !cover ? 1080 : geographicCover ? 768 : cover ? 1200 : 900}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
       decoding="async"
