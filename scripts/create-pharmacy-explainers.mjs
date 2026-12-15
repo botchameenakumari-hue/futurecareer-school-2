@@ -89,7 +89,19 @@ export function render(d,mobile) {
     const h=cy-top+p-4;
     return {h,svg:rect(x,top,w,h,shades[i%4],'none',8)+parts};
   };
-  if(d.kind==='grid'||d.kind==='pairs') {
+  if(d.kind==='bars') {
+    const max=d.max || Math.max(...d.items.map(item=>Number(item[1])));
+    if(!Number.isFinite(max)||max<=0) throw Error('Bar values must be positive numbers');
+    for(let i=0;i<d.items.length;i++) {
+      const [label,value,note]=d.items[i];
+      y=add(pad,y+(mobile?20:26),label+' · '+value+(d.unit||''),inner,mobile?19:25,ink,true)+4;
+      svg+=rect(pad,y,inner,10,shades[i%4],'none',3);
+      svg+=rect(pad,y,inner*Number(value)/max,10,colors[i%4],'none',3);
+      y+=mobile?17:22;
+      if(note) y=add(pad,y+(mobile?16:20),note,inner,mobile?16:20,muted)+8;
+      y+=mobile?10:14;
+    }
+  } else if(d.kind==='grid'||d.kind==='pairs') {
     const cols=mobile?1:2, gap=mobile?12:16, w=(inner-gap*(cols-1))/cols;
     for(let i=0;i<d.items.length;i+=cols) {
       const row=d.items.slice(i,i+cols);
