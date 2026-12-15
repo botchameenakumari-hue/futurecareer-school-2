@@ -144,7 +144,7 @@ for (const file of walk(dist)) {
       const captionFreeEditorialCover = /\/images\/blog\/generated-r11\/[^\"]*-hero\.webp$/i.test(src)
         && attr(tag, 'alt').length >= 25;
       const coverKey = body.match(/<figure\b[^>]*\bdata-cover-art="([a-z-]+)"[^>]*>/)?.[1];
-      const illustratedCover = Boolean(coverKey && src === '/images/blog/editorial-covers/' + coverKey + '.webp' && info.w === 512 && info.h === 768 && attr(tag, 'alt').length >= 25);
+      const illustratedCover = Boolean(coverKey && src === '/images/blog/editorial-covers/' + coverKey + '.webp' && info.w >= 480 && info.w * 3 === info.h * 2 && attr(tag, 'alt').length >= 25);
       const comparisonArt = /^\/images\/blog\/section-comparisons\//.test(src) &&
         /<div class="article-comparison-art" data-source-comparison="[\w-]+"><picture>[^]*$/i.test(body.slice(Math.max(0, body.indexOf(tag) - 300), body.indexOf(tag)));
       if (!isFigure && !captionFreeEditorialCover && !illustratedCover && !comparisonArt) fail('explanatory image has no caption', route, src);

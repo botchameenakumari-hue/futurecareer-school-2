@@ -50,6 +50,22 @@ const categoryCovers = {
   'portfolio-proof-of-work':'skills',
 };
 export function editorialBlogCover(category, slug) {
+  if (category === 'career-change' && slug === 'career-plateau-how-to-break-through-india') {
+    const base = '/images/blog/editorial-covers/career-plateau';
+    return {
+      key: 'career-plateau', src: base + '.webp', social: base + '-social.jpg',
+      alt: 'An open project plan rests on a stack of repeated workbooks, illustrating a shift in scope.',
+      width: 768, height: 1152
+    };
+  }
+  if (category === 'career-change' && slug === 'how-to-switch-from-service-company-to-product-company') {
+    const base = '/images/blog/editorial-covers/service-to-product';
+    return {
+      key: 'service-to-product', src: base + '.webp', social: base + '-social.jpg',
+      alt: 'A hand places a code component into a software interface beside technical plans.',
+      width: 768, height: 1152
+    };
+  }
   let key;
   // Subject-specific exceptions avoid misleading broad keyword matches.
   if (/except-engineering-and-medical/.test(slug)) key = 'college';
