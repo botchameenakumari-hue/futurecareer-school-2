@@ -82,6 +82,18 @@ const covers = new Map([
   ["/blog/career-options/is-journalism-a-good-career-india/",["journalism","A reporter takes notes beside a recorder and camera on a café table"]],
   ["/blog/career-options/is-software-engineering-a-good-career-in-india/",["software-engineering","A developer reviews code beside a notebook of software architecture sketches"]],
   ["/blog/career-options/is-ui-ux-design-a-good-career-in-india/",["ux-design","Hands arrange paper wireframes, a phone mockup and colour swatches"]],
+  ["/blog/ai-future/generative-ai-career-path-india/",["generative-ai","A researcher sorts image studies beside a laptop and an experiment notebook"]],
+  ["/blog/ai-future/how-to-use-ai-at-work-effectively-india/",["ai-at-work","An office worker checks a laptop draft against source documents"]],
+  ["/blog/career-options/best-career-if-you-like-numbers-india/",["numerical-careers","A calculator, ledger and plotted graph sit on a drafting table"]],
+  ["/blog/career-options/is-chemical-engineering-a-good-career-in-india/",["chemical-engineering","A technician checks a gauge among pilot-plant vessels and pipes"]],
+  ["/blog/career-options/is-electrical-engineering-a-good-career-in-india/",["electrical-engineering","A technician tests a circuit board beside a multimeter and schematic"]],
+  ["/blog/career-options/is-mechanical-engineering-a-good-career-in-india/",["mechanical-engineering","A cutaway gear assembly and caliper lie on an engineering drawing"]],
+  ["/blog/career-options/is-data-engineer-a-good-career/",["data-engineering","A technician checks server racks with a laptop in a data centre"]],
+  ["/blog/career-options/is-devops-a-good-career/",["devops","Hands review deployment changes beside a system diagram and network device"]],
+  ["/blog/career-options/is-radiology-a-good-career/",["radiology","A radiologist reviews a diagnostic scan on a clinical monitor"]],
+  ["/blog/career-options/is-pharmacy-a-good-career-in-india/",["pharmacy","A pharmacist checks a medicine package against a prescription"]],
+  ["/blog/career-options/journalism-vs-content-writing-career-india/",["journalism-writing","A reporter’s notebook and recorder sit beside a laptop draft and newspaper"]],
+  ["/blog/career-options/polymer-science-careers/",["polymer-science","A materials scientist examines polymer sheets and pellets beside a testing instrument"]],
 ]);
 
 export function applyArticlePortrait(html, route) {
