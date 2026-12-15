@@ -20,7 +20,19 @@ const covers = new Map([
   ["/blog/career-options/how-to-become-a-data-scientist-india/",["data-science-work","A data scientist studies a scatterplot on a laptop beside a notebook of charts"]],
   ["/blog/career-options/how-to-become-a-teacher-trainer-india/",["teacher-training","A teacher leads a classroom demonstration with a wooden model"]],
   ["/blog/career-options/how-to-become-an-animator-india/",["animation-work","A lightbox illuminates a sequence of motion sketches beside an articulated figure"]],
-  ["/blog/career-options/is-law-a-good-career-in-india/",["law-library","A legal researcher carries a casebook through an arched library lined with books"]]
+  ["/blog/career-options/is-law-a-good-career-in-india/",["law-library","A legal researcher carries a casebook through an arched library lined with books"]],
+  ["/blog/career-options/is-architecture-a-good-career-in-india/",["architecture","A cyanotype-style architectural drawing shows a courtyard building with stairs and shaded verandas"]],
+  ["/blog/career-options/is-cybersecurity-a-good-career-in-india/",["cybersecurity","A network specialist monitors connected infrastructure in a blue-lit operations room"]],
+  ["/blog/career-options/is-nursing-a-good-career-in-india/",["nursing","A nurse prepares a patient-care trolley in a hospital corridor"]],
+  ["/blog/career-options/is-psychology-a-good-career-in-india/",["psychology","Two people speak across a small table in a quiet counselling room"]],
+  ["/blog/career-options/is-agriculture-a-good-career-in-india/",["agriculture","A field researcher examines a crop beside rows stretching toward distant hills"]],
+  ["/blog/career-options/is-software-testing-a-good-career/",["software-testing","A developer examines a failed test on a laptop beside a keyboard and notes"]],
+  ["/blog/career-options/is-digital-marketing-a-good-career-in-india/",["digital-marketing","A creative team arranges campaign mockups on a studio wall"]],
+  ["/blog/government-jobs/banking-sector-career-india/",["banking-sector","A customer speaks to a bank employee across a glass-fronted counter"]],
+  ["/blog/government-jobs/government-job-vs-startup-job-stability-india/",["government-startup","A civic building and a small startup studio face the same busy street"]],
+  ["/blog/study-abroad/education-loan-for-study-abroad-india/",["education-loan","A student and bank adviser review a tuition estimate and admission letter"]],
+  ["/blog/college-degrees/best-mba-specializations-india/",["mba-specializations","Business students work through case materials around a seminar table"]],
+  ["/blog/college-degrees/certificate-courses-for-law-students/",["law-courses","A law student studies a casebook in a university moot court"]]
 ]);
 
 export function applyArticlePortrait(html, route) {
