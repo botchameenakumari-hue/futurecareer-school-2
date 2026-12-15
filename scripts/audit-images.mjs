@@ -167,10 +167,14 @@ for (const file of walk(dist)) {
       if (visualFigures.length > maximumVisuals) fail('blog page has more than ' + maximumVisuals + ' generated/editorial visuals', route, visualFigures.length + ' figures');
       // The AI careers page intentionally keeps a cover and two distinct explainers;
       // its comparison and decision questions are also available in accessible HTML.
-      const minimumVisuals = eightFigureBrief ? 8 : route === '/blog/ai-future/careers-that-will-survive-ai-india/' ? 3 : 4;
+      const minimumVisuals = eightFigureBrief ? 8 : route === '/blog/ai-future/careers-that-will-survive-ai-india/' || body.includes('<!-- explanatory-budget-omitted -->') ? 3 : 4;
       if (visualFigures.length < minimumVisuals) fail(`blog page has fewer than ${minimumVisuals} generated/editorial visuals`, route, `${visualFigures.length} figures`);
       for (const match of liveFigures) {
         const visualText = normalizeVisibleText(match[0]);
+        if (/this guide is part of our set of career option guides|earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income/i.test(visualText))
+          fail('promotional filler in explanatory visual', route, visualText.slice(0, 150));
+        if (/illustration\s+not a real fee|our strongest suggestion\s+keep (?:any new degree or course|a course or degree) fee near a tenth/i.test(visualText))
+          fail('hypothetical budget presented in visual', route, visualText.slice(0, 150));
         if (/\b(?:high income opportunities come from finished work in one lane|spend the rest on tools practice and a reserve|the rest can fund a laptop practice time and a reserve|this point needs evidence before choosing|proof you can show supports an earlier path to financial freedom|strongest growth first)\b/i.test(visualText))
           fail('stock filler or unsupported ranking in visual', route, visualText.slice(0, 150));
         if (/<th\b[^>]*>\s*Column [2-9]\s*<\/th>|data-label="Column [2-9]"/i.test(match[0]))

@@ -717,9 +717,15 @@ function cleanEditorialVisual(visual) {
     /the rest can fund a laptop, practice time and a reserve\.?/gi,
     /this point needs evidence before choosing\.?/gi,
     /proof you can show supports an earlier path to financial freedom\.?/gi,
+    /this guide is part of our set of career option guides\.?/gi,
   ];
+  // The source sometimes labels a hypothetical family budget as an illustration.
+  // Those amounts must never be promoted to factual figures in an explainer.
+  const syntheticBudget = (value) => /\b(?:an?\s+)?illustration,?\s+not a real fee\b|\bour strongest suggestion:\s*keep (?:any new degree or course|a course or degree) fee near a tenth\b/i.test(String(value || ''));
   const cleanCopy = (value) => {
-    if (/^An illustration, not a real fee:/i.test(value)) return '';
+    if (syntheticBudget(value)) return '';
+    // Promotional claims add no evidence to a decision card.
+    if (/\b(?:earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income)\b/i.test(value)) return '';
     let result = value;
     for (const pattern of filler) result = result.replace(pattern, ' ');
     return result.replace(/\bWho pays you\s+(?=[\p{L}\p{N}])/giu, 'Who pays: ')
@@ -736,7 +742,7 @@ function cleanEditorialVisual(visual) {
     }
     if (Array.isArray(node)) return node.map((item) => visit(item, key)).filter((item) => item !== null && (typeof item !== 'string' || item.length));
     if (!node || typeof node !== 'object') return node;
-    if (typeof node.source === 'string' && /^An illustration, not a real fee:/i.test(node.source)) return null;
+    if (syntheticBudget(node.source) || syntheticBudget(node.text)) return null;
     const out = Object.fromEntries(Object.entries(node).map(([k, v]) => [k, visit(v, k)]));
     if (typeof node.heading === 'string' && /strongest growth first/i.test(node.heading)) {
       out.heading = withoutRanking(node.sourceSectionTitle) || withoutRanking(node.heading);
@@ -745,6 +751,7 @@ function cleanEditorialVisual(visual) {
     return out;
   };
   const result = visit(visual);
+  result.omittedSyntheticBudget = /\b(?:an?\s+)?illustration,?\s+not a real fee\b/i.test(JSON.stringify(visual.content || ''));
   if (/strongest growth first/i.test(visual.heading || '') && !result.heading)
     result.heading = withoutRanking(visual.content?.sourceSectionTitle || visual.title);
   return result;
@@ -877,7 +884,15 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const heading = plainText(visual.heading || visual.caption || 'Career evidence').replace(/[:;]+$/, '').trim();
   const maxVisibleWords = Number.POSITIVE_INFINITY;
   const normalizeHeading = (value) => plainText(value).toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const contentBlocks = content.kind === 'bundle' ? Array.isArray(content.blocks) ? content.blocks : [] : [content];
+  const contentBlocks = (content.kind === 'bundle' ? Array.isArray(content.blocks) ? content.blocks : [] : [content])
+    .filter((block) => block && (block.kind !== 'figures' || (Array.isArray(block.figures) && block.figures.length)));
+  if (visual.type === 'proof' && visual.omittedSyntheticBudget
+    && !contentBlocks.some((block) => Array.isArray(block.figures) && block.figures.length)) {
+    // An invented example cannot support a figures card. Keep the omission
+    // visible to the build audit without publishing an empty or unrelated card.
+    return '<!-- explanatory-budget-omitted -->';
+  }
+  if (!contentBlocks.length) return '';
   const blocks = visual.type === 'matrix'
     ? [...contentBlocks.filter((block) => block.kind === 'table'), ...contentBlocks.filter((block) => block.kind !== 'table')]
     : contentBlocks;
@@ -1115,7 +1130,8 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     const sectionHeading = plainText(block.heading || block.sourceSectionTitle || '').trim();
     const genericSectionHeading = /^(?:key ideas from this article|event management career india|video editing career india)$/i.test(sectionHeading);
     const sectionHeadingHtml = sectionHeading && !genericSectionHeading ? '<h4>' + escapeVisualText(sectionHeading) + '</h4>' : '';
-    return '<section class="article-live-section">' + sectionHeadingHtml + renderBlock(block, false) + '</section>';
+    const sectionBody = renderBlock(block, false);
+    return sectionBody.trim() ? '<section class="article-live-section">' + sectionHeadingHtml + sectionBody + '</section>' : '';
   }).join('');
   const body = `<div class="article-live-bundle">${first}${more}</div>`;
   const hasExplanatoryContent = /<table\b|class="article-live-stat"|class="article-live-item(?:\s|")|class="article-live-answer"|class="article-live-supporting"/i.test(body);
