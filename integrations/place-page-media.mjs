@@ -1334,6 +1334,58 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   return removeRepeatedDetailCopy(out);
 }
 
+// When a generated detail card contains only a fragment, use its exact
+// continuation from the article if one exists. Never invent supporting copy.
+function enrichThinBlogVisuals(html) {
+  const doc = parse(html, { sourceCodeLocationInfo: true });
+  const source = [], figures = [];
+  const text = (n) => n.nodeName === '#text' ? n.value || '' : (n.childNodes || []).map(text).join(' ');
+  const tidy = (s) => plainText(s).replace(/\s+/g, ' ').trim();
+  function visit(n, inBody = false, inFigure = false) {
+    inBody = inBody || classes(n).includes('post-body');
+    inFigure = inFigure || n.tagName === 'figure';
+    if (n.tagName === 'figure' && classes(n).includes('article-live-visual')) figures.push(n);
+    if (inBody && !inFigure && ['h2', 'h3', 'p', 'li'].includes(n.tagName))
+      source.push({ tag: n.tagName, text: tidy(text(n)), at: n.sourceCodeLocation?.startOffset ?? 0 });
+    for (const c of n.childNodes || []) visit(c, inBody, inFigure);
+  }
+  visit(doc);
+  const used = figures.map((n) => tidy(text(n)).toLowerCase());
+  const edits = [];
+  for (let i = 0; i < figures.length; i++) {
+    const n = figures[i], loc = n.sourceCodeLocation;
+    if (!loc || used[i].length >= 100 || attr(n, 'data-visual-type') === 'proof') continue;
+    let fragment = '';
+    const find = (c) => {
+      if (!fragment && (classes(c).includes('article-live-item__text') || classes(c).includes('article-live-answer'))) fragment = tidy(text(c));
+      for (const child of c.childNodes || []) find(child);
+    };
+    find(n);
+    if (fragment.length < 20) continue;
+    const prefix = fragment.replace(/[.!?]+$/, '').toLowerCase();
+    const match = source.find((s) => ['p', 'li'].includes(s.tag) && s.text.toLowerCase().startsWith(prefix) && s.text.length > fragment.length + 35);
+    if (!match) continue;
+    const tail = match.text.slice(prefix.length).replace(/^[.!?\s]+/, '');
+    const sentence = tail.match(/^.{35,220}?[.!?](?:\s|$)/u)?.[0]?.trim();
+    if (!sentence || /[\d₹%]/u.test(sentence) || used.some((v, j) => j !== i && v.includes(sentence.toLowerCase()))) continue;
+    let figure = html.slice(loc.startOffset, loc.endOffset);
+    const end = figure.lastIndexOf('</div></figure>');
+    if (end < 0) continue;
+    figure = figure.slice(0, end) + '<p class="article-live-supporting">' + escapeVisualText(sentence) + '</p>' + figure.slice(end);
+    const currentHeading = (figure.match(/<h3>([\s\S]*?)<\/h3>/i) || [])[1] || '';
+    if (/^(?:Evidence About|Career Guidance Overview|FAQs on)/i.test(currentHeading)) {
+      const heading = source.filter((s) => s.tag === 'h2' && s.at <= match.at).at(-1);
+      if (heading && heading.text.length <= 90)
+        figure = figure.replace(/<h3>[\s\S]*?<\/h3>/i, '<h3>' + escapeVisualText(heading.text) + '</h3>');
+    }
+    edits.push([loc.startOffset, loc.endOffset, figure]);
+    used[i] += ' ' + sentence.toLowerCase();
+  }
+  for (const [start, end, replacement] of edits.sort((a, b) => b[0] - a[0]))
+    html = html.slice(0, start) + replacement + html.slice(end);
+  return html;
+}
+
 function replaceBlogVisuals(html, publicDir, category, pageSlug) {
   const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
   const pageTitle = plainText(h1 || 'this career article');
@@ -1350,9 +1402,10 @@ function replaceBlogVisuals(html, publicDir, category, pageSlug) {
   // with the generated fallback pack; the marker is added only after page review.
   const hasReviewedArtworkSet = /<figure\b(?=[^>]*\bclass="[^"]*\b(?:article-cover|article-cover-visual|article-visual)(?:\s|")[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(withoutLegacyGeneratedImages);
   if (hasReviewedArtworkSet) return withoutLegacyGeneratedImages.replace(/\sdata-visual-set="authored"/i, "");
-  return placeGeneratedVisuals(withoutLegacyGeneratedImages, publicDir, generatedBlogFiles(publicDir, category, pageSlug), pageTitle, 'article-visual', {
+  const placed = placeGeneratedVisuals(withoutLegacyGeneratedImages, publicDir, generatedBlogFiles(publicDir, category, pageSlug), pageTitle, 'article-visual', {
     summary: ['overview', 'why', 'what', 'meaning'], matrix: ['compare', 'comparison', 'options', 'paths', 'difference'], chain: ['steps', 'process', 'roadmap', 'plan', 'become', 'build'], checklist: ['checklist', 'questions', 'mistakes', 'avoid', 'choose'], proof: ['salary', 'pay', 'cost', 'fee', 'money', 'budget', 'time', 'years'], detail: ['background', 'context', 'why', 'what', 'overview'],
   }, { category, slug: pageSlug });
+  return enrichThinBlogVisuals(placed);
 }
 
 function replaceRouteVisuals(html, publicDir, route) {
