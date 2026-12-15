@@ -1407,18 +1407,22 @@ export default function placePageMedia() {
           if (fixed !== html) stats.attrs += 1;
           html = fixed;
           if (html !== original) fs.writeFileSync(file, html);
-          if (isBlogPost && html.includes('data-cover-art=')) comparisonPages.push({ file, route });
+          if (isBlogPost && !route.startsWith('/blog/assessments/') && (html.includes('data-cover-art=') || /<figure[^>]*class="[^"]*article-live-visual/.test(html))) comparisonPages.push({ file, route });
         };
         walk(distDir);
         let comparisons = 0;
         for (let i = 0; i < comparisonPages.length; i += 4) {
           await Promise.all(comparisonPages.slice(i, i + 4).map(async ({ file, route }) => {
-            const html = fs.readFileSync(file, 'utf8');
-            const next = await addArticleComparison(html, route, distDir);
-            if (next !== html) {
-              fs.writeFileSync(file, next);
+            let html = fs.readFileSync(file, 'utf8');
+            let changed = false;
+            for (let index = 0; index < 3; index += 1) {
+              const next = await addArticleComparison(html, route, distDir);
+              if (next === html) break;
+              html = next;
+              changed = true;
               comparisons += 1;
             }
+            if (changed) fs.writeFileSync(file, html);
           }));
         }
         console.log('[article-comparison-art] ' + comparisons + ' source comparisons rendered');

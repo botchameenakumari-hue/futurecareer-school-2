@@ -34,6 +34,7 @@ const tableKey = (t) => JSON.stringify([t.columns, t.data]);
 
 export function findArticleComparison(html) {
   const doc = parse(html, { sourceCodeLocationInfo: true });
+  const already = new Set([...html.matchAll(/data-source-comparison="([\w-]+)"/g)].map((m) => m[1]));
   const covered = new Set([...html.matchAll(/data-source-sections="([^"]+)"/g)].flatMap((m) => m[1].split(',')));
   const candidates = [], liveTables = new Map();
   let heading = null;
@@ -45,7 +46,7 @@ export function findArticleComparison(html) {
   function visit(node, inBody = false, inVisual = false) {
     const body = inBody || hasClass(node, 'post-body');
     const visual = inVisual || node.tagName === 'figure';
-    if (body && hasClass(node, 'article-live-table-wrap')) {
+    if (body && hasClass(node, 'article-live-table-wrap') && !hasClass(node, 'article-comparison-accessible')) {
       const table = firstTable(node), data = table && readTable(table), loc = node.sourceCodeLocation;
       if (data && loc?.startOffset != null && loc?.endOffset != null)
         liveTables.set(tableKey(data), { start: loc.startOffset, end: loc.endOffset });
@@ -67,10 +68,11 @@ export function findArticleComparison(html) {
   // Prefer replacing a matching live table. The original semantic table stays
   // available to assistive technology and no additional card is introduced.
   for (const candidate of candidates) {
+    if (already.has(candidate.id)) continue;
     const replacement = liveTables.get(tableKey(candidate));
     if (replacement) return { ...candidate, replacement };
   }
-  return candidates.find((candidate) => !covered.has(candidate.id)) || null;
+  return candidates.find((candidate) => !already.has(candidate.id) && !covered.has(candidate.id)) || null;
 }
 
 // Conservative character widths leave room for differences between system fonts.
@@ -137,7 +139,7 @@ function artwork(table, mobile) {
 }
 
 export async function addArticleComparison(html, route, distDir) {
-  if (!html.includes('data-cover-art=')) return html;
+  if (!html.includes('data-cover-art=') && !/<figure[^>]*class="[^"]*article-live-visual/.test(html)) return html;
   const count = [...html.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover)[^"]*"[^>]*>/gi)].length;
   const table = findArticleComparison(html);
   if (count >= 7 && !table?.replacement) return html;
