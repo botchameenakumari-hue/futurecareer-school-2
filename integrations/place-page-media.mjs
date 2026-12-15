@@ -264,6 +264,8 @@ function escapeHtml(value) {
 function cleanVisualText(value) {
   return String(value ?? '')
     .replace(/\bBBA career options: what the degree actually leads to\b/gi, 'Careers after a BBA')
+    .replace(/\bBest fit if(?:\.\.\.|…)/gi, 'Best fit when')
+    .replace(/\bI know I lack experience, but(?:\.\.\.|…)/gi, 'I have no experience in this field.')
     .replace(/,?\s*\bstrongest growth first\b[.!]?/gi, '').trim();
 }
 
@@ -1149,6 +1151,8 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     return sectionBody.trim() ? '<section class="article-live-section">' + sectionHeadingHtml + sectionBody + '</section>' : '';
   }).join('');
   const body = `<div class="article-live-bundle">${first}${more}</div>`;
+  // A lone number under an FAQ heading offers no decision context.
+  if (singleProofFigure && /^FAQs?$/i.test(displayHeading.trim()) && !/<p\b|<section\b|<ul\b|<ol\b/i.test(first + more)) return '';
   const hasExplanatoryContent = /<table\b|class="article-live-stat"|class="article-live-item(?:\s|")|class="article-live-answer"|class="article-live-supporting"/i.test(body);
   if (!hasExplanatoryContent) return '';
   const ariaLabel = displayHeading || firstAnswer || caption;
@@ -1422,6 +1426,21 @@ function enrichThinBlogVisuals(html) {
   return html;
 }
 
+const reviewedVisualHeadings = {
+  "India Now Has One of the Largest": "India’s online learning options",
+  "Research Says the Picture Is More": "The cost of switching between tasks",
+  "There Is One Honest Correction Most": "Cybersecurity tracks and entry routes",
+  "This Route Is Institute-Specific Rather Than": "Lateral MBA entry depends on the institute",
+  "There Is No Universal Winner, and Most": "Banking and IT career trade-offs",
+  "Goal Is Genuinely Exam-Gated, Medicine Through": "When exam coaching is necessary",
+  "Sequence Matters More Than": "The order for building these skills",
+  "Run Any Specific Course Through": "How to evaluate a course",
+  "Reporting-Only Analyst Work Is the Layer Most": "Limits of reporting-only analyst work",
+  "Learning the Signals Above Solves Most": "Placement report reading mistakes",
+  "Processing and Direct Sales Capture More": "Processing and direct sales in farming",
+  "PCM Opens Far More Than the Few": "PCM career options beyond familiar routes"
+};
+
 // Restore cut-off visual headings from complete sentences in the same article.
 function restoreBlogVisualHeadings(html) {
   const doc = parse(html, { sourceCodeLocationInfo: true });
@@ -1440,6 +1459,12 @@ function restoreBlogVisualHeadings(html) {
   const edits = [];
   for (const n of headings) {
     const title = tidy(text(n));
+    const replacement = reviewedVisualHeadings[title];
+    if (replacement && n.sourceCodeLocation) {
+      const { startOffset, endOffset } = n.sourceCodeLocation;
+      edits.push([startOffset, endOffset, '<' + n.tagName + '>' + escapeVisualText(replacement) + '</' + n.tagName + '>']);
+      continue;
+    }
     const words = title.toLowerCase().split(/\s+/);
     if (words.length < 3 || words.length > 12 ||
       !/(?:\b(?:a|an|the|and|or|of|for|to|with|in|by|from|through|once|whether|complex|late|noisy|second|another))$/i.test(title)) continue;
