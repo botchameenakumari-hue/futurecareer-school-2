@@ -93,7 +93,29 @@ const assignments = {
   },
 };
 
+// Reviewed cross-category matches for subjects that previously used a broad cover.
+const crossCategoryCovers = {
+  "tourism": ["career-options/mba-in-hospitality-tourism-and-aviation-management-careers-india"],
+  "software": ["college-degrees/computer-courses-for-ca-law-pharmacy-and-mba-students-india","career-options/technical-support-and-application-support-engineer-career-path-india","college-degrees/sap-and-erp-courses-for-non-it-arts-and-engineering-students-india","college-degrees/free-ai-courses-for-engineering-and-high-school-students-india","college-degrees/ai-courses-for-commerce-and-arts-students-india","college-degrees/bca-for-arts-and-commerce-students-india","skills/skills-required-for-web-and-mobile-app-developers-india","skills/online-certification-courses-for-cse-students-india-skills-and-pay"],
+  "workplace": ["college-degrees/mba-options-for-bca-computer-science-commerce-and-medical-graduates-india","career-options/mba-for-engineers-moving-into-management-mechanical-civil-electrical-india","career-options/sales-engineer-application-engineer-and-technical-sales-careers-india","skills/skills-required-for-a-consulting-career-india","skills/skills-required-for-business-development-executive-india","skills/business-acumen-and-management-skills-india","college-degrees/mba-finance-vs-marketing-india","career-options/engineering-career-progression-from-graduate-trainee-to-manager-india"],
+  "placement-report": ["salary-growth/salary-by-degree"],
+  "degree-choice": ["college-degrees/bba-vs-bcom-india-which-to-choose-after-12th","college-degrees/cfa-vs-mba-finance-which-path-india"],
+  "design": ["skills/content-marketing-vs-seo-career-india","skills/graphic-design-vs-ui-ux-design-career-india","skills/how-long-does-it-take-to-learn-digital-marketing-india","skills/skills-required-for-digital-marketing-india","skills/digital-marketing-vs-data-analytics-career-india"],
+  "data-work": ["skills/how-to-find-which-skills-are-in-demand-in-india"],
+  "teaching": ["skills/skills-for-teacher-resume-fresher-india"],
+  "behavioural-science": ["skills/skills-required-for-psychology-careers-india","skills/how-to-improve-decision-making-skills-india","skills/stress-and-coping-skills-for-students-and-freshers-india"],
+  "communication": ["skills/personality-development-course-for-students-india","skills/professional-etiquette-and-business-attire-in-the-workplace-india","skills/key-skills-for-hr-fresher-india"],
+  "architecture": ["career-options/careers-for-people-with-strong-visual-and-spatial-skills-india"],
+  "field-science": ["skills/green-skills-and-green-jobs-india"],
+  "public-service": ["skills/skills-required-for-history-and-political-science-careers-india","skills/skill-india-nsdc-and-government-skill-programmes-india"],
+  "work-planning": ["skills/skills-required-for-logistics-and-supply-chain-careers-india"],
+  "languages": ["career-options/sound-engineering-and-audio-production-careers-india"],
+};
+
 const byRoute = new Map();
+for (const [key, routes] of Object.entries(crossCategoryCovers)) {
+  for (const route of routes) byRoute.set(route, key);
+}
 for (const [category, groups] of Object.entries(assignments)) {
   for (const [key, slugs] of Object.entries(groups)) {
     for (const slug of slugs) {
