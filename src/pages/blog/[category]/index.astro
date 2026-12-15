@@ -1,4 +1,6 @@
 ---
+import BlogDirectoryCover from '../../../components/BlogDirectoryCover.astro';
+import { blogHubCovers } from '../../../config/blogHubCovers';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
@@ -17,6 +19,7 @@ if (!meta) {
   throw new Error(`Unknown blog category: ${String(category)}`);
 }
 
+const directoryCover = blogHubCovers[meta.slug];
 const canonical = `https://futurecareerschool.com${BLOG_BASE_PATH}/${meta.slug}/`;
 const categoryPosts = BLOG_PUBLISHED_POSTS.filter((post) => post.categorySlug === meta.slug).sort((a, b) =>
   b.publishedAtISO.localeCompare(a.publishedAtISO)
@@ -117,6 +120,7 @@ const jsonLd = [
   title={`${meta.title} | Blog | Future Career School`}
   description={meta.description}
   canonical={canonical}
+  ogImage={directoryCover ? `/images/blog/individual-portraits/${directoryCover.key}-social.jpg` : undefined}
   jsonLd={jsonLd}
   noindex={!hasLivePosts}
 >
@@ -128,7 +132,8 @@ const jsonLd = [
       <div class="orb orb-gold"></div>
       <div class="orb orb-teal"></div>
     </div>
-    <div class="container hero-inner">
+    <div class="container hero-inner directory-hero">
+      <div class="directory-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span aria-hidden="true">&rsaquo;</span>
@@ -156,6 +161,8 @@ const jsonLd = [
         )}
         <a class="btn-outline" href="/blog/">All categories</a>
       </div>
+      </div>
+      {directoryCover && <BlogDirectoryCover cover={directoryCover} />}
     </div>
   </section>
 
@@ -226,6 +233,9 @@ const jsonLd = [
   .orb-gold { width: 520px; height: 520px; top: -170px; left: -110px; background: radial-gradient(circle, rgba(229,184,74,.18), transparent 70%); }
   .orb-teal { width: 420px; height: 420px; top: -40px; right: -120px; background: radial-gradient(circle, rgba(45,212,191,.11), transparent 70%); }
   .hero-inner { position: relative; z-index: 1; }
+  .directory-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 270px); gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .directory-copy { min-width: 0; }
+  @media (max-width: 680px) { .directory-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.38); margin-bottom: 2rem; flex-wrap: wrap; }
   .breadcrumb a { color: rgba(255,255,255,.55); }
   .breadcrumb a:hover { color: rgba(255,255,255,.9); }

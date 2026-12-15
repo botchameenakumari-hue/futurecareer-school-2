@@ -1,4 +1,6 @@
 ---
+import BlogDirectoryCover from '../../components/BlogDirectoryCover.astro';
+import { blogHubCovers } from '../../config/blogHubCovers';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
@@ -6,6 +8,7 @@ import BusinessPerspectiveNote from '../../components/BusinessPerspectiveNote.as
 import LinkDirectorySection from '../../components/LinkDirectorySection.astro';
 import { BLOG_CATEGORIES, BLOG_PUBLISHED_POSTS } from '../../config/blog';
 
+const directoryCover = blogHubCovers.home;
 const hasPublishedPosts = BLOG_PUBLISHED_POSTS.length > 0;
 const underlinkedBlogPosts = [
   { href: '/blog/career-change/career-switch-tips-for-it-professionals-india/', title: 'Career switch tips for IT professionals in India', description: 'A practical check of notice periods, counter-offers, and the kind of switch you are actually making.', note: 'Career change' },
@@ -66,6 +69,7 @@ const jsonLd = [
   title="Blog | Career Guidance Articles, Skill Roadmaps, and Job Strategy | Future Career School"
   description="Explore practical career guidance articles on career options, stream selection, skill roadmaps, salary growth, assessments, and AI readiness."
   canonical="https://futurecareerschool.com/blog/"
+  ogImage={directoryCover ? `/images/blog/individual-portraits/${directoryCover.key}-social.jpg` : undefined}
   jsonLd={jsonLd}
   noindex={!hasPublishedPosts}
 >
@@ -77,7 +81,8 @@ const jsonLd = [
       <div class="orb orb-gold"></div>
       <div class="orb orb-teal"></div>
     </div>
-    <div class="container hero-inner">
+    <div class="container hero-inner directory-hero">
+      <div class="directory-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span aria-hidden="true">&rsaquo;</span>
@@ -97,6 +102,8 @@ const jsonLd = [
         <a href="/services/assessments/" class="btn-outline cta-assessment-lite">Free career and skill assessments</a>
         <a href="/career-skills-compass/" class="btn-outline">Career & Skills Compass</a>
       </div>
+      </div>
+      {directoryCover && <BlogDirectoryCover cover={directoryCover} />}
     </div>
   </section>
 
@@ -377,6 +384,9 @@ const jsonLd = [
   .orb-gold { width: 520px; height: 520px; top: -170px; left: -110px; background: radial-gradient(circle, rgba(229,184,74,.18), transparent 70%); }
   .orb-teal { width: 420px; height: 420px; top: -40px; right: -120px; background: radial-gradient(circle, rgba(45,212,191,.11), transparent 70%); }
   .hero-inner { position: relative; z-index: 1; }
+  .directory-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 270px); gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .directory-copy { min-width: 0; }
+  @media (max-width: 680px) { .directory-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
   .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.38); margin-bottom: 2rem; flex-wrap: wrap; }
   .breadcrumb a { color: rgba(255,255,255,.55); }
   .hero-pill { width: fit-content; margin-bottom: 1.6rem; }
