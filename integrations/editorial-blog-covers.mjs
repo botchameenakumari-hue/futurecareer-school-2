@@ -1,0 +1,68 @@
+/** Editorial cover selection for older generated blog packs. Artwork is shared
+ * only across closely related subjects. Article-specific covers take priority. */
+const covers = {
+  engineering: 'Mechanical drawings, a caliper and a turbine model on a drafting table',
+  medicine: 'A microscope and specimen slides on a laboratory bench',
+  finance: 'An open ledger and calculator on a finance desk',
+  humanities: 'Books and archive folders in a sunlit reading room',
+  software: 'A laptop and circuit components on a software workbench',
+  design: 'A sketchbook, camera and print samples on a design desk',
+  business: 'A shop counter with parcels and a clipboard',
+  aviation: 'A model aircraft and navigation charts overlooking a runway',
+  college: 'A university courtyard with stone steps and books',
+  'public-service': 'A civic building seen from a study desk with books',
+  freelance: 'A tablet, notebook and client parcel in an independent studio',
+  abroad: 'A globe and travel booklet beside a train window',
+  interviews: 'A leather folio and chair in a sunlit interview room',
+  skills: 'An open notebook and practical tools on a worktable',
+  guidance: 'A branching garden path seen from above',
+  workplace: 'A meeting table overlooking a city skyline',
+  analytics: 'A data display and notebook beside a desk lamp',
+  architecture: 'A building model, set square and rolled architectural plans',
+  bioscience: 'Botanical specimens and glass vessels on a research bench',
+  law: 'A brass balance and bound law books in a court library',
+};
+const topicRules = [
+  ['architecture', /architect|urban-planning|gis-mapping|civil-engineering|cad-and-drafting|construction-management|interior-design/],
+  ['bioscience', /biotechnolog|biochemistry|botany|zoology|genomic|genetics|bioinformatics|marine-biotech|fisheries|agri-business|agriculture/],
+  ['medicine', /medical|nursing|pharmac|physiotherapy|clinical|health-science|healthcare|audiology|therapy|radiography|nutrition|neuroscience|paramedical|hospital/],
+  ['analytics', /data-scien|data-analyst|business-analytics|business-analyst|business-intelligence|statistics|statistical|machine-learning|artificial-intelligence|decision-science/],
+  ['software', /software|computer-science|computer-and-data|programming|coding|cloud|cyber|ethical-hacking|web-develop|embedded|vlsi|semiconductor|telecom|network-engineer|python|java-or|sql-skills|iot|erp-and-business/],
+  ['aviation', /aviation|aircraft|airport|air-traffic|cabin-crew|aeronautical/],
+  ['engineering', /engineering|engineer|mechatronics|manufacturing|instrumentation|industrial-automation|electrical-power|petroleum|renewable-energy/],
+  ['law', /law-|legal|judicial|lawyer|criminology|compliance|taxation-and-transfer/],
+  ['finance', /finance|financial|banking|accounting|accountant|commerce|bcom|acca|cfa|chartered-account|wealth-management|investment|stock-market|insurance|taxation|ca-as-a-career/],
+  ['design', /design|animation|film|photography|graphic|fashion|jewellery|fine-arts|music|radio-jockey|voice-over|content-writing|copywriting|advertising|social-media|digital-marketing|editing-proofreading/],
+  ['public-service', /government|upsc|ssc-|public-policy|civil-services|judicial-services|psu-|ugc-net|jrf-|defence-personnel/],
+  ['freelance', /freelanc|solopreneur|independent-consult|start-a-business|startup|business-ideas|monetize-your-skills|family-business/],
+  ['abroad', /study-abroad|studying-abroad|overseas-study|universities-abroad|foreign-universit/],
+  ['business', /business|management|mba|marketing|sales-|human-resources|hr-|operations|logistics|supply-chain|retail|entrepreneur|e-commerce|ecommerce|consulting|product-manager/],
+  ['interviews', /interview|job-search|job-offer|placement|salary-negotiation|resume|cv-|first-job/],
+  ['skills', /skills|skill-|learn-|learning|aptitude|reasoning|communication|time-management|problem-solving/],
+  ['college', /college|degree|university|graduat|courses|admission|after-12th|after-10th|class-12|class-10/],
+];
+const categoryCovers = {
+  'ai-future':'analytics','career-change':'guidance','career-guidance':'guidance',
+  'college-degrees':'college','freelancing-business':'freelance','government-jobs':'public-service',
+  interviews:'interviews','job-search':'interviews','linkedin-networking':'workplace',
+  'medical-careers':'medicine',parents:'college',resume:'interviews', 'salary-growth':'finance',
+  'skill-roadmaps':'skills',skills:'skills','stream-selection':'college','study-abroad':'abroad',
+  'portfolio-proof-of-work':'skills',
+};
+export function editorialBlogCover(category, slug) {
+  let key;
+  // Subject-specific exceptions avoid misleading broad keyword matches.
+  if (/except-engineering-and-medical/.test(slug)) key = 'college';
+  else if (/graphic-fashion-interior-design/.test(slug)) key = 'design';
+  else if (/business-administration-careers-in-healthcare|mba-in-healthcare|mba-in-pharmaceutical/.test(slug)) key = 'workplace';
+  else if (category === 'career-options') {
+    key = topicRules.find(([, pattern]) => pattern.test(slug))?.[0] || 'guidance';
+    if (key === 'business' && /mba|management|strategy|consulting|business-analyst/.test(slug) && !/retail|e-commerce|ecommerce|supply-chain/.test(slug)) key = 'workplace';
+  } else if (['career-change', 'career-guidance', 'skill-roadmaps', 'skills', 'college-degrees'].includes(category)) {
+    const subject = topicRules.slice(0, 9).find(([, pattern]) => pattern.test(slug))?.[0];
+    key = subject || categoryCovers[category];
+  } else key = categoryCovers[category];
+  if (!key || !covers[key]) return null;
+  const base = '/images/blog/editorial-covers/' + key;
+  return { key, src: base + '.webp', social: base + '-social.jpg', alt: covers[key], width: 512, height: 768 };
+}

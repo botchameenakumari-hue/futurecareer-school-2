@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
+import { editorialBlogCover } from './editorial-blog-covers.mjs';
 
 const SITE = 'https://futurecareerschool.com';
 
@@ -1127,6 +1128,7 @@ function visualFigure(visual, pageTitle, index, className) {
   const sourceAttr = visual.sourceSections?.length ? ' data-source-sections="' + escapeAttr(visual.sourceSections.join(',')) + '"' : '';
   const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.mobile}" width="${visual.mobileWidth || visual.width}" height="${visual.mobileHeight || visual.height}">${image}</picture>` : image;
   const heroClass = index === 0 && className === 'article-visual' ? ' article-visual--hero' : '';
+  if (visual.artOnly && visual.key) return '<figure class="article-visual article-visual--hero" data-cover-art="' + escapeAttr(visual.key) + '">' + image + '</figure>';
   const editorialCover = visual.type === 'hero' && /\/images\/blog\/generated-r11\//.test(visual.src || '')
     && /^Career direction at a glance for /i.test(visual.caption || '');
   const caption = editorialCover ? '' : `<figcaption>${escapeAttr(copy?.caption || visual.caption || visual.label)}</figcaption>`;
@@ -1211,7 +1213,7 @@ function removeRepeatedDetailCopy(html) {
   return html;
 }
 
-function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords) {
+function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords, coverContext = null) {
   if (!generated.length) return html;
   const visuals = generated.map((src) => restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html));
   const pageSourceText = visuals.flatMap((visual) => {
@@ -1231,6 +1233,10 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   });
   const hero = visuals.find((visual) => visual.type === 'hero') || visuals[0];
   const hasExistingCover = hasEditorialCover || preserveBofuHero;
+  if (coverContext && !hasExistingCover && /\/generated-r11\//.test(hero.src)) {
+    const cover = editorialBlogCover(coverContext.category, coverContext.slug);
+    if (cover) Object.assign(hero, cover, { artOnly: true, mobile: null, title: '', caption: '', label: cover.alt });
+  }
   const placedVisuals = visuals.filter((visual) => visual !== hero);
   const pagePhraseState = new Set();
   if (hero?.content && !hero.artOnly) {
@@ -1301,7 +1307,7 @@ function replaceBlogVisuals(html, publicDir, category, pageSlug) {
   if (hasReviewedArtworkSet) return withoutLegacyGeneratedImages.replace(/\sdata-visual-set="authored"/i, "");
   return placeGeneratedVisuals(withoutLegacyGeneratedImages, publicDir, generatedBlogFiles(publicDir, category, pageSlug), pageTitle, 'article-visual', {
     summary: ['overview', 'why', 'what', 'meaning'], matrix: ['compare', 'comparison', 'options', 'paths', 'difference'], chain: ['steps', 'process', 'roadmap', 'plan', 'become', 'build'], checklist: ['checklist', 'questions', 'mistakes', 'avoid', 'choose'], proof: ['salary', 'pay', 'cost', 'fee', 'money', 'budget', 'time', 'years'], detail: ['background', 'context', 'why', 'what', 'overview'],
-  });
+  }, { category, slug: pageSlug });
 }
 
 function replaceRouteVisuals(html, publicDir, route) {
@@ -1381,6 +1387,12 @@ export default function placePageMedia() {
               html = setMeta(html, 'og:image', SITE + social);
               html = setMeta(html, 'twitter:image', SITE + social);
               stats.blogBaseline += 1;
+            }
+            const coverKey = html.match(/data-cover-art="([a-z-]+)"/)?.[1];
+            if (coverKey) {
+              const coverSocial = SITE + '/images/blog/editorial-covers/' + coverKey + '-social.jpg';
+              html = setMeta(html, 'og:image', coverSocial);
+              html = setMeta(html, 'twitter:image', coverSocial);
             }
             const social = fixSocialImage(html, publicDir);
             if (social !== html) stats.social += 1;

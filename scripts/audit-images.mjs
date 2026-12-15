@@ -142,7 +142,9 @@ for (const file of walk(dist)) {
       articleVisuals += 1;
       const captionFreeEditorialCover = /\/images\/blog\/generated-r11\/[^\"]*-hero\.webp$/i.test(src)
         && attr(tag, 'alt').length >= 25;
-      if (!isFigure && !captionFreeEditorialCover) fail('explanatory image has no caption', route, src);
+      const coverKey = body.match(/<figure\b[^>]*\bdata-cover-art="([a-z-]+)"[^>]*>/)?.[1];
+      const illustratedCover = Boolean(coverKey && src === '/images/blog/editorial-covers/' + coverKey + '.webp' && info.w === 512 && info.h === 768 && attr(tag, 'alt').length >= 25);
+      if (!isFigure && !captionFreeEditorialCover && !illustratedCover) fail('explanatory image has no caption', route, src);
     }
   }
   if (isBlog) {
