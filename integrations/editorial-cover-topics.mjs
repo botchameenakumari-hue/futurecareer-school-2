@@ -2,6 +2,12 @@
  * Only exact slugs are shared. Unreviewed routes retain their existing selection.
  */
 export const newCoverDescriptions = {
+  communication: 'A microphone and an open notebook sit beside a sound recorder',
+  'data-work': 'A calculator and pencil rest on a ruled sheet with charts',
+  collaboration: 'Two colleagues arrange paper prototypes at a shared studio table',
+  'work-planning': 'A paper calendar with coloured schedule strips lies beside a ruler',
+  'study-practice': 'An open textbook rests on a reading stand in a library alcove',
+  'course-costs': 'College prospectuses, a calculator and a fee statement lie on a stone desk',
   'field-science': 'A terrain map, compass and rock cores on a field table',
   sports: 'A cricket bat and training equipment beside an athletics track',
   languages: 'An interpreter’s headset and notebooks overlooking a conference room',
