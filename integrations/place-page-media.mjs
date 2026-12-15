@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 import { editorialBlogCover } from './editorial-blog-covers.mjs';
 import { addArticleComparison } from './article-comparison-art.mjs';
+import { addArticleSequence } from './article-sequence-art.mjs';
 
 const SITE = 'https://futurecareerschool.com';
 
@@ -1410,7 +1411,7 @@ export default function placePageMedia() {
           if (isBlogPost && !route.startsWith('/blog/assessments/') && (html.includes('data-cover-art=') || /<figure[^>]*class="[^"]*article-live-visual/.test(html))) comparisonPages.push({ file, route });
         };
         walk(distDir);
-        let comparisons = 0;
+        let comparisons = 0, sequences = 0;
         for (let i = 0; i < comparisonPages.length; i += 4) {
           await Promise.all(comparisonPages.slice(i, i + 4).map(async ({ file, route }) => {
             let html = fs.readFileSync(file, 'utf8');
@@ -1422,10 +1423,13 @@ export default function placePageMedia() {
               changed = true;
               comparisons += 1;
             }
+            const withSequence = await addArticleSequence(html, route, distDir);
+            if (withSequence !== html) { html = withSequence; changed = true; sequences += 1; }
             if (changed) fs.writeFileSync(file, html);
           }));
         }
         console.log('[article-comparison-art] ' + comparisons + ' source comparisons rendered');
+        console.log('[article-sequence-art] ' + sequences + ' source sequences rendered');
         console.log(`[place-page-media] service pages placed ${stats.service}, blog baseline visuals added ${stats.blogBaseline}, pages with fixed image attributes ${stats.attrs}, social images set ${stats.social}`);
       },
     },
