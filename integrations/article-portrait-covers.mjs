@@ -39,6 +39,14 @@ const covers = new Map([
   ["/blog/career-options/bio-student-career-options-after-12th-without-neet/",["biology-paths","A microscope and botanical specimens fill a biology workbench"]],
   ["/blog/career-options/career-options-after-12th-commerce/",["commerce-paths","A learner works through a ledger and receipts at a shop counter"]],
   ["/blog/career-options/career-options-after-12th-science/",["science-paths","A student uses a prism beside an experiment notebook"]],
+  ["/blog/career-options/career-after-bcom-other-than-ca-and-mba/",["bcom-alternatives","A commerce graduate compares an administration file, an analytics sheet and an invoice"]],
+  ["/blog/career-options/career-after-bsc-for-pcb-students/",["pcb-pathways","A biology field notebook lies beside a microscope slide and a pressed leaf"]],
+  ["/blog/career-options/career-in-home-science/",["home-science","A teaching lab worktable holds fabric, grains, a thermometer and learning blocks"]],
+  ["/blog/career-options/exercise-science-career-options/",["exercise-science","A sports scientist’s cycling ergometer and stopwatch sit in a training studio"]],
+  ["/blog/career-options/how-to-become-a-product-manager-without-tech-background-india/",["product-management","Hands arrange interface sketches, interview notes and a cardboard prototype"]],
+  ["/blog/career-options/how-to-become-an-operations-manager-india-career-path/",["operations-management","A warehouse supervisor checks a clipboard beside parcels and a hand trolley"]],
+  ["/blog/career-options/hr-career-path-in-india-salary-growth/",["hr-career","An HR professional and an applicant discuss an interview notebook"]],
+  ["/blog/career-options/is-bioinformatics-a-good-career/",["bioinformatics","A laboratory laptop displays a sequence pattern beside a microscope and specimen slide"]],
 ]);
 
 export function applyArticlePortrait(html, route) {
