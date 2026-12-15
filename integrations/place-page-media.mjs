@@ -1386,6 +1386,40 @@ function enrichThinBlogVisuals(html) {
   return html;
 }
 
+// Restore cut-off visual headings from complete sentences in the same article.
+function restoreBlogVisualHeadings(html) {
+  const doc = parse(html, { sourceCodeLocationInfo: true });
+  const text = (n) => n.nodeName === '#text' ? n.value || '' : (n.childNodes || []).map(text).join(' ');
+  const tidy = (s) => plainText(s).replace(/\s+/g, ' ').trim();
+  const source = [], headings = [];
+  function visit(n, body = false, figure = false, live = false) {
+    body = body || classes(n).includes('post-body');
+    figure = figure || n.tagName === 'figure';
+    live = live || n.tagName === 'figure' && classes(n).includes('article-live-visual');
+    if (body && !figure && ['p', 'li'].includes(n.tagName)) source.push(...tidy(text(n)).split(/(?<=[.!?])\s+/u));
+    if (live && /^h[34]$/.test(n.tagName || '')) headings.push(n);
+    for (const c of n.childNodes || []) visit(c, body, figure, live);
+  }
+  visit(doc);
+  const edits = [];
+  for (const n of headings) {
+    const title = tidy(text(n));
+    const words = title.toLowerCase().split(/\s+/);
+    if (words.length < 3 || words.length > 12 ||
+      !/(?:\b(?:a|an|the|and|or|of|for|to|with|in|by|from|through|once|whether|complex|late|noisy|second|another))$/i.test(title)) continue;
+    const phrase = title.toLowerCase();
+    const matches = source.filter((s) => s.length <= 100 && s.length > title.length + 8 && s.toLowerCase().includes(phrase));
+    if (!matches.length) continue;
+    const full = matches.sort((a,b) => a.length - b.length)[0].replace(/[.]$/, '');
+    const loc = n.sourceCodeLocation;
+    if (!loc || !full || /[\d₹%]/u.test(full)) continue;
+    edits.push([loc.startOffset, loc.endOffset, '<' + n.tagName + '>' + escapeVisualText(full) + '</' + n.tagName + '>']);
+  }
+  for (const [start,end,replacement] of edits.sort((a,b) => b[0]-a[0]))
+    html = html.slice(0,start) + replacement + html.slice(end);
+  return html;
+}
+
 function replaceBlogVisuals(html, publicDir, category, pageSlug) {
   const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
   const pageTitle = plainText(h1 || 'this career article');
@@ -1405,7 +1439,7 @@ function replaceBlogVisuals(html, publicDir, category, pageSlug) {
   const placed = placeGeneratedVisuals(withoutLegacyGeneratedImages, publicDir, generatedBlogFiles(publicDir, category, pageSlug), pageTitle, 'article-visual', {
     summary: ['overview', 'why', 'what', 'meaning'], matrix: ['compare', 'comparison', 'options', 'paths', 'difference'], chain: ['steps', 'process', 'roadmap', 'plan', 'become', 'build'], checklist: ['checklist', 'questions', 'mistakes', 'avoid', 'choose'], proof: ['salary', 'pay', 'cost', 'fee', 'money', 'budget', 'time', 'years'], detail: ['background', 'context', 'why', 'what', 'overview'],
   }, { category, slug: pageSlug });
-  return enrichThinBlogVisuals(placed);
+  return restoreBlogVisualHeadings(enrichThinBlogVisuals(placed));
 }
 
 function replaceRouteVisuals(html, publicDir, route) {
