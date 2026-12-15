@@ -1024,14 +1024,26 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         seenFigureIdentity.add(identity);
         return true;
       });
-      const sources = [...new Set(figures.map((figure) => String(figure.source || '').trim()).filter(Boolean))];
-      const uniqueSources = visible ? sources : sources.filter((source) => {
-        if (collidesWithEarlierPanel(source)) return false;
-        registerPhrases(source);
-        return true;
-      });
-      const sourceNotes = uniqueSources.length ? `<details class="article-live-sources"><summary>Sources</summary>${uniqueSources.map((source) => `<p><small>${escapeVisualText(source)}</small></p>`).join('')}</details>` : '';
-      if (visible && sources.length) visibleWordCount += 1;
+      // The stored source is usually an excerpt from the article, not a citation.
+      // Show a complete, relevant sentence when it adds context to the figure.
+      const contextForFigure = (figure) => {
+        const source = cleanVisualText(plainText(String(figure.source || ''))).trim();
+        const value = String(figure.value || '').match(/\d+(?:[.,]\d+)*/g) || [];
+        const labelWords = new Set(normalizeFigureIdentity(figure.label).split(' ')
+          .filter((word) => word.length > 3 && !['from', 'with', 'that', 'this', 'than'].includes(word)));
+        if (!source || !value.length) return '';
+        const sentences = source.split(/(?<=[.!?])\s+(?=[A-Z₹])/u);
+        return sentences.map((sentence) => {
+          const words = new Set(normalizeFigureIdentity(sentence).split(' '));
+          const numbers = sentence.match(/\d+(?:[.,]\d+)*/g) || [];
+          const numberMatch = value.some((number) => numbers.includes(number));
+          const overlap = [...labelWords].filter((word) => words.has(word)).length;
+          return { sentence, score: (numberMatch ? 4 : 0) + overlap };
+        }).filter(({ sentence, score }) => score >= 4 && sentence.length >= 35 &&
+          sentence.length <= 260 && /[.!?]$/.test(sentence) &&
+          !/^https?:/i.test(sentence))
+          .sort((a, b) => b.score - a.score)[0]?.sentence || '';
+      };
       const renderFigure = (figure, compact = false, labelOverride = '') => {
         const value = cleanVisualText(figure.value || '');
         let label = labelOverride || cleanVisualText(figure.label || '');
@@ -1058,7 +1070,9 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         registerPhrases(`${value} ${label}`);
       }
       const stats = shown.length ? `<div class="article-live-stats">${shown.map(({ figure, label }) => renderFigure(figure, false, label)).join('')}</div>` : '';
-      return `${answer}${stats}${sourceNotes}${stepsHtml}${renderSupporting()}`;
+      const contextNotes = [...new Set(shown.map(({ figure }) => contextForFigure(figure)).filter(Boolean))]
+        .map((sentence) => renderCopy(sentence, 'article-live-supporting', visible)).join('');
+      return `${answer}${stats}${contextNotes}${stepsHtml}${renderSupporting()}`;
     }
     const items = Array.isArray(block.items) ? block.items : [];
     const listTag = block.type === 'chain' ? 'ol' : 'ul';
