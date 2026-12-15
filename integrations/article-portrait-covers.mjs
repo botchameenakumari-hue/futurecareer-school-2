@@ -72,6 +72,16 @@ const covers = new Map([
   ["/blog/career-options/life-sciences-and-biological-sciences-career-options/",["biotechnology","A microscope, botanical specimen and culture dishes occupy a laboratory bench"]],
   ["/blog/career-options/career-options-after-12th-science-without-biology/",["science-paths","A student examines a prism casting a spectrum beside an experiment notebook"]],
   ["/blog/career-options/pcm-career-options/",["science-paths","A prism experiment casts a spectrum across a student’s science notebook"]],
+  ["/blog/career-options/is-aeronautical-engineering-a-good-career-in-india/",["aeronautical","A wing section and wind-tunnel model sit on an engineering bench"]],
+  ["/blog/career-options/is-automobile-engineering-a-good-career/",["automobile","An electric vehicle chassis and battery pack are examined in a workshop"]],
+  ["/blog/career-options/is-dentistry-a-good-career-in-india/",["dentistry","A dental model and instrument tray sit in a teaching clinic"]],
+  ["/blog/career-options/is-forensic-science-a-good-career/",["forensic-science","Gloved hands arrange sealed samples beside a laboratory microscope"]],
+  ["/blog/career-options/is-hotel-management-a-good-career-in-india/",["hotel-management","A hotel manager coordinates a shift at a reception desk"]],
+  ["/blog/career-options/is-interior-design-a-good-career-in-india/",["interior-design","A room model sits beside fabric and wood samples on a designer’s table"]],
+  ["/blog/career-options/is-investment-banking-a-good-career/",["investment-banking","A valuation worksheet, calculator and financial newspaper sit on an analyst’s desk"]],
+  ["/blog/career-options/is-journalism-a-good-career-india/",["journalism","A reporter takes notes beside a recorder and camera on a café table"]],
+  ["/blog/career-options/is-software-engineering-a-good-career-in-india/",["software-engineering","A developer reviews code beside a notebook of software architecture sketches"]],
+  ["/blog/career-options/is-ui-ux-design-a-good-career-in-india/",["ux-design","Hands arrange paper wireframes, a phone mockup and colour swatches"]],
 ]);
 
 export function applyArticlePortrait(html, route) {
