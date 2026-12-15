@@ -1,0 +1,25 @@
+---
+import type { SkillTest } from '../config/skillSelfTests';
+import { ASSESSMENT_PRACTICE } from '../config/assessmentPracticeVisuals';
+
+interface Props { test: SkillTest }
+const { test } = Astro.props;
+const visual = ASSESSMENT_PRACTICE[test.id as keyof typeof ASSESSMENT_PRACTICE];
+const stem = visual ? '/images/assessments/' + visual.slug + '-practice' : '';
+const alt = test.domains.map((domain) => domain.name + '. Practice: ' + domain.plan[0]).join(' ');
+---
+{visual && (
+  <figure class="assessment-practice-visual">
+    <picture>
+      <source media="(max-width: 600px)" srcset={stem + '-mobile.webp'} width="1080" height={visual.mobileHeight} />
+      <img src={stem + '.webp'} width="1840" height={visual.desktopHeight} loading="lazy" decoding="async"
+        alt={alt} title={'Practice suggestions for ' + test.breadcrumbName} />
+    </picture>
+    <figcaption>Choose an exercise for an area you want to strengthen, then review what changed.</figcaption>
+  </figure>
+)}
+<style>
+  .assessment-practice-visual { margin: 24px 0; max-width: 960px; }
+  .assessment-practice-visual img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .assessment-practice-visual figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+</style>

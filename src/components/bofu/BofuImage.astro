@@ -1,6 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import { ASSESSMENT_COVER_GROUPS, ASSESSMENT_COVERS } from '../../config/assessmentPracticeVisuals';
 import { BOFU_IMAGE_ALT, BOFU_IMAGE_CAPTION, BOFU_IMAGE_TITLE, BOFU_PAGE_IMAGES } from '../../config/bofuImages';
 
 export interface Props {
@@ -64,25 +65,27 @@ const id = pathname === '/services/' || pathname === '/services'
   : pathname.startsWith('/services/assessments/')
     ? assessmentHeroBySlug[assessmentSlug] ?? 'hero-assessment'
     : BOFU_PAGE_IMAGES[slug];
-const exists = id ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) : false;
+const coverGroup = ASSESSMENT_COVER_GROUPS[assessmentSlug];
+const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
+const exists = cover ? true : id ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) : false;
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
 const caption = id ? (BOFU_IMAGE_CAPTION[id] ?? BOFU_IMAGE_TITLE[id] ?? alt) : alt;
 const showDiagrams = pathname === '/services/' || pathname === '/services' || pathname === base || (pathname.startsWith(base) && slug === 'career-guidance');
 ---
 
 {exists && (
-  <figure class="bofu-image">
+  <figure class:list={["bofu-image", { "bofu-image--portrait": !!cover }]}>
     <img
-      src={`/images/bofu/${id}.webp`}
-      alt={alt}
-      title={BOFU_IMAGE_TITLE[id] ?? alt}
-      width="1600"
-      height="900"
+      src={coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : `/images/bofu/${id}.webp`}
+      alt={cover?.alt ?? alt}
+      title={cover?.title ?? BOFU_IMAGE_TITLE[id] ?? alt}
+      width={cover ? 800 : 1600}
+      height={cover ? 1200 : 900}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
       decoding="async"
     />
-    <figcaption>{caption}</figcaption>
+    <figcaption>{cover?.caption ?? caption}</figcaption>
   </figure>
 )}
 
@@ -127,6 +130,7 @@ const showDiagrams = pathname === '/services/' || pathname === '/services' || pa
     font-size: 14px;
     line-height: 1.5;
   }
+  .bofu-image--portrait { max-width: 460px; }
   .bofu-image img {
     width: 100%;
     height: auto;

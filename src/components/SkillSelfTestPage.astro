@@ -3,6 +3,7 @@
 // Each test supplies its own questions, score areas, interpretation and FAQ;
 // this file only provides the layout, the quiz and the result screen.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AssessmentPracticeVisual from './AssessmentPracticeVisual.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
 import AssessmentReportTools from './AssessmentReportTools.astro';
@@ -151,6 +152,7 @@ const jsonLd = [
   description={test.metaDescription}
   canonical={canonicalUrl}
   jsonLd={jsonLd}
+  suppressBofuContext={true}
 >
   <Nav activePage="services" />
   <main class="sst">
@@ -233,6 +235,7 @@ const jsonLd = [
           <h2>{test.domainsHeading}</h2>
           <p>{test.domainsIntro}</p>
         </div>
+        <AssessmentPracticeVisual test={test} />
         <div class="sst-domains">
           {test.domains.map((d) => (
             <article>
