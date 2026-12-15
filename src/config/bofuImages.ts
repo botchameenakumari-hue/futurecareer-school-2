@@ -16,19 +16,19 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-career-guidance": "A guidance roadmap from options to a skill-first plan",
   "hero-helpline-whatsapp": "A WhatsApp chat with a career counsellor on a phone",
   "hero-locations-hub": "Online support can start from any listed city; choose guidance that fits your stage and decision.",
-  "city-delhi": "Across Delhi and nearby areas, compare the next step with your study, work and time constraints.",
-  "city-mumbai": "Across Mumbai and nearby areas, compare the next step with your study, work and time constraints.",
-  "city-bangalore": "Bangalore skyline illustration for career counselling in Bangalore",
-  "city-hyderabad": "Hyderabad skyline illustration for career counselling in Hyderabad",
-  "city-chennai": "Chennai skyline illustration for career counselling in Chennai",
-  "city-kolkata": "Kolkata skyline illustration for career counselling in Kolkata",
-  "city-pune": "Pune skyline illustration for career counselling in Pune",
-  "city-ahmedabad": "Ahmedabad skyline illustration for career counselling in Ahmedabad",
-  "region-north": "Northern India regional skyline illustration",
-  "region-west": "Western India regional skyline illustration",
-  "region-south": "Southern India regional skyline illustration",
-  "region-east": "Eastern India regional skyline illustration",
-  "region-central": "Central India regional skyline illustration"
+  "city-delhi": "Illustration of India Gate on a tree-lined Delhi avenue",
+  "city-mumbai": "Illustration of the Gateway of India and a ferry on Mumbai’s waterfront",
+  "city-bangalore": "Illustration of a red stone library and cyclists in a Bengaluru park",
+  "city-hyderabad": "Illustration of Charminar above a busy Hyderabad market street",
+  "city-chennai": "Illustration of Chennai’s Marina coastline and historic waterfront buildings",
+  "city-kolkata": "Illustration of the Victoria Memorial and a yellow taxi in Kolkata",
+  "city-pune": "Illustration of the stone gateway and trees at Shaniwar Wada in Pune",
+  "city-ahmedabad": "Illustration of a carved gateway and wooden houses in Ahmedabad’s old city",
+  "region-north": "Illustration of Himalayan foothills above terraced fields and a winding road",
+  "region-west": "Illustration of a sandstone stepwell in an arid western Indian landscape",
+  "region-south": "Illustration of a palm-lined coast and a distant South Indian temple tower",
+  "region-east": "Illustration of wooden boats among the reeds of an eastern river delta",
+  "region-central": "Illustration of a sandstone fort above a river and forest on the Central Indian plateau"
 };
 
 export const BOFU_IMAGE_TITLE: Record<string, string> = {
