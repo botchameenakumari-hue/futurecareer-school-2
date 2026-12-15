@@ -12,7 +12,15 @@ const covers = new Map([
   ["/blog/career-options/career-after-bcom-in-india/",["bcom","An open commerce ledger and calculator sit beside financial charts and working papers"]],
   ["/blog/career-options/career-after-civil-engineering-in-india/",["civil-engineering","A bridge model stands on a drafting table beside structural plans and a scale ruler"]],
   ["/blog/career-options/biotechnology-career-options/",["biotechnology","A microscope, cell culture dish and botanical specimen sit on a laboratory bench"]],
-  ["/blog/career-options/career-options-after-12th/",["after-12th","A student looks toward a university courtyard from a desk with science and project notebooks"]]
+  ["/blog/career-options/career-options-after-12th/",["after-12th","A student looks toward a university courtyard from a desk with science and project notebooks"]],
+  ["/blog/career-options/bba-career-options/",["bba-operations","A shopkeeper arranges stock in a brightly colored shop with parcels by the counter"]],
+  ["/blog/career-options/biomedical-science-career-options/",["biomedical","A microscope, tissue slides and an anatomical heart model sit on a research bench"]],
+  ["/blog/career-options/career-after-12th-maths-without-engineering/",["mathematics","Interlocking geometric solids and curved construction lines in blue and lilac"]],
+  ["/blog/career-options/career-in-finance-vs-accounting-india/",["finance-accounting","A ledger and calculator sit beside market charts on two adjoining desks"]],
+  ["/blog/career-options/how-to-become-a-data-scientist-india/",["data-science-work","A data scientist studies a scatterplot on a laptop beside a notebook of charts"]],
+  ["/blog/career-options/how-to-become-a-teacher-trainer-india/",["teacher-training","A teacher leads a classroom demonstration with a wooden model"]],
+  ["/blog/career-options/how-to-become-an-animator-india/",["animation-work","A lightbox illuminates a sequence of motion sketches beside an articulated figure"]],
+  ["/blog/career-options/is-law-a-good-career-in-india/",["law-library","A legal researcher carries a casebook through an arched library lined with books"]]
 ]);
 
 export function applyArticlePortrait(html, route) {
