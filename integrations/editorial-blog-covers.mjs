@@ -1,3 +1,4 @@
+import { educationCoverKey } from './editorial-education-topics.mjs';
 import { studyCoverKey } from './editorial-study-topics.mjs';
 import { newCoverDescriptions, reviewedCoverKey } from './editorial-cover-topics.mjs';
 /** Editorial cover selection for older generated blog packs. Artwork is shared
@@ -77,7 +78,7 @@ export function editorialBlogCover(category, slug) {
       width: 768, height: 1152
     };
   }
-  const reviewed = studyCoverKey(category, slug) || reviewedCoverKey(category, slug);
+  const reviewed = studyCoverKey(category, slug) || educationCoverKey(category, slug) || reviewedCoverKey(category, slug);
   if (reviewed && covers[reviewed]) {
     const base = '/images/blog/editorial-covers/' + reviewed;
     const large = Object.hasOwn(newCoverDescriptions, reviewed);

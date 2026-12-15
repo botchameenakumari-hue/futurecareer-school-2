@@ -2,6 +2,11 @@
  * Only exact slugs are shared. Unreviewed routes retain their existing selection.
  */
 export const newCoverDescriptions = {
+  'placement-report': 'A pencil circles the middle of a placement distribution on a college report',
+  'degree-choice': 'Three illustrated course prospectuses lie beside an admissions sheet',
+  'trade-training': 'A caliper, gear and copper coil rest on a technical drawing in a workshop',
+  'subject-choice': 'A geometry compass and pressed plant specimen lie in an open exercise book',
+  'family-guidance': 'A student and two adults discuss an open notebook at a home table',
   communication: 'A microphone and an open notebook sit beside a sound recorder',
   'data-work': 'A calculator and pencil rest on a ruled sheet with charts',
   collaboration: 'Two colleagues arrange paper prototypes at a shared studio table',
