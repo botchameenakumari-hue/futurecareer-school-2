@@ -1,6 +1,8 @@
+import { newCoverDescriptions, reviewedCoverKey } from './editorial-cover-topics.mjs';
 /** Editorial cover selection for older generated blog packs. Artwork is shared
  * only across closely related subjects. Article-specific covers take priority. */
 const covers = {
+  ...newCoverDescriptions,
   engineering: 'Mechanical drawings, a caliper and a turbine model on a drafting table',
   medicine: 'A microscope and specimen slides on a laboratory bench',
   finance: 'An open ledger and calculator on a finance desk',
@@ -73,6 +75,12 @@ export function editorialBlogCover(category, slug) {
       alt: 'A hand places a code component into a software interface beside technical plans.',
       width: 768, height: 1152
     };
+  }
+  const reviewed = reviewedCoverKey(category, slug);
+  if (reviewed && covers[reviewed]) {
+    const base = '/images/blog/editorial-covers/' + reviewed;
+    const large = Object.hasOwn(newCoverDescriptions, reviewed);
+    return { key: reviewed, src: base + '.webp', social: base + '-social.jpg', alt: covers[reviewed], width: large ? 720 : 512, height: large ? 1080 : 768 };
   }
   let key;
   // Subject-specific exceptions avoid misleading broad keyword matches.
