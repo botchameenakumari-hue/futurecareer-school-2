@@ -170,6 +170,11 @@ for (const file of walk(dist)) {
       const minimumVisuals = eightFigureBrief ? 8 : route === '/blog/ai-future/careers-that-will-survive-ai-india/' ? 3 : 4;
       if (visualFigures.length < minimumVisuals) fail(`blog page has fewer than ${minimumVisuals} generated/editorial visuals`, route, `${visualFigures.length} figures`);
       for (const match of liveFigures) {
+        const visualText = normalizeVisibleText(match[0]);
+        if (/\b(?:high income opportunities come from finished work in one lane|spend the rest on tools practice and a reserve|the rest can fund a laptop practice time and a reserve|this point needs evidence before choosing|proof you can show supports an earlier path to financial freedom|strongest growth first)\b/i.test(visualText))
+          fail('stock filler or unsupported ranking in visual', route, visualText.slice(0, 150));
+        if (/<th\b[^>]*>\s*Column [2-9]\s*<\/th>|data-label="Column [2-9]"/i.test(match[0]))
+          fail('invented table column label', route, 'Column number fallback');
         if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
         const liveHeading = (match[0].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1]?.replace(/<[^>]*>/g, '').trim() || '';
         const isVerbatimSectionHeading = sourceSectionHeadings.includes(normalizeVisibleText(liveHeading));

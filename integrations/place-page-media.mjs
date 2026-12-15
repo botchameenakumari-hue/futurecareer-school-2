@@ -262,7 +262,8 @@ function escapeHtml(value) {
 
 function cleanVisualText(value) {
   return String(value ?? '')
-    .replace(/\bBBA career options: what the degree actually leads to\b/gi, 'Careers after a BBA');
+    .replace(/\bBBA career options: what the degree actually leads to\b/gi, 'Careers after a BBA')
+    .replace(/,?\s*\bstrongest growth first\b[.!]?/gi, '').trim();
 }
 
 function escapeVisualText(value) {
@@ -707,6 +708,48 @@ function replaceRouteVisualsLegacy(html, publicDir, route) {
   return out;
 }
 
+// Remove stock advice from visual copy while retaining the source section IDs
+// and titles used to locate the original article content.
+function cleanEditorialVisual(visual) {
+  const filler = [
+    /high income opportunities come from finished work in one lane\.?/gi,
+    /spend the rest on tools, practice and a reserve\.?/gi,
+    /the rest can fund a laptop, practice time and a reserve\.?/gi,
+    /this point needs evidence before choosing\.?/gi,
+    /proof you can show supports an earlier path to financial freedom\.?/gi,
+  ];
+  const cleanCopy = (value) => {
+    if (/^An illustration, not a real fee:/i.test(value)) return '';
+    let result = value;
+    for (const pattern of filler) result = result.replace(pattern, ' ');
+    return result.replace(/\bWho pays you\s+(?=[\p{L}\p{N}])/giu, 'Who pays: ')
+      .replace(/\bWhat earns trust\s+(?=[\p{L}\p{N}])/giu, 'What earns trust: ')
+      .replace(/\s+/g, ' ').trim();
+  };
+  const withoutRanking = (value) => String(value || '')
+    .replace(/(?:,\s*|\s*[-–—:]\s*)?strongest growth first\s*[.!]?$/i, '').trim();
+  const visit = (node, key = '') => {
+    if (typeof node === 'string') {
+      if (key === 'sourceSectionTitle' || key === 'sectionHref' || key === 'sectionLinkText' || key === 'file') return node;
+      if (key === 'heading' || key === 'title' || key === 'caption') return withoutRanking(cleanCopy(node));
+      return cleanCopy(node);
+    }
+    if (Array.isArray(node)) return node.map((item) => visit(item, key)).filter((item) => item !== null && (typeof item !== 'string' || item.length));
+    if (!node || typeof node !== 'object') return node;
+    if (typeof node.source === 'string' && /^An illustration, not a real fee:/i.test(node.source)) return null;
+    const out = Object.fromEntries(Object.entries(node).map(([k, v]) => [k, visit(v, k)]));
+    if (typeof node.heading === 'string' && /strongest growth first/i.test(node.heading)) {
+      out.heading = withoutRanking(node.sourceSectionTitle) || withoutRanking(node.heading);
+    }
+    if (Array.isArray(out.items)) out.items = out.items.filter((item) => item && (typeof item === 'string' ? item : item.text || item.heading));
+    return out;
+  };
+  const result = visit(visual);
+  if (/strongest growth first/i.test(visual.heading || '') && !result.heading)
+    result.heading = withoutRanking(visual.content?.sourceSectionTitle || visual.title);
+  return result;
+}
+
 function visualDescriptor(src, publicDir, pageTitle) {
   const meta = generatedVisualMeta(publicDir, src);
   const mobileFile = typeof meta?.mobile === 'string' && meta.mobile.trim()
@@ -860,7 +903,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   };
   const collidesWithEarlierPanel = (value) => phraseKeys(value).some((key) => pagePhraseState.has(key) || panelPhrases.has(key));
   const fitHeading = (value, fallback) => {
-    const text = plainText(value || '').trim();
+    const text = plainText(value || '').replace(/(?:,\s*|\s*[-–—:]\s*)?strongest growth first\s*[.!]?$/i, '').trim();
     if (text && !collidesWithEarlierPanel(text)) return text;
     return fallback;
   };
@@ -924,7 +967,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         const columns = Array.isArray(table.columns) ? [...table.columns] : [];
         const count = Math.max(columns.length, ...rows.map((row) => row.length));
         if (!count || !rows.length) return '';
-        while (columns.length < count) columns.push('Column ' + (columns.length + 1));
+        if (columns.length !== count || columns.some((column) => !String(column || '').trim()) || rows.some((row) => row.length !== count)) return '';
         const key = JSON.stringify([columns, rows]);
         if (seenTables.has(key)) return '';
         seenTables.add(key);
@@ -1217,7 +1260,7 @@ function removeRepeatedDetailCopy(html) {
 
 function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords, coverContext = null) {
   if (!generated.length) return html;
-  const visuals = generated.map((src) => restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html));
+  const visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
   const pageSourceText = visuals.flatMap((visual) => {
     const blocks = visual.content?.kind === 'bundle' ? (visual.content.blocks || []) : [visual.content].filter(Boolean);
     return blocks.flatMap((block) => Array.isArray(block.figures) ? block.figures.map((item) => item.source || '') : []);
