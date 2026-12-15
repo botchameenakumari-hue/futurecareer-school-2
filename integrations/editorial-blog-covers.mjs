@@ -50,6 +50,14 @@ const categoryCovers = {
   'portfolio-proof-of-work':'skills',
 };
 export function editorialBlogCover(category, slug) {
+  if (category === 'career-change' && slug === 'it-to-non-it-career-switch-india') {
+    const base = '/images/blog/editorial-covers/it-to-non-it';
+    return {
+      key: 'it-to-non-it', src: base + '.webp', social: base + '-social.jpg',
+      alt: 'A lesson notebook lies open beside a closed laptop, showing knowledge put to work beyond the screen.',
+      width: 768, height: 1152
+    };
+  }
   if (category === 'career-change' && slug === 'career-plateau-how-to-break-through-india') {
     const base = '/images/blog/editorial-covers/career-plateau';
     return {
