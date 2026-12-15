@@ -153,7 +153,7 @@ for (const file of walk(dist)) {
   if (isBlog) {
     // Authored image covers count toward the per-page visual limit just like
     // generated live cards; their class does not contain `article-visual`.
-    const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover|article-cover-visual|compass-cover-visual)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
+    const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover|article-cover-visual|compass-cover-visual|subject-explainer)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
     const liveFigures = visualFigures.filter((match) => /\barticle-live-visual\b/.test(match[0]));
     if (!route.startsWith('/blog/assessments/')) {
       // These article briefs explicitly require one cover plus seven section explainers.
@@ -170,6 +170,7 @@ for (const file of walk(dist)) {
       const minimumVisuals = eightFigureBrief ? 8 : route === '/blog/ai-future/careers-that-will-survive-ai-india/' || body.includes('<!-- explanatory-budget-omitted -->') ? 3 : 4;
       if (visualFigures.length < minimumVisuals) fail(`blog page has fewer than ${minimumVisuals} generated/editorial visuals`, route, `${visualFigures.length} figures`);
       for (const match of liveFigures) {
+        if (/<details\b/i.test(match[0])) fail('explanatory card hides content', route, 'Disclosure inside live visual');
         const visualText = normalizeVisibleText(match[0]);
         if (/this guide is part of our set of career option guides|earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income/i.test(visualText))
           fail('promotional filler in explanatory visual', route, visualText.slice(0, 150));
@@ -226,6 +227,17 @@ for (const file of walk(dist)) {
           fail('explanatory sentence repeated across cards', route, figureIndexes.size + ' cards: ' + sentence);
         }
       }
+    }
+    for (const match of body.matchAll(/<figure\b[^>]*class="[^"]*subject-explainer[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)) {
+      const figure = match[0];
+      const mobile = figure.match(/<source\b[^>]*srcset="([^"]+)"[^>]*>/i)?.[1];
+      const image = figure.match(/<img\b[^>]*>/i)?.[0];
+      if (!mobile || !image || !/<figcaption\b[^>]*>\s*[^<\s]/i.test(figure)) {
+        fail('subject explainer missing responsive image or caption', route, '');
+        continue;
+      }
+      const info = imageSize(mobile);
+      if (!info.exists || info.bytes > 250000) fail('subject explainer mobile asset missing or too large', route, mobile);
     }
     const spread = [...body.matchAll(/<img\b[^>]*src="\/images\/blog\/[^"]*"/g)].map((m) => m.index / body.length);
     if (spread.length >= 3 && Math.min(...spread) > 0.8) fail('all images clustered after the article', route, '');
