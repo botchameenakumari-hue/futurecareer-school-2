@@ -425,8 +425,8 @@ function sourceTablesForSection(html, sectionTitle) {
     if (!header) return null;
     const columns = cellNodes(header).filter((cell) => cell.tagName === 'th').map((cell) => plainText(textContent(cell)));
     if (!columns.length) return null;
-    const dataRows = rows.filter((row) => cellNodes(row).some((cell) => cell.tagName === 'td')).map((row) => {
-      const cells = cellNodes(row).filter((cell) => cell.tagName === 'td');
+    const dataRows = rows.filter((row) => row !== header && cellNodes(row).some((cell) => cell.tagName === 'td')).map((row) => {
+      const cells = cellNodes(row);
       return cells.map((cell) => plainText(textContent(cell)));
     });
     if (!dataRows.length || dataRows.some((row) => row.length !== columns.length || row.some((cell) => !cell))) return null;
@@ -438,16 +438,7 @@ function restoreSourceTables(visual, html) {
   if (visual.type !== 'matrix' || !visual.content) return visual;
   const restore = (block) => {
     if (block.kind !== 'table' || !block.sourceSectionTitle) return block;
-    const existing = [
-      ...(Array.isArray(block.tables) ? block.tables : []),
-      ...(Array.isArray(block.sourceTables) ? block.sourceTables : []),
-    ];
-    const expectedColumns = Number(block.columns?.length)
-      || Number(existing.find((table) => Array.isArray(table.columns))?.columns?.length)
-      || 0;
-    if (!expectedColumns) return block;
-    const sourceTables = sourceTablesForSection(html, block.sourceSectionTitle)
-      .filter((table) => table.columns.length === expectedColumns);
+    const sourceTables = sourceTablesForSection(html, block.sourceSectionTitle);
     if (!sourceTables.length) return block;
     return {
       ...block,
@@ -915,146 +906,31 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         : '';
     };
     if (block.kind === 'table') {
+      // Keep the source comparison intact. Long tables use the responsive
+      // layout rather than dropping columns, shortening cells or hiding rows.
       const tables = Array.isArray(block.tables) && block.tables.length ? block.tables : [block];
-      const renderTable = (table, rows = table.rows) => {
-        const columns = Array.isArray(table.columns) ? table.columns.slice(0, 3) : [];
-        rows = Array.isArray(rows) ? rows : [];
-        if (!columns.length || !rows.length) return '';
-        const cellText = (value) => String(value ?? '').replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
-        return `<div class="article-live-table-wrap"><table><thead><tr>${columns.map((column) => `<th scope="col">${escapeVisualText(cellText(column))}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${columns.map((column, columnIndex) => `<td data-label="${escapeAttr(cleanVisualText(column))}">${escapeVisualText(cellText(row?.[columnIndex]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-      };
       const sourceTables = Array.isArray(block.sourceTables) ? block.sourceTables : [];
       const directTables = tables.filter((table) => Array.isArray(table.rows) && table.rows.length);
-      const blockRowsTable = Array.isArray(block.rows) && block.rows.length ? [{ columns: block.columns, rows: block.rows }] : [];
-      const tableCandidates = [directTables, blockRowsTable, sourceTables.filter((table) => Array.isArray(table.rows) && table.rows.length)];
-      const rowCount = (candidate) => candidate.reduce((count, table) => count + (table.rows?.length || 0), 0);
-      const allTables = tableCandidates.reduce((best, candidate) => rowCount(candidate) > rowCount(best) ? candidate : best, []);
-      if (!visible) {
-        const uniqueTables = allTables.map((table) => {
-          const rows = (Array.isArray(table.rows) ? table.rows : []).filter((row) => {
-            const text = (row || []).join(' ');
-            registerPhrases(text);
-            return true;
-          });
-          return renderTable(table, rows);
-        });
-        return `${answer}${uniqueTables.join('')}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
-      }
-      const visibleTables = [];
-      const deferredTables = [];
-      let deferred = false;
-      for (const table of allTables) {
-        const columns = Array.isArray(table.columns) ? table.columns.slice(0, 3) : [];
-        const rows = Array.isArray(table.rows) ? table.rows : [];
-        if (!columns.length || !rows.length) continue;
-        const headerWords = visualWordCount(columns.join(' '));
-        if (visibleWordCount + headerWords + 2 > maxVisibleWords) {
-          deferred = true;
-          const uniqueRows = rows.filter((row) => {
-            const text = (row || []).join(' ');
-            if (collidesWithEarlierPanel(text)) return false;
-            registerPhrases(text);
-            return true;
-          });
-          if (uniqueRows.length) deferredTables.push({ ...table, rows: uniqueRows });
-          continue;
-        }
-        const visibleRows = [];
-        const deferredRows = [];
-        for (const row of rows) {
-          // Mobile renders each column name beside its cell, so include those
-          // repeated labels in the visible-word budget before adding a row.
-          const rowWords = visualWordCount((row || []).join(' ')) + visualWordCount(columns.join(' '));
-          const cellsFit = (row || []).slice(0, 3).every((cell) => cleanVisualText(cell).trim() && !isIncompleteTableCell(cell));
-          const firstRowHeaderWords = visibleRows.length ? 0 : headerWords;
-          const rowText = (row || []).join(' ');
-          if (!cellsFit || visibleWordCount + rowWords + firstRowHeaderWords > maxVisibleWords) {
-            deferred = true;
-            deferredRows.push(row);
-            registerPhrases(rowText);
-            continue;
-          }
-          visibleWordCount += rowWords + firstRowHeaderWords;
-          registerPhrases((row || []).join(' '));
-          visibleRows.push(row);
-        }
-        if (visibleRows.length) {
-          visibleTables.push(renderTable(table, visibleRows));
-          registerPhrases(columns.join(' '));
-        }
-        if (deferredRows.length) deferredTables.push({ ...table, rows: deferredRows });
-        if (visibleRows.length < rows.length) deferred = true;
-      }
-      let preview = visibleTables.join('');
-      if (!preview) {
-        const badTableEnd = new Set(['a', 'an', 'the', 'to', 'of', 'and', 'for', 'in', 'on', 'with', 'by', 'or', 'than', 'because', 'who', 'which', 'whose', 'what', 'how', 'whether', 'if', 'unless', 'even', 'while', 'when', 'although', 'since', 'including']);
-        const candidates = allTables.flatMap((table) => (table.rows || []).map((row) => ({ table, row })))
-          .filter(({ table, row }) => table.columns?.length && row?.length === table.columns.length && row.every((cell) => visualWordCount(cell) <= 6 && !isIncompleteTableCell(cell) && (() => {
-            const tokens = visualWordCount(cell) ? plainText(String(cell)).match(/[\p{L}\p{N}]+/gu) || [] : [];
-            return tokens.length > 0 && !badTableEnd.has(tokens.at(-1).toLowerCase());
-          })()))
-          .map((candidate) => ({
-            ...candidate,
-            words: visualWordCount(candidate.table.columns.join(' ')) + visualWordCount(candidate.row.join(' ')) + visualWordCount(candidate.table.columns.join(' ')),
-            repeated: collidesWithEarlierPanel(candidate.row.join(' ')),
-          }))
-          .sort((a, b) => Number(a.repeated) - Number(b.repeated) || a.words - b.words);
-        const choice = candidates.find((candidate) => candidate.words <= maxVisibleWords - visibleWordCount);
-        if (choice) {
-          preview = renderTable(choice.table, [choice.row]);
-          const previewKey = JSON.stringify(choice.row);
-          for (const deferredTable of deferredTables) {
-            deferredTable.rows = (deferredTable.rows || []).filter((row) => JSON.stringify(row) !== previewKey);
-          }
-        }
-        if (!preview) {
-          const compactCandidates = [];
-          const compactSourceTables = [...new Set([
-            ...allTables,
-            ...allTables.flatMap((table) => Array.isArray(table.sourceTables) ? table.sourceTables : []),
-            ...allTables.flatMap((table) => Array.isArray(table.tables) ? table.tables : []),
-          ])];
-          for (let maxWords = 6; maxWords >= 3; maxWords -= 1) {
-            for (const table of compactSourceTables) {
-              const columns = (Array.isArray(table.columns) ? table.columns : []).slice(0, 3).map((cell) => compactTableCell(cell, maxWords));
-              const rows = (Array.isArray(table.rows) ? table.rows : []).map((row) => (Array.isArray(row) ? row.slice(0, 3) : []).map((cell) => compactTableCell(cell, maxWords)));
-              if (!columns.length || columns.some((cell) => !cell || visualWordCount(cell) > maxWords)) continue;
-              for (let index = 0; index < rows.length; index += 1) {
-                const row = rows[index];
-                if (row.length < 2 || row.some((cell) => !cell || visualWordCount(cell) > maxWords)) continue;
-                const candidate = { table: { ...table, columns, rows }, row, index, maxWords };
-                candidate.words = visualWordCount(columns.join(' ')) + visualWordCount(row.join(' ')) + visualWordCount(columns.join(' '));
-                candidate.repeated = collidesWithEarlierPanel(row.join(' '));
-                if (candidate.words <= maxVisibleWords - visibleWordCount) compactCandidates.push(candidate);
-              }
-            }
-          }
-          compactCandidates.sort((a, b) => b.maxWords - a.maxWords || Number(a.repeated) - Number(b.repeated) || a.index - b.index || a.words - b.words);
-          const choice = compactCandidates[0];
-          if (choice) {
-            preview = renderTable(choice.table, [choice.row]);
-            visibleWordCount += choice.words;
-            registerPhrases(choice.table.columns.join(' '));
-            registerPhrases(choice.row.join(' '));
-          }
-        }
-      }
-      const topicPreview = visual.type === 'matrix' && !allTables.some((table) => Array.isArray(table.rows) && table.rows.length)
-        ? topicMatrixPreview(pageTitle)
-        : null;
-      if (topicPreview) {
-        preview = renderTable({ columns: topicPreview.columns }, [topicPreview.row]);
-        visibleWordCount += visualWordCount(topicPreview.columns.join(' ')) * 2 + visualWordCount(topicPreview.row.join(' '));
-        registerPhrases(topicPreview.columns.join(' '));
-        registerPhrases(topicPreview.row.join(' '));
-      }
-      if (!visibleTables.length && !preview) visibleWordCount += 3;
-      if (deferred) {
-        visibleWordCount += 2;
-        const remaining = deferredTables.map((table) => renderTable(table)).join('');
-        return `${answer}${preview}${remaining}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
-      }
-      return `${answer}${preview}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
+      const blockTables = Array.isArray(block.rows) && block.rows.length ? [{ columns: block.columns, rows: block.rows }] : [];
+      const candidates = [directTables, blockTables, sourceTables.filter((table) => Array.isArray(table.rows) && table.rows.length)];
+      const rowCount = (items) => items.reduce((count, table) => count + table.rows.length, 0);
+      const selected = candidates.reduce((best, items) => rowCount(items) > rowCount(best) ? items : best, []);
+      const seenTables = new Set();
+      const rendered = selected.map((table) => {
+        const rows = table.rows.filter(Array.isArray);
+        const columns = Array.isArray(table.columns) ? [...table.columns] : [];
+        const count = Math.max(columns.length, ...rows.map((row) => row.length));
+        if (!count || !rows.length) return '';
+        while (columns.length < count) columns.push('Column ' + (columns.length + 1));
+        const key = JSON.stringify([columns, rows]);
+        if (seenTables.has(key)) return '';
+        seenTables.add(key);
+        for (const row of rows) registerPhrases(row.join(' '));
+        const head = columns.map((column) => '<th scope="col">' + escapeVisualText(String(column ?? '')) + '</th>').join('');
+        const body = rows.map((row) => '<tr>' + columns.map((column, i) => '<td data-label="' + escapeAttr(cleanVisualText(column)) + '">' + escapeVisualText(String(row[i] ?? '')) + '</td>').join('') + '</tr>').join('');
+        return '<div class="article-live-table-wrap"><table><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+      }).join('');
+      return answer + rendered + renderSectionLink() + stepsHtml + renderSupporting();
     }
     if (block.kind === 'figures') {
       const normalizeFigureIdentity = (value) => plainText(String(value || '')).toLocaleLowerCase()
