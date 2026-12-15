@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ASSESSMENT_COVER_GROUPS, ASSESSMENT_COVERS } from '../../config/assessmentPracticeVisuals';
-import { BOFU_IMAGE_ALT, BOFU_IMAGE_CAPTION, BOFU_PAGE_IMAGES } from '../../config/bofuImages';
+import { BOFU_IMAGE_ALT, BOFU_PAGE_IMAGES } from '../../config/bofuImages';
 
 export interface Props {
   slug?: string;
@@ -70,7 +70,6 @@ const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
 const exists = cover ? true : id ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) : false;
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
 const geographicCover = !!id && /^(city|region)-/.test(id);
-const caption = id ? (BOFU_IMAGE_CAPTION[id] ?? '') : '';
 const showDiagrams = pathname === '/services/' || pathname === '/services' || pathname === base || (pathname.startsWith(base) && slug === 'career-guidance');
 ---
 
@@ -85,7 +84,6 @@ const showDiagrams = pathname === '/services/' || pathname === '/services' || pa
       fetchpriority={eager ? 'high' : 'auto'}
       decoding="async"
     />
-    {!geographicCover && (cover?.caption ?? caption) && <figcaption>{cover?.caption ?? caption}</figcaption>}
   </figure>
 )}
 
