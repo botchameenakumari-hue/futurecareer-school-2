@@ -141,7 +141,7 @@ for (const needle of ['Scalable', 'Scalable with a business layer', 'Not so scal
   if (!rule.includes(needle)) throw new Error(`Scalability rule is missing ${needle}.`);
 }
 
-const renderedPerspective = /Business and growth perspective|Our scalability view|Scalability lens/;
+const renderedPerspective = /Business and growth perspective|Our scalability view|Scalability lens|data-business-perspective="authored"/;
 const renderedHtml = (dir) => {
   if (!fs.existsSync(dir)) return [];
   const found = [];
