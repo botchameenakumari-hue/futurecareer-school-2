@@ -729,7 +729,21 @@ function cleanEditorialVisual(visual) {
   // The source sometimes labels a hypothetical family budget as an illustration.
   // Those amounts must never be promoted to factual figures in an explainer.
   const syntheticBudget = (value) => /\b(?:an?\s+)?illustration,?\s+not a real fee\b|\bour strongest suggestion:\s*keep (?:any new degree or course|a course or degree) fee near a tenth\b/i.test(String(value || ''));
+  const genericVisualCopy = new Set([
+    'The goal is not generic advice.',
+    'Good guidance should reduce noise in the right order.',
+    'For professionals who need clearer pivots, stronger compensation, and higher-use career moves.',
+    'Salary ceilings, random upskilling, weak positioning, and pivots that waste time and money.',
+    'Avoid wrong streams, weak degrees, and low-value skill choices.',
+    'Choose future-ready skills instead of outdated paths that slow growth.',
+    'Avoid random courses, weak applications, and low-signal career moves.',
+    'Choose higher-value skills and clearer role direction earlier.',
+    'Build a clearer next step through a series of better decisions.',
+    'The free assessment gives signals.',
+    'The assessment shows use and risk.',
+  ]);
   const cleanCopy = (value) => {
+    if (genericVisualCopy.has(String(value || '').replace(/\\s+/g, ' ').trim())) return '';
     if (syntheticBudget(value)) return '';
     // Promotional claims add no evidence to a decision card.
     if (/\b(?:earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income)\b/i.test(value)) return '';
