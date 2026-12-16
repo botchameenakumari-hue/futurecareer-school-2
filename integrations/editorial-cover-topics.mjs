@@ -220,6 +220,13 @@ const crossCategoryCovers = {
   "skills": [
     "skills/how-to-improve-email-writing-skills-for-work-india",
     "skills/how-to-improve-writing-skills-india"
+  ],
+  "interview-cyber": [
+    "career-options/is-ethical-hacking-a-good-career-in-india",
+    "skills/skills-required-for-cyber-security-careers-india"
+  ],
+  "interview-testing": [
+    "skills/skills-required-for-software-testing-careers-india"
   ]
 };
 

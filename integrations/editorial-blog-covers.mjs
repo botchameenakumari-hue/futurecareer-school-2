@@ -5,7 +5,8 @@ import { newCoverDescriptions, reviewedCoverKey } from './editorial-cover-topics
  * only across closely related subjects. Article-specific covers take priority. */
 const covers = {
   ...newCoverDescriptions,
-  'interview-hospitality': 'A sunlit hotel reception with a brass bell and reservation book',
+  'interview-cyber': 'A laptop terminal beside servers with status lights and patch cables',
+  'interview-testing': 'A laptop test screen, checklist and stopwatch on a workbench',  'interview-hospitality': 'A sunlit hotel reception with a brass bell and reservation book',
   'interview-logistics': 'Shipping containers and a route map at a warehouse dispatch desk',
   'interview-recruitment': 'Candidate folders and interview notes on a hiring desk',  engineering: 'Mechanical drawings, a caliper and a turbine model on a drafting table',
   medicine: 'A microscope and specimen slides on a laboratory bench',
