@@ -9,7 +9,7 @@ const covers = {
   'cloud-infrastructure': 'A server rack, fiber cables and a network map in a bright operations room',
   'fashion-merchandising': 'Fabric swatches, a paper garment pattern and shears on a fashion studio table',
   'film-production': 'A film reel, splicing tools and editing strips beneath a work lamp',
-  publishing: 'A marked-up manuscript beside type specimens and a small ink roller',
+  publishing: 'Blank proof sheets with red editing marks, a print roller and a bound book on a publisher’s desk',
   'interview-cyber': 'A laptop terminal beside servers with status lights and patch cables',
   'interview-testing': 'A laptop test screen, checklist and stopwatch on a workbench',  'interview-hospitality': 'A sunlit hotel reception with a brass bell and reservation book',
   'interview-logistics': 'Shipping containers and a route map at a warehouse dispatch desk',
