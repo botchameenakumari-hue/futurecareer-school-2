@@ -19,7 +19,9 @@ for (const file of walk(dist)) {
   if (/const path = Astro\.|Astro\.url\.|\{`\/images\//.test(text)) problems.push(`${route} prints component code as page text`);
   if (/data-blog-fallback-group[\s\S]{0,40}$/.test(html.slice(-200)) || html.includes("document.querySelector('[data-blog-fallback-group]')")) problems.push(`${route} still uses the browser relocation script`);
   for (const m of text.matchAll(/<img\b[^>]*\ssrc="(\/(?:images|blog)\/[^"]+)"/g)) {
-    if (!existsSync(join('public', m[1]))) problems.push(`${route} references missing file ${m[1]}`);
+    // Build integrations write some article diagrams directly into dist after
+    // Astro copies public assets. Check the finished site tree, not only source.
+    if (!existsSync(join(dist, m[1]))) problems.push(`${route} references missing file ${m[1]}`);
   }
   if (route.startsWith('/services/')) {
     const i = html.search(/class="bofu-(image|context-visual)/);
