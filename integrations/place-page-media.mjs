@@ -1383,9 +1383,10 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
       const caption = String(visual.caption || '').trim();
       const altWithoutInfographicLabel = normalizeVisualText(alt.replace(/^Career infographic:\s*/i, ''));
       const repeatsPageTitle = pageTitleKey && altWithoutInfographicLabel === pageTitleKey;
+      const repeatsPageTitleInArtwork = pageTitleKey && normalizeVisualText(visual.heading) === pageTitleKey;
       const generatedOverviewTitle = /^Career direction overview for\s+/i.test(title);
       const boilerplateDecisionCaption = /^The central decision shown for\s+/i.test(caption);
-      return !(repeatsPageTitle || (generatedOverviewTitle && boilerplateDecisionCaption));
+      return !(repeatsPageTitle || repeatsPageTitleInArtwork || (generatedOverviewTitle && boilerplateDecisionCaption));
     });
     if (!visuals.length) return html;
   }
