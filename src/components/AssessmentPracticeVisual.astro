@@ -6,14 +6,15 @@ interface Props { test: SkillTest }
 const { test } = Astro.props;
 const visual = ASSESSMENT_PRACTICE[test.id as keyof typeof ASSESSMENT_PRACTICE];
 const stem = visual ? '/images/assessments/' + visual.slug + '-practice' : '';
-const alt = test.domains.map((domain) => domain.name + '. Practice: ' + domain.plan[0]).join(' ');
+const areaNames = test.domains.map((domain) => domain.name).join(', ');
+const alt = `Practice table with one exercise for each score area: ${areaNames}.`;
 ---
 {visual && (
   <figure class="assessment-practice-visual">
     <picture>
       <source media="(max-width: 600px)" srcset={stem + '-mobile.webp'} width="1080" height={visual.mobileHeight} />
       <img src={stem + '.webp'} width="1840" height={visual.desktopHeight} loading="lazy" decoding="async"
-        alt={alt} title={'Practice suggestions for ' + test.breadcrumbName} />
+        alt={alt} />
     </picture>
     <figcaption>Choose an exercise for an area you want to strengthen, then review what changed.</figcaption>
   </figure>
