@@ -318,6 +318,10 @@ function generatedBlogFiles(publicDir, category, pageSlug) {
   if (fs.existsSync(manifestPath)) {
     try {
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      // Pages with deliberately authored, section-specific figures keep their
+      // own semantic <figure> markup and responsive WebP pairs. Do not replace
+      // those figures with the generic generated live-visual renderer.
+      if (manifest.authoredPageVisuals === true) return [];
       return (manifest.visuals || [])
         .slice(0, 8)
         // Support visuals with structured content render as responsive HTML;
