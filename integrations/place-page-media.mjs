@@ -881,14 +881,68 @@ function isIncompleteVisualHeading(value) {
   ]).has(last);
 }
 
-function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseState = new Set(), pageSourceText = []) {
+// Read numerical evidence from the article body, excluding existing figures.
+// Generated visual metadata can contain a plausible value with the wrong label.
+function articleEvidenceSentences(html) {
+  const doc = parse(html);
+  const result = [];
+  const text = (node) => node.nodeName === '#text' ? node.value || ''
+    : (node.childNodes || []).map(text).join(' ');
+  function visit(node, body = false, excluded = false) {
+    body = body || classes(node).includes('post-body');
+    excluded = excluded || ['figure', 'script', 'style'].includes(node.tagName);
+    if (body && !excluded && (['p', 'li', 'tr'].includes(node.tagName)
+      || classes(node).includes('protocol-row'))) {
+      const copy = plainText(text(node)).replace(/\s+/g, ' ').trim();
+      for (const sentence of copy.split(/(?<=[.!?])\s+(?=[A-Z₹])/u))
+        if (/\d/.test(sentence) && sentence.length >= 12 && sentence.length <= 400) result.push(sentence);
+    }
+    for (const child of node.childNodes || []) visit(child, body, excluded);
+  }
+  visit(doc);
+  return [...new Set(result)];
+}
+
+function matchArticleFigure(figure, sentences) {
+  if (!sentences) return figure;
+  const value = String(figure.value || '');
+  const numbers = value.match(/\d+(?:,\d{2,3})*(?:\.\d+)?/g) || [];
+  if (!numbers.length) return null;
+  const numberPattern = numbers.map((n) => n.replace(/,/g, '').replace(/\./g, '\\.').replace(/(\d)(?=(\d{3})+$)/g, '$1,?')).join('\\s*(?:[-–—]|to)\\s*');
+  let pattern;
+  try { pattern = new RegExp('(?<![\\d.])' + numberPattern + '(?![\\d.])', 'iu'); }
+  catch { return null; }
+  const stop = new Set(['this','that','with','from','they','their','about','roughly','years','year','hour','hours','required','estimated','level']);
+  const words = (text) => new Set((String(text).toLowerCase().match(/[a-z]{4,}/g) || [])
+    .filter((word) => !stop.has(word)).map((word) => word.slice(0, 5)));
+  const sourceWords = words(figure.source || figure.text || figure.label);
+  const labelWords = [...words(figure.label)];
+  if (!labelWords.length) return null;
+  const ranked = sentences.filter((sentence) => pattern.test(sentence)).map((sentence) => {
+    const terms = words(sentence);
+    const overlap = [...sourceWords].filter((word) => terms.has(word)).length;
+    const labelMatches = labelWords.filter((word) => terms.has(word)).length;
+    return { sentence, overlap, labelMatches };
+  }).filter((item) => item.overlap >= 2
+    && item.labelMatches >= Math.min(2, labelWords.length))
+    .sort((a, b) => b.labelMatches - a.labelMatches || b.overlap - a.overlap || a.sentence.length - b.sentence.length);
+  if (!ranked.length) return null;
+  return { ...figure, source: ranked[0].sentence };
+}
+
+function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseState = new Set(), pageSourceText = [], articleEvidence = []) {
   const content = visual.content;
   if (!content) return visualFigure(visual, '', index, className);
   const heading = plainText(visual.heading || visual.caption || 'Career evidence').replace(/[:;]+$/, '').trim();
   const maxVisibleWords = Number.POSITIVE_INFINITY;
   const normalizeHeading = (value) => plainText(value).toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const contentBlocks = (content.kind === 'bundle' ? Array.isArray(content.blocks) ? content.blocks : [] : [content])
-    .filter((block) => block && (block.kind !== 'figures' || (Array.isArray(block.figures) && block.figures.length)));
+    .filter(Boolean)
+    .map((block) => block.kind === 'figures'
+      ? { ...block, figures: (Array.isArray(block.figures) ? block.figures : [])
+        .map((figure) => matchArticleFigure(figure, articleEvidence)).filter(Boolean) }
+      : block)
+    .filter((block) => block.kind !== 'figures' || block.figures.length);
   if (visual.type === 'proof' && visual.omittedSyntheticBudget
     && !contentBlocks.some((block) => Array.isArray(block.figures) && block.figures.length)) {
     // An invented example cannot support a figures card. Keep the omission
@@ -909,9 +963,10 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const sectionHeading = visual.type !== 'hero' && visual.type !== 'summary'
     ? blocks.map((block) => block.sourceSectionTitle || block.heading || '').find((value) => plainText(value).trim())
     : '';
-  const initialHeading = heroAnswerIsHeading
-    ? plainText(firstAnswer).replace(/[:;]+$/, '').trim()
-    : plainText(sectionHeading || heading).replace(/[:;]+$/, '').trim();
+  const initialHeading = visual.type === 'proof' && articleEvidence
+    ? 'Figures in context'
+    : heroAnswerIsHeading ? plainText(firstAnswer).replace(/[:;]+$/, '').trim()
+      : plainText(sectionHeading || heading).replace(/[:;]+$/, '').trim();
   const panelPhrases = new Set();
   const phraseKeys = (value) => {
     const words = plainText(String(value || '')).toLocaleLowerCase().match(/[\p{L}\p{N}₹%]+/gu) || [];
@@ -1047,12 +1102,20 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
           !/^https?:/i.test(sentence))
           .sort((a, b) => b.score - a.score)[0]?.sentence || '';
       };
+      if (articleEvidence) {
+        // Display the complete article statement so a value cannot acquire an
+        // unrelated label from generated metadata.
+        const sentences = [...new Set(figures.map((figure) => figure.source).filter(Boolean))];
+        const evidence = sentences.map((sentence) =>
+          renderCopy(sentence, 'article-live-supporting', visible, block)).join('');
+        return evidence + stepsHtml + renderSupporting();
+      }
       const renderFigure = (figure, compact = false, labelOverride = '') => {
         const value = cleanVisualText(figure.value || '');
         let label = labelOverride || cleanVisualText(figure.label || '');
         if (compact) label = compactVisualLabel(label);
-        const valueTokens = value.split(/(\s+)/).map((token) => /^\s+$/.test(token) ? token : `<span class="article-live-stat__value${token.length > 7 ? ' article-live-stat__value--compact' : ''}">${escapeVisualText(token)}</span>`).join('');
-        return `<div class="article-live-stat${figure.inlineLabel ? ' article-live-stat--inline' : ''}"><strong>${valueTokens}</strong><span>${escapeVisualText(label)}</span></div>`;
+        const valueTokens = `<span class="article-live-stat__value${value.length > 12 ? ' article-live-stat__value--compact' : ''}">${escapeVisualText(value)}</span>`;
+        return `<div class="article-live-stat${figure.inlineLabel ? ' article-live-stat--inline' : ''}"><strong>${valueTokens}</strong><span${label.length > 80 ? ' class="article-live-stat__context"' : ''}>${escapeVisualText(label)}</span></div>`;
       };
       const shown = [];
       if (!visible) for (const figure of figures) {
@@ -1073,7 +1136,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         registerPhrases(`${value} ${label}`);
       }
       const stats = shown.length ? `<div class="article-live-stats">${shown.map(({ figure, label }) => renderFigure(figure, false, label)).join('')}</div>` : '';
-      const contextNotes = [...new Set(shown.map(({ figure }) => contextForFigure(figure)).filter(Boolean))]
+      const contextNotes = [...new Set(shown.map(({ figure, label }) => label === figure.source ? '' : contextForFigure(figure)).filter(Boolean))]
         .map((sentence) => renderCopy(sentence, 'article-live-supporting', visible)).join('');
       return `${answer}${stats}${contextNotes}${stepsHtml}${renderSupporting()}`;
     }
@@ -1124,6 +1187,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   registerPhrases(moreSummary);
   const renderCopy = (value, className, visible = true, sourceBlock = null) => {
     let text = cleanVisualText(value || '').trim();
+    if (/illustration,? not a real fee|illustrative family education budget|our strongest suggestion\s+keep (?:any new degree or course|a course or degree) fee near a tenth/i.test(text)) return '';
     if (!text || (!/[.!?]$/.test(text) && isIncompleteTableCell(text))) return '';
     text = text.replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
     if (!/[.!?]$/.test(text)) text += '.';
@@ -1146,7 +1210,14 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const more = remaining.map((block) => {
     const sectionHeading = plainText(block.heading || block.sourceSectionTitle || '').trim();
     const genericSectionHeading = /^(?:key ideas from this article|event management career india|video editing career india)$/i.test(sectionHeading);
-    const sectionHeadingHtml = sectionHeading && !genericSectionHeading ? '<h4>' + escapeVisualText(sectionHeading) + '</h4>' : '';
+    // A figures-only block can inherit an unrelated heading from the next
+    // article section. Keep the figure labels when the heading adds no context.
+    const headingWords = new Set(sectionHeading.toLowerCase().match(/[a-z]{4,}/g) || []);
+    const figureWords = (block.figures || []).flatMap((figure) =>
+      String(figure.label || '').toLowerCase().match(/[a-z]{4,}/g) || []);
+    const unrelatedFigureHeading = block.kind === 'figures' && figureWords.length > 0
+      && !figureWords.some((word) => headingWords.has(word));
+    const sectionHeadingHtml = sectionHeading && !genericSectionHeading && !unrelatedFigureHeading && !(articleEvidence && block.kind === 'figures') ? '<h4>' + escapeVisualText(sectionHeading) + '</h4>' : '';
     const sectionBody = renderBlock(block, false);
     return sectionBody.trim() ? '<section class="article-live-section">' + sectionHeadingHtml + sectionBody + '</section>' : '';
   }).join('');
@@ -1296,6 +1367,7 @@ function removeRepeatedDetailCopy(html) {
 function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords, coverContext = null) {
   if (!generated.length) return html;
   const visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
+  const articleEvidence = /class="[^"]*\bpost-body\b/.test(html) ? articleEvidenceSentences(html) : null;
   const pageSourceText = visuals.flatMap((visual) => {
     const blocks = visual.content?.kind === 'bundle' ? (visual.content.blocks || []) : [visual.content].filter(Boolean);
     return blocks.flatMap((block) => Array.isArray(block.figures) ? block.figures.map((item) => item.source || '') : []);
@@ -1344,7 +1416,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   const used = new Set(); let index = 1;
   for (const visual of placedVisuals) {
     const figure = visual.content
-      ? liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText)
+      ? liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText, articleEvidence)
       : visualFigure(visual, pageTitle, index, className);
     const targetSection = typeof visual.placement === 'string' ? /^before-section:([A-Za-z][\w-]*)$/u.exec(visual.placement) : null;
     const afterTargetSection = typeof visual.placement === 'string' ? /^after-section:([A-Za-z][\w-]*)$/u.exec(visual.placement) : null;
