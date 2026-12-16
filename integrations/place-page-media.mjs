@@ -1370,7 +1370,25 @@ function removeRepeatedDetailCopy(html) {
 
 function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords, coverContext = null) {
   if (!generated.length) return html;
-  const visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
+  // Route-level boilerplate heroes add a repeated title, empty wheel and filler caption.
+  // Keep the page's own cover; only add route visuals that explain route-specific content.
+  let visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
+  if (className === 'resource-visual') {
+    const normalizeVisualText = (value) => plainText(String(value || '')).toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const pageTitleKey = normalizeVisualText(pageTitle);
+    visuals = visuals.filter((visual) => {
+      if (visual.type !== 'hero') return true;
+      const alt = String(visual.alt || '').trim();
+      const title = String(visual.title || '').trim();
+      const caption = String(visual.caption || '').trim();
+      const altWithoutInfographicLabel = normalizeVisualText(alt.replace(/^Career infographic:\s*/i, ''));
+      const repeatsPageTitle = pageTitleKey && altWithoutInfographicLabel === pageTitleKey;
+      const generatedOverviewTitle = /^Career direction overview for\s+/i.test(title);
+      const boilerplateDecisionCaption = /^The central decision shown for\s+/i.test(caption);
+      return !(repeatsPageTitle || (generatedOverviewTitle && boilerplateDecisionCaption));
+    });
+    if (!visuals.length) return html;
+  }
   const articleEvidence = /class="[^"]*\bpost-body\b/.test(html) ? articleEvidenceSentences(html) : null;
   const pageSourceText = visuals.flatMap((visual) => {
     const blocks = visual.content?.kind === 'bundle' ? (visual.content.blocks || []) : [visual.content].filter(Boolean);
