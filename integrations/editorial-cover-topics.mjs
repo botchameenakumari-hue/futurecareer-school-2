@@ -106,7 +106,8 @@ const crossCategoryCovers = {
     "college-degrees/ai-courses-for-commerce-and-arts-students-india",
     "college-degrees/bca-for-arts-and-commerce-students-india",
     "skills/skills-required-for-web-and-mobile-app-developers-india",
-    "skills/online-certification-courses-for-cse-students-india-skills-and-pay"
+    "skills/online-certification-courses-for-cse-students-india-skills-and-pay",
+    "freelancing-business/typing-and-data-entry-work-in-india-what-is-real-and-what-is-a-scam"
   ],
   "workplace": [
     "college-degrees/mba-options-for-bca-computer-science-commerce-and-medical-graduates-india",
@@ -131,7 +132,9 @@ const crossCategoryCovers = {
     "skills/how-long-does-it-take-to-learn-digital-marketing-india",
     "skills/skills-required-for-digital-marketing-india",
     "skills/digital-marketing-vs-data-analytics-career-india",
-    "career-options/mba-marketing-career-path-india"
+    "career-options/mba-marketing-career-path-india",
+    "freelancing-business/content-creator-income-india",
+    "freelancing-business/creator-economy-india-career-opportunities"
   ],
   "data-work": [
     "skills/how-to-find-which-skills-are-in-demand-in-india",
@@ -140,7 +143,8 @@ const crossCategoryCovers = {
   "teaching": [
     "skills/skills-for-teacher-resume-fresher-india",
     "career-options/education-administration-and-school-management-careers-india",
-    "career-options/teaching-career-after-mba-india"
+    "career-options/teaching-career-after-mba-india",
+    "freelancing-business/how-to-start-a-skill-training-centre-india-what-to-check-first"
   ],
   "behavioural-science": [
     "skills/skills-required-for-psychology-careers-india",
@@ -168,7 +172,8 @@ const crossCategoryCovers = {
     "skills/skills-required-for-logistics-and-supply-chain-careers-india"
   ],
   "languages": [
-    "career-options/sound-engineering-and-audio-production-careers-india"
+    "career-options/sound-engineering-and-audio-production-careers-india",
+    "skills/how-to-build-vocabulary-skills-english-india"
   ],
   "interview-hospitality": [
     "career-options/hotel-management-career-india-scope-and-salary"
@@ -202,6 +207,19 @@ const crossCategoryCovers = {
   "subject-choice": [
     "career-options/pcb-career-options-other-than-medical",
     "college-degrees/hotel-management-and-nursing-courses-for-commerce-students-india"
+  ],
+  "interview-logistics": [
+    "freelancing-business/import-export-business-in-india-careers-and-how-to-start"
+  ],
+  "business": [
+    "freelancing-business/business-ideas-for-students",
+    "freelancing-business/business-plan-for-students-simple-one-page-india",
+    "freelancing-business/family-business-vs-job-vs-startup-india",
+    "freelancing-business/starting-a-business-vs-job-india-which-is-better"
+  ],
+  "skills": [
+    "skills/how-to-improve-email-writing-skills-for-work-india",
+    "skills/how-to-improve-writing-skills-india"
   ]
 };
 
