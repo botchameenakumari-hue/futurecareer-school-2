@@ -1407,7 +1407,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
     return '';
   });
   const hasExistingCover = hasEditorialCover || preserveBofuHero;
-  const hero = hasExistingCover ? null : (visuals.find((visual) => visual.type === 'hero') || visuals[0]);
+  const hero = hasExistingCover ? null : (visuals.find((visual) => visual.type === 'hero') || (className === 'resource-visual' ? null : visuals[0]));
   if (coverContext && hero && !hasExistingCover && /\/generated-r11\//.test(hero.src)) {
     const cover = editorialBlogCover(coverContext.category, coverContext.slug);
     if (cover) Object.assign(hero, cover, { artOnly: true, mobile: null, title: '', caption: '', label: cover.alt });
