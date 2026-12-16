@@ -1386,7 +1386,10 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   if (!generated.length) return html;
   // Route-level boilerplate heroes add a repeated title, empty wheel and filler caption.
   // Keep the page's own cover; only add route visuals that explain route-specific content.
+  const hasAuthoredServiceCover = className === 'resource-visual' && /<figure\b[^>]*class="[^"]*\bbofu-image\b[^"]*"/i.test(html);
   let visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
+  // Keep the authored service cover as the only cover; add route visuals that explain the page.
+  if (hasAuthoredServiceCover) visuals = visuals.filter((visual) => visual.type !== 'hero');
   if (className === 'resource-visual') {
     const normalizeVisualText = (value) => plainText(String(value || '')).toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const pageTitleKey = normalizeVisualText(pageTitle);
