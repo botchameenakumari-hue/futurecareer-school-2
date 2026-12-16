@@ -5,7 +5,9 @@ import { newCoverDescriptions, reviewedCoverKey } from './editorial-cover-topics
  * only across closely related subjects. Article-specific covers take priority. */
 const covers = {
   ...newCoverDescriptions,
-  engineering: 'Mechanical drawings, a caliper and a turbine model on a drafting table',
+  'interview-hospitality': 'A sunlit hotel reception with a brass bell and reservation book',
+  'interview-logistics': 'Shipping containers and a route map at a warehouse dispatch desk',
+  'interview-recruitment': 'Candidate folders and interview notes on a hiring desk',  engineering: 'Mechanical drawings, a caliper and a turbine model on a drafting table',
   medicine: 'A microscope and specimen slides on a laboratory bench',
   finance: 'An open ledger and calculator on a finance desk',
   humanities: 'Books and archive folders in a sunlit reading room',
@@ -162,7 +164,7 @@ export function editorialBlogCover(category, slug) {
   const reviewed = studyCoverKey(category, slug) || educationCoverKey(category, slug) || reviewedCoverKey(category, slug);
   if (reviewed && covers[reviewed]) {
     const base = '/images/blog/editorial-covers/' + reviewed;
-    const large = Object.hasOwn(newCoverDescriptions, reviewed);
+    const large = Object.hasOwn(newCoverDescriptions, reviewed) || reviewed.startsWith('interview-');
     return { key: reviewed, src: base + '.webp', social: base + '-social.jpg', alt: covers[reviewed], width: large ? 720 : 512, height: large ? 1080 : 768 };
   }
   let key;
