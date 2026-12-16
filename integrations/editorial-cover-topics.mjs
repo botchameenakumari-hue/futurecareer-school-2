@@ -227,6 +227,26 @@ const crossCategoryCovers = {
   ],
   "interview-testing": [
     "skills/skills-required-for-software-testing-careers-india"
+  ],
+  "semiconductor": [
+    "career-options/vlsi-chip-design-and-semiconductor-careers-india"
+  ],
+  "cloud-infrastructure": [
+    "career-options/is-cloud-engineer-a-good-career-in-india",
+    "skill-roadmaps/cloud-computing-career-skills-india",
+    "career-options/telecom-and-5g-career-options-india"
+  ],
+  "fashion-merchandising": [
+    "career-options/fashion-business-and-merchandising-careers-india",
+    "career-options/career-objective-for-graphic-fashion-interior-design-freshers"
+  ],
+  "film-production": [
+    "career-options/film-and-video-production-careers-india"
+  ],
+  "publishing": [
+    "career-options/editing-proofreading-and-publishing-careers-india",
+    "career-options/is-content-writing-a-good-career-in-india",
+    "career-options/content-writing-vs-copywriting-career-india"
   ]
 };
 

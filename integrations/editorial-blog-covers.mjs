@@ -5,6 +5,11 @@ import { newCoverDescriptions, reviewedCoverKey } from './editorial-cover-topics
  * only across closely related subjects. Article-specific covers take priority. */
 const covers = {
   ...newCoverDescriptions,
+  semiconductor: 'A sapphire silicon wafer, inspection lamp and die layout on a cleanroom table',
+  'cloud-infrastructure': 'A server rack, fiber cables and a network map in a bright operations room',
+  'fashion-merchandising': 'Fabric swatches, a paper garment pattern and shears on a fashion studio table',
+  'film-production': 'A film reel, splicing tools and editing strips beneath a work lamp',
+  publishing: 'A marked-up manuscript beside type specimens and a small ink roller',
   'interview-cyber': 'A laptop terminal beside servers with status lights and patch cables',
   'interview-testing': 'A laptop test screen, checklist and stopwatch on a workbench',  'interview-hospitality': 'A sunlit hotel reception with a brass bell and reservation book',
   'interview-logistics': 'Shipping containers and a route map at a warehouse dispatch desk',
@@ -165,7 +170,9 @@ export function editorialBlogCover(category, slug) {
   const reviewed = studyCoverKey(category, slug) || educationCoverKey(category, slug) || reviewedCoverKey(category, slug);
   if (reviewed && covers[reviewed]) {
     const base = '/images/blog/editorial-covers/' + reviewed;
-    const large = Object.hasOwn(newCoverDescriptions, reviewed) || reviewed.startsWith('interview-');
+    const large = Object.hasOwn(newCoverDescriptions, reviewed)
+      || reviewed.startsWith('interview-')
+      || ['semiconductor', 'cloud-infrastructure', 'fashion-merchandising', 'film-production', 'publishing'].includes(reviewed);
     return { key: reviewed, src: base + '.webp', social: base + '-social.jpg', alt: covers[reviewed], width: large ? 720 : 512, height: large ? 1080 : 768 };
   }
   let key;
