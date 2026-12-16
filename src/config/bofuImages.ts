@@ -19,7 +19,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-career-counselling": "A career counsellor and a client reviewing a decision together",
   "hero-career-guidance": "A guidance roadmap from options to a skill-first plan",
   "hero-helpline-whatsapp": "A WhatsApp chat with a career counsellor on a phone",
-  "hero-locations-hub": "Online support can start from any listed city; choose guidance that fits your stage and decision.",
+  "hero-locations-hub": "An India-shaped collage connects a video call with study and work spaces.",
   "city-delhi": "Illustration of India Gate on a tree-lined Delhi avenue",
   "city-mumbai": "Illustration of the Gateway of India and a ferry on Mumbai’s waterfront",
   "city-bangalore": "Illustration of a red stone library and cyclists in a Bengaluru park",
