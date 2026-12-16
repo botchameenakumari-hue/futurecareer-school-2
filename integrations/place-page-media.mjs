@@ -1406,9 +1406,9 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
     if (hasEditorialCover && /(?:^|\s)(?:article-cover|article-cover-visual|compass-cover-visual)(?:\s|$)/i.test(classNames)) return figure;
     return '';
   });
-  const hero = visuals.find((visual) => visual.type === 'hero') || visuals[0];
   const hasExistingCover = hasEditorialCover || preserveBofuHero;
-  if (coverContext && !hasExistingCover && /\/generated-r11\//.test(hero.src)) {
+  const hero = hasExistingCover ? null : (visuals.find((visual) => visual.type === 'hero') || visuals[0]);
+  if (coverContext && hero && !hasExistingCover && /\/generated-r11\//.test(hero.src)) {
     const cover = editorialBlogCover(coverContext.category, coverContext.slug);
     if (cover) Object.assign(hero, cover, { artOnly: true, mobile: null, title: '', caption: '', label: cover.alt });
   }
@@ -1431,7 +1431,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   const lead = /<p\b[^>]*class="[^"]*lead-para[^"]*"[^>]*>[\s\S]*?<\/p>/i.exec(out);
   const h1 = /<h1\b[^>]*>[\s\S]*?<\/h1>/i.exec(out);
   const at = lead ? lead.index + lead[0].length : h1 ? h1.index + h1[0].length : -1;
-  const heroHtml = visualFigure(hero, pageTitle, 0, className);
+  const heroHtml = hero ? visualFigure(hero, pageTitle, 0, className) : '';
   if (!hasExistingCover) {
     if (at >= 0) out = out.slice(0, at) + '\n' + heroHtml + out.slice(at);
     else out = insertAfterHeading(out, heroHtml, [], new Set());
