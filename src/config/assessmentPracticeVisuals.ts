@@ -125,8 +125,8 @@ export const ASSESSMENT_COVER_GROUPS: Record<string, keyof typeof ASSESSMENT_COV
   "confused-about-career-after-10th-test": "decision",
   "communication-skills-assessment": "communication",
   "soft-skills-self-assessment": "work",
-  "burnout-self-assessment": "study",
-  "career-readiness-self-assessment": "decision",
+  "burnout-self-assessment": "burnout",
+  "career-readiness-self-assessment": "work",
   "decision-making-skills-assessment": "decision",
   "exam-stress-self-assessment": "study",
   "internship-readiness-self-assessment": "work",
@@ -168,6 +168,9 @@ export const ASSESSMENT_COVERS = {
   },
   "life": {
     "alt": "Keys, a transit pass, groceries and a day plan ready for the day."
+  },
+  "burnout": {
+    "alt": "A person steps away from a closed laptop at the end of the workday."
   },
   "study": {
     "alt": "A study planner, books and a clock in afternoon light",
