@@ -22,7 +22,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-hub": "Learners compare a route map while building a model bridge across branching paths.",
   "hero-career-counselling": "A career counsellor and a client reviewing a decision together",
   "hero-career-guidance": "A person considers paths toward a research lab, studio and market stall.",
-  "hero-helpline-whatsapp": "A WhatsApp chat with a career counsellor on a phone",
+  "hero-helpline-whatsapp": "A phone chat beside a route map for framing a career-guidance question",
   "hero-locations-hub": "An India-shaped collage connects a video call with study and work spaces.",
   "city-delhi": "Illustration of India Gate on a tree-lined Delhi avenue",
   "city-mumbai": "Illustration of the Gateway of India and a ferry on Mumbai’s waterfront",
@@ -33,7 +33,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "city-pune": "Illustration of the stone gateway and trees at Shaniwar Wada in Pune",
   "city-ahmedabad": "Illustration of a carved gateway and wooden houses in Ahmedabad’s old city",
   "region-north": "Illustration of Himalayan foothills above terraced fields and a winding road",
-  "region-west": "Illustration of a sandstone stepwell in an arid western Indian landscape",
+  "region-west": "Illustration of a sandstone stepwell overlooking a western Indian coastline",
   "region-south": "Illustration of a palm-lined coast and a distant South Indian temple tower",
   "region-east": "Illustration of wooden boats among the reeds of an eastern river delta",
   "region-central": "Illustration of a sandstone fort above a river and forest on the Central Indian plateau"
