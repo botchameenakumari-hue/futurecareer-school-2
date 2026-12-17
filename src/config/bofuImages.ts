@@ -15,7 +15,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-career-counselling-women": "A woman considers an architectural model, circuit prototype and botanical study.",
   "hero-career-coaching-women": "Two women discuss a work sample during a career coaching session.",
   "hero-women-return-to-work": "A woman enters a workplace carrying an open folio of work samples.",
-  "hero-online-session": "A career-planning map links a video call to goals, skill practice and a next step.",
+  "hero-online-session": "A student speaks with an adviser on a video call, with an open notebook on the desk.",
   "hero-pricing": "A calculator and blank planning sheet suggest comparing the cost of career-guidance options.",
   "hero-evaluation": "A comparison grid marks evidence across different career routes.",
   "hero-assessment": "A marked test response connects with examples from electronics, architecture and plant science.",
