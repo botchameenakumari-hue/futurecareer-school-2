@@ -170,7 +170,7 @@ export const ASSESSMENT_COVERS = {
     "alt": "Keys, a transit pass, groceries and a day plan ready for the day."
   },
   "burnout": {
-    "alt": "A person steps away from a closed laptop at the end of the workday."
+    "alt": "A woman pauses at a window beside her laptop and unfinished work."
   },
   "study": {
     "alt": "A study planner, books and a clock in afternoon light",
