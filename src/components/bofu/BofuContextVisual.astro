@@ -11,7 +11,7 @@ const isPsychometricStagePage = path === '/services/career-counselling-and-caree
 const serviceSlug = /^\/services\/career-counselling-and-career-guidance\/([^/]+)\/$/.exec(path)?.[1] ?? '';
 const tailoredKey = 'service-' + serviceSlug;
 const tailoredEntry = (serviceContextArt as Record<string, { title?: string; caption?: string; steps: string[][] }>)[tailoredKey];
-const visual = tailoredEntry?.title ? [tailoredKey, tailoredEntry.caption ?? tailoredEntry.title] : (isAfter10thRoutes ? ['context-after-10th-routes', 'Compare the next route by fit, commitment and the options it keeps open.'] : isPsychometricStagePage ? ['context-psychometric-stage-guide', 'The right assessment depends on the decision in front of you, from choosing a stream to planning a career pivot.']
+const visual = isAfter10thRoutes ? ['context-after-10th-routes', 'Compare the next route by fit, commitment and the options it keeps open.'] : tailoredEntry?.title ? [tailoredKey, tailoredEntry.caption ?? tailoredEntry.title] : (isPsychometricStagePage ? ['context-psychometric-stage-guide', 'The right assessment depends on the decision in front of you, from choosing a stream to planning a career pivot.']
   : isAptitudeTestReview ? ['context-aptitude-distinctions', 'Aptitude, interest, personality, and skill describe different things. Read each result for the question it can answer.']
   : isAssessmentPlatformReview ? ['context-assessment-platform', 'Check the method, price, currentness, next action, and stage fit before trusting a result.']
   : path === '/services/assessments/stream-selector-test-after-10th/' ? ['context-stream-choice', 'Keep options open while testing what suits you.']
