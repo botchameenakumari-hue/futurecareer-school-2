@@ -14,7 +14,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-working-professionals": "A professional compares a work sample with notes for a new project",
   "hero-online-session": "Student discusses career options with an adviser on a video call.",
   "hero-pricing": "A balance scale, coins and route sketches suggest comparing cost and progress along different paths.",
-  "hero-evaluation": "Illustrated checklist and magnifying glass for comparing counselling options.",
+  "hero-evaluation": "Learners compare a small model, a chart and career-route sketches.",
   "hero-assessment": "A marked response sheet points toward a circuit, a building sketch and a botanical study.",
   "hero-hub": "Learners compare a route map while building a model bridge across branching paths.",
   "hero-career-counselling": "A career counsellor and a client reviewing a decision together",
