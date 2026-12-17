@@ -6,6 +6,7 @@ const isLocationPage = /\/locations\/[^/]+\/$/.test(path);
 const isAssessmentPlatformReview = path === '/services/career-counselling-and-career-guidance/best-career-assessment-platform/';
 const isAptitudeTestReview = path === '/services/career-counselling-and-career-guidance/best-career-aptitude-test/';
 const isAfter10thRoutes = path === '/services/career-counselling-and-career-guidance/career-counselling-after-10th/';
+const isOnlineCounsellingPage = path === '/services/career-counselling-and-career-guidance/best-career-counselling-online/';
 const isPsychometricStagePage = path === '/services/career-counselling-and-career-guidance/career-counselling-psychometric-test/';
 const serviceSlug = /^\/services\/career-counselling-and-career-guidance\/([^/]+)\/$/.exec(path)?.[1] ?? '';
 const tailoredKey = 'service-' + serviceSlug;
@@ -100,7 +101,7 @@ const stepItems = art?.steps ?? ('steps' in panel ? panel.steps : []);
 const kicker = isAfter10thRoutes ? 'Compare the next commitment' : stageChoices ? 'Four starting points for different decisions' : isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : null;
 ---
 
-{!isLocationPage && (
+{!isLocationPage && !isOnlineCounsellingPage && (
 <figure class={stageChoices ? 'bofu-context-visual bofu-context-visual--stages' : tableRows ? 'bofu-context-visual bofu-context-visual--table' : 'bofu-context-visual'} aria-labelledby="bofu-context-title">
   <div class:list={["bofu-context-card", { "bofu-context-card--illustrated": art && artSizes }]}>
     <header class="bofu-context-header">
