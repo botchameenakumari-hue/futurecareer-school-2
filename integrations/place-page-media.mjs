@@ -38,10 +38,12 @@ const CATEGORY_HEROES = new Set([
   'parents', 'resume', 'salary-growth', 'skills', 'stream-selection',
 ]);
 
-// This service page has a reviewed, page-specific comparison graphic in its
-// source. Do not append the generic route visual pack on top of it.
-const REVIEWED_ROUTE_VISUAL_SETS = new Set([
+// These service pages already have useful authored visuals or source content.
+// Their generated route packs add repeated, generic or clipped cards, so keep
+// the authored cover and page content without appending those packs.
+const SUPPRESSED_ROUTE_VISUAL_SETS = new Set([
   '/services/career-counselling-and-career-guidance/best-career-assessment-platform/',
+  '/services/career-counselling-and-career-guidance/career-counselling-after-10th/',
 ]);
 
 const attr = (node, name) => (node.attrs || []).find((a) => a.name === name)?.value;
@@ -1637,7 +1639,7 @@ function replaceRouteVisuals(html, publicDir, route) {
   const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
   const pageTitle = plainText(h1 || 'this career guide');
   const hasReviewedArtworkSet = /<figure\b(?=[^>]*\bclass="[^"]*\b(?:resource-visual-hero|resources-hub-hero-visual)\b[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(html);
-  if (hasReviewedArtworkSet || REVIEWED_ROUTE_VISUAL_SETS.has(route)) return html.replace(/\sdata-visual-set="authored"/i, '');
+  if (hasReviewedArtworkSet || SUPPRESSED_ROUTE_VISUAL_SETS.has(route)) return html.replace(/\sdata-visual-set="authored"/i, '');
   return placeGeneratedVisuals(html, publicDir, generatedRouteFiles(publicDir, route), pageTitle, 'resource-visual', {
     summary: ['included', 'outcome', 'session', 'steps'], matrix: ['compare', 'options', 'difference', 'path'], chain: ['how', 'process', 'plan', 'next'], checklist: ['who', 'fit', 'choose'], proof: ['cost', 'price', 'fee', 'budget', 'time'], detail: ['background', 'context', 'overview'],
   });
