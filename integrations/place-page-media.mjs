@@ -1551,7 +1551,7 @@ function replaceRouteVisuals(html, publicDir, route) {
     ? generated.filter((src) => {
       const meta = generatedVisualMeta(publicDir, src);
       const heading = plainText(meta?.heading || meta?.title || '')
-        .toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+        .toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
       return !GENERIC_SERVICE_VISUAL_HEADINGS.has(heading);
     })
     : generated;
