@@ -3,7 +3,7 @@
 // For a new page, add an image mapping only when an existing visual fits its content. Pages whose file does not exist yet render no image.
 export const BOFU_IMAGE_ALT: Record<string, string> = {
   "service-counselling": "An adviser and a learner discuss a project sample at a desk",
-  "service-helpline": "A hand holds a phone with a chat beside an open notebook",
+  "service-helpline": "A phone chat and study-route sign illustrate asking for career guidance.",
   "service-guidance": "A learner and mentor review project samples on a studio pinboard",
   "service-locations": "An illustrated tree-lined street with a corner storefront and people walking past",
   "hero-school-students-parents": "A student and parent discuss study choices beside school, workshop and care settings.",
