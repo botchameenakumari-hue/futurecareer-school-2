@@ -1,5 +1,10 @@
 # Visual system audit — read this first
 
+> **Historical audit snapshot (2026-10-07), not current implementation status.** The counts, route findings, exclusions, and image prescriptions below have not been revalidated against current `main`. Do not use them as a batch checklist.
+>
+> **Current authority:** [02-ACCEPTANCE-CHECKS.md](02-ACCEPTANCE-CHECKS.md) and the latest owner direction recorded there. These supersede older fixed targets (including 5–7 support visuals), required image titles/captions, generic or category-level fallback art, and route exclusions. Review the current page, source, and existing artwork individually; keep only visuals with clear reader value, preserve stronger existing art, and do not add an image just to satisfy an old count. Titles are optional, and captions and alt text must serve a distinct reader or accessibility purpose.
+
+
 Audit date: 2026-10-07. Method: every blog route and every service/other route was rendered (`pnpm build`), every `<img>` was extracted with its attributes and real file, every image file was checked for size, duplicates and missing files, **all 63 blog pages that carry hand-made images were viewed one by one**, and the article text of every page was parsed to plan new visuals.
 
 ## How to use this folder
