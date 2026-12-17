@@ -545,7 +545,7 @@ function replaceBlogVisualsLegacy(html, publicDir, category, pageSlug) {
     const caption = visual.label;
     const loading = index === 0 ? 'eager' : 'lazy';
     const priority = index === 0 ? ' fetchpriority="high"' : '';
-    const image = `<img src="${visual.src}" alt="${escapeAttr(alt)}" title="${escapeAttr(title)}" width="${visual.width}" height="${visual.height}" loading="${loading}" decoding="async"${priority}>`;
+    const image = `<img src="${visual.src}" alt="${escapeAttr(alt)}" width="${visual.width}" height="${visual.height}" loading="${loading}" decoding="async"${priority}>`;
     const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.src.replace(/\.webp$/i, '-mobile.webp')}">${image}</picture>` : image;
     return `<figure class="article-visual${index === 0 ? ' article-visual--hero' : ''}" data-visual-type="${visual.type}">${picture}<figcaption>${escapeAttr(caption)}</figcaption></figure>`;
   };
@@ -573,7 +573,7 @@ function replaceBlogVisualsLegacy(html, publicDir, category, pageSlug) {
     const src = details[i];
     const mobile = src.replace(/\.webp$/i, '-mobile.webp');
     const label = `${pageTitle} section explainer ${i + 1}`;
-    const image = `<figure class="article-visual article-visual--detail" data-visual-type="detail"><picture><source media="(max-width: 640px)" srcset="${mobile}"><img src="${src}" alt="${escapeAttr(label)}" title="${escapeAttr(label)}" width="${imageSize(publicDir, src)?.w || 1000}" height="${imageSize(publicDir, src)?.h || 667}" loading="lazy" decoding="async"><\/picture><figcaption>${escapeAttr(`Key facts from ${pageTitle} section ${i + 1}`)}</figcaption></figure>`;
+    const image = `<figure class="article-visual article-visual--detail" data-visual-type="detail"><picture><source media="(max-width: 640px)" srcset="${mobile}"><img src="${src}" alt="${escapeAttr(label)}" width="${imageSize(publicDir, src)?.w || 1000}" height="${imageSize(publicDir, src)?.h || 667}" loading="lazy" decoding="async"><\/picture><figcaption>${escapeAttr(`Key facts from ${pageTitle} section ${i + 1}`)}</figcaption></figure>`;
     out = insertAfterHeading(out, image, ['background', 'context', 'why', 'what', 'overview'], used);
   }
   return out;
@@ -599,7 +599,7 @@ function replaceRouteVisualsLegacy(html, publicDir, route) {
   const figure = (visual, index) => {
     const alt = visual.label;
     const title = `${pageTitle}: ${visual.label}`;
-    const image = `<img src="${visual.src}" alt="${escapeAttr(alt)}" title="${escapeAttr(title)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
+    const image = `<img src="${visual.src}" alt="${escapeAttr(alt)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
     const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.src.replace(/\.webp$/i, '-mobile.webp')}">${image}</picture>` : image;
     return `<figure class="resource-visual${index === 0 ? ' resource-visual-hero' : ''}" data-visual-type="${visual.type}">${picture}<figcaption>${escapeAttr(visual.label)}</figcaption></figure>`;
   };
