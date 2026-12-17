@@ -26,8 +26,7 @@ The page-to-image mapping and current asset files are the source of truth. Reuse
 
 ## Optional site-wide diagrams (reused on many pages)
 
-- `diagram-session-flow`: four steps (share your situation, review, recommendation, next steps). Use on all session, program, package and consultation pages and on the hub.
-- `diagram-skill-portfolio-chain`: right skill portfolio -> better decisions -> high income opportunities -> earlier financial freedom. Use in the positioning section of any page.
+These existing diagrams are optional candidates, not defaults. Include one only when it adds a specific explanation the page needs and doesn't repeat a nearby visual or section. Check its claims and wording against the current page before use.
 
 ## Historical first-batch inventory
 
