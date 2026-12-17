@@ -23,15 +23,6 @@ const SITE = 'https://futurecareerschool.com';
 // A small, deliberately restrained visual system for newly added articles that do not yet
 // have article-specific artwork. Existing article visuals always win; these are only used
 // when a blog post would otherwise ship with no explanatory imagery at all.
-const EMPTY_BLOG_VISUALS = [
-  { src: '/images/blog/system/career-visual-system-hero.webp', label: 'Editorial career decision scene', width: 1600, height: 900 },
-  { src: '/images/blog/system/career-visual-system-summary.webp', label: 'Clarity before commitment', width: 1600, height: 1000 },
-  { src: '/images/blog/system/career-visual-system-matrix.webp', label: 'Compare a career option', width: 1600, height: 1000 },
-  { src: '/images/blog/system/career-visual-system-chain.webp', label: 'From interest to evidence', width: 1600, height: 1000 },
-  { src: '/images/blog/system/career-visual-system-checklist.webp', label: 'Before you commit', width: 1600, height: 1000 },
-  { src: '/images/blog/system/career-visual-system-proof.webp', label: 'Build a high-value skill portfolio', width: 1600, height: 1000 },
-];
-
 const CATEGORY_HEROES = new Set([
   'career-change', 'career-guidance', 'career-options', 'college-degrees', 'freelancing-business',
   'government-jobs', 'interviews', 'job-search', 'linkedin-networking', 'medical-careers',
@@ -279,36 +270,6 @@ function escapeVisualText(value) {
   return escapeHtml(cleanVisualText(value));
 }
 
-function categoryFiles(publicDir, category, pageSlug) {
-  const root = path.join(publicDir, 'images', 'blog', category);
-  if (!fs.existsSync(root)) return [];
-  const image = (name) => /\.(?:webp|jpe?g|png)$/i.test(name) && !/-social\./i.test(name) && !/(?:cover|hero|thumbnail)\./i.test(name);
-  const direct = fs.readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => path.join(root, entry.name))
-    .sort((a, b) => a.localeCompare(b));
-  const ignored = new Set(['career', 'careers', 'career-options', 'india', 'and', 'for', 'the', 'how', 'to', 'a', 'an', 'after', 'in', 'vs', 'with', 'on', 'of']);
-  const tokens = (value) => value.split('-').filter((token) => token && !ignored.has(token));
-  const pageTokens = new Set(tokens(pageSlug || ''));
-  const candidates = direct.map((dir) => {
-    const name = path.basename(dir);
-    const overlap = tokens(name).filter((token) => pageTokens.has(token)).length;
-    const exact = name === pageSlug ? 100 : 0;
-    return { dir, score: exact + overlap };
-  }).sort((a, b) => b.score - a.score || a.dir.localeCompare(b.dir));
-  for (const { dir, score } of candidates) {
-    const files = fs.readdirSync(dir, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && image(entry.name))
-      .map((entry) => path.join(dir, entry.name))
-      .sort();
-    // Article-specific explanatory packs are never category defaults. They
-    // are reusable only by the exact article they were designed for; every
-    // other page receives the neutral explanatory set below.
-    if (files.length >= 5 && score >= 100) return files.slice(0, 5).map((file) => '/' + path.relative(publicDir, file).split(path.sep).join('/'));
-  }
-  return [];
-}
-
 function generatedBlogRoot(publicDir, category, pageSlug) {
   const key = generatedBlogKey(category, pageSlug);
   for (const version of ['generated-r12', 'generated-r11']) {
@@ -366,10 +327,6 @@ function generatedBlogKey(category, pageSlug) {
 function generatedBlogSocial(publicDir, category, pageSlug) {
   const file = path.join(generatedBlogRoot(publicDir, category, pageSlug), pageSlug + '-social.jpg');
   return fs.existsSync(file) ? '/' + path.relative(publicDir, file).split(path.sep).join('/') : null;
-}
-
-function readableAssetName(src) {
-  return path.basename(src).replace(/\.(?:webp|jpe?g|png)$/i, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function generatedVisualLabel(type, pageTitle = 'this career guide', sectionTitle = '') {
@@ -563,63 +520,6 @@ function insertAfterHeading(html, visual, keywords, used) {
 function pageHeadings(html) {
   return [...html.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)]
     .map((match) => plainText(match[1])).filter((value) => value && !/career counselling|scalability|checkpoint|gate|short answer|what to verify/i.test(value)).slice(0, 6);
-}
-
-function emptyBlogVisuals(html, publicDir, category, pageSlug) {
-  const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
-  const pageTitle = plainText(h1 || 'this career article');
-  const headings = pageHeadings(html);
-  const categoryHero = CATEGORY_HEROES.has(category) ? `/images/blog/category-heroes/${category}.webp` : null;
-  const generated = generatedBlogFiles(publicDir, category, pageSlug);
-  const categoryExplanatory = CATEGORY_HEROES.has(category) ? categoryFiles(publicDir, category, pageSlug) : [];
-  const visuals = generated.length > 0
-    ? generated.slice(0, 5).map((src, index) => { const mobile = src.replace(/\.webp$/i, '-mobile.webp'); return { src, mobile: fs.existsSync(path.join(publicDir, mobile.slice(1))), label: generatedVisualLabel(index, pageTitle, headings), width: imageSize(publicDir, src)?.w || 1000, height: imageSize(publicDir, src)?.h || 1500 }; })
-    : categoryHero
-    ? [{ src: categoryHero, label: `${category.replace(/-/g, ' ')} career decision hero`, width: 1600, height: 900 }, ...(categoryExplanatory.length >= 5
-      ? categoryExplanatory.map((src) => ({ src, label: readableAssetName(src), width: imageSize(publicDir, src)?.w || 1122, height: imageSize(publicDir, src)?.h || 1402 }))
-      : EMPTY_BLOG_VISUALS.slice(1))]
-    : EMPTY_BLOG_VISUALS;
-  const figure = (visual, index) => {
-    const alt = visual.label;
-    const caption = visual.label;
-    const loading = index === 0 ? 'eager' : 'lazy';
-    const priority = index === 0 ? ' fetchpriority="high"' : '';
-    const image = `<img src="${visual.src}" alt="${escapeAttr(alt)}" width="${visual.width}" height="${visual.height}" loading="${loading}" decoding="async"${priority}>`;
-    const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.src.replace(/\.webp$/i, '-mobile.webp')}">${image}</picture>` : image;
-    return `<figure class="article-visual${index === 0 ? ' article-visual--hero' : ''}">${picture}<figcaption>${escapeAttr(caption)}</figcaption></figure>`;
-  };
-
-  let out = html;
-  const lead = /<p\b[^>]*class="[^"]*lead-para[^"]*"[^>]*>[\s\S]*?<\/p>/i.exec(out);
-  if (lead) {
-    const at = lead.index + lead[0].length;
-    out = out.slice(0, at) + '\n' + figure(visuals[0], 0) + out.slice(at);
-  } else {
-    const h1Tag = /<h1\b[^>]*>[\s\S]*?<\/h1>/i.exec(out);
-    if (!h1Tag) return out;
-    const at = h1Tag.index + h1Tag[0].length;
-    out = out.slice(0, at) + '\n' + figure(visuals[0], 0) + out.slice(at);
-  }
-
-  let cursor = 0;
-  let inserted = 1;
-  for (let index = 1; index < visuals.length; index += 1) {
-    const heading = /<h2\b/i.exec(out.slice(cursor));
-    if (!heading) break;
-    const at = cursor + heading.index;
-    const visual = figure(visuals[index], index);
-    out = out.slice(0, at) + visual + '\n' + out.slice(at);
-    cursor = at + visual.length;
-    inserted += 1;
-  }
-  while (inserted < visuals.length) {
-    const visual = figure(visuals[inserted], inserted);
-    const closing = /<\/(?:main|article|body)>/i.exec(out);
-    if (!closing) break;
-    out = out.slice(0, closing.index) + visual + '\n' + out.slice(closing.index);
-    inserted += 1;
-  }
-  return out;
 }
 
 function replaceBlogVisualsLegacy(html, publicDir, category, pageSlug) {
@@ -1649,7 +1549,7 @@ export default function placePageMedia() {
       'astro:build:done': async ({ dir }) => {
         const distDir = fileURLToPath(dir);
         const publicDir = path.resolve('public');
-        const stats = { service: 0, attrs: 0, social: 0, blogBaseline: 0 };
+        const stats = { service: 0, attrs: 0, social: 0, blogVisualPages: 0 };
         const comparisonPages = [];
         const walk = (d) => {
           for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
@@ -1697,16 +1597,15 @@ export default function placePageMedia() {
                 html = setMeta(html, 'og:image', SITE + social);
                 html = setMeta(html, 'twitter:image', SITE + social);
               }
-              stats.blogBaseline += 1;
+              stats.blogVisualPages += 1;
             } else if (!hasArticleImages) {
-              html = emptyBlogVisuals(html, publicDir, category, pageSlug);
+              // Keep pages without useful artwork text-first; share metadata remains separate.
               const social = generatedBlogSocial(publicDir, category, pageSlug)
                 || (CATEGORY_HEROES.has(category)
                 ? `/images/blog/category-heroes/${category}-social.jpg`
                 : '/images/blog/system/career-visual-system-social.jpg');
               html = setMeta(html, 'og:image', SITE + social);
               html = setMeta(html, 'twitter:image', SITE + social);
-              stats.blogBaseline += 1;
             }
             const portrait = applyArticlePortrait(html, route);
             if (portrait) {
@@ -1753,7 +1652,7 @@ export default function placePageMedia() {
         }
         console.log('[article-comparison-art] ' + comparisons + ' source comparisons rendered');
         console.log('[article-sequence-art] ' + sequences + ' source sequences rendered');
-        console.log(`[place-page-media] service pages placed ${stats.service}, blog baseline visuals added ${stats.blogBaseline}, pages with fixed image attributes ${stats.attrs}, social images set ${stats.social}`);
+        console.log(`[place-page-media] service pages placed ${stats.service}, blog visual pages processed ${stats.blogVisualPages}, pages with fixed image attributes ${stats.attrs}, social images set ${stats.social}`);
       },
     },
   };
