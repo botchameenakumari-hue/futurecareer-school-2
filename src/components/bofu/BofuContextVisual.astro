@@ -5,11 +5,12 @@ const path = Astro.url.pathname;
 const isLocationPage = /\/locations\/[^/]+\/$/.test(path);
 const isAssessmentPlatformReview = path === '/services/career-counselling-and-career-guidance/best-career-assessment-platform/';
 const isAptitudeTestReview = path === '/services/career-counselling-and-career-guidance/best-career-aptitude-test/';
+const isAfter10thRoutes = path === '/services/career-counselling-and-career-guidance/career-counselling-after-10th/';
 const isPsychometricStagePage = path === '/services/career-counselling-and-career-guidance/career-counselling-psychometric-test/';
 const serviceSlug = /^\/services\/career-counselling-and-career-guidance\/([^/]+)\/$/.exec(path)?.[1] ?? '';
 const tailoredKey = 'service-' + serviceSlug;
 const tailoredEntry = (serviceContextArt as Record<string, { title?: string; caption?: string; steps: string[][] }>)[tailoredKey];
-const visual = tailoredEntry?.title ? [tailoredKey, tailoredEntry.caption ?? tailoredEntry.title] : (isPsychometricStagePage ? ['context-psychometric-stage-guide', 'The right assessment depends on the decision in front of you, from choosing a stream to planning a career pivot.']
+const visual = tailoredEntry?.title ? [tailoredKey, tailoredEntry.caption ?? tailoredEntry.title] : (isAfter10thRoutes ? ['context-after-10th-routes', 'Compare the next route by fit, commitment and the options it keeps open.'] : isPsychometricStagePage ? ['context-psychometric-stage-guide', 'The right assessment depends on the decision in front of you, from choosing a stream to planning a career pivot.']
   : isAptitudeTestReview ? ['context-aptitude-distinctions', 'Aptitude, interest, personality, and skill describe different things. Read each result for the question it can answer.']
   : isAssessmentPlatformReview ? ['context-assessment-platform', 'Check the method, price, currentness, next action, and stage fit before trusting a result.']
   : path === '/services/assessments/stream-selector-test-after-10th/' ? ['context-stream-choice', 'Keep options open while testing what suits you.']
@@ -40,6 +41,11 @@ const visual = tailoredEntry?.title ? [tailoredKey, tailoredEntry.caption ?? tai
   : ['context-holistic-framework', 'Fit, opportunity, skills, and money belong together.']);
 
 const content = {
+  'context-after-10th-routes': { title: 'Three routes after Class 10', rows: [
+    ['11th and 12th', 'Continue school before choosing a course.', 'Keeps more formal degree routes open; the stream still needs to fit.'],
+    ['Diploma or polytechnic', 'Begin technical or applied study after Class 10.', 'Check the specific course and any later degree bridge before enrolling.'],
+    ['ITI or vocational', 'Train for a specific trade or practical skill.', 'Compare the actual training, work setting and next-step options.'],
+  ] },
   'context-after-12th': { title: 'After Class 12', steps: [['Destination', 'Picture the work'], ['Route', 'Degree or skill'], ['Capability', 'Build what is needed'], ['Evidence', 'Show what you can do']] },
   'context-assessment-map': { title: 'Assessment to action', steps: [['Signal', 'Notice a pattern'], ['Question', 'Ask what it means'], ['Experiment', 'Try a real task'], ['Direction', 'Choose a next step']] },
   'context-career-plan': { title: 'A career plan you can use', steps: [['Now', 'Name the real choice'], ['Next', 'Choose one move'], ['Proof', 'Make progress visible'], ['Review', 'Adjust with evidence']] },
@@ -91,7 +97,7 @@ const isAptitudeComparison = comparisonRows !== null;
 const art = (serviceContextArt as Record<string, { layout: string; steps: string[][] }>)[visual[0]];
 const artSizes = (serviceContextArtSizes as Record<string, { desktop: number[]; mobile: number[] }>)[visual[0]];
 const stepItems = art?.steps ?? ('steps' in panel ? panel.steps : []);
-const kicker = stageChoices ? 'Four starting points for different decisions' : isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : null;
+const kicker = isAfter10thRoutes ? 'Compare the next commitment' : stageChoices ? 'Four starting points for different decisions' : isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : null;
 ---
 
 {!isLocationPage && (
@@ -127,7 +133,7 @@ const kicker = stageChoices ? 'Four starting points for different decisions' : i
       </table>
     ) : tableRows ? (
       <table class="bofu-assessment-checks">
-        <thead><tr><th scope="col">{isAptitudeComparison ? 'Dimension' : 'Check'}</th><th scope="col">{isAptitudeComparison ? 'Question' : 'Ask'}</th><th scope="col">{isAptitudeComparison ? 'Useful signal' : 'Look for'}</th></tr></thead>
+        <thead><tr><th scope="col">{isAfter10thRoutes ? 'Route' : isAptitudeComparison ? 'Dimension' : 'Check'}</th><th scope="col">{isAfter10thRoutes ? 'What starts now' : isAptitudeComparison ? 'Question' : 'Ask'}</th><th scope="col">{isAfter10thRoutes ? 'What to weigh' : isAptitudeComparison ? 'Useful signal' : 'Look for'}</th></tr></thead>
         <tbody>
           {tableRows.map(([check, question, signal]) => (
             <tr><th scope="row">{check}</th><td data-label={isAptitudeComparison ? 'Question' : 'Ask'}>{question}</td><td data-label={isAptitudeComparison ? 'Useful signal' : 'Look for'}>{signal}</td></tr>
@@ -145,7 +151,7 @@ const kicker = stageChoices ? 'Four starting points for different decisions' : i
       </ol>
     )}
   </div>
-  <figcaption>{art ? visual[1] : stageChoices ? 'Choose by the decision you need to make now; a test starts the conversation rather than deciding your whole career.' : isAptitudeComparison ? 'Use each result only for the question it is designed to answer.' : assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : stepItems.map(([label]) => label).join(' · ')}</figcaption>
+  <figcaption>{art ? visual[1] : isAfter10thRoutes ? 'Compare each route with the student’s working style, admission window and the next options they may want.' : stageChoices ? 'Choose by the decision you need to make now; a test starts the conversation rather than deciding your whole career.' : isAptitudeComparison ? 'Use each result only for the question it is designed to answer.' : assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : stepItems.map(([label]) => label).join(' · ')}</figcaption>
 </figure>
 )}
 
