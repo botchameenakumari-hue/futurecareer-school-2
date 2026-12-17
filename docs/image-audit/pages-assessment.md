@@ -1,3 +1,9 @@
+> **Historical snapshot — not an execution checklist.** The route findings, image counts, asset paths, and issue statuses below come from an earlier audit and have not been revalidated against current `main`. Check the current page source and assets before acting on any finding.
+>
+> **Current standard:** [02-ACCEPTANCE-CHECKS.md](02-ACCEPTANCE-CHECKS.md) controls. Do not carry out these historical “Required actions” mechanically. In particular, fixed image counts, mandatory title attributes or captions, keyword-led copy, and replacements without a page-level before/after comparison are superseded. Keep visuals only when they help readers; keep titles optional; captions and alt text must have distinct reader or accessibility value. Preserve stronger existing work.
+
+---
+
 # Image audit — service/other pages: assessment
 
 55 pages, ordered by search priority. Submit one page section at a time with `docs/image-audit/00-READ-FIRST.md`.
