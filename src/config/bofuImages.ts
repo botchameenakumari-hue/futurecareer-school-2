@@ -1,6 +1,6 @@
 // Maps each BOFU page slug (relative to /services/career-counselling-and-career-guidance/, no trailing slash) to its image file id.
 // Files live under public/images/bofu/. See docs/BOFU_IMAGE_PLAN.md for current visual direction and historical inventory notes.
-// A new page picks its image id from the group it belongs to; add one line here. Pages whose file does not exist yet render no image.
+// For a new page, add an image mapping only when an existing visual fits its content. Pages whose file does not exist yet render no image.
 export const BOFU_IMAGE_ALT: Record<string, string> = {
   "service-counselling": "An adviser and a learner discuss a project sample at a desk",
   "service-helpline": "A hand holds a phone with a chat beside an open notebook",
