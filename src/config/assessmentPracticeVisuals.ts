@@ -173,7 +173,7 @@ export const ASSESSMENT_COVERS = {
     "alt": "A woman pauses at a window beside her laptop and unfinished work."
   },
   "study": {
-    "alt": "A study planner, books and a clock in afternoon light",
+    "alt": "A student checks a practice exercise in a library with a timer nearby.",
     "title": "Plan a manageable practice routine",
     "caption": "Use the result to notice where your study or time routine needs support."
   },
