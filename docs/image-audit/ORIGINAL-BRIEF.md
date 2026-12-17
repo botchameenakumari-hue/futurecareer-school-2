@@ -1,5 +1,10 @@
 # Original visual-system brief (as given by the site owner)
 
+> **Historical initial brief — superseded where it conflicts with current direction.** Use [02-ACCEPTANCE-CHECKS.md](02-ACCEPTANCE-CHECKS.md) as the current standard. This document is retained to preserve the original context; its page-report prescriptions do not authorize mechanical edits.
+>
+> Current direction removes fixed image-count targets, uses people only when they add meaning, gives covers a distinct editorial role, and requires supporting visuals to explain page-specific ideas. Image titles are optional, and visible captions must add real reader value. Check the current route, source, and old/current artwork before changing anything; preserve the stronger version.
+
+
 Saved here so the instructions travel with the audit. The page reports in this folder are measured against this brief. Where a page report says "required action", it is the minimum needed to satisfy this brief.
 
 Create and wire a complete visual system for the following pages and route patterns:
