@@ -66,7 +66,7 @@ for (const file of walk(dist)) {
   // applying the route patterns so the checker never reports a false 0 pages.
   const route = '/' + file.slice(dist.length + 1).replaceAll('\\', '/').replace(/index\.html$/, '');
   const isBlog = /^\/blog\/[^/]+\/[^/]+\/$/.test(route);
-  const isInScopeBlog = isBlog && !route.startsWith('/blog/assessments/');
+
   const isService = route.startsWith('/services/');
   if (scope === 'blog' && !isBlog) continue;
   if (scope === 'services' && !isService) continue;
@@ -75,7 +75,7 @@ for (const file of walk(dist)) {
   pages += 1;
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
   const sourceSectionHeadings = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((match) => normalizeVisibleText(match[1]));
-  if (isInScopeBlog) {
+  if (isBlog) {
     if (/<h4\b[^>]*>\s*(?:Key ideas from this article|Event Management Career India|Video Editing Career India)\s*<\/h4>/i.test(body)) {
       fail('generic explanatory visual heading', route, 'generic section label');
     }
@@ -161,66 +161,65 @@ for (const file of walk(dist)) {
   }
   if (isBlog) {
     const liveFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*article-live-visual[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
-    if (!route.startsWith('/blog/assessments/')) {
-      for (const match of liveFigures) {
-        if (/<details\b/i.test(match[0])) fail('explanatory card hides content', route, 'Disclosure inside live visual');
-        const visualText = normalizeVisibleText(match[0]);
-        if (/this guide is part of our set of career option guides|earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income/i.test(visualText))
-          fail('promotional filler in explanatory visual', route, visualText.slice(0, 150));
-        if (/illustration\s+not a real fee|our strongest suggestion\s+keep (?:any new degree or course|a course or degree) fee near a tenth/i.test(visualText))
-          fail('hypothetical budget presented in visual', route, visualText.slice(0, 150));
-        if (/\b(?:high income opportunities come from finished work in one lane|spend the rest on tools practice and a reserve|the rest can fund a laptop practice time and a reserve|this point needs evidence before choosing|proof you can show supports an earlier path to financial freedom|strongest growth first)\b/i.test(visualText))
-          fail('stock filler or unsupported ranking in visual', route, visualText.slice(0, 150));
-        if (/<th\b[^>]*>\s*Column [2-9]\s*<\/th>|data-label="Column [2-9]"/i.test(match[0]))
-          fail('invented table column label', route, 'Column number fallback');
-        if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
-        const liveHeading = (match[0].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1]?.replace(/<[^>]*>/g, '').trim() || '';
-        const isVerbatimSectionHeading = sourceSectionHeadings.includes(normalizeVisibleText(liveHeading));
-        if (!isVerbatimSectionHeading && /\b(?:too|because|although|unless|whether|than|but|and|or|with|for|from|into|to|of|in|on|by|at|as|which|that|who|what|how)$/i.test(liveHeading)) fail('live infographic heading is cut off', route, liveHeading);
-        if (!/\baria-label="[^"\s][^"]*"/.test(match[0])) fail('live infographic accessible label missing', route, '');
-        const liveCaption = (match[0].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1] || '';
-        if (/^(?:key ideas from the article|compare the options side by side|figures and their source notes|questions to use before deciding|questions to consider before choosing|evidence from the article|steps in the order they happen|context from the article|additional article context|a concise article summary|a side by side options comparison|evidence with its source context|a practical set of decision questions|the next steps in order|further evidence from the article)\.?$/i.test(liveCaption.replace(/<[^>]*>/g, '').trim())) fail('generic live infographic caption', route, liveCaption);
-        if (/data-visual-type="matrix"/i.test(match[0])) {
-          const rowCount = [...match[0].matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/gi)]
-            .reduce((count, table) => count + (table[1].match(/<tr\b/gi) || []).length, 0);
-          if (rowCount < 2) fail('comparison visual has fewer than two rows in its HTML', route, `${rowCount} rows`);
-        }
-        const visualDisclosureLabels = [...match[0].matchAll(/<(?:button|summary)\b[^>]*>([\s\S]*?)<\/(?:button|summary)>/gi)]
-          .map((control) => control[1].replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ').trim());
-        const foldedVisualLabel = visualDisclosureLabels.find((label) => /^More\s+(?:rows|points|checks|steps|figures)\b/i.test(label));
-        if (foldedVisualLabel || /<details\b[^>]*>\s*<summary\b[^>]*>\s*More\s+(?:rows|points|checks|steps|figures)\b/i.test(match[0])) {
-          fail('essential visual content is folded', route, foldedVisualLabel || 'More … disclosure');
-        }
-        if (/<(?:a|button)\b[^>]*>\s*Explore\b/i.test(match[0]) || /Explore Strongest Growth First/i.test(match[0])) fail('generic explore action inside infographic', route, 'Explore …');
-        if (!/<details\b|<table\b|article-live-stat|article-live-item|class="[^"]*article-live-answer[^"]*"[^>]*>\s*[^<\s]|class="[^"]*article-live-supporting[^"]*"[^>]*>\s*[^<\s]/.test(match[0])) fail('live infographic has no explanatory content', route, '');
+    for (const match of liveFigures) {
+      if (/<details\b/i.test(match[0])) fail('explanatory card hides content', route, 'Disclosure inside live visual');
+      const visualText = normalizeVisibleText(match[0]);
+      if (/this guide is part of our set of career option guides|earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income/i.test(visualText))
+        fail('promotional filler in explanatory visual', route, visualText.slice(0, 150));
+      if (/illustration\s+not a real fee|our strongest suggestion\s+keep (?:any new degree or course|a course or degree) fee near a tenth/i.test(visualText))
+        fail('hypothetical budget presented in visual', route, visualText.slice(0, 150));
+      if (/\b(?:high income opportunities come from finished work in one lane|spend the rest on tools practice and a reserve|the rest can fund a laptop practice time and a reserve|this point needs evidence before choosing|proof you can show supports an earlier path to financial freedom|strongest growth first)\b/i.test(visualText))
+        fail('stock filler or unsupported ranking in visual', route, visualText.slice(0, 150));
+      if (/<th\b[^>]*>\s*Column [2-9]\s*<\/th>|data-label="Column [2-9]"/i.test(match[0]))
+        fail('invented table column label', route, 'Column number fallback');
+      if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
+      const liveHeading = (match[0].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1]?.replace(/<[^>]*>/g, '').trim() || '';
+      const isVerbatimSectionHeading = sourceSectionHeadings.includes(normalizeVisibleText(liveHeading));
+      if (!isVerbatimSectionHeading && /\b(?:too|because|although|unless|whether|than|but|and|or|with|for|from|into|to|of|in|on|by|at|as|which|that|who|what|how)$/i.test(liveHeading)) fail('live infographic heading is cut off', route, liveHeading);
+      if (!/\baria-label="[^"\s][^"]*"/.test(match[0])) fail('live infographic accessible label missing', route, '');
+      const liveCaption = (match[0].match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1] || '';
+      if (/^(?:key ideas from the article|compare the options side by side|figures and their source notes|questions to use before deciding|questions to consider before choosing|evidence from the article|steps in the order they happen|context from the article|additional article context|a concise article summary|a side by side options comparison|evidence with its source context|a practical set of decision questions|the next steps in order|further evidence from the article)\.?$/i.test(liveCaption.replace(/<[^>]*>/g, '').trim())) fail('generic live infographic caption', route, liveCaption);
+      if (/data-visual-type="matrix"/i.test(match[0])) {
+        const rowCount = [...match[0].matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/gi)]
+          .reduce((count, table) => count + (table[1].match(/<tr\b/gi) || []).length, 0);
+        if (rowCount < 2) fail('comparison visual has fewer than two rows in its HTML', route, `${rowCount} rows`);
       }
-      // A sentence repeated across separate cards adds no new explanation.
-      // Compare full normalized sentences from explanatory copy only, and count
-      // distinct figures so repetition inside one card cannot trigger a warning.
-      const repeatedExplanatorySentences = new Map();
-      liveFigures.forEach((figure, figureIndex) => {
-        const copyElements = [...figure[0].matchAll(/<(?:p|span)\b(?=[^>]*\bclass="[^"]*\barticle-live-(?:answer|supporting|item__text)\b[^"]*")[^>]*>([\s\S]*?)<\/(?:p|span)>/gi)];
-        for (const element of copyElements) {
-          const copyText = element[1]
-            .replace(/<[^>]*>/g, ' ')
-            .replace(/&nbsp;|&#160;/gi, ' ')
-            .replace(/&amp;/gi, '&')
-            .replace(/&quot;/gi, '"')
-            .replace(/&#39;|&apos;/gi, "'");
-          for (const fragment of copyText.split(/(?<=[.!?])\s+/u)) {
-            const sentence = normalizeVisibleText(fragment);
-            if (sentence.split(' ').filter(Boolean).length < 8) continue;
-            if (!repeatedExplanatorySentences.has(sentence)) repeatedExplanatorySentences.set(sentence, new Set());
-            repeatedExplanatorySentences.get(sentence).add(figureIndex);
-          }
+      const visualDisclosureLabels = [...match[0].matchAll(/<(?:button|summary)\b[^>]*>([\s\S]*?)<\/(?:button|summary)>/gi)]
+        .map((control) => control[1].replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ').trim());
+      const foldedVisualLabel = visualDisclosureLabels.find((label) => /^More\s+(?:rows|points|checks|steps|figures)\b/i.test(label));
+      if (foldedVisualLabel || /<details\b[^>]*>\s*<summary\b[^>]*>\s*More\s+(?:rows|points|checks|steps|figures)\b/i.test(match[0])) {
+        fail('essential visual content is folded', route, foldedVisualLabel || 'More … disclosure');
+      }
+      if (/<(?:a|button)\b[^>]*>\s*Explore\b/i.test(match[0]) || /Explore Strongest Growth First/i.test(match[0])) fail('generic explore action inside infographic', route, 'Explore …');
+      if (!/<details\b|<table\b|article-live-stat|article-live-item|class="[^"]*article-live-answer[^"]*"[^>]*>\s*[^<\s]|class="[^"]*article-live-supporting[^"]*"[^>]*>\s*[^<\s]/.test(match[0])) fail('live infographic has no explanatory content', route, '');
+    }
+    // A sentence repeated across separate cards adds no new explanation.
+    // Compare full normalized sentences from explanatory copy only, and count
+    // distinct figures so repetition inside one card cannot trigger a warning.
+    const repeatedExplanatorySentences = new Map();
+    liveFigures.forEach((figure, figureIndex) => {
+      const copyElements = [...figure[0].matchAll(/<(?:p|span)\b(?=[^>]*\bclass="[^"]*\barticle-live-(?:answer|supporting|item__text)\b[^"]*")[^>]*>([\s\S]*?)<\/(?:p|span)>/gi)];
+      for (const element of copyElements) {
+        const copyText = element[1]
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/&nbsp;|&#160;/gi, ' ')
+          .replace(/&amp;/gi, '&')
+          .replace(/&quot;/gi, '"')
+          .replace(/&#39;|&apos;/gi, "'");
+        for (const fragment of copyText.split(/(?<=[.!?])\s+/u)) {
+          const sentence = normalizeVisibleText(fragment);
+          if (sentence.split(' ').filter(Boolean).length < 8) continue;
+          if (!repeatedExplanatorySentences.has(sentence)) repeatedExplanatorySentences.set(sentence, new Set());
+          repeatedExplanatorySentences.get(sentence).add(figureIndex);
         }
-      });
-      for (const [sentence, figureIndexes] of repeatedExplanatorySentences) {
-        if (figureIndexes.size >= 2) {
-          fail('explanatory sentence repeated across cards', route, figureIndexes.size + ' cards: ' + sentence);
-        }
+      }
+    });
+    for (const [sentence, figureIndexes] of repeatedExplanatorySentences) {
+      if (figureIndexes.size >= 2) {
+        fail('explanatory sentence repeated across cards', route, figureIndexes.size + ' cards: ' + sentence);
       }
     }
+
     for (const match of body.matchAll(/<figure\b[^>]*class="[^"]*subject-explainer[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)) {
       const figure = match[0];
       const mobile = figure.match(/<source\b[^>]*srcset="([^"]+)"[^>]*>/i)?.[1];
