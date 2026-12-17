@@ -99,6 +99,7 @@ const art = (serviceContextArt as Record<string, { layout: string; steps: string
 const artSizes = (serviceContextArtSizes as Record<string, { desktop: number[]; mobile: number[] }>)[visual[0]];
 const stepItems = art?.steps ?? ('steps' in panel ? panel.steps : []);
 const kicker = isAfter10thRoutes ? 'Compare the next commitment' : stageChoices ? 'Four starting points for different decisions' : isAptitudeComparison ? 'Four signals, four questions' : assessmentRows ? 'A five-check assessment screen' : null;
+const caption = art ? visual[1] : isAfter10thRoutes ? 'Compare each route with the student’s working style, admission window and the next options they may want.' : stageChoices ? 'Choose by the decision you need to make now; a test starts the conversation rather than deciding your whole career.' : isAptitudeComparison ? 'Use each result only for the question it is designed to answer.' : assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : null;
 ---
 
 {!isLocationPage && !isOnlineCounsellingPage && (
@@ -152,7 +153,7 @@ const kicker = isAfter10thRoutes ? 'Compare the next commitment' : stageChoices 
       </ol>
     )}
   </div>
-  <figcaption>{art ? visual[1] : isAfter10thRoutes ? 'Compare each route with the student’s working style, admission window and the next options they may want.' : stageChoices ? 'Choose by the decision you need to make now; a test starts the conversation rather than deciding your whole career.' : isAptitudeComparison ? 'Use each result only for the question it is designed to answer.' : assessmentRows ? 'Use these checks before you trust a result or pay for a report.' : stepItems.map(([label]) => label).join(' · ')}</figcaption>
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 )}
 
