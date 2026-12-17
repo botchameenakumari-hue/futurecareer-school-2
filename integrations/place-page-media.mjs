@@ -541,7 +541,6 @@ function replaceBlogVisualsLegacy(html, publicDir, category, pageSlug) {
   });
   const figure = (visual, index) => {
     const alt = visual.label;
-    const title = `${pageTitle}: ${visual.label}`;
     const caption = visual.label;
     const loading = index === 0 ? 'eager' : 'lazy';
     const priority = index === 0 ? ' fetchpriority="high"' : '';
@@ -598,7 +597,6 @@ function replaceRouteVisualsLegacy(html, publicDir, route) {
   });
   const figure = (visual, index) => {
     const alt = visual.label;
-    const title = `${pageTitle}: ${visual.label}`;
     const image = `<img src="${visual.src}" alt="${escapeAttr(alt)}" width="${visual.width}" height="${visual.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}>`;
     const picture = visual.mobile ? `<picture><source media="(max-width: 640px)" srcset="${visual.src.replace(/\.webp$/i, '-mobile.webp')}">${image}</picture>` : image;
     return `<figure class="resource-visual${index === 0 ? ' resource-visual-hero' : ''}" data-visual-type="${visual.type}">${picture}<figcaption>${escapeAttr(visual.label)}</figcaption></figure>`;
