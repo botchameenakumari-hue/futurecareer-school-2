@@ -125,7 +125,8 @@ for (const file of walk(dist)) {
     const alt = attr(tag, 'alt') || '';
     const hasContextArt = /<picture\b[^>]*\bclass="[^"]*\bbofu-context-art\b[^"]*"[^>]*>[\s\S]*?<\/picture>/i.test(figureMarkup);
     const hasContextTranscript = /<ol\b[^>]*\bclass="[^"]*\bbofu-context-art-text\b[^"]*"[^>]*>(?=[\s\S]*?<li\b)[\s\S]*?<\/ol>/i.test(figureMarkup);
-    const transcriptedContextArt = src.startsWith('/images/service-context/') && hasContextArt && hasContextTranscript;    if ((!alt || alt.length < 25) && !(alt === '' && transcriptedContextArt)) fail('alt missing or too short', route, src);
+    const transcriptedContextArt = src.startsWith('/images/service-context/') && hasContextArt && hasContextTranscript;
+    if ((!alt || alt.length < 25) && !(alt === '' && transcriptedContextArt)) fail('alt missing or too short', route, src);
     const imageTitle = attr(tag, 'title');
     if (/\/images\/blog\/generated-r(?:11|12)\//i.test(src) && imageTitle
       && normalizeVisibleText(imageTitle) === normalizeVisibleText(attr(tag, 'alt'))) {
