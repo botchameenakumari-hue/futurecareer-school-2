@@ -12,7 +12,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-graduates-college": "A learner reviews project examples on a laptop beside a notebook and study notes.",
   "hero-engineering-project": "A small sensor-guided rover beside its wiring notes and test folio.",
   "hero-working-professionals": "A professional compares a work sample with notes for a new project",
-  "hero-career-counselling-women": "A woman considers an architectural model, circuit prototype and botanical study."
+  "hero-career-counselling-women": "A woman considers an architectural model, circuit prototype and botanical study.",
   "hero-online-session": "Student discusses career options with an adviser on a video call.",
   "hero-pricing": "A balance scale, coins and route sketches suggest comparing cost and progress along different paths.",
   "hero-evaluation": "Learners compare a small model, a chart and career-route sketches.",
