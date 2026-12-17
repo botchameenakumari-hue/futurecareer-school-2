@@ -7,7 +7,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "service-guidance": "A learner and mentor review project samples on a studio pinboard",
   "service-locations": "An illustrated tree-lined street with a corner storefront and people walking past",
   "hero-school-students-parents": "A parent and student discuss their notes at a home study table",
-  "hero-class-11-12": "A student compares open books at a study desk",
+  "hero-class-11-12": "Illustration of a student comparing school subjects and college routes.",
   "hero-stream-specific": "A botanical specimen, geometric compass, ledger and brushes share a drawing table",
   "hero-graduates-college": "A graduate builds a small model beside a portfolio of project work",
   "hero-working-professionals": "A professional compares a work sample with notes for a new project",
