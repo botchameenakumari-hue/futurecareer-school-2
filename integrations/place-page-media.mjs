@@ -39,6 +39,17 @@ const SUPPRESSED_ROUTE_VISUAL_SETS = new Set([
   '/services/career-counselling-and-career-guidance/career-counselling-for-class-10-students/',
   '/services/career-counselling-and-career-guidance/career-guidance-after-12th-online/',
   '/services/career-counselling-and-career-guidance/career-guidance-online/',
+  '/services/assessments/big-5-personality-test-careers/',
+  '/services/assessments/burnout-self-assessment/',
+  '/services/assessments/business-skills-quiz-for-college-students/',
+  '/services/assessments/career-readiness-self-assessment/',
+]);
+
+const GENERIC_SERVICE_VISUAL_HEADINGS = new Set([
+  'then choose what you would do',
+  'picture with a full free career assessment',
+  'useful real career decisions need stronger guidance',
+  'help full student clarity needs stronger guidance',
 ]);
 
 const attr = (node, name) => (node.attrs || []).find((a) => a.name === name)?.value;
@@ -1535,7 +1546,15 @@ function replaceRouteVisuals(html, publicDir, route) {
   const hasAuthoredServiceContext = route.startsWith('/services/')
     && /<figure\b(?=[^>]*\bclass="[^"]*\bbofu-context-visual\b[^"]*")[^>]*>/i.test(html);
   if (hasReviewedArtworkSet || hasAuthoredServiceContext || SUPPRESSED_ROUTE_VISUAL_SETS.has(route)) return html.replace(/\sdata-visual-set="authored"/i, '');
-  return placeGeneratedVisuals(html, publicDir, generatedRouteFiles(publicDir, route), pageTitle, 'resource-visual', {
+  const generated = generatedRouteFiles(publicDir, route);
+  const routeVisuals = route.startsWith('/services/')
+    ? generated.filter((src) => {
+      const heading = plainText(generatedVisualMeta(publicDir, src)?.heading || generatedVisualMeta(publicDir, src)?.title || '')
+        .toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+      return !GENERIC_SERVICE_VISUAL_HEADINGS.has(heading);
+    })
+    : generated;
+  return placeGeneratedVisuals(html, publicDir, routeVisuals, pageTitle, 'resource-visual', {
     summary: ['included', 'outcome', 'session', 'steps'], matrix: ['compare', 'options', 'difference', 'path'], chain: ['how', 'process', 'plan', 'next'], checklist: ['who', 'fit', 'choose'], proof: ['cost', 'price', 'fee', 'budget', 'time'], detail: ['background', 'context', 'overview'],
   });
 }
