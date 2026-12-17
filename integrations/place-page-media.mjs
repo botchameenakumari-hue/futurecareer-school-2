@@ -37,6 +37,7 @@ const SUPPRESSED_ROUTE_VISUAL_SETS = new Set([
   '/services/career-counselling-and-career-guidance/career-counselling-after-10th/',
   '/services/career-counselling-and-career-guidance/best-career-counselling-online/',
   '/services/career-counselling-and-career-guidance/career-counselling-for-class-10-students/',
+  '/services/career-counselling-and-career-guidance/group-career-counselling-session/',
   '/services/career-counselling-and-career-guidance/career-guidance-after-12th-online/',
   '/services/career-counselling-and-career-guidance/career-guidance-online/',
   '/services/assessments/big-5-personality-test-careers/',
