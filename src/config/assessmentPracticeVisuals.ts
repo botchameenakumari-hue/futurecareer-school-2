@@ -154,7 +154,7 @@ export const ASSESSMENT_COVERS = {
     "caption": "Use the result to choose a question you can test in real work."
   },
   "communication": {
-    "alt": "An empty presentation room with a notebook on the lectern",
+    "alt": "A student presents an idea while two classmates listen and respond.",
     "title": "Practise explaining and listening",
     "caption": "Use the self-rating to choose a communication exercise to practise."
   },
