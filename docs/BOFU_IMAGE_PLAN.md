@@ -37,15 +37,20 @@ The phase list below records an earlier image plan. Its prompts, grouping assump
 
 ### Phase 1 - generate first (covers about 80 pages)
 
-#### `hero-graduates-college` (24 pages)
+#### `hero-graduates-college` (23 pages)
 - Used for: Graduates, freshers, college stage, MBA, engineering, study abroad
 - Prompt: A student assembles a small wooden model beside project sketches in a college workspace; painterly editorial cover, warm natural light
-- Pages: `career-coaching-for-engineering-students`, `career-coaching-for-freshers`, `career-coaching-for-science-students`, `career-counselling-after-engineering`, `career-counselling-after-graduation`, `career-counselling-for-bds-graduates`, `career-counselling-for-college-students`, `career-counselling-for-dropouts`, `career-counselling-for-engineering-students`, `career-counselling-for-first-generation-graduates`, `career-counselling-for-freshers`, `career-counselling-for-low-cgpa-students`, `career-counselling-for-mba-graduates`, `career-counselling-for-mba-students`, `career-counselling-for-nri-students`, `career-counselling-for-students-with-backlogs`, `career-counselling-for-study-abroad`, `career-counselling-for-tier-2-college-students`, `career-guidance-after-b-tech-ece`, `career-guidance-after-bba`, `career-guidance-after-bcom`, `career-guidance-after-bsc`, `career-guidance-after-engineering-without-placement`, `career-guidance-after-gap-year`
+- Pages: `career-coaching-for-engineering-students`, `career-coaching-for-freshers`, `career-coaching-for-science-students`, `career-counselling-after-engineering`, `career-counselling-after-graduation`, `career-counselling-for-college-students`, `career-counselling-for-dropouts`, `career-counselling-for-engineering-students`, `career-counselling-for-first-generation-graduates`, `career-counselling-for-freshers`, `career-counselling-for-low-cgpa-students`, `career-counselling-for-mba-graduates`, `career-counselling-for-mba-students`, `career-counselling-for-nri-students`, `career-counselling-for-students-with-backlogs`, `career-counselling-for-study-abroad`, `career-counselling-for-tier-2-college-students`, `career-guidance-after-b-tech-ece`, `career-guidance-after-bba`, `career-guidance-after-bcom`, `career-guidance-after-bsc`, `career-guidance-after-engineering-without-placement`, `career-guidance-after-gap-year`
 
 #### `hero-government-exam-decisions` (3 pages)
 - Used for: Government-exam candidates weighing another attempt against a skills-and-portfolio route
 - Prompt: 2:3 editorial still life of an unmarked exam-preparation book and answer sheet beside a sensor prototype and architecture work sample in an open portfolio; no people, readable text, or title
 - Pages: `career-counselling-for-government-exam-aspirants`, `career-counselling-for-government-jobs`, `career-counselling-for-upsc-aspirants`
+
+#### `hero-dental-career-paths` (1 page)
+- Used for: BDS graduates weighing specialist training, clinical practice, or another healthcare route
+- Prompt: 2:3 editorial dental-clinic still life with a dental jaw model, instruments, and a folio showing a clinic plan and tooth study; no people, readable text, or title
+- Pages: `career-counselling-for-bds-graduates`
 
 #### `hero-online-session` (26 pages)
 - Used for: Session, program, package, consultation, online, virtual, coach-near-me pages
