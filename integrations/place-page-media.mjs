@@ -1643,7 +1643,9 @@ function replaceRouteVisuals(html, publicDir, route) {
   const h1 = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
   const pageTitle = plainText(h1 || 'this career guide');
   const hasReviewedArtworkSet = /<figure\b(?=[^>]*\bclass="[^"]*\b(?:resource-visual-hero|resources-hub-hero-visual)\b[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(html);
-  if (hasReviewedArtworkSet || SUPPRESSED_ROUTE_VISUAL_SETS.has(route)) return html.replace(/\sdata-visual-set="authored"/i, '');
+  const hasAuthoredServiceContext = route.startsWith('/services/')
+    && /<figure\b(?=[^>]*\bclass="[^"]*\bbofu-context-visual\b[^"]*")[^>]*>/i.test(html);
+  if (hasReviewedArtworkSet || hasAuthoredServiceContext || SUPPRESSED_ROUTE_VISUAL_SETS.has(route)) return html.replace(/\sdata-visual-set="authored"/i, '');
   return placeGeneratedVisuals(html, publicDir, generatedRouteFiles(publicDir, route), pageTitle, 'resource-visual', {
     summary: ['included', 'outcome', 'session', 'steps'], matrix: ['compare', 'options', 'difference', 'path'], chain: ['how', 'process', 'plan', 'next'], checklist: ['who', 'fit', 'choose'], proof: ['cost', 'price', 'fee', 'budget', 'time'], detail: ['background', 'context', 'overview'],
   });
