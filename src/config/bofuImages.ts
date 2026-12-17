@@ -46,65 +46,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "region-central": "Illustration of a sandstone fort above a river and forest on the Central Indian plateau"
 };
 
-export const BOFU_IMAGE_TITLE: Record<string, string> = {
-  "hero-school-students-parents": "Compare school streams with a practical career plan",
-  "hero-class-11-12": "Make the Class 11–12 decision with evidence",
-  "hero-stream-specific": "Compare streams by fit, skills, and future work",
-  "hero-graduates-college": "Turn a college background into a stronger skill path",
-  "hero-working-professionals": "Plan a career move around leverage, not panic",
-  "hero-online-session": "A focused online career guidance conversation",
-  "hero-pricing": "Understand the value behind career guidance pricing",
-  "hero-evaluation": "Evaluate career guidance by its evidence and follow-through",
-  "hero-assessment": "Treat an assessment result as a starting clue",
-  "hero-hub": "Career guidance from uncertainty to a practical next step",
-  "hero-career-counselling": "Build a career decision with context and trade-offs",
-  "hero-career-guidance": "Connect career options to skills, proof, and opportunity",
-  "hero-helpline-whatsapp": "Start with one honest career question on WhatsApp",
-  "hero-locations-hub": "Access online career guidance from cities across India",
-  "city-delhi": "Career guidance for Delhi and nearby learners",
-  "city-mumbai": "Career guidance for Mumbai and nearby learners",
-  "city-bangalore": "Career guidance for learners in Bangalore",
-  "city-hyderabad": "Career guidance for learners in Hyderabad",
-  "city-chennai": "Career guidance for learners in Chennai",
-  "city-kolkata": "Career guidance for learners in Kolkata",
-  "city-pune": "Career guidance for learners in Pune",
-  "city-ahmedabad": "Career guidance for learners in Ahmedabad",
-  "region-north": "Career guidance for learners across North India",
-  "region-west": "Career guidance for learners across West India",
-  "region-south": "Career guidance for learners across South India",
-  "region-east": "Career guidance for learners across East India",
-  "region-central": "Career guidance for learners across Central India"
-};
-
-export const BOFU_IMAGE_CAPTION: Record<string, string> = {
-  "hero-school-students-parents": "Compare subject fit, course eligibility and the work each stream can lead toward before deciding.",
-  "hero-class-11-12": "Check eligibility, subjects and practical work requirements against the student’s strengths and constraints.",
-  "hero-stream-specific": "Start with real subjects and work examples; a stream label alone cannot show which route fits.",
-  "hero-graduates-college": "Translate your degree into a valuable capability, a work sample and a realistic entry route.",
-  "hero-working-professionals": "Weigh transferable skills against retraining time, income runway and the proof needed for the next role.",
-  "hero-online-session": "A useful session should leave you with a decision to test and a practical next action.",
-  "hero-pricing": "Compare what each plan includes and whether its support matches the decision you need to make.",
-  "hero-evaluation": "Check the provider’s method, the evidence used and what support continues after the session.",
-  "hero-assessment": "Use the result as one clue; compare it with real tasks, course requirements and your own constraints.",
-  "hero-hub": "Move from personal context to options, then test a route through skills and real work.",
-  "hero-career-counselling": "Use strengths, constraints and trade-offs to choose a next step you can verify.",
-  "hero-career-guidance": "Connect role requirements to a skill you can practise and evidence you can show.",
-  "hero-helpline-whatsapp": "Begin with the decision that feels unclear; use the first message to frame your question.",
-  "hero-locations-hub": "Online support can start from any listed city; choose guidance that fits your stage and decision.",
-  "city-delhi": "Across Delhi and nearby areas, compare the next step with your study, work and time constraints.",
-  "city-mumbai": "Across Mumbai and nearby areas, compare the next step with your study, work and time constraints.",
-  "city-bangalore": "For Bengaluru learners, connect local study or work options to skills they can demonstrate.",
-  "city-hyderabad": "For Hyderabad learners, compare practical routes by fit, learning effort and opportunity.",
-  "city-chennai": "For Chennai learners, use the guidance to test options against their goals and constraints.",
-  "city-kolkata": "For Kolkata learners, turn the career question into options, evidence and a next step.",
-  "city-pune": "For Pune learners, compare routes by the skills required and the work they can show.",
-  "city-ahmedabad": "For Ahmedabad learners, connect career choices with specific skills and evidence of ability.",
-  "region-north": "Across North India, use the learner’s goals and access to options to shape the next step.",
-  "region-west": "Across West India, compare career routes against the learner’s context, constraints and goals.",
-  "region-south": "Across South India, use evidence about skills and work to test each career route.",
-  "region-east": "Across East India, connect the learner’s current stage with realistic options and next actions.",
-  "region-central": "Across Central India, start with the decision at hand, then compare routes by fit and evidence."
-};
+// Keep hero metadata to useful, concise alt text. Add a visible caption only when it explains image content readers need.
 
 export const BOFU_PAGE_IMAGES: Record<string, string> = {
   "career-counselling-after-10th": "hero-school-students-parents",
