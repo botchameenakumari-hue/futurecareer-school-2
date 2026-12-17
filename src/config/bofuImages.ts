@@ -11,7 +11,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-stream-specific": "A botanical specimen, geometric compass, ledger and brushes share a drawing table",
   "hero-graduates-college": "A graduate builds a small model beside a portfolio of project work",
   "hero-working-professionals": "A professional compares a work sample with notes for a new project",
-  "hero-online-session": "A student discusses an open notebook with an adviser on a video call",
+  "hero-online-session": "Student discusses career options with an adviser on a video call.",
   "hero-pricing": "A balance scale, coins and route sketches suggest comparing cost and progress along different paths.",
   "hero-evaluation": "Two people review a model, charts and written notes together.",
   "hero-assessment": "A marked response sheet points toward a circuit, a building sketch and a botanical study.",
