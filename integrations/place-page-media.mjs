@@ -45,6 +45,7 @@ const SUPPRESSED_ROUTE_VISUAL_SETS = new Set([
   '/services/career-counselling-and-career-guidance/best-career-assessment-platform/',
   '/services/career-counselling-and-career-guidance/career-counselling-after-10th/',
   '/services/career-counselling-and-career-guidance/best-career-counselling-online/',
+  '/services/career-counselling-and-career-guidance/career-counselling-for-class-10-students/',
 ]);
 
 const attr = (node, name) => (node.attrs || []).find((a) => a.name === name)?.value;
