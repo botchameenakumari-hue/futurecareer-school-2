@@ -1049,19 +1049,34 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       const sourceTables = Array.isArray(block.sourceTables) ? block.sourceTables : [];
       const directTables = tables.filter((table) => Array.isArray(table.rows) && table.rows.length);
       const blockTables = Array.isArray(block.rows) && block.rows.length ? [{ columns: block.columns, rows: block.rows }] : [];
-      const candidates = [directTables, blockTables, sourceTables.filter((table) => Array.isArray(table.rows) && table.rows.length)];
-      const rowCount = (items) => items.reduce((count, table) => count + table.rows.length, 0);
-      const selected = candidates.reduce((best, items) => rowCount(items) > rowCount(best) ? items : best, []);
-      const seenTables = new Set();
-      const rendered = selected.map((table) => {
-        const rows = table.rows.filter(Array.isArray);
-        const columns = Array.isArray(table.columns) ? [...table.columns] : [];
+      // "sourceTables" contains rows omitted from the compact artwork. Merge all
+      // candidate rows; selecting only the largest candidate can still drop
+      // useful rows when the compact and source sets complement each other.
+      const candidates = [...directTables, ...blockTables, ...sourceTables.filter((table) => Array.isArray(table.rows) && table.rows.length)];
+      const mergedTables = [];
+      for (const candidate of candidates) {
+        const rows = candidate.rows.filter(Array.isArray);
+        const columns = Array.isArray(candidate.columns) ? [...candidate.columns] : [];
         const count = Math.max(columns.length, ...rows.map((row) => row.length));
-        if (!count || !rows.length) return '';
-        if (columns.length !== count || columns.some((column) => !String(column || '').trim()) || rows.some((row) => row.length !== count)) return '';
-        const key = JSON.stringify([columns, rows]);
-        if (seenTables.has(key)) return '';
-        seenTables.add(key);
+        if (!count || !rows.length || columns.length !== count
+          || columns.some((column) => !String(column || '').trim())
+          || rows.some((row) => row.length !== count)) continue;
+        let merged = mergedTables.find((table) => JSON.stringify(table.columns) === JSON.stringify(columns));
+        if (!merged) {
+          merged = { columns, rows: [] };
+          mergedTables.push(merged);
+        }
+        const seenRows = new Set(merged.rows.map((row) => JSON.stringify(row)));
+        for (const row of rows) {
+          const key = JSON.stringify(row);
+          if (!seenRows.has(key)) {
+            merged.rows.push(row);
+            seenRows.add(key);
+          }
+        }
+      }
+      const rendered = mergedTables.map((table) => {
+        const { rows, columns } = table;
         for (const row of rows) registerPhrases(row.join(' '));
         const head = columns.map((column) => '<th scope="col">' + escapeVisualText(String(column ?? '')) + '</th>').join('');
         const body = rows.map((row) => '<tr>' + columns.map((column, i) => '<td data-label="' + escapeAttr(cleanVisualText(column)) + '">' + escapeVisualText(String(row[i] ?? '')) + '</td>').join('') + '</tr>').join('');
