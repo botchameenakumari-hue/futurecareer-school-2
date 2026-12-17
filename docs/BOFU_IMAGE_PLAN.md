@@ -110,10 +110,29 @@ The phase list below records an earlier image plan. Its prompts, grouping assump
 - Prompt: Three simple plan cards and a calculator beside a notebook, restrained palette, no currency symbols, no numbers
 - Pages: `affordable-career-counselling`, `career-counselling-cost`, `career-counselling-fees`
 
-#### `hero-stream-specific` (6 pages)
-- Used for: PCM, PCB, Commerce, Arts, NEET, CA aspirants
-- Prompt: Split scene: lab coat and microscope, calculator and formulas, ledger and charts, books and canvas, flat illustration
-- Pages: `career-counselling-for-arts-students`, `career-counselling-for-ca-aspirants`, `career-counselling-for-commerce-students`, `career-counselling-for-neet-aspirants`, `career-counselling-for-pcb-students`, `career-counselling-for-pcm-students`
+#### `hero-stream-arts` (1 page)
+- Used for: Arts-stream students comparing study and creative work
+- Prompt: Study-desk still life with a literature book, field notebook, audio recorder, and design folio; no people, legible text, or title
+- Pages: `career-counselling-for-arts-students`
+
+#### `hero-stream-commerce` (2 pages)
+- Used for: Commerce students and CA aspirants exploring accounting and business work
+- Prompt: Accounting ledger, calculator, product package sample, and notebook; no people, legible text, or title
+- Pages: `career-counselling-for-ca-aspirants`, `career-counselling-for-commerce-students`
+
+#### `hero-stream-biology` (2 pages)
+- Used for: NEET and PCB students considering medical and life-science routes
+- Prompt: Model heart, microscope, and biology notebook on a study desk; no people, legible text, or title
+- Pages: `career-counselling-for-neet-aspirants`, `career-counselling-for-pcb-students`
+
+#### `hero-stream-physical-science` (1 page)
+- Used for: PCM students exploring engineering and applied-science work
+- Prompt: Circuit prototype, bridge model, and drawing compass; no people, legible text, or title
+- Pages: `career-counselling-for-pcm-students`
+
+#### `hero-stream-specific` (3 assessment pages)
+- Used for: Stream-selection assessment pages; retained separately from service-page covers
+- Pages: `stream-selection-test`, `stream-selector-test-after-10th`, `stream-selector-test-after-12th`
 
 
 ### Phase 3 - last (cities and locations)

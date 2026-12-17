@@ -68,7 +68,27 @@ const id = pathname === '/services/' || pathname === '/services'
 const coverGroup = ASSESSMENT_COVER_GROUPS[assessmentSlug];
 const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
 const jpegAssessmentCover = ['writing', 'social', 'life', 'burnout'].includes(coverGroup ?? '');
-const exists = cover ? true : id === 'hero-engineering-project' ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'hero-engineering-project.jpg')) : id === 'hero-women-return-to-work' ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', 'hero-women-return-to-work.jpg')) : id === 'hero-government-exam-decisions' ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', 'hero-government-exam-decisions.jpg')) : id === 'hero-dental-career-paths' ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', 'hero-dental-career-paths.jpg')) : id === 'hero-business-degree-decisions' ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', 'hero-business-degree-decisions.jpg')) : id === 'hero-class-11-12' ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', 'hero-class-11-12.jpg')) : id ? (fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) || fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', `${id}.webp`))) : false;
+const jpegPortraitIds = new Set([
+  'hero-women-return-to-work',
+  'hero-government-exam-decisions',
+  'hero-dental-career-paths',
+  'hero-business-degree-decisions',
+  'hero-class-11-12',
+  'hero-stream-arts',
+  'hero-stream-commerce',
+  'hero-stream-biology',
+  'hero-stream-physical-science',
+]);
+const jpegPortrait = !!id && jpegPortraitIds.has(id);
+const exists = cover
+  ? true
+  : id === 'hero-engineering-project'
+    ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'hero-engineering-project.jpg'))
+    : jpegPortrait
+      ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', `${id}.jpg`))
+      : id
+        ? (fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) || fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', `${id}.webp`)))
+        : false;
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
 const portraitCover = !!id && BOFU_PORTRAIT_IDS.has(id);
 const geographicCover = !!id && /^(city|region)-/.test(id);
@@ -78,7 +98,7 @@ const showDiagrams = pathname === '/services/' || pathname === '/services' || pa
 {exists && (
   <figure class:list={["bofu-image", { "bofu-image--portrait": !!cover || geographicCover || portraitCover }]}>
     <img
-      src={jpegAssessmentCover ? `/images/assessments/cover-${coverGroup}.jpg` : coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : id === 'hero-assessment' ? '/images/bofu/portraits/hero-assessment-editorial-v2.jpg' : id === 'hero-engineering-project' ? '/images/bofu/hero-engineering-project.jpg' : id === 'hero-women-return-to-work' ? '/images/bofu/portraits/hero-women-return-to-work.jpg' : id === 'hero-government-exam-decisions' ? '/images/bofu/portraits/hero-government-exam-decisions.jpg' : id === 'hero-dental-career-paths' ? '/images/bofu/portraits/hero-dental-career-paths.jpg' : id === 'hero-business-degree-decisions' ? '/images/bofu/portraits/hero-business-degree-decisions.jpg' : id === 'hero-class-11-12' ? '/images/bofu/portraits/hero-class-11-12.jpg' : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
+      src={jpegAssessmentCover ? `/images/assessments/cover-${coverGroup}.jpg` : coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : id === 'hero-assessment' ? '/images/bofu/portraits/hero-assessment-editorial-v2.jpg' : id === 'hero-engineering-project' ? '/images/bofu/hero-engineering-project.jpg' : jpegPortrait ? `/images/bofu/portraits/${id}.jpg` : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
       alt={cover?.alt ?? alt}
       width={jpegAssessmentCover ? 720 : portraitCover && !cover ? 720 : geographicCover ? 512 : cover ? 800 : 1600}
       height={jpegAssessmentCover ? 1080 : portraitCover && !cover ? 1080 : geographicCover ? 768 : cover ? 1200 : 900}
