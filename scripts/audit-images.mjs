@@ -124,7 +124,7 @@ for (const file of walk(dist)) {
     const figureMarkup = figureStart >= 0 && figureEnd > figureStart ? body.slice(figureStart, figureEnd + 9) : '';
     const alt = attr(tag, 'alt') || '';
     const transcriptedContextArt = src.startsWith('/images/service-context/')
-      && /<picture class="bofu-context-art">[\\s\\S]*?<\\/picture>\\s*<ol class="bofu-context-art-text">[\\s\\S]*?<\\/ol>/i.test(figureMarkup);
+      && /<picture class="bofu-context-art">[\s\S]*?<\/picture>\s*<ol class="bofu-context-art-text">[\s\S]*?<\/ol>/i.test(figureMarkup);
     if ((!alt || alt.length < 25) && !(alt === '' && transcriptedContextArt)) fail('alt missing or too short', route, src);
     const imageTitle = attr(tag, 'title');
     if (/\/images\/blog\/generated-r(?:11|12)\//i.test(src) && imageTitle
