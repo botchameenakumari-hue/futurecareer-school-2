@@ -2,32 +2,36 @@
 
 Purpose: this file keeps the image decisions in one place so images can be made over several days without losing context. Nothing here needs to be done in one sitting.
 
-## The numbers
+## Image inventory
 
-- **29 images in total, not one per page.** 167 pages share 27 hero images, plus 2 optional site-wide diagrams.
-- **Reused images (16):** 9 group heroes that each serve many pages, 5 regional images shared by smaller cities, and the 2 optional diagrams.
-- **Unique images (13):** 5 service pages that get their own image (hub, career-counselling, career-guidance, helpline, locations hub) and 8 metro cities.
-- Smaller cities near Delhi (Pitampura, Paschim Vihar, Noida, Greater Noida, Gurgaon) reuse `city-delhi`. Cities near Mumbai (Chembur, Dadar, Kalyan, Kandivali, Navi Mumbai, Thane) reuse `city-mumbai`.
+The page-to-image mapping and current asset files are the source of truth. Reuse an image only when its subject and information fit the page. Do not create images to meet an image-count target; some pages may be better served by a useful HTML visual or no additional image.
 
-## Style guide (use for every image so they look like one set)
+## Current visual direction
 
-- Site colours: dark navy `#080c18` background, gold `#e5b84a`, teal `#2dd4bf`. Keep images dark-theme friendly because BOFU heroes are dark.
-- Flat or lightly textured illustration. One consistent style across all 29. No photorealism.
-- Size: 1600x900 px, export WebP, under 150 KB. Keep the main subject in the centre 70% so it survives mobile cropping.
-- No readable text inside the image, no real logos (WhatsApp, Google and so on), no recognisable real people's faces, no job-guarantee or salary imagery.
-- Save as `public/images/bofu/<id>.webp` using the exact id below.
+- **Covers:** use a relevant editorial scene or illustration that gives the page a clear subject. People are appropriate only when their presence or interaction adds meaning to that subject. A posed person with a device is not a useful image by itself.
+- **Supporting visuals:** prefer diagrams, comparisons, decision maps, process steps, or other visual explanations drawn from the page's actual content. Use people only when they help explain the idea.
+- Make every visual answer a reader's question or clarify a choice, relationship, process, trade-off, or piece of evidence. If it adds no information, leave it out.
+- Choose the asset dimensions and crop for the component that will display it. Check its actual rendering at relevant viewports; don't apply one ratio or file-size target to every image slot.
+- Keep a coherent visual quality, but don't force every subject into one illustration style. Use restrained page-appropriate colours and avoid decorative detail that competes with the explanation.
+- Do not put SEO phrases, page titles, or generic text into an image. A visible label or caption belongs only when it helps the reader understand the visual and isn't repeating nearby copy.
+- Write alt text for what the image communicates to someone who cannot see it. Keep it accurate and concise; do not use it as a keyword field or a visible caption. Use empty alt text for purely decorative images.
+- Before replacing an existing asset, compare it with the page and the rendered version. Preserve useful work; change it only when the mismatch or defect is clear.
 
 ## Wiring (so context is not lost)
 
-- Mapping from every page to its image id: `src/config/bofuImages.ts` (already created). Alt text per id is in the same file.
+- Mapping from every page to its image id and meaningful alt text: `src/config/bofuImages.ts`. Check this map and the rendered page before changing an assignment.
 - Component: `src/components/bofu/BofuImage.astro`. It renders nothing until the file exists, so it is safe to add to pages before the images are ready.
-- When some images are ready, ask: "wire the BOFU images that exist". The steps are: add `<BofuImage />` right after the hero on each page whose image file exists, run `pnpm verify`, check at 390px, commit.
-- New pages: pick the group image id, add one line to `BOFU_PAGE_IMAGES`, and add `<BofuImage />` after the hero. Only generate a new image when the page belongs to no existing group.
+- Wire an image only when its subject fits the page and the component displays it correctly. Preserve authored page visuals when they already explain the content; don't add a second visual that repeats them. Check the rendered result at mobile and desktop sizes, then run the repository verification gate.
+- For a new page, first decide whether an image adds useful information. Reuse an existing image only when it fits; otherwise create a page-specific visual or keep the page text-only. Follow the actual page component's image-slot rules.
 
 ## Optional site-wide diagrams (reused on many pages)
 
 - `diagram-session-flow`: four steps (share your situation, review, recommendation, next steps). Use on all session, program, package and consultation pages and on the hub.
 - `diagram-skill-portfolio-chain`: right skill portfolio -> better decisions -> high income opportunities -> earlier financial freedom. Use in the positioning section of any page.
+
+## Historical first-batch inventory
+
+The phase list below records an earlier image plan. Its prompts, grouping assumptions, counts, sizes, and styling notes are historical and are superseded by **Current visual direction** above. Treat the entries as an inventory aid only: verify each current page, mapping, asset, and crop before using or changing anything. Do not generate new images from the legacy prompts.
 
 ## Image list by phase
 
