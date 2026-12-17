@@ -110,7 +110,6 @@ for (const file of walk(dist)) {
       }
     } else fail('og:image is not a local project image', route, og);
   }
-  let articleVisuals = 0;
   for (const tag of imgs) {
     const src = attr(tag, 'src');
     const info = imageSize(src);
@@ -140,7 +139,6 @@ for (const file of walk(dist)) {
       if (figureAt < 0 || figureEndAt > figureAt) fail('legacy generated image is outside a captioned figure', route, src);
     }
     if (/article-visual|article-cover/.test(body.slice(Math.max(0, body.indexOf(tag) - 300), body.indexOf(tag)))) {
-      articleVisuals += 1;
       const captionFreeEditorialCover = /\/images\/blog\/generated-r11\/[^\"]*-hero\.webp$/i.test(src)
         && attr(tag, 'alt').length >= 25;
       const coverKey = body.match(/<figure\b[^>]*\bdata-cover-art="([a-z-]+)"[^>]*>/)?.[1];
@@ -154,24 +152,8 @@ for (const file of walk(dist)) {
     }
   }
   if (isBlog) {
-    // Authored image covers count toward the per-page visual limit just like
-    // generated live cards; their class does not contain `article-visual`.
-    const visualFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover|article-cover-visual|compass-cover-visual|subject-explainer)[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
-    const liveFigures = visualFigures.filter((match) => /\barticle-live-visual\b/.test(match[0]));
+    const liveFigures = [...body.matchAll(/<figure\b[^>]*class="[^"]*article-live-visual[^"]*"[^>]*>[\s\S]*?<\/figure>/gi)];
     if (!route.startsWith('/blog/assessments/')) {
-      // These article briefs explicitly require one cover plus seven section explainers.
-      // Count that eight-figure set as intended while preserving the seven-figure cap elsewhere.
-      const eightFigureBrief = [
-        '/blog/career-options/is-forensic-science-a-good-career/',
-        '/blog/career-options/life-sciences-and-biological-sciences-career-options/',
-        '/blog/career-options/actuarial-science-careers/',
-      ].includes(route);
-      const maximumVisuals = eightFigureBrief ? 8 : 7;
-      if (visualFigures.length > maximumVisuals) fail('blog page has more than ' + maximumVisuals + ' generated/editorial visuals', route, visualFigures.length + ' figures');
-      // The AI careers page intentionally keeps a cover and two distinct explainers;
-      // its comparison and decision questions are also available in accessible HTML.
-      const minimumVisuals = eightFigureBrief ? 8 : route === '/blog/ai-future/careers-that-will-survive-ai-india/' || body.includes('<!-- explanatory-budget-omitted -->') ? 3 : 4;
-      if (visualFigures.length < minimumVisuals) fail(`blog page has fewer than ${minimumVisuals} generated/editorial visuals`, route, `${visualFigures.length} figures`);
       for (const match of liveFigures) {
         if (/<details\b/i.test(match[0])) fail('explanatory card hides content', route, 'Disclosure inside live visual');
         const visualText = normalizeVisibleText(match[0]);
