@@ -26,12 +26,14 @@ git diff --check
 | Image over 250 KB | 297 tags | 0 |
 | Non-meaningful filename `visual-N` | 15 tags | 0 |
 | Explanatory image without caption | see script output | 0 |
-| Blog page with fewer than hero + 5 images | all but about 55 | 0 |
+| Visual count | Legacy cover + 5 minimum (superseded) | No fixed count; judge each visual by reader value |
 | All blog images clustered after the article | 0 (fixed 2026-10-08) | 0 |
 
 Manual checks (the script cannot do these): open one page from each category at 390 px and 1280 px; confirm no horizontal overflow, text inside images readable without zoom, captions wrap, one eager hero only; read every statistic on an infographic against the article text and its cited source.
 
 ## Current visual-count rule
+
+Image count is not a quality target. Do not inject generic fallback packs, require a minimum, or cap a page solely by figure count. Preserve authored and page-specific visuals, and audit each one for usefulness. If a page has no visual that helps its readers, keep its body text-first; handle social-preview metadata separately.
 
 
 ## Editorial quality checks added after the later visual review
