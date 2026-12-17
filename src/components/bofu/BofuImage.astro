@@ -67,7 +67,7 @@ const id = pathname === '/services/' || pathname === '/services'
     : BOFU_PAGE_IMAGES[slug];
 const coverGroup = ASSESSMENT_COVER_GROUPS[assessmentSlug];
 const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
-const exists = cover ? true : id ? (fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) || fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', `${id}.webp`))) : false;
+const exists = cover ? true : id === 'hero-engineering-project' ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'hero-engineering-project.jpg')) : id ? (fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) || fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', `${id}.webp`))) : false;
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
 const portraitCover = !!id && BOFU_PORTRAIT_IDS.has(id);
 const geographicCover = !!id && /^(city|region)-/.test(id);
@@ -77,7 +77,7 @@ const showDiagrams = pathname === '/services/' || pathname === '/services' || pa
 {exists && (
   <figure class:list={["bofu-image", { "bofu-image--portrait": !!cover || geographicCover || portraitCover }]}>
     <img
-      src={coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : id === 'hero-assessment' ? '/images/bofu/portraits/hero-assessment-editorial-v2.jpg' : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
+      src={coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : id === 'hero-assessment' ? '/images/bofu/portraits/hero-assessment-editorial-v2.jpg' : id === 'hero-engineering-project' ? '/images/bofu/hero-engineering-project.jpg' : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
       alt={cover?.alt ?? alt}
       width={portraitCover && !cover ? 720 : geographicCover ? 512 : cover ? 800 : 1600}
       height={portraitCover && !cover ? 1080 : geographicCover ? 768 : cover ? 1200 : 900}
