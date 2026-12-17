@@ -9,7 +9,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-school-students-parents": "A student and parent discuss study choices beside school, workshop and care settings.",
   "hero-class-11-12": "Illustration of a student comparing school subjects and college routes.",
   "hero-stream-specific": "A botanical specimen, geometric compass, ledger and brushes share a drawing table",
-  "hero-graduates-college": "A graduate builds a small model beside a portfolio of project work",
+  "hero-graduates-college": "A learner reviews project examples on a laptop beside a notebook and study notes.",
   "hero-engineering-project": "A small sensor-guided rover beside its wiring notes and test folio.",
   "hero-working-professionals": "A professional compares a work sample with notes for a new project",
   "hero-online-session": "Student discusses career options with an adviser on a video call.",
