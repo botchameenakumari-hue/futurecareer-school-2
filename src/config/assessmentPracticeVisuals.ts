@@ -139,7 +139,7 @@ export const ASSESSMENT_COVER_GROUPS: Record<string, keyof typeof ASSESSMENT_COV
   "study-habits-self-assessment": "study",
   "time-management-self-assessment": "study",
   "social-skills-self-assessment": "communication",
-  "writing-skills-assessment-test": "communication",
+  "writing-skills-assessment-test": "writing",
   "employability-skills-assessment-test": "work",
   "analytical-and-critical-thinking-skills-assessment": "work",
   "presentation-skills-assessment": "communication",
@@ -157,6 +157,11 @@ export const ASSESSMENT_COVERS = {
     "alt": "An empty presentation room with a notebook on the lectern",
     "title": "Practise explaining and listening",
     "caption": "Use the self-rating to choose a communication exercise to practise."
+  },
+  "writing": {
+    "alt": "Proofreading marks show edits on a draft.",
+    "title": "Revise a draft for clarity",
+    "caption": "Check whether each sentence says what its reader needs to know."
   },
   "study": {
     "alt": "A study planner, books and a clock in afternoon light",
