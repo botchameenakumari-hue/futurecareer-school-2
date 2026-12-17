@@ -124,7 +124,7 @@ export const ASSESSMENT_PRACTICE = {
 export const ASSESSMENT_COVER_GROUPS: Record<string, keyof typeof ASSESSMENT_COVERS> = {
   "confused-about-career-after-10th-test": "decision",
   "communication-skills-assessment": "communication",
-  "soft-skills-self-assessment": "communication",
+  "soft-skills-self-assessment": "work",
   "burnout-self-assessment": "study",
   "career-readiness-self-assessment": "decision",
   "decision-making-skills-assessment": "decision",
@@ -133,12 +133,12 @@ export const ASSESSMENT_COVER_GROUPS: Record<string, keyof typeof ASSESSMENT_COV
   "interview-readiness-self-assessment": "work",
   "job-fit-self-assessment": "decision",
   "leadership-skills-self-assessment": "work",
-  "life-skills-self-assessment": "communication",
+  "life-skills-self-assessment": "life",
   "promotion-readiness-assessment": "work",
   "resilience-and-growth-mindset-assessment": "study",
   "study-habits-self-assessment": "study",
   "time-management-self-assessment": "study",
-  "social-skills-self-assessment": "communication",
+  "social-skills-self-assessment": "social",
   "writing-skills-assessment-test": "writing",
   "employability-skills-assessment-test": "work",
   "analytical-and-critical-thinking-skills-assessment": "work",
@@ -162,6 +162,12 @@ export const ASSESSMENT_COVERS = {
     "alt": "Proofreading marks show edits on a draft.",
     "title": "Revise a draft for clarity",
     "caption": "Check whether each sentence says what its reader needs to know."
+  },
+  "social": {
+    "alt": "Two classmates discuss a shared project and listen to each other."
+  },
+  "life": {
+    "alt": "Keys, a transit pass, groceries and a day plan ready for the day."
   },
   "study": {
     "alt": "A study planner, books and a clock in afternoon light",
