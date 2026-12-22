@@ -51,7 +51,7 @@ const covers = new Map([
   ["/blog/career-options/is-biomedical-science-a-good-career/",["biomedical","A microscope, specimen slides and an anatomical heart model share a laboratory bench"]],
   ["/blog/career-options/is-biotechnology-a-good-career/",["biotechnology","A laboratory microscope stands beside culture dishes and a botanical specimen"]],
   ["/blog/career-options/plant-and-agricultural-biotechnology-careers/",["biotechnology","A botanical specimen and culture dishes sit alongside a laboratory microscope"]],
-  ["/blog/career-options/is-data-science-a-good-career-in-india/",["data-science-work","A data scientist studies a plotted dataset on a laptop beside a notebook"]],
+  ["/blog/career-options/is-data-science-a-good-career-in-india/",["data-science-work","A learner studies a plotted dataset on a laptop beside an open notebook of charts."]],
   ["/blog/career-options/is-data-analyst-a-good-career-in-india/",["data-science-work","A learner compares a laptop scatterplot with notes and charts in a notebook"]],
   ["/blog/career-options/is-data-analytics-a-good-career-in-india/",["data-science-work","A scatterplot on a laptop sits beside handwritten analysis notes"]],
   ["/blog/career-options/is-hr-a-good-career-in-india/",["hr-career","An HR professional listens to an applicant across a table with an interview notebook"]],
