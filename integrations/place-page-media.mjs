@@ -1210,14 +1210,14 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     })
     : '';
   const contextBody = body.replace(tableWrapPattern, '');
-  const hasContext = /<(?:p|li|ol|ul)\\b|class="article-live-(?:stat|item|answer|supporting)"/i.test(contextBody);
+  const hasContext = /<(?:p|li|ol|ul)\b|class="article-live-(?:stat|item|answer|supporting)"/i.test(contextBody);
   const contextFigure = hasContext
     ? `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}"><div class="article-live-card">${headingHtml}${contextBody}</div>${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`
     : '';
-  const captionedTableFigures = tableFigures && uniqueCaption
-    ? tableFigures.replace(/<\\/figure>$/, `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption></figure>`)
+  const captionedTableFigures = tableFigures && uniqueCaption && !contextFigure
+    ? tableFigures.slice(0, tableFigures.lastIndexOf('</figure>')) + `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption></figure>`
     : tableFigures;
-  const cardContent = tableFigures ? tableFigures + contextFigure : `<div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>`;
+  const cardContent = tableFigures ? captionedTableFigures + contextFigure : `<div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>`;
   for (const key of panelPhrases) pagePhraseState.add(key);
   return cardContent || `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}">${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`;
 }
