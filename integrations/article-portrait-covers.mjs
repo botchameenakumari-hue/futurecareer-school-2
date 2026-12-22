@@ -214,7 +214,7 @@ export function applyArticlePortrait(html, route) {
   visit(doc);
   if (!hero?.sourceCodeLocation) throw new Error('Missing article cover for ' + route);
   const [key, alt] = entry;
-  const base = key.startsWith('/images/') ? key.replace(/\\.webp$/i, '') : '/images/blog/individual-portraits/' + key;
+  const base = key.startsWith('/images/') ? key.replace(/\.webp$/i, '') : '/images/blog/individual-portraits/' + key;
   const src = key.startsWith('/images/') ? key : base + '.webp';
   const figure = '<figure class="article-visual article-visual--hero article-portrait-cover" data-portrait-cover="' + key + '">' +
     '<img src="' + src + '" alt="' + alt + '" width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async"></figure>';
