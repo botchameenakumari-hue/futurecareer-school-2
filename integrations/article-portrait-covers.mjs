@@ -186,6 +186,18 @@ const covers = new Map([
   ["/blog/government-jobs/what-to-do-after-failed-upsc-attempts-india/",["upsc-next","A candidate sorts study books beside a job-research notebook"]],
   ["/blog/linkedin-networking/linkedin-profile-tips-for-freshers-india/",["linkedin-profile","A graduate reviews a profile layout beside project notes"]],
   ["/blog/skills/high-income-skills-without-a-degree-india/",["skills-without-degree","A learner builds a prototype beside a portfolio notebook and laptop"]],
+  ['/blog/career-guidance/career-options-after-failing-12th-india/', ['/images/blog/covers/career-options-after-failing-12th-india-cover.webp', 'A workbook, exam sheet, skill tools and portfolio show routes after a difficult Class 12 result.']],
+  ['/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/', ['/images/blog/covers/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india-cover.webp', 'A compass, decision notebook and three work samples help a graduate compare career directions.']],
+  ['/blog/career-options/career-options-after-12th-for-girls-in-india/', ['/images/blog/covers/career-options-after-12th-for-girls-in-india-cover.webp', 'A young woman compares science, business and design tools while planning her next study choice.']],
+  ['/blog/career-options/career-options-after-12th-humanities/', ['/images/blog/covers/career-options-after-12th-humanities-cover.webp', 'A history book, clay study, sketchbook and language notes open humanities paths after Class 12.']],
+  ['/blog/career-options/career-options-after-12th-pcb/', ['/images/blog/covers/career-options-after-12th-pcb-cover.webp', 'A microscope, leaf sample, anatomy model and petri dish represent PCB study and career routes.']],
+  ['/blog/career-options/career-options-after-12th-science-except-engineering-and-medical/', ['/images/blog/covers/career-options-after-12th-science-except-engineering-and-medical-cover.webp', 'Optics, chemistry glassware and a field sample point toward science careers beyond medicine and engineering.']],
+  ['/blog/career-options/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india/', ['/images/blog/covers/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india-cover.webp', 'Advanced study notes and four distinct work samples show options after a postgraduate degree.']],
+  ['/blog/career-options/career-options-after-dropping-out-of-college-india/', ['/images/blog/covers/career-options-after-dropping-out-of-college-india-cover.webp', 'A paused college notebook, transfer papers and workshop tools show practical ways back into learning.']],
+  ['/blog/career-options/career-options-after-graduation-with-low-marks-or-below-50-percent-india/', ['/images/blog/covers/career-options-after-graduation-with-low-marks-or-below-50-percent-india-cover.webp', 'Project work, an exam sheet and apprenticeship tools show options beyond a low graduation score.']],
+  ['/blog/career-options/career-options-after-graduation/', ['/images/blog/covers/career-options-after-graduation-cover.webp', 'A degree folder, project portfolio and city workbench show varied routes after graduation.']],
+  ['/blog/career-options/career-options-after-ma-in-india/', ['/images/blog/covers/career-options-after-ma-in-india-cover.webp', 'A postgraduate weighs research and teaching materials beside translation headphones in a library.']],
+  ['/blog/career-options/pcm-career-options-with-salary/', ['/images/blog/covers/pcm-career-options-with-salary-cover.webp', 'A physics notebook, prism, solar cell and aircraft model link PCM study to varied careers.']],
 ]);
 
 export function applyArticlePortrait(html, route) {
@@ -202,9 +214,10 @@ export function applyArticlePortrait(html, route) {
   visit(doc);
   if (!hero?.sourceCodeLocation) throw new Error('Missing article cover for ' + route);
   const [key, alt] = entry;
-  const base = '/images/blog/individual-portraits/' + key;
+  const base = key.startsWith('/images/') ? key.replace(/\\.webp$/i, '') : '/images/blog/individual-portraits/' + key;
+  const src = key.startsWith('/images/') ? key : base + '.webp';
   const figure = '<figure class="article-visual article-visual--hero article-portrait-cover" data-portrait-cover="' + key + '">' +
-    '<img src="' + base + '.webp" alt="' + alt + '" width="720" height="1080" loading="eager" fetchpriority="high" decoding="async"></figure>';
+    '<img src="' + src + '" alt="' + alt + '" width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async"></figure>';
   const { startOffset, endOffset } = hero.sourceCodeLocation;
   return { html: html.slice(0, startOffset) + figure + html.slice(endOffset), social: base + '-social.jpg' };
 }
