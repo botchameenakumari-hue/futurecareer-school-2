@@ -810,6 +810,7 @@ function isIncompleteVisualHeading(value) {
   return new Set([
     'into', 'onto', 'upon', 'through', 'throughout', 'within', 'without', 'across', 'around', 'between',
     'under', 'over', 'before', 'after', 'during', 'until', 'toward', 'towards', 'against', 'among',
+    'for', 'to', 'of', 'by', 'from', 'with', 'as', 'and', 'or', 'but',
     'this', 'that', 'these', 'those', 'one', 'whether', 'only', 'just', 'not', 'because', 'although',
   ]).has(last);
 }
@@ -1185,8 +1186,13 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       const rows = [...tableParts[2].matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([row]) => row);
       const chunks = [];
       for (let i = 0; i < rows.length; i += 2)
-        chunks.push(tableParts[1] + rows.slice(i, i + 2).join('') + tableParts[3]);
-      return { kind: 'matrix', chunks: chunks.length ? chunks : [markup], headers };
+        chunks.push(rows.slice(i, i + 2));
+      // Keep the last panel from becoming a one-row comparison. When a
+      // table has an odd row count, fold its final row into the prior panel.
+      if (chunks.length > 1 && chunks.at(-1).length === 1)
+        chunks[chunks.length - 2].push(chunks.pop()[0]);
+      const tableChunks = chunks.map((chunk) => tableParts[1] + chunk.join('') + tableParts[3]);
+      return { kind: 'matrix', chunks: tableChunks.length ? tableChunks : [markup], headers };
     }
     const listParts = markup.match(/^(<(?:ol|ul)\b[^>]*>)([\s\S]*?)(<\/(?:ol|ul)>)$/);
     if (!listParts) return { kind: visual.type, chunks: [markup], headers: [] };
@@ -1212,7 +1218,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         if (structure.chunks.length > 1) panelHeading = `${displayHeading} (${chunkIndex + 1} of ${structure.chunks.length})`;
         else if (structure.kind === 'matrix' && structures.length > 1 && structure.headers.length) {
           const columns = structure.headers.slice(0, 2).join(' and ');
-          if (columns) panelHeading = `${displayHeading}: ${columns}`;
+          if (columns && !isIncompleteVisualHeading(columns)) panelHeading = `${displayHeading}: ${columns}`;
         }
         return makeStructuredFigure(markup, panelHeading, structure.kind, panelIndex++ === 0);
       }).join('');
