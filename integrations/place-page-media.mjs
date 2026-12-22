@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 import { applyArticlePortrait } from './article-portrait-covers.mjs';
 import { editorialBlogCover } from './editorial-blog-covers.mjs';
-import { addArticleComparison } from './article-comparison-art.mjs';
+
 import { addArticleSequence } from './article-sequence-art.mjs';
 
 const SITE = 'https://futurecareerschool.com';
@@ -1569,7 +1569,7 @@ export default function placePageMedia() {
         const distDir = fileURLToPath(dir);
         const publicDir = path.resolve('public');
         const stats = { service: 0, attrs: 0, social: 0, blogVisualPages: 0 };
-        const comparisonPages = [];
+        const sequencePages = [];
         const walk = (d) => {
           for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
             const full = path.join(d, entry.name);
@@ -1649,27 +1649,20 @@ export default function placePageMedia() {
           if (fixed !== html) stats.attrs += 1;
           html = fixed;
           if (html !== original) fs.writeFileSync(file, html);
-          if (isBlogPost && !route.startsWith('/blog/assessments/') && (html.includes('data-cover-art=') || /<figure[^>]*class="[^"]*article-live-visual/.test(html))) comparisonPages.push({ file, route });
+          if (isBlogPost && !route.startsWith('/blog/assessments/') && (html.includes('data-cover-art=') || /<figure[^>]*class="[^"]*article-live-visual/.test(html))) sequencePages.push({ file, route });
         };
         walk(distDir);
-        let comparisons = 0, sequences = 0;
-        for (let i = 0; i < comparisonPages.length; i += 4) {
-          await Promise.all(comparisonPages.slice(i, i + 4).map(async ({ file, route }) => {
-            let html = fs.readFileSync(file, 'utf8');
-            let changed = false;
-            for (let index = 0; index < 3; index += 1) {
-              const next = await addArticleComparison(html, route, distDir);
-              if (next === html) break;
-              html = next;
-              changed = true;
-              comparisons += 1;
-            }
+        let sequences = 0;
+        for (let i = 0; i < sequencePages.length; i += 4) {
+          await Promise.all(sequencePages.slice(i, i + 4).map(async ({ file, route }) => {
+            const html = fs.readFileSync(file, 'utf8');
             const withSequence = await addArticleSequence(html, route, distDir);
-            if (withSequence !== html) { html = withSequence; changed = true; sequences += 1; }
-            if (changed) fs.writeFileSync(file, html);
+            if (withSequence !== html) {
+              fs.writeFileSync(file, withSequence);
+              sequences += 1;
+            }
           }));
         }
-        console.log('[article-comparison-art] ' + comparisons + ' source comparisons rendered');
         console.log('[article-sequence-art] ' + sequences + ' source sequences rendered');
         console.log(`[place-page-media] service pages placed ${stats.service}, blog visual pages processed ${stats.blogVisualPages}, pages with fixed image attributes ${stats.attrs}, social images set ${stats.social}`);
       },
