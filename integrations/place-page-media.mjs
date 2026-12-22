@@ -1183,10 +1183,10 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     const headers = [...parts[1].matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)]
       .map(([, value]) => plainText(value)).filter(Boolean);
     const rows = [...parts[2].matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([row]) => row);
-    if (rows.length <= 3) return { chunks: [table], headers };
+    if (rows.length <= 2) return { chunks: [table], headers };
     const chunks = [];
-    for (let i = 0; i < rows.length; i += 3)
-      chunks.push(parts[1] + rows.slice(i, i + 3).join('') + parts[3]);
+    for (let i = 0; i < rows.length; i += 2)
+      chunks.push(parts[1] + rows.slice(i, i + 2).join('') + parts[3]);
     return { chunks, headers };
   });
   const tableCardCount = tableCardsByWrap.reduce((count, table) => count + table.chunks.length, 0);
