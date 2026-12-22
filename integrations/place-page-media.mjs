@@ -1179,28 +1179,46 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const tableWrapPattern = /<div class="article-live-table-wrap">[\s\S]*?<\/div>/g;
   const tableCardsByWrap = [...body.matchAll(tableWrapPattern)].map(([table]) => {
     const parts = table.match(/^(<div class="article-live-table-wrap"><table[^>]*><thead>[\s\S]*?<\/thead><tbody>)([\s\S]*?)(<\/tbody><\/table><\/div>)$/);
-    if (!parts) return [table];
+    if (!parts) return { chunks: [table], headers: [] };
+    const headers = [...parts[1].matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)]
+      .map(([, value]) => plainText(value)).filter(Boolean);
     const rows = [...parts[2].matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([row]) => row);
-    if (rows.length <= 3) return [table];
+    if (rows.length <= 3) return { chunks: [table], headers };
     const chunks = [];
     for (let i = 0; i < rows.length; i += 3)
       chunks.push(parts[1] + rows.slice(i, i + 3).join('') + parts[3]);
-    return chunks;
+    return { chunks, headers };
   });
-  const tableCardCount = tableCardsByWrap.reduce((count, chunks) => count + chunks.length, 0);
-  let tableIndex = 0;
-  let renderedTableCardCount = 0;
-  const cardContent = visual.type === 'matrix' && tableCardCount > 1
+  const tableCardCount = tableCardsByWrap.reduce((count, table) => count + table.chunks.length, 0);
+  const makeTableFigure = (table, heading) => {
+    const tableHeading = heading ? `<h3>${escapeVisualText(heading)}</h3>` : '';
+    return `<figure class="${className} article-live-visual" data-visual-type="matrix"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}"><div class="article-live-card article-live-card--table">${tableHeading}${table}</div></figure>`;
+  };
+  let tableWrapIndex = 0;
+  let tablePanelIndex = 0;
+  const tableFigures = visual.type === 'matrix' && tableCardCount > 1
     ? body.replace(tableWrapPattern, () => {
-      const chunks = tableCardsByWrap[tableIndex++] || [];
-      return chunks.map((table) => {
-        const tableHeading = renderedTableCardCount++ === 0 ? headingHtml : '';
-        return `<div class="article-live-card article-live-card--table">${tableHeading}${table}</div>`;
+      const sourceTable = tableCardsByWrap[tableWrapIndex++];
+      return sourceTable.chunks.map((table, chunkIndex) => {
+        let tableHeading = displayHeading;
+        if (sourceTable.chunks.length > 1) tableHeading = `${displayHeading} (${chunkIndex + 1} of ${sourceTable.chunks.length})`;
+        else if (tableCardsByWrap.length > 1 && sourceTable.headers.length) {
+          const columns = sourceTable.headers.slice(0, 2).join(' and ');
+          if (columns) tableHeading = `${displayHeading}: ${columns}`;
+        }
+        tablePanelIndex += 1;
+        return makeTableFigure(table, tableHeading);
       }).join('');
     })
-    : `<div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>`;
+    : '';
+  const contextBody = body.replace(tableWrapPattern, '');
+  const hasContext = /<(?:p|ol|ul|h4|h5)\\b|class="article-live-(?:stat|item|answer|supporting)"/i.test(contextBody);
+  const contextFigure = hasContext
+    ? `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}"><div class="article-live-card">${headingHtml}${contextBody}</div></figure>`
+    : '';
+  const cardContent = tableFigures ? tableFigures + contextFigure : `<div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>`;
   for (const key of panelPhrases) pagePhraseState.add(key);
-  return `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}">${cardContent}${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`;
+  return cardContent || `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}">${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`;
 }
 function generatedBlogHeroCopy(visual, pageTitle) {
   const blocks = visual.content?.kind === 'bundle'
