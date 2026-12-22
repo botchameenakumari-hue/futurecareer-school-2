@@ -118,9 +118,6 @@ function setAttr(tag, name, value) {
 }
 
 function fixImageTags(html, publicDir) {
-  const headingMarkup = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
-  const normalizeTitle = (value) => plainText(String(value || '')).replace(/\s+/g, ' ').trim().toLocaleLowerCase();
-  const pageTitle = normalizeTitle(headingMarkup);
   return html.replace(/<img\b[^>]*>/g, (tag) => {
     const src = (tag.match(/\ssrc="([^"]*)"/) || [])[1];
     if (!src) return tag;
@@ -132,10 +129,9 @@ function fixImageTags(html, publicDir) {
       next = setAttr(next, 'width', 1920);
       next = setAttr(next, 'height', 1080);
     }
-    const imageTitle = (next.match(/\stitle="([^"]*)"/i) || [])[1] || '';
-    if (pageTitle && imageTitle && normalizeTitle(imageTitle) === pageTitle) {
-      next = next.replace(/\s+title="[^"]*"/i, '');
-    }
+    // Image title tooltips add repetitive, reader-facing text and are not needed
+    // when the image already has meaningful alt text.
+    next = next.replace(/\s+title=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '');
     if (!local.startsWith('/images/') && !local.startsWith('/blog/')) {
       return next;
     }
