@@ -1176,11 +1176,22 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   if (!hasExplanatoryContent) return '';
   const ariaLabel = displayHeading || firstAnswer || caption;
   const headingHtml = displayHeading ? `<h3>${escapeVisualText(displayHeading)}</h3>` : '';
-  const tableCount = (body.match(/<div class="article-live-table-wrap">/g) || []).length;
+  const tableWrapPattern = /<div class="article-live-table-wrap">[\s\S]*?<\/div>/g;
+  const tableChunks = [...body.matchAll(tableWrapPattern)].flatMap(([table]) => {
+    const parts = table.match(/^(<div class="article-live-table-wrap"><table[^>]*><thead>[\s\S]*?<\/thead><tbody>)([\s\S]*?)(<\/tbody><\/table><\/div>)$/);
+    if (!parts) return [table];
+    const rows = [...parts[2].matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([row]) => row);
+    if (rows.length <= 3) return [table];
+    const chunks = [];
+    for (let i = 0; i < rows.length; i += 3)
+      chunks.push(parts[1] + rows.slice(i, i + 3).join('') + parts[3]);
+    return chunks;
+  });
   let tableIndex = 0;
-  const cardContent = visual.type === 'matrix' && tableCount > 1
-    ? body.replace(/<div class="article-live-table-wrap">[\s\S]*?<\/div>/g, (table) => {
+  const cardContent = visual.type === 'matrix' && tableChunks.length > 1
+    ? body.replace(tableWrapPattern, () => {
       const tableHeading = tableIndex++ === 0 ? headingHtml : '';
+      const table = tableChunks[tableIndex - 1];
       return `<div class="article-live-card article-live-card--table">${tableHeading}${table}</div>`;
     })
     : `<div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>`;
