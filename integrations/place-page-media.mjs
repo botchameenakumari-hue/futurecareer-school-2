@@ -1177,7 +1177,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const ariaLabel = displayHeading || firstAnswer || caption;
   const headingHtml = displayHeading ? `<h3>${escapeVisualText(displayHeading)}</h3>` : '';
   const tableWrapPattern = /<div class="article-live-table-wrap">[\s\S]*?<\/div>/g;
-  const tableChunks = [...body.matchAll(tableWrapPattern)].flatMap(([table]) => {
+  const tableCardsByWrap = [...body.matchAll(tableWrapPattern)].map(([table]) => {
     const parts = table.match(/^(<div class="article-live-table-wrap"><table[^>]*><thead>[\s\S]*?<\/thead><tbody>)([\s\S]*?)(<\/tbody><\/table><\/div>)$/);
     if (!parts) return [table];
     const rows = [...parts[2].matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([row]) => row);
@@ -1187,12 +1187,16 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
       chunks.push(parts[1] + rows.slice(i, i + 3).join('') + parts[3]);
     return chunks;
   });
+  const tableCardCount = tableCardsByWrap.reduce((count, chunks) => count + chunks.length, 0);
   let tableIndex = 0;
-  const cardContent = visual.type === 'matrix' && tableChunks.length > 1
+  let renderedTableCardCount = 0;
+  const cardContent = visual.type === 'matrix' && tableCardCount > 1
     ? body.replace(tableWrapPattern, () => {
-      const tableHeading = tableIndex++ === 0 ? headingHtml : '';
-      const table = tableChunks[tableIndex - 1];
-      return `<div class="article-live-card article-live-card--table">${tableHeading}${table}</div>`;
+      const chunks = tableCardsByWrap[tableIndex++] || [];
+      return chunks.map((table) => {
+        const tableHeading = renderedTableCardCount++ === 0 ? headingHtml : '';
+        return `<div class="article-live-card article-live-card--table">${tableHeading}${table}</div>`;
+      }).join('');
     })
     : `<div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>`;
   for (const key of panelPhrases) pagePhraseState.add(key);
