@@ -1188,9 +1188,9 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         chunks.push(tableParts[1] + rows.slice(i, i + 2).join('') + tableParts[3]);
       return { kind: 'matrix', chunks: chunks.length ? chunks : [markup], headers };
     }
-    const listParts = markup.match(/^(<(?:ol|ul)\\b[^>]*>)([\\s\\S]*?)(<\\/(?:ol|ul)>)$/);
+    const listParts = markup.match(/^(<(?:ol|ul)\b[^>]*>)([\s\S]*?)(<\/(?:ol|ul)>)$/);
     if (!listParts) return { kind: visual.type, chunks: [markup], headers: [] };
-    const items = [...listParts[2].matchAll(/<li\\b[\\s\\S]*?<\\/li>/g)].map(([item]) => item);
+    const items = [...listParts[2].matchAll(/<li\b[\s\S]*?<\/li>/g)].map(([item]) => item);
     const chunks = [];
     for (let i = 0; i < items.length; i += 3)
       chunks.push(listParts[1] + items.slice(i, i + 3).join('') + listParts[3]);
