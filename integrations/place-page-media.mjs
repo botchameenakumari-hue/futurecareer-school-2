@@ -1176,8 +1176,16 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   if (!hasExplanatoryContent) return '';
   const ariaLabel = displayHeading || firstAnswer || caption;
   const headingHtml = displayHeading ? `<h3>${escapeVisualText(displayHeading)}</h3>` : '';
+  const tableCount = (body.match(/<div class="article-live-table-wrap">/g) || []).length;
+  let tableIndex = 0;
+  const cardContent = visual.type === 'matrix' && tableCount > 1
+    ? body.replace(/<div class="article-live-table-wrap">[\s\S]*?<\/div>/g, (table) => {
+      const tableHeading = tableIndex++ === 0 ? headingHtml : '';
+      return `<div class="article-live-card article-live-card--table">${tableHeading}${table}</div>`;
+    })
+    : `<div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>`;
   for (const key of panelPhrases) pagePhraseState.add(key);
-  return `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}"><div class="article-live-card${singleProofFigure ? ' article-live-card--narrow' : ''}">${headingHtml}${body}</div>${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="${className} article-live-visual" data-visual-type="${escapeAttr(visual.type)}"${sourceAttr} role="group" aria-label="${escapeAttr(cleanVisualText(ariaLabel))}">${cardContent}${uniqueCaption ? `<figcaption>${escapeVisualText(uniqueCaption)}</figcaption>` : ''}</figure>`;
 }
 function generatedBlogHeroCopy(visual, pageTitle) {
   const blocks = visual.content?.kind === 'bundle'
