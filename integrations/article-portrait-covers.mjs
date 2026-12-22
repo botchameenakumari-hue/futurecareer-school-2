@@ -200,6 +200,21 @@ const covers = new Map([
   ['/blog/career-options/pcm-career-options-with-salary/', ['/images/blog/covers/pcm-career-options-with-salary-cover.webp', 'A physics notebook, prism, solar cell and aircraft model link PCM study to varied careers.']],
 ]);
 
+const coverCaptions = new Map([
+  ["/blog/career-guidance/career-options-after-failing-12th-india/", "Compare retakes, bridge courses, skills training and work experience before choosing your next step."],
+  ["/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/", "Compare each option by daily work, entry requirements, cost and the skills you can already show."],
+  ["/blog/career-options/career-options-after-12th-for-girls-in-india/", "Compare options by subject fit, affordability, safety, progression and the work involved."],
+  ["/blog/career-options/career-options-after-12th-humanities/", "Humanities can lead into research, teaching, law, communication, public service and creative work."],
+  ["/blog/career-options/career-options-after-12th-pcb/", "PCB supports routes in health, laboratory science, environment, food, biotechnology and public service."],
+  ["/blog/career-options/career-options-after-12th-science-except-engineering-and-medical/", "Science also leads to research, analytics, environment, education and technical communication."],
+  ["/blog/career-options/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india/", "Use your subject as a base, then compare research, teaching, industry and applied roles."],
+  ["/blog/career-options/career-options-after-dropping-out-of-college-india/", "Transfers, certificates, apprenticeships and portfolio work can sit alongside a return to study."],
+  ["/blog/career-options/career-options-after-graduation-with-low-marks-or-below-50-percent-india/", "Check each route’s entry rules: some weigh projects, tests, skills or experience alongside marks."],
+  ["/blog/career-options/career-options-after-graduation/", "After graduation, compare entry roles, further study, exams, apprenticeships and independent projects."],
+  ["/blog/career-options/career-options-after-ma-in-india/", "An MA can support research, teaching, publishing, policy, communications and specialist roles."],
+  ["/blog/career-options/pcm-career-options-with-salary/", "PCM can lead beyond engineering through physics, computing, aviation, analytics and applied research."],
+]);
+
 export function applyArticlePortrait(html, route) {
   const entry = covers.get(route);
   if (!entry) return null;
@@ -214,10 +229,12 @@ export function applyArticlePortrait(html, route) {
   visit(doc);
   if (!hero?.sourceCodeLocation) throw new Error('Missing article cover for ' + route);
   const [key, alt] = entry;
+  const caption = coverCaptions.get(route);
   const base = key.startsWith('/images/') ? key.replace(/\.webp$/i, '') : '/images/blog/individual-portraits/' + key;
   const src = key.startsWith('/images/') ? key : base + '.webp';
   const figure = '<figure class="article-visual article-visual--hero article-portrait-cover" data-portrait-cover="' + key + '">' +
-    '<img src="' + src + '" alt="' + alt + '" width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async"></figure>';
+    '<img src="' + src + '" alt="' + alt + '" width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async">' +
+    (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>';
   const { startOffset, endOffset } = hero.sourceCodeLocation;
   return { html: html.slice(0, startOffset) + figure + html.slice(endOffset), social: base + '-social.jpg' };
 }
