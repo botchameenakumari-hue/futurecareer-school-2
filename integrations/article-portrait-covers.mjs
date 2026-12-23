@@ -161,7 +161,7 @@ const covers = new Map([
   ["/blog/stream-selection/career-options-after-10th/",["after-class-10","A student draws a geometric construction beside a pressed leaf"]],
   ["/blog/college-degrees/certificate-courses-for-bcom-students/",["bcom-alternatives","A commerce learner compares an invoice, an analytics sheet and a file"]],
   ["/blog/college-degrees/online-courses-for-mba-students/",["mba-specializations","Business students review case materials around a seminar table"]],
-  ["/blog/college-degrees/mba-without-work-experience-india/",["mba-without-work-experience-india","A student-built delivery hub prototype sits beside a work notebook at a business-school table","/images/blog/college-degrees/mba-without-work-experience-india/mba-without-work-experience-india-fresher-route-social.jpg"]],
+  ["/blog/college-degrees/mba-without-work-experience-india/",["mba-without-work-experience-india","Illustrative delivery-hub project model beside a work notebook on a business-school table","/images/blog/college-degrees/mba-without-work-experience-india/mba-without-work-experience-india-fresher-route-social.jpg"]],
   ["/blog/career-options/is-service-company-job-worth-it-for-freshers/",["software-engineering","A developer studies code beside a notebook of system sketches"]],
   ["/blog/career-options/good-careers/",["good-careers","A work sample and a pay slip lie beside a notebook on a desk"]],
   ["/blog/career-options/is-engineering-still-a-good-career-in-india/",["engineering-future","An engineer inspects a prototype beside technical drawings"]],
