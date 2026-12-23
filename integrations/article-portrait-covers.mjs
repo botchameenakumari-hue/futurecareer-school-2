@@ -3,6 +3,7 @@ import { parse } from 'parse5';
 // These articles previously used wide cover artwork. The original files remain
 // available in the repository while the portrait covers lead the articles.
 const covers = new Map([
+  ['/blog/career-options/best-careers-for-introverts-in-india/', ['/images/blog/covers/best-careers-for-introverts-in-india-editorial-cover-v2.svg', 'A professional returns to a project after a one-to-one conversation, with a small team meeting nearby.', '/images/blog/generated-r12/2753459905/best-careers-for-introverts-in-india-social.jpg']],
   ['/blog/ai-future/machine-learning-vs-data-science-career-path-india/', ['ml-data-science', 'A notebook of plotted data sits beside a small model made from interlocking blocks']],
   ['/blog/career-guidance/what-career-should-i-choose/', ['/images/blog/career-guidance/what-career-should-i-choose/what-career-should-i-choose-cover-v2.jpg', 'A learner and adviser test a small wooden prototype together.', '/images/blog/career-guidance/career-choice-decision-ladder/what-career-should-i-choose-decision-ladder-social.jpg']],
   ['/blog/career-options/actuarial-science-careers/', ['actuarial', 'A house key and closed umbrella lie beside risk ledgers and a curved plot']],
@@ -219,6 +220,7 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-options/best-careers-for-introverts-in-india/', 'A career can include focused work and collaboration; check the rhythm of each role, not just its title.'],
   ['/blog/career-guidance/what-career-should-i-choose/', 'A small real-world test can reveal more than another week of abstract comparison.'],
   ['/blog/college-degrees/best-mba-specializations-india/', "Compare MBA specializations by your starting point, daily work and likely return."],
   ['/blog/career-options/mba-career-options/', "Before choosing an MBA, compare likely first roles, placement access, tuition and how you would cover the cost."],
