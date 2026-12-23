@@ -208,8 +208,8 @@ const coverCaptions = new Map([
   ['/blog/college-degrees/online-courses-for-mba-students/', "An MBA gives breadth; the right online course adds a specific, applied skill you can show in an interview."],
 
   ['/blog/career-options/how-to-become-a-data-scientist-india/', "A statistics-first data scientist path moves from better questions to clearer business decisions."],
-  ['/blog/career-options/is-data-science-a-good-career-in-india/', "A data-science career decision becomes clearer when the work, runway and proof are visible-not just the job title."],
-  ['/blog/career-options/is-data-analyst-a-good-career-in-india/', "A data-analyst career decision becomes clearer when the entry work, proof and next lane are visible-not just the course certificate."],
+  ['/blog/career-options/is-data-science-a-good-career-in-india/', "Check how much of data science is cleaning data, using statistics and explaining results, not just building models."],
+  ['/blog/career-options/is-data-analyst-a-good-career-in-india/', "Look at entry-level tasks such as cleaning data, building reports and explaining patterns before paying for another certificate."],
   ['/blog/career-options/is-data-analytics-a-good-career-in-india/', "Data analytics becomes a career decision only when the learner chooses a lane and builds proof for the work."],
 
   ['/blog/career-options/biomedical-science-career-options/', "Biomedical science links the study of cells and disease to diagnostic, clinical, research and biotech work."],
@@ -230,7 +230,7 @@ const coverCaptions = new Map([
   ['/blog/college-degrees/cuet-eamcet-courses-for-pcb-bipc-biology-students/', "CUET and EAPCET open different course and counselling doors; check which route fits the student and state."],
 
   ['/blog/career-options/is-software-engineering-a-good-career-in-india/', "A useful fit test starts with the actual work: map a problem, build a small piece and notice what holds your attention."],
-  ['/blog/career-options/is-web-development-a-good-career/', "Web development remains a career decision about lane choice, system depth, and what AI changes-not coding syntax alone."],
+  ['/blog/career-options/is-web-development-a-good-career/', "Try building a small site and see whether you enjoy the design, debugging and systems work behind it."],
   ['/blog/career-options/pcm-with-computer-science-career-options/', "PCM with Computer Science can give a coding head start; the useful decision is where to turn that head start into work and proof."],
   ['/blog/career-options/is-service-company-job-worth-it-for-freshers/', "A service-company offer can be a useful first runway when it is paired with deliberate skill-building and a real next move."],
 
