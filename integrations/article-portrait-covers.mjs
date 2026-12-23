@@ -11,7 +11,7 @@ const covers = new Map([
   ['/blog/study-abroad/canada-vs-germany-for-masters-india/', ['canada-germany', 'Two travel notebooks and a globe sit on a desk by a window']],
   ["/blog/career-options/career-after-bcom-in-india/",["bcom","An open commerce ledger and calculator sit beside financial charts and working papers"]],
   ["/blog/career-options/career-after-civil-engineering-in-india/",["civil-engineering","A bridge model stands on a drafting table beside structural plans and a scale ruler"]],
-  ["/blog/career-options/biotechnology-career-options/",["biotechnology","A microscope, cell culture dish and botanical specimen sit on a laboratory bench"]],
+  ['/blog/career-options/biotechnology-career-options/', ['/images/blog/career-options/biotechnology-career-options/biotechnology-career-options-cover.jpg', 'Fermentation vessel, crop roots, culture dish and DNA model on a lab bench', '/images/blog/career-options/biotechnology-career-options/biotechnology-career-options-social.jpg']],
   ["/blog/career-options/career-options-after-12th/",["after-12th","A student looks toward a university courtyard from a desk with science and project notebooks"]],
   ["/blog/career-options/bba-career-options/",["bba-operations","A shopkeeper arranges stock in a brightly colored shop with parcels by the counter"]],
   ["/blog/career-options/biomedical-science-career-options/",["biomedical","A microscope, tissue slides and an anatomical heart model sit on a research bench"]],
@@ -49,8 +49,8 @@ const covers = new Map([
   ["/blog/career-options/is-bioinformatics-a-good-career/",["bioinformatics","A laboratory laptop displays a sequence pattern beside a microscope and specimen slide"]],
   ["/blog/career-options/is-civil-engineering-a-good-career-in-india/",["civil-engineering","A bridge model sits beside structural drawings and a scale ruler"]],
   ["/blog/career-options/is-biomedical-science-a-good-career/",["biomedical","A microscope, specimen slides and an anatomical heart model share a laboratory bench"]],
-  ["/blog/career-options/is-biotechnology-a-good-career/",["biotechnology","A laboratory microscope stands beside culture dishes and a botanical specimen"]],
-  ["/blog/career-options/plant-and-agricultural-biotechnology-careers/",["biotechnology","A botanical specimen and culture dishes sit alongside a laboratory microscope"]],
+  ['/blog/career-options/is-biotechnology-a-good-career/', ['/images/blog/career-options/is-biotechnology-a-good-career/is-biotechnology-a-good-career-cover.jpg', 'Microscope and culture dishes beside a pilot fermentation vessel', '/images/blog/career-options/is-biotechnology-a-good-career/is-biotechnology-a-good-career-social.jpg']],
+  ['/blog/career-options/plant-and-agricultural-biotechnology-careers/', ['/images/blog/career-options/plant-and-agricultural-biotechnology-careers/plant-and-agricultural-biotechnology-careers-cover.jpg', 'Plantlets grow in a culture jar beside seedling trays and a greenhouse crop', '/images/blog/career-options/plant-and-agricultural-biotechnology-careers/plant-and-agricultural-biotechnology-careers-social.jpg']],
   ["/blog/career-options/is-data-science-a-good-career-in-india/",["data-science-work","A learner studies a plotted dataset on a laptop beside an open notebook of charts."]],
   ["/blog/career-options/is-data-analyst-a-good-career-in-india/",["data-science-work","A learner compares a laptop scatterplot with notes and charts in a notebook"]],
   ["/blog/career-options/is-data-analytics-a-good-career-in-india/",["data-science-work","A scatterplot on a laptop sits beside handwritten analysis notes"]],
@@ -69,7 +69,7 @@ const covers = new Map([
   ['/blog/college-degrees/courses-for-pcb-bipc-biology-students-after-12th-without-neet/', ['/images/blog/college-degrees/courses-for-pcb-bipc-biology-students-after-12th-without-neet/courses-for-pcb-bipc-biology-students-after-12th-without-neet-cover.jpg', 'Open course handbook surrounded by laboratory, nutrition, plant and anatomy study objects', '/images/blog/college-degrees/courses-for-pcb-bipc-biology-students-after-12th-without-neet/courses-for-pcb-bipc-biology-students-after-12th-without-neet-social.jpg']],
   ['/blog/college-degrees/cuet-eamcet-courses-for-pcb-bipc-biology-students/', ['/images/blog/college-degrees/cuet-eamcet-courses-for-pcb-bipc-biology-students/cuet-eamcet-courses-for-pcb-bipc-biology-students-cover.jpg', 'Two admission folders lead toward separate campus models above a biology notebook', '/images/blog/college-degrees/cuet-eamcet-courses-for-pcb-bipc-biology-students/cuet-eamcet-courses-for-pcb-bipc-biology-students-social.jpg']],
   ["/blog/career-options/medical-laboratory-science-career-options/",["biomedical","A microscope and specimen slides sit beside an anatomical heart model"]],
-  ["/blog/career-options/life-sciences-and-biological-sciences-career-options/",["biotechnology","A microscope, botanical specimen and culture dishes occupy a laboratory bench"]],
+  ['/blog/career-options/life-sciences-and-biological-sciences-career-options/', ['/images/blog/career-options/life-sciences-and-biological-sciences-career-options/life-sciences-and-biological-sciences-career-options-cover.jpg', 'Field kit with specimen slides, water sample and pressed leaves beside a microscope', '/images/blog/career-options/life-sciences-and-biological-sciences-career-options/life-sciences-and-biological-sciences-career-options-social.jpg']],
   ["/blog/career-options/career-options-after-12th-science-without-biology/",["science-paths","A student examines a prism casting a spectrum beside an experiment notebook"]],
   ["/blog/career-options/pcm-career-options/",["/images/blog/career-options/pcm-career-options/pcm-career-options-hero.jpg","A student and parent review a prism, bridge model, circuit board and telescope lens.","/images/blog/career-options/pcm-career-options/pcm-career-options-social.jpg"]],
   ["/blog/career-options/is-aeronautical-engineering-a-good-career-in-india/",["aeronautical","A wing section and wind-tunnel model sit on an engineering bench"]],
@@ -201,6 +201,11 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-options/biotechnology-career-options/', "From medicines and crop science to fermentation and genomic data, biotechnology contains distinct kinds of work."],
+  ['/blog/career-options/is-biotechnology-a-good-career/', "A grounded look at the daily work behind biotechnology and the practical skill layers that shape career outcomes."],
+  ['/blog/career-options/plant-and-agricultural-biotechnology-careers/', "Plant biotechnology moves from controlled propagation and crop research into agricultural production."],
+  ['/blog/career-options/life-sciences-and-biological-sciences-career-options/', "A candid look at the choices, evidence and skill-building behind a life-sciences career map."],
+
   ['/blog/career-options/bio-student-career-options-after-12th-without-neet/', "A biology route depends on both the course rules and the work each option prepares you to do."],
   ['/blog/career-options/pcb-career-options/', "Compare the lane, admission gate and training runway before choosing a PCB career."],
   ['/blog/career-options/pcb-career-options-with-salary/', "Compare expected pay with the training time and work behind each PCB career."],
