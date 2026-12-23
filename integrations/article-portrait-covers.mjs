@@ -71,7 +71,7 @@ const covers = new Map([
   ["/blog/career-options/medical-laboratory-science-career-options/",["biomedical","A microscope and specimen slides sit beside an anatomical heart model"]],
   ["/blog/career-options/life-sciences-and-biological-sciences-career-options/",["biotechnology","A microscope, botanical specimen and culture dishes occupy a laboratory bench"]],
   ["/blog/career-options/career-options-after-12th-science-without-biology/",["science-paths","A student examines a prism casting a spectrum beside an experiment notebook"]],
-  ["/blog/career-options/pcm-career-options/",["science-paths","A prism experiment casts a spectrum across a student’s science notebook"]],
+  ["/blog/career-options/pcm-career-options/",["/images/blog/career-options/pcm-career-options/pcm-career-options-hero.jpg","A student and parent review a prism, bridge model, circuit board and telescope lens.","/images/blog/career-options/pcm-career-options/pcm-career-options-social.jpg"]],
   ["/blog/career-options/is-aeronautical-engineering-a-good-career-in-india/",["aeronautical","A wing section and wind-tunnel model sit on an engineering bench"]],
   ["/blog/career-options/is-automobile-engineering-a-good-career/",["automobile","An electric vehicle chassis and battery pack are examined in a workshop"]],
   ["/blog/career-options/is-dentistry-a-good-career-in-india/",["dentistry","A dental model and instrument tray sit in a teaching clinic"]],
@@ -114,7 +114,7 @@ const covers = new Map([
   ["/blog/career-options/sales-career-growth-path-india/",["sales-career","A sales professional demonstrates a product sample to a client"]],
   ["/blog/career-options/is-aerospace-engineering-a-good-career-in-india/",["aeronautical","A cutaway wing and wind-tunnel model sit beside engineering drawings"]],
   ["/blog/career-options/is-business-analyst-a-good-career-in-india/",["numerical-careers","A ledger and calculator lie beside a hand-plotted graph"]],
-  ["/blog/career-options/is-cs-a-good-career/",["software-engineering","A developer studies code alongside software architecture notes"]],
+  ["/blog/career-options/is-cs-a-good-career/",["/images/blog/career-options/cs-career/is-cs-a-good-career-hero.jpg","A processor sits on an open notebook beside a sensor board, microscope and branching paths.","/images/blog/career-options/cs-career/is-cs-a-good-career-social.jpg"]],
   ["/blog/career-options/is-web-development-a-good-career/",["software-engineering","A developer reviews code and interface sketches at a desk"]],
   ["/blog/medical-careers/medical-coding-career-india/",["medical-coding","A coder checks a clinical chart against a structured electronic record"]],
   ["/blog/career-options/video-editing-career-india-how-to-become-a-video-editor/",["video-editing","An editing monitor sits beside headphones, a camera and shot sketches"]],
@@ -134,7 +134,7 @@ const covers = new Map([
   ["/blog/career-options/is-biomedical-engineering-a-good-career/",["biomedical-engineering","An engineer examines a medical monitor beside a circuit board"]],
   ["/blog/career-options/research-scientist-career-options/",["research-scientist","A scientist studies experimental plots beside samples and an optical instrument"]],
   ["/blog/career-options/science-museum-and-science-centre-careers-india/",["science-museum","A museum educator demonstrates a mechanical exhibit to students"]],
-  ["/blog/career-options/project-manager-career-india-pmp-certification-worth-it/",["project-management","Hands arrange work cards, a milestone calendar and a budget sheet"]],
+  ["/blog/career-options/project-manager-career-india-pmp-certification-worth-it/",["/images/blog/career-options/project-manager-career-india-pmp-certification-worth-it/project-manager-career-india-pmp-certification-worth-it-hero.jpg","A project plan and hourglass sit beside a study book and application folder.","/images/blog/career-options/project-manager-career-india-pmp-certification-worth-it/project-manager-career-india-pmp-certification-worth-it-social.jpg"]],
   ["/blog/career-options/social-science-career-options/",["social-science","A researcher interviews a participant beside a field notebook and survey papers"]],
   ["/blog/government-jobs/government-jobs-after-engineering-india/",["government-engineer","A civil engineer reviews bridge plans in a public works site office"]],
   ["/blog/study-abroad/gre-vs-gmat-which-to-take-india/",["gre-gmat","Two practice workbooks lie beside a timer and pencil"]],
@@ -213,6 +213,9 @@ const coverCaptions = new Map([
   ["/blog/career-options/career-options-after-graduation/", "After graduation, compare entry roles, further study, exams, apprenticeships and independent projects."],
   ["/blog/career-options/career-options-after-ma-in-india/", "An MA can support research, teaching, publishing, policy, communications and specialist roles."],
   ["/blog/career-options/pcm-career-options-with-salary/", "PCM can lead beyond engineering through physics, computing, aviation, analytics and applied research."],
+  ["/blog/career-options/is-cs-a-good-career/", "Choosing CS is a wider decision than a cutoff: it connects admission reality, curriculum depth, possible outcomes and the work you build."],
+  ["/blog/career-options/pcm-career-options/", "PCM is a technical foundation, not a compulsory engineering identity; the useful decision connects the work, family reality and skills you can build."],
+  ["/blog/career-options/project-manager-career-india-pmp-certification-worth-it/", "A PMP decision makes sense when real delivery experience and the certification are timed together."],
 ]);
 
 export function applyArticlePortrait(html, route) {
@@ -228,13 +231,13 @@ export function applyArticlePortrait(html, route) {
   };
   visit(doc);
   if (!hero?.sourceCodeLocation) throw new Error('Missing article cover for ' + route);
-  const [key, alt] = entry;
+  const [key, alt, socialOverride] = entry;
   const caption = coverCaptions.get(route);
-  const base = key.startsWith('/images/') ? key.replace(/\.webp$/i, '') : '/images/blog/individual-portraits/' + key;
+  const base = key.startsWith('/images/') ? key.replace(/\.(?:webp|jpe?g)$/i, '') : '/images/blog/individual-portraits/' + key;
   const src = key.startsWith('/images/') ? key : base + '.webp';
   const figure = '<figure class="article-visual article-visual--hero article-portrait-cover" data-portrait-cover="' + key + '">' +
     '<img src="' + src + '" alt="' + alt + '" width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async">' +
     (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>';
   const { startOffset, endOffset } = hero.sourceCodeLocation;
-  return { html: html.slice(0, startOffset) + figure + html.slice(endOffset), social: base + '-social.jpg' };
+  return { html: html.slice(0, startOffset) + figure + html.slice(endOffset), social: socialOverride || (base + '-social.jpg') };
 }
