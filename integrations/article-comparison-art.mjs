@@ -160,7 +160,7 @@ export async function addArticleComparison(html, route, distDir) {
     await fs.writeFile(target + (mobile ? '-mobile' : '') + '.webp', result.data);
     sizes.push([result.info.width, result.info.height]);
   }
-  const description = table.title + '. ' + table.data.map((row) => row.map((v, i) => table.columns[i] + ': ' + v).join('; ')).join('. ') + '.';
+  const description = table.title + ' comparison. Columns: ' + table.columns.join(', ') + '.';
   const picture = '<picture><source media="(max-width: 600px)" srcset="' + stem + '-mobile.webp" width="' + sizes[1][0] + '" height="' + sizes[1][1] + '"><img src="' + stem + '.webp" width="' + sizes[0][0] + '" height="' + sizes[0][1] + '" loading="lazy" decoding="async" alt="' + esc(description) + '"></picture>';
   if (table.replacement) {
     const { start, end } = table.replacement;
