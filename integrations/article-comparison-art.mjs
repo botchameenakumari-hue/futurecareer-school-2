@@ -142,6 +142,9 @@ export async function addArticleComparison(html, route, distDir) {
   if (!html.includes('data-cover-art=') && !/<figure[^>]*class="[^"]*article-live-visual/.test(html)) return html;
   const count = [...html.matchAll(/<figure\b[^>]*class="[^"]*(?:article-visual|article-live-visual|article-cover)[^"]*"[^>]*>/gi)].length;
   const table = findArticleComparison(html);
+  // Keep matched comparison tables visible and selectable in HTML. The bitmap
+  // is redundant when this same data already exists in a semantic table.
+  if (table?.replacement) return html;
   if (count >= 7 && !table?.replacement) return html;
   if (!table || !/^[\w-]+$/.test(table.id)) return html;
   const segments = route.split('/').filter(Boolean);
