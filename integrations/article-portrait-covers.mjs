@@ -161,7 +161,7 @@ const covers = new Map([
   ["/blog/stream-selection/career-options-after-10th/",["after-class-10","A student draws a geometric construction beside a pressed leaf"]],
   ["/blog/college-degrees/certificate-courses-for-bcom-students/",["bcom-alternatives","A commerce learner compares an invoice, an analytics sheet and a file"]],
   ["/blog/college-degrees/online-courses-for-mba-students/",["mba-specializations","Business students review case materials around a seminar table"]],
-  ["/blog/college-degrees/mba-without-work-experience-india/",["mba-specializations","A seminar group works through business case notes"]],
+  ["/blog/college-degrees/mba-without-work-experience-india/",["mba-without-work-experience-india","A student-built delivery hub prototype sits beside a work notebook at a business-school table","/images/blog/college-degrees/mba-without-work-experience-india/mba-without-work-experience-india-fresher-route-social.jpg"]],
   ["/blog/career-options/is-service-company-job-worth-it-for-freshers/",["software-engineering","A developer studies code beside a notebook of system sketches"]],
   ["/blog/career-options/good-careers/",["good-careers","A work sample and a pay slip lie beside a notebook on a desk"]],
   ["/blog/career-options/is-engineering-still-a-good-career-in-india/",["engineering-future","An engineer inspects a prototype beside technical drawings"]],
@@ -201,6 +201,7 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ["/blog/college-degrees/mba-without-work-experience-india/", "Academic projects can show potential; work experience can add context to case discussions."],
   ["/blog/career-options/pcb-career-options-without-neet/", "Missing NEET does not end a biology career; it changes which work, qualification, and route deserve a closer look."],
   ["/blog/career-guidance/career-options-after-failing-12th-india/", "Compare retakes, bridge courses, skills training and work experience before choosing your next step."],
   ["/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/", "Compare each option by daily work, entry requirements, cost and the skills you can already show."],
