@@ -68,7 +68,19 @@ const id = pathname === '/services/' || pathname === '/services'
 const coverGroup = ASSESSMENT_COVER_GROUPS[assessmentSlug];
 const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
 const jpegAssessmentCover = ['writing', 'social', 'life', 'burnout'].includes(coverGroup ?? '');
+const fullResolutionPortraitIds = new Set([
+  'hero-engineering-momentum',
+  'hero-engineering-after-degree',
+  'hero-engineering-student-choices',
+  'hero-ece-pathways',
+  'hero-engineering-no-placement',
+]);
 const jpegPortraitIds = new Set([
+  'hero-engineering-momentum',
+  'hero-engineering-after-degree',
+  'hero-engineering-student-choices',
+  'hero-ece-pathways',
+  'hero-engineering-no-placement',
   'hero-women-return-to-work',
   'hero-government-exam-decisions',
   'hero-dental-career-paths',
@@ -100,8 +112,8 @@ const showDiagrams = pathname === '/services/' || pathname === '/services' || pa
     <img
       src={jpegAssessmentCover ? `/images/assessments/cover-${coverGroup}.jpg` : coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : id === 'hero-assessment' ? '/images/bofu/portraits/hero-assessment-editorial-v2.jpg' : id === 'hero-engineering-project' ? '/images/bofu/hero-engineering-project.jpg' : jpegPortrait ? `/images/bofu/portraits/${id}.jpg` : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
       alt={cover?.alt ?? alt}
-      width={jpegAssessmentCover ? 720 : portraitCover && !cover ? 720 : geographicCover ? 512 : cover ? 800 : 1600}
-      height={jpegAssessmentCover ? 1080 : portraitCover && !cover ? 1080 : geographicCover ? 768 : cover ? 1200 : 900}
+      width={jpegAssessmentCover ? 720 : fullResolutionPortraitIds.has(id ?? '') ? 1080 : portraitCover && !cover ? 720 : geographicCover ? 512 : cover ? 800 : 1600}
+      height={jpegAssessmentCover ? 1080 : fullResolutionPortraitIds.has(id ?? '') ? 1620 : portraitCover && !cover ? 1080 : geographicCover ? 768 : cover ? 1200 : 900}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
       decoding="async"
