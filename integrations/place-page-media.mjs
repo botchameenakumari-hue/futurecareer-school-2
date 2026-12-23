@@ -44,8 +44,18 @@ const SUPPRESSED_ROUTE_VISUAL_SETS = new Set([
   '/services/assessments/burnout-self-assessment/',
   '/services/assessments/business-skills-quiz-for-college-students/',
   '/services/assessments/career-readiness-self-assessment/',
-  '/services/assessments/best-test-to-figure-out-career-path/',
 ]);
+
+// Reject the old assessment placeholder graphic: it repeats the page title over a mostly blank canvas.
+// The alt/title/caption pattern is a reliable signal because the image contains no page-specific guidance.
+const hasGenericServiceVisualCopy = (meta) => {
+  const alt = plainText(meta?.alt || '').toLocaleLowerCase();
+  const title = plainText(meta?.title || '').toLocaleLowerCase();
+  const caption = plainText(meta?.caption || '').toLocaleLowerCase();
+  return alt.startsWith('career infographic: career direction overview for ')
+    || title.startsWith('career direction overview for ')
+    || caption.startsWith('the central decision shown for ');
+};
 
 const GENERIC_SERVICE_VISUAL_HEADINGS = new Set([
   'then choose what you would do',
@@ -1598,7 +1608,7 @@ function replaceRouteVisuals(html, publicDir, route) {
       const meta = generatedVisualMeta(publicDir, src);
       const heading = plainText(meta?.heading || meta?.title || '')
         .toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-      return !GENERIC_SERVICE_VISUAL_HEADINGS.has(heading);
+      return !GENERIC_SERVICE_VISUAL_HEADINGS.has(heading) && !hasGenericServiceVisualCopy(meta);
     })
     : generated;
   return placeGeneratedVisuals(html, publicDir, routeVisuals, pageTitle, 'resource-visual', {
