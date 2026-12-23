@@ -151,7 +151,7 @@ const covers = new Map([
   ["/blog/resume/resume-tips-for-freshers-india/",["resume-writing","A one-page resume sits beside project notes and a pencil"]],
   ["/blog/career-options/career-options-after-12th-pcm-other-than-engineering/",["beyond-engineering","A student weighs an architecture model, a ledger and a camera"]],
   ["/blog/career-options/career-options-after-12th-without-neet/",["biology-paths","A student uses a microscope beside a botanical specimen and notebook"]],
-  ["/blog/career-options/mht-cet-pcb-career-options/",["biology-paths","A biology teaching bench holds a microscope and pressed specimens"]],
+  ["/blog/career-options/mht-cet-pcb-career-options/",["/images/blog/career-options/mht-cet-pcb-career-options/mht-cet-pcb-career-options-hero.webp","A blank MHT-CET response sheet beside a capsule pack, seedling, biotech flask and food-science samples","/images/blog/career-options/mht-cet-pcb-career-options/mht-cet-pcb-career-options-social.jpg"]],
   ["/blog/career-options/pcm-with-computer-science-career-options/",["software-engineering","A developer reviews code alongside architecture sketches"]],
   ["/blog/medical-careers/best-paramedical-courses-scope-in-india/",["beyond-medicine","An optometry lens and microscope sit beside anatomy study notes"]],
   ["/blog/medical-careers/career-options-in-medical-field-other-than-doctor-india/",["biomedical","A microscope, specimen slides and an anatomical model share a laboratory bench"]],
@@ -201,6 +201,7 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ["/blog/career-options/mht-cet-pcb-career-options/", "MHT-CET PCB is a Maharashtra route into specific degrees; the exam, CAP process, and course outcome all need to be checked together."],
   ["/blog/college-degrees/mba-without-work-experience-india/", "Academic projects can show potential; work experience can add context to case discussions."],
   ["/blog/career-options/pcb-career-options-without-neet/", "Missing NEET does not end a biology career; it changes which work, qualification, and route deserve a closer look."],
   ["/blog/career-guidance/career-options-after-failing-12th-india/", "Compare retakes, bridge courses, skills training and work experience before choosing your next step."],
