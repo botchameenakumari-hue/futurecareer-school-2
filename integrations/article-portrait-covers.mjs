@@ -80,7 +80,7 @@ const covers = new Map([
   ["/blog/career-options/is-interior-design-a-good-career-in-india/",["interior-design","A room model sits beside fabric and wood samples on a designer’s table"]],
   ["/blog/career-options/is-investment-banking-a-good-career/",["investment-banking","A valuation worksheet, calculator and financial newspaper sit on an analyst’s desk"]],
   ["/blog/career-options/is-journalism-a-good-career-india/",["journalism","A reporter takes notes beside a recorder and camera on a café table"]],
-  ["/blog/career-options/is-software-engineering-a-good-career-in-india/",["software-engineering","A developer reviews code beside a notebook of software architecture sketches"]],
+  ['/blog/career-options/is-software-engineering-a-good-career-in-india/', ['/images/blog/career-options/is-software-engineering-a-good-career-in-india/is-software-engineering-a-good-career-in-india-cover.jpg', 'Modular circuit board in a test fixture', '/images/blog/career-options/is-software-engineering-a-good-career-in-india/is-software-engineering-a-good-career-in-india-social.jpg']],
   ["/blog/career-options/is-ui-ux-design-a-good-career-in-india/",["ux-design","Hands arrange paper wireframes, a phone mockup and colour swatches"]],
   ["/blog/ai-future/generative-ai-career-path-india/",["generative-ai","A researcher sorts image studies beside a laptop and an experiment notebook"]],
   ["/blog/ai-future/how-to-use-ai-at-work-effectively-india/",["ai-at-work","An office worker checks a laptop draft against source documents"]],
@@ -115,7 +115,7 @@ const covers = new Map([
   ["/blog/career-options/is-aerospace-engineering-a-good-career-in-india/",["aeronautical","A cutaway wing and wind-tunnel model sit beside engineering drawings"]],
   ["/blog/career-options/is-business-analyst-a-good-career-in-india/",["numerical-careers","A ledger and calculator lie beside a hand-plotted graph"]],
   ["/blog/career-options/is-cs-a-good-career/",["/images/blog/career-options/cs-career/is-cs-a-good-career-hero.jpg","A processor sits on an open notebook beside a sensor board, microscope and branching paths.","/images/blog/career-options/cs-career/is-cs-a-good-career-social.jpg"]],
-  ["/blog/career-options/is-web-development-a-good-career/",["software-engineering","A developer reviews code and interface sketches at a desk"]],
+  ['/blog/career-options/is-web-development-a-good-career/', ['/images/blog/career-options/is-web-development-a-good-career/is-web-development-a-good-career-cover.jpg', 'Paper storefront model connecting desktop and mobile layouts to a server and database', '/images/blog/career-options/is-web-development-a-good-career/is-web-development-a-good-career-social.jpg']],
   ["/blog/medical-careers/medical-coding-career-india/",["medical-coding","A coder checks a clinical chart against a structured electronic record"]],
   ["/blog/career-options/video-editing-career-india-how-to-become-a-video-editor/",["video-editing","An editing monitor sits beside headphones, a camera and shot sketches"]],
   ["/blog/career-options/career-options-after-12th-commerce-without-maths/",["commerce-paths","A student works through a ledger and receipts at a shop desk"]],
@@ -152,7 +152,7 @@ const covers = new Map([
   ["/blog/career-options/career-options-after-12th-pcm-other-than-engineering/",["beyond-engineering","A student weighs an architecture model, a ledger and a camera"]],
   ["/blog/career-options/career-options-after-12th-without-neet/",["biology-paths","A student uses a microscope beside a botanical specimen and notebook"]],
   ["/blog/career-options/mht-cet-pcb-career-options/",["/images/blog/career-options/mht-cet-pcb-career-options/mht-cet-pcb-career-options-hero.webp","A blank MHT-CET response sheet beside a capsule pack, seedling, biotech flask and food-science samples","/images/blog/career-options/mht-cet-pcb-career-options/mht-cet-pcb-career-options-social.jpg"]],
-  ["/blog/career-options/pcm-with-computer-science-career-options/",["software-engineering","A developer reviews code alongside architecture sketches"]],
+  ['/blog/career-options/pcm-with-computer-science-career-options/', ['/images/blog/career-options/pcm-with-computer-science-career-options/pcm-with-computer-science-career-options-cover.jpg', 'Compass, prism, geometric model and microcontroller on a study table', '/images/blog/career-options/pcm-with-computer-science-career-options/pcm-with-computer-science-career-options-social.jpg']],
   ["/blog/medical-careers/best-paramedical-courses-scope-in-india/",["beyond-medicine","An optometry lens and microscope sit beside anatomy study notes"]],
   ["/blog/medical-careers/career-options-in-medical-field-other-than-doctor-india/",["biomedical","A microscope, specimen slides and an anatomical model share a laboratory bench"]],
   ["/blog/job-search/how-to-get-a-job-without-experience-india/",["first-job","A graduate selects portfolio work beside a resume and laptop"]],
@@ -162,7 +162,7 @@ const covers = new Map([
   ["/blog/college-degrees/certificate-courses-for-bcom-students/",["bcom-alternatives","A commerce learner compares an invoice, an analytics sheet and a file"]],
   ["/blog/college-degrees/online-courses-for-mba-students/",["mba-specializations","Business students review case materials around a seminar table"]],
   ["/blog/college-degrees/mba-without-work-experience-india/",["mba-without-work-experience-india","Illustrative delivery-hub project model beside a work notebook on a business-school table","/images/blog/college-degrees/mba-without-work-experience-india/mba-without-work-experience-india-fresher-route-social.jpg"]],
-  ["/blog/career-options/is-service-company-job-worth-it-for-freshers/",["software-engineering","A developer studies code beside a notebook of system sketches"]],
+  ['/blog/career-options/is-service-company-job-worth-it-for-freshers/', ['/images/blog/career-options/is-service-company-job-worth-it-for-freshers/is-service-company-job-worth-it-for-freshers-cover.jpg', 'Blank access card, practice circuit and client handoff folder on a workbench', '/images/blog/career-options/is-service-company-job-worth-it-for-freshers/is-service-company-job-worth-it-for-freshers-social.jpg']],
   ["/blog/career-options/good-careers/",["good-careers","A work sample and a pay slip lie beside a notebook on a desk"]],
   ["/blog/career-options/is-engineering-still-a-good-career-in-india/",["engineering-future","An engineer inspects a prototype beside technical drawings"]],
   ["/blog/career-options/mortuary-science-careers-india/",["mortuary-science","A professional prepares an orderly clinical work surface"]],
@@ -201,6 +201,11 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-options/is-software-engineering-a-good-career-in-india/', "A useful fit test starts with the actual work: map a problem, build a small piece and notice what holds your attention."],
+  ['/blog/career-options/is-web-development-a-good-career/', "Web development remains a career decision about lane choice, system depth, and what AI changes-not coding syntax alone."],
+  ['/blog/career-options/pcm-with-computer-science-career-options/', "PCM with Computer Science can give a coding head start; the useful decision is where to turn that head start into work and proof."],
+  ['/blog/career-options/is-service-company-job-worth-it-for-freshers/', "A service-company offer can be a useful first runway when it is paired with deliberate skill-building and a real next move."],
+
   ["/blog/career-options/mht-cet-pcb-career-options/", "MHT-CET PCB is a Maharashtra route into specific degrees; the exam, CAP process, and course outcome all need to be checked together."],
   ["/blog/college-degrees/mba-without-work-experience-india/", "Academic projects can show potential; work experience can add context to case discussions."],
   ["/blog/career-options/pcb-career-options-without-neet/", "Missing NEET does not end a biology career; it changes which work, qualification, and route deserve a closer look."],
