@@ -13,7 +13,7 @@ const covers = new Map([
   ["/blog/career-options/career-after-bcom-in-india/",["bcom","An open commerce ledger and calculator sit beside financial charts and working papers"]],
   ['/blog/career-options/career-after-civil-engineering-in-india/', ['/images/blog/career-options/career-after-civil-engineering-in-india/career-after-civil-engineering-in-india-cover.jpg', 'A bridge model on a workbench overlooking an urban bridge construction site.', '/images/blog/individual-portraits/civil-engineering-social.jpg']],
   ['/blog/career-options/biotechnology-career-options/', ['/images/blog/career-options/biotechnology-career-options/biotechnology-career-options-cover.jpg', 'Fermentation vessel, crop roots, culture dish and DNA model on a lab bench', '/images/blog/career-options/biotechnology-career-options/biotechnology-career-options-social.jpg']],
-  ["/blog/career-options/career-options-after-12th/",["after-12th","A student looks toward a university courtyard from a desk with science and project notebooks"]],
+  ["/blog/career-options/career-options-after-12th/",["/images/blog/covers/career-options-after-12th-editorial-cover-v1.webp","A college courtyard opens onto a library, science lab, design studio and workshop.","/images/blog/covers/career-options-after-12th-editorial-social-v1.jpg"]],
   ["/blog/career-options/bba-career-options/",["bba-operations","A shopkeeper arranges stock in a brightly colored shop with parcels by the counter"]],
   ['/blog/career-options/biomedical-science-career-options/', ['/images/blog/career-options/biomedical-science-career-options/biomedical-science-career-options-cover.jpg', 'Microscope, tissue slides and cell model on a biomedical laboratory bench', '/images/blog/career-options/biomedical-science-career-options/biomedical-science-career-options-social.jpg']],
   ["/blog/career-options/career-after-12th-maths-without-engineering/",["mathematics","Interlocking geometric solids and curved construction lines in blue and lilac"]],
@@ -220,6 +220,7 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ["/blog/career-options/career-options-after-12th/", "Compare each route by entry rules, total cost and the work it prepares you to do."],
   ['/blog/career-options/best-careers-for-introverts-in-india/', 'A career can include focused work and collaboration; check the rhythm of each role, not just its title.'],
   ['/blog/career-guidance/what-career-should-i-choose/', 'A small real-world test can reveal more than another week of abstract comparison.'],
   ['/blog/college-degrees/best-mba-specializations-india/', "Compare MBA specializations by your starting point, daily work and likely return."],
