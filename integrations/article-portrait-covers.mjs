@@ -189,7 +189,11 @@ const covers = new Map([
   ['/blog/career-guidance/career-options-after-failing-12th-india/', ['/images/blog/covers/career-options-after-failing-12th-india-cover.webp', 'A workbook, exam sheet, skill tools and portfolio show routes after a difficult Class 12 result.']],
   ['/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/', ['/images/blog/covers/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india-cover.webp', 'A compass, decision notebook and three work samples help a graduate compare career directions.']],
   ['/blog/career-options/career-options-after-12th-for-girls-in-india/', ['/images/blog/covers/career-options-after-12th-for-girls-in-india-cover.webp', 'A young woman compares science, business and design tools while planning her next study choice.']],
-  ['/blog/career-options/career-options-after-12th-humanities/', ['/images/blog/covers/career-options-after-12th-humanities-cover.webp', 'A history book, clay study, sketchbook and language notes open humanities paths after Class 12.']],
+  ['/blog/career-options/career-options-after-12th-humanities/', [
+    '/images/blog/covers/career-options-after-12th-humanities-documentary-cover.svg',
+    'A student studies a historical photograph in a university archive.',
+    '/images/blog/generated-r11/1504984584/career-options-after-12th-humanities-social.jpg'
+  ]],
   ['/blog/career-options/career-options-after-12th-pcb/', ['/images/blog/covers/career-options-after-12th-pcb-cover.webp', 'A microscope, leaf sample, anatomy model and petri dish represent PCB study and career routes.']],
   ['/blog/career-options/career-options-after-12th-science-except-engineering-and-medical/', ['/images/blog/covers/career-options-after-12th-science-except-engineering-and-medical-cover.webp', 'Optics, chemistry glassware and a field sample point toward science careers beyond medicine and engineering.']],
   ['/blog/career-options/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india/', ['/images/blog/covers/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india-cover.webp', 'Advanced study notes and four distinct work samples show options after a postgraduate degree.']],
@@ -250,7 +254,7 @@ const coverCaptions = new Map([
   ["/blog/career-guidance/career-options-after-failing-12th-india/", "Compare retakes, bridge courses, skills training and work experience before choosing your next step."],
   ["/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/", "Compare each option by daily work, entry requirements, cost and the skills you can already show."],
   ["/blog/career-options/career-options-after-12th-for-girls-in-india/", "Compare options by subject fit, affordability, safety, progression and the work involved."],
-  ["/blog/career-options/career-options-after-12th-humanities/", "Humanities can lead into research, teaching, law, communication, public service and creative work."],
+  ["/blog/career-options/career-options-after-12th-humanities/", "Humanities can lead to research, teaching, public service, communication and creative work."],
   ["/blog/career-options/career-options-after-12th-pcb/", "PCB supports routes in health, laboratory science, environment, food, biotechnology and public service."],
   ["/blog/career-options/career-options-after-12th-science-except-engineering-and-medical/", "Science also leads to research, analytics, environment, education and technical communication."],
   ["/blog/career-options/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india/", "Use your subject as a base, then compare research, teaching, industry and applied roles."],
