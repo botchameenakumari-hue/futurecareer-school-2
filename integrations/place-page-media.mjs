@@ -1393,6 +1393,9 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   const preserveBofuContext = className === 'resource-visual' && /<figure\b[^>]*class="[^"]*\bbofu-context-visual\b[^"]*"/i.test(html);
   const coverPattern = /<figure\b[^>]*class="[^"]*\b(?:article-cover|article-cover-visual|compass-cover-visual)\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i;
   const hasEditorialCover = coverPattern.test(html);
+  // An authored cover already occupies the page's hero slot. Keep the generated
+  // supporting visuals, but do not place the pack's fallback hero a second time.
+  if (hasEditorialCover) visuals = visuals.filter((visual) => visual.type !== 'hero');
   let out = html.replace(/<figure\b[^>]*class="([^"]*)"[^>]*>[\s\S]*?<\/figure>/gi, (figure, classNames) => {
     if (!/(?:^|\s)(?:article-cover|article-visual|resource-visual|bofu-image|bofu-context-visual|compass-visual|locations-hub-visual)(?:\s|$)/i.test(classNames)) return figure;
     if (preserveBofuHero && /(?:^|\s)bofu-image(?:\s|$)/i.test(classNames)) return figure;
