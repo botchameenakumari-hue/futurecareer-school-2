@@ -129,7 +129,7 @@ const covers = new Map([
   ["/blog/career-options/career-chart-after-12th/",["chart-after-12","A geometry notebook and college prospectus lie on a student’s desk"]],
   ['/blog/career-options/career-options-after-12th-except-engineering/', ['/images/blog/career-options/career-options-after-12th-except-engineering/career-options-after-12th-except-engineering-cover.jpg', 'A student compares architecture, law, science and business study materials', '/images/blog/individual-portraits/beyond-engineering-social.jpg']],
   ['/blog/career-options/career-options-after-12th-except-medical/', ['/images/blog/career-options/career-options-after-12th-except-medical/career-options-after-12th-except-medical-cover.jpg', 'Allied health equipment and a science workstation for careers beyond medicine', '/images/blog/individual-portraits/beyond-medicine-social.jpg']],
-  ["/blog/career-options/career-options-after-12th-pcm/",["pcm-pathways","A student draws a geometric structure beside a mechanical model"]],
+  ["/blog/career-options/career-options-after-12th-pcm/",["/images/blog/career-options/career-options-after-12th-pcm/career-options-after-12th-pcm-cover-v1.jpg","A sensor rover beside a telescope and an architecture model in a school workshop","/images/blog/career-options/career-options-after-12th-pcm/career-options-after-12th-pcm-social.jpg"]],
   ["/blog/career-options/career-options-for-multitaskers-india/",["multitasker","Hands arrange project materials and a calendar in priority order"]],
   ["/blog/career-options/information-science-career-opportunities/",["information-science","A library catalogue desk connects to a computer workstation"]],
   ["/blog/career-options/is-biomedical-engineering-a-good-career/",["biomedical-engineering","An engineer examines a medical monitor beside a circuit board"]],
@@ -164,7 +164,7 @@ const covers = new Map([
   ['/blog/college-degrees/online-courses-for-mba-students/', ['/images/blog/college-degrees/online-courses-for-mba-students/online-courses-for-mba-students-cover.jpg', 'Learner with an earbud building a miniature delivery model beside a laptop', '/images/blog/college-degrees/online-courses-for-mba-students/online-courses-for-mba-students-social.jpg']],
   ["/blog/college-degrees/mba-without-work-experience-india/",["mba-without-work-experience-india","Illustrative delivery-hub project model beside a work notebook on a business-school table","/images/blog/college-degrees/mba-without-work-experience-india/mba-without-work-experience-india-fresher-route-social.jpg"]],
   ['/blog/career-options/is-service-company-job-worth-it-for-freshers/', ['/images/blog/career-options/is-service-company-job-worth-it-for-freshers/is-service-company-job-worth-it-for-freshers-cover.jpg', 'Blank access card, practice circuit and client handoff folder on a workbench', '/images/blog/career-options/is-service-company-job-worth-it-for-freshers/is-service-company-job-worth-it-for-freshers-social.jpg']],
-  ["/blog/career-options/good-careers/",["good-careers","A work sample and a pay slip lie beside a notebook on a desk"]],
+  ["/blog/career-options/good-careers/",["/images/blog/career-options/good-careers/good-careers-editorial-cover.webp","A brass compass marks a route through a layered paper landscape, toward a sunrise arch.","/images/blog/career-options/good-careers/good-careers-social.jpg"]],
   ["/blog/career-options/is-engineering-still-a-good-career-in-india/",["engineering-future","An engineer inspects a prototype beside technical drawings"]],
   ["/blog/career-options/mortuary-science-careers-india/",["mortuary-science","A professional prepares an orderly clinical work surface"]],
   ["/blog/career-options/pcmb-career-options/",["pcmb-pathways","A student studies beside a microscope slide and geometry notebook"]],
@@ -220,6 +220,8 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ["/blog/career-options/career-options-after-12th-pcm/", "Your rank can narrow the first options; projects and skills still shape where you can go next."],
+  ["/blog/career-options/good-careers/", "Compare the work, time to qualify, room to grow and fit with your life before choosing."],
   ["/blog/career-options/career-options-after-12th/", "Compare each route by entry rules, total cost and the work it prepares you to do."],
   ['/blog/career-options/best-careers-for-introverts-in-india/', 'A career can include focused work and collaboration; check the rhythm of each role, not just its title.'],
   ['/blog/career-guidance/what-career-should-i-choose/', 'A small real-world test can reveal more than another week of abstract comparison.'],
