@@ -198,6 +198,16 @@ const covers = new Map([
   ['/blog/career-options/career-options-after-graduation/', ['/images/blog/covers/career-options-after-graduation-cover.webp', 'A degree folder, project portfolio and city workbench show varied routes after graduation.']],
   ['/blog/career-options/career-options-after-ma-in-india/', ['/images/blog/covers/career-options-after-ma-in-india-cover.webp', 'A postgraduate weighs research and teaching materials beside translation headphones in a library.']],
   ['/blog/career-options/pcm-career-options-with-salary/', ['/images/blog/covers/pcm-career-options-with-salary-cover.webp', 'A physics notebook, prism, solar cell and aircraft model link PCM study to varied careers.']],
+  ['/blog/skills/emotional-intelligence-skills-examples-and-how-to-build-them-india/', [
+    '/images/blog/skills/emotional-intelligence-skills-examples-and-how-to-build-them-india/emotional-intelligence-editorial-cover.svg',
+    'Two students review a project together; one listens as the other points to the plan.',
+    '/images/blog/generated-r11/2823435601/emotional-intelligence-skills-examples-and-how-to-build-them-india-social.jpg'
+  ]],
+  ['/blog/skills/stress-and-coping-skills-for-students-and-freshers-india/', [
+    '/images/blog/skills/stress-and-coping-skills-for-students-and-freshers-india/stress-and-coping-editorial-cover.svg',
+    'A student writes a short task list beside an open notebook at a quiet desk.',
+    '/images/blog/generated-r11/2496387531/stress-and-coping-skills-for-students-and-freshers-india-social.jpg'
+  ]],
 ]);
 
 const coverCaptions = new Map([
@@ -301,6 +311,8 @@ const coverCaptions = new Map([
   ['/blog/resume/resume-tips-for-freshers-india/', 'A fresher resume works best when projects show the problem, your contribution and the result.'],
   ['/blog/resume/good-career-objective-for-resume/', 'Name the target role, a relevant skill and the value you can bring in one clear objective.'],
   ["/blog/career-options/is-data-engineer-a-good-career/", "Test the work by building one deployed pipeline and explaining the design choices."],
+  ['/blog/skills/emotional-intelligence-skills-examples-and-how-to-build-them-india/', 'Listening before replying can keep a difficult project conversation useful.'],
+  ['/blog/skills/stress-and-coping-skills-for-students-and-freshers-india/', 'Choose one task to make smaller, then decide what can wait.'],
 ]);
 
 export function applyArticlePortrait(html, route) {
