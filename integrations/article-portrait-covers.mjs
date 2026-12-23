@@ -4,7 +4,7 @@ import { parse } from 'parse5';
 // available in the repository while the portrait covers lead the articles.
 const covers = new Map([
   ['/blog/ai-future/machine-learning-vs-data-science-career-path-india/', ['ml-data-science', 'A notebook of plotted data sits beside a small model made from interlocking blocks']],
-  ['/blog/career-guidance/what-career-should-i-choose/', ['career-choice', 'A learner tests a small wooden prototype while an adviser watches']],
+  ['/blog/career-guidance/what-career-should-i-choose/', ['/images/blog/career-guidance/what-career-should-i-choose/what-career-should-i-choose-cover-v2.jpg', 'A learner and adviser test a small wooden prototype together.', '/images/blog/career-guidance/career-choice-decision-ladder/what-career-should-i-choose-decision-ladder-social.jpg']],
   ['/blog/career-options/actuarial-science-careers/', ['actuarial', 'A house key and closed umbrella lie beside risk ledgers and a curved plot']],
   ['/blog/skill-roadmaps/full-stack-developer-roadmap-india/', ['full-stack', 'A laptop sits beneath translucent layers showing an interface, a server and a database']],
   ['/blog/stream-selection/career-chart-after-10th/', ['/images/blog/stream-selection/career-chart-after-10th/career-chart-after-10th-cover.jpg', 'Microscope, prism, circuit board and drawing tools on a school laboratory desk.', '/images/blog/individual-portraits/after-class-10-social.jpg']],
@@ -201,6 +201,7 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-guidance/what-career-should-i-choose/', 'A small real-world test can reveal more than another week of abstract comparison.'],
   ['/blog/college-degrees/best-mba-specializations-india/', "Compare MBA specializations by your starting point, daily work and likely return."],
   ['/blog/career-options/mba-career-options/', "An MBA becomes a useful career decision when the first role, institute access, proof, cost and runway are compared together."],
   ['/blog/career-options/mba-after-bcom-worth-it-in-india/', "A candid look at the fee, placement and payback questions behind an MBA decision."],
