@@ -6,7 +6,7 @@ const covers = new Map([
   ['/blog/career-options/best-careers-for-introverts-in-india/', ['/images/blog/covers/best-careers-for-introverts-in-india-editorial-cover-v2.svg', 'A professional returns to a project after a one-to-one conversation, with a small team meeting nearby.', '/images/blog/generated-r12/2753459905/best-careers-for-introverts-in-india-social.jpg']],
   ['/blog/ai-future/machine-learning-vs-data-science-career-path-india/', ['ml-data-science', 'A notebook of plotted data sits beside a small model made from interlocking blocks']],
   ['/blog/career-guidance/what-career-should-i-choose/', ['/images/blog/career-guidance/what-career-should-i-choose/what-career-should-i-choose-cover-v2.jpg', 'A learner and adviser test a small wooden prototype together.', '/images/blog/career-guidance/career-choice-decision-ladder/what-career-should-i-choose-decision-ladder-social.jpg']],
-  ['/blog/career-options/actuarial-science-careers/', ['actuarial', 'A house key and closed umbrella lie beside risk ledgers and a curved plot']],
+  ['/blog/career-options/actuarial-science-careers/', ['/images/blog/career-options/actuarial-science-careers/actuarial-science-careers-cover-mobile.webp', 'Hand-painted actuarial still life with a risk curve, brass house key, coin jar and closed umbrella', '/images/blog/career-options/actuarial-science-careers/actuarial-science-careers-social.jpg']],
   ['/blog/skill-roadmaps/full-stack-developer-roadmap-india/', ['full-stack', 'A laptop sits beneath translucent layers showing an interface, a server and a database']],
   ['/blog/stream-selection/career-chart-after-10th/', ['/images/blog/stream-selection/career-chart-after-10th/career-chart-after-10th-cover.jpg', 'Microscope, prism, circuit board and drawing tools on a school laboratory desk.', '/images/blog/individual-portraits/after-class-10-social.jpg']],
   ['/blog/study-abroad/canada-vs-germany-for-masters-india/', ['canada-germany', 'Two travel notebooks and a globe sit on a desk by a window']],
@@ -76,7 +76,7 @@ const covers = new Map([
   ['/blog/career-options/is-aeronautical-engineering-a-good-career-in-india/', ['/images/blog/career-options/is-aeronautical-engineering-a-good-career-in-india/is-aeronautical-engineering-a-good-career-in-india-cover.jpg', 'An aircraft wing section is tested with pressure probes inside a wind tunnel.', '/images/blog/career-options/is-aeronautical-engineering-a-good-career-in-india/is-aeronautical-engineering-a-good-career-in-india-social.jpg']],
   ["/blog/career-options/is-automobile-engineering-a-good-career/",["automobile","An electric vehicle chassis and battery pack are examined in a workshop"]],
   ["/blog/career-options/is-dentistry-a-good-career-in-india/",["dentistry","A dental model and instrument tray sit in a teaching clinic"]],
-  ["/blog/career-options/is-forensic-science-a-good-career/",["forensic-science","Gloved hands arrange sealed samples beside a laboratory microscope"]],
+  ["/blog/career-options/is-forensic-science-a-good-career/",["/images/blog/career-options/is-forensic-science-a-good-career/is-forensic-science-a-good-career-hero-mobile.webp","Gloved hands verify an evidence seal beside a microscope, fingerprint lift and custody record.","/images/blog/career-options/is-forensic-science-a-good-career/is-forensic-science-a-good-career-social.jpg"]],
   ["/blog/career-options/is-hotel-management-a-good-career-in-india/",["hotel-management","A hotel manager coordinates a shift at a reception desk"]],
   ["/blog/career-options/is-interior-design-a-good-career-in-india/",["interior-design","A room model sits beside fabric and wood samples on a designer’s table"]],
   ["/blog/career-options/is-investment-banking-a-good-career/",["investment-banking","A valuation worksheet, calculator and financial newspaper sit on an analyst’s desk"]],
@@ -220,6 +220,8 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-options/actuarial-science-careers/', 'Actuaries test uncertainty so insurers and households can decide how to prepare before a loss.'],
+  ['/blog/career-options/is-forensic-science-a-good-career/', 'A lab finding matters only when its collection, handling and reasoning can stand up to scrutiny.'],
   ["/blog/career-options/career-options-after-12th-pcm/", "Your rank can narrow the first options; projects and skills still shape where you can go next."],
   ["/blog/career-options/good-careers/", "Compare the work, time to qualify, room to grow and fit with your life before choosing."],
   ["/blog/career-options/career-options-after-12th/", "Compare each route by entry rules, total cost and the work it prepares you to do."],
