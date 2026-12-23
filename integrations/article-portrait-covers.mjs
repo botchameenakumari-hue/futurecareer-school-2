@@ -65,7 +65,7 @@ const covers = new Map([
   ["/blog/government-jobs/govt-vs-private-job-india/",["government-startup","A civic building and a small private studio face the same street"]],
   ["/blog/career-options/pcb-career-options/",["biology-paths","A biology learner adjusts a microscope beside pressed botanical specimens"]],
   ["/blog/career-options/pcb-career-options-with-salary/",["biology-paths","A microscope and labelled specimen slides fill a biology teaching bench"]],
-  ["/blog/career-options/pcb-career-options-without-neet/",["biology-paths","A student examines a specimen at a microscope with a field notebook nearby"]],
+  ["/blog/career-options/pcb-career-options-without-neet/",["pcb-career-options-without-neet","A microscope, tissue slide, soil sample, biology textbook, exercise band and pulse oximeter on a college lab bench","/images/blog/career-options/pcb-career-options-without-neet/pcb-career-options-without-neet-social.jpg"]],
   ["/blog/college-degrees/courses-for-pcb-bipc-biology-students-after-12th-without-neet/",["biology-paths","A biology workbench holds a microscope and botanical specimens"]],
   ["/blog/college-degrees/cuet-eamcet-courses-for-pcb-bipc-biology-students/",["biology-paths","A microscope and pressed leaf sit among biology study materials"]],
   ["/blog/career-options/medical-laboratory-science-career-options/",["biomedical","A microscope and specimen slides sit beside an anatomical heart model"]],
@@ -201,6 +201,7 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ["/blog/career-options/pcb-career-options-without-neet/", "Missing NEET does not end a biology career; it changes which work, qualification, and route deserve a closer look."],
   ["/blog/career-guidance/career-options-after-failing-12th-india/", "Compare retakes, bridge courses, skills training and work experience before choosing your next step."],
   ["/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/", "Compare each option by daily work, entry requirements, cost and the skills you can already show."],
   ["/blog/career-options/career-options-after-12th-for-girls-in-india/", "Compare options by subject fit, affordability, safety, progression and the work involved."],
