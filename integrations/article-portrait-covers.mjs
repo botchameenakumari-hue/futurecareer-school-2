@@ -194,7 +194,11 @@ const covers = new Map([
     'A student studies a historical photograph in a university archive.',
     '/images/blog/generated-r11/1504984584/career-options-after-12th-humanities-social.jpg'
   ]],
-  ['/blog/career-options/career-options-after-12th-pcb/', ['/images/blog/covers/career-options-after-12th-pcb-cover.webp', 'Microscope, leaf specimen, anatomy model and lab glassware on a study desk.']],
+  ['/blog/career-options/career-options-after-12th-pcb/', [
+    '/images/blog/covers/career-options-after-12th-pcb-documentary-cover.svg',
+    'Microscope, leaf specimen, anatomy model and lab glassware in a teaching lab.',
+    '/images/blog/generated-r11/1826171814/career-options-after-12th-pcb-social.jpg'
+  ]],
   ['/blog/career-options/career-options-after-12th-science-except-engineering-and-medical/', ['/images/blog/covers/career-options-after-12th-science-except-engineering-and-medical-cover.webp', 'A student examines a prism beside chemistry glassware and soil samples.']],
   ['/blog/career-options/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india/', ['/images/blog/covers/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india-cover.webp', 'A postgraduate student reviews notes, field samples and project work at a desk.']],
   ['/blog/career-options/career-options-after-dropping-out-of-college-india/', ['/images/blog/covers/career-options-after-dropping-out-of-college-india-cover.webp', 'A student weighs next steps beside college papers, a notebook and hand tools.']],
