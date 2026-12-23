@@ -31,7 +31,7 @@ const covers = new Map([
   ["/blog/government-jobs/banking-sector-career-india/",["banking-sector","A customer speaks to a bank employee across a glass-fronted counter"]],
   ["/blog/government-jobs/government-job-vs-startup-job-stability-india/",["government-startup","A civic building and a small startup studio face the same busy street"]],
   ["/blog/study-abroad/education-loan-for-study-abroad-india/",["education-loan","A student and bank adviser review a tuition estimate and admission letter"]],
-  ["/blog/college-degrees/best-mba-specializations-india/",["mba-specializations","Business students work through case materials around a seminar table"]],
+  ['/blog/college-degrees/best-mba-specializations-india/', ['/images/blog/college-degrees/mba-specializations-india/best-mba-specializations-india-cover.jpg', 'Calculator, ledger, product swatches, delivery crate and blank planning board', '/images/blog/college-degrees/mba-specializations-india/best-mba-specializations-india-social.jpg']],
   ["/blog/college-degrees/certificate-courses-for-law-students/",["law-courses","A law student studies a casebook in a university moot court"]],
   ["/blog/career-guidance/what-is-career-counselling/",["counselling","A student and counsellor compare a small project with notes at a desk"]],
   ["/blog/career-guidance/what-to-do-after-12th-confused/",["after-school","A student arranges course notebooks and a small model on a desk"]],
@@ -121,8 +121,8 @@ const covers = new Map([
   ["/blog/career-options/career-options-after-12th-commerce-without-maths/",["commerce-paths","A student works through a ledger and receipts at a shop desk"]],
   ["/blog/career-options/career-options-in-commerce/",["bcom-alternatives","An administration file, analytics sheet and invoice lie on a commerce desk"]],
   ["/blog/college-degrees/courses-for-commerce-students-after-12th/",["bcom-alternatives","A commerce planning desk holds an invoice and an analytics worksheet"]],
-  ["/blog/career-options/mba-career-options/",["mba-specializations","Business students discuss case materials around a seminar table"]],
-  ["/blog/career-options/mba-after-bcom-worth-it-in-india/",["mba-specializations","A business seminar group reviews case notes together"]],
+  ['/blog/career-options/mba-career-options/', ['/images/blog/career-options/mba-career-options/mba-career-options-cover.jpg', 'Product sample, parcel, calculator and planning materials on a business workbench', '/images/blog/career-options/mba-career-options/mba-career-options-social.jpg']],
+  ['/blog/career-options/mba-after-bcom-worth-it-in-india/', ['/images/blog/career-options/mba-after-bcom-worth-it-in-india/mba-after-bcom-worth-it-in-india-cover.jpg', 'Calculator, ledger, course book, fee envelope and stacked coins', '/images/blog/career-options/mba-after-bcom-worth-it-in-india/mba-after-bcom-worth-it-in-india-social.jpg']],
   ["/blog/college-degrees/job-oriented-courses-for-ece-students/",["electrical-engineering","Hands test a circuit board with a multimeter and schematic nearby"]],
   ["/blog/college-degrees/courses-for-pcm-mpc-science-students-after-12th/",["science-paths","A learner explores a prism experiment beside a science notebook"]],
   ["/blog/career-options/career-chart-after-12th/",["chart-after-12","A geometry notebook and college prospectus lie on a student’s desk"]],
@@ -160,7 +160,7 @@ const covers = new Map([
   ["/blog/study-abroad/return-to-india-after-ms-abroad/",["nri-return","A graduate reviews career notes beside a laptop at a home desk"]],
   ["/blog/stream-selection/career-options-after-10th/",["after-class-10","A student draws a geometric construction beside a pressed leaf"]],
   ["/blog/college-degrees/certificate-courses-for-bcom-students/",["bcom-alternatives","A commerce learner compares an invoice, an analytics sheet and a file"]],
-  ["/blog/college-degrees/online-courses-for-mba-students/",["mba-specializations","Business students review case materials around a seminar table"]],
+  ['/blog/college-degrees/online-courses-for-mba-students/', ['/images/blog/college-degrees/online-courses-for-mba-students/online-courses-for-mba-students-cover.jpg', 'Learner with an earbud building a miniature delivery model beside a laptop', '/images/blog/college-degrees/online-courses-for-mba-students/online-courses-for-mba-students-social.jpg']],
   ["/blog/college-degrees/mba-without-work-experience-india/",["mba-without-work-experience-india","Illustrative delivery-hub project model beside a work notebook on a business-school table","/images/blog/college-degrees/mba-without-work-experience-india/mba-without-work-experience-india-fresher-route-social.jpg"]],
   ['/blog/career-options/is-service-company-job-worth-it-for-freshers/', ['/images/blog/career-options/is-service-company-job-worth-it-for-freshers/is-service-company-job-worth-it-for-freshers-cover.jpg', 'Blank access card, practice circuit and client handoff folder on a workbench', '/images/blog/career-options/is-service-company-job-worth-it-for-freshers/is-service-company-job-worth-it-for-freshers-social.jpg']],
   ["/blog/career-options/good-careers/",["good-careers","A work sample and a pay slip lie beside a notebook on a desk"]],
@@ -201,6 +201,11 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/college-degrees/best-mba-specializations-india/', "Compare MBA specializations by your starting point, daily work and likely return."],
+  ['/blog/career-options/mba-career-options/', "An MBA becomes a useful career decision when the first role, institute access, proof, cost and runway are compared together."],
+  ['/blog/career-options/mba-after-bcom-worth-it-in-india/', "A candid look at the fee, placement and payback questions behind an MBA decision."],
+  ['/blog/college-degrees/online-courses-for-mba-students/', "An MBA gives breadth; the right online course adds a specific, applied skill you can show in an interview."],
+
   ['/blog/career-options/how-to-become-a-data-scientist-india/', "A statistics-first data scientist path moves from better questions to clearer business decisions."],
   ['/blog/career-options/is-data-science-a-good-career-in-india/', "A data-science career decision becomes clearer when the work, runway and proof are visible-not just the job title."],
   ['/blog/career-options/is-data-analyst-a-good-career-in-india/', "A data-analyst career decision becomes clearer when the entry work, proof and next lane are visible-not just the course certificate."],
