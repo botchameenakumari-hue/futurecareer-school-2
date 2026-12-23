@@ -202,7 +202,7 @@ const covers = new Map([
 
 const coverCaptions = new Map([
   ['/blog/career-options/biomedical-science-career-options/', "Biomedical science links the study of cells and disease to diagnostic, clinical, research and biotech work."],
-  ['/blog/career-options/is-biomedical-science-a-good-career/', "Biomedical science is worth considering when the student chooses the work track—not just the degree label."],
+  ['/blog/career-options/is-biomedical-science-a-good-career/', "Biomedical science is worth considering when the student chooses the work track, not just the degree label."],
   ['/blog/career-options/medical-laboratory-science-career-options/', "Medical laboratory science is a diagnostic-sample career path with its own qualifications, quality gates and long-term ceiling."],
   ['/blog/medical-careers/career-options-in-medical-field-other-than-doctor-india/', "Healthcare careers extend across care, medicines, diagnostics, research and technology."],
 
