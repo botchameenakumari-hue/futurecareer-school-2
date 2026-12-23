@@ -88,7 +88,7 @@ const covers = new Map([
   ["/blog/career-options/is-chemical-engineering-a-good-career-in-india/",["chemical-engineering","A technician checks a gauge among pilot-plant vessels and pipes"]],
   ['/blog/career-options/is-electrical-engineering-a-good-career-in-india/', ['/images/blog/career-options/is-electrical-engineering-a-good-career-in-india/is-electrical-engineering-a-good-career-in-india-cover.jpg', 'A test motor, low-voltage control cabinet and multimeter on an electrical lab bench.', '/images/blog/career-options/is-electrical-engineering-a-good-career-in-india/is-electrical-engineering-a-good-career-in-india-social.jpg']],
   ["/blog/career-options/is-mechanical-engineering-a-good-career-in-india/",["mechanical-engineering","A cutaway gear assembly and caliper lie on an engineering drawing"]],
-  ["/blog/career-options/is-data-engineer-a-good-career/",["data-engineering","A technician checks server racks with a laptop in a data centre"]],
+  ["/blog/career-options/is-data-engineer-a-good-career/", ["/images/blog/career-options/is-data-engineer-a-good-career/is-data-engineer-a-good-career-hero-v2.jpg", "Scattered data pieces pass through gated channels into a connected model city.", "/images/blog/career-options/is-data-engineer-a-good-career/is-data-engineer-a-good-career-social.jpg"]],
   ["/blog/career-options/is-devops-a-good-career/",["devops","Hands review deployment changes beside a system diagram and network device"]],
   ["/blog/career-options/is-radiology-a-good-career/",["radiology","A radiologist reviews a diagnostic scan on a clinical monitor"]],
   ["/blog/career-options/is-pharmacy-a-good-career-in-india/",["pharmacy","A pharmacist checks a medicine package against a prescription"]],
@@ -304,6 +304,7 @@ const coverCaptions = new Map([
   ['/blog/job-search/how-to-get-a-job-without-experience-india/', 'Show skills through projects, internships and specific evidence in your application.'],
   ['/blog/resume/resume-tips-for-freshers-india/', 'A fresher resume works best when projects show the problem, your contribution and the result.'],
   ['/blog/resume/good-career-objective-for-resume/', 'Name the target role, a relevant skill and the value you can bring in one clear objective.'],
+  ["/blog/career-options/is-data-engineer-a-good-career/", "Test the work by building one deployed pipeline and explaining the design choices."],
 ]);
 
 export function applyArticlePortrait(html, route) {
