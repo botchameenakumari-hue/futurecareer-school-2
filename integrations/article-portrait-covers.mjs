@@ -17,7 +17,7 @@ const covers = new Map([
   ['/blog/career-options/biomedical-science-career-options/', ['/images/blog/career-options/biomedical-science-career-options/biomedical-science-career-options-cover.jpg', 'Microscope, tissue slides and cell model on a biomedical laboratory bench', '/images/blog/career-options/biomedical-science-career-options/biomedical-science-career-options-social.jpg']],
   ["/blog/career-options/career-after-12th-maths-without-engineering/",["mathematics","Interlocking geometric solids and curved construction lines in blue and lilac"]],
   ["/blog/career-options/career-in-finance-vs-accounting-india/",["finance-accounting","A ledger and calculator sit beside market charts on two adjoining desks"]],
-  ["/blog/career-options/how-to-become-a-data-scientist-india/",["data-science-work","A data scientist studies a scatterplot on a laptop beside a notebook of charts"]],
+  ['/blog/career-options/how-to-become-a-data-scientist-india/', ['/images/blog/career-options/how-to-become-a-data-scientist-india/how-to-become-a-data-scientist-india-cover.jpg', 'Weather sensor, soil sample and measuring tools beside a model city', '/images/blog/career-options/how-to-become-a-data-scientist-india/how-to-become-a-data-scientist-india-cover.webp']],
   ["/blog/career-options/how-to-become-a-teacher-trainer-india/",["teacher-training","A teacher leads a classroom demonstration with a wooden model"]],
   ["/blog/career-options/how-to-become-an-animator-india/",["animation-work","A lightbox illuminates a sequence of motion sketches beside an articulated figure"]],
   ["/blog/career-options/is-law-a-good-career-in-india/",["law-library","A legal researcher carries a casebook through an arched library lined with books"]],
@@ -51,9 +51,9 @@ const covers = new Map([
   ['/blog/career-options/is-biomedical-science-a-good-career/', ['/images/blog/career-options/is-biomedical-science-a-good-career/is-biomedical-science-a-good-career-cover.jpg', 'Pathology slide and culture dish beside a microscope and research notebook', '/images/blog/career-options/is-biomedical-science-a-good-career/is-biomedical-science-a-good-career-social.jpg']],
   ['/blog/career-options/is-biotechnology-a-good-career/', ['/images/blog/career-options/is-biotechnology-a-good-career/is-biotechnology-a-good-career-cover.jpg', 'Microscope and culture dishes beside a pilot fermentation vessel', '/images/blog/career-options/is-biotechnology-a-good-career/is-biotechnology-a-good-career-social.jpg']],
   ['/blog/career-options/plant-and-agricultural-biotechnology-careers/', ['/images/blog/career-options/plant-and-agricultural-biotechnology-careers/plant-and-agricultural-biotechnology-careers-cover.jpg', 'Plantlets grow in a culture jar beside seedling trays and a greenhouse crop', '/images/blog/career-options/plant-and-agricultural-biotechnology-careers/plant-and-agricultural-biotechnology-careers-social.jpg']],
-  ["/blog/career-options/is-data-science-a-good-career-in-india/",["data-science-work","A learner studies a plotted dataset on a laptop beside an open notebook of charts."]],
-  ["/blog/career-options/is-data-analyst-a-good-career-in-india/",["data-science-work","A learner compares a laptop scatterplot with notes and charts in a notebook"]],
-  ["/blog/career-options/is-data-analytics-a-good-career-in-india/",["data-science-work","A scatterplot on a laptop sits beside handwritten analysis notes"]],
+  ['/blog/career-options/is-data-science-a-good-career-in-india/', ['/images/blog/career-options/data-science-career/is-data-science-a-good-career-in-india-cover.jpg', 'A modular project and field-sensor kit beside a stack of blank course booklets', '/images/blog/career-options/data-science-career/is-data-science-a-good-career-in-india-hero.webp']],
+  ['/blog/career-options/is-data-analyst-a-good-career-in-india/', ['/images/blog/career-options/data-analyst-career/is-data-analyst-a-good-career-in-india-cover.jpg', 'A blank ledger and calculator beside a magnifying lens and course booklets', '/images/blog/career-options/data-analyst-career/is-data-analyst-a-good-career-in-india-hero.webp']],
+  ['/blog/career-options/is-data-analytics-a-good-career-in-india/', ['/images/blog/career-options/is-data-analytics-a-good-career-in-india/is-data-analytics-a-good-career-in-india-cover.jpg', 'Parcel, calculator and unlabeled route model on a stockroom workbench', '/images/blog/career-options/is-data-analytics-a-good-career-in-india/is-data-analytics-a-good-career-in-india-social.jpg']],
   ["/blog/career-options/is-hr-a-good-career-in-india/",["hr-career","An HR professional listens to an applicant across a table with an interview notebook"]],
   ["/blog/career-options/is-product-management-a-good-career/",["product-management","A product planning desk holds interface sketches and customer interview notes"]],
   ["/blog/career-options/how-to-get-product-manager-job-after-engineering/",["product-management","Hands arrange paper interface sketches beside a small product prototype"]],
@@ -201,6 +201,11 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-options/how-to-become-a-data-scientist-india/', "A statistics-first data scientist path moves from better questions to clearer business decisions."],
+  ['/blog/career-options/is-data-science-a-good-career-in-india/', "A data-science career decision becomes clearer when the work, runway and proof are visible-not just the job title."],
+  ['/blog/career-options/is-data-analyst-a-good-career-in-india/', "A data-analyst career decision becomes clearer when the entry work, proof and next lane are visible-not just the course certificate."],
+  ['/blog/career-options/is-data-analytics-a-good-career-in-india/', "Data analytics becomes a career decision only when the learner chooses a lane and builds proof for the work."],
+
   ['/blog/career-options/biomedical-science-career-options/', "Biomedical science links the study of cells and disease to diagnostic, clinical, research and biotech work."],
   ['/blog/career-options/is-biomedical-science-a-good-career/', "Biomedical science is worth considering when the student chooses the work track, not just the degree label."],
   ['/blog/career-options/medical-laboratory-science-career-options/', "Medical laboratory science is a diagnostic-sample career path with its own qualifications, quality gates and long-term ceiling."],
