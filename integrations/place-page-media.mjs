@@ -44,6 +44,7 @@ const SUPPRESSED_ROUTE_VISUAL_SETS = new Set([
   '/services/assessments/burnout-self-assessment/',
   '/services/assessments/business-skills-quiz-for-college-students/',
   '/services/assessments/career-readiness-self-assessment/',
+  '/services/assessments/best-test-to-figure-out-career-path/',
 ]);
 
 const GENERIC_SERVICE_VISUAL_HEADINGS = new Set([
