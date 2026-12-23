@@ -104,7 +104,7 @@ const covers = new Map([
   ["/blog/career-options/is-optometry-a-good-career/",["optometry","An optometrist adjusts a phoropter during an eye examination"]],
   ["/blog/career-options/is-physiotherapy-a-good-career-in-india/",["physiotherapy","A physiotherapist guides a shoulder exercise in a rehabilitation studio"]],
   ["/blog/career-options/is-veterinary-a-good-career/",["veterinary","A veterinarian examines a dog on a clinic table"]],
-  ['/blog/career-options/is-video-editing-a-good-career/', ['/images/blog/career-options/is-video-editing-a-good-career/video-editing-career-editorial-cover-1080x1620.jpg', 'A monitor timeline, headphones and shot sketches on an editor's desk', '/images/blog/individual-portraits/video-editing-social.jpg']],
+  ['/blog/career-options/is-video-editing-a-good-career/', ['/images/blog/career-options/is-video-editing-a-good-career/video-editing-career-editorial-cover-1080x1620.jpg', 'A monitor timeline, headphones and shot sketches on an editing desk', '/images/blog/individual-portraits/video-editing-social.jpg']],
   ["/blog/career-options/library-and-information-science-career-options/",["library-science","A librarian sorts books beside archive shelves and an open catalogue"]],
   ["/blog/career-options/is-event-management-a-good-career-in-india/",["event-management","An event coordinator checks a seating plan in a hall before guests arrive"]],
   ["/blog/career-options/is-salesforce-a-good-career/",["salesforce","A hand checks CRM configuration notes beside a laptop"]],
