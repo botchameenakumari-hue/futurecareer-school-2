@@ -67,6 +67,8 @@ const id = pathname === '/services/' || pathname === '/services'
     : BOFU_PAGE_IMAGES[slug];
 const coverGroup = ASSESSMENT_COVER_GROUPS[assessmentSlug];
 const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
+// The interactive Big Five trait display is more accurate than the generic route-choice hero.
+const suppressAssessmentHero = assessmentSlug === 'big-5-personality-test-careers';
 const jpegAssessmentCover = ['writing', 'social', 'life', 'burnout'].includes(coverGroup ?? '');
 const fullResolutionPortraitIds = new Set([
   'hero-engineering-momentum',
@@ -92,7 +94,7 @@ const jpegPortraitIds = new Set([
   'hero-stream-physical-science',
 ]);
 const jpegPortrait = !!id && jpegPortraitIds.has(id);
-const exists = cover
+const exists = !suppressAssessmentHero && (cover
   ? true
   : id === 'hero-engineering-project'
     ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'hero-engineering-project.jpg'))
@@ -100,7 +102,7 @@ const exists = cover
       ? fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', `${id}.jpg`))
       : id
         ? (fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', `${id}.webp`)) || fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bofu', 'portraits', `${id}.webp`)))
-        : false;
+        : false);
 const alt = id ? (BOFU_IMAGE_ALT[id] ?? '') : '';
 const portraitCover = !!id && BOFU_PORTRAIT_IDS.has(id);
 const geographicCover = !!id && /^(city|region)-/.test(id);
