@@ -72,7 +72,7 @@ const GENERIC_SERVICE_SUMMARY_ITEMS = new Set([
 ]);
 const hasGenericServiceSummaryItems = (meta) => {
   if (meta?.type !== 'summary' || !Array.isArray(meta.content?.items)) return false;
-  const items = meta.content.items.map((item) => String(typeof item === 'string' ? item : item?.text || '').replace(/\\s+/g, ' ').trim().toLocaleLowerCase());
+  const items = meta.content.items.map((item) => String(typeof item === 'string' ? item : item?.text || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase());
   return items.length === GENERIC_SERVICE_SUMMARY_ITEMS.size && items.every((item) => GENERIC_SERVICE_SUMMARY_ITEMS.has(item));
 };
 
