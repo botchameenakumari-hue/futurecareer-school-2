@@ -135,6 +135,7 @@ const covers = new Map([
   ["/blog/career-options/research-scientist-career-options/",["research-scientist","A scientist studies experimental plots beside samples and an optical instrument"]],
   ["/blog/career-options/science-museum-and-science-centre-careers-india/",["science-museum","A museum educator demonstrates a mechanical exhibit to students"]],
   ["/blog/career-options/project-manager-career-india-pmp-certification-worth-it/",["/images/blog/career-options/project-manager-career-india-pmp-certification-worth-it/project-manager-career-india-pmp-certification-worth-it-hero.jpg","A project plan and hourglass sit beside a study book and application folder.","/images/blog/career-options/project-manager-career-india-pmp-certification-worth-it/project-manager-career-india-pmp-certification-worth-it-social.jpg"]],
+  ["/blog/career-options/is-project-management-a-good-career-in-india/",["project-management","A project lead sorts task cards on a schedule while colleagues review the plan.","/images/blog/individual-portraits/project-management-social.jpg"]],
   ["/blog/career-options/social-science-career-options/",["social-science","A researcher interviews a participant beside a field notebook and survey papers"]],
   ["/blog/government-jobs/government-jobs-after-engineering-india/",["government-engineer","A civil engineer reviews bridge plans in a public works site office"]],
   ["/blog/study-abroad/gre-vs-gmat-which-to-take-india/",["gre-gmat","Two practice workbooks lie beside a timer and pencil"]],
