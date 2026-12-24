@@ -67,8 +67,16 @@ const id = pathname === '/services/' || pathname === '/services'
     : BOFU_PAGE_IMAGES[slug];
 const coverGroup = ASSESSMENT_COVER_GROUPS[assessmentSlug];
 const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
-// The interactive Big Five trait display is more accurate than the generic route-choice hero.
-const suppressAssessmentHero = assessmentSlug === 'big-5-personality-test-careers';
+// These tools explain personality or learning dimensions; the generic route-choice hero implies a career-match test.
+const suppressAssessmentHero = new Set([
+  'big-5-personality-test-careers',
+  'disc-personality-test-careers',
+  'emotional-intelligence-test-careers',
+  'enneagram-personality-test-careers',
+  'myers-briggs-career-test',
+  'personality-test-for-career',
+  'vark-learning-style-test',
+]).has(assessmentSlug);
 const jpegAssessmentCover = ['writing', 'social', 'life', 'burnout'].includes(coverGroup ?? '');
 const fullResolutionPortraitIds = new Set([
   'hero-engineering-momentum',
