@@ -64,6 +64,18 @@ const GENERIC_SERVICE_VISUAL_HEADINGS = new Set([
   'help full student clarity needs stronger guidance',
 ]);
 
+// This repeated three-step card is generic scaffolding, not page-specific guidance.
+const GENERIC_SERVICE_SUMMARY_ITEMS = new Set([
+  '01 clarity know the real choice',
+  '02 skill plan build what travels',
+  '04 review improve the next move',
+]);
+const hasGenericServiceSummaryItems = (meta) => {
+  if (meta?.type !== 'summary' || !Array.isArray(meta.content?.items)) return false;
+  const items = meta.content.items.map((item) => String(typeof item === 'string' ? item : item?.text || '').replace(/\\s+/g, ' ').trim().toLocaleLowerCase());
+  return items.length === GENERIC_SERVICE_SUMMARY_ITEMS.size && items.every((item) => GENERIC_SERVICE_SUMMARY_ITEMS.has(item));
+};
+
 const attr = (node, name) => (node.attrs || []).find((a) => a.name === name)?.value;
 const classes = (node) => (attr(node, 'class') || '').split(/\s+/).filter(Boolean);
 const elementChildren = (node) => (node.childNodes || []).filter((child) => child.tagName);
@@ -1611,7 +1623,7 @@ function replaceRouteVisuals(html, publicDir, route) {
       const meta = generatedVisualMeta(publicDir, src);
       const heading = plainText(meta?.heading || meta?.title || '')
         .toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-      return !GENERIC_SERVICE_VISUAL_HEADINGS.has(heading) && !hasGenericServiceVisualCopy(meta);
+      return !GENERIC_SERVICE_VISUAL_HEADINGS.has(heading) && !hasGenericServiceVisualCopy(meta) && !hasGenericServiceSummaryItems(meta);
     })
     : generated;
   return placeGeneratedVisuals(html, publicDir, routeVisuals, pageTitle, 'resource-visual', {
