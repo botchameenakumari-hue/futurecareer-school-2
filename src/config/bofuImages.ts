@@ -2,6 +2,7 @@
 // Files live under public/images/bofu/. See docs/BOFU_IMAGE_PLAN.md for current visual direction and historical inventory notes.
 // For a new page, add an image mapping only when an existing visual fits its content. Pages whose file does not exist yet render no image.
 export const BOFU_IMAGE_ALT: Record<string, string> = {
+  "hero-group-career-session": "A teacher guides three students reviewing a model and project drawings at a table.",
   "service-counselling": "An adviser and a learner discuss a project sample at a desk",
   "service-helpline": "A phone chat and study-route sign illustrate asking for career guidance.",
   "service-guidance": "A learner and mentor review project samples on a studio pinboard",
@@ -54,6 +55,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
 // Keep hero metadata to useful, concise alt text. Add a visible caption only when it explains image content readers need.
 
 export const BOFU_PAGE_IMAGES: Record<string, string> = {
+  "group-career-counselling-session": "hero-group-career-session",
   "career-counselling-after-10th": "hero-school-students-parents",
   "career-counselling-benefits": "hero-school-students-parents",
   "career-counselling-benefits-for-students": "hero-school-students-parents",
@@ -228,6 +230,7 @@ export const BOFU_PAGE_IMAGES: Record<string, string> = {
 
 // Portrait artwork uses the same reviewed group assignments as the service pages.
 export const BOFU_PORTRAIT_IDS = new Set([
+  "hero-group-career-session",
   "service-counselling",
   "service-helpline",
   "service-guidance",
