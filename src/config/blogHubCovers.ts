@@ -3,6 +3,10 @@ export const blogHubCovers: Record<string, { key: string; alt: string }> = {
     "key": "good-careers",
     "alt": "A work sample and a pay slip lie beside a notebook on a desk"
   },
+  "assessments": {
+    "key": "assessments-hub",
+    "alt": "Interest patterns, a bridge model and a reflection notebook show three clues for a career choice"
+  },
   "ai-future": {
     "key": "generative-ai",
     "alt": "A researcher sorts image studies beside a laptop and an experiment notebook"
