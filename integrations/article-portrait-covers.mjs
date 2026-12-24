@@ -188,6 +188,7 @@ const covers = new Map([
   ["/blog/linkedin-networking/linkedin-profile-tips-for-freshers-india/",["linkedin-profile","A graduate reviews a profile layout beside project notes"]],
   ["/blog/skills/high-income-skills-without-a-degree-india/",["skills-without-degree","A learner builds a prototype beside a portfolio notebook and laptop"]],
   ['/blog/career-guidance/career-options-after-failing-12th-india/', ['/images/blog/covers/career-options-after-failing-12th-india-editorial-cover-v2.svg', 'A small electronics project rests beside a notebook and blank course book.', '/images/blog/covers/career-options-after-12th-editorial-social-v1.jpg']],
+  ['/blog/career-options/social-work-degree-and-msw-careers-india/', ['/images/blog/covers/social-work-degree-and-msw-careers-india-cover.webp', 'A neighborhood field notebook sits beside an outreach bag and blank case papers.', '/images/blog/covers/social-work-degree-and-msw-careers-india-cover-social.jpg']],
   ['/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/', ['/images/blog/covers/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india-cover.webp', 'A graduate compares work samples and route notes beside a notebook.']],
   ['/blog/career-options/career-options-after-12th-for-girls-in-india/', ['/images/blog/covers/career-options-after-12th-for-girls-in-india-cover.webp', 'A young woman studies beside a microscope, calculator, sketchbook and model building.']],
   ['/blog/career-options/career-options-after-12th-humanities/', [
@@ -220,6 +221,7 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-options/social-work-degree-and-msw-careers-india/', 'Field practice connects community visits with careful records and clear boundaries.'],
   ['/blog/career-options/actuarial-science-careers/', 'Actuaries test uncertainty so insurers and households can decide how to prepare before a loss.'],
   ['/blog/career-options/is-forensic-science-a-good-career/', 'A lab finding matters only when its collection, handling and reasoning can stand up to scrutiny.'],
   ["/blog/career-options/career-options-after-12th-pcm/", "Your rank can narrow the first options; projects and skills still shape where you can go next."],
