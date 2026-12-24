@@ -38,6 +38,7 @@ const SUPPRESSED_ROUTE_VISUAL_SETS = new Set([
   '/services/career-counselling-and-career-guidance/best-career-counselling-online/',
   '/services/career-counselling-and-career-guidance/career-counselling-for-class-10-students/',
   '/services/career-counselling-and-career-guidance/group-career-counselling-session/',
+  '/services/career-counselling-and-career-guidance/locations/',
   '/services/career-counselling-and-career-guidance/career-guidance-after-12th-online/',
   '/services/career-counselling-and-career-guidance/career-guidance-online/',
   '/services/assessments/big-5-personality-test-careers/',
@@ -731,6 +732,7 @@ function visualDescriptor(src, publicDir, pageTitle) {
     caption: meta?.caption || meta?.alt || generatedVisualLabel(type, pageTitle),
     heading: meta?.heading || '',
     content: meta?.content || null,
+    coverArtReviewed: meta?.coverArtReviewed === true,
     placement: meta?.placement || null,
     sourceSections: Array.isArray(meta?.sourceSections) ? meta.sourceSections : meta?.sourceSectionId ? [meta.sourceSectionId] : [],
     width: imageSize(publicDir, src)?.w || 1000,
@@ -1417,7 +1419,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   });
   const hasExistingCover = hasEditorialCover || preserveBofuHero;
   const hero = hasExistingCover ? null : (visuals.find((visual) => visual.type === 'hero') || (className === 'resource-visual' ? null : visuals[0]));
-  if (coverContext && hero && !hasExistingCover && /\/generated-r11\//.test(hero.src)) {
+  if (coverContext && hero && !hasExistingCover && !hero.coverArtReviewed && /\/generated-r11\//.test(hero.src)) {
     const cover = editorialBlogCover(coverContext.category, coverContext.slug);
     if (cover) Object.assign(hero, cover, { artOnly: true, mobile: null, title: '', caption: '', label: cover.alt });
   }
