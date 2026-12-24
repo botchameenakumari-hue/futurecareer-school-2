@@ -3,6 +3,14 @@ import { parse } from 'parse5';
 // These articles previously used wide cover artwork. The original files remain
 // available in the repository while the portrait covers lead the articles.
 const covers = new Map([
+  ['/blog/career-options/best-career-options-after-12th-with-high-salary/', ['best-career-options-after-12th-with-high-salary', 'A balance weighs books, tools and laboratory glassware across several career paths.']],
+  ['/blog/career-options/career-options-in-arts/', ['career-options-in-arts', 'A theatre, library, design desk and sketchbook represent arts study and creative work.']],
+  ['/blog/career-options/career-options-in-commerce-without-maths/', ['career-options-in-commerce-without-maths', 'A neighborhood shop with stocked shelves, a ledger, parcels and calculator.']],
+  ['/blog/career-change/career-switch-from-it-to-management-india/', ['career-switch-from-it-to-management-india', 'Circuit components and drafting tools sit beneath a bridge between two worktables.']],
+  ['/blog/career-options/careers-for-people-who-want-to-help-others-india/', ['careers-for-people-who-want-to-help-others-india', 'A community courtyard connects a clinic, library, workshop and food stall.']],
+  ['/blog/career-options/cybersecurity-roadmap-india/', ['cybersecurity-roadmap-india', 'Server racks, network switches, a security notebook and circuit board.']],
+  ['/blog/career-options/dairy-science-career-options/', ['dairy-science-career-options', 'Processing vats, sample jars and laboratory tools in a dairy quality lab.']],
+  ['/blog/career-options/devops-roadmap-india/', ['devops-roadmap-india', 'Rack servers, monitoring gauges and a release conveyor illustrate DevOps work.']],
   ['/blog/ai-future/machine-learning-vs-data-science-career-path-india/', ['ml-data-science', 'A notebook of plotted data sits beside a small model made from interlocking blocks']],
   ['/blog/career-guidance/what-career-should-i-choose/', ['/images/blog/career-guidance/what-career-should-i-choose/what-career-should-i-choose-cover-v2.jpg', 'A learner and adviser test a small wooden prototype together.', '/images/blog/career-guidance/career-choice-decision-ladder/what-career-should-i-choose-decision-ladder-social.jpg']],
   ['/blog/career-options/actuarial-science-careers/', ['actuarial', 'A risk curve beside professional books, a closed umbrella and a brass key', '/images/blog/career-options/actuarial-science-careers/actuarial-science-careers-social.jpg']],
