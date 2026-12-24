@@ -200,19 +200,19 @@ const covers = new Map([
   ["/blog/government-jobs/what-to-do-after-failed-upsc-attempts-india/",["upsc-next","A candidate sorts study books beside a job-research notebook"]],
   ["/blog/linkedin-networking/linkedin-profile-tips-for-freshers-india/",["linkedin-profile","A graduate reviews a profile layout beside project notes"]],
   ["/blog/skills/high-income-skills-without-a-degree-india/",["skills-without-degree","A learner builds a prototype beside a portfolio notebook and laptop"]],
-  ['/blog/career-guidance/career-options-after-failing-12th-india/', ['/images/blog/covers/career-options-after-failing-12th-india-editorial-cover-v2.svg', 'A small electronics project rests beside a notebook and blank course book.', '/images/blog/covers/career-options-after-12th-editorial-social-v1.jpg']],
+  ['/blog/career-guidance/career-options-after-failing-12th-india/', ['/images/blog/covers/career-options-after-failing-12th-india-cover.webp', 'A learner works beside an exam form, study notes, workshop tools and a blank course book.', '/images/blog/covers/career-options-after-failing-12th-india-cover-social.jpg']],
   ['/blog/career-options/social-work-degree-and-msw-careers-india/', ['/images/blog/covers/social-work-degree-and-msw-careers-india-cover.webp', 'A neighborhood field notebook sits beside an outreach bag and blank case papers.', '/images/blog/covers/social-work-degree-and-msw-careers-india-cover-social.jpg']],
   ['/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/', ['/images/blog/covers/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india-cover.webp', 'A graduate compares work samples and route notes beside a notebook.']],
   ['/blog/career-options/career-options-after-12th-for-girls-in-india/', ['/images/blog/covers/career-options-after-12th-for-girls-in-india-cover.webp', 'A young woman studies beside a microscope, calculator, sketchbook and model building.']],
   ['/blog/career-options/career-options-after-12th-humanities/', [
-    '/images/blog/covers/career-options-after-12th-humanities-documentary-cover.svg',
-    'A student studies a historical photograph in a university archive.',
-    '/images/blog/generated-r11/1504984584/career-options-after-12th-humanities-social.jpg'
+    '/images/blog/covers/career-options-after-12th-humanities-cover.webp',
+    'A student studies historical sketches and artefacts beside books and drawing materials.',
+    '/images/blog/covers/career-options-after-12th-humanities-cover-social.jpg'
   ]],
   ['/blog/career-options/career-options-after-12th-pcb/', [
-    '/images/blog/covers/career-options-after-12th-pcb-documentary-cover.svg',
-    'Microscope, leaf specimen, anatomy model and lab glassware in a teaching lab.',
-    '/images/blog/generated-r11/1826171814/career-options-after-12th-pcb-social.jpg'
+    '/images/blog/covers/career-options-after-12th-pcb-cover.webp',
+    'A microscope, anatomy model and plant samples sit together on a science student’s worktable.',
+    '/images/blog/covers/career-options-after-12th-pcb-cover-social.jpg'
   ]],
   ['/blog/career-options/career-options-after-12th-science-except-engineering-and-medical/', ['/images/blog/covers/career-options-after-12th-science-except-engineering-and-medical-cover.webp', 'A student examines a prism beside chemistry glassware and soil samples.']],
   ['/blog/career-options/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india/', ['/images/blog/covers/career-options-after-a-postgraduate-degree-ma-msc-mcom-msw-how-to-use-it-india-cover.webp', 'A postgraduate student reviews notes, field samples and project work at a desk.']],
