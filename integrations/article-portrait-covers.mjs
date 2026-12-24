@@ -4,6 +4,7 @@ import { parse } from 'parse5';
 // available in the repository while the portrait covers lead the articles.
 const covers = new Map([
   ['/blog/job-search/how-to-use-your-college-placement-and-career-cell-india/', ['how-to-use-your-college-placement-and-career-cell-india', 'A campus placement office with a student project portfolio open on the desk.']],
+  ['/blog/career-guidance/career-plan-for-college-students-first-year-to-final-year-india/', ['career-plan-for-college-students-first-year-to-final-year-india', 'A college student crosses a leafy campus courtyard carrying a portfolio and a route map.']],
   ['/blog/career-options/best-career-options-after-12th-with-high-salary/', ['best-career-options-after-12th-with-high-salary', 'A balance weighs books, tools and laboratory glassware across several career paths.']],
   ['/blog/career-options/career-options-in-arts/', ['career-options-in-arts', 'A theatre, library, design desk and sketchbook represent arts study and creative work.']],
   ['/blog/career-options/career-options-in-commerce-without-maths/', ['career-options-in-commerce-without-maths', 'A neighborhood shop with stocked shelves, a ledger, parcels and calculator.']],
