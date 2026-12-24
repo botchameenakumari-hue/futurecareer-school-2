@@ -3,7 +3,6 @@ import { parse } from 'parse5';
 // These articles previously used wide cover artwork. The original files remain
 // available in the repository while the portrait covers lead the articles.
 const covers = new Map([
-  ['/blog/career-options/best-careers-for-introverts-in-india/', ['/images/blog/covers/best-careers-for-introverts-in-india-editorial-cover-v2.svg', 'A professional returns to a project after a one-to-one conversation, with a small team meeting nearby.', '/images/blog/generated-r12/2753459905/best-careers-for-introverts-in-india-social.jpg']],
   ['/blog/ai-future/machine-learning-vs-data-science-career-path-india/', ['ml-data-science', 'A notebook of plotted data sits beside a small model made from interlocking blocks']],
   ['/blog/career-guidance/what-career-should-i-choose/', ['/images/blog/career-guidance/what-career-should-i-choose/what-career-should-i-choose-cover-v2.jpg', 'A learner and adviser test a small wooden prototype together.', '/images/blog/career-guidance/career-choice-decision-ladder/what-career-should-i-choose-decision-ladder-social.jpg']],
   ['/blog/career-options/actuarial-science-careers/', ['/images/blog/career-options/actuarial-science-careers/actuarial-science-careers-cover-mobile.webp', 'Hand-painted actuarial still life with a risk curve, brass house key, coin jar and closed umbrella', '/images/blog/career-options/actuarial-science-careers/actuarial-science-careers-social.jpg']],
