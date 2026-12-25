@@ -144,25 +144,26 @@ const intro = mode === 'aptitude'
           return { a, right, n: qs.length };
         });
         const best = Math.max(...scored.map((s) => s.right));
-        const top = scored.filter((s) => s.right === best);
+        const top = best > 0 ? scored.filter((s) => s.right === best) : [];
         const overall = scored.reduce((t, s) => t + s.right, 0);
         rows = scored
           .map((s) => `<div class="qt-row"><div class="qt-row-label">${esc(data.info[s.a].label)} <strong>${s.right}/${s.n}</strong></div><div class="qt-row-track"><span style="width:${(s.right / s.n) * 100}%"></span></div></div>`)
           .join('');
-        headline = `You scored ${overall} out of ${total}. Strongest signal: ${top.map((t) => data.info[t.a].label).join(' and ')}.`;
-        explain = top.map((t) => `<p><strong>${esc(data.info[t.a].label)}</strong> fits these directions, each marked for how far it can scale:</p>${careerList(data.info[t.a].careers)}`).join('');
+        headline = `You scored ${overall} out of ${total}.${top.length === 0 ? ' No area had a correct answer in this short sample.' : ` Highest-scoring area${top.length > 1 ? 's' : ''}: ${top.map((t) => data.info[t.a].label).join(' and ')}${top.length > 1 ? ' (tied)' : ''}.`}`;
+        explain = top.map((t) => `<p><strong>${esc(data.info[t.a].label)}</strong> had the highest score in this short quiz. These career examples are prompts for further research, not a prediction of personal fit:</p>${careerList(data.info[t.a].careers)}`).join('');
         explain += `<p class="qt-note">${esc(data.scaleRule)}</p>`;
         explain += `<p class="qt-note">Sixteen questions give a first signal, not a diagnosis. A lower area is a place to practise, not a limit. Use the full assessment for a wider report and then compare routes before you commit money or time.</p>`;
       } else {
         const tally: Record<string, number> = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
         answers.forEach((k, idx) => { tally[data.pairs[idx][k][0]] += 1; });
         const order = Object.keys(tally).sort((x, y) => tally[y] - tally[x]);
-        const topTwo = order.slice(0, 2);
+        const high = tally[order[0]];
+        const leaders = high > 0 ? order.filter((l) => tally[l] === high) : [];
         rows = order
           .map((l) => `<div class="qt-row"><div class="qt-row-label">${esc(data.info[l].label)} <strong>${tally[l]}/5</strong></div><div class="qt-row-track"><span style="width:${(tally[l] / 5) * 100}%"></span></div></div>`)
           .join('');
-        headline = `Your leading interest areas: ${topTwo.map((l) => data.info[l].label).join(' + ')}.`;
-        explain = topTwo.map((l) => `<p><strong>${esc(data.info[l].label)}</strong> points to these directions, each marked for how far it can scale:</p>${careerList(data.info[l].careers)}`).join('');
+        headline = leaders.length === 0 ? 'This set of choices did not produce a leading interest area.' : `Your highest-scoring interest area${leaders.length > 1 ? 's' : ''}: ${leaders.map((l) => data.info[l].label).join(' + ')}${leaders.length > 1 ? ' (tied)' : ''}.`;
+        explain = leaders.map((l) => `<p><strong>${esc(data.info[l].label)}</strong> came up most often in this short choice set. These career examples are prompts for further research, not a prediction of personal fit:</p>${careerList(data.info[l].careers)}`).join('');
         explain += `<p class="qt-note">${esc(data.scaleRule)}</p>`;
         explain += `<p class="qt-note">Interests show where work may feel natural. They do not show whether you will earn well there. Check each direction against market demand and your own proof of work before choosing.</p>`;
       }

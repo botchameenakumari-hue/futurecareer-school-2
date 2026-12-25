@@ -149,8 +149,7 @@ const jsonLd = [
       </h1>
 
       <p class="hero-sub">
-        Stream chosen. Now what? This free career aptitude test and career interest test maps your RIASEC career type, multiple intelligence profile,
-        aptitude signals, and college entrance strategy, all personalised to your stream.
+        Stream chosen. Now what? This free career aptitude test and career interest test explores your RIASEC interests, answer-based aptitude signals, study preferences, and college research prompts alongside your stream.
         Works for PCM, PCB, Commerce, and Humanities students.
       </p>
 
@@ -182,8 +181,8 @@ const jsonLd = [
       </div>
       <h2 class="section-title">Six Perspectives. One Free Assessment for Your Stream.</h2>
       <p class="section-sub">
-        25 questions capture multiple signals at once, RIASEC type, intelligence profile, aptitude,
-        learning style, and a college entrance roadmap specific to the stream you are in right now.
+        25 questions capture several reflection signals, including RIASEC interests, aptitude responses,
+        study preferences to explore, and entrance-planning prompts for your current stream.
       </p>
 
       <div class="signals-grid">
@@ -202,14 +201,14 @@ const jsonLd = [
         <div class="signal-card signal-mi">
           <div class="signal-icon-wrap"><span class="signal-icon">&#129504;</span></div>
           <div class="signal-tag">Reflection framework</div>
-          <h3>Multiple Intelligence Profile</h3>
+          <h3>Multiple-Intelligences Reflection Prompts</h3>
           <p>Uses categories from Gardner's multiple-intelligences framework as reflection prompts. These results are not a validated measure of ability or a fixed limit on what you can learn.</p>
         </div>
         <div class="signal-card signal-apt">
           <div class="signal-icon-wrap"><span class="signal-icon">&#129299;</span></div>
           <div class="signal-tag">Aptitude Signals</div>
           <h3>Numerical, Verbal &amp; Logical Aptitude</h3>
-          <p>Captures your relative strengths across three aptitude dimensions, numerical, verbal, and logical reasoning, and maps them to the specific career directions that reward each one.</p>
+          <p>Compares your answer patterns across numerical, verbal, and logical prompts. Use these quiz signals to choose skills to practise, not as measured ability or proof of a career fit.</p>
         </div>
         <div class="signal-card signal-ls">
           <div class="signal-icon-wrap"><span class="signal-icon">&#127775;</span></div>
@@ -221,7 +220,7 @@ const jsonLd = [
           <div class="signal-icon-wrap"><span class="signal-icon">&#128172;</span></div>
           <div class="signal-tag">Career Discovery</div>
           <h3>Career Direction Assessment</h3>
-          <p>Combines your RIASEC type, stream, and intelligence profile to show the specific career paths worth pursuing, with entrance exam requirements and the skill to start building now.</p>
+          <p>Combines your reported interests and stream to suggest career paths to research, with possible entrance requirements and skills to explore.</p>
         </div>
       </div>
     </div>
@@ -1336,17 +1335,17 @@ function getBiologyCheck() {
    COMPREHENSIVE HELPER FUNCTIONS - DEEP PERSONALIZATION
 ───────────────────────────────────────────── */
 
-function calculatePercentile(score, min, max) {
+function calculateScoreShare(score, min, max) {
   if (max <= min) return 0;
   return Math.round(((score - min) / (max - min)) * 100);
 }
 
-function classifyStrength(percentile) {
-  if (percentile >= 85) return {tier: 'High relative signal', icon: '🔴', color: '#ef4444'};
-  if (percentile >= 70) return {tier: 'Strong', icon: '🟠', color: '#f59e0b'};
-  if (percentile >= 50) return {tier: 'Moderate', icon: '🟡', color: '#eab308'};
-  if (percentile >= 30) return {tier: 'Emerging', icon: '🟢', color: '#10b981'};
-  return {tier: 'Developing', icon: '⚪', color: '#6b7a99'};
+function classifyStrength(scoreShare) {
+  if (scoreShare >= 85) return {tier: 'Top score band in this quiz', icon: '🔴', color: '#ef4444'};
+  if (scoreShare >= 70) return {tier: 'Higher score band in this quiz', icon: '🟠', color: '#f59e0b'};
+  if (scoreShare >= 50) return {tier: 'Mid-range score band in this quiz', icon: '🟡', color: '#eab308'};
+  if (scoreShare >= 30) return {tier: 'Lower score band in this quiz', icon: '🟢', color: '#10b981'};
+  return {tier: 'Early signal', icon: '⚪', color: '#6b7a99'};
 }
 
 function analyzeResponsePatterns() {
@@ -1363,9 +1362,7 @@ function analyzeResponsePatterns() {
     consistency: Math.round(consistency),
     avgScore: Math.round(avgScore),
     variance: Math.round(variance * 100) / 100,
-    interpretation: convictionLevel === 'High' ? 'Your answers show strong, consistent conviction about your direction.' :
-                   convictionLevel === 'Moderate' ? 'Your answers show moderate clarity, you have a direction but are still exploring.' :
-                   'Your answers are varied, you\'re exploring multiple directions, which is normal and healthy.'
+    interpretation: 'The score spread is a simple summary of how your answers varied across this quiz. It cannot tell how certain you feel or measure career clarity.'
   };
 }
 
@@ -1440,13 +1437,13 @@ function classifyEntranceExamFit(riasecPrimary, detectedStream) {
 function getExamReadinessInterpretation(readiness, examType) {
   var score = readiness[examType];
   if (score >= 75) {
-    return {message: 'Excellent readiness. You have strong foundational aptitude for this exam. With focused preparation, you are positioned for top performance.', color: '#10b981', icon: '✓'};
+    return {message: 'Your answer-based signals are relatively high in this quiz. Check this exam\'s current syllabus and use timed practice results to plan preparation.', color: '#10b981', icon: '✓'};
   } else if (score >= 60) {
-    return {message: 'Good readiness. You have adequate aptitude. Success requires consistent, structured preparation and possibly guided coaching.', color: '#f59e0b', icon: '◐'};
+    return {message: 'This quiz gives a mixed signal for this exam area. Compare the subjects with your interests and check the official syllabus before deciding what to practise.', color: '#f59e0b', icon: '◐'};
   } else if (score >= 40) {
-    return {message: 'Developing readiness. You have foundational potential but will need intensive preparation and strong mentoring to succeed.', color: '#ec4899', icon: '→'};
+    return {message: 'This quiz showed fewer signals in this area. That does not measure your ability. Try a sample question set and see which skills you want to build.', color: '#ec4899', icon: '→'};
   } else {
-    return {message: 'Build foundations first. Your current aptitude profile suggests this exam requires significant skill-building before core exam prep.', color: '#ef4444', icon: '⚠'};
+    return {message: 'The quiz showed fewer signals in this area. Use official sample questions and your study experience to decide whether this exam interests you.', color: '#ef4444', icon: '⚠'};
   }
 }
 
@@ -1471,12 +1468,12 @@ function getDimensionInteraction(scores, riasecPrimary, detectedStream) {
     strength = 'Your strength is in understanding concepts deeply and communicating them. You excel at subjects with real-world application.';
     caution = 'Competitive exams reward precision and speed. Build systematic practice habits to complement your conceptual strength.';
   } else if (riasecPrimary === 'R' && detectedStream === 'pcm') {
-    interaction = 'Practical Learner in Technical Stream';
-    strength = 'You learn best through hands-on application and real-world problem-solving. Physics practicals and engineering applications energize you.';
+    interaction = 'Practical interests in a technical stream';
+    strength = 'Your answers showed interest in hands-on application and practical problem-solving. Consider trying projects alongside theory.';
     caution = 'Board exams and competitive exams require theoretical knowledge too. Balance practical work with conceptual study.';
   } else {
     interaction = 'Your Dimension Balance';
-    strength = 'Your profile suggests a versatile learner with multiple strengths. Use this flexibility to find subjects that genuinely interest you.';
+    strength = 'Your answers showed signals across several areas. Use this as a prompt to explore subjects that interest you.';
     caution = 'With versatility comes the risk of spreading too thin. Focus preparation on exam requirements, not just interests.';
   }
 
@@ -1800,21 +1797,6 @@ function calculateCognitiveBalance(scores) {
   };
 }
 
-function calculateCareerReadiness(patterns, percentiles, primary) {
-  var convictionScore = patterns.convictionLevel === 'High' ? 85 : patterns.convictionLevel === 'Moderate' ? 65 : 45;
-  var clarityScore = percentiles[primary] || 50;
-  var consistencyScore = patterns.consistency || 50;
-  var readiness = Math.round((convictionScore + clarityScore + consistencyScore) / 3);
-  return {
-    score: readiness,
-    stage: readiness > 75 ? 'Stream Ready' : readiness > 60 ? 'Building Clarity' : 'Exploring',
-    conviction: convictionScore,
-    clarity: clarityScore,
-    consistency: consistencyScore,
-    recommendation: readiness > 75 ? 'Consider deeper exploration through shadowing and projects.' : readiness > 60 ? 'Continue exploring different career paths and skills.' : 'Keep experimenting. Clarity comes from trying different things.'
-  };
-}
-
 function calculateLearningStyleAlignment(topLS, riasecPrimary) {
   var alignment = { vis: {I: 70, A: 80, C: 75, E: 60, S: 50, R: 55}, aud: {S: 85, E: 75, I: 55, A: 65, C: 50, R: 45}, kin: {R: 90, A: 70, S: 65, I: 50, E: 60, C: 45} };
   var score = (alignment[topLS] && alignment[topLS][riasecPrimary]) || 60;
@@ -1843,19 +1825,6 @@ function calculateAptitudeProfile(scores) {
     dominanceStrength: strength,
     profile: strength > 60 ? 'Specialized: ' + primary + ' strength dominant' : 'Balanced across aptitudes',
     careerImplication: primary === 'Numerical' ? 'Data, statistics, and quantitative roles suit you best.' : primary === 'Verbal' ? 'Communication, writing, and language-based roles suit you best.' : 'Problem-solving, analysis, and structured thinking roles suit you best.'
-  };
-}
-
-function calculateAdaptability(patterns, conflicts) {
-  var consistencyBonus = patterns.consistency > 70 ? 20 : 10;
-  var conflictPenalty = (conflicts && Object.keys(conflicts).length > 0) ? -10 : 10;
-  var convictionBonus = patterns.convictionLevel === 'Exploring' ? 30 : 0;
-  var score = Math.max(0, Math.min(100, 50 + consistencyBonus + conflictPenalty + convictionBonus));
-  var adaptability = score > 70 ? 'Highly Adaptable' : score > 50 ? 'Moderately Adaptable' : 'Needs Stability';
-  return {
-    score: score,
-    adaptability: adaptability,
-    interpretation: score > 70 ? 'You can easily pivot and try different paths. Uncertainty is your strength.' : score > 50 ? 'You can adapt with some planning. Try new things while maintaining structure.' : 'You thrive with clear direction. Build deep skills in your chosen area.'
   };
 }
 
@@ -1925,33 +1894,33 @@ function computeProfile() {
   var topLS = lsKeys.reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
   var aptMax = Math.max(scores.num, scores.ver, scores.lgc, 1);
 
-  // Calculate percentiles for all RIASEC dimensions
+  // Calculate each answer score as a share of its available quiz points
   var riasecMax = Math.max(scores.R, scores.I, scores.A, scores.S, scores.E, scores.C);
-  var percentiles = {};
+  var scoreShares = {};
   riasecKeys.forEach(function(k) {
-    percentiles[k] = calculatePercentile(scores[k], 0, riasecMax);
+    scoreShares[k] = calculateScoreShare(scores[k], 0, riasecMax);
   });
 
-  // Calculate percentiles for aptitudes
-  percentiles.num = calculatePercentile(scores.num, 0, aptMax);
-  percentiles.ver = calculatePercentile(scores.ver, 0, aptMax);
-  percentiles.lgc = calculatePercentile(scores.lgc, 0, aptMax);
+  // Calculate aptitude score shares
+  scoreShares.num = calculateScoreShare(scores.num, 0, aptMax);
+  scoreShares.ver = calculateScoreShare(scores.ver, 0, aptMax);
+  scoreShares.lgc = calculateScoreShare(scores.lgc, 0, aptMax);
 
-  // Calculate stream percentiles
+  // Calculate stream score shares
   var streamMax = Math.max(scores.pcm, scores.pcb, scores.com, scores.hum);
-  percentiles.pcm = calculatePercentile(scores.pcm, 0, streamMax);
-  percentiles.pcb = calculatePercentile(scores.pcb, 0, streamMax);
-  percentiles.com = calculatePercentile(scores.com, 0, streamMax);
-  percentiles.hum = calculatePercentile(scores.hum, 0, streamMax);
+  scoreShares.pcm = calculateScoreShare(scores.pcm, 0, streamMax);
+  scoreShares.pcb = calculateScoreShare(scores.pcb, 0, streamMax);
+  scoreShares.com = calculateScoreShare(scores.com, 0, streamMax);
+  scoreShares.hum = calculateScoreShare(scores.hum, 0, streamMax);
 
   // Classify strengths
   var strengths = {};
   riasecKeys.forEach(function(k) {
-    strengths[k] = classifyStrength(percentiles[k]);
+    strengths[k] = classifyStrength(scoreShares[k]);
   });
-  strengths.num = classifyStrength(percentiles.num);
-  strengths.ver = classifyStrength(percentiles.ver);
-  strengths.lgc = classifyStrength(percentiles.lgc);
+  strengths.num = classifyStrength(scoreShares.num);
+  strengths.ver = classifyStrength(scoreShares.ver);
+  strengths.lgc = classifyStrength(scoreShares.lgc);
 
   // Analyze response patterns
   var patterns = analyzeResponsePatterns();
@@ -1973,10 +1942,8 @@ function computeProfile() {
 
   // Additional metrics
   var cogBalance = calculateCognitiveBalance(scores);
-  var readiness = calculateCareerReadiness(patterns, percentiles, primary);
   var lsAlign = calculateLearningStyleAlignment(topLS, primary);
   var aptProfile = calculateAptitudeProfile(scores);
-  var adapt = calculateAdaptability(patterns, conflicts);
 
   return {
     primary: primary,
@@ -1987,7 +1954,7 @@ function computeProfile() {
     altMI: altMI,
     topLS: topLS,
     aptMax: aptMax,
-    percentiles: percentiles,
+    scoreShares: scoreShares,
     strengths: strengths,
     patterns: patterns,
     stage: stage,
@@ -1997,10 +1964,8 @@ function computeProfile() {
     coachesRecommendations: coachesRecommendations,
     // Additional metrics
     cognitiveBalance: cogBalance,
-    careerReadiness: readiness,
     learningStyleAlignment: lsAlign,
-    aptitudeProfile: aptProfile,
-    adaptabilityIndex: adapt
+    aptitudeProfile: aptProfile
   };
 }
 
@@ -2047,7 +2012,7 @@ function showResults() {
   var primary = prof.primary, secondary = prof.secondary, riasecSorted = prof.riasecSorted;
   var detectedStream = prof.detectedStream;
   var topMI = prof.topMI, altMI = prof.altMI, topLS = prof.topLS, aptMax = prof.aptMax;
-  var percentiles = prof.percentiles;
+  var scoreShares = prof.scoreShares;
   var strengths = prof.strengths;
   var patterns = prof.patterns;
   var stage = prof.stage;
@@ -2152,62 +2117,50 @@ function showResults() {
         '<h2 class="res-title" style="color:' + P.color + '">' + P.title + '</h2>' +
         '<div class="res-secondary-badge">' + P.emoji + ' ' + P.label + ' &nbsp;+&nbsp; ' + Sec.emoji + ' ' + Sec.label + '</div>' +
         '<p class="res-tagline">' + P.tagline + '</p>' +
-        '<div class="res-combo-note">You are a <strong style="color:' + P.color + '">' + P.label + '</strong> first and a <strong style="color:' + Sec.color + '">' + Sec.label + '</strong> second. This combination shapes your best career directions, your college entrance strategy, and the specific skills worth building right now.</div>' +
+        '<div class="res-combo-note">Your answers showed more interest in <strong style="color:' + P.color + '">' + P.label + '</strong> and <strong style="color:' + Sec.color + '">' + Sec.label + '</strong> activities in this quiz. Use these as starting points for researching careers and skills, not as fixed types or a prediction.</div>' +
       '</div>' +
     '</div>';
 
-  // NEW: §2 RESPONSE QUALITY & CONVICTION LEVEL
+  // §2 ANSWER PATTERN REFLECTION
   html +=
     '<div class="res-section" style="background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.2);padding:1.5rem;margin-bottom:1.5rem;border-radius:12px">' +
-      '<div class="res-section-header"><span class="res-section-icon" style="background:#8b5cf620;color:#8b5cf6">📊</span><h3>How Clear Is Your Direction?</h3></div>' +
-      '<p class="res-section-note">' + patterns.interpretation + '</p>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem">' +
-        '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem">' +
-          '<div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:.5rem">Conviction Level</div>' +
-          '<div style="font-size:1.8rem;font-weight:900;color:#8b5cf6">' + patterns.convictionLevel + '</div>' +
-          '<div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:.5rem">' + (patterns.convictionLevel === 'High' ? 'Strong, consistent profile' : patterns.convictionLevel === 'Moderate' ? 'Clear with some variation' : 'Exploring multiple paths') + '</div>' +
-        '</div>' +
-        '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem">' +
-          '<div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:.5rem">Answer Consistency</div>' +
-          '<div style="font-size:1.8rem;font-weight:900;color:#8b5cf6">' + patterns.consistency + '%</div>' +
-          '<div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:.5rem">Your answers' + (patterns.consistency > 70 ? ' show aligned patterns' : patterns.consistency > 50 ? ' show some flexibility' : ' are diverse, still exploring') + '</div>' +
-        '</div>' +
-      '</div>' +
+      '<div class="res-section-header"><span class="res-section-icon" style="background:#8b5cf620;color:#8b5cf6">📊</span><h3>Answer Pattern Reflection</h3></div>' +
+      '<p class="res-section-note">' + patterns.interpretation + ' This is a summary of answers in this quiz, not a measure of certainty, career clarity, or consistency.</p>' +
     '</div>';
 
   // NEW: §3 APTITUDE PROFILE WITH PERCENTILES
   html +=
     '<div class="res-section">' +
-      '<div class="res-section-header"><span class="res-section-icon" style="background:#6366f120;color:#6366f1">🧠</span><h3>Your Aptitude Strengths</h3></div>' +
-      '<p class="res-section-note">Based on your answers, here\'s how your core aptitudes rank relative to your profile:</p>' +
+      '<div class="res-section-header"><span class="res-section-icon" style="background:#6366f120;color:#6366f1">🧠</span><h3>Aptitude Signals in This Quiz</h3></div>' +
+      '<p class="res-section-note">Each bar compares the points in that area with the highest area score from this quiz attempt. This within-quiz comparison is not a standardized aptitude score, population percentile, or exam benchmark.</p>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem">' +
         '<div style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:10px;padding:1.25rem">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
             '<div style="font-weight:700;color:rgba(255,255,255,.9)">Logical</div>' +
-            '<div style="font-size:1.5rem;font-weight:900;color:#6366f1">' + percentiles.lgc + '%</div>' +
+            '<div style="font-size:1.5rem;font-weight:900;color:#6366f1">' + scoreShares.lgc + '%</div>' +
           '</div>' +
           '<div style="width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden">' +
-            '<div style="width:' + percentiles.lgc + '%;height:100%;background:#6366f1"></div>' +
+            '<div style="width:' + scoreShares.lgc + '%;height:100%;background:#6366f1"></div>' +
           '</div>' +
           '<div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:.75rem">' + strengths.lgc.tier + '</div>' +
         '</div>' +
         '<div style="background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:1.25rem">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
             '<div style="font-weight:700;color:rgba(255,255,255,.9)">Numerical</div>' +
-            '<div style="font-size:1.5rem;font-weight:900;color:#8b5cf6">' + percentiles.num + '%</div>' +
+            '<div style="font-size:1.5rem;font-weight:900;color:#8b5cf6">' + scoreShares.num + '%</div>' +
           '</div>' +
           '<div style="width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden">' +
-            '<div style="width:' + percentiles.num + '%;height:100%;background:#8b5cf6"></div>' +
+            '<div style="width:' + scoreShares.num + '%;height:100%;background:#8b5cf6"></div>' +
           '</div>' +
           '<div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:.75rem">' + strengths.num.tier + '</div>' +
         '</div>' +
         '<div style="background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.2);border-radius:10px;padding:1.25rem">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
             '<div style="font-weight:700;color:rgba(255,255,255,.9)">Verbal</div>' +
-            '<div style="font-size:1.5rem;font-weight:900;color:#ec4899">' + percentiles.ver + '%</div>' +
+            '<div style="font-size:1.5rem;font-weight:900;color:#ec4899">' + scoreShares.ver + '%</div>' +
           '</div>' +
           '<div style="width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden">' +
-            '<div style="width:' + percentiles.ver + '%;height:100%;background:#ec4899"></div>' +
+            '<div style="width:' + scoreShares.ver + '%;height:100%;background:#ec4899"></div>' +
           '</div>' +
           '<div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:.75rem">' + strengths.ver.tier + '</div>' +
         '</div>' +
@@ -2254,7 +2207,7 @@ function showResults() {
   html +=
     '<div class="res-section">' +
       '<div class="res-section-header"><span class="res-section-icon" style="background:#6366f120;color:#6366f1">🎯</span><h3>Your 6 Career Interest Scores</h3></div>' +
-      '<p class="res-section-note">These bars show how strongly each of the 6 career types emerged from your answers. Your top two, your Holland Code, define the core of your career direction and will shape every section below.</p>' +
+      '<p class="res-section-note">These bars summarize answers across six interest themes. The two highest themes form a Holland Code for exploring work environments; they do not define your career direction or determine what you can do.</p>' +
       '<div class="riasec-bars">' + riasecBars + '</div>' +
       '<div class="riasec-legend">' +
         '<div class="legend-item"><span style="color:#10b981">■</span> Realistic (R), hands-on, practical, physical</div>' +
@@ -2355,7 +2308,7 @@ function showResults() {
   html +=
     '<div class="res-section">' +
       '<div class="res-section-header"><span class="res-section-icon" style="background:#14b8a620;color:#14b8a6">📊</span><h3>Your Aptitude Signals</h3></div>' +
-      '<p class="res-section-note">These are answer-based aptitude signals, not scores from timed or standardised ability tests. Treat the percentages as relative signals within this quiz, not percentiles or predictions of exam results. Skills can develop with practice.</p>' +
+      '<p class="res-section-note">These are answer-based quiz scores, not timed or standardized ability results. Percentages compare each area with the highest-scoring area in this attempt; they are not population percentiles or predictions of exam results. Skills can develop with practice.</p>' +
       '<div class="apt-bars">' + aptBars + '</div>' +
       '<div class="apt-meaning">' +
         '<div class="apt-key"><span class="apt-k-dot" style="background:#6366f1"></span><strong>Numerical</strong>, if strong, quantitative subjects (Physics, Accounts, Economics, Data Science) will feel comparatively easier and more natural.</div>' +
@@ -2422,7 +2375,7 @@ function showResults() {
   html +=
     '<div class="res-section">' +
       '<div class="res-section-header"><span class="res-section-icon" style="background:#ec489940;color:#ec4899">🔥</span><h3>Your Flow State, The Work That Energizes You</h3></div>' +
-      '<p class="res-section-note">Flow is when you are so focused on work that time disappears. You are not forcing yourself, it feels natural. The best careers are built around your flow state, not against it.</p>' +
+      '<p class="res-section-note">Flow describes times when focus feels absorbing. Noticing which activities hold your attention can be one useful input when you research study and career options.</p>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">' +
         '<div style="background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.2);border-radius:10px;padding:1.5rem">' +
           '<div style="font-size:2rem;margin-bottom:.5rem">' + talentDetailedInfo.emoji + '</div>' +
@@ -2656,21 +2609,21 @@ function showResults() {
     '<div class="res-section">' +
       '<div class="res-section-header"><span class="res-section-icon" style="background:' + air.ratingColor + '20;color:' + air.ratingColor + '">🤖</span><h3>Your AI Readiness Signal</h3></div>' +
       '<p class="res-section-note">AI is transforming every career field, including yours. This section identifies which parts of your natural profile are AI-resistant, what "Human Superpower" to develop, and the specific risk to watch for.</p>' +
-      '<div class="air-rating-badge" style="background:' + air.ratingColor + '15;border:2px solid ' + air.ratingColor + '40;color:' + air.ratingColor + '">Your AI Readiness: ' + air.rating + '</div>' +
+      '<div class="air-rating-badge" style="background:' + air.ratingColor + '15;border:2px solid ' + air.ratingColor + '40;color:' + air.ratingColor + '">AI and work reflection prompt</div>' +
       '<div class="air-grid">' +
-        '<div class="air-card air-green"><div class="air-card-title">✅ What AI Cannot Take From You</div><p>' + air.resistant + '</p></div>' +
+        '<div class="air-card air-green"><div class="air-card-title">✅ Capabilities to Keep Developing</div><p>' + air.resistant + '</p></div>' +
         '<div class="air-card air-blue"><div class="air-card-title">⚡ Your Human Superpower to Build</div><p>' + air.superpower + '</p></div>' +
       '</div>' +
       '<div class="air-action-box" style="border-left:4px solid ' + air.ratingColor + ';background:' + air.ratingColor + '08"><strong style="color:' + air.ratingColor + '">What to do about it:</strong> ' + air.action + '</div>' +
       '<div class="air-risk-box"><strong>⚠️ What to watch:</strong> ' + air.risk + '</div>' +
-      '<div class="air-4c-box"><div class="air-4c-title">The 4 Skills That Are Always AI-Proof</div>' +
+      '<div class="air-4c-box"><div class="air-4c-title">Human Capabilities Worth Practising</div>' +
         '<div class="air-4c-grid">' +
           '<div class="air-4c-item"><span class="air-4c-icon">🔍</span><strong>Curiosity</strong><p>Always asking why. Never stopping at the surface answer.</p></div>' +
           '<div class="air-4c-item"><span class="air-4c-icon">🎨</span><strong>Creativity</strong><p>Making new combinations. Seeing what others miss entirely.</p></div>' +
           '<div class="air-4c-item"><span class="air-4c-icon">💪</span><strong>Courage</strong><p>Taking action when the outcome is uncertain and the stakes are real.</p></div>' +
           '<div class="air-4c-item"><span class="air-4c-icon">❤️</span><strong>Compassion</strong><p>Genuinely caring about people and the problems they face.</p></div>' +
         '</div>' +
-        '<p class="air-4c-note">No AI has these. Every high-value career, in every field, requires at least two of these four at a genuine, deep level.</p>' +
+        '<p class="air-4c-note">These capabilities can complement technical and subject knowledge. Their value varies by role and they do not guarantee protection from workplace changes.</p>' +
       '</div>' +
     '</div>';
 
@@ -2678,7 +2631,7 @@ function showResults() {
   html +=
     '<div class="res-section">' +
       '<div class="res-section-header"><span class="res-section-icon" style="background:' + ap.color + '20;color:' + ap.color + '">' + ap.emoji + '</span><h3>Your Suggested Career Ambition Framework</h3></div>' +
-      '<p class="res-section-note">There are 3 ways to structure your career approach. Based on your <strong>' + P.label + '</strong> profile, this is the framework that fits best. It is a starting model, adjust it as you learn more about yourself.</p>' +
+      '<p class="res-section-note">This is one planning framework selected from your quiz answers. Treat it as a prompt to compare with your goals, resources, and experience, then adjust it as you learn more.</p>' +
       '<div class="ap-card" style="border:2px solid ' + ap.color + '40;background:' + ap.color + '08"><div class="ap-label" style="color:' + ap.color + '">' + ap.emoji + ' ' + ap.label + '</div><p class="ap-desc">' + ap.desc + '</p></div>' +
       '<div class="ap-all-row">' +
         '<div class="ap-mini ' + (apKey==='perfect'?'ap-mini-active':'') + '" style="' + (apKey==='perfect'?'border-color:#10b981;background:#10b98110':'') + '"><div class="ap-mini-label" style="color:#10b981">🎯 Smart & Safe</div><p>Strong main career + genuine backup. Income first, freedom second.</p></div>' +
@@ -2716,87 +2669,30 @@ function showResults() {
   // Determine primary exam type based on stream
   var examType = detectedStream === 'pcm' ? 'jee' : detectedStream === 'pcb' ? 'neet' : detectedStream === 'com' ? 'ca' : 'clat';
   var roadmap = generateExamPreparationRoadmap(stage, examType);
-  var colleges = generatePersonalizedCollegeTargets(detectedStream, primary, {lgc: percentiles.lgc, num: percentiles.num, ver: percentiles.ver});
+  var colleges = generatePersonalizedCollegeTargets(detectedStream, primary, {lgc: scoreShares.lgc, num: scoreShares.num, ver: scoreShares.ver});
 
-  // §16 EXAM READINESS WITH DYNAMIC INTERPRETATION
+  // §16 ENTRANCE EXAM OPTIONS TO RESEARCH
+  var examOptions = detectedStream === 'pcm'
+    ? ['JEE Main / Advanced', 'BITSAT']
+    : detectedStream === 'pcb'
+      ? ['NEET-UG']
+      : detectedStream === 'com'
+        ? ['CA Foundation', 'IPMAT', 'CUET']
+        : ['CLAT', 'CUET', 'Other course-specific entrance options'];
   html +=
     '<div class="res-section">' +
-      '<div class="res-section-header"><span class="res-section-icon" style="background:#f59e0b20;color:#f59e0b">📊</span><h3>Entrance Exam Preparation Ideas</h3></div>' +
-      '<p class="res-section-note">These answer-based signals are relative percentages within this quiz, not entrance-exam readiness scores. Check each exam\'s current eligibility, syllabus, and official preparation guidance before planning.</p>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:1.5rem">';
-
-  if (detectedStream === 'pcm') {
-    var jeeInterp = getExamReadinessInterpretation(examReadiness, 'jee');
-    html +=
-      '<div style="background:rgba(255,255,255,.03);border:2px solid rgba(99,102,241,.2);border-radius:12px;padding:1.5rem">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
-          '<div><div style="font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;font-weight:700">JEE Main/Advanced</div></div>' +
-          '<div style="font-size:2.5rem;font-weight:900;color:' + jeeInterp.color + '">' + examReadiness.jee + '%</div>' +
-        '</div>' +
-        '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;margin-bottom:1rem">' +
-          '<p style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">' + jeeInterp.message + '</p>' +
-        '</div>' +
-        '<div style="font-size:11px;color:' + jeeInterp.color + ';font-weight:700">' + jeeInterp.icon + ' Readiness: ' + (examReadiness.jee >= 75 ? 'Excellent' : examReadiness.jee >= 60 ? 'Good' : examReadiness.jee >= 40 ? 'Developing' : 'Build foundations first') + '</div>' +
-      '</div>';
-    var bitsInterp = getExamReadinessInterpretation(examReadiness, 'jee');
-    html +=
-      '<div style="background:rgba(255,255,255,.03);border:2px solid rgba(99,102,241,.2);border-radius:12px;padding:1.5rem">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
-          '<div><div style="font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;font-weight:700">BITSAT</div></div>' +
-          '<div style="font-size:2.5rem;font-weight:900;color:#6366f1">' + Math.round(examReadiness.jee * 0.85) + '%</div>' +
-        '</div>' +
-        '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;margin-bottom:1rem">' +
-          '<p style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">Speed-focused entrance. Your logical thinking ('+percentiles.lgc+'%) is a strong advantage for BITS. Focus on building speed alongside accuracy.</p>' +
-        '</div>' +
-        '<div style="font-size:11px;color:#6366f1;font-weight:700">✓ Readiness: Strong fit</div>' +
-      '</div>';
-  } else if (detectedStream === 'pcb') {
-    var neetInterp = getExamReadinessInterpretation(examReadiness, 'neet');
-    html +=
-      '<div style="background:rgba(255,255,255,.03);border:2px solid rgba(16,185,129,.2);border-radius:12px;padding:1.5rem">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
-          '<div><div style="font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;font-weight:700">NEET-UG</div></div>' +
-          '<div style="font-size:2.5rem;font-weight:900;color:' + neetInterp.color + '">' + examReadiness.neet + '%</div>' +
-        '</div>' +
-        '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;margin-bottom:1rem">' +
-          '<p style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">' + neetInterp.message + '</p>' +
-        '</div>' +
-        '<div style="font-size:11px;color:' + neetInterp.color + ';font-weight:700">' + neetInterp.icon + ' Readiness: ' + (examReadiness.neet >= 75 ? 'Excellent' : examReadiness.neet >= 60 ? 'Good' : examReadiness.neet >= 40 ? 'Developing' : 'Build foundations first') + '</div>' +
-      '</div>';
-  } else if (detectedStream === 'com') {
-    var caInterp = getExamReadinessInterpretation(examReadiness, 'ca');
-    var ipmatInterp = getExamReadinessInterpretation(examReadiness, 'cuet');
-    html +=
-      '<div style="background:rgba(255,255,255,.03);border:2px solid rgba(59,130,246,.2);border-radius:12px;padding:1.5rem">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
-          '<div><div style="font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;font-weight:700">CA Foundation</div></div>' +
-          '<div style="font-size:2.5rem;font-weight:900;color:' + caInterp.color + '">' + examReadiness.ca + '%</div>' +
-        '</div>' +
-        '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;margin-bottom:1rem">' +
-          '<p style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">Your numerical strength (' + percentiles.num + '%) is excellent for CA. Systematic thinking is a CA asset.</p>' +
-        '</div>' +
-        '<div style="font-size:11px;color:' + caInterp.color + ';font-weight:700">✓ Strong fit for accounting</div>' +
-      '</div>';
-    html +=
-      '<div style="background:rgba(255,255,255,.03);border:2px solid rgba(59,130,246,.2);border-radius:12px;padding:1.5rem">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
-          '<div><div style="font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;font-weight:700">IPMAT (IIM BBA)</div></div>' +
-          '<div style="font-size:2.5rem;font-weight:900;color:#6366f1">' + Math.round(examReadiness.cuet * 0.9) + '%</div>' +
-        '</div>' +
-        '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;margin-bottom:1rem">' +
-          '<p style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">If entrepreneurship appeals, IPMAT offers integrated BBA-MBA at world-class institutions. Competitive but worth pursuing.</p>' +
-        '</div>' +
-        '<div style="font-size:11px;color:#6366f1;font-weight:700">◐ Competitive but achievable</div>' +
-      '</div>';
-  }
-
-  html += '</div></div>';
+      '<div class="res-section-header"><span class="res-section-icon" style="background:#f59e0b20;color:#f59e0b">🗓️</span><h3>Entrance Exam Options to Research</h3></div>' +
+      '<p class="res-section-note">These are examples connected with the stream you selected, not a recommendation or readiness result. Check each exam\'s current eligibility, subjects, syllabus, dates, and official sample papers before making a plan.</p>' +
+      '<ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;margin:1rem 0 0;padding-left:1.25rem">' +
+        examOptions.map(function(option) { return '<li style="padding:.5rem 0">' + option + '</li>'; }).join('') +
+      '</ul>' +
+    '</div>';
 
   // §17 EXAM PREPARATION ROADMAP
   html +=
     '<div class="res-section">' +
-      '<div class="res-section-header"><span class="res-section-icon" style="background:#6366f120;color:#6366f1">🗓️</span><h3>Your ' + (examType === 'jee' ? 'JEE' : examType === 'neet' ? 'NEET' : examType === 'ca' ? 'CA' : 'CLAT') + ' Preparation Timeline</h3></div>' +
-      '<p class="res-section-note">Based on your academic stage (<strong>' + stage.stage + '</strong>, approximately ' + stage.monthsUntilExam + ' months until exam), here is your realistic preparation roadmap:</p>' +
+      '<div class="res-section-header"><span class="res-section-icon" style="background:#6366f120;color:#6366f1">🗓️</span><h3>A Sample Preparation Outline</h3></div>' +
+      '<p class="res-section-note">This generic outline uses a rough stage inferred from your answers. Confirm your actual exam date and current syllabus, then adjust the timing to your situation.</p>' +
       '<div style="margin-top:1rem">';
 
   roadmap.phases.forEach(function(phase, idx) {
@@ -2835,11 +2731,11 @@ function showResults() {
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">' +
           '<div>' +
             '<div style="font-weight:800;font-size:15px;color:#fff;margin-bottom:.25rem">' + c.college + '</div>' +
-            '<div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em">' + c.ranking + (c.stream ? ' · ' + c.stream : '') + '</div>' +
+            '<div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em">Example to research' + (c.stream ? ' · ' + c.stream : '') + '</div>' +
           '</div>' +
-          '<div style="text-align:right;font-size:12px;background:rgba(255,255,255,.08);padding:.5rem 1rem;border-radius:6px;color:' + fitColor + ';font-weight:700">' + c.target + '</div>' +
+          '<div style="text-align:right;font-size:12px;background:rgba(255,255,255,.08);padding:.5rem 1rem;border-radius:6px;color:' + fitColor + ';font-weight:700">Check current admissions details</div>' +
         '</div>' +
-        '<p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">' + c.fit + '</p>' +
+        '<p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">Compare the course, eligibility, location, cost, and learning environment with your own needs. Confirm details with the institution.</p>' +
       '</div>';
   });
 
@@ -2848,20 +2744,18 @@ function showResults() {
   // §19 CONFIDENCE & BACKUP PLANS
   html +=
     '<div class="res-section">' +
-      '<div class="res-section-header"><span class="res-section-icon" style="background:#ef444420;color:#ef4444">🛡️</span><h3>If Your Primary Path Doesn\'t Work Out</h3></div>' +
-      '<p class="res-section-note">Hope is not a strategy. Here is what you will do if your primary entrance exam does not go as planned:</p>' +
+      '<div class="res-section-header"><span class="res-section-icon" style="background:#ef444420;color:#ef4444">🛡️</span><h3>Compare More Than One Route</h3></div>' +
+      '<p class="res-section-note">Entrance exams and college admissions can change. Keep several suitable courses and institutions on your list, then compare official requirements, costs, location, and backup options before deciding.</p>' +
       '<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:12px;padding:1.5rem;margin-bottom:1rem">' +
-        '<div style="font-weight:800;color:#fff;margin-bottom:.75rem">Option 1: Take a Drop Year & Re-Attempt</div>' +
+        '<div style="font-weight:800;color:#fff;margin-bottom:.75rem">Option 1: Recheck your plan after results</div>' +
         '<p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">' +
-          'If your first attempt doesn\'t get you into your target college, a structured drop year with personalized coaching is a legitimate backup. This is common, not shameful. ' +
-          'You would take 8–12 months of focused preparation and re-attempt with better understanding of what worked and what didn\'t.' +
+          'Before committing to another attempt or a gap year, compare course alternatives, deadlines, finances, preparation time, and advice from trusted people who know your circumstances.' +
         '</p>' +
       '</div>' +
       '<div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:1.5rem">' +
-        '<div style="font-weight:800;color:#fff;margin-bottom:.75rem">Option 2: Accept a Realistic Alternative in Your Stream</div>' +
+        '<div style="font-weight:800;color:#fff;margin-bottom:.75rem">Option 2: Compare related courses</div>' +
         '<p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin:0">' +
-          'Many excellent, career-valuable colleges exist just outside the "top tier." Joining a Tier-2 college in your field is significantly better than abandoning the field entirely. ' +
-          'Your career depends far more on what you do in college than on the name of the college.' +
+          'Look at related degrees, diplomas, and institutions that match your interests, eligibility, budget, and location. Verify recognition and course details directly before applying.' +
         '</p>' +
       '</div>' +
     '</div>';
@@ -3004,8 +2898,8 @@ function showResults() {
   // §21 ADVANCED INSIGHTS: ADDITIONAL METRICS
   html +=
     '<div class="res-section" style="background:linear-gradient(135deg,rgba(139,92,246,.06),rgba(236,72,153,.04));border:2px solid rgba(139,92,246,.15)">' +
-      '<div class="res-section-header"><span class="res-section-icon" style="background:#8b5cf620;color:#8b5cf6">📊</span><h3>Advanced Insights About You</h3></div>' +
-      '<p class="res-section-note">Beyond your career type, here is what your answers reveal about your learning style, adaptability, and readiness</p>' +
+      '<div class="res-section-header"><span class="res-section-icon" style="background:#8b5cf620;color:#8b5cf6">📊</span><h3>Other Quiz-Based Reflection Signals</h3></div>' +
+      '<p class="res-section-note">These simple indicators are calculated from this quiz only. They are not validated measures of ability, adaptability, career readiness, or learning style.</p>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">';
 
   // Cognitive Balance
@@ -3015,12 +2909,12 @@ function showResults() {
       '<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">' +
         '<span style="font-size:2rem">🧠</span>' +
         '<div>' +
-          '<div style="font-weight:800;color:#fff">Cognitive Balance</div>' +
-          '<div style="font-size:12px;color:rgba(255,255,255,.5)">Thinking Style Diversity</div>' +
+          '<div style="font-weight:800;color:#fff">Answer Pattern Spread</div>' +
+          '<div style="font-size:12px;color:rgba(255,255,255,.5)">A quiz-only comparison</div>' +
         '</div>' +
       '</div>' +
-      '<div style="font-size:2.5rem;font-weight:900;color:#8b5cf6;margin-bottom:.5rem">' + cogBalance.score + '%</div>' +
-      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:1rem">' + cogBalance.interpretation + '</div>' +
+      '<div style="font-size:2.5rem;font-weight:900;color:#8b5cf6;margin-bottom:.5rem">' + cogBalance.profile + '</div>' +
+      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:1rem">This describes how the answer-weighted signals are distributed in this quiz. It is not a general measure of cognitive flexibility or career fit.</div>' +
       '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;font-size:11px;color:rgba(255,255,255,.6)">' +
         '<div style="margin-bottom:.75rem"><strong>Logical:</strong> ' + cogBalance.logical + '</div>' +
         '<div style="margin-bottom:.75rem"><strong>Creative:</strong> ' + cogBalance.creative + '</div>' +
@@ -3029,24 +2923,18 @@ function showResults() {
       '</div>' +
     '</div>';
 
-  // Career Readiness
-  var readiness = prof.careerReadiness;
+  // Career exploration next step
   html +=
     '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.5rem">' +
       '<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">' +
         '<span style="font-size:2rem">🎯</span>' +
         '<div>' +
-          '<div style="font-weight:800;color:#fff">Career Readiness</div>' +
-          '<div style="font-size:12px;color:rgba(255,255,255,.5)">Clarity + Conviction</div>' +
+          '<div style="font-weight:800;color:#fff">A Next Step to Explore</div>' +
+          '<div style="font-size:12px;color:rgba(255,255,255,.5)">Based on your quiz responses</div>' +
         '</div>' +
       '</div>' +
-      '<div style="font-size:2.5rem;font-weight:900;color:#10b981;margin-bottom:.5rem">' + readiness.stage + '</div>' +
-      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:1rem">' + readiness.recommendation + '</div>' +
-      '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;font-size:11px;color:rgba(255,255,255,.6)">' +
-        '<div style="margin-bottom:.5rem;display:flex;justify-content:space-between"><span>Conviction:</span> <strong>' + readiness.conviction + '%</strong></div>' +
-        '<div style="margin-bottom:.5rem;display:flex;justify-content:space-between"><span>Clarity:</span> <strong>' + readiness.clarity + '%</strong></div>' +
-        '<div style="display:flex;justify-content:space-between"><span>Consistency:</span> <strong>' + readiness.consistency + '%</strong></div>' +
-      '</div>' +
+      '<div style="font-size:13px;font-weight:700;color:#10b981;margin-bottom:.5rem">Try a small project or conversation</div>' +
+      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:1rem">Choose one option and test it with a small project, short course, or conversation before making a large commitment.</div>' +
     '</div>';
 
   // Learning Style Alignment
@@ -3086,19 +2974,16 @@ function showResults() {
     '</div>';
 
   // Adaptability Index
-  var adapt = prof.adaptabilityIndex;
   html +=
     '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.5rem">' +
       '<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">' +
         '<span style="font-size:2rem">🔄</span>' +
         '<div>' +
-          '<div style="font-weight:800;color:#fff">Adaptability Index</div>' +
-          '<div style="font-size:12px;color:rgba(255,255,255,.5)">How ready to pivot</div>' +
+          '<div style="font-weight:800;color:#fff">Explore with small steps</div>' +
+          '<div style="font-size:12px;color:rgba(255,255,255,.5)">A practical reflection prompt</div>' +
         '</div>' +
       '</div>' +
-      '<div style="font-size:2.5rem;font-weight:900;color:#ef4444;margin-bottom:.5rem">' + adapt.score + '%</div>' +
-      '<div style="font-size:1.2rem;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:1rem">' + adapt.adaptability + '</div>' +
-      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6">' + adapt.interpretation + '</div>' +
+      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6">A quiz cannot measure how well you adapt to change. If you are unsure about a direction, try a small project, short course, or conversation before making a large commitment.</div>' +
     '</div>' +
     '</div></div>';
 
