@@ -224,7 +224,7 @@ const scaleRule = SCALE_RULE;
 
         <div id="q-display">
           <p id="q-num" class="q-num">Question 1</p>
-          <p id="q-text" class="q-text">Loading...</p>
+          <p id="q-text" class="q-text" tabindex="-1">Loading...</p>
           <div id="q-opts" class="q-opts"></div>
         </div>
 
@@ -234,7 +234,7 @@ const scaleRule = SCALE_RULE;
         </div>
       </div>
 
-      <div id="results-container" class="results-box" style="display:none" aria-live="polite"></div>
+      <div id="results-container" class="results-box" tabindex="-1" style="display:none" aria-live="polite"></div>
     </div>
   </section>
   </div>
@@ -591,6 +591,7 @@ function renderQuestion(idx) {
     btn.type = 'button';
     btn.className = 'opt-btn' + (answers[idx] === i ? ' selected' : '');
     btn.innerHTML = '<span class="opt-letter">' + String.fromCharCode(65 + i) + '</span><span class="opt-text">' + opt.t + '</span>';
+    btn.setAttribute('aria-pressed', String(answers[idx] === i));
     btn.onclick = function () { selectOption(idx, i); };
     box.appendChild(btn);
   });
@@ -602,7 +603,11 @@ function renderQuestion(idx) {
 
 function selectOption(idx, optIdx) {
   answers[idx] = optIdx;
-  renderQuestion(idx);
+  document.querySelectorAll('#q-opts .opt-btn').forEach(function (button, i) {
+    button.classList.toggle('selected', i === optIdx);
+    button.setAttribute('aria-pressed', String(i === optIdx));
+  });
+  document.getElementById('btn-next').disabled = false;
   updateProgress();
 }
 
@@ -611,6 +616,7 @@ function nextQuestion() {
   if (currentQ === QUESTIONS.length - 1) { showResults(); return; }
   currentQ++;
   renderQuestion(currentQ);
+  document.getElementById('q-text').focus({ preventScroll: true });
   updateProgress();
   document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -619,6 +625,7 @@ function prevQuestion() {
   if (currentQ === 0) return;
   currentQ--;
   renderQuestion(currentQ);
+  document.getElementById('q-text').focus({ preventScroll: true });
   updateProgress();
   document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -643,34 +650,9 @@ function computeScores() {
   return s;
 }
 
-function showResults() {
-  var scores = computeScores();
-  var ranked = ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; });
-  var top = ranked[0];
-  var second = ranked[1];
-  var total = QUESTIONS.length;
-  var r = RESULTS[top];
-  var r2 = RESULTS[second];
-
-  var html = '';
-  html += '<div class="res-top">';
-  html += '<div class="res-emoji">' + META[top].emoji + '</div>';
-  html += '<div class="res-label">Your Strongest Skill</div>';
-  html += '<div class="res-stream">' + r.title + '</div>';
-  html += '</div>';
-  html += '<p class="res-desc">' + r.desc + '</p>';
-
-  html += '<div class="res-bars">';
-  ORDER.forEach(function (k) {
-    var pct = Math.round((scores[k] / total) * 100);
-    html += '<div class="res-bar-row">';
-    html += '<span class="res-bar-label">' + META[k].emoji + ' ' + META[k].label + '</span>';
-    html += '<span class="res-bar-track"><span class="res-bar-fill" style="width:' + pct + '%;background:' + META[k].color + '"></span></span>';
-    html += '<span class="res-bar-val">' + pct + '%</span>';
-    html += '</div>';
-  });
-  html += '</div>';
-
+function resultDetails(key, tied) {
+  var r = RESULTS[key];
+  var html = tied ? '<div class="res-section"><h4>Explore ' + r.title + '</h4><p>' + r.desc + '</p></div>' : '';
   html += '<div class="res-section"><h4>What you are naturally good at</h4><ul>';
   r.strengths.forEach(function (s) { html += '<li>' + s + '</li>'; });
   html += '</ul></div>';
@@ -686,10 +668,53 @@ function showResults() {
   html += '<div class="res-section"><h4>How to grow this skill</h4><ul>';
   r.growTips.forEach(function (s) { html += '<li>' + s + '</li>'; });
   html += '</ul></div>';
+  return html;
+}
 
-  html += '<div class="res-section"><h4>Your second skill: ' + META[second].emoji + ' ' + r2.title + '</h4><p>' + r2.desc + '</p></div>';
+function showResults() {
+  var scores = computeScores();
+  var ranked = ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; });
+  var total = QUESTIONS.length;
+  var highest = scores[ranked[0]];
+  var leaders = ranked.filter(function (key) { return scores[key] === highest; });
+  var secondHighest = scores[ranked[leaders.length]];
+  var alternatives = ranked.filter(function (key) { return scores[key] > 0 && scores[key] === secondHighest; });
+  var tied = leaders.length > 1;
+  var r = RESULTS[leaders[0]];
 
-  html += '<div class="res-section"><h4>How your top two skills work together</h4><p>Your two strongest skills, <strong>' + r.title + '</strong> and <strong>' + r2.title + '</strong>, work as a team. The best careers for you are the ones that use both. For example, jobs that need ' + r.title.toLowerCase() + ' often need ' + r2.title.toLowerCase() + ' as well. Look for paths where you can use the two together.</p></div>';
+  var html = '<div class="res-top">';
+  if (!tied) html += '<div class="res-emoji">' + META[leaders[0]].emoji + '</div>';
+  html += '<div class="res-label">' + (tied ? 'Skills Tied for First' : 'Your Strongest Skill') + '</div>';
+  html += '<h3 class="res-stream">' + leaders.map(function (key) { return RESULTS[key].title; }).join(' · ') + '</h3>';
+  html += '</div>';
+  html += '<p class="res-desc">' + (tied ? 'Each of these received ' + highest + ' of your ' + total + ' answers. Compare them before choosing what to explore first.' : r.desc) + '</p>';
+  html += '<p class="res-desc">The percentages show your share of answers in each area, rounded to the nearest whole percent.</p>';
+
+  html += '<div class="res-bars">';
+  ORDER.forEach(function (k) {
+    var pct = Math.round((scores[k] / total) * 100);
+    html += '<div class="res-bar-row" data-fcs-score-label="' + META[k].label + '" data-fcs-score-value="' + pct + '">';
+    html += '<span class="res-bar-label">' + META[k].emoji + ' ' + META[k].label + '</span>';
+    html += '<span class="res-bar-track"><span class="res-bar-fill" style="width:' + pct + '%;background:' + META[k].color + '"></span></span>';
+    html += '<span class="res-bar-val">' + pct + '%</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+
+  leaders.forEach(function (key) { html += resultDetails(key, tied); });
+  if (alternatives.length) {
+    html += '<div class="res-section"><h4>' + (alternatives.length === 1 ? 'Your second skill' : 'Other skills tied for second') + '</h4>';
+    alternatives.forEach(function (key) {
+      var alternative = RESULTS[key];
+      html += '<p><strong>' + alternative.title + '</strong> (' + scores[key] + ' of ' + total + ' answers). ' + alternative.desc + '</p>';
+    });
+    html += '</div>';
+  }
+
+  if (!tied && alternatives.length === 1) {
+    html += '<div class="res-section"><h4>How your top two skills work together</h4><p>Try a task that combines <strong>' + r.title + '</strong> and <strong>' + RESULTS[alternatives[0]].title + '</strong>. Look for courses or projects where you can use both.</p></div>';
+  }
 
   html += '<div class="res-section res-highlight"><h4>★ One important point before choosing a degree after 12th</h4>'
     + '<p>Do not choose a course only because it sounds safe, popular, or familiar. A degree creates your base, but the combination of degree direction and skill direction is what shapes your growth. Choose a degree that fits your real aptitude pattern and then build one practical skill stack on top of it.</p>'
@@ -710,6 +735,7 @@ function showResults() {
   var rc = document.getElementById('results-container');
   rc.innerHTML = html;
   rc.style.display = 'block';
+  rc.focus({ preventScroll: true });
   rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -719,6 +745,7 @@ function retakeQuiz() {
   document.getElementById('results-container').style.display = 'none';
   document.getElementById('quiz-container').style.display = 'block';
   renderQuestion(0);
+  document.getElementById('q-text').focus({ preventScroll: true });
   updateProgress();
   document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

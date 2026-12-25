@@ -988,8 +988,9 @@ function selectOption(qIdx, optIdx) {
   renderQuestion(qIdx);
 
   const nextBtn = document.getElementById('btn-next');
-  nextBtn.disabled = false;
-  nextBtn.focus();
+  nextBtn.disabled = isMultiselect && answers[qIdx].length === 0;
+  if (!nextBtn.disabled && !isMultiselect) nextBtn.focus();
+  else document.querySelectorAll('#q-opts .opt-btn')[optIdx]?.focus();
 }
 
 /* ─────────────────────────────────────────────
@@ -1372,28 +1373,14 @@ function calculateLearningStyleAlignment(topLS, riasecPrimary) {
   };
 }
 
-function calculateAptitudeProfile(scores) {
-  var num = scores.num || 0;
-  var ver = scores.ver || 0;
-  var lgc = scores.lgc || 0;
-
-  var max = Math.max(num, ver, lgc);
-  var total = num + ver + lgc;
-
-  var primary = num >= ver && num >= lgc ? 'Numerical' : ver >= num && ver >= lgc ? 'Verbal' : 'Logical';
-  var strength = max > 0 ? Math.round((max / (total || 1)) * 100) : 50;
-
-  return {
-    primary: primary,
-    numerical: num,
-    verbal: ver,
-    logical: lgc,
-    dominanceStrength: strength,
-    profile: strength > 60 ? 'Specialized: ' + primary + ' strength dominant' : 'Balanced across aptitudes',
-    careerImplication: primary === 'Numerical' ? 'Data, statistics, and quantitative roles suit you best.' :
-                      primary === 'Verbal' ? 'Communication, writing, and language-based roles suit you best.' :
-                      'Problem-solving, analysis, and structured thinking roles suit you best.'
-  };
+function aptitudeEvidence(key) {
+  const maximum = QUESTIONS.reduce(function(total, question) {
+    const points = question.opts.map(function(option) { return option.s[key] || 0; });
+    return total + (question.multiselect
+      ? points.reduce(function(sum, value) { return sum + value; }, 0)
+      : Math.max.apply(null, points));
+  }, 0);
+  return maximum ? Math.round(scores[key] / maximum * 100) : 0;
 }
 
 function calculateAdaptability(patterns, conflicts) {
@@ -1486,9 +1473,6 @@ function computeProfile() {
   const lsKeys = ['vis','aud','kin'];
   const topLS = lsKeys.reduce(function(a,b){ return scores[a]>=scores[b]?a:b; });
 
-  // Aptitude
-  const aptMax = Math.max(scores.num, scores.ver, scores.lgc, 1);
-
   // Calculate percentiles for all RIASEC dimensions
   const riasecMax = Math.max(scores.R, scores.I, scores.A, scores.S, scores.E, scores.C);
   var percentiles = {};
@@ -1496,10 +1480,10 @@ function computeProfile() {
     percentiles[k] = calculatePercentile(scores[k], 0, riasecMax);
   });
 
-  // Calculate percentiles for aptitudes
-  percentiles.num = calculatePercentile(scores.num, 0, aptMax);
-  percentiles.ver = calculatePercentile(scores.ver, 0, aptMax);
-  percentiles.lgc = calculatePercentile(scores.lgc, 0, aptMax);
+  // Compare each aptitude with the points available for that area.
+  percentiles.num = aptitudeEvidence('num');
+  percentiles.ver = aptitudeEvidence('ver');
+  percentiles.lgc = aptitudeEvidence('lgc');
 
   // Classify strengths
   var strengths = {};
@@ -1527,7 +1511,6 @@ function computeProfile() {
   var conflictIntensity = calculateConflictIntensity(conflicts);
   var careerReadiness = calculateCareerReadiness(patterns, percentiles, primary);
   var learningStyleAlignment = calculateLearningStyleAlignment(topLS, primary);
-  var aptitudeProfile = calculateAptitudeProfile(scores);
   var adaptabilityIndex = calculateAdaptability(patterns, conflicts);
 
   return {
@@ -1540,7 +1523,6 @@ function computeProfile() {
     topMI: topMI,
     altMI: altMI,
     topLS: topLS,
-    aptMax: aptMax,
     percentiles: percentiles,
     strengths: strengths,
     patterns: patterns,
@@ -1552,7 +1534,6 @@ function computeProfile() {
     conflictIntensity: conflictIntensity,
     careerReadiness: careerReadiness,
     learningStyleAlignment: learningStyleAlignment,
-    aptitudeProfile: aptitudeProfile,
     adaptabilityIndex: adaptabilityIndex
   };
 }
@@ -1564,7 +1545,7 @@ function buildRiasecBars(riasecSorted) {
   const maxScore = Math.max(...riasecSorted.map(function(k){ return scores[k]; }), 1);
   return riasecSorted.map(function(k) {
     const p = RIASEC[k];
-    const pct = Math.max(Math.round((scores[k] / maxScore) * 100), 2);
+    const pct = Math.round((scores[k] / maxScore) * 100);
     return '<div class="rb-row" data-fcs-score-label="' + p.label + '" data-fcs-score-value="' + pct + '">' +
       '<div class="rb-label"><span class="rb-dot" style="background:' + p.color + '"></span>' + p.emoji + ' <strong>' + p.label + '</strong></div>' +
       '<div class="rb-track"><div class="rb-fill" style="width:' + pct + '%;background:' + p.color + '"></div></div>' +
@@ -1576,14 +1557,14 @@ function buildRiasecBars(riasecSorted) {
 /* ─────────────────────────────────────────────
    BUILD APTITUDE BARS
 ───────────────────────────────────────────── */
-function buildAptitudeBars(aptMax) {
+function buildAptitudeBars(aptitudeScores) {
   const items = [
     { key:'num', label:'Numerical', emoji:'🔢', color:'#6366f1' },
     { key:'ver', label:'Verbal',    emoji:'📝', color:'#8b5cf6' },
     { key:'lgc', label:'Logical',   emoji:'🧩', color:'#14b8a6' },
   ];
   return items.map(function(it) {
-    const pct = Math.max(Math.round((scores[it.key] / aptMax) * 100), 2);
+    const pct = aptitudeScores[it.key];
     const level = pct >= 80 ? 'Very Strong' : pct >= 55 ? 'Strong' : pct >= 35 ? 'Moderate' : 'Developing';
     return '<div class="apt-row" data-fcs-score-label="' + it.label + '" data-fcs-score-value="' + pct + '">' +
       '<div class="apt-label">' + it.emoji + ' <strong>' + it.label + '</strong> <span class="apt-level" style="color:' + it.color + '">' + level + ' (' + pct + '%)</span></div>' +
@@ -1847,7 +1828,7 @@ function showResults() {
   var prof = computeProfile();
   var primary = prof.primary, secondary = prof.secondary, riasecSorted = prof.riasecSorted;
   var topStream = prof.topStream, altStream = prof.altStream, streamAdj = prof.streamAdj;
-  var topMI = prof.topMI, altMI = prof.altMI, topLS = prof.topLS, aptMax = prof.aptMax;
+  var topMI = prof.topMI, altMI = prof.altMI, topLS = prof.topLS;
   var percentiles = prof.percentiles;
   var strengths = prof.strengths;
   var patterns = prof.patterns;
@@ -1863,7 +1844,7 @@ function showResults() {
 
   // ── helpers ──────────────────────────────────
   var riasecBars = buildRiasecBars(riasecSorted);
-  var aptBars    = buildAptitudeBars(aptMax);
+  var aptBars    = buildAptitudeBars(percentiles);
   var streamReason = getStreamReasoning(primary, topStream);
 
   // stream star ratings (rank 1-4)
@@ -1999,7 +1980,7 @@ function showResults() {
   html +=
     '<div class="res-section">' +
       '<div class="res-section-header"><span class="res-section-icon" style="background:#6366f120;color:#6366f1">🧠</span><h3>Your Aptitude Strengths</h3></div>' +
-      '<p class="res-section-note">You have natural strengths in these three areas. These are the aptitudes that will help you succeed in school and beyond:</p>' +
+      '<p class="res-section-note">Each percentage shows how many of the points available for that area your answers earned. Use these scores to choose skills to try in a real task.</p>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1rem">' +
         '<div style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:10px;padding:1.25rem">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">' +
@@ -2379,23 +2360,24 @@ function showResults() {
     '</div>';
 
   // Aptitude Profile
-  var aptProfile = prof.aptitudeProfile;
+  var aptitudeLevels = { Numerical: percentiles.num, Verbal: percentiles.ver, Logical: percentiles.lgc };
+  var highestAptitude = Math.max.apply(null, Object.values(aptitudeLevels));
+  var leadingAptitudes = Object.keys(aptitudeLevels).filter(function(label) { return aptitudeLevels[label] === highestAptitude; });
   html +=
     '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.5rem">' +
       '<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">' +
         '<span style="font-size:2rem">💡</span>' +
         '<div>' +
           '<div class="res-stat-title" style="font-weight:800;color:#fff">Aptitude Profile</div>' +
-          '<div class="res-stat-subtitle" style="font-size:12px;color:rgba(255,255,255,.5)">Strongest thinking strength</div>' +
+          '<div class="res-stat-subtitle" style="font-size:12px;color:rgba(255,255,255,.5)">Highest scores from your answers</div>' +
         '</div>' +
       '</div>' +
-      '<div style="font-size:2rem;font-weight:900;color:#f59e0b;margin-bottom:.75rem">' + aptProfile.primary + ' Mind</div>' +
-      '<div style="font-size:1.3rem;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:1rem">' + aptProfile.dominanceStrength + '% dominant</div>' +
-      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:1rem">' + aptProfile.careerImplication + '</div>' +
+      '<div style="font-size:2rem;font-weight:900;color:#f59e0b;margin-bottom:.75rem">' + (highestAptitude ? leadingAptitudes.join(' and ') : 'No leading area this time') + '</div>' +
+      '<div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:1rem">Try a short task in one of these areas and see what you enjoy enough to practise.</div>' +
       '<div style="background:rgba(255,255,255,.02);border-radius:8px;padding:1rem;font-size:11px;color:rgba(255,255,255,.6)">' +
-        '<div style="margin-bottom:.5rem;display:flex;justify-content:space-between"><span>Numerical:</span> <strong>' + aptProfile.numerical + '</strong></div>' +
-        '<div style="margin-bottom:.5rem;display:flex;justify-content:space-between"><span>Verbal:</span> <strong>' + aptProfile.verbal + '</strong></div>' +
-        '<div style="display:flex;justify-content:space-between"><span>Logical:</span> <strong>' + aptProfile.logical + '</strong></div>' +
+        '<div style="margin-bottom:.5rem;display:flex;justify-content:space-between"><span>Numerical:</span> <strong>' + aptitudeLevels.Numerical + '%</strong></div>' +
+        '<div style="margin-bottom:.5rem;display:flex;justify-content:space-between"><span>Verbal:</span> <strong>' + aptitudeLevels.Verbal + '%</strong></div>' +
+        '<div style="display:flex;justify-content:space-between"><span>Logical:</span> <strong>' + aptitudeLevels.Logical + '%</strong></div>' +
       '</div>' +
     '</div>';
 

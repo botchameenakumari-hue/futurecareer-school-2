@@ -239,7 +239,7 @@ const scaleRule = SCALE_RULE;
 
         <div id="q-display">
           <p id="q-num" class="q-num">Question 1</p>
-          <p id="q-text" class="q-text">Loading...</p>
+          <p id="q-text" class="q-text" tabindex="-1">Loading...</p>
           <div id="q-opts" class="q-opts"></div>
         </div>
 
@@ -249,7 +249,7 @@ const scaleRule = SCALE_RULE;
         </div>
       </div>
 
-      <div id="results-container" class="results-box" style="display:none" aria-live="polite"></div>
+      <div id="results-container" class="results-box" tabindex="-1" style="display:none" aria-live="polite"></div>
     </div>
   </section>
   </div>
@@ -571,6 +571,7 @@ function renderQuestion(idx) {
     btn.type = 'button';
     btn.className = 'opt-btn' + (answers[idx] === i ? ' selected' : '');
     btn.innerHTML = '<span class="opt-letter">' + String.fromCharCode(65 + i) + '</span><span class="opt-text">' + opt.t + '</span>';
+    btn.setAttribute('aria-pressed', String(answers[idx] === i));
     btn.onclick = function () { selectOption(idx, i); };
     box.appendChild(btn);
   });
@@ -582,7 +583,11 @@ function renderQuestion(idx) {
 
 function selectOption(idx, optIdx) {
   answers[idx] = optIdx;
-  renderQuestion(idx);
+  document.querySelectorAll('#q-opts .opt-btn').forEach(function (button, i) {
+    button.classList.toggle('selected', i === optIdx);
+    button.setAttribute('aria-pressed', String(i === optIdx));
+  });
+  document.getElementById('btn-next').disabled = false;
   updateProgress();
 }
 
@@ -591,6 +596,7 @@ function nextQuestion() {
   if (currentQ === QUESTIONS.length - 1) { showResults(); return; }
   currentQ++;
   renderQuestion(currentQ);
+  document.getElementById('q-text').focus({ preventScroll: true });
   updateProgress();
   document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -599,6 +605,7 @@ function prevQuestion() {
   if (currentQ === 0) return;
   currentQ--;
   renderQuestion(currentQ);
+  document.getElementById('q-text').focus({ preventScroll: true });
   updateProgress();
   document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -623,33 +630,9 @@ function computeScores() {
   return s;
 }
 
-function showResults() {
-  var scores = computeScores();
-  var ranked = ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; });
-  var top = ranked[0];
-  var second = ranked[1];
-  var total = QUESTIONS.length;
-  var r = RESULTS[top];
-
-  var html = '';
-  html += '<div class="res-top">';
-  html += '<div class="res-emoji">' + META[top].emoji + '</div>';
-  html += '<div class="res-label">Your Best-Fit Stream</div>';
-  html += '<div class="res-stream">' + r.title + '</div>';
-  html += '</div>';
-  html += '<p class="res-desc">' + r.desc + '</p>';
-
-  html += '<div class="res-bars">';
-  ORDER.forEach(function (k) {
-    var pct = Math.round((scores[k] / total) * 100);
-    html += '<div class="res-bar-row">';
-    html += '<span class="res-bar-label">' + META[k].emoji + ' ' + META[k].label + '</span>';
-    html += '<span class="res-bar-track"><span class="res-bar-fill" style="width:' + pct + '%;background:' + META[k].color + '"></span></span>';
-    html += '<span class="res-bar-val">' + pct + '%</span>';
-    html += '</div>';
-  });
-  html += '</div>';
-
+function resultDetails(key, tied) {
+  var r = RESULTS[key];
+  var html = tied ? '<div class="res-section"><h4>Explore ' + r.title + '</h4><p>' + r.desc + '</p></div>' : '';
   html += '<div class="res-section"><h4>Why this stream fits you</h4><p>' + r.fit + '</p></div>';
 
   html += '<div class="res-section"><h4>What this says about you</h4><ul>';
@@ -670,13 +653,54 @@ function showResults() {
 
   html += '<div class="res-section"><h4>One thing to think about</h4><p>' + r.watchOut + '</p></div>';
 
-  html += '<div class="res-section"><h4>Your second-best stream</h4><p>' + META[second].emoji + ' <strong>' + RESULTS[second].title + '</strong>, ' + RESULTS[second].fit + ' Keep this in mind as a backup while you decide.</p></div>';
-
-  if (top === 'pcb') {
+  if (key === 'pcb') {
     html += '<div class="res-section res-warn"><h4>⚠️ Please read this carefully, about the Biology path</h4>'
       + '<p>Biology is a wonderful subject, but be honest with yourself about the careers that come after it. The medical path is extremely competitive. Every year a very large number of students compete through the NEET exam for a small number of good MBBS seats, and the tough competition starts all over again for PG (specialisation) seats. Becoming a settled, successful doctor takes many years of very hard study, and it truly works out for only a small share of the students who start.</p>'
       + '<p>The other biology paths, biotechnology, bioinformatics, and research, sound exciting, but in India these fields are still growing slowly. Many are not fully developed yet, good jobs can be limited, and the pay often does not match the long years of study and effort. Growth in the pharma industry is also slow.</p>'
       + '<p>This does not mean you must drop Biology. If it is truly your passion, you can still choose it, but choose it with open eyes, knowing the real picture, not only the dream. For many students who like science, the MPC group (Maths, Physics, Chemistry) is a safer and more flexible choice. Please talk to a career guidance expert before you decide.</p></div>';
+  }
+  return html;
+}
+
+function showResults() {
+  var scores = computeScores();
+  var ranked = ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; });
+  var total = QUESTIONS.length;
+  var highest = scores[ranked[0]];
+  var leaders = ranked.filter(function (key) { return scores[key] === highest; });
+  var secondHighest = scores[ranked[leaders.length]];
+  var alternatives = ranked.filter(function (key) { return scores[key] > 0 && scores[key] === secondHighest; });
+  var tied = leaders.length > 1;
+  var r = RESULTS[leaders[0]];
+
+  var html = '<div class="res-top">';
+  if (!tied) html += '<div class="res-emoji">' + META[leaders[0]].emoji + '</div>';
+  html += '<div class="res-label">' + (tied ? 'Streams Tied for First' : 'Your Best-Fit Stream') + '</div>';
+  html += '<h3 class="res-stream">' + leaders.map(function (key) { return RESULTS[key].title; }).join(' · ') + '</h3>';
+  html += '</div>';
+  html += '<p class="res-desc">' + (tied ? 'Each of these received ' + highest + ' of your ' + total + ' answers. Compare them before choosing what to explore first.' : r.desc) + '</p>';
+  html += '<p class="res-desc">The percentages show your share of answers in each area, rounded to the nearest whole percent.</p>';
+
+  html += '<div class="res-bars">';
+  ORDER.forEach(function (k) {
+    var pct = Math.round((scores[k] / total) * 100);
+    html += '<div class="res-bar-row" data-fcs-score-label="' + META[k].label + '" data-fcs-score-value="' + pct + '">';
+    html += '<span class="res-bar-label">' + META[k].emoji + ' ' + META[k].label + '</span>';
+    html += '<span class="res-bar-track"><span class="res-bar-fill" style="width:' + pct + '%;background:' + META[k].color + '"></span></span>';
+    html += '<span class="res-bar-val">' + pct + '%</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+
+  leaders.forEach(function (key) { html += resultDetails(key, tied); });
+  if (alternatives.length) {
+    html += '<div class="res-section"><h4>' + (alternatives.length === 1 ? 'Your second-best stream' : 'Other streams tied for second') + '</h4>';
+    alternatives.forEach(function (key) {
+      var alternative = RESULTS[key];
+      html += '<p><strong>' + alternative.title + '</strong> (' + scores[key] + ' of ' + total + ' answers). ' + alternative.fit + '</p>';
+    });
+    html += '</div>';
   }
 
   html += '<div class="res-section res-highlight"><h4>★ One important point for every student</h4>'
@@ -698,6 +722,7 @@ function showResults() {
   var rc = document.getElementById('results-container');
   rc.innerHTML = html;
   rc.style.display = 'block';
+  rc.focus({ preventScroll: true });
   rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -707,6 +732,7 @@ function retakeQuiz() {
   document.getElementById('results-container').style.display = 'none';
   document.getElementById('quiz-container').style.display = 'block';
   renderQuestion(0);
+  document.getElementById('q-text').focus({ preventScroll: true });
   updateProgress();
   document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

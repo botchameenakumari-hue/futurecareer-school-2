@@ -18,6 +18,7 @@ export interface Props {
   jsonLd?: object | object[];
   suppressBofuVisuals?: boolean;
   suppressBofuContext?: boolean;
+  hasMainLandmark?: boolean;
 }
 
 const {
@@ -32,6 +33,7 @@ const {
   jsonLd,
   suppressBofuVisuals = false,
   suppressBofuContext = false,
+  hasMainLandmark = false,
 } = Astro.props;
 
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
@@ -52,7 +54,7 @@ const assessmentPagesWithOwnMain = [
   '/vark-learning-style-test/',
   '/verbal-reasoning-test/',
 ];
-const needsContentLandmark = isCareerGuidanceService || (isAssessmentService && !assessmentPagesWithOwnMain.some((path) => Astro.url.pathname.endsWith(path)));
+const needsContentLandmark = !hasMainLandmark && (isCareerGuidanceService || (isAssessmentService && !assessmentPagesWithOwnMain.some((path) => Astro.url.pathname.endsWith(path))));
 ---
 
 <!doctype html>

@@ -124,8 +124,9 @@ const plansMode = resolveAssessmentPlansMode(
 );
 const plansConfig = getAssessmentPlansConfig(plansMode);
 const showRelevantAssessmentChoices = relevantAssessmentTargets.length > 1;
-const heroPrimaryHref = quickTest ? '#quick-test' : showRelevantAssessmentChoices ? '#hero-assessment-choices' : target.href;
-const heroPrimaryLabel = quickTest ? 'Start the free test now' : showRelevantAssessmentChoices ? 'Choose Your Free Assessment' : target.label;
+const directStreamTest = page.slug === 'stream-selection-test';
+const heroPrimaryHref = quickTest ? '#quick-test' : directStreamTest || !showRelevantAssessmentChoices ? target.href : '#hero-assessment-choices';
+const heroPrimaryLabel = quickTest ? 'Start the free test now' : directStreamTest ? 'Start the free stream selector' : showRelevantAssessmentChoices ? 'Choose Your Free Assessment' : target.label;
 const heroSecondaryHref = plansConfig.jumpHref;
 const heroSecondaryLabel = plansConfig.jumpLabel;
 const visibleRelatedPhrases = [

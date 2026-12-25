@@ -143,6 +143,7 @@ async function capturePdfDownload(page) {
 
 async function assertPdfDownload(page, expectedFileName, pageErrors) {
   await expect(page.locator('.assessment-report-actions--top')).toBeVisible();
+  await expect(page.getByRole('button', { name: /download short summary/i })).toHaveCount(0);
   const download = await capturePdfDownload(page);
   expect(download.suggestedFilename()).toBe(expectedFileName);
 
@@ -181,4 +182,21 @@ test.describe('assessment report export', () => {
       await assertPdfDownload(page, config.fileName, pageErrors);
     });
   }
+});
+
+test('the Class 10 stream selector shows all co-leaders for equal answer counts', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/services/assessments/stream-selector-test-after-10th/');
+  const options = page.locator('#q-opts .opt-btn');
+  const answers = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3];
+  for (const answer of answers) {
+    await options.nth(answer).click();
+    await expect(options.nth(answer)).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#btn-next').click();
+  }
+  const result = page.locator('#results-container');
+  await expect(result.locator('.res-label')).toHaveText('Streams Tied for First');
+  await expect(result.locator('.res-stream')).toContainText(/Science.*Commerce/);
+  await expect(result.getByRole('heading', { name: /Explore .+/ })).toHaveCount(3);
+  await expect(result).toContainText('Each of these received 4 of your 15 answers');
 });

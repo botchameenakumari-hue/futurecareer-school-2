@@ -3180,7 +3180,7 @@ const ALL_ASSESSMENT_PAGES: AssessmentPage[] = [
     h1: 'Stream selection test',
     pill: 'Free stream-choice assessment for after Class 10',
     heroSub:
-      'A stream selection test should help before Science, Commerce, or Arts choices harden into years of drift. Start with not generic stream advice. It is a free test that narrows fit and direction.',
+      'Compare Science with Maths, Science with Biology, Commerce, and Humanities after Class 10. The free stream selector uses 15 questions about your interests and gives you a result you can discuss with a parent or teacher.',
     target: 'stream10',
     relatedTargets: ['aptitude10', 'class10'],
     relatedPhrases: ['stream selection test', 'stream choice test', 'which stream should I choose test', 'stream suitability test', 'stream choosing test', 'which stream is best for me test'],
