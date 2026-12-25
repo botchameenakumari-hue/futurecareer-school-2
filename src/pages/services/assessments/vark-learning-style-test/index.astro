@@ -53,15 +53,15 @@ const faqs = [
   },
   {
     q: 'How is my learning-style blend calculated?',
-    a: 'You rate 24 learning situations across the four VARK channels (six per channel). Each channel gets a 0-100 score, and your top two, in order, form your reported learning-style blend.',
+    a: 'You rate 24 situations, with six prompts for each channel. The 1–5 ratings are converted to a 0–100 average for each channel. The report shows the highest-rated channels, including ties. These are self-ratings, not a measure of which method will improve your results.',
   },
   {
     q: 'Does research fully support fixed learning styles?',
-    a: 'Learning-style preferences can be a genuinely useful, motivating way to study, but research on matching teaching methods strictly to a fixed style is mixed. Treat your result as a preference to experiment with, not a rule about how you are able to learn.',
+    a: 'Research does not support the idea that matching instruction to a fixed learning style reliably improves outcomes. Treat your result as a self-reported preference and compare study methods against your actual recall and performance.',
   },
   {
     q: 'Can my learning style change?',
-    a: 'Yes. Preferences can shift with subject, context, and practice. Many people also learn best from a mix of methods rather than one channel alone, especially for complex or unfamiliar material.',
+    a: 'Preferences can shift with subject, context, and practice. You can try more than one study method and keep the ones that help you understand and recall the material.',
   },
   {
     q: 'Should I choose a career based on my learning style?',
@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     q: 'Can I download the result?',
-    a: 'Yes. The PDF includes all four channel scores, your learning-style blend, study strategies, career-environment notes, and all 24 responses.',
+    a: 'Yes. The PDF includes all four channel scores, your highest-rated channels, study-strategy experiments, and all 24 responses.',
   },
 ];
 
@@ -89,7 +89,7 @@ const jsonLd = [
     '@type': 'WebApplication',
     name: 'Free VARK Learning Style Test',
     alternateName: 'VARK Study Style Test',
-    description: 'A free original 24-statement VARK-style learning-preference assessment with four channel scores, a learning-style blend, study strategies, and a downloadable report.',
+    description: 'A free original 24-statement VARK-style learning-preference self-check with four channel scores, tie-aware study suggestions, and a downloadable report.',
     url: pageUrl,
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Any',
@@ -112,7 +112,7 @@ const jsonLd = [
 
 <BaseLayout
   title="VARK Learning Style Test | Free Study Style Test"
-  description="Take a free VARK-style learning style test. Get all four channel scores, your learning-style blend, study strategies, and a free detailed PDF report."
+  description="Take a free VARK-style learning preference test. Get all four self-rating scores, tied highest-rated channels, study experiments, and a free detailed PDF report."
   canonical={pageUrl}
   jsonLd={jsonLd}
 >
@@ -131,7 +131,7 @@ const jsonLd = [
         </nav>
         <div class="eyebrow"><span></span> Four learning-preference channels</div>
         <h1>VARK Learning Style <span>Test</span></h1>
-        <p class="hero-sub">Rate 24 real learning situations and get your Visual, Auditory, Read/Write, and Kinesthetic scores, your learning-style blend, and practical study strategies you can use this week.</p>
+        <p class="hero-sub">Rate 24 learning situations to see your Visual, Auditory, Read/Write, and Kinesthetic self-ratings, including any ties, plus study strategies to test this week.</p>
         <div class="hero-stats" aria-label="Assessment details">
           <div><strong>24</strong><span>original statements</span></div>
           <div><strong>4</strong><span>learning channels</span></div>
@@ -151,7 +151,7 @@ const jsonLd = [
     <div class="assessment-first-flow">
     <section class="type-section">
       <div class="container">
-        <div class="section-heading"><span class="section-kicker">Four learning channels</span><h2>Most people learn best from a blend</h2><p>The report scores all four channels and reports your top two together, instead of forcing you into a single style.</p></div>
+        <div class="section-heading"><span class="section-kicker">Four learning-preference channels</span><h2>Explore the study methods you tend to rate highly</h2><p>The report shows all four self-rating averages. When multiple channels tie, it reports the shared lead.</p></div>
         <div class="type-grid">
           <article class="type-card type-card--v"><b>V</b><h3>Visual</h3><p>Diagrams, charts, colour, and images.</p></article>
           <article class="type-card type-card--a"><b>A</b><h3>Auditory</h3><p>Listening, discussion, and talking ideas through.</p></article>
@@ -200,7 +200,7 @@ const jsonLd = [
         <div><span class="section-kicker">Use it as a study starting point</span><h2>Turn a preference into a real study system</h2></div>
         <div class="method-grid">
           <article><strong>1</strong><h3>Notice</h3><p>See which channels help you retain material fastest and which feel like a struggle.</p></article>
-          <article><strong>2</strong><h3>Combine</h3><p>Use your top two channels together for difficult material instead of relying on one alone.</p></article>
+          <article><strong>2</strong><h3>Combine</h3><p>For difficult material, try combining methods and compare what you remember with using one method alone.</p></article>
           <article><strong>3</strong><h3>Test</h3><p>Try one new study method from your report and check your actual recall a week later.</p></article>
           <article><strong>4</strong><h3>Adapt</h3><p>Switch methods by subject. A style that works for one topic may not work for another.</p></article>
         </div>
@@ -312,48 +312,45 @@ const jsonLd = [
       return{type:type,name:TYPES[type].name,label:TYPES[type].label,color:TYPES[type].color,score:score};
     });
     var ranked=typeResults.slice().sort(function(a,b){return b.score-a.score||ORDER.indexOf(a.type)-ORDER.indexOf(b.type);});
-    var top2=ranked.slice(0,2),blendCode=top2.map(function(item){return item.type;}).join('');
+    var cutoff=ranked[1].score;
+    var leadingChannels=ranked.filter(function(item){return item.score>=cutoff;});
+    var blendCode=leadingChannels.map(function(item){return item.type;}).join('');
     var spread=ranked[0].score-ranked[1].score;
-    var blendLabel=spread<=10?'Your top two channels are close together, so a mixed, multi-channel study method will likely work best for you.':spread<=25?'Your top channel leads clearly, with your second channel useful for specific kinds of material.':'Your top channel clearly leads your usual learning pattern, with your second channel as a smaller supporting method.';
+    var blendLabel=spread===0?'Your highest channel ratings are tied. This self-rating does not show which study method will work best.':spread<=10?'Your two highest channel ratings are close. Try methods from both and compare your recall.':spread<=25?'One channel received a somewhat higher rating in this quiz. Check it against your actual study results.':'One channel received a higher rating in this quiz. That is a self-reported preference, not evidence that the method improves learning.';
     var flatness=ranked[0].score-ranked[3].score;
-    var flatnessLabel=flatness<=20?'Your four scores are fairly close together, so you likely learn reasonably well across multiple formats rather than depending heavily on one channel.':'Your scores show a clearer preference pattern, so matching study material to your top channels is likely to make a bigger difference.';
+    var flatnessLabel=flatness<=20?'Your four self-ratings are fairly close together. Experiment with different formats and compare your recall.':'Your self-ratings vary across channels. The scores do not show whether matching a method to a channel improves learning.';
     var neutralCount=answers.filter(function(value){return value===3;}).length,extremeCount=answers.filter(function(value){return value===1||value===5;}).length,changedCount=changes.filter(function(value){return value>0;}).length,run=longestRun(answers),elapsed=Math.max(1,round(times.reduce(function(a,b){return a+b;},0)));
     var responseSummary=neutralCount>=9?'You used the "somewhat" rating often. That may reflect genuine range or uncertainty; test real study methods before drawing a strong conclusion.':extremeCount>=14?'You used many strong ratings. Check whether they reflect a repeated real pattern rather than a general impression.':run>=7?'A long sequence used the same rating. This may be genuine, but review whether attention or a response habit influenced the pattern.':'The response pattern includes a workable mix of ratings, though it still needs validation against your real study results.';
-    var primary=TYPES[top2[0].type],secondary=TYPES[top2[1].type];
-    var profileTitle=primary.name+' with '+secondary.name;
-    var profileSummary='Your strongest learning channel is '+primary.name+' ('+primary.label+') at '+ranked[0].score+'%, followed by '+secondary.name+' ('+secondary.label+') at '+ranked[1].score+'%. '+blendLabel;
+    var primary=TYPES[leadingChannels[0].type],secondary=TYPES[leadingChannels[1].type];
+    var profileTitle=leadingChannels.length===4?'All four channels share the top rating':leadingChannels.length>2?'Several channels share the top rating':primary.name+' and '+secondary.name+' self-ratings';
+    var profileSummary='Highest-rated channels in this set of 24 self-ratings: '+leadingChannels.map(function(item){return item.name+' ('+item.score+'%)';}).join(', ')+'. These scores do not measure study effectiveness. '+blendLabel;
     function mergeUnique(a,b){var seen={},out=[];a.concat(b).forEach(function(item){if(!seen[item]){seen[item]=true;out.push(item);}});return out;}
-    var strategies=mergeUnique(primary.strategies,secondary.strategies).slice(0,6);
-    var careerNotes=mergeUnique(primary.careers,secondary.careers).slice(0,6);
-    var skillPlan=mergeUnique(primary.skills,secondary.skills).slice(0,5);
-    var highPayNotes=[primary.name+': '+primary.highPay,secondary.name+': '+secondary.highPay];
+    var strategies=leadingChannels.reduce(function(items,item){return mergeUnique(items,TYPES[item.type].strategies);},[]).slice(0,6);
+    var skillPlan=leadingChannels.reduce(function(items,item){return mergeUnique(items,TYPES[item.type].skills);},[]).slice(0,5);
     var experiments=[
-      'Convert one difficult topic into '+primary.name.toLowerCase()+' format this week and test your recall three days later.',
-      'Try one study method from '+secondary.name.toLowerCase()+' for a subject that is currently not working well.',
-      'Combine your top two channels for your hardest subject and compare the result with using one channel alone.',
-      'Ask a teacher, mentor, or manager for material in a format closer to your top channel when it is available.'
+      'Choose one study method from your highest-rated channels and test your recall three days later.',
+      'Try a different method for a subject that is currently not working well and compare the result.',
+      'For a difficult topic, try combining two methods and compare with using one method alone.',
+      'Ask a teacher or mentor for another explanation format when available, then check what you remember.'
     ];
     var responses=QUESTIONS.map(function(q,index){return{number:index+1,question:q,value:answers[index],score:scoreAnswer(answers[index]),time:round(times[index]),changed:changes[index]};});
     var audienceData=AUDIENCE[audience];
-    return{typeResults:ranked,top2:top2,blendCode:blendCode,primary:primary,secondary:secondary,spread:spread,blendLabel:blendLabel,flatness:flatness,flatnessLabel:flatnessLabel,profileTitle:profileTitle,profileSummary:profileSummary,strategies:strategies,careerNotes:careerNotes,skillPlan:skillPlan,highPayNotes:highPayNotes,experiments:experiments,responses:responses,neutralCount:neutralCount,extremeCount:extremeCount,changedCount:changedCount,longestRun:run,elapsed:elapsed,responseSummary:responseSummary,audience:audienceData,
-      validationPlan:['Week 1 - Convert one topic into your top-channel format and test your recall three days later.','Week 2 - Try one method from your second channel on a subject that is not currently working well.','Week 3 - Combine your top two channels for your hardest subject and compare the result.','Week 4 - Compare evidence from all three weeks against this report before settling on a permanent study system.'],
+    return{typeResults:ranked,leadingChannels:leadingChannels,blendCode:blendCode,primary:primary,secondary:secondary,spread:spread,blendLabel:blendLabel,flatness:flatness,flatnessLabel:flatnessLabel,profileTitle:profileTitle,profileSummary:profileSummary,strategies:strategies,skillPlan:skillPlan,experiments:experiments,responses:responses,neutralCount:neutralCount,extremeCount:extremeCount,changedCount:changedCount,longestRun:run,elapsed:elapsed,responseSummary:responseSummary,audience:audienceData,
+      validationPlan:['Week 1 - Try one method from a highest-rated channel and test your recall three days later.','Week 2 - Try a different method on a subject that is not currently working well.','Week 3 - Combine two methods for a difficult topic and compare the result with using one method alone.','Week 4 - Compare your recall evidence before keeping or dropping any method.'],
       decisionFilters:['Retention evidence - do you actually remember more using your top-channel method, tested a few days later?','Subject evidence - does the same channel work across different kinds of material, or only some?','Time evidence - does the method fit realistically into your available study time?','Combination evidence - does mixing two channels outperform using one channel alone for hard material?','Consistency evidence - are you actually able to stick with the method, not just find it appealing?'],
-      retestPlan:['Wait at least four to six weeks so the same situations feel less familiar.','Retake after trying at least two real study methods from your report, not only from memory.','Compare all four channel scores, not only your top two.','Investigate a change of 15 points or more by considering new subjects, formats, or deliberate practice.']
+      retestPlan:['Wait at least four to six weeks so the same situations feel less familiar.','Retake after trying real study methods from your report, not only from memory.','Compare all four channel scores and note any ties.','Check whether score changes match what you observed about recall and understanding.']
     };
   }
   function listHtml(items){return'<ul class="signal-list">'+items.map(function(item){return'<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul>';}
   function showResults(){
     latestReport=buildReport();var r=latestReport;
     var typeHtml=r.typeResults.map(function(item,index){return'<article class="type-result" style="--vark:'+item.color+'"><div class="type-result-head"><div><h5>'+(index+1)+'. '+item.name+' ('+item.label+')</h5></div><strong>'+item.score+'%</strong></div><div class="type-track"><i style="width:'+item.score+'%"></i></div></article>';}).join('');
-    var careerCards=function(items){return items.map(function(item){return'<article class="career-card"><span>Worth exploring</span><b>'+escapeHtml(item)+'</b></article>';}).join('');};
     var responseHtml=r.responses.map(function(item){var label={1:'Not at all',2:'A little',3:'Somewhat',4:'A lot',5:'Strongly helps'}[item.value];return'<div class="response-row"><b>'+item.number+'</b><div><strong>'+escapeHtml(item.question.text)+'</strong><p>'+TYPES[item.question.type].name+'</p></div><span>'+label+' | '+item.time+' sec'+(item.changed?' | changed '+item.changed+'x':'')+'</span></div>';}).join('');
-    resultShell.innerHTML='<div class="result-head"><div class="code-mark"><strong>'+r.blendCode+'</strong><span>Learning blend</span></div><div><span class="result-kicker">'+r.audience.label+' result</span><h3>'+escapeHtml(r.profileTitle)+'</h3><p>'+escapeHtml(r.profileSummary)+'</p></div></div>'+
-      '<div class="result-metrics"><div class="result-metric"><strong>'+r.typeResults[0].score+'%</strong><span>Top channel score</span></div><div class="result-metric"><strong>'+r.spread+' pts</strong><span>Gap between top two channels</span></div><div class="result-metric"><strong>'+r.neutralCount+'/'+TOTAL+'</strong><span>"Somewhat" ratings</span></div><div class="result-metric"><strong>'+formatDuration(r.elapsed)+'</strong><span>Active completion time</span></div></div>'+
-      '<div class="result-section"><h4>Your four VARK channel scores</h4><p>Scores are based only on these 24 situations and are not a diagnostic measure. Your top two, in order, form your learning-style blend.</p><div class="type-results">'+typeHtml+'</div></div>'+
+    resultShell.innerHTML='<div class="result-head"><div class="code-mark"><strong>'+r.blendCode+'</strong><span>Highest-rated channels</span></div><div><span class="result-kicker">'+r.audience.label+' result</span><h3>'+escapeHtml(r.profileTitle)+'</h3><p>'+escapeHtml(r.profileSummary)+'</p></div></div>'+
+      '<div class="result-metrics"><div class="result-metric"><strong>'+r.typeResults[0].score+'%</strong><span>Highest self-rating</span></div><div class="result-metric"><strong>'+r.spread+' pts</strong><span>Gap between top scores</span></div><div class="result-metric"><strong>'+r.neutralCount+'/'+TOTAL+'</strong><span>"Somewhat" ratings</span></div><div class="result-metric"><strong>'+formatDuration(r.elapsed)+'</strong><span>Active completion time</span></div></div>'+
+      '<div class="result-section"><h4>Your four VARK channel scores</h4><p>Scores are averages of your ratings in these 24 situations. Tied channels are reported together. They are not a diagnostic measure or a test of which study method improves performance.</p><div class="type-results">'+typeHtml+'</div></div>'+
       '<div class="result-section"><h4>How much weight should this blend carry?</h4><div class="insight-grid"><article><h5>Blend pattern</h5><p>'+escapeHtml(r.blendLabel)+'</p></article><article><h5>Profile shape</h5><p>'+escapeHtml(r.flatnessLabel)+'</p></article><article><h5>Response pattern</h5><p>'+escapeHtml(r.responseSummary)+'</p></article><article><h5>Ratings reconsidered</h5><p>'+r.changedCount+' situations were re-rated. Reconsidering is fine; use real study results when two ratings both feel plausible.</p></article></div></div>'+
-      '<div class="result-section"><h4>Study strategies for your top two channels</h4>'+listHtml(r.strategies)+'</div>'+
-      '<div class="result-section"><h4>Career environments where this learning style is a natural advantage</h4><p>These are directions worth investigating, not guarantees. Every field rewards more than one learning style.</p><div class="career-grid">'+careerCards(r.careerNotes)+'</div></div>'+
-      '<div class="result-section"><h4>Where higher pay tends to concentrate in your top channels</h4><p>These are general, directional patterns, not guaranteed figures. Always verify current compensation against live job listings for your city and experience level.</p>'+listHtml(r.highPayNotes)+'</div>'+
+      '<div class="result-section"><h4>Study strategies to try from your highest-rated channels</h4><p>Treat these as experiments. Compare your actual understanding and recall rather than assuming that a preferred format is more effective.</p>'+listHtml(r.strategies)+'</div>'+
       '<div class="result-section"><h4>Skills worth building next</h4>'+listHtml(r.skillPlan)+'</div>'+
       '<div class="result-section"><h4>Four practical experiments</h4>'+listHtml(r.experiments)+'</div>'+
       '<div class="result-section"><h4>'+escapeHtml(r.audience.title)+'</h4><p>'+escapeHtml(r.audience.body)+'</p><div class="insight-grid"><article><h5>Apply the result now</h5>'+listHtml(r.audience.actions)+'</article><article><h5>Important caution</h5><p>'+escapeHtml(r.audience.caution)+'</p></article></div></div>'+
