@@ -3,6 +3,7 @@
 // Without --strict it only reports. With --strict it exits 1 when any rule fails.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { isCaptionOptionalPortrait } from '../integrations/article-portrait-covers.mjs';
 
 const strict = process.argv.includes('--strict');
 const scope = (process.argv.find((a) => a.startsWith('--scope=')) || '--scope=all').split('=')[1];
@@ -121,7 +122,9 @@ for (const file of walk(dist)) {
     const imageAt = body.indexOf(tag);
     const figureStart = body.lastIndexOf('<figure', imageAt);
     const figureEnd = body.indexOf('</figure>', imageAt);
-    const figureMarkup = figureStart >= 0 && figureEnd > figureStart ? body.slice(figureStart, figureEnd + 9) : '';
+    const figureMarkup = figureStart >= 0 && figureEnd > imageAt && body.lastIndexOf('</figure>', imageAt) < figureStart
+      ? body.slice(figureStart, figureEnd + '</figure>'.length)
+      : '';
     const alt = attr(tag, 'alt') || '';
     const hasContextArt = /<picture\b[^>]*\bclass="[^"]*\bbofu-context-art\b[^"]*"[^>]*>[\s\S]*?<\/picture>/i.test(figureMarkup);
     const hasContextTranscript = /<ol\b[^>]*\bclass="[^"]*\bbofu-context-art-text\b[^"]*"[^>]*>(?=[\s\S]*?<li\b)[\s\S]*?<\/ol>/i.test(figureMarkup);
@@ -151,9 +154,9 @@ for (const file of walk(dist)) {
         && attr(tag, 'alt').length >= 25;
       const coverKey = body.match(/<figure\b[^>]*\bdata-cover-art="([a-z-]+)"[^>]*>/)?.[1];
       const illustratedCover = Boolean(coverKey && src === '/images/blog/editorial-covers/' + coverKey + '.webp' && info.w >= 480 && info.w * 3 === info.h * 2 && attr(tag, 'alt').length >= 25);
-      const portraitKey = body.match(/<figure\b[^>]*\bdata-portrait-cover="([a-z0-9-]+)"[^>]*>/)?.[1];
-      const portraitCover = Boolean(portraitKey && src === '/images/blog/individual-portraits/' + portraitKey + '.webp'
-        && info.w * 3 === info.h * 2 && attr(tag, 'alt').length >= 25);
+      const portraitKey = attr(figureMarkup.match(/^<figure\b[^>]*>/)?.[0] || '', 'data-portrait-cover');
+      const portraitCover = isCaptionOptionalPortrait(route, portraitKey, src)
+        && info.w * 3 === info.h * 2 && alt.length >= 25;
       const comparisonArt = /^\/images\/blog\/section-comparisons\//.test(src) &&
         /<div class="article-comparison-art" data-source-comparison="[\w-]+"><picture>[^]*$/i.test(body.slice(Math.max(0, body.indexOf(tag) - 300), body.indexOf(tag)));
       if (!isFigure && !captionFreeEditorialCover && !illustratedCover && !portraitCover && !comparisonArt) fail('explanatory image has no caption', route, src);

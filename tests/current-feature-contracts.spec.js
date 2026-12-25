@@ -103,7 +103,8 @@ test('career route finder compares two routes without making a ranking claim', a
   await cards.nth(0).locator('[data-compare]').click();
   await cards.nth(1).locator('[data-compare]').click();
   await expect(page.locator('#crf-compare')).toBeVisible();
-  await expect(page.locator('#crf-compare')).toContainText('structured trade-off worksheet');
+  await expect(page.locator('#crf-compare')).toContainText('trade-off worksheet');
+  await expect(page.locator('#crf-compare').getByRole('heading', { name: 'Compare 2 routes' })).toBeVisible();
   await expect(page.locator('#crf-compare table')).toBeVisible();
 });
 

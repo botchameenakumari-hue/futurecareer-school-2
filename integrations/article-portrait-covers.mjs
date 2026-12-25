@@ -620,6 +620,12 @@ const coverCaptions = new Map([
   ['/blog/skills/stress-and-coping-skills-for-students-and-freshers-india/', 'Break the next task into one action you can finish today; leave the rest for later.'],
 ]);
 
+const portraitSource = (key) => key.startsWith('/images/') ? key : '/images/blog/individual-portraits/' + key + '.webp';
+
+export function isCaptionOptionalPortrait(route, key, src) {
+  return Boolean(key && covers.get(route)?.[0] === key && portraitSource(key) === src && !coverCaptions.has(route));
+}
+
 export function applyArticlePortrait(html, route) {
   const entry = covers.get(route);
   if (!entry) return null;
@@ -634,8 +640,8 @@ export function applyArticlePortrait(html, route) {
   visit(doc);
   const [key, alt, socialOverride] = entry;
   const caption = coverCaptions.get(route);
-  const base = key.startsWith('/images/') ? key.replace(/\.(?:webp|jpe?g)$/i, '') : '/images/blog/individual-portraits/' + key;
-  const src = key.startsWith('/images/') ? key : base + '.webp';
+  const src = portraitSource(key);
+  const base = src.replace(/\.(?:webp|jpe?g)$/i, '');
   const figure = '<figure class="article-visual article-visual--hero article-portrait-cover" data-portrait-cover="' + key + '">' +
     '<img src="' + src + '" alt="' + alt + '" width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async">' +
     (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>';
