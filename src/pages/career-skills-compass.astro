@@ -21,15 +21,14 @@ const route = requestedRoute && requestedRoute in routeConfig ? requestedRoute a
 const isHub = route === 'hub';
 const title = routeConfig[route].title;
 const routeSeo = {
-  hub: { description, h1: null },
-  direction: { description: 'Free career direction tool: answer six practical questions about work, values and setting, then explore the career maps that fit your answers.', h1: 'Find career direction that fits you' },
-  careers: { description: 'Free career library: search roles by title, daily work, skills, entry route and work conditions, and open a full career map for each.', h1: 'Explore career maps and what each role really involves' },
-  transition: { description: 'Free career change guide: start from what you have already done, see connected careers, and find the few skill gaps worth closing first.', h1: 'Change career direction without starting over' },
-  skills: { description: 'Free skill-building guide: choose your stage, strengthen foundations, practise a transferable skill, and use AI wisely in your next chapter.', h1: 'Build the skills your next career needs' },
-  method: { description: 'How the Career and Skills Compass works: the research, practical limits and real-world signals behind its career maps and skill guidance.', h1: 'How the Career and Skills Compass works' },
+  hub: { description },
+  direction: { description: 'Free career direction tool: answer six practical questions about work, values and setting, then explore the career maps that fit your answers.' },
+  careers: { description: 'Free career library: search roles by title, daily work, skills, entry route and work conditions, and open a full career map for each.' },
+  transition: { description: 'Free career change guide: start from what you have already done, see connected careers, and find the few skill gaps worth closing first.' },
+  skills: { description: 'Free skill-building guide: choose your stage, strengthen foundations, practise a transferable skill, and use AI wisely in your next chapter.' },
+  method: { description: 'How the Career and Skills Compass works: the research, practical limits and real-world signals behind its career maps and skill guidance.' },
 } as const;
 const seoDescription = routeSeo[route].description;
-const routeH1 = routeSeo[route].h1;
 const compassVisuals = {
   hero: '/images/career-skills-compass/career-skills-compass-hero.webp',
   social: '/images/career-skills-compass/career-skills-compass-social.jpg',
@@ -85,12 +84,12 @@ const jsonLd = {
 <BaseLayout {title} description={seoDescription} {jsonLd} ogImage={isHub ? compassVisuals.social : routeCoverVisual?.social} ogImageWidth={isHub || routeCoverVisual ? 1200 : undefined} ogImageHeight={isHub || routeCoverVisual ? 630 : undefined}>
   <Nav activePage="compass" />
   <main class="compass-page" data-compass-route={route}>
-    <section class="compass-hero" aria-labelledby="page-title">
+    {isHub && <section class="compass-hero" aria-labelledby="page-title">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="container hero-layout">
         <div>
           <p class="eyebrow"><span></span> Free · private · no sign-up</p>
-          {routeH1 ? <h1 id="page-title">{routeH1}</h1> : <h1 id="page-title">Find work that fits your life.<br /><em>Build every skill it takes.</em></h1>}
+          <h1 id="page-title">Find work that fits your life.<br /><em>Build every skill it takes.</em></h1>
           <p class="hero-lede">For school students, graduates, experienced professionals, returners and people changing direction. Start with the work you want to do and the life you need-not a fashionable title.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="/career-skills-compass/direction/">Find career direction <span aria-hidden="true">→</span></a>
@@ -113,7 +112,7 @@ const jsonLd = {
           </ol>
         </aside>
       </div>
-    </section>
+    </section>}
 
     {isHub && <figure class="compass-visual compass-cover-visual"><img src={compassVisuals.hero} width="1600" height="900" alt="A graduate and an experienced professional compare career options around a table with a notebook, role cards and a laptop." title="Career and Skills Compass: compare work that fits your life" fetchpriority="high" decoding="async" /><figcaption>Start with the work and life you need-not a fashionable title.</figcaption></figure>}
 
