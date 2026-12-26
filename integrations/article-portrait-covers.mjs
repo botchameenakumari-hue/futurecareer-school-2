@@ -535,6 +535,9 @@ const covers = new Map([
   ['/blog/job-search/campus-vs-off-campus-placement-india/', ['/images/blog/covers/campus-vs-off-campus-placement-india-cover.webp', 'A graduate considers campus interviews and independent job searching.']],
   ['/blog/job-search/best-companies-for-freshers-to-work-at-india/', ['/images/blog/covers/best-companies-for-freshers-to-work-at-india-cover.webp', 'A new graduate improves a project with guidance from a mentor.']],
   ['/blog/job-search/how-to-explain-a-career-gap-in-resume-and-interview-india/', ['/images/blog/covers/how-to-explain-a-career-gap-in-resume-and-interview-india-cover.webp', 'A professional explains a work sample in an interview after time away.']],
+  ['/blog/interviews/why-did-you-choose-this-career-interview-answer-india/', ['/images/blog/covers/why-did-you-choose-this-career-interview-answer-india-cover.webp', 'A candidate explains a career choice by presenting a finished prototype.']],
+  ['/blog/job-search/how-to-stand-out-as-a-fresher-india/', ['/images/blog/covers/how-to-stand-out-as-a-fresher-india-cover.webp', 'A fresher demonstrates a working water quality monitor to employers.']],
+  ['/blog/job-search/internship-vs-full-time-job-india/', ['/images/blog/covers/internship-vs-full-time-job-india-cover.webp', 'A mentor guides an intern while a new employee leads team work.']],
 ]);
 
 const coverCaptions = new Map([
