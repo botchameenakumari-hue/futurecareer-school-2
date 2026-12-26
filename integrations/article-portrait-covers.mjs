@@ -560,6 +560,10 @@ const covers = new Map([
   ['/blog/skills/customer-service-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/customer-service-skills-india-cover.webp', 'A support professional listens carefully while noting a customer concern.', '/images/blog/covers/customer-service-skills-india-cover-social.jpg']],
   ['/blog/skills/how-to-improve-email-writing-skills-for-work-india/', ['/images/blog/covers/email-writing-skills-for-work-india-cover.webp', 'A professional edits a short work message at a quiet desk.', '/images/blog/covers/email-writing-skills-for-work-india-cover-social.jpg']],
   ['/blog/skills/how-to-improve-presentation-skills-india/', ['/images/blog/covers/presentation-skills-india-cover.webp', 'A learner practises a presentation with two attentive colleagues.', '/images/blog/covers/presentation-skills-india-cover-social.jpg']],
+  ['/blog/career-options/environmental-biotechnology-careers-india/', ['/images/blog/covers/environmental-biotechnology-careers-india-cover.webp', 'A water-testing bench sits beside a working biofilter.', '/images/blog/covers/environmental-biotechnology-careers-india-cover-social.jpg']],
+  ['/blog/career-options/food-biotechnology-careers-india/', ['/images/blog/covers/food-biotechnology-careers-india-cover.webp', 'A fermentation vessel and food samples in a quality lab.', '/images/blog/covers/food-biotechnology-careers-india-cover-social.jpg']],
+  ['/blog/career-options/genetics-and-genomics-career-options-india/', ['/images/blog/covers/genetics-and-genomics-career-options-india-cover.webp', 'A sequencing instrument and prepared samples in a genomics lab.', '/images/blog/covers/genetics-and-genomics-career-options-india-cover-social.jpg']],
+  ['/blog/career-options/marine-biotechnology-careers-india/', ['/images/blog/covers/marine-biotechnology-careers-india-cover.webp', 'Seaweed cultures and sample tools at a coastal research station.', '/images/blog/covers/marine-biotechnology-careers-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
