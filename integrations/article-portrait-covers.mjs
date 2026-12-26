@@ -544,6 +544,10 @@ const covers = new Map([
   ['/blog/resume/career-objective-for-business-development-and-business-management-resumes-india/', ['/images/blog/covers/career-objective-for-business-development-and-business-management-resumes-india-cover.webp', 'A candidate prepares a client-growth work sample for a resume.']],
   ['/blog/resume/career-objective-for-commerce-accounting-finance-and-law-graduates-india/', ['/images/blog/covers/career-objective-for-commerce-accounting-finance-and-law-graduates-india-cover.webp', 'A ledger, calculator, finance chart and legal scales represent four graduate paths.']],
   ['/blog/resume/how-to-list-computer-excel-and-language-skills-on-a-resume-india/', ['/images/blog/covers/how-to-list-computer-excel-and-language-skills-on-a-resume-india-cover.webp', 'A graduate connects spreadsheet work with clear communication.']],
+  ['/blog/career-options/career-options-for-people-good-at-communication-india/', ['/images/blog/covers/communication-careers-india-cover.webp', 'A facilitator listens as teammates discuss a project at a shared table.', '/images/blog/covers/communication-careers-india-cover-social.jpg']],
+  ['/blog/career-options/mass-communication-career-options-india/', ['/images/blog/covers/mass-communication-careers-india-cover.webp', 'A media editor reviews a recorded interview beside production equipment.', '/images/blog/covers/mass-communication-careers-india-cover-social.jpg']],
+  ['/blog/career-options/soft-skills-trainer-career-india/', ['/images/blog/covers/soft-skills-trainer-career-india-cover.webp', 'A trainer guides early-career adults through a paired conversation exercise.', '/images/blog/covers/soft-skills-trainer-career-india-cover-social.jpg']],
+  ['/blog/skills/how-to-improve-english-speaking-skills-at-home-india/', ['/images/blog/covers/english-speaking-practice-at-home-india-cover.webp', 'A learner practises speaking aloud with a phone beside a blank notebook.', '/images/blog/covers/english-speaking-practice-at-home-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
