@@ -541,6 +541,9 @@ const covers = new Map([
   ['/blog/job-search/management-trainee-and-leadership-programmes-how-to-prepare-india/', ['/images/blog/covers/management-trainee-and-leadership-programmes-how-to-prepare-india-cover.webp', 'A trainee learns across factory operations, a team meeting and business planning.']],
   ['/blog/job-search/salary-negotiation-for-freshers-india/', ['/images/blog/covers/salary-negotiation-for-freshers-india-cover.webp', 'A graduate and hiring manager discuss an offer across a meeting table.']],
   ['/blog/job-search/skills-needed-for-first-job-india/', ['/images/blog/covers/skills-needed-for-first-job-india-cover.webp', 'New colleagues solve a practical work problem together.']],
+  ['/blog/resume/career-objective-for-business-development-and-business-management-resumes-india/', ['/images/blog/covers/career-objective-for-business-development-and-business-management-resumes-india-cover.webp', 'A candidate prepares a client-growth work sample for a resume.']],
+  ['/blog/resume/career-objective-for-commerce-accounting-finance-and-law-graduates-india/', ['/images/blog/covers/career-objective-for-commerce-accounting-finance-and-law-graduates-india-cover.webp', 'A ledger, calculator, finance chart and legal scales represent four graduate paths.']],
+  ['/blog/resume/how-to-list-computer-excel-and-language-skills-on-a-resume-india/', ['/images/blog/covers/how-to-list-computer-excel-and-language-skills-on-a-resume-india-cover.webp', 'A graduate connects spreadsheet work with clear communication.']],
 ]);
 
 const coverCaptions = new Map([
