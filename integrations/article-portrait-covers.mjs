@@ -514,6 +514,7 @@ const covers = new Map([
   ['/blog/career-options/good-career-options-in-india/', ['/images/blog/covers/good-career-options-in-india-cover.webp', 'A young adult walks past a tailoring studio, diagnostic lab and repair shop.', '/images/blog/covers/good-career-options-in-india-cover-social.jpg']],
   ['/blog/career-options/mba-for-career-switchers-india/', ['/images/blog/covers/mba-for-career-switchers-india-cover.webp', 'A working professional studies a case in an evening MBA class.', '/images/blog/covers/mba-for-career-switchers-india-cover-social.jpg']],
   ['/blog/career-guidance/government-career-guidance-services-and-portals-india/', ['/images/blog/covers/government-career-guidance-services-and-portals-india-cover.webp', 'A school leaver gets career advice at a public employment office.', '/images/blog/covers/government-career-guidance-services-and-portals-india-cover-social.jpg']],
+  ['/blog/skills/skills-required-for-history-and-political-science-careers-india/', ['/images/blog/covers/skills-required-for-history-and-political-science-careers-india-cover.webp', 'A researcher connects archival evidence with a civic planning model.', '/images/blog/covers/skills-required-for-history-and-political-science-careers-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
