@@ -548,6 +548,10 @@ const covers = new Map([
   ['/blog/career-options/mass-communication-career-options-india/', ['/images/blog/covers/mass-communication-careers-india-cover.webp', 'A media editor reviews a recorded interview beside production equipment.', '/images/blog/covers/mass-communication-careers-india-cover-social.jpg']],
   ['/blog/career-options/soft-skills-trainer-career-india/', ['/images/blog/covers/soft-skills-trainer-career-india-cover.webp', 'A trainer guides early-career adults through a paired conversation exercise.', '/images/blog/covers/soft-skills-trainer-career-india-cover-social.jpg']],
   ['/blog/skills/how-to-improve-english-speaking-skills-at-home-india/', ['/images/blog/covers/english-speaking-practice-at-home-india-cover.webp', 'A learner practises speaking aloud with a phone beside a blank notebook.', '/images/blog/covers/english-speaking-practice-at-home-india-cover-social.jpg']],
+  ['/blog/career-options/animal-biotechnology-careers-india/', ['/images/blog/covers/animal-biotechnology-careers-india-cover.webp', 'A veterinary lab tests an animal health sample beside a microscope.', '/images/blog/covers/animal-biotechnology-careers-india-cover-social.jpg']],
+  ['/blog/career-options/biochemistry-career-options-india/', ['/images/blog/covers/biochemistry-career-options-india-cover.webp', 'A molecular model and assay tubes sit on a biochemistry lab bench.', '/images/blog/covers/biochemistry-career-options-india-cover-social.jpg']],
+  ['/blog/career-options/bioinformatics-vs-biotechnology-careers-india/', ['/images/blog/covers/bioinformatics-vs-biotechnology-careers-india-cover.webp', 'A sequencing display and pipette show two kinds of biotechnology work.', '/images/blog/covers/bioinformatics-vs-biotechnology-careers-india-cover-social.jpg']],
+  ['/blog/career-options/botany-career-options/', ['/images/blog/covers/botany-career-options-cover.webp', 'A botanist studies a leaf in a field research garden.', '/images/blog/covers/botany-career-options-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
