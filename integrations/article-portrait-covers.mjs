@@ -538,6 +538,9 @@ const covers = new Map([
   ['/blog/interviews/why-did-you-choose-this-career-interview-answer-india/', ['/images/blog/covers/why-did-you-choose-this-career-interview-answer-india-cover.webp', 'A candidate explains a career choice by presenting a finished prototype.']],
   ['/blog/job-search/how-to-stand-out-as-a-fresher-india/', ['/images/blog/covers/how-to-stand-out-as-a-fresher-india-cover.webp', 'A fresher demonstrates a working water quality monitor to employers.']],
   ['/blog/job-search/internship-vs-full-time-job-india/', ['/images/blog/covers/internship-vs-full-time-job-india-cover.webp', 'A mentor guides an intern while a new employee leads team work.']],
+  ['/blog/job-search/management-trainee-and-leadership-programmes-how-to-prepare-india/', ['/images/blog/covers/management-trainee-and-leadership-programmes-how-to-prepare-india-cover.webp', 'A trainee learns across factory operations, a team meeting and business planning.']],
+  ['/blog/job-search/salary-negotiation-for-freshers-india/', ['/images/blog/covers/salary-negotiation-for-freshers-india-cover.webp', 'A graduate and hiring manager discuss an offer across a meeting table.']],
+  ['/blog/job-search/skills-needed-for-first-job-india/', ['/images/blog/covers/skills-needed-for-first-job-india-cover.webp', 'New colleagues solve a practical work problem together.']],
 ]);
 
 const coverCaptions = new Map([
