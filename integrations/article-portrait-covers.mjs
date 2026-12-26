@@ -552,6 +552,10 @@ const covers = new Map([
   ['/blog/career-options/biochemistry-career-options-india/', ['/images/blog/covers/biochemistry-career-options-india-cover.webp', 'A molecular model and assay tubes sit on a biochemistry lab bench.', '/images/blog/covers/biochemistry-career-options-india-cover-social.jpg']],
   ['/blog/career-options/bioinformatics-vs-biotechnology-careers-india/', ['/images/blog/covers/bioinformatics-vs-biotechnology-careers-india-cover.webp', 'A sequencing display and pipette show two kinds of biotechnology work.', '/images/blog/covers/bioinformatics-vs-biotechnology-careers-india-cover-social.jpg']],
   ['/blog/career-options/botany-career-options/', ['/images/blog/covers/botany-career-options-cover.webp', 'A botanist studies a leaf in a field research garden.', '/images/blog/covers/botany-career-options-cover-social.jpg']],
+  ['/blog/career-guidance/i-am-confused-about-my-career-after-10th/', ['/images/blog/covers/confused-about-career-after-10th-india-cover.webp', 'A student compares hands-on and academic interests after Class 10.', '/images/blog/covers/confused-about-career-after-10th-india-cover-social.jpg']],
+  ['/blog/career-options/what-to-do-after-failing-class-12-india/', ['/images/blog/covers/options-after-failing-class-12-india-cover.webp', 'A student and adviser review study and training options together.', '/images/blog/covers/options-after-failing-class-12-india-cover-social.jpg']],
+  ['/blog/college-degrees/should-i-take-drop-year-after-12th/', ['/images/blog/covers/drop-year-after-12th-india-cover.webp', 'A student plans a focused study year at a home desk.', '/images/blog/covers/drop-year-after-12th-india-cover-social.jpg']],
+  ['/blog/stream-selection/cuet-vs-jee-which-is-better-for-career/', ['/images/blog/covers/cuet-vs-jee-career-india-cover.webp', 'A student weighs two exam routes using different study materials.', '/images/blog/covers/cuet-vs-jee-career-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
