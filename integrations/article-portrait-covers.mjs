@@ -533,6 +533,8 @@ const covers = new Map([
   ['/blog/interviews/why-did-you-choose-content-writing-as-a-career-interview-answer-india/', ['/images/blog/covers/why-did-you-choose-content-writing-as-a-career-interview-answer-india-cover.webp', 'A content writer presents a visual portfolio during an interview.']],
   ['/blog/interviews/why-do-you-want-to-work-in-banking-or-insurance-interview-answer-india/', ['/images/blog/covers/why-do-you-want-to-work-in-banking-or-insurance-interview-answer-india-cover.webp', 'A candidate presents financial charts during an interview.']],
   ['/blog/job-search/campus-vs-off-campus-placement-india/', ['/images/blog/covers/campus-vs-off-campus-placement-india-cover.webp', 'A graduate considers campus interviews and independent job searching.']],
+  ['/blog/job-search/best-companies-for-freshers-to-work-at-india/', ['/images/blog/covers/best-companies-for-freshers-to-work-at-india-cover.webp', 'A new graduate improves a project with guidance from a mentor.']],
+  ['/blog/job-search/how-to-explain-a-career-gap-in-resume-and-interview-india/', ['/images/blog/covers/how-to-explain-a-career-gap-in-resume-and-interview-india-cover.webp', 'A professional explains a work sample in an interview after time away.']],
 ]);
 
 const coverCaptions = new Map([
