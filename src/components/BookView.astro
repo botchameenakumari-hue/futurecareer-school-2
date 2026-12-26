@@ -1,0 +1,23 @@
+---
+// Our plain position on the page's topic. See src/config/bookView.mjs.
+import { bookViewFor, topicName } from '../config/bookView.mjs';
+
+const path = Astro.url.pathname;
+const view = bookViewFor(path);
+const topic = topicName(path);
+---
+<aside class="book-view container" aria-labelledby="book-view-title">
+  <p class="book-view__title" id="book-view-title"><strong>{topic ? `Before you decide: ${topic}` : 'Before you decide'}</strong></p>
+  <p><strong>The warning.</strong> {view.warn}</p>
+  <p><strong>The better choice.</strong> {view.better}</p>
+  <ul>
+    {view.steps.map((step) => <li>{step}</li>)}
+  </ul>
+  <p>Aim higher than a job title: <a href="/career-resources/freedom-number-how-much-do-you-actually-need-to-earn/">work out your freedom number</a>, then choose work that can grow past your own hours. From <em>Choose What Scales</em> by Satya Prasad G.</p>
+</aside>
+<style is:global>
+  .book-view.container{margin-top:1.4rem;margin-bottom:1.6rem;padding:1.1rem 1.25rem;border:1px solid rgba(229,184,74,.45);border-left-width:4px;border-radius:12px;background:rgba(229,184,74,.08);max-width:min(1100px,calc(100% - 32px))}
+  .book-view p{margin:.35rem 0;line-height:1.7}
+  .book-view ul{margin:.4rem 0 .6rem;padding-left:1.2rem;line-height:1.7}
+  .book-view a{text-decoration:underline;text-underline-offset:3px}
+</style>
