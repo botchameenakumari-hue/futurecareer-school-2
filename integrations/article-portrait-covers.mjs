@@ -572,6 +572,10 @@ const covers = new Map([
   ['/blog/skills/skills-needed-for-stem-careers-india/', ['/images/blog/covers/skills-needed-for-stem-careers-india.webp', 'A student-built sensor rover on a workbench.', '/images/blog/covers/skills-needed-for-stem-careers-india-social.jpg']],
   ['/blog/skills/soft-skills-vs-hard-skills-examples-and-proof-india/', ['/images/blog/covers/soft-skills-vs-hard-skills-india.webp', 'Technical tools and blank cards for collaboration.', '/images/blog/covers/soft-skills-vs-hard-skills-india-social.jpg']],
   ['/blog/skills/transferable-skills-examples-and-how-to-show-them-india/', ['/images/blog/covers/transferable-skills-examples-india.webp', 'A field notebook, toolkit and map on a workbench.', '/images/blog/covers/transferable-skills-examples-india-social.jpg']],
+  ['/blog/career-options/career-objective-for-mba-freshers-india/', ['/images/blog/covers/career-objective-for-mba-freshers-india-cover.webp', 'A blank résumé beside a miniature supply chain model.', '/images/blog/covers/career-objective-for-mba-freshers-india-cover-social.jpg']],
+  ['/blog/skills/advanced-excel-skills-for-jobs-india/', ['/images/blog/covers/advanced-excel-skills-for-jobs-india-cover.webp', 'A spreadsheet dashboard with charts and a calculator.', '/images/blog/covers/advanced-excel-skills-for-jobs-india-cover-social.jpg']],
+  ['/blog/skills/how-to-develop-analytical-skills-india/', ['/images/blog/covers/how-to-develop-analytical-skills-india-cover.webp', 'A professional studies layered maps and evidence.', '/images/blog/covers/how-to-develop-analytical-skills-india-cover-social.jpg']],
+  ['/blog/skills/research-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/research-skills-examples-india-cover.webp', 'A student examines a leaf beside a notebook and laptop.', '/images/blog/covers/research-skills-examples-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
