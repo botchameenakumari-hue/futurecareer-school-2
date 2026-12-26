@@ -528,6 +528,7 @@ const covers = new Map([
   ['/blog/career-change/sales-to-marketing-career-switch-india/', ['/images/blog/covers/sales-to-marketing-career-switch-india-cover.webp', 'A salesperson shares customer insight during a product-marketing shoot.', '/images/blog/covers/sales-to-marketing-career-switch-india-cover-social.jpg']],
   ['/blog/career-change/second-career-at-40-india/', ['/images/blog/covers/second-career-at-40-india-cover.webp', 'An experienced professional helps a younger teammate refine a prototype.', '/images/blog/covers/second-career-at-40-india-cover-social.jpg']],
   ['/blog/career-guidance/how-to-ask-someone-for-career-advice-india/', ['/images/blog/covers/how-to-ask-someone-for-career-advice-india-cover.webp', 'A young professional asks an experienced designer about the work.', '/images/blog/covers/how-to-ask-someone-for-career-advice-india-cover-social.jpg']],
+  ['/blog/resume/technical-skills-for-resume-by-branch-freshers-india/', ['/images/blog/covers/technical-skills-for-resume-by-branch-freshers-india-cover.webp', 'A bridge model, circuit board, gears and robot sit beside a portfolio.', '/images/blog/covers/technical-skills-for-resume-by-branch-freshers-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
