@@ -524,6 +524,7 @@ const covers = new Map([
   ['/blog/career-guidance/government-career-guidance-services-and-portals-india/', ['/images/blog/covers/government-career-guidance-services-and-portals-india-cover.webp', 'A school leaver gets career advice at a public employment office.', '/images/blog/covers/government-career-guidance-services-and-portals-india-cover-social.jpg']],
   ['/blog/skills/skills-required-for-history-and-political-science-careers-india/', ['/images/blog/covers/skills-required-for-history-and-political-science-careers-india-cover.webp', 'A researcher connects archival evidence with a civic planning model.', '/images/blog/covers/skills-required-for-history-and-political-science-careers-india-cover-social.jpg']],
   ['/blog/skills/skill-india-nsdc-and-government-skill-programmes-india/', ['/images/blog/covers/skill-india-nsdc-and-government-skill-programmes-india-cover.webp', 'A trainer guides an adult learner through solar inverter wiring.', '/images/blog/covers/skill-india-nsdc-and-government-skill-programmes-india-cover-social.jpg']],
+  ['/blog/career-change/career-switch-tips-for-it-professionals-india/', ['/images/blog/covers/career-switch-tips-for-it-professionals-india-cover.webp', 'An experienced engineer discusses a job change with a technical lead.', '/images/blog/covers/career-switch-tips-for-it-professionals-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
