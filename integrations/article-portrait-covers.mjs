@@ -531,6 +531,8 @@ const covers = new Map([
   ['/blog/resume/technical-skills-for-resume-by-branch-freshers-india/', ['/images/blog/covers/technical-skills-for-resume-by-branch-freshers-india-cover.webp', 'A bridge model, circuit board, gears and robot sit beside a portfolio.', '/images/blog/covers/technical-skills-for-resume-by-branch-freshers-india-cover-social.jpg']],
   ['/blog/resume/skills-for-resume-for-freshers/', ['/images/blog/covers/skills-for-resume-for-freshers-cover.webp', 'A graduate shows a working prototype to an employer at a project showcase.', '/images/blog/covers/skills-for-resume-for-freshers-cover-social.jpg']],
   ['/blog/interviews/why-did-you-choose-content-writing-as-a-career-interview-answer-india/', ['/images/blog/covers/why-did-you-choose-content-writing-as-a-career-interview-answer-india-cover.webp', 'A content writer presents a visual portfolio during an interview.']],
+  ['/blog/interviews/why-do-you-want-to-work-in-banking-or-insurance-interview-answer-india/', ['/images/blog/covers/why-do-you-want-to-work-in-banking-or-insurance-interview-answer-india-cover.webp', 'A candidate presents financial charts during an interview.']],
+  ['/blog/job-search/campus-vs-off-campus-placement-india/', ['/images/blog/covers/campus-vs-off-campus-placement-india-cover.webp', 'A graduate considers campus interviews and independent job searching.']],
 ]);
 
 const coverCaptions = new Map([
