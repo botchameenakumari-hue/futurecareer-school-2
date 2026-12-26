@@ -556,6 +556,10 @@ const covers = new Map([
   ['/blog/career-options/what-to-do-after-failing-class-12-india/', ['/images/blog/covers/options-after-failing-class-12-india-cover.webp', 'A student and adviser review study and training options together.', '/images/blog/covers/options-after-failing-class-12-india-cover-social.jpg']],
   ['/blog/college-degrees/should-i-take-drop-year-after-12th/', ['/images/blog/covers/drop-year-after-12th-india-cover.webp', 'A student plans a focused study year at a home desk.', '/images/blog/covers/drop-year-after-12th-india-cover-social.jpg']],
   ['/blog/stream-selection/cuet-vs-jee-which-is-better-for-career/', ['/images/blog/covers/cuet-vs-jee-career-india-cover.webp', 'A student weighs two exam routes using different study materials.', '/images/blog/covers/cuet-vs-jee-career-india-cover-social.jpg']],
+  ['/blog/skills/business-communication-skills-india/', ['/images/blog/covers/business-communication-skills-india-cover.webp', 'Colleagues listen while a teammate records a clear meeting note.', '/images/blog/covers/business-communication-skills-india-cover-social.jpg']],
+  ['/blog/skills/customer-service-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/customer-service-skills-india-cover.webp', 'A support professional listens carefully while noting a customer concern.', '/images/blog/covers/customer-service-skills-india-cover-social.jpg']],
+  ['/blog/skills/how-to-improve-email-writing-skills-for-work-india/', ['/images/blog/covers/email-writing-skills-for-work-india-cover.webp', 'A professional edits a short work message at a quiet desk.', '/images/blog/covers/email-writing-skills-for-work-india-cover-social.jpg']],
+  ['/blog/skills/how-to-improve-presentation-skills-india/', ['/images/blog/covers/presentation-skills-india-cover.webp', 'A learner practises a presentation with two attentive colleagues.', '/images/blog/covers/presentation-skills-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
