@@ -525,6 +525,7 @@ const covers = new Map([
   ['/blog/skills/skills-required-for-history-and-political-science-careers-india/', ['/images/blog/covers/skills-required-for-history-and-political-science-careers-india-cover.webp', 'A researcher connects archival evidence with a civic planning model.', '/images/blog/covers/skills-required-for-history-and-political-science-careers-india-cover-social.jpg']],
   ['/blog/skills/skill-india-nsdc-and-government-skill-programmes-india/', ['/images/blog/covers/skill-india-nsdc-and-government-skill-programmes-india-cover.webp', 'A trainer guides an adult learner through solar inverter wiring.', '/images/blog/covers/skill-india-nsdc-and-government-skill-programmes-india-cover-social.jpg']],
   ['/blog/career-change/career-switch-tips-for-it-professionals-india/', ['/images/blog/covers/career-switch-tips-for-it-professionals-india-cover.webp', 'An experienced engineer discusses a job change with a technical lead.', '/images/blog/covers/career-switch-tips-for-it-professionals-india-cover-social.jpg']],
+  ['/blog/career-change/sales-to-marketing-career-switch-india/', ['/images/blog/covers/sales-to-marketing-career-switch-india-cover.webp', 'A salesperson shares customer insight during a product-marketing shoot.', '/images/blog/covers/sales-to-marketing-career-switch-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
