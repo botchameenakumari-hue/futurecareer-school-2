@@ -568,6 +568,10 @@ const covers = new Map([
   ['/blog/career-options/education-administration-and-school-management-careers-india/', ['/images/blog/covers/education-administration-and-school-management-careers-india-cover.webp', 'A school administrator checks a classroom beside a planning desk.', '/images/blog/covers/education-administration-and-school-management-careers-india-cover-social.jpg']],
   ['/blog/career-options/teaching-career-after-mba-india/', ['/images/blog/covers/teaching-career-after-mba-india-cover.webp', 'A business professional leads an applied case discussion.', '/images/blog/covers/teaching-career-after-mba-india-cover-social.jpg']],
   ['/blog/freelancing-business/how-to-start-a-skill-training-centre-india-what-to-check-first/', ['/images/blog/covers/how-to-start-a-skill-training-centre-india-what-to-check-first-cover.webp', 'An instructor demonstrates a safe electrical circuit to adult learners.', '/images/blog/covers/how-to-start-a-skill-training-centre-india-what-to-check-first-cover-social.jpg']],
+  ['/blog/skills/digital-skills-for-jobs-india-basic-to-advanced/', ['/images/blog/covers/digital-skills-for-jobs-india.webp', 'A learner studies a dashboard on a laptop.', '/images/blog/covers/digital-skills-for-jobs-india-social.jpg']],
+  ['/blog/skills/skills-needed-for-stem-careers-india/', ['/images/blog/covers/skills-needed-for-stem-careers-india.webp', 'A student-built sensor rover on a workbench.', '/images/blog/covers/skills-needed-for-stem-careers-india-social.jpg']],
+  ['/blog/skills/soft-skills-vs-hard-skills-examples-and-proof-india/', ['/images/blog/covers/soft-skills-vs-hard-skills-india.webp', 'Technical tools and blank cards for collaboration.', '/images/blog/covers/soft-skills-vs-hard-skills-india-social.jpg']],
+  ['/blog/skills/transferable-skills-examples-and-how-to-show-them-india/', ['/images/blog/covers/transferable-skills-examples-india.webp', 'A field notebook, toolkit and map on a workbench.', '/images/blog/covers/transferable-skills-examples-india-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
