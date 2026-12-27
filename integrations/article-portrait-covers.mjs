@@ -3,6 +3,8 @@ import { parse } from 'parse5';
 // These articles previously used wide cover artwork. The original files remain
 // available in the repository while the portrait covers lead the articles.
 const covers = new Map([
+  ['/blog/career-options/career-options-for-students-with-disabilities-india/', ['/images/blog/covers/career-options-for-students-with-disabilities-india-cover.webp', 'An adaptable campus workspace with tactile tools and an adjustable desk.', '/images/blog/covers/career-options-for-students-with-disabilities-india-cover-social.jpg']],
+  ['/blog/career-options/career-options-for-students-with-locomotor-disability-india/', ['/images/blog/covers/career-options-for-students-with-locomotor-disability-india-cover.webp', 'A wheelchair user reviews a design project at an adjustable campus workstation.', '/images/blog/covers/career-options-for-students-with-locomotor-disability-india-cover-social.jpg']],
   ['/blog/job-search/how-to-use-your-college-placement-and-career-cell-india/', ['how-to-use-your-college-placement-and-career-cell-india', 'A campus placement office with a student project portfolio open on the desk.']],
   ['/blog/career-guidance/career-plan-for-college-students-first-year-to-final-year-india/', ['career-plan-for-college-students-first-year-to-final-year-india', 'A college student crosses a leafy campus courtyard carrying a portfolio and a route map.']],
   ['/blog/career-options/forensic-science-career-options/', ['forensic-science-career-options', 'A gloved hand holds an evidence sample beside a fingerprint card and microscope.']],
