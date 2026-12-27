@@ -1,0 +1,343 @@
+---
+// Layoff readiness check: signs seen plus money, people, proof and own papers,
+// giving what to prepare this month. It does not predict anything.
+// Answers stay in the browser (localStorage).
+const groups = [
+  {
+    legend: '1. Said or shown to you directly',
+    items: [
+      { name: 'ended', label: 'I have been told in writing or in a meeting that my job is ending' },
+      { name: 'review', label: 'I have been told my role is under review' },
+      { name: 'resign', label: 'I have been asked or pushed to resign' },
+      { name: 'pip', label: 'I was put on a performance plan, or got a sudden poor rating, that I did not expect' },
+    ],
+  },
+  {
+    legend: '2. In your own work',
+    items: [
+      { name: 'handover', label: 'I am asked to hand over my work or train someone on it, with no new role for me' },
+      { name: 'nowork', label: 'My projects are cancelled or no new work is coming to me' },
+      { name: 'leftout', label: 'I am left out of planning meetings I used to attend' },
+      { name: 'silent', label: 'My manager cannot or will not say what I will work on next' },
+    ],
+  },
+  {
+    legend: '3. In your company',
+    items: [
+      { name: 'freeze', label: 'Hiring is frozen or open roles are withdrawn' },
+      { name: 'cuts', label: 'Jobs or whole teams have been cut elsewhere in the company' },
+      { name: 'loss', label: 'A big client, contract or funding source has been lost' },
+      { name: 'reorg', label: 'A merger, sale or new leadership is reorganising teams' },
+    ],
+  },
+];
+const money = [
+  { name: 'savings', label: 'Savings you can reach (Rs)', hint: 'Cash and deposits. Leave out PF.' },
+  { name: 'promised', label: 'Money already promised (Rs)', hint: 'Fees or bills set aside from those savings. Enter 0 if none.' },
+  { name: 'costs', label: 'Essential costs a month, with EMIs (Rs)', hint: 'Rent, food, bills, fees, medicines, loan payments.' },
+];
+const proofs = [
+  { name: 'show', label: 'I have one finished work sample with no company data in it' },
+  { name: 'say', label: 'I can explain the problem I solve in 30 seconds to 2 minutes, without notes' },
+  { name: 'checked', label: 'A few people who would hire or pay for this work say it is useful' },
+];
+const papers = [
+  { name: 'offer', label: 'My offer letter, signed terms and any pay revision letters' },
+  { name: 'pay', label: 'My recent payslips and Form 16' },
+  { name: 'past', label: 'My older experience and relieving letters' },
+  { name: 'pf', label: 'I can log in to my PF (UAN) account' },
+  { name: 'health', label: 'I have health cover that does not depend on this employer' },
+];
+---
+
+<section class="lrc" id="layoff-check" aria-labelledby="lrc-title">
+  <h2 id="lrc-title">Layoff readiness check: what to prepare this month</h2>
+
+  <div data-lrc-fallback>
+    <p><strong>On paper:</strong> write down the signs you have seen. Take the savings you can reach, subtract money already promised and divide by your essential monthly costs.</p>
+    <p>Then list 20 people who know your work, one work sample with no company data, and your own offer letter, payslips and tax and PF papers. Fix the biggest gap first.</p>
+  </div>
+
+  <form class="lrc-form" data-lrc-form hidden autocomplete="off" onsubmit="return false">
+    <p class="lrc-hint">Tick only what you have seen yourself. Answers stay in this browser; on an office computer or phone, do not fill this in.</p>
+
+    {groups.map((group) => (
+      <fieldset>
+        <legend>{group.legend}</legend>
+        {group.items.map((item) => (
+          <label class="lrc-tick"><input type="checkbox" name={item.name} /><span>{item.label}</span></label>
+        ))}
+      </fieldset>
+    ))}
+
+    <fieldset>
+      <legend>4. Money</legend>
+      {money.map((field) => (
+        <label>{field.label}
+          <input type="number" name={field.name} min="0" step="1" inputmode="numeric" />
+          <span class="lrc-hint">{field.hint}</span>
+        </label>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>5. People and proof</legend>
+      <label>People who know your work that you could message today
+        <input type="number" name="people" min="0" step="1" inputmode="numeric" />
+      </label>
+      {proofs.map((item) => (
+        <label class="lrc-tick"><input type="checkbox" name={item.name} /><span>{item.label}</span></label>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>6. Your own papers and cover (tick what you have)</legend>
+      {papers.map((item) => (
+        <label class="lrc-tick"><input type="checkbox" name={item.name} /><span>{item.label}</span></label>
+      ))}
+    </fieldset>
+
+    <div class="lrc-actions">
+      <button type="button" class="lrc-btn lrc-btn--main" data-lrc-run>Show what to prepare</button>
+      <button type="button" class="lrc-btn" data-lrc-clear>Clear everything</button>
+    </div>
+  </form>
+
+  <div class="lrc-result" data-lrc-result tabindex="-1" hidden></div>
+  <div class="lrc-actions" data-lrc-copyrow hidden>
+    <button type="button" class="lrc-btn" data-lrc-copy>Copy result</button>
+    <span class="lrc-status" data-lrc-status role="status"></span>
+  </div>
+
+  <p class="lrc-safety">This is a preparation list, not a forecast, and not legal or financial advice. If worry is hurting your sleep or mood, talk to a doctor or counsellor. In India, Tele-MANAS on <a href="tel:14416">14416</a> is a free government mental health helpline.</p>
+</section>
+
+<script>
+  /* judge-start */
+  const DIRECT = { ended: 'told the job is ending', review: 'role under review', resign: 'pushed to resign', pip: 'unexpected performance plan or rating' };
+  const OTHER = {
+    handover: 'handing over your work', nowork: 'work drying up', leftout: 'left out of planning', silent: 'no answer on what is next',
+    freeze: 'hiring freeze', cuts: 'cuts elsewhere', loss: 'lost client or funding', reorg: 'reorganisation',
+  };
+  const PAPERS = {
+    offer: 'your offer letter, signed terms and pay revision letters', pay: 'your recent payslips and Form 16',
+    past: 'your older experience and relieving letters',
+  };
+
+  function num(value) {
+    if (value === undefined || value === null || String(value).trim() === '') return null;
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  }
+
+  function signs(data) {
+    const direct = Object.keys(DIRECT).filter((k) => data[k]);
+    const other = Object.keys(OTHER).filter((k) => data[k]);
+    const level = data.ended ? 'ended' : direct.length ? 'direct' : other.length >= 3 ? 'several' : other.length ? 'few' : 'none';
+    const headline = {
+      ended: 'You have been told. Stop looking for signs and act on your exit now.',
+      direct: 'You have a direct warning. Start preparing today.',
+      several: 'Several changes at once. Prepare now and ask your manager a clear question.',
+      few: 'A few changes. Each can have an ordinary reason, so prepare calmly.',
+      none: 'No signs ticked. A little preparation still protects you.',
+    }[level];
+    const seen = direct.map((k) => DIRECT[k]).concat(other.map((k) => OTHER[k]));
+    return { level, headline, seen };
+  }
+
+  function months(data) {
+    const savings = num(data.savings);
+    const costs = num(data.costs);
+    const promised = num(data.promised) || 0;
+    if (savings === null || costs === null || costs === 0) {
+      return { band: 'unknown', text: 'Months of money: not counted. Add your savings (0 is an answer) and your monthly costs (above 0).' };
+    }
+    const value = Math.max(0, savings - promised) / costs;
+    const shown = value > 60 ? 'more than 60' : String(Math.floor(value * 10) / 10);
+    const band = value < 3 ? 'short' : value < 6 ? 'thin' : value <= 12 ? 'room' : 'strong';
+    const note = {
+      short: 'That is very little room.',
+      thin: 'That is below the six months that give you breathing room.',
+      room: 'That is in the breathing room range of six months to a year.',
+      strong: 'That is more than a year of room.',
+    }[band];
+    return { band, value, shown, text: 'Months of money: ' + shown + '. ' + note };
+  }
+
+  function judge(data) {
+    const s = signs(data);
+    const m = months(data);
+    const urgent = s.level === 'ended' || s.level === 'direct' || s.level === 'several';
+    const steps = [];
+    if (data.ended) steps.push('Get your last working day, notice pay, final settlement date and health cover end date in writing before you sign anything.');
+    if (data.resign) steps.push('Do not resign or sign on the spot. Ask for it in writing, take time to read it and speak to a lawyer.');
+    if (data.pip) steps.push('Ask for the goals, the review date and how success will be measured, in writing. Send short written progress notes.');
+    if (!data.ended && (data.review || s.level === 'several' || s.level === 'few')) steps.push('Ask your manager: "What should I deliver in the next few months to be most useful here?" Note the answer.');
+
+    if (m.band === 'unknown') steps.push('Count your months of money: savings you can reach, minus money promised, divided by essential monthly costs.');
+    else if (m.band === 'short') steps.push(data.ended
+      ? 'Money comes first: with under three months saved, take a reasonable job now and keep looking for a better one.'
+      : 'Money comes first: stop optional spending and new EMIs, and keep what you can from each salary. If the job ends with under three months saved, take a reasonable job and keep looking.');
+    else if (m.band === 'thin') steps.push(data.ended
+      ? 'Delay large purchases and new EMIs, and recheck your months of money every week.'
+      : 'Build toward six months of essential costs. Delay large purchases and new EMIs.');
+    else if (urgent) steps.push('You have some room. Delay large purchases and new EMIs until your income is settled.');
+
+    const missing = Object.keys(PAPERS).filter((k) => !data[k]).map((k) => PAPERS[k]);
+    if (missing.length) steps.push('Get your own copies of ' + missing.join('; ') + '. Use normal HR or payroll channels and take no company files.');
+    if (!data.pf) steps.push('Set up or recover your PF (UAN) login while you can still reach HR.');
+    if (!data.health) steps.push('Company health cover can end with the job. Compare your own policy now, or ask your insurer what can be moved.');
+
+    const people = Math.floor(num(data.people) || 0);
+    if (people < 20) steps.push('List ' + (20 - people) + ' more ' + (20 - people === 1 ? 'person who knows' : 'people who know') + ' your work, to reach twenty. Use your personal phone and contacts you know yourself, not a company client list.');
+    else steps.push('You have twenty or more people. Restart a few conversations this week, before you need a favour.');
+
+    if (!data.show) steps.push('Make one work sample from a practice problem or public information, with no company data.');
+    else if (!data.say) steps.push('Practise explaining your sample: the problem, what you did and what changed.');
+    else if (!data.checked) steps.push('Show your sample to a few people who hire or pay for this work and ask what is missing.');
+
+    if (data.ended || data.resign || data.review) steps.push('Apply for openings now. Do not wait for the last day.');
+    else if (urgent) steps.push('Update your resume and profile, and read current openings for your role. Note the skills they ask for that you lack.');
+    else steps.push('Pick one skill that current openings for your next role ask for, and use it in one piece of work.');
+
+    const next = data.ended || data.resign
+      ? { href: '/blog/job-search/lost-my-job-what-to-do-india/', label: 'Build your lost-job plan' }
+      : urgent
+        ? { href: '/blog/job-search/lost-my-job-what-to-do-india/', label: 'See the plan to use if the job does end' }
+        : { href: '/blog/ai-future/will-ai-replace-my-job-check-your-tasks/', label: 'Next, check which of your tasks AI can do' };
+
+    return { signs: s, money: m, steps, next };
+  }
+
+  function report(r) {
+    const lines = ['My layoff readiness check', '', r.signs.headline];
+    if (r.signs.seen.length) lines.push('Signs ticked: ' + r.signs.seen.join(', ') + '.');
+    lines.push(r.money.text, '', 'Prepare this month, in this order:', ...r.steps.map((s, i) => i + 1 + '. ' + s));
+    lines.push('', 'This is a preparation list, not a forecast.');
+    return lines.join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('layoff-check');
+  const form = root && root.querySelector('[data-lrc-form]');
+  if (form) {
+    const KEY = 'fcs-layoff-readiness';
+    const box = root.querySelector('[data-lrc-result]');
+    const copyRow = root.querySelector('[data-lrc-copyrow]');
+    const status = root.querySelector('[data-lrc-status]');
+    let text = '';
+
+    const read = () => {
+      const data = {};
+      Array.from(form.elements).forEach((el) => {
+        if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      return data;
+    };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {} };
+    const add = (parent, tag, content, cls) => {
+      const el = document.createElement(tag);
+      el.textContent = content;
+      if (cls) el.className = cls;
+      parent.appendChild(el);
+      return el;
+    };
+
+    const show = () => {
+      const r = judge(read());
+      box.textContent = '';
+      add(box, 'p', r.signs.headline, 'lrc-verdict');
+      if (r.signs.seen.length) add(box, 'p', 'You ticked: ' + r.signs.seen.join(', ') + '.', 'lrc-hint');
+      add(box, 'p', r.money.text);
+      add(box, 'h3', 'Prepare this month, in this order');
+      const ol = add(box, 'ol', '');
+      r.steps.forEach((s) => add(ol, 'li', s));
+      const link = add(add(box, 'p', ''), 'a', r.next.label);
+      link.href = r.next.href;
+      text = report(r);
+      status.textContent = '';
+      box.hidden = false;
+      copyRow.hidden = false;
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.keys(saved).forEach((name) => {
+        const el = form.elements.namedItem(name);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = saved[name] === true;
+        else el.value = saved[name];
+      });
+    } catch (e) {}
+    form.hidden = false;
+    root.querySelector('[data-lrc-fallback]').hidden = true;
+
+    const changed = () => { save(); if (!box.hidden) show(); };
+    form.addEventListener('input', changed);
+    form.addEventListener('change', changed);
+    form.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && event.target.tagName === 'INPUT') {
+        event.preventDefault();
+        root.querySelector('[data-lrc-run]').click();
+      }
+    });
+
+    root.querySelector('[data-lrc-run]').addEventListener('click', () => { show(); box.focus(); });
+
+    root.querySelector('[data-lrc-clear]').addEventListener('click', () => {
+      if (!window.confirm('Clear all your ticks and numbers?')) return;
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      box.hidden = true;
+      copyRow.hidden = true;
+    });
+
+    root.querySelector('[data-lrc-copy]').addEventListener('click', () => {
+      const fail = () => {
+        let area = box.querySelector('textarea');
+        if (!area) {
+          area = add(box, 'textarea', '');
+          area.rows = 12;
+          area.readOnly = true;
+          area.setAttribute('aria-label', 'Your result as text');
+        }
+        area.value = text;
+        area.focus();
+        area.select();
+        status.textContent = 'Copy the selected text.';
+      };
+      if (!navigator.clipboard) { fail(); return; }
+      navigator.clipboard.writeText(text).then(() => { status.textContent = 'Copied.'; }, fail);
+    });
+  }
+</script>
+
+<style is:global>
+  .lrc { margin: 2rem 0; padding: 1.25rem; border: 1px solid rgba(45,212,191,.3); border-radius: 18px; background: rgba(45,212,191,.04); scroll-margin-top: 92px; }
+  .post-body .lrc h2 { margin-top: 0; padding-top: 0; font-size: 1.45rem; }
+  .post-body .lrc h2::before { display: none; }
+  .post-body .lrc p { margin: .5rem 0; font-size: 15px; line-height: 1.65; }
+  .lrc [hidden] { display: none !important; }
+  .lrc fieldset { margin: 1rem 0; padding: .9rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; min-width: 0; }
+  .lrc legend { padding: 0 .4rem; font-weight: 700; color: #fff; }
+  .lrc label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.85); }
+  .lrc input[type="number"], .lrc textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; min-height: 44px; padding: .5rem .6rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: #111a2e; color: #fff; font: inherit; font-size: 16px; }
+  .lrc .lrc-tick { display: flex; gap: .65rem; align-items: flex-start; min-height: 44px; padding: .35rem 0; margin: 0; cursor: pointer; }
+  .lrc-tick input { flex: 0 0 22px; width: 22px; height: 22px; margin: 0; accent-color: #2dd4bf; }
+  .lrc .lrc-hint, .post-body .lrc .lrc-hint { display: block; margin-top: .3rem; font-size: 13px; color: rgba(255,255,255,.65); }
+  .lrc-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
+  .lrc-btn { min-height: 44px; padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .lrc-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; }
+  .lrc :focus-visible { outline: 3px solid #e5b84a; outline-offset: 2px; }
+  .lrc-result { margin-top: 1.1rem; padding: 1rem; border-radius: 14px; border-left: 4px solid #e5b84a; background: rgba(255,255,255,.05); overflow-wrap: anywhere; }
+  .post-body .lrc .lrc-verdict { font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .post-body .lrc-result h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+  .post-body .lrc-result ol { margin: .3rem 0 .3rem 1.1rem; font-size: 14.5px; }
+  .lrc-status { font-size: 14px; color: #2dd4bf; }
+  .post-body .lrc a { color: #2dd4bf; }
+  .post-body .lrc .lrc-safety { margin-top: 1rem; padding: .7rem .8rem; border-radius: 10px; border: 1px solid rgba(229,184,74,.35); font-size: 13.5px; }
+  @media (max-width: 560px) {
+    .lrc { padding: .9rem; }
+    .lrc fieldset { padding: .7rem; }
+  }
+</style>

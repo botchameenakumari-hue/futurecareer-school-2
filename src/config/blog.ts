@@ -8911,4 +8911,49 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'questions-to-ask-a-client-before-starting-a-project',
+    title: "Questions to ask a client before starting a project: go or say no",
+    description:
+      "Questions to ask a client before starting a project: problem, cost, decider, budget, date and done. Fill the sheet, get a verdict and a recap to send.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'signs-you-may-be-laid-off-and-what-to-prepare',
+    title: "Signs you are going to be laid off: what to prepare this month",
+    description:
+      "Signs you are going to be laid off range from direct warnings to quiet changes. A free check turns yours, plus money and proof, into a list for this month.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-ask-a-client-for-a-testimonial',
+    title: "How to ask a client for a testimonial: 3 questions to send",
+    description:
+      "How to ask a client for a testimonial: pick a result they agree with, send 3 specific questions and get written permission. Build your message here.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'interviews',
+    slug: 'follow-up-email-after-interview-no-response',
+    title: "Follow-Up Email After Interview With No Response: When to Write",
+    description:
+      "Follow-up email after interview, no response: get your send date, message, second note and stop date from what you were told. Free planner inside.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-handle-extra-work-requests-from-clients',
+    title: "How to say no to extra work from a client: charge, help once or decline",
+    description:
+      "How to say no to extra work from a client: check the agreed scope, price anything new and send a short written reply. Free checker builds it for you.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
 ];

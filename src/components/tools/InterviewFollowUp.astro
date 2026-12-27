@@ -1,0 +1,378 @@
+---
+---
+
+<section id="interview-follow-up" class="ifu" aria-labelledby="ifu-title">
+  <h2 id="ifu-title">Follow-up date and message planner</h2>
+  <p>Enter what happened. You get today's step, your dates and a message to copy. Your answers stay in this browser; on a shared computer, press Clear when you finish.</p>
+
+  <noscript>
+    <p><strong>The planner needs JavaScript. Use these rules instead:</strong></p>
+    <ol>
+      <li>They gave a date: write on the second working day after it.</li>
+      <li>No date: write 5 working days after an early round, or 7 after a final round.</li>
+      <li>No reply: send one last short note 5 working days later.</li>
+      <li>Still nothing after 5 more working days: treat it as closed.</li>
+    </ol>
+    <p>Message: "Hi (name), I interviewed for the (job title) role on (date). I liked our talk about (topic), and I am still interested. Is there an update on the next step? Thank you, (your name)."</p>
+    <p>If they said no: "Thank you for your time. What is one thing I should improve for a role like this? One line is enough."</p>
+  </noscript>
+
+  <form class="ifu-form" novalidate hidden>
+    <label for="ifu-outcome">Where do things stand?
+      <select id="ifu-outcome" name="outcome">
+        <option value="">Choose one</option>
+        <option value="waiting">No answer yet, or no news since</option>
+        <option value="rejected">They said no and I want feedback</option>
+      </select>
+    </label>
+    <div class="ifu-grid">
+      <label for="ifu-interview">Date of your last interview<input id="ifu-interview" name="interview" type="date" /></label>
+      <label for="ifu-round">Which round was it?
+        <select id="ifu-round" name="round">
+          <option value="early">Screening or an earlier round</option>
+          <option value="final">Final or HR round</option>
+        </select>
+      </label>
+    </div>
+    <label for="ifu-promised">Date they said you would hear by (leave empty if none; for "next week", pick that Friday)<input id="ifu-promised" name="promised" type="date" /></label>
+    <div class="ifu-grid">
+      <label for="ifu-contact">Their first name (optional)<input id="ifu-contact" name="contact" autocomplete="off" /></label>
+      <label for="ifu-me">Your name<input id="ifu-me" name="me" autocomplete="off" /></label>
+      <label for="ifu-role">Job title<input id="ifu-role" name="role" autocomplete="off" /></label>
+      <label for="ifu-company">Company<input id="ifu-company" name="company" autocomplete="off" /></label>
+    </div>
+    <label for="ifu-topic">One thing you discussed, in a few words<input id="ifu-topic" name="topic" autocomplete="off" placeholder="how your team tracks late orders" /></label>
+    <label class="ifu-tick"><input type="checkbox" name="owe" /> <span>I still owe them something (a task, a document or a reference)</span></label>
+    <div class="ifu-grid">
+      <label for="ifu-offer">Reply-by date on another offer (optional, real ones only)<input id="ifu-offer" name="offer" type="date" /></label>
+      <label for="ifu-via">Where will you write?
+        <select id="ifu-via" name="via">
+          <option value="email">Email</option>
+          <option value="chat">WhatsApp, LinkedIn or a portal chat</option>
+        </select>
+      </label>
+      <label for="ifu-sent1">First follow-up sent on (if already sent)<input id="ifu-sent1" name="sent1" type="date" /></label>
+      <label for="ifu-sent2">Second note sent on (if already sent)<input id="ifu-sent2" name="sent2" type="date" /></label>
+    </div>
+    <div class="ifu-actions">
+      <button type="submit" class="ifu-primary">Show my next step</button>
+      <button type="button" data-ifu="example">Try a made-up example</button>
+      <button type="button" data-ifu="clear">Clear</button>
+    </div>
+    <p class="ifu-error" role="alert" hidden></p>
+  </form>
+
+  <div class="ifu-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // ifu-logic-start
+  type Input = {
+    outcome: string; interview: string; round: string; promised: string; contact: string; me: string;
+    role: string; company: string; topic: string; owe: boolean; offer: string; via: string;
+    sent1: string; sent2: string; today: string;
+  };
+
+  const DAY = 86400000;
+  const toTime = (iso: string) => Date.parse(iso + 'T00:00:00Z');
+  const toIso = (t: number) => new Date(t).toISOString().slice(0, 10);
+  const isWeekend = (t: number) => [0, 6].includes(new Date(t).getUTCDay());
+
+  // Working days are Monday to Friday. Public holidays are not counted.
+  function addWorking(iso: string, n: number) {
+    let t = toTime(iso);
+    const step = n < 0 ? -1 : 1;
+    for (let left = Math.abs(n); left > 0; ) {
+      t += step * DAY;
+      if (!isWeekend(t)) left--;
+    }
+    return toIso(t);
+  }
+  function workingFrom(iso: string) {
+    let t = toTime(iso);
+    while (isWeekend(t)) t += DAY;
+    return toIso(t);
+  }
+  const later = (a: string, b: string) => (a > b ? a : b);
+
+  function nice(iso: string) {
+    return new Date(toTime(iso)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function problem(d: Input): [string, string] | null {
+    if (!d.outcome) return ['outcome', 'Choose where things stand.'];
+    if (!d.interview) return ['interview', 'Add the date of your last interview.'];
+    if (d.interview > d.today) return ['interview', 'That date is in the future. Come back after the interview.'];
+    if (!d.me.trim()) return ['me', 'Add your name for the message.'];
+    if (!d.role.trim()) return ['role', 'Add the job title.'];
+    if (d.outcome === 'rejected') return null;
+    if (d.promised && d.promised < d.interview) return ['promised', 'The promised date is before the interview. Check both dates.'];
+    if (d.sent1 && (d.sent1 < d.interview || d.sent1 > d.today)) return ['sent1', 'The first follow-up date must fall between the interview and today.'];
+    if (d.sent2 && !d.sent1) return ['sent1', 'Add the date of your first follow-up too.'];
+    if (d.sent2 && (d.sent2 < d.sent1 || d.sent2 > d.today)) return ['sent2', 'The second note date must fall between your first follow-up and today.'];
+    return null;
+  }
+
+  function plan(d: Input) {
+    const today = d.today;
+    const workday = workingFrom(today);
+    const role = d.role.trim();
+    const company = d.company.trim();
+    const me = d.me.trim();
+    const hi = d.contact.trim() ? `Hi ${d.contact.trim()},` : 'Hello,';
+    const topic = d.topic.trim().replace(/[.!?]+$/, '');
+    const at = company ? ` at ${company}` : '';
+    const when = nice(d.interview);
+    const msg = (subject: string, lines: string[]) =>
+      [...(d.via === 'email' ? [`Subject: ${subject}`, ''] : []), hi, '', ...lines.filter(Boolean), '', 'Thank you,', me].join('\n');
+
+    const result = (state: string, title: string, next: string, dates: [string, string][], message = '', label = '', notes: string[] = []) =>
+      ({ state, title, next, dates, message, label, notes });
+
+    if (d.outcome === 'rejected') {
+      const message = msg(`Thank you, and one question: ${role}`, [
+        `Thank you for letting me know about the ${role} role${at}, and for your time on ${when}.`,
+        topic ? `I liked our talk about ${topic}.` : '',
+        'What is one thing I should improve for a role like this? A single line is enough.',
+        'I would be glad to be considered if a suitable opening comes up.',
+      ]);
+      return result('feedback', 'Ask one short question, once', `Send it ${workday === today ? 'today' : `on ${nice(workday)}`}. Do not argue with the decision or send a second request.`, [['Send', nice(workday)]], message, 'Your feedback request', [
+        'Many employers will not reply, and that tells you nothing about your ability.',
+      ]);
+    }
+
+    const notes: string[] = [];
+    const gap = d.round === 'final' ? 7 : 5;
+    const due = d.promised ? addWorking(d.promised, 2) : addWorking(d.interview, gap);
+    const lastChance = addWorking(due, 10);
+    if (d.offer && d.offer < today) notes.push('The other offer date has passed, so it is left out.');
+
+    const closing = (sent: string) => {
+      const stop = addWorking(sent, 5);
+      if (today >= stop) {
+        return result('closed', 'Treat it as closed and move on', 'Send nothing more. Put your effort into the next application, and reply politely if they come back.', [['Closed on', nice(stop)]], '', '', notes);
+      }
+      return result('waitclose', 'Your last note is sent. Now wait without writing', `If there is no reply by ${nice(stop)}, mark it closed. Keep applying until then.`, [['Mark closed', nice(stop)]], '', '', notes);
+    };
+
+    if (d.sent2) return closing(d.sent2);
+    if (d.sent1 && d.sent1 > lastChance) return closing(d.sent1);
+
+    if (d.owe) {
+      const message = msg(`${role}: the item I promised`, [
+        `Here is what I promised after the ${role} interview on ${when}.`,
+        '(Attach it, then delete this line.)',
+        'Please tell me if you need anything else.',
+      ]);
+      const check = addWorking(workday, 5);
+      return result('owe', 'Send what you owe before you ask for news', `Send it ${workday === today ? 'today' : `on ${nice(workday)}`}. If you hear nothing, untick the box and come back on ${nice(check)}.`, [['Send', nice(workday)], ['Check again', nice(check)]], message, 'Your covering note', notes);
+    }
+
+    const offerLive = d.offer && d.offer >= today;
+    const nextDue = d.sent1 ? addWorking(d.sent1, 5) : due;
+    if (offerLive && later(nextDue, today) > addWorking(d.offer, -3)) {
+      const message = msg(`${role} interview: a timing question`, [
+        `I interviewed for the ${role} role${at} on ${when}, and I am still interested.`,
+        `I have another offer and need to reply to it by ${nice(d.offer)}.`,
+        'Is there any update you can share before then? I understand if the timing does not allow it.',
+      ]);
+      return result('offer', 'Write now: your other offer will not wait', 'Send it today. Do not turn down or let go of the other offer while this one is only talk.', [['Send', nice(today)], ['Other offer reply', nice(d.offer)]], message, 'Your message', [
+        ...notes,
+        'Use this only if the offer is real. They may ask about it.',
+      ]);
+    }
+
+    if (d.sent1) {
+      const sendOn = later(nextDue, workday);
+      const stop = addWorking(sendOn, 5);
+      const message = msg(`${role} interview on ${when}`, [
+        `One last note about the ${role} role${at}. I am still interested if it is open.`,
+        'If the team has chosen another way, a one-line reply is enough.',
+      ]);
+      const ready = today >= nextDue && workday === today;
+      return result(ready ? 'send2' : 'wait2', ready ? 'Send your second and last note today' : `Wait. Send the second note on ${nice(sendOn)}`, `After it, stop. If there is no reply by ${nice(stop)}, mark it closed.`, [['Second note', nice(sendOn)], ['Mark closed', nice(stop)]], message, 'Your second note', notes);
+    }
+
+    if (today > lastChance) {
+      const stop = addWorking(workday, 5);
+      const message = msg(`${role} interview on ${when}`, [
+        `I interviewed for the ${role} role${at} on ${when}. I have not heard since, so I am checking once.`,
+        'If the role is still open, I am interested. If it is closed, a one-line reply is enough.',
+      ]);
+      return result('late', 'It has been a while: send one note, then stop', `Send it ${workday === today ? 'today' : `on ${nice(workday)}`}. If there is no reply by ${nice(stop)}, treat it as closed.`, [['Send', nice(workday)], ['Mark closed', nice(stop)]], message, 'Your one note', notes);
+    }
+
+    const sendOn = later(due, workday);
+    const second = addWorking(sendOn, 5);
+    const stop = addWorking(second, 5);
+    const dates: [string, string][] = [['First follow-up', nice(sendOn)], ['Second note', nice(second)], ['Mark closed', nice(stop)]];
+
+    if (today < due && today <= addWorking(d.interview, 1)) {
+      const message = msg(`Thank you: ${role} interview`, [
+        `Thank you for your time on ${when}.`,
+        topic ? `I liked our talk about ${topic}.` : '',
+        `I am interested in the ${role} role${at}.`,
+      ]);
+      return result('thanks', 'Send a short thank-you now, and ask nothing', `Then wait. Your first follow-up date is ${nice(sendOn)}.`, dates, message, 'Your thank-you note', notes);
+    }
+
+    const message = msg(`${role} interview on ${when}`, [
+      `I interviewed for the ${role} role${at} on ${when}.`,
+      topic ? `I liked our talk about ${topic}, and I am still interested.` : 'I am still interested in the role.',
+      d.promised && d.promised < sendOn ? `You mentioned I might hear by ${nice(d.promised)}. Is there an update, or a new date?` : 'Could you tell me the next step and when to expect a decision?',
+      'If you need anything more from me, I can send it.',
+    ]);
+    const ready = today >= due && workday === today;
+    return result(ready ? 'send1' : 'wait', ready ? 'Send your follow-up today' : `Do not write yet. Send it on ${nice(sendOn)}`, ready ? `Reply in the same thread if you can. No reply? Send the second note on ${nice(second)}.` : 'Save the message below. Keep applying and preparing while you wait.', dates, message, 'Your follow-up message', notes);
+  }
+  // ifu-logic-end
+
+  const root = document.querySelector<HTMLElement>('#interview-follow-up');
+  const form = root?.querySelector<HTMLFormElement>('.ifu-form');
+  const out = root?.querySelector<HTMLDivElement>('.ifu-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.ifu-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-interview-follow-up';
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const names = ['outcome', 'interview', 'round', 'promised', 'contact', 'me', 'role', 'company', 'topic', 'offer', 'via', 'sent1', 'sent2'];
+    const localToday = () => {
+      const now = new Date();
+      const pad = (x: number) => String(x).padStart(2, '0');
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    };
+
+    const save = () => {
+      try {
+        const data: Record<string, string | boolean> = { owe: field('owe').checked };
+        names.forEach((n) => (data[n] = field(n).value));
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch {}
+    };
+    const fill = (data: Record<string, unknown>) => {
+      names.forEach((n) => { if (typeof data[n] === 'string') field(n).value = data[n] as string; });
+      field('owe').checked = data.owe === true;
+    };
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+
+    const reset = () => {
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+    };
+
+    const el = (tag: string, content: string, cls?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = content;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const copyButton = (label: string, content: string) => {
+      const wrap = el('div', '', 'ifu-copy');
+      const button = el('button', label) as HTMLButtonElement;
+      button.type = 'button';
+      const status = el('span', '', 'ifu-status');
+      status.setAttribute('role', 'status');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(content);
+          status.textContent = 'Copied.';
+        } catch {
+          let box = wrap.querySelector('textarea');
+          if (!box) {
+            box = document.createElement('textarea');
+            box.rows = 10;
+            box.readOnly = true;
+            box.setAttribute('aria-label', 'Text ready to copy');
+            wrap.append(box);
+          }
+          box.value = content;
+          box.select();
+          status.textContent = 'Copy the selected text below.';
+        }
+      });
+      wrap.append(button, status);
+      return wrap;
+    };
+
+    const show = (input: Input) => {
+      const r = plan(input);
+      out.replaceChildren();
+      out.append(el('h3', r.title), el('p', `Do next: ${r.next}`, 'ifu-next'));
+      const list = el('ul', '');
+      r.dates.forEach(([k, v]) => list.append(el('li', `${k}: ${v}`)));
+      out.append(list);
+      r.notes.forEach((n) => out.append(el('p', n)));
+      if (r.message) out.append(el('h3', r.label), el('pre', r.message, 'ifu-note'), copyButton('Copy message', r.message));
+      const summary = [
+        r.title,
+        `Do next: ${r.next}`,
+        ...r.dates.map(([k, v]) => `${k}: ${v}`),
+        ...r.notes,
+        ...(r.message ? ['', r.label + ':', r.message] : []),
+      ].join('\n');
+      out.append(copyButton('Copy result', summary));
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      reset();
+      const data: Record<string, unknown> = { owe: field('owe').checked, today: localToday() };
+      names.forEach((n) => (data[n] = field(n).value));
+      const input = data as unknown as Input;
+      const bad = problem(input);
+      if (bad) {
+        out.hidden = true;
+        err.textContent = bad[1];
+        err.hidden = false;
+        field(bad[0]).setAttribute('aria-invalid', 'true');
+        field(bad[0]).focus();
+        return;
+      }
+      save();
+      show(input);
+    });
+    form.addEventListener('input', () => { out.hidden = true; save(); });
+    form.querySelector('[data-ifu="example"]')?.addEventListener('click', () => {
+      form.reset();
+      const today = localToday();
+      const interview = addWorking(today, -6);
+      fill({ outcome: 'waiting', interview, round: 'early', promised: addWorking(today, -2), contact: 'Meera', me: 'Arjun', role: 'Operations Associate', company: 'Example Retail Ltd', topic: 'how your team tracks late orders', offer: '', via: 'email', sent1: '', sent2: '' });
+      form.requestSubmit();
+    });
+    form.querySelector('[data-ifu="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      reset();
+      out.replaceChildren();
+      out.hidden = true;
+      field('outcome').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #interview-follow-up { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #interview-follow-up h2 { margin-top: 1.2rem; }
+  #interview-follow-up label { display: block; margin: .8rem 0; min-width: 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #interview-follow-up input:not([type="checkbox"]), #interview-follow-up select, #interview-follow-up textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #interview-follow-up [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  #interview-follow-up .ifu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .7rem; align-items: end; }
+  #interview-follow-up .ifu-tick { display: flex; gap: .65rem; align-items: center; min-height: 44px; }
+  #interview-follow-up .ifu-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #interview-follow-up .ifu-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #interview-follow-up button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #interview-follow-up .ifu-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #interview-follow-up :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #interview-follow-up .ifu-error { color: #fca5a5; }
+  #interview-follow-up .ifu-result { margin-top: 1.2rem; }
+  #interview-follow-up .ifu-next { font-weight: 700; }
+  #interview-follow-up .ifu-note { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.65; padding: .9rem; border-radius: 10px; background: #0a0f1e; color: #fff; border: 1px solid rgba(255,255,255,.18); }
+  #interview-follow-up .ifu-copy { margin: .7rem 0; }
+  #interview-follow-up .ifu-status { margin-left: .7rem; font-size: 14px; }
+  #interview-follow-up [hidden] { display: none !important; }
+  @media (max-width: 560px) { #interview-follow-up { padding-left: .8rem; padding-right: .8rem; } #interview-follow-up .ifu-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
