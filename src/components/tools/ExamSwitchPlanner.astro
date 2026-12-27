@@ -1,0 +1,332 @@
+---
+// Exam switch-date planner. Everything runs in the browser; nothing is sent anywhere.
+---
+
+<section class="esp" aria-labelledby="esp-title">
+  <h2 id="esp-title">Your exam switch-date planner</h2>
+  <p class="esp__intro">Fill in what you know. You get a one-page plan from your own answers. Nothing leaves your browser.</p>
+
+  <noscript>
+    <p>The planner needs JavaScript. On paper, write: attempts used and your limit, your age and the age limit in the official notice, your last three scores, months of money left, and the six backup lines (task, missing skill, proof, first buyer, hours a week, switch date). Add a date to review them.</p>
+  </noscript>
+
+  <form class="esp__form" id="esp-form" novalidate hidden>
+    <fieldset>
+      <legend>1. Attempts and age</legend>
+      <p class="esp__hint">Take official limits from the current exam notice for your category. Leave a box blank if there is no limit or you have not checked.</p>
+      <label>Exam you are preparing for<input type="text" name="exam" maxlength="60" autocomplete="off" /></label>
+      <label>Attempts used so far<input type="number" name="used" min="0" step="1" inputmode="numeric" /></label>
+      <label>Official attempt limit<input type="number" name="officialLimit" min="0" step="1" inputmode="numeric" /></label>
+      <label>My own limit (total attempts)<input type="number" name="ownLimit" min="0" step="1" inputmode="numeric" /></label>
+      <label>My age on the date the next notice counts it<input type="number" name="age" min="0" step="1" inputmode="numeric" /></label>
+      <label>Upper age limit in that notice<input type="number" name="ageLimit" min="0" step="1" inputmode="numeric" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Scores</legend>
+      <p class="esp__hint">Use one mock series or the same real exam and stage, on the same scale.</p>
+      <label>Oldest score<input type="number" name="s1" step="any" inputmode="decimal" /></label>
+      <label>Middle score<input type="number" name="s2" step="any" inputmode="decimal" /></label>
+      <label>Latest score<input type="number" name="s3" step="any" inputmode="decimal" /></label>
+      <label>Recent cut-off on the same scale (optional)<input type="number" name="cutoff" min="0" step="any" inputmode="decimal" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Money and honesty</legend>
+      <label>Months of money left<input type="number" name="money" min="0" step="any" inputmode="decimal" /></label>
+      <label>Months until the result of your next attempt<input type="number" name="wait" min="0" step="any" inputmode="decimal" /></label>
+      <label>Monthly pay you could realistically earn now, in rupees (optional)<input type="number" name="pay" min="0" step="any" inputmode="numeric" /></label>
+      <label>What will be different in the next attempt?<input type="text" name="reason" maxlength="200" /></label>
+      <label>If you were starting today, knowing what you now know, would you begin this?
+        <select name="would">
+          <option value="">Choose one</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+          <option value="no">No</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Your parallel backup (six parts)</legend>
+      <label>The task someone would pay you for<input type="text" name="task" maxlength="160" /></label>
+      <label>The skill you are still missing<input type="text" name="skill" maxlength="160" /></label>
+      <label>The proof you will show<input type="text" name="proof" maxlength="160" /></label>
+      <label>The first buyer or employer you will approach<input type="text" name="buyer" maxlength="160" /></label>
+      <label>Hours a week for the backup<input type="number" name="hours" min="0" step="any" inputmode="decimal" /></label>
+      <label>Switch date<input type="date" name="switchDate" /></label>
+      <label>Or the result that makes the backup your main road<input type="text" name="switchResult" maxlength="160" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Make it real</legend>
+      <label>Who you will tell<input type="text" name="told" maxlength="80" /></label>
+      <label>Review date<input type="date" name="reviewDate" /></label>
+    </fieldset>
+
+    <div class="esp__actions">
+      <button type="submit" class="esp__btn esp__btn--main">Make my plan</button>
+      <button type="button" class="esp__btn" id="esp-clear">Clear my answers</button>
+    </div>
+  </form>
+
+  <p class="esp__msg" id="esp-msg" role="alert"></p>
+
+  <div class="esp__result" id="esp-result" tabindex="-1" hidden>
+    <pre class="esp__plan" id="esp-plan"></pre>
+    <div class="esp__actions">
+      <button type="button" class="esp__btn esp__btn--main" id="esp-copy">Copy result</button>
+      <button type="button" class="esp__btn" id="esp-print">Print one page</button>
+    </div>
+    <p class="esp__msg" id="esp-status" role="status"></p>
+  </div>
+</section>
+
+<script is:inline>
+  /* esp-logic-start */
+  function espNum(v) {
+    if (v === undefined || v === null || String(v).trim() === '') return null;
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+
+  function espTrend(scores, cutoff) {
+    var s = scores.filter(function (x) { return x !== null; });
+    if (s.length < 2) return { kind: 'unknown' };
+    var first = s[0];
+    var last = s[s.length - 1];
+    var base = cutoff > 0 ? cutoff : Math.abs(first);
+    var change = last - first;
+    var pct = base > 0 ? (change / base) * 100 : (change > 0 ? 100 : change < 0 ? -100 : 0);
+    var kind = pct >= 5 ? 'rising' : pct <= -5 ? 'falling' : 'flat';
+    return { kind: kind, first: first, last: last, gap: cutoff > 0 ? Math.round((cutoff - last) * 100) / 100 : null };
+  }
+
+  function espPlan(raw, todayISO) {
+    var t = function (k) { return String(raw[k] === undefined ? '' : raw[k]).trim(); };
+    var used = espNum(raw.used);
+    var money = espNum(raw.money);
+    var missing = [];
+    if (used === null) missing.push('attempts used (enter 0 if none)');
+    if (money === null) missing.push('months of money left (enter 0 if none)');
+    var nums = ['used', 'officialLimit', 'ownLimit', 'age', 'ageLimit', 'money', 'wait', 'pay', 'hours', 'cutoff'];
+    var negative = nums.some(function (k) { var n = espNum(raw[k]); return n !== null && n < 0; });
+    if (negative) missing.push('no negative numbers');
+    if (missing.length) return { error: 'Please check: ' + missing.join('; ') + '.' };
+
+    var official = espNum(raw.officialLimit) || null; // a limit of 0 means not entered
+    var own = espNum(raw.ownLimit) || null;
+    var age = espNum(raw.age);
+    var ageLimit = espNum(raw.ageLimit);
+    var wait = espNum(raw.wait);
+    var pay = espNum(raw.pay);
+    var hours = espNum(raw.hours);
+    var trend = espTrend([espNum(raw.s1), espNum(raw.s2), espNum(raw.s3)], espNum(raw.cutoff));
+
+    var gaps = [];
+    if (!t('task')) gaps.push('the task');
+    if (!t('skill')) gaps.push('the missing skill');
+    if (!t('proof')) gaps.push('the proof');
+    if (!t('buyer')) gaps.push('the first buyer');
+    if (!hours) gaps.push('the hours a week');
+    if (!t('switchDate') && !t('switchResult')) gaps.push('the switch date');
+
+    var verdict, next;
+    var why = [];
+    var hard = [];
+    if (official !== null && used >= official) hard.push('You have used ' + used + ' attempts and the official limit you entered is ' + official + '.');
+    if (age !== null && ageLimit !== null && ageLimit > 0 && age > ageLimit) hard.push('Your age (' + age + ') is above the upper limit you entered (' + ageLimit + ').');
+
+    if (hard.length) {
+      verdict = 'SWITCH NOW: the backup is your main road';
+      why = hard;
+      next = 'Check the numbers once against the official notice. Then put your working hours into the first buyer or employer.';
+    } else if (own !== null && used >= own) {
+      verdict = 'SWITCH NOW: you have reached your own limit';
+      why = ['You set a limit of ' + own + ' and have used ' + used + '.'];
+      next = 'Keep the promise you made. Approach your first buyer or employer before you read another exam notice.';
+    } else if (t('switchDate') && t('switchDate') < todayISO) {
+      verdict = 'SWITCH NOW: your switch date has passed';
+      why = ['The date you entered was ' + t('switchDate') + '.'];
+      next = 'Make the backup your main road. Change the date only if you entered it wrongly.';
+    } else if (raw.would === 'no') {
+      verdict = 'PLAN YOUR EXIT: you would not start this today';
+      why = ['Past attempts are spent either way. You said you would not begin this now.'];
+      next = 'Move your main hours to the backup. Sit an already paid-for attempt only if it costs you little.';
+    } else if (money === 0 || (wait !== null && money < wait)) {
+      verdict = 'EARN FIRST: prepare only part-time, if at all';
+      why = [money === 0 ? 'You entered no money left.' : 'Your money lasts ' + money + ' months. The next result is ' + wait + ' months away.'];
+      next = 'Take reasonable paid work now, preferably where you learn a useful skill. Do not borrow to fund another attempt.';
+    } else if (used >= 3) {
+      verdict = 'BACKUP FIRST: attempt only alongside it';
+      why = ['You have used ' + used + ' attempts. For most people, three or four repeats rarely make sense.'];
+      next = 'Give your best hours to the backup. If you attempt again, prepare in the hours left over.';
+    } else if (used >= 1) {
+      var problems = [];
+      if (trend.kind === 'flat') problems.push('Your scores are flat.');
+      if (trend.kind === 'falling') problems.push('Your scores are falling.');
+      if (trend.kind === 'unknown') problems.push('Fewer than two scores entered, so you cannot see a trend.');
+      if (!t('reason')) problems.push('You have not written what will be different.');
+      if (own === null) problems.push('You have not set your own attempt limit.');
+      if (raw.would === 'unsure') problems.push('You are not sure you would start this today. Write why before you decide.');
+      if (gaps.length) problems.push('Your backup is missing: ' + gaps.join(', ') + '.');
+      if (problems.length) {
+        verdict = 'NOT YET: fix these before another full attempt';
+        why = problems;
+        next = 'Fill each gap, then run the planner again. If scores are flat, change how you study, not only how long.';
+      } else {
+        verdict = 'ONE MORE ATTEMPT CAN BE DEFENDED, with the switch date fixed';
+        why = ['Scores are ' + trend.kind + ', you named a change, your limit is written and the backup is complete.'];
+        next = 'Prepare, protect your backup hours, and switch on the date or result you wrote.';
+      }
+    } else {
+      var open = [];
+      if (own === null) open.push('Write your attempt limit before you start.');
+      if (gaps.length) open.push('Your backup is missing: ' + gaps.join(', ') + '.');
+      verdict = open.length ? 'WRITE THE LIMIT AND BACKUP, then start' : 'START, with the limit and backup in place';
+      why = open.length ? open : ['You have a written limit and a complete backup.'];
+      next = open.length ? 'Fill the gaps above and run the planner again.' : 'Start preparing and keep the backup hours from the first week.';
+    }
+
+    var warnings = [];
+    if (gaps.length && !why.some(function (w) { return w.indexOf('backup is missing') > -1; })) warnings.push('Still to write in your backup: ' + gaps.join(', ') + '.');
+    if (t('switchDate') && t('switchDate') >= todayISO) {
+      var away = (Date.parse(t('switchDate')) - Date.parse(todayISO)) / (1000 * 60 * 60 * 24 * 30.44);
+      if (away > money) warnings.push('Your money runs out before your switch date. Bring the date forward or start earning.');
+    }
+    if (t('reviewDate') && t('reviewDate') < todayISO) warnings.push('Your review date is in the past. Pick a new one.');
+    if (t('reviewDate') && t('switchDate') && t('reviewDate') > t('switchDate')) warnings.push('Your review date is after your switch date. Review before it.');
+
+    var or = function (v) { return v === '' || v === null ? 'NOT WRITTEN' : v; };
+    var lines = [
+      'MY EXAM PLAN (' + todayISO + ')',
+      'Exam: ' + or(t('exam')),
+      '',
+      'DECISION: ' + verdict
+    ];
+    why.forEach(function (w) { lines.push('- ' + w); });
+    lines.push('Next step: ' + next);
+    warnings.forEach(function (w) { lines.push('Warning: ' + w); });
+    lines.push('', 'FACTS I ENTERED',
+      'Attempts used: ' + used + ' | official limit: ' + (official === null ? 'not entered' : official) + ' | my limit: ' + (own === null ? 'NOT WRITTEN' : own),
+      'Age: ' + (age === null ? 'not entered' : age) + ' | age limit: ' + (ageLimit === null ? 'not entered' : ageLimit),
+      'Score trend: ' + (trend.kind === 'unknown' ? 'unknown' : trend.kind + ' (' + trend.first + ' to ' + trend.last + ')') +
+        (trend.gap === undefined || trend.gap === null ? '' : trend.gap > 0 ? ', ' + trend.gap + ' below cut-off' : ', at or above cut-off'),
+      'Money left: ' + money + ' months | next result in: ' + (wait === null ? 'not entered' : wait + ' months'));
+    if (pay && wait) lines.push('Pay I would not earn while waiting full-time: about Rs ' + Math.round(pay * wait).toLocaleString('en-IN') + ' (' + wait + ' x Rs ' + pay.toLocaleString('en-IN') + ')');
+    lines.push('What will be different: ' + or(t('reason')),
+      '', 'MY PARALLEL BACKUP',
+      '1. Task: ' + or(t('task')),
+      '2. Missing skill: ' + or(t('skill')),
+      '3. Proof: ' + or(t('proof')),
+      '4. First buyer: ' + or(t('buyer')),
+      '5. Hours a week: ' + or(hours === null ? '' : hours),
+      '6. Switch date or result: ' + or([t('switchDate'), t('switchResult')].filter(Boolean).join(' / ')),
+      '', 'I will tell: ' + or(t('told')),
+      'Review date: ' + or(t('reviewDate')));
+    return { verdict: verdict, trend: trend.kind, gaps: gaps, text: lines.join('\n') };
+  }
+  /* esp-logic-end */
+
+  (function () {
+    var form = document.getElementById('esp-form');
+    if (!form) return;
+    var KEY = 'fcs-exam-switch-plan';
+    var msg = document.getElementById('esp-msg');
+    var box = document.getElementById('esp-result');
+    var plan = document.getElementById('esp-plan');
+    var status = document.getElementById('esp-status');
+    form.hidden = false;
+
+    var read = function () {
+      var out = {};
+      new FormData(form).forEach(function (v, k) { out[k] = v; });
+      return out;
+    };
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.keys(saved).forEach(function (k) { if (form.elements[k]) form.elements[k].value = saved[k]; });
+    } catch (e) {}
+
+    form.addEventListener('input', function () {
+      try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {}
+      box.hidden = true;
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new Date();
+      var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var bad = Array.prototype.some.call(form.elements, function (el) { return el.validity && el.validity.badInput; });
+      var r = bad ? { error: 'One box has something that is not a number or date. Please fix it.' } : espPlan(read(), today);
+      status.textContent = '';
+      if (r.error) { msg.textContent = r.error; box.hidden = true; return; }
+      msg.textContent = '';
+      plan.textContent = r.text;
+      box.hidden = false;
+      box.focus();
+    });
+
+    document.getElementById('esp-clear').addEventListener('click', function () {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      box.hidden = true;
+      msg.textContent = 'Cleared.';
+    });
+
+    document.getElementById('esp-copy').addEventListener('click', function () {
+      var fail = function () {
+        var range = document.createRange();
+        range.selectNodeContents(plan);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        status.textContent = 'Copy was blocked. The plan is selected, so copy it by hand.';
+      };
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(plan.textContent).then(function () { status.textContent = 'Copied.'; }, fail);
+    });
+
+    document.getElementById('esp-print').addEventListener('click', function () {
+      var sheet = document.createElement('pre');
+      sheet.id = 'esp-print-sheet';
+      sheet.textContent = plan.textContent;
+      document.body.appendChild(sheet);
+      document.body.classList.add('esp-printing');
+      var done = function () {
+        document.body.classList.remove('esp-printing');
+        sheet.remove();
+        window.removeEventListener('afterprint', done);
+      };
+      window.addEventListener('afterprint', done);
+      window.print();
+    });
+  })();
+</script>
+
+<style>
+  .esp { margin: 2rem 0; padding: 1.25rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 90px; }
+  .esp h2 { margin-top: 0; }
+  .esp fieldset { margin: 0 0 1rem; padding: .9rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; min-width: 0; }
+  .esp legend { padding: 0 .4rem; font-weight: 700; color: rgba(255,255,255,.92); }
+  .esp label { display: block; margin: 0 0 .8rem; line-height: 1.5; font-size: 15px; }
+  .esp input, .esp select { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  .esp input:focus-visible, .esp select:focus-visible, .esp__btn:focus-visible { outline: 3px solid #e5b84a; outline-offset: 2px; }
+  .esp__hint { font-size: 14px; opacity: .8; }
+  .esp__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .esp__btn { min-height: 44px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; cursor: pointer; }
+  .esp__btn--main { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  .esp__msg { color: #f5d98c; }
+  .esp__msg:empty { margin: 0; }
+  .esp__plan { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.7; margin: 0 0 1rem; padding: 1rem; border-radius: 12px; background: #0a0f1e; border: 1px solid rgba(229,184,74,.4); color: rgba(255,255,255,.9); }
+  @media (max-width: 420px) { .esp { padding: .9rem; } .esp fieldset { padding: .7rem; } }
+</style>
+
+<style is:global>
+  #esp-print-sheet { display: none; }
+  @media print {
+    body.esp-printing { background: #fff !important; }
+    body.esp-printing > *:not(#esp-print-sheet) { display: none !important; }
+    body.esp-printing #esp-print-sheet { display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: #000; background: #fff; font: 11pt/1.45 system-ui, sans-serif; margin: 0; }
+  }
+</style>

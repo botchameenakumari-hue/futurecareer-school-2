@@ -8632,4 +8632,49 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-11-15',
     readTimeMinutes: 16,
   },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'is-my-career-scalable',
+    title: "Is My Career Scalable? Test Your Salary Ceiling",
+    description:
+      "Your career is scalable if income can grow faster than your hours. Score six questions out of 12, find your salary ceiling and get one next step.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'should-i-quit-my-job-to-freelance',
+    title: "Should I quit my job to freelance or start a business? Run the job rule check",
+    description:
+      "Should I quit my job to freelance or start a business? Only after six months of higher take-home, six months saved and a way to grow. Check yours.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'government-jobs',
+    slug: 'when-to-quit-government-exam-preparation',
+    title: "When to quit government exam preparation: set your switch date",
+    description:
+      "When to quit government exam preparation: when attempts, age, money or your own switch date run out. Free planner for UPSC, SSC and bank exam aspirants.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'how-to-compare-two-job-offers',
+    title: "How to compare two job offers: six checks, with pay last",
+    description:
+      "How to compare two job offers in India: learning, closeness to revenue, decisions, people, path up, then pay. Free tool shows what each offer wins.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'which-skill-is-best-for-future',
+    title: "Which skill is best for future? Score your own three before you choose",
+    description:
+      "Which skill is best for future? No single one fits everyone. Score three of yours on 8 questions out of 16, find the weak spot and run the next test.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 8,
+  },
 ];
