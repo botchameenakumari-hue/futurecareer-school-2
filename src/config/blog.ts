@@ -9028,4 +9028,31 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'notice-period-last-working-day-calculator',
+    title: "Last working day calculator: notice period in days or months",
+    description:
+      "Last working day calculator for your notice period: days or months, resignation day counted or not, leave set-off. Get your date and an email to HR.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'salary-hike-percentage-calculator',
+    title: "Salary Hike Percentage Calculator: Headline vs Fixed Pay",
+    description:
+      "Use this salary hike percentage calculator to see your headline hike, fixed-pay hike, monthly fixed difference before tax and the CTC to ask for.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'total-work-experience-calculator',
+    title: "Total work experience calculator: several jobs, overlaps and gaps",
+    description:
+      "Total work experience calculator for several jobs: overlapping dates count once, gaps are listed, and you get years, months, days and a resume line.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
 ];
