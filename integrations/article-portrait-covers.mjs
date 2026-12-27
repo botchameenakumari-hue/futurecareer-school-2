@@ -576,6 +576,10 @@ const covers = new Map([
   ['/blog/skills/advanced-excel-skills-for-jobs-india/', ['/images/blog/covers/advanced-excel-skills-for-jobs-india-cover.webp', 'A spreadsheet dashboard with charts and a calculator.', '/images/blog/covers/advanced-excel-skills-for-jobs-india-cover-social.jpg']],
   ['/blog/skills/how-to-develop-analytical-skills-india/', ['/images/blog/covers/how-to-develop-analytical-skills-india-cover.webp', 'A professional studies layered maps and evidence.', '/images/blog/covers/how-to-develop-analytical-skills-india-cover-social.jpg']],
   ['/blog/skills/research-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/research-skills-examples-india-cover.webp', 'A student examines a leaf beside a notebook and laptop.', '/images/blog/covers/research-skills-examples-india-cover-social.jpg']],
+  ['/blog/interviews/why-did-you-choose-project-management-as-a-career-interview-answer-india/', ['/images/blog/covers/why-did-you-choose-project-management-as-a-career-interview-answer-india-cover.webp', 'A candidate explains a project plan across a small task board.', '/images/blog/covers/why-did-you-choose-project-management-as-a-career-interview-answer-india-cover-social.jpg']],
+  ['/blog/skill-roadmaps/product-manager-skills-roadmap-india/', ['/images/blog/covers/product-manager-skills-roadmap-india-cover.webp', 'A product prototype, interface and material samples on a studio table.', '/images/blog/covers/product-manager-skills-roadmap-india-cover-social.jpg']],
+  ['/blog/skills/adaptability-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/adaptability-skills-examples-india-cover.webp', 'A learner adjusts a working model with interchangeable parts.', '/images/blog/covers/adaptability-skills-examples-india-cover-social.jpg']],
+  ['/blog/skills/organizational-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/organizational-skills-examples-india-cover.webp', 'Folders, trays and blank calendar blocks arranged on a desk.', '/images/blog/covers/organizational-skills-examples-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
