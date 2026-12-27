@@ -211,13 +211,13 @@ const covers = new Map([
   ["/blog/government-jobs/what-to-do-after-failed-upsc-attempts-india/",["upsc-next","A candidate sorts study books beside a job-research notebook"]],
   ["/blog/linkedin-networking/linkedin-profile-tips-for-freshers-india/",["linkedin-profile","A graduate reviews a profile layout beside project notes"]],
   ["/blog/skills/high-income-skills-without-a-degree-india/",["skills-without-degree","A learner builds a prototype beside a portfolio notebook and laptop"]],
-  ['/blog/career-guidance/career-options-after-failing-12th-india/', ['/images/blog/covers/career-options-after-failing-12th-india-cover.webp', 'A learner works beside an exam form, study notes, workshop tools and a blank course book.', '/images/blog/covers/career-options-after-failing-12th-india-cover-social.jpg']],
+  ['/blog/career-guidance/career-options-after-failing-12th-india/', ['/images/blog/covers/career-options-after-failing-12th-india-cover.webp', 'An open school workbook and small circuit board sit beside a blank calendar and three branching pencil routes.', '/images/blog/covers/career-options-after-failing-12th-india-cover-social.jpg']],
   ['/blog/career-options/social-work-degree-and-msw-careers-india/', ['/images/blog/covers/social-work-degree-and-msw-careers-india-cover.webp', 'A neighborhood field notebook sits beside an outreach bag and blank case papers.', '/images/blog/covers/social-work-degree-and-msw-careers-india-cover-social.jpg']],
-  ['/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/', ['/images/blog/covers/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india-cover.webp', 'A graduate compares work samples and route notes beside a notebook.']],
+  ['/blog/career-guidance/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india/', ['/images/blog/covers/confused-about-your-career-after-graduation-how-to-decide-step-by-step-india-cover.webp', 'A portfolio, drafting compass, new seedling and brass key rest over a map of possible career routes.']],
   ['/blog/career-options/career-options-after-12th-for-girls-in-india/', ['/images/blog/covers/career-options-after-12th-for-girls-in-india-cover.webp', 'A young woman studies beside a microscope, calculator, sketchbook and model building.']],
   ['/blog/career-options/career-options-after-12th-humanities/', [
     '/images/blog/covers/career-options-after-12th-humanities-cover.webp',
-    'A student studies historical sketches and artefacts beside books and drawing materials.',
+    'An architectural sketchbook, theatre masks, legal folder and microphone share a desk, connected by a branching red thread.',
     '/images/blog/covers/career-options-after-12th-humanities-cover-social.jpg'
   ]],
   ['/blog/career-options/career-options-after-12th-pcb/', [
@@ -231,7 +231,7 @@ const covers = new Map([
   ['/blog/career-options/career-options-after-graduation-with-low-marks-or-below-50-percent-india/', ['/images/blog/covers/career-options-after-graduation-with-low-marks-or-below-50-percent-india-cover.webp', 'A graduate builds a small electronics project beside notes and an open portfolio.']],
   ['/blog/career-options/career-options-after-graduation/', ['/images/blog/covers/career-options-after-graduation-cover.webp', 'A degree folder, project portfolio and city workbench show varied routes after graduation.']],
   ['/blog/career-options/career-options-after-ma-in-india/', ['/images/blog/covers/career-options-after-ma-in-india-cover.webp', 'A postgraduate reads a book beside research notes and headphones in a library.']],
-  ['/blog/career-options/pcm-career-options-with-salary/', ['/images/blog/covers/pcm-career-options-with-salary-cover.webp', 'A physics notebook, prism, solar cell and model aircraft on a study table.']],
+  ['/blog/career-options/pcm-career-options-with-salary/', ['/images/blog/covers/pcm-career-options-with-salary-cover.webp', 'A bridge model, chemistry glassware, telescope, circuit board and technical drawing share a branching copper wire.']],
   ['/blog/college-degrees/bba-scope-in-future/', ['/images/blog/covers/bba-scope-in-future-cover.webp', 'A business desk contrasts automated parcel sorting, customer work and higher-value planning.', '/images/blog/covers/bba-scope-in-future-cover-social.jpg']],
   ['/blog/college-degrees/bba-vs-bcom-india-which-to-choose-after-12th/', ['/images/blog/covers/bba-vs-bcom-india-which-to-choose-after-12th-cover.webp', 'A business planning journal and retail model sit beside an accounting ledger and calculator.', '/images/blog/covers/bba-vs-bcom-india-which-to-choose-after-12th-cover-social.jpg']],
   ['/blog/college-degrees/best-courses-after-ba-for-good-salary-india/', ['/images/blog/covers/best-courses-after-ba-for-good-salary-india-cover.webp', 'A BA folder sits with data tools, design samples and a public policy model.', '/images/blog/covers/best-courses-after-ba-for-good-salary-india-cover-social.jpg']],
