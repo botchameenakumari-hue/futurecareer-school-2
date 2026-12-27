@@ -9091,4 +9091,31 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'internship-stipend-not-paid-what-to-do',
+    title: "Internship stipend not paid: what to do and what to send",
+    description:
+      "Internship stipend not paid or certificate not given? Ask in writing, then go to the platform or college. Free tool: your next steps and a message to copy.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'company-not-paying-salary-what-to-do',
+    title: "Company not paying salary: what to do, whether you stay or leave",
+    description:
+      "Company not paying salary? Ask in writing, keep proof and line up your next income. Free tool: your next step and a salary request you can copy.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'college-degrees',
+    slug: 'original-certificates-not-returned-what-to-do',
+    title: "College not returning original certificates? What to do, in order",
+    description:
+      "College not returning original certificates? UGC-covered colleges cannot keep them. Free tool: your letter, who to go to next and the time limits.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
 ];

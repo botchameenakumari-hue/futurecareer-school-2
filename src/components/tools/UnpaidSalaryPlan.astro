@@ -1,0 +1,464 @@
+---
+---
+
+<section class="usp" id="salary-tool" aria-labelledby="usp-title">
+  <h2 id="usp-title">Get your next step and your salary request</h2>
+  <div class="usp-fallback" data-usp-fallback>
+    <p>By hand: write each unpaid month and amount, save your proof, and email HR and payroll asking for a payment date in seven days. If that date passes, write to a director or the owner. If that also fails, take the same record to the labour authority or a labour lawyer.</p>
+    <p>Divide your savings by your must-pay monthly costs. Under three months, look for a reasonable job or other paid work now.</p>
+  </div>
+
+  <form class="usp-form" data-usp-form hidden autocomplete="off" novalidate>
+    <p class="usp-note">Your answers stay in this browser and are not sent anywhere.</p>
+
+    <div class="usp-grid">
+      <label>How many months of salary are unpaid?
+        <input type="number" name="months" min="0" max="60" step="0.5" inputmode="decimal" />
+      </label>
+      <label>Are you still working there?
+        <select name="working">
+          <option value="">Choose one</option>
+          <option value="yes">Yes, still working</option>
+          <option value="notice">Serving my notice period</option>
+          <option value="left">No, I have left</option>
+        </select>
+      </label>
+      <label>What have you sent so far?
+        <select name="sent">
+          <option value="">Choose one</option>
+          <option value="none">Nothing, or I only asked by voice</option>
+          <option value="one">One written request</option>
+          <option value="two">A second request to a senior person</option>
+          <option value="notice">A lawyer's notice</option>
+          <option value="filed">A claim with the labour authority</option>
+        </select>
+      </label>
+      <label>Months your savings can cover
+        <input type="number" name="savings" min="0" max="600" step="0.5" inputmode="decimal" />
+      </label>
+      <label class="usp-wide">How are you engaged?
+        <select name="type">
+          <option value="employee">Employee of the company (any level, including manager)</option>
+          <option value="consultant">Consultant or freelancer who sends invoices</option>
+          <option value="apprentice">Apprentice under the Apprentices Act</option>
+          <option value="unsure">I am not sure (intern, trainee, no letter)</option>
+        </select>
+      </label>
+    </div>
+
+    <fieldset>
+      <legend>Proof you have saved</legend>
+      <label class="usp-check"><input type="checkbox" name="p_letter" /> Offer letter, appointment letter or contract</label>
+      <label class="usp-check"><input type="checkbox" name="p_slips" /> Payslips</label>
+      <label class="usp-check"><input type="checkbox" name="p_bank" /> Bank statement showing the last salary credit</label>
+      <label class="usp-check"><input type="checkbox" name="p_work" /> Proof you kept working (attendance, emails, handover)</label>
+      <label class="usp-check"><input type="checkbox" name="p_admit" /> A written message where the company admits the delay</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tick anything that is true</legend>
+      <label class="usp-check"><input type="checkbox" name="f_others" /> Colleagues are unpaid too</label>
+      <label class="usp-check"><input type="checkbox" name="f_closing" /> The company is shutting down or in insolvency</label>
+      <label class="usp-check"><input type="checkbox" name="f_sign" /> I am being pushed to resign or sign something</label>
+      <label class="usp-check"><input type="checkbox" name="f_dispute" /> The company disputes the amount or says I owe it money</label>
+      <label class="usp-check"><input type="checkbox" name="f_pf" /> Provident fund (PF) is deducted on my payslip</label>
+    </fieldset>
+
+    <p class="usp-note">Optional, to fill in your message.</p>
+    <div class="usp-grid">
+      <label>Oldest unpaid salary month
+        <input type="month" name="oldest" placeholder="YYYY-MM" />
+      </label>
+      <label>Total unpaid amount (Rs)
+        <input type="number" name="amount" min="0" inputmode="numeric" />
+      </label>
+      <label>Company name
+        <input type="text" name="company" />
+      </label>
+      <label>Your name and employee number
+        <input type="text" name="me" />
+      </label>
+    </div>
+
+    <div class="usp-actions">
+      <button type="submit" class="usp-btn usp-btn--main">Show my next step</button>
+      <button type="button" class="usp-btn" data-usp-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="usp-result" data-usp-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="usp-actions" data-usp-copyrow hidden>
+    <button type="button" class="usp-btn usp-btn--main" data-usp-copy>Copy result</button>
+    <button type="button" class="usp-btn" data-usp-copyletter>Copy only the message</button>
+    <span class="usp-status" data-usp-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* judge-start */
+  const NEW_CODE_MONTH = '2025-11';
+  const num = (v) => {
+    const n = Number(v);
+    return v !== undefined && String(v).trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null;
+  };
+  const show = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const monthName = (y, m) => new Date(Date.UTC(y, m, 1)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+
+  const PROOF = {
+    p_letter: ['your offer or appointment letter', 'Search your personal email, or ask HR for a copy.'],
+    p_slips: ['payslips', 'Download them from the payroll system while you still have access, or ask by email.'],
+    p_bank: ['a bank statement with the last salary credit', 'Download it from your bank today.'],
+    p_work: ['proof that you kept working', 'Save attendance records, sent work and handover notes you are allowed to keep. Do not copy company secrets or client data.'],
+    p_admit: ['a written admission of the delay', 'Your written request is the way to get one. Keep every reply.'],
+  };
+
+  function judge(data, today) {
+    const months = num(data.months);
+    const savings = num(data.savings);
+    const missing = [];
+    if (months === null) missing.push('how many months are unpaid');
+    if (!data.working) missing.push('whether you still work there');
+    if (!data.sent) missing.push('what you have sent so far');
+    if (savings === null) missing.push('how many months your savings cover');
+    if (missing.length) return { error: 'Add ' + missing.join(', ') + '.' };
+
+    const oldest = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(data.oldest || '');
+    if (data.oldest && !oldest) return { error: 'Write the oldest unpaid month as year-month, for example 2026-10, or leave it blank.' };
+    const nowMonth = today.toISOString().slice(0, 7);
+    if (oldest && data.oldest > nowMonth) return { error: 'The oldest unpaid month is in the future. Correct it or leave it blank.' };
+
+    const working = data.working !== 'left';
+    const type = data.type || 'employee';
+    const employee = type === 'employee';
+    const sent = data.sent;
+    const amount = num(data.amount);
+    const gap = Object.keys(PROOF).filter((k) => !data[k]);
+
+    if (months === 0) {
+      return {
+        headline: 'No full month is marked as unpaid yet.',
+        steps: [
+          'For an employee, monthly pay under the Code on Wages is due before the seventh day of the next month ends. After that day it is late.',
+          'If you were paid only part of a month, enter it as 0.5 and run this again.',
+          'Save your payslips, bank statement and work records now, while you still have access.',
+        ],
+        money: moneyLine(savings, working),
+        lawyer: [],
+        proof: gap.map((k) => PROOF[k]),
+        letter: '',
+        letterName: '',
+      };
+    }
+
+    const lawyer = [];
+    if (data.f_sign) lawyer.push('Before you sign or resign: get the paper read by a labour lawyer. Do not sign that you received money you have not received.');
+    if (data.f_closing) lawyer.push('The company is closing or in insolvency: see a lawyer now, because a separate claim process with its own last date can apply.');
+    if (data.f_dispute) lawyer.push('The amount is disputed: take your proof to a labour lawyer before you accept any figure.');
+    if (!employee) {
+      lawyer.push(type === 'consultant'
+        ? 'You send invoices, so the employee wage claim may not cover you. A lawyer can tell you which you are in law.'
+        : type === 'apprentice'
+          ? 'The Code on Wages leaves apprentices out of its meaning of "employee". Ask a lawyer or your apprenticeship adviser which route applies.'
+          : 'Your status is unclear. A lawyer or the labour office can tell you whether you count as an employee.');
+    }
+    if (months >= 3) lawyer.push('Three or more months unpaid: in our view this is past waiting. Book a labour lawyer while the requests go out.');
+
+    const steps = [];
+    let letterName = '';
+    if (sent === 'none') {
+      steps.push('Today: email the written salary request below to HR and payroll. Keep proof that it was sent.');
+      steps.push(months >= 2
+        ? 'Give seven days. In the same week, ask your state or central labour office who hears wage claims for your company.'
+        : 'Give seven days. A voice promise does not count, so ask for the payment date in writing.');
+      letterName = 'Written salary request';
+    } else if (sent === 'one') {
+      steps.push('If the reply date has passed, send the second request below to a director, the owner or the head of HR.');
+      steps.push('If that date also passes, file a wage claim or ask a lawyer for a notice. Do not send a third reminder.');
+      letterName = 'Second request';
+    } else if (sent === 'two' || sent === 'notice') {
+      steps.push(employee
+        ? 'Now file the wage claim with the authority for your company under section 45 of the Code on Wages.'
+        : 'Now take your proof to a lawyer and ask which forum fits your contract.');
+      steps.push('Take the summary below, your proof and copies of everything you sent.');
+      letterName = 'Summary for the labour office or lawyer';
+    } else {
+      steps.push('Keep your claim number and hearing dates. Do not withdraw the claim for a spoken promise.');
+      steps.push('If more salary goes unpaid, give the authority the new months and amounts using the summary below.');
+      letterName = 'Update for your claim';
+    }
+
+    if (data.working === 'yes') {
+      steps.push(months >= 2
+        ? 'Start applying now. Do not resign in anger, but do not wait for this company to recover. Read your notice clause and any bond before you resign.'
+        : 'Do not resign yet. Keep working as agreed, record what you deliver, and update your CV and work samples this week.');
+    } else if (data.working === 'notice') {
+      steps.push('Finish the handover in writing and save it. It answers any claim that you left work pending.');
+    } else {
+      steps.push('You have left, so also chase the full and final settlement: leave pay, gratuity if you qualify, and letters.');
+    }
+    if (data.f_others) steps.push('Colleagues are unpaid too: one wage claim application can be filed for several employees of the same establishment. Each person should keep their own proof.');
+    if (data.f_pf) steps.push('Check your EPF passbook for the same months. If PF was deducted but not deposited, complain to EPFO on epfigms.gov.in with the payslip.');
+
+    const notes = [];
+    if (oldest) {
+      const y = Number(oldest[1]);
+      const m = Number(oldest[2]) - 1;
+      const due = new Date(Date.UTC(y, m + 1, 7));
+      if (data.oldest < NEW_CODE_MONTH) notes.push('Salary for ' + monthName(y, m) + ' fell due before the Code on Wages took effect on 21 November 2025. Ask a lawyer about that month soon, because older time limits may apply.');
+      else if (today <= due) notes.push('Salary for ' + monthName(y, m) + ' is not past its usual monthly due date of ' + show(due) + ' yet.');
+      else if (employee) notes.push('Salary for ' + monthName(y, m) + ' was due by ' + show(due) + ' at the latest under the usual monthly rule. A wage claim has a three year limit, so do not go near ' + show(new Date(Date.UTC(y + 3, m + 1, 7))) + '.');
+    }
+
+    const company = (data.company || '').trim() || '[company name]';
+    const me = (data.me || '').trim() || '[your name, employee number]';
+    const which = oldest ? 'from ' + monthName(Number(oldest[1]), Number(oldest[2]) - 1) : '[write the months]';
+    const owed = plural(months, 'month') + ' of salary, ' + which + (amount ? ', Rs ' + Math.round(amount).toLocaleString('en-IN') : ', Rs [amount]');
+    const replyBy = show(new Date(today.getTime() + 7 * 86400000));
+    const status = data.working === 'left' ? 'I have left the company (last working day: [date]).' : data.working === 'notice' ? 'I am serving my notice period.' : 'I am still working and have continued my duties.';
+    const bill = employee ? 'salary' : 'payment';
+    const total = employee ? owed : owed.replace('of salary', 'of fees or pay');
+
+    let letter;
+    if (sent === 'none' || sent === 'one') {
+      letter = [
+        'Date: ' + show(today),
+        'To: ' + (sent === 'one' ? 'Director or Head of HR' : 'HR and Payroll') + ', ' + company,
+        'Subject: ' + (sent === 'one' ? 'Second request for unpaid ' : 'Request for unpaid ') + bill,
+        '',
+        'Dear Sir or Madam,',
+        '',
+        sent === 'one' ? 'I wrote on [date of first request] about my unpaid ' + bill + '. It is still unpaid.' : 'My ' + bill + ' has not been paid.',
+        'Amount pending: ' + total + '.',
+        status,
+        '',
+        'Please pay the full amount by ' + replyBy + '. If any figure is different in your records, send your working by the same date.',
+        sent === 'one'
+          ? 'If it is not paid by then, I intend to take the matter to the ' + (employee ? 'labour authority with jurisdiction' : 'proper legal forum') + ' and to take legal advice. I would prefer to settle it with you.'
+          : 'Please reply in writing with the payment date.',
+        '',
+        'Regards,',
+        me,
+      ].join('\n');
+    } else {
+      letter = [
+        (sent === 'filed' ? 'Update to my wage claim' : 'Unpaid ' + bill + ' summary') + ', ' + show(today),
+        'Company: ' + company,
+        'Name: ' + me,
+        'Pending: ' + total + '.',
+        status,
+        sent === 'filed' ? 'Claim number: [number]' : 'Written requests sent on: [dates]. Replies received: [dates or none].',
+        'Proof attached: ' + (Object.keys(PROOF).filter((k) => data[k]).map((k) => PROOF[k][0]).join(', ') || '[list your proof]') + '.',
+      ].join('\n');
+    }
+
+    const headline = months >= 3
+      ? plural(months, 'month') + ' unpaid: act on the money and your next income today.'
+      : months >= 2
+        ? plural(months, 'month') + ' unpaid: put it in writing and start your job search.'
+        : (months === 1 ? '1 month' : months + ' month') + ' unpaid: get a dated answer in writing now.';
+
+    return { headline, steps: steps.concat(notes), money: moneyLine(savings, working), lawyer, proof: gap.map((k) => PROOF[k]), letter, letterName };
+  }
+
+  function moneyLine(savings, working) {
+    if (savings < 3) {
+      return 'Savings cover ' + plural(savings, 'month') + '. That is under three: ' + (working ? 'apply now and take a reasonable job' : 'take a reasonable job') + ' or paid work, and keep looking for a better one. Tell your family the honest number.';
+    }
+    if (savings < 6) return 'Savings cover ' + plural(savings, 'month') + '. You have some room, not a lot. Search while you chase the money, and cut what can wait.';
+    return 'Savings cover ' + plural(savings, 'month') + '. You can choose the next role for what it teaches, but do not let the savings become a reason to wait on this company.';
+  }
+
+  function report(r) {
+    return [
+      'My unpaid salary plan (general information, not legal advice)',
+      '',
+      r.headline,
+      '',
+      ...r.steps.map((s, i) => i + 1 + '. ' + s),
+      '',
+      'Money: ' + r.money,
+      ...(r.lawyer.length ? ['', 'Get a labour lawyer:', ...r.lawyer.map((l) => '- ' + l)] : []),
+      ...(r.proof.length ? ['', 'Proof still to collect:', ...r.proof.map((p) => '- ' + p[0] + ': ' + p[1])] : []),
+      ...(r.letter ? ['', r.letterName + ':', r.letter] : []),
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('salary-tool');
+  const form = root && root.querySelector('[data-usp-form]');
+  if (form) {
+    const box = root.querySelector('[data-usp-result]');
+    const copyRow = root.querySelector('[data-usp-copyrow]');
+    const letterBtn = root.querySelector('[data-usp-copyletter]');
+    const status = root.querySelector('[data-usp-status]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (tag, items) => {
+      const node = document.createElement(tag);
+      items.forEach((i) => node.append(el('li', i)));
+      return node;
+    };
+
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+      full = '';
+      letter = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = {};
+      Array.from(form.elements).forEach((f) => {
+        if (f.name) data[f.name] = f.type === 'checkbox' ? f.checked : f.value;
+      });
+      const now = new Date();
+      const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'usp-head'));
+      } else {
+        box.append(el('p', r.headline, 'usp-head'), el('h3', 'What to do next'), list('ol', r.steps), el('h3', 'Your money'), el('p', r.money));
+        if (r.lawyer.length) box.append(el('h3', 'Get a labour lawyer'), list('ul', r.lawyer));
+        if (r.proof.length) box.append(el('h3', 'Proof still to collect'), list('ul', r.proof.map((p) => p[0] + ': ' + p[1])));
+        if (r.letter) box.append(el('h3', r.letterName), el('pre', r.letter));
+        full = report(r);
+        letter = r.letter;
+        letterBtn.hidden = !letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+
+    root.querySelector('[data-usp-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-usp-copy]').addEventListener('click', () => copy(full));
+    letterBtn.addEventListener('click', () => copy(letter));
+
+    form.hidden = false;
+    root.querySelector('[data-usp-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .usp {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .usp h2 { margin-top: 0; }
+  .usp [hidden] { display: none !important; }
+  .usp-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .usp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .usp-wide { grid-column: 1 / -1; }
+  .usp label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .usp input:not([type='checkbox']),
+  .usp select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .usp fieldset {
+    min-width: 0;
+    margin: 1rem 0;
+    padding: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+  }
+  .usp legend { padding: 0 0.3rem; font-size: 14px; color: #fff; }
+  .usp label.usp-check { flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.6rem; min-height: 44px; }
+  .usp-check input { width: 20px; height: 20px; flex: none; accent-color: #2dd4bf; }
+  .usp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .usp-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .usp-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .usp input:focus-visible,
+  .usp select:focus-visible,
+  .usp-btn:focus-visible,
+  .usp-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .usp-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .usp-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .usp-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .usp { padding: 0.9rem; }
+    .usp-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

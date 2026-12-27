@@ -1,0 +1,468 @@
+---
+---
+
+<section class="crq" id="certificate-tool" aria-labelledby="crq-title">
+  <h2 id="crq-title">Get your next step and the letter to send</h2>
+  <div class="crq-fallback" data-crq-fallback>
+    <p>By hand: write to the principal or HR head today. List each original, the date you handed it over, any receipt, and ask for all of them back by a date you choose.</p>
+    <p>No return by that date? A university or affiliated college has a Students' Grievance Redressal Committee. For an employer or another institute, take the letter and proof to a lawyer.</p>
+  </div>
+
+  <form class="crq-form" data-crq-form hidden autocomplete="off" novalidate>
+    <p class="crq-note">Your answers stay in this browser and are not sent anywhere.</p>
+    <div class="crq-grid">
+      <label class="crq-wide">Who is holding your originals?
+        <select name="holder">
+          <option value="">Choose one</option>
+          <option value="ugc">A university, deemed university or affiliated college (degree courses)</option>
+          <option value="other">A diploma, ITI or other institute with no university link</option>
+          <option value="school">A school or junior college</option>
+          <option value="employer">An employer</option>
+          <option value="unsure">A college, but I do not know which kind</option>
+        </select>
+      </label>
+      <label>What reason do they give?
+        <select name="why">
+          <option value="">Choose one</option>
+          <option value="leaving">Fees for the rest of the course, or a charge for leaving</option>
+          <option value="dues">Money they say I already owe</option>
+          <option value="bond">A service or training bond</option>
+          <option value="till">They keep them until the course or job ends</option>
+          <option value="lost">They cannot find them</option>
+          <option value="none">No clear reason</option>
+        </select>
+      </label>
+      <label>What did you sign about this?
+        <select name="signed">
+          <option value="">Choose one</option>
+          <option value="nothing">Nothing that I know of</option>
+          <option value="keep">A form or letter saying they keep my originals</option>
+          <option value="bond">A bond with a sum to pay</option>
+          <option value="unsure">I am not sure</option>
+        </select>
+      </label>
+      <label>How far have you gone?
+        <select name="status">
+          <option value="">Choose one</option>
+          <option value="none">Not asked yet</option>
+          <option value="verbal">Asked by word of mouth only</option>
+          <option value="written">Sent a written request</option>
+          <option value="refused">They refused in writing</option>
+          <option value="sgrc">Filed with the college grievance committee</option>
+          <option value="decided">The committee decided against me</option>
+        </select>
+      </label>
+      <label>Date of that request, complaint or decision
+        <input type="date" name="when" />
+      </label>
+      <label>Your deadline (optional)
+        <input type="date" name="deadline" />
+      </label>
+      <label>The deadline is for
+        <select name="need">
+          <option value="admission">Another admission</option>
+          <option value="job">A job joining</option>
+          <option value="exam">An exam, visa or scholarship</option>
+          <option value="other">Something else</option>
+        </select>
+      </label>
+      <label class="crq-wide">Which originals? (optional)
+        <input type="text" name="docs" placeholder="Class 10 and 12 marksheets, transfer certificate" />
+      </label>
+      <label>College or company name (optional)
+        <input type="text" name="org" />
+      </label>
+      <label>Your name and roll or employee number (optional)
+        <input type="text" name="me" />
+      </label>
+      <label>Days you give them to reply (your choice)
+        <input type="number" name="wait" min="1" max="30" value="7" inputmode="numeric" />
+      </label>
+    </div>
+    <div class="crq-actions">
+      <button type="submit" class="crq-btn crq-btn--main">Show my next step</button>
+      <button type="button" class="crq-btn" data-crq-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="crq-result" data-crq-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="crq-actions" data-crq-copyrow hidden>
+    <button type="button" class="crq-btn crq-btn--main" data-crq-copy>Copy result</button>
+    <button type="button" class="crq-btn" data-crq-copyletter>Copy only the letter</button>
+    <span class="crq-status" data-crq-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* judge-start */
+  const DAY = 86400000;
+  const parse = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCMonth() === +m[2] - 1 && +m[1] > 1990 ? d : null;
+  };
+  const show = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const addDays = (d, n) => new Date(d.getTime() + n * DAY);
+  const addWorkingDays = (d, n) => {
+    let day = d;
+    for (let left = n; left > 0; ) {
+      day = addDays(day, 1);
+      if (day.getUTCDay() % 6) left -= 1;
+    }
+    return day;
+  };
+
+  function judge(data, today) {
+    const { holder, why, signed, status } = data;
+    const missing = [];
+    if (!holder) missing.push('who holds your originals');
+    if (!why) missing.push('the reason they give');
+    if (!signed) missing.push('what you signed');
+    if (!status) missing.push('how far you have gone');
+    if (missing.length) return { error: 'Choose ' + missing.join(', ') + '.' };
+
+    const committee = status === 'sgrc' || status === 'decided';
+    if (committee && holder !== 'ugc' && holder !== 'unsure') return { error: 'The grievance committee steps here are for university-linked colleges. Choose "Sent a written request" or "They refused in writing".' };
+    const when = parse(data.when);
+    const dated = status === 'written' || committee;
+    if (dated && !when) return { error: 'Add the date of that request, complaint or decision.' };
+    if (dated && when > today) return { error: 'That date is in the future. Please correct it.' };
+
+    const employer = holder === 'employer';
+    const uni = holder === 'ugc' || holder === 'unsure';
+    const raw = Number(data.wait);
+    const wait = Number.isFinite(raw) && raw >= 1 ? Math.min(30, Math.round(raw)) : 7;
+
+    const helps = [];
+    const limits = [];
+    if (holder === 'ugc') {
+      helps.push('A UGC notification of October 2018 bars taking your certificates into custody under any circumstance or pretext.');
+      if (why === 'leaving') helps.push('UGC grievance rules of 2023 list holding documents to force fees for a course you will not continue.');
+    } else if (holder === 'unsure') {
+      limits.push('Find out first: is the college affiliated to a university, or a deemed university? The UGC rules apply only then.');
+    } else if (employer) {
+      limits.push('The UGC rules are for colleges. They do not apply to an employer.');
+    } else {
+      limits.push('The UGC notification is for universities and their colleges. Do not quote it to this institute.');
+      helps.push('Ask which board, council or state department approves it. That office is your next step after the principal.');
+    }
+    if (!employer && (why === 'leaving' || why === 'dues')) helps.push('In April 2026 the Madras High Court ruled that a college could not hold certificates for unpaid dues, though it could claim the money separately.');
+    if (why === 'leaving' || why === 'dues') limits.push('Getting the originals back does not cancel money you really owe. Ask for the clause and the calculation.');
+    if (why === 'bond' || signed === 'bond') limits.push('A bond is a separate money question, and court results on bond cases have differed. Take the signed copy to a lawyer.');
+    if (signed === 'keep') {
+      if (holder === 'ugc') helps.push('A signed form does not change what the UGC notification tells the college to do. Keep a copy and attach it.');
+      else limits.push('You signed that they may keep them. Show that paper to a lawyer before you rely on any general rule.');
+    }
+    if (signed === 'unsure') limits.push('Ask in writing for a copy of everything you signed.');
+    if (why === 'lost') limits.push('Ask for the loss in writing. Then ask your board or university how to get duplicates, and ask the holder to pay the cost.');
+
+    const org = (data.org || '').trim() || (employer ? '[company name]' : '[institution name]');
+    const me = (data.me || '').trim() || (employer ? '[your name, employee number]' : '[your name, roll number]');
+    const docs = (data.docs || '').trim() || '[list each original certificate]';
+    const head = employer ? 'The HR Head' : 'The Principal';
+
+    let kind = 'request';
+    let stepDate = today;
+    let headline;
+    let now;
+    if (status === 'none' || status === 'verbal') {
+      headline = 'Ask in writing today.';
+      now = 'Hand in the letter below and get a stamped or signed copy, or email it from your personal account.';
+    } else if (status === 'written') {
+      const due = addDays(when, wait);
+      kind = employer ? 'notice' : uni ? 'sgrc' : 'regulator';
+      if (today > due) {
+        headline = employer ? 'Send a final notice and see a lawyer.' : uni ? 'Go to the grievance committee today.' : 'Complain to the approving body today.';
+        now = 'Your reply time ended on ' + show(due) + '. Send the letter below.';
+      } else {
+        stepDate = addDays(due, 1);
+        headline = 'Wait until ' + show(due) + '.';
+        now = 'If the originals are not back, send the letter below on ' + show(stepDate) + '.';
+      }
+    } else if (status === 'refused') {
+      kind = employer ? 'notice' : uni ? 'sgrc' : 'regulator';
+      headline = employer ? 'Send a final notice and see a lawyer.' : uni ? 'Go to the grievance committee today.' : 'Complain to the approving body today.';
+      now = 'Attach the written refusal to the letter below. Do not sign that you have received the originals until you hold them.';
+    } else if (status === 'sgrc') {
+      const due = addWorkingDays(when, 15);
+      kind = 'follow';
+      if (today > due) {
+        headline = 'Follow up, and add a UGC e-Samadhaan complaint.';
+        now = 'The committee should report preferably within 15 working days, counted here as ' + show(due) + ' (holidays not counted). Send the follow-up below and file at samadhaan.ugc.ac.in.';
+      } else {
+        stepDate = addDays(due, 1);
+        headline = 'The committee still has time.';
+        now = 'It should report preferably within 15 working days, about ' + show(due) + ' (holidays not counted). If nothing comes, send the follow-up below.';
+      }
+    } else {
+      const last = addDays(when, 15);
+      kind = 'appeal';
+      if (today > last) {
+        headline = 'The 15-day appeal time has passed. See a lawyer.';
+        now = 'The appeal to the Ombudsperson was due by ' + show(last) + '. You can still send it with the reason for delay, but it may be refused. File at samadhaan.ugc.ac.in too.';
+      } else {
+        headline = 'Appeal to the Ombudsperson by ' + show(last) + '.';
+        now = 'The time is 15 days from the day you received the decision. Send the appeal below to the university Ombudsperson.';
+      }
+    }
+
+    const deadline = parse(data.deadline);
+    const needFor = { admission: 'an admission', job: 'a job joining', exam: 'an exam, visa or scholarship', other: 'an important step' }[data.need] || 'an important step';
+    let urgent = '';
+    let interim = '';
+    if (deadline) {
+      const left = Math.round((deadline - today) / DAY);
+      if (left < 0) urgent = 'Your deadline has passed. Write to the other side today, explain, and ask for more time.';
+      else if (left <= 45) urgent = (left === 0 ? 'Your deadline is today.' : left + (left === 1 ? ' day is' : ' days are') + ' left.') + ' A complaint and appeal can take longer. Today: send the letter, ask the other side for time, and see a lawyer.';
+      else urgent = left + ' days are left. Start now and move up as soon as a reply date passes.';
+      interim = [
+        'Subject: My original certificates are delayed',
+        '',
+        'Hello,',
+        '',
+        'I need to show my originals for ' + needFor + ' by ' + show(deadline) + '. ' + org + ' is holding them and I am asking for their return in writing.',
+        'I can share copies, any digital records and my proof of the request. Will you accept these for now, or give me more time? Please reply in writing.',
+        '',
+        'Regards,',
+        (data.me || '').trim() || '[your name]',
+      ].join('\n');
+    }
+
+    const to = {
+      request: [head, org],
+      notice: ['The HR Head and the Director', org],
+      sgrc: ["The Chairperson, Students' Grievance Redressal Committee", org],
+      follow: ["The Chairperson, Students' Grievance Redressal Committee", org],
+      appeal: ['The Ombudsperson', '[name of the university]'],
+      regulator: ['[Board, council or state department that approves the institute]'],
+    }[kind];
+    const subject = {
+      request: 'Return of my original certificates',
+      notice: 'Final written request: return of my original certificates',
+      sgrc: 'Grievance: original certificates not returned',
+      follow: 'Follow-up: my grievance on original certificates',
+      appeal: 'Appeal against the grievance committee decision',
+      regulator: 'Complaint: original certificates not returned',
+    }[kind];
+    const reason = { leaving: 'fees or a charge for leaving the course', dues: 'money said to be due from me', bond: 'a bond', till: 'keeping them until the course or job ends', lost: 'that they cannot be found', none: '' }[why];
+
+    const body = [];
+    body.push(org + ' is holding these originals of mine: ' + docs + '.');
+    if (status === 'written') body.push('I asked for them in writing on ' + show(when) + '.');
+    if (status === 'refused') body.push('My request was refused in writing. A copy is attached.');
+    if (status === 'sgrc') body.push('I filed this grievance on ' + show(when) + ' and have no decision yet. Please tell me the hearing date and send your report.');
+    if (status === 'decided') body.push('I received the committee decision on ' + show(when) + '. I disagree with it and ask you to hear my appeal.');
+    if (reason) body.push('The reason given to me is ' + reason + '.');
+    if (holder === 'ugc') {
+      body.push('Clauses 4.2.4 and 4.2.5 of the UGC Notification on Refund of Fees and Non-Retention of Original Certificates (October 2018) prohibit taking certificates into institutional custody and retaining originals under any circumstance.');
+      if (why === 'leaving') body.push("Regulation 3(1)(f)(vi) of the UGC (Redressal of Grievances of Students) Regulations, 2023 covers holding documents to make a student pay fees for a course the student does not intend to pursue.");
+    }
+    if (why === 'lost') body.push('Please state in writing when and how they were lost, and confirm you will bear the cost of duplicates.');
+    else if (why === 'leaving' || why === 'dues' || why === 'bond') body.push('Any amount you claim can be taken up separately. Please send the clause and calculation, and do not hold my originals for it.');
+    body.push('Please return all of them by ' + show(addDays(stepDate, wait)) + ', or give your reason in writing, quoting the rule or clause you rely on.');
+
+    const letter = [
+      'Date: ' + show(stepDate),
+      'To: ' + to.filter(Boolean).join(', '),
+      'Subject: ' + subject,
+      '',
+      'Dear Sir or Madam,',
+      '',
+      ...body,
+      '',
+      'Regards,',
+      me,
+    ].join('\n');
+
+    const order = employer
+      ? ['Written request to the HR head, with proof of delivery.', 'Final written notice to HR and a director.', 'A lawyer: ask for a legal notice, and whether the labour office or a civil court fits your case.']
+      : uni
+        ? ['Written request to the principal.', "Students' Grievance Redressal Committee (college portal or letter).", 'University Ombudsperson, within 15 days of the committee decision.', 'A lawyer, about the High Court. Go sooner if your deadline is close. A UGC e-Samadhaan complaint can be filed alongside.']
+        : ['Written request to the principal.', 'The board, council or state department that approves the institute.', 'A lawyer, sooner if your deadline is close.'];
+
+    const lawyer = employer || why === 'bond' || signed === 'bond' || status === 'refused' || status === 'decided' || (deadline && deadline - today <= 45 * DAY);
+
+    return { headline, now, urgent, helps, limits, order, lawyer: Boolean(lawyer), kind, stepDate, letter, interim };
+  }
+
+  function report(r) {
+    return [
+      'My plan to get my original certificates back (general information, not legal advice)',
+      '',
+      r.headline,
+      r.now,
+      r.urgent,
+      ...(r.helps.length ? ['', 'What helps you:', ...r.helps.map((h) => '- ' + h)] : []),
+      ...(r.limits.length ? ['', 'Watch out:', ...r.limits.map((l) => '- ' + l)] : []),
+      '',
+      'Order to follow:',
+      ...r.order.map((o, i) => i + 1 + '. ' + o),
+      '',
+      'Letter',
+      r.letter,
+      ...(r.interim ? ['', 'Message to whoever set your deadline', r.interim] : []),
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('certificate-tool');
+  const form = root && root.querySelector('[data-crq-form]');
+  if (form) {
+    const box = root.querySelector('[data-crq-result]');
+    const copyRow = root.querySelector('[data-crq-copyrow]');
+    const status = root.querySelector('[data-crq-status]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (tag, items) => {
+      const node = el(tag);
+      items.forEach((i) => node.append(el('li', i)));
+      return node;
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const now = new Date();
+      const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'crq-head'));
+      } else {
+        box.append(el('p', r.headline, 'crq-head'), el('p', r.now));
+        if (r.urgent) box.append(el('p', r.urgent, 'crq-warn'));
+        if (r.helps.length) box.append(el('h3', 'What helps you'), list('ul', r.helps));
+        if (r.limits.length) box.append(el('h3', 'Watch out'), list('ul', r.limits));
+        box.append(el('h3', 'Order to follow'), list('ol', r.order));
+        if (r.lawyer) box.append(el('p', 'On your answers, speak to a lawyer now as well.', 'crq-warn'));
+        box.append(el('h3', 'Your letter'), el('pre', r.letter));
+        if (r.interim) box.append(el('h3', 'Message to whoever set your deadline'), el('pre', r.interim));
+        full = report(r);
+        letter = r.letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+
+    root.querySelector('[data-crq-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-crq-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-crq-copyletter]').addEventListener('click', () => copy(letter));
+
+    form.hidden = false;
+    root.querySelector('[data-crq-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .crq {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .crq h2 { margin-top: 0; }
+  .crq [hidden] { display: none !important; }
+  .crq-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .crq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .crq-wide { grid-column: 1 / -1; }
+  .crq label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .crq input,
+  .crq select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .crq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .crq-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .crq-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .crq input:focus-visible,
+  .crq select:focus-visible,
+  .crq-btn:focus-visible,
+  .crq-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .crq-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .crq-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .crq-warn { font-weight: 700; color: #e5b84a; }
+  .crq-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .crq { padding: 0.9rem; }
+    .crq-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
