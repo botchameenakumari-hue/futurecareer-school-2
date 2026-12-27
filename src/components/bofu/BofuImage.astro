@@ -77,7 +77,8 @@ const suppressAssessmentHero = new Set([
   'personality-test-for-career',
   'vark-learning-style-test',
 ]).has(assessmentSlug);
-const jpegAssessmentCover = ['writing', 'social', 'life', 'burnout'].includes(coverGroup ?? '');
+const svgAssessmentCover = coverGroup === 'writing';
+const jpegAssessmentCover = ['social', 'life', 'burnout'].includes(coverGroup ?? '');
 const fullResolutionPortraitIds = new Set([
   'hero-group-career-session',
   'hero-engineering-momentum',
@@ -121,10 +122,10 @@ const showDiagrams = pathname === '/services/' || pathname === '/services' || pa
 {exists && (
   <figure class:list={["bofu-image", { "bofu-image--portrait": !!cover || geographicCover || portraitCover }]}>
     <img
-      src={jpegAssessmentCover ? `/images/assessments/cover-${coverGroup}.jpg` : coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : id === 'hero-assessment' ? '/images/bofu/portraits/hero-assessment-editorial-v2.jpg' : id === 'hero-engineering-project' ? '/images/bofu/hero-engineering-project.jpg' : jpegPortrait ? `/images/bofu/portraits/${id}.jpg` : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
+      src={svgAssessmentCover ? '/images/assessments/cover-writing.svg' : jpegAssessmentCover ? `/images/assessments/cover-${coverGroup}.jpg` : coverGroup ? `/images/assessments/cover-${coverGroup}.webp` : id === 'hero-assessment' ? '/images/bofu/portraits/hero-assessment-editorial-v2.jpg' : id === 'hero-engineering-project' ? '/images/bofu/hero-engineering-project.jpg' : jpegPortrait ? `/images/bofu/portraits/${id}.jpg` : portraitCover ? `/images/bofu/portraits/${id}.webp` : `/images/bofu/${id}.webp`}
       alt={cover?.alt ?? alt}
-      width={jpegAssessmentCover ? 720 : fullResolutionPortraitIds.has(id ?? '') ? 1080 : portraitCover && !cover ? 720 : geographicCover ? 512 : cover ? 800 : 1600}
-      height={jpegAssessmentCover ? 1080 : fullResolutionPortraitIds.has(id ?? '') ? 1620 : portraitCover && !cover ? 1080 : geographicCover ? 768 : cover ? 1200 : 900}
+      width={svgAssessmentCover ? 1080 : jpegAssessmentCover ? 720 : fullResolutionPortraitIds.has(id ?? '') ? 1080 : portraitCover && !cover ? 720 : geographicCover ? 512 : cover ? 800 : 1600}
+      height={svgAssessmentCover ? 1620 : jpegAssessmentCover ? 1080 : fullResolutionPortraitIds.has(id ?? '') ? 1620 : portraitCover && !cover ? 1080 : geographicCover ? 768 : cover ? 1200 : 900}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}
       decoding="async"

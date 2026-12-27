@@ -181,7 +181,7 @@ export const ASSESSMENT_COVERS = {
     "caption": "Use the self-rating to choose a communication exercise to practise."
   },
   "writing": {
-    "alt": "Proofreading marks show edits on a draft.",
+    "alt": "A marked-up draft sits above five writing skills: clarity, grammar, tone, revision, and writing at work.",
     "title": "Revise a draft for clarity",
     "caption": "Check whether each sentence says what its reader needs to know."
   },
