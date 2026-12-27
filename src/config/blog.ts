@@ -7510,7 +7510,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-business-analyst-as-a-career-interview-answer-india',
-    title: "Why Did You Choose business analyst as a Career? Interview Answer",
+    title: "Why Did You Choose Business Analyst as a Career? Interview Answer",
     description:
       "Show that you clarify problems and write things down clearly.",
     publishedAtISO: '2026-10-30',
@@ -7519,7 +7519,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-business-development-as-a-career-interview-answer-india',
-    title: "Why Did You Choose business development as a Career? Interview Answer",
+    title: "Why Did You Choose Business Development as a Career? Interview Answer",
     description:
       "Show that you research first, follow up kindly and learn from replies.",
     publishedAtISO: '2026-10-30',
@@ -7528,7 +7528,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-business-management-as-a-career-interview-answer-india',
-    title: "Why Did You Choose business management as a Career? Interview Answer",
+    title: "Why Did You Choose Business Management as a Career? Interview Answer",
     description:
       "Show that you organise people and numbers and learn from mistakes.",
     publishedAtISO: '2026-10-30',
@@ -7537,7 +7537,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-international-business-as-a-career-interview-answer-india',
-    title: "Why Did You Choose international business as a Career? Interview Answer",
+    title: "Why Did You Choose International Business as a Career? Interview Answer",
     description:
       "Show that you understand trade needs rules, paperwork and patience.",
     publishedAtISO: '2026-10-30',
@@ -7726,7 +7726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-pharmacovigilance-as-a-career-interview-answer-india',
-    title: "Why Did You Choose pharmacovigilance as a Career? Interview Answer",
+    title: "Why Did You Choose Pharmacovigilance as a Career? Interview Answer",
     description:
       "Show care with detail and real interest in patient safety.",
     publishedAtISO: '2026-10-30',
@@ -7735,7 +7735,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-technical-writing-as-a-career-interview-answer-india',
-    title: "Why Did You Choose technical writing as a Career? Interview Answer",
+    title: "Why Did You Choose Technical Writing as a Career? Interview Answer",
     description:
       "Show that you explain hard things in simple, accurate steps.",
     publishedAtISO: '2026-10-30',
@@ -7744,7 +7744,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-recruitment-as-a-career-interview-answer-india',
-    title: "Why Did You Choose recruitment as a Career? Interview Answer",
+    title: "Why Did You Choose Recruitment as a Career? Interview Answer",
     description:
       "Show that you listen, match people to roles and treat candidates fairly.",
     publishedAtISO: '2026-10-30',
@@ -7753,7 +7753,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'interviews',
     slug: 'why-did-you-choose-civil-engineering-as-a-career-interview-answer-india',
-    title: "Why Did You Choose civil engineering as a Career? Interview Answer",
+    title: "Why Did You Choose Civil Engineering as a Career? Interview Answer",
     description:
       "Show that you notice how things are built and care about safety.",
     publishedAtISO: '2026-10-30',
