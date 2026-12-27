@@ -600,6 +600,10 @@ const covers = new Map([
   ['/blog/skills/how-to-improve-public-speaking-skills-india/', ['/images/blog/covers/how-to-improve-public-speaking-skills-india-cover.webp', 'A student rehearses a talk for a small seminar group.', '/images/blog/covers/how-to-improve-public-speaking-skills-india-cover-social.jpg']],
   ['/blog/skills/how-to-improve-sales-and-negotiation-skills-india/', ['/images/blog/covers/how-to-improve-sales-and-negotiation-skills-india-cover.webp', 'A professional and shop owner discuss a product sample.', '/images/blog/covers/how-to-improve-sales-and-negotiation-skills-india-cover-social.jpg']],
   ['/blog/skills/how-to-improve-writing-skills-india/', ['/images/blog/covers/how-to-improve-writing-skills-india-cover.webp', 'A writer edits a printed draft beside a laptop.', '/images/blog/covers/how-to-improve-writing-skills-india-cover-social.jpg']],
+  ['/blog/career-options/career-after-phd-in-biotechnology-india/', ['/images/blog/covers/career-after-phd-in-biotechnology-india-cover.webp', 'A researcher checks a pilot-scale fermentation vessel.', '/images/blog/covers/career-after-phd-in-biotechnology-india-cover-social.jpg']],
+  ['/blog/career-options/farming-organic-agriculture-and-agri-business-careers-india/', ['/images/blog/covers/farming-organic-agriculture-and-agri-business-careers-india-cover.webp', 'A grower checks seedlings and soil in a working greenhouse.', '/images/blog/covers/farming-organic-agriculture-and-agri-business-careers-india-cover-social.jpg']],
+  ['/blog/career-options/fisheries-science-and-aquaculture-careers-india/', ['/images/blog/covers/fisheries-science-and-aquaculture-careers-india-cover.webp', 'Fish tanks beside water-testing tools at an aquaculture facility.', '/images/blog/covers/fisheries-science-and-aquaculture-careers-india-cover-social.jpg']],
+  ['/blog/career-options/industrial-biotechnology-careers-india/', ['/images/blog/covers/industrial-biotechnology-careers-india-cover.webp', 'A technician checks a sample beside industrial fermentation tanks.', '/images/blog/covers/industrial-biotechnology-careers-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
