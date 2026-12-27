@@ -580,6 +580,10 @@ const covers = new Map([
   ['/blog/skill-roadmaps/product-manager-skills-roadmap-india/', ['/images/blog/covers/product-manager-skills-roadmap-india-cover.webp', 'A product prototype, interface and material samples on a studio table.', '/images/blog/covers/product-manager-skills-roadmap-india-cover-social.jpg']],
   ['/blog/skills/adaptability-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/adaptability-skills-examples-india-cover.webp', 'A learner adjusts a working model with interchangeable parts.', '/images/blog/covers/adaptability-skills-examples-india-cover-social.jpg']],
   ['/blog/skills/organizational-skills-examples-and-how-to-build-them-india/', ['/images/blog/covers/organizational-skills-examples-india-cover.webp', 'Folders, trays and blank calendar blocks arranged on a desk.', '/images/blog/covers/organizational-skills-examples-india-cover-social.jpg']],
+  ['/blog/career-options/career-options-after-b-arch-india/', ['/images/blog/covers/career-options-after-b-arch-india-cover.webp', 'An architectural model, drawings and material samples on a studio table.', '/images/blog/covers/career-options-after-b-arch-india-cover-social.jpg']],
+  ['/blog/career-options/careers-using-cad-and-drafting-skills-india/', ['/images/blog/covers/careers-using-cad-and-drafting-skills-india-cover.webp', 'A bridge model appears beside CAD drawings and drafting tools.', '/images/blog/covers/careers-using-cad-and-drafting-skills-india-cover-social.jpg']],
+  ['/blog/career-options/urban-planning-and-gis-mapping-careers-india/', ['/images/blog/covers/urban-planning-and-gis-mapping-careers-india-cover.webp', 'A city map on a tablet beside a neighborhood model.', '/images/blog/covers/urban-planning-and-gis-mapping-careers-india-cover-social.jpg']],
+  ['/blog/college-degrees/software-and-skill-courses-for-architecture-students-india/', ['/images/blog/covers/software-and-skill-courses-for-architecture-students-india-cover.webp', 'An architecture student studies a building model on a laptop.', '/images/blog/covers/software-and-skill-courses-for-architecture-students-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
