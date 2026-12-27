@@ -1,0 +1,31 @@
+---
+interface Props { kind: keyof typeof TOOLS }
+const TOOLS = {
+  skill: ['Score it before you give it months', 'Give 0, 1 or 2 points for each: people pay for it directly; it is close to revenue; it compounds with experience; you can sell it on your own; AI makes it stronger; you can practise it for years; good work is scarce; it is portable. The total is out of 16. Mark what you do not know as unknown.'],
+  biz: ['Test it before you spend', 'One customer type, one offer, one price and one channel. Contact 30 to 50 possible buyers. Only payments, deposits, signed agreements, repeat purchases and referrals count as evidence. Write your maximum loss and stopping rule first.'],
+  job: ['Judge the job as paid school', 'Compare learning, closeness to revenue, decisions you will make, the people around you, the path upward and then pay. A job strong only on pay is a comfortable trap.'],
+  move: ['Move without betting the house', 'Change one thing first and keep what you know. Leave a job for your own work only when it has paid clearly more for six months in a row, you have at least six months of household costs saved (ideally two to three years) and you can see how it will grow.'],
+  exam: ['Know your limit before you join the queue', 'Set the number of attempts and a switch date. Build the backup alongside: the task, the missing skill, the proof, the first buyer, the hours a week and the switch date. Winning gives a fixed pay scale, not early financial freedom.'],
+  grow: ['See past the salary', 'A salary meets three ceilings: your hours, the pay band and the value the owner keeps. Become harder to replace, then climb from selling time to packages, people or something you own.'],
+  course: ['Before you pay for a course', 'Name the project you will finish with it. Learn a small piece, build something real, show it and fix what fails. A certificate says you attended; finished work shows you can deliver.'],
+  loan: ['Check the loan first', 'The verified median starting salary should be at least five times the yearly repayment. For study abroad, ask whether you could repay on an ordinary salary in India. Never put the family’s only home behind the loan.'],
+  trade: ['Turn the trade into a business', 'Get every licence the work needs, learn estimating and selling, win repeat and maintenance work and add a trained helper when steady work already pays for one.'],
+  parent: ['Try small before deciding big', 'Give the child small, safe, real tasks, agree a review date and protect school and sleep. Look at what they make and finish, not only at marks.'],
+} as const;
+const { kind } = Astro.props;
+const [title, tool] = TOOLS[kind];
+---
+<aside class="book-tool" aria-label="From our book, Choose What Scales">
+  <p class="book-tool__label">From our book, <em>Choose What Scales</em></p>
+  <p class="book-tool__title"><strong>{title}</strong></p>
+  <p><slot /></p>
+  <p class="book-tool__how">{tool}</p>
+</aside>
+
+<style>
+  .book-tool { margin: 2rem 0; padding: 1.1rem 1.25rem; border: 1px solid #e6d49a; border-left: 4px solid #bd8b16; border-radius: 10px; background: #fff8dd; color: #2f2a1c; overflow-wrap: break-word; }
+  .book-tool p { margin: 0 0 .6rem; color: inherit; line-height: 1.65; }
+  .book-tool p:last-child { margin-bottom: 0; }
+  .book-tool__label { font-size: .8rem; opacity: .8; }
+  .book-tool__how { font-size: .93rem; }
+</style>
