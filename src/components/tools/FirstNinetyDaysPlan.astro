@@ -1,0 +1,392 @@
+---
+// One-page 30-60-90 day plan from the person's own role, manager priorities, people
+// to meet, one small result per period and review dates. Runs only in the browser.
+const periods = [
+  { n: 1, title: 'Days 1 to 30: learn', hint: 'Example: a one-page note on the ten most common customer problems' },
+  { n: 2, title: 'Days 31 to 60: deliver', hint: 'Example: I close standard tickets alone and a senior checks a sample' },
+  { n: 3, title: 'Days 61 to 90: own one result', hint: 'Example: a checklist that cuts one repeat mistake, used by the team' },
+];
+const people = [
+  { id: 'who_check', label: 'Who checks my work' },
+  { id: 'who_best', label: 'A teammate who does this work well' },
+  { id: 'who_revenue', label: 'Someone close to customers or money' },
+  { id: 'who_depends', label: 'Someone whose work depends on mine' },
+];
+---
+
+<section class="nd" id="plan-tool" aria-labelledby="nd-title">
+  <h2 id="nd-title">Build your one-page 30-60-90 day plan</h2>
+  <div class="nd-fallback" data-nd-fallback>
+    <p>On paper: write your role and your manager's top three priorities at the top. Under them, list four people to meet: who checks your work, a strong teammate, someone close to customers and someone who depends on your work.</p>
+    <p>Then write three lines, one each for days 1 to 30, 31 to 60 and 61 to 90: one small result someone can check, who checks it and the review date. Show the page to your manager and ask what to change.</p>
+  </div>
+
+  <form class="nd-form" data-nd-form hidden autocomplete="off">
+    <p class="nd-note">Fill what you know. A blank becomes a question to ask. Your answers stay in this browser, so do not type company secrets or customer details.</p>
+
+    <fieldset>
+      <legend>1. Your job</legend>
+      <div class="nd-pair">
+        <label>Your role
+          <input type="text" name="role" maxlength="60" placeholder="Customer support associate" />
+        </label>
+        <label>What is new for you
+          <select name="situation">
+            <option value="first">This is my first job</option>
+            <option value="switch">New employer, similar work</option>
+            <option value="newwork">New kind of work</option>
+          </select>
+        </label>
+        <label>Joining date
+          <input type="date" name="start" />
+        </label>
+        <label>Probation end date, if your letter gives one
+          <input type="date" name="probation" />
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. What your manager wants</legend>
+      <label>Priority 1
+        <input type="text" name="p1" maxlength="100" placeholder="Reply to customers faster" />
+      </label>
+      <label>Priority 2
+        <input type="text" name="p2" maxlength="100" />
+      </label>
+      <label>Priority 3
+        <input type="text" name="p3" maxlength="100" />
+      </label>
+      <label>What should be true after six months?
+        <input type="text" name="six" maxlength="140" placeholder="I handle one product line without help" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. People to meet</legend>
+      <p class="nd-hint">A name or a job title is enough.</p>
+      <div class="nd-pair">
+        {people.map((p) => (
+          <label>{p.label}
+            <input type="text" name={p.id} maxlength="60" />
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    {periods.map((p) => (
+      <fieldset>
+        <legend>{p.n + 3}. {p.title}</legend>
+        <label>One small result to deliver
+          <textarea name={`r${p.n}`} rows="2" maxlength="180" placeholder={p.hint}></textarea>
+        </label>
+        <div class="nd-pair">
+          <label>Who says it is done
+            <input type="text" name={`c${p.n}`} maxlength="60" />
+          </label>
+          <label>Review date
+            <input type="date" name={`d${p.n}`} />
+          </label>
+        </div>
+      </fieldset>
+    ))}
+
+    <div class="nd-actions">
+      <button type="submit" class="nd-btn nd-btn--main">Show my plan</button>
+      <button type="button" class="nd-btn" data-nd-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="nd-result" data-nd-result tabindex="-1" hidden></div>
+  <div class="nd-actions" data-nd-copyrow hidden>
+    <button type="button" class="nd-btn" data-nd-copy>Copy result</button>
+    <button type="button" class="nd-btn" data-nd-print>Print my plan</button>
+    <span class="nd-status" data-nd-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* plan-start */
+  const DAY = 86400000;
+  const LABELS = ['Days 1 to 30: learn', 'Days 31 to 60: deliver', 'Days 61 to 90: own one result'];
+  const OFFSETS = [29, 59, 89];
+  const PEOPLE = [
+    ['who_check', 'Who checks my work'],
+    ['who_best', 'A teammate who does this work well'],
+    ['who_revenue', 'Someone close to customers or money'],
+    ['who_depends', 'Someone whose work depends on mine'],
+  ];
+
+  function clean(v) { return String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' '); }
+  function time(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(v));
+    if (!m) return null;
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    return new Date(t).getUTCDate() === +m[3] ? t : null;
+  }
+  function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+  function show(t) {
+    return t === null ? 'date not set' : new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+  function reviewDates(start) {
+    const t = time(start);
+    return t === null ? ['', '', ''] : OFFSETS.map((d) => iso(t + d * DAY));
+  }
+  function resultNotes(text, index) {
+    const notes = [];
+    if (!text) return notes;
+    if (/^(to )?(learn|understand|know|get |explore|observe|study|settle|be |become|improve|help|support|contribute)/i.test(text)) {
+      notes.push('starts as an activity. Say what someone can see at the end: a note, a fix, a task done alone or a number.');
+    } else if (text.split(' ').length < 4) {
+      notes.push('is very short. Add what will be finished and how someone can tell.');
+    }
+    if (index === 0 && /\b(entire|complete|whole|redesign|revamp|transform|all)\b/i.test(text)) {
+      notes.push('looks large for your first period. Pick one small piece of it.');
+    }
+    return notes;
+  }
+
+  function build(data) {
+    const d = {};
+    Object.keys(data).forEach((k) => { d[k] = clean(data[k]); });
+    const priorities = [d.p1, d.p2, d.p3].filter(Boolean);
+    const results = [d.r1 || '', d.r2 || '', d.r3 || ''];
+    const auto = reviewDates(d.start);
+    const dates = [d.d1, d.d2, d.d3].map((v, i) => time(v || auto[i]));
+    const start = time(d.start);
+    const probation = time(d.probation);
+    const fix = [];
+    const warn = [];
+
+    if (!d.role) fix.push('Write your role, so the page says whose plan it is.');
+    if (!priorities.length) fix.push('Ask your manager: "What problem should this hire solve, and what matters most right now?"');
+    if (!d.six) fix.push('Ask your manager: "What should be true in six months if this is going well?"');
+    if (!d.who_check) fix.push('Ask your manager: "Who will check my work?"');
+    if (!d.who_revenue) fix.push('Find one person close to customers or money, such as sales or support, and ask how the company earns.');
+    results.forEach((r, i) => {
+      if (!r) fix.push(LABELS[i] + ': choose one small result you can finish and someone can check.');
+      else {
+        resultNotes(r, i).forEach((n) => warn.push(LABELS[i] + ': "' + r + '" ' + n));
+        if (!d['c' + (i + 1)] && !d.who_check) warn.push(LABELS[i] + ': no one is named to say it is done.');
+      }
+    });
+    const lower = results.filter(Boolean).map((r) => r.toLowerCase());
+    if (new Set(lower).size < lower.length) warn.push('Two periods have the same result. Each period should build on the one before.');
+    if (start === null) fix.push('Add your joining date to get review dates.');
+    if (start !== null && dates.some((t) => t !== null && t < start)) warn.push('A review date is before your joining date. Check the dates.');
+    const set = dates.filter((t) => t !== null);
+    if (set.some((t, i) => i > 0 && t <= set[i - 1])) warn.push('Your review dates are out of order.');
+    if (probation !== null) {
+      if (start !== null && probation < start) warn.push('Your probation end date is before your joining date. Check your letter.');
+      else if (dates.some((t) => t !== null && t >= probation)) {
+        warn.push('A review falls on or after your probation end date (' + show(probation) + '). Ask for that talk earlier, while there is still time to fix a problem.');
+      }
+    }
+
+    const empty = !d.role && !priorities.length && !results.some(Boolean);
+    const open = fix.length + warn.length;
+    const verdict = empty
+      ? 'This is a blank starter plan. Take the questions to your manager.'
+      : open
+        ? 'Draft: ' + open + (open === 1 ? ' thing' : ' things') + ' to settle before you call it final.'
+        : 'Ready to show your manager.';
+    const next = open
+      ? 'Settle the points listed here, then show the page to your manager and ask: "What would you change?"'
+      : 'Send it to your manager, ask what to change and book the first review now.';
+
+    const firstNote = d.situation === 'switch'
+      ? 'You know the work, not this company. Ask how things are done here before you change them.'
+      : d.situation === 'newwork'
+        ? 'The work is new to you. Keep the first result very small and get feedback on it early.'
+        : 'This is your first job. Treat it as a paid school: learn how the company earns while you do the task.';
+
+    const sheet = [
+      { h: 'Manager\'s priorities', items: priorities.length ? priorities : ['To ask'] },
+      { h: 'True in six months', items: [d.six || 'To ask'] },
+      { h: 'People to meet', items: PEOPLE.map((p) => p[1] + ': ' + (d[p[0]] || 'to find')) },
+    ].concat(results.map((r, i) => ({
+      h: LABELS[i],
+      items: [
+        'Result: ' + (r || 'to agree with my manager'),
+        'Checked by: ' + (d['c' + (i + 1)] || d.who_check || 'to ask'),
+        'Review: ' + show(dates[i]),
+      ],
+    })));
+
+    return {
+      title: '30-60-90 day plan' + (d.role ? ': ' + d.role : ''),
+      joined: start === null ? '' : 'Joined: ' + show(start),
+      empty, verdict, next, note: firstNote, fix, warn, sheet,
+    };
+  }
+
+  function report(p) {
+    const lines = [p.title];
+    if (p.joined) lines.push(p.joined);
+    p.sheet.forEach((s) => lines.push('', s.h, ...s.items.map((x) => '- ' + x)));
+    lines.push('', 'At each review I will ask: What should continue? What should change? What matters next?');
+    return lines.join('\n');
+  }
+  /* plan-end */
+
+  const root = document.getElementById('plan-tool');
+  const form = root && root.querySelector('[data-nd-form]');
+  if (form) {
+    const KEY = 'fcs-30-60-90-plan';
+    const box = root.querySelector('[data-nd-result]');
+    const copyRow = root.querySelector('[data-nd-copyrow]');
+    const status = root.querySelector('[data-nd-status]');
+    let text = '';
+    let sheetEl = null;
+
+    const read = () => {
+      const data = {};
+      Array.from(form.elements).forEach((el) => { if (el.name) data[el.name] = el.value; });
+      return data;
+    };
+    // Review dates filled by the tool follow the joining date; typed ones stay.
+    let autoDates = ['', '', ''];
+    const fillDates = () => {
+      const next = reviewDates(form.elements.namedItem('start').value);
+      next.forEach((v, i) => {
+        const el = form.elements.namedItem('d' + (i + 1));
+        if (!el.value || el.value === autoDates[i]) el.value = v;
+      });
+      autoDates = next;
+    };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {} };
+    const make = (parent, tag, content, cls) => {
+      const el = document.createElement(tag);
+      el.textContent = content;
+      if (cls) el.className = cls;
+      parent.appendChild(el);
+      return el;
+    };
+    const list = (parent, title, items) => {
+      if (!items.length) return;
+      make(parent, 'h3', title);
+      const ul = make(parent, 'ul', '');
+      items.forEach((x) => make(ul, 'li', x));
+    };
+    const hide = () => { box.hidden = true; copyRow.hidden = true; };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.keys(saved).forEach((name) => {
+        const el = form.elements.namedItem(name);
+        if (el) el.value = saved[name];
+      });
+    } catch (e) {}
+    autoDates = reviewDates(form.elements.namedItem('start').value);
+    form.hidden = false;
+    root.querySelector('[data-nd-fallback]').hidden = true;
+
+    form.addEventListener('input', (event) => {
+      if (event.target.name === 'start') fillDates();
+      save();
+      hide();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const p = build(read());
+      box.textContent = '';
+      make(box, 'p', p.verdict, 'nd-verdict');
+      make(box, 'p', p.next);
+      make(box, 'p', p.note);
+      list(box, 'Still to ask or fill', p.fix);
+      list(box, 'Make these stronger', p.warn);
+      sheetEl = make(box, 'div', '', 'nd-sheet');
+      make(sheetEl, 'p', p.title, 'nd-sheet-title');
+      if (p.joined) make(sheetEl, 'p', p.joined);
+      p.sheet.forEach((s) => list(sheetEl, s.h, s.items));
+      make(sheetEl, 'p', 'At each review I will ask: What should continue? What should change? What matters next?');
+      text = report(p);
+      status.textContent = '';
+      box.hidden = false;
+      copyRow.hidden = false;
+      box.focus();
+    });
+
+    root.querySelector('[data-nd-clear]').addEventListener('click', () => {
+      form.reset();
+      autoDates = ['', '', ''];
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      hide();
+    });
+
+    root.querySelector('[data-nd-copy]').addEventListener('click', () => {
+      const fail = () => {
+        let area = box.querySelector('textarea');
+        if (!area) {
+          area = make(box, 'textarea', '');
+          area.rows = 10;
+          area.readOnly = true;
+          area.setAttribute('aria-label', 'Your plan as text');
+        }
+        area.value = text;
+        area.focus();
+        area.select();
+        status.textContent = 'Copy the selected text.';
+      };
+      if (!navigator.clipboard) { fail(); return; }
+      navigator.clipboard.writeText(text).then(() => { status.textContent = 'Copied.'; }, fail);
+    });
+
+    // Print only the one-page plan, not the whole article.
+    root.querySelector('[data-nd-print]').addEventListener('click', () => {
+      if (!sheetEl) return;
+      const copy = sheetEl.cloneNode(true);
+      copy.className = 'nd-print';
+      document.body.appendChild(copy);
+      document.body.classList.add('nd-printing');
+      const done = () => {
+        document.body.classList.remove('nd-printing');
+        copy.remove();
+        window.removeEventListener('afterprint', done);
+      };
+      window.addEventListener('afterprint', done);
+      window.print();
+    });
+  }
+</script>
+
+<style is:global>
+  .nd { margin: 2rem 0; padding: 1.25rem; border: 1px solid rgba(45,212,191,.3); border-radius: 18px; background: rgba(45,212,191,.04); scroll-margin-top: 92px; }
+  .post-body .nd h2 { margin-top: 0; padding-top: 0; font-size: 1.45rem; }
+  .post-body .nd h2::before { display: none; }
+  .post-body .nd p { margin: .5rem 0; font-size: 15px; line-height: 1.65; }
+  .nd [hidden] { display: none !important; }
+  .nd fieldset { margin: 1rem 0; padding: .9rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; min-width: 0; }
+  .nd legend { padding: 0 .4rem; font-weight: 700; color: #fff; }
+  .nd label { display: block; margin: .5rem 0; font-size: 14px; color: rgba(255,255,255,.82); min-width: 0; }
+  .nd input, .nd select, .nd textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; min-height: 44px; padding: .5rem .6rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: #111a2e; color: #fff; color-scheme: dark; font: inherit; font-size: 16px; }
+  .nd-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .9rem; align-items: end; }
+  .post-body .nd .nd-hint, .post-body .nd .nd-note { font-size: 13.5px; color: rgba(255,255,255,.65); }
+  .nd-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
+  .nd-btn { min-height: 44px; padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .nd-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; }
+  .nd :focus-visible { outline: 3px solid #e5b84a; outline-offset: 2px; }
+  .nd-result { margin-top: 1.1rem; padding: 1rem; border-radius: 14px; border-left: 4px solid #e5b84a; background: rgba(255,255,255,.05); overflow-wrap: anywhere; }
+  .post-body .nd .nd-verdict { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .post-body .nd-result h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+  .post-body .nd-result ul { margin: .3rem 0 .3rem 1.1rem; font-size: 14.5px; }
+  .nd-sheet { margin-top: 1.1rem; padding: .9rem; border: 1px dashed rgba(45,212,191,.5); border-radius: 12px; }
+  .post-body .nd .nd-sheet-title { font-size: 1.1rem; font-weight: 700; color: #2dd4bf; }
+  .nd-status { font-size: 14px; color: #2dd4bf; }
+  .nd-print { display: none; }
+  @media print {
+    body.nd-printing > *:not(.nd-print) { display: none !important; }
+    body.nd-printing { background: #fff !important; }
+    body.nd-printing .nd-print { display: block; color: #000; font: 11pt/1.4 Arial, sans-serif; padding: 0; }
+    .nd-print h3 { font-size: 12pt; margin: 9pt 0 2pt; color: #000; }
+    .nd-print ul { margin: 0 0 0 16pt; padding: 0; }
+    .nd-print p { margin: 4pt 0; color: #000; }
+    .nd-print .nd-sheet-title { font-size: 15pt; font-weight: 700; }
+  }
+  @media (max-width: 560px) {
+    .nd { padding: .9rem; }
+    .nd fieldset { padding: .7rem; }
+    .nd-pair { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

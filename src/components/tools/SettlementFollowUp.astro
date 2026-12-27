@@ -1,0 +1,511 @@
+---
+---
+
+<section class="sfu" id="settlement-tool" aria-labelledby="sfu-title">
+  <h2 id="sfu-title">Work out what is late and write the follow-up</h2>
+  <div class="sfu-fallback" data-sfu-fallback>
+    <p>By hand: write your last working day, then each amount and document you are waiting for. Unpaid wages after a resignation or removal are due within two working days, and gratuity you qualify for within 30 days. Check your appointment letter and leave policy for the rest.</p>
+    <p>Send HR and payroll a dated message that lists each item, asks for the payment date and every deduction, and gives a date to reply by.</p>
+  </div>
+
+  <form class="sfu-form" data-sfu-form hidden autocomplete="off" novalidate>
+    <p class="sfu-note">Your answers stay in this browser and are not sent anywhere.</p>
+
+    <div class="sfu-grid">
+      <label>Your last working day
+        <input type="date" name="lwd" />
+      </label>
+      <label>How did the job end?
+        <select name="exit">
+          <option value="resigned">I resigned</option>
+          <option value="removed">Removed, dismissed or retrenched</option>
+          <option value="closed">The establishment closed</option>
+          <option value="fixed">My fixed-term contract ended</option>
+        </select>
+      </label>
+      <label>Full years of continuous service
+        <input type="number" name="years" min="0" step="0.5" inputmode="decimal" />
+      </label>
+      <label>Your company's working week
+        <select name="week">
+          <option value="5">Monday to Friday</option>
+          <option value="6">Monday to Saturday</option>
+        </select>
+      </label>
+      <label class="sfu-wide">Your role (this changes the legal rule for leave pay)
+        <select name="role">
+          <option value="unsure">I am not sure</option>
+          <option value="worker">Hands-on, technical or clerical work, or a supervisor on up to Rs 18,000 a month, in a workplace with 10 or more such staff</option>
+          <option value="other">Mainly manager or admin, or a supervisor above Rs 18,000 a month, or a very small workplace</option>
+        </select>
+      </label>
+    </div>
+
+    <fieldset>
+      <legend>What have you not received? Tick each one. Add the amount if you know it.</legend>
+      <div class="sfu-items" data-sfu-items>
+        <div><label class="sfu-check"><input type="checkbox" name="salary" /> Unpaid salary or wages</label><label>Amount (Rs)<input type="number" name="salary_amt" min="0" inputmode="numeric" /></label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="leave" /> Payment for unused leave</label><label>Amount (Rs)<input type="number" name="leave_amt" min="0" inputmode="numeric" /></label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="gratuity" /> Gratuity</label><label>Amount (Rs)<input type="number" name="gratuity_amt" min="0" inputmode="numeric" /></label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="expense" /> Reimbursements (bills you paid)</label><label>Amount (Rs)<input type="number" name="expense_amt" min="0" inputmode="numeric" /></label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="bonus" /> Bonus, incentive or variable pay</label><label>Amount (Rs)<input type="number" name="bonus_amt" min="0" inputmode="numeric" /></label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="deduction" /> A notice-period or other deduction I dispute</label><label>Amount (Rs)<input type="number" name="deduction_amt" min="0" inputmode="numeric" /></label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="statement" /> Final settlement statement with every deduction</label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="relieving" /> Relieving letter</label></div>
+        <div><label class="sfu-check"><input type="checkbox" name="experience" /> Experience letter</label></div>
+      </div>
+    </fieldset>
+
+    <div class="sfu-grid">
+      <label>Company name (optional)
+        <input type="text" name="company" />
+      </label>
+      <label>Your name and employee number (optional)
+        <input type="text" name="me" />
+      </label>
+      <label>Date of your earlier follow-up (blank if none)
+        <input type="date" name="sent" />
+      </label>
+      <label>Days you will give them to reply
+        <input type="number" name="wait" min="1" max="60" value="7" inputmode="numeric" />
+      </label>
+      <label>Savings you can use now (Rs, optional)
+        <input type="number" name="savings" min="0" inputmode="numeric" />
+      </label>
+      <label>Monthly costs you must pay (Rs, optional)
+        <input type="number" name="costs" min="0" inputmode="numeric" />
+      </label>
+    </div>
+
+    <div class="sfu-actions">
+      <button type="submit" class="sfu-btn sfu-btn--main">Show my dates and message</button>
+      <button type="button" class="sfu-btn" data-sfu-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="sfu-result" data-sfu-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="sfu-actions" data-sfu-copyrow hidden>
+    <button type="button" class="sfu-btn sfu-btn--main" data-sfu-copy>Copy result</button>
+    <button type="button" class="sfu-btn" data-sfu-copyletter>Copy only the message</button>
+    <span class="sfu-status" data-sfu-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* judge-start */
+  const NEW_CODES = '2025-11-21';
+  const DAY = 86400000;
+  const parse = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCMonth() === +m[2] - 1 && +m[1] > 1990 ? d : null;
+  };
+  const show = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const addDays = (d, n) => new Date(d.getTime() + n * DAY);
+  const addWorking = (d, n, week) => {
+    let out = d;
+    let left = n;
+    while (left > 0) {
+      out = addDays(out, 1);
+      const w = out.getUTCDay();
+      if (w !== 0 && !(week === '5' && w === 6)) left -= 1;
+    }
+    return out;
+  };
+  const amt = (v) => {
+    const n = Number(v);
+    return v !== undefined && String(v).trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null;
+  };
+  const rs = (n) => 'Rs ' + Math.round(n).toLocaleString('en-IN');
+
+  const ITEMS = {
+    salary: 'Unpaid salary or wages',
+    leave: 'Payment for unused leave',
+    gratuity: 'Gratuity',
+    expense: 'Reimbursements',
+    bonus: 'Bonus, incentive or variable pay',
+    deduction: 'Disputed deduction',
+    statement: 'Final settlement statement showing every deduction',
+    relieving: 'Relieving letter',
+    experience: 'Experience letter',
+  };
+
+  function judge(data, today) {
+    const lwd = parse(data.lwd);
+    const picked = Object.keys(ITEMS).filter((k) => data[k]);
+    const missing = [];
+    if (!lwd) missing.push('your last working day');
+    if (!picked.length) missing.push('at least one item you have not received');
+    const years = amt(data.years);
+    if (picked.includes('gratuity') && years === null) missing.push('your years of service (needed for gratuity)');
+    if (missing.length) return { error: 'Add ' + missing.join(' and ') + '.' };
+
+    const sent = parse(data.sent);
+    if (sent && sent > today) return { error: 'The earlier follow-up date is in the future. Correct it or leave it blank.' };
+    const wait = Math.min(60, Math.max(1, Math.round(amt(data.wait) || 7)));
+    const old = data.lwd < NEW_CODES;
+    const fixed = data.exit === 'fixed';
+    const twoDays = addWorking(lwd, 2, data.week);
+    const month = addDays(lwd, 30);
+
+    const rows = picked.map((key) => {
+      const row = { key, name: ITEMS[key], amount: amt(data[key + '_amt']), due: null, rule: '', ask: '' };
+      if (old && ['salary', 'leave', 'gratuity', 'bonus'].includes(key)) {
+        row.rule = 'You left before 21 November 2025, so the earlier labour laws apply to this date. Get the due date checked.';
+      } else if (key === 'salary') {
+        if (fixed) row.rule = 'The two working day rule does not name the end of a fixed term. Check your contract and your normal pay date.';
+        else {
+          row.due = twoDays;
+          row.rule = 'Code on Wages, section 17(2): wages are due within two working days.';
+          row.law = 'section 17(2) of the Code on Wages, 2019';
+        }
+      } else if (key === 'leave') {
+        if (data.role === 'worker' && (data.exit === 'resigned' || data.exit === 'removed')) {
+          row.due = twoDays;
+          row.rule = 'OSH Code, section 32: a worker who quits or is discharged is paid for leave due within two working days.';
+          row.law = 'section 32 of the Occupational Safety, Health and Working Conditions Code, 2020';
+        } else {
+          row.rule = 'No single date from the rules checked here. Read your leave policy, appointment letter and state shops law.';
+        }
+      } else if (key === 'gratuity') {
+        if (years >= 5 || (fixed && years >= 1)) {
+          row.due = month;
+          row.rule = 'Code on Social Security, section 56: gratuity is paid within 30 days, with simple interest if late.' + (data.exit === 'removed' ? ' Dismissal for damage, violence or certain offences can cut or forfeit it.' : '');
+          row.law = 'section 56 of the Code on Social Security, 2020';
+        } else {
+          row.rule = fixed
+            ? 'A fixed-term employee needs one year of service under the contract.'
+            : 'Gratuity normally needs five years of continuous service; death, disablement and fixed-term contracts (one year) are exceptions. If you are close to five years, get the count checked before you drop it.';
+          row.notDue = true;
+        }
+      } else if (key === 'bonus') {
+        row.rule = 'Statutory bonus is due within eight months of the accounting year closing. Company incentives follow your written terms.';
+      } else if (key === 'expense') {
+        row.rule = 'Follows the company expense policy. Attach the bills and the approval.';
+      } else if (key === 'deduction') {
+        row.rule = 'Ask which clause and which provision allow it. Dispute it in writing.';
+      } else if (key === 'statement') {
+        row.rule = 'Ask for it in writing so you can check each line.';
+      } else {
+        row.rule = 'No central-law deadline was found for a direct employee. Use your appointment letter and HR policy.';
+      }
+      if (row.notDue) row.status = 'Probably not payable';
+      else if (!row.due) row.status = 'Date depends on your papers';
+      else if (today > row.due) row.status = 'Overdue since ' + show(addDays(row.due, 1));
+      else row.status = 'Due by ' + show(row.due);
+      return row;
+    });
+
+    const claimable = rows.filter((r) => !r.notDue);
+    const late = claimable.filter((r) => r.due && today > r.due);
+    const waiting = claimable.filter((r) => r.due && today <= r.due);
+    const replyBy = addDays(today, wait);
+    const sentReplyBy = sent ? addDays(sent, wait) : null;
+    let stage;
+    let next;
+    if (!claimable.length) {
+      stage = 'first';
+      next = 'On these answers gratuity is probably not payable. If you are near the service limit, take your joining and leaving dates to a labour lawyer. Tick any other item you are still waiting for.';
+    } else if (sent && today > sentReplyBy) {
+      stage = 'escalate';
+      next = 'Your reply date has passed. Send the escalation below to the head of HR, with your manager or finance copied. If it brings nothing, file with the labour authority or see a lawyer.';
+    } else if (sent) {
+      stage = 'escalate';
+      next = 'Give them until ' + show(sentReplyBy) + '. The escalation below is ready to send the day after.';
+    } else if (lwd > today) {
+      stage = 'first';
+      next = 'You have not left yet. Send the message below now, so each item is on record before your last day.';
+    } else if (!late.length && waiting.length) {
+      stage = 'first';
+      next = 'Nothing with a fixed date is late yet. Send the message now anyway, so the dates and amounts are on record.';
+    } else {
+      stage = 'first';
+      next = 'Send the first follow-up below today to HR and payroll. Keep proof that it was delivered.';
+    }
+
+    const claimDates = late.filter((r) => r.law).map((r) => {
+      const d = new Date(r.due.getTime());
+      d.setUTCFullYear(d.getUTCFullYear() + 3);
+      return { key: r.key, date: d };
+    });
+    const wageClaim = claimDates.find((c) => c.key === 'salary');
+
+    const extra = [];
+    if (wageClaim) extra.push('A wage claim under the Code on Wages can be filed within three years. Counting from your due date, do not go past ' + show(wageClaim.date) + '.');
+    if (late.some((r) => r.key === 'gratuity')) extra.push('For gratuity, apply to the employer in writing, then take a dispute to the competent authority in your state or the centre.');
+    const savings = amt(data.savings);
+    const costs = amt(data.costs);
+    if (savings !== null && costs) {
+      const months = Math.floor((savings / costs) * 10) / 10;
+      extra.push('Your savings cover about ' + months + ' months without this money.' + (months < 3 ? ' Under three months: take a reasonable job or paid work now, and keep looking for a better one.' : ' Do not plan spending around the unpaid amount.'));
+    }
+
+    const line = (r, i) => i + 1 + '. ' + r.name + (r.amount !== null ? ': ' + rs(r.amount) : '') + (r.due && r.law ? ' (due by ' + show(r.due) + ' under ' + r.law + ')' : '');
+    const total = claimable.reduce((s, r) => s + (r.key !== 'deduction' && r.amount ? r.amount : 0), 0);
+    const company = (data.company || '').trim() || '[company name]';
+    const me = (data.me || '').trim() || '[your name, employee number]';
+    const left = { resigned: 'after resigning', removed: 'when my employment was ended', closed: 'when the establishment closed', fixed: 'when my fixed-term contract ended' }[data.exit] || 'on leaving';
+    const ahead = lwd > today;
+    let letter = '';
+    if (claimable.length) {
+      const head = [
+        'Date: ' + show(today),
+        'To: HR and Payroll' + (stage === 'escalate' ? ' Head' : '') + ', ' + company,
+        'Subject: ' + (stage === 'escalate' ? 'Second request' : 'Request') + ' for my full and final settlement',
+        '',
+        'Dear Sir or Madam,',
+        '',
+        'My last working day ' + (ahead ? 'is ' : 'was ') + show(lwd) + ', ' + left + '.',
+      ];
+      const intro = stage === 'escalate'
+        ? 'I wrote to you on ' + (sent ? show(sent) : '[date]') + ' about my pending dues. The following are still pending:'
+        : ahead
+          ? 'Please include the following in my final settlement:'
+          : 'I have not yet received the following:';
+      const close = [
+        '',
+        total ? 'Money items with an amount add up to ' + rs(total) + '. Please correct me with your working if your figure differs.' : 'Please send your working for each amount.',
+        'Please confirm the payment date, explain every deduction and name the person handling my file, by ' + show(replyBy) + '.',
+        stage === 'escalate'
+          ? 'If this is not settled by then, I intend to take it to the labour authority with jurisdiction and to take legal advice. I would prefer to close it with you directly.'
+          : ahead
+            ? 'Please tell me now what you need from me before my last day.'
+            : 'I have completed my handover to the best of my knowledge. Please tell me now if anything is pending from my side.',
+        '',
+        'Regards,',
+        me,
+      ];
+      letter = head.concat([intro], claimable.map(line), close).join('\n');
+    }
+
+    const headline = late.length
+      ? late.length + (late.length === 1 ? ' item is' : ' items are') + ' past a legal due date.'
+      : waiting.length
+        ? 'No legal due date has passed yet.'
+        : !claimable.length
+          ? 'On these answers there is nothing to claim yet.'
+          : 'No legal date could be fixed for what you ticked. See the note on each item.';
+
+    return { headline, rows, next, extra, letter, stage, late: late.length };
+  }
+
+  function report(r) {
+    return [
+      'My final settlement check (general information, not legal advice)',
+      '',
+      r.headline,
+      '',
+      ...r.rows.map((x) => '- ' + x.name + ': ' + x.status + '. ' + x.rule),
+      '',
+      'Next: ' + r.next,
+      ...r.extra.map((e) => '- ' + e),
+      '',
+      r.letter,
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('settlement-tool');
+  const form = root && root.querySelector('[data-sfu-form]');
+  if (form) {
+    const box = root.querySelector('[data-sfu-result]');
+    const copyRow = root.querySelector('[data-sfu-copyrow]');
+    const letterBtn = root.querySelector('[data-sfu-copyletter]');
+    const status = root.querySelector('[data-sfu-status]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+      full = '';
+      letter = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = {};
+      Array.from(form.elements).forEach((f) => {
+        if (f.name) data[f.name] = f.type === 'checkbox' ? f.checked : f.value;
+      });
+      const now = new Date();
+      const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'sfu-head'));
+      } else {
+        box.append(el('p', r.headline, 'sfu-head'));
+        const rows = el('ul', '', 'sfu-rows');
+        r.rows.forEach((x) => {
+          const li = el('li');
+          li.append(el('strong', x.name), el('span', x.status, 'sfu-tag'), el('span', x.rule, 'sfu-rule'));
+          rows.append(li);
+        });
+        box.append(rows, el('h3', 'What to do next'), el('p', r.next));
+        if (r.extra.length) {
+          const ul = el('ul');
+          r.extra.forEach((e) => ul.append(el('li', e)));
+          box.append(ul);
+        }
+        if (r.letter) box.append(el('h3', r.stage === 'escalate' ? 'Escalation message' : 'First follow-up message'), el('pre', r.letter));
+        full = report(r);
+        letter = r.letter;
+        letterBtn.hidden = !letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+
+    root.querySelector('[data-sfu-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-sfu-copy]').addEventListener('click', () => copy(full));
+    letterBtn.addEventListener('click', () => copy(letter));
+
+    form.hidden = false;
+    root.querySelector('[data-sfu-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .sfu {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .sfu h2 { margin-top: 0; }
+  .sfu [hidden] { display: none !important; }
+  .sfu-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .sfu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .sfu-wide { grid-column: 1 / -1; }
+  .sfu label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .sfu input:not([type='checkbox']),
+  .sfu select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .sfu fieldset {
+    min-width: 0;
+    margin: 1rem 0;
+    padding: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+  }
+  .sfu legend { padding: 0 0.3rem; font-size: 14px; color: #fff; }
+  .sfu-items > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .sfu label.sfu-check { flex-direction: row; justify-content: flex-start; align-items: center; min-height: 44px; }
+  .sfu-check input { width: 20px; height: 20px; flex: none; accent-color: #2dd4bf; }
+  .sfu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .sfu-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .sfu-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .sfu input:focus-visible,
+  .sfu select:focus-visible,
+  .sfu-btn:focus-visible,
+  .sfu-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .sfu-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .sfu-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .sfu-result .sfu-rows { list-style: none; padding: 0; }
+  .sfu-rows li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0.6rem 0;
+    padding: 0.7rem 0.8rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .sfu-tag { font-weight: 700; color: #e5b84a; }
+  .sfu-rule { font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+  .sfu-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .sfu { padding: 0.9rem; }
+    .sfu-grid,
+    .sfu-items > div { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

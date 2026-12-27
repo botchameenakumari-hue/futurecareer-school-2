@@ -1,0 +1,417 @@
+---
+---
+
+<section class="nbc" id="buyout-calculator" aria-labelledby="nbc-title">
+  <h2 id="nbc-title">Notice period buyout calculator</h2>
+  <div class="nbc-fallback" data-nbc-fallback>
+    <p>By hand: take the monthly pay your letter names (basic or gross), divide it by the number of days your letter or payroll policy uses, and multiply by the notice days you will not serve.</p>
+    <p>Then ask HR in writing for early release, the amount, the formula, any leave set-off and the date of your relieving letter.</p>
+  </div>
+
+  <form class="nbc-form" data-nbc-form hidden autocomplete="off" novalidate>
+    <p class="nbc-note">Keep your appointment letter open beside you. Your answers stay in this browser and are not sent anywhere.</p>
+
+    <div class="nbc-grid">
+      <label>Which pay does your letter use for notice?
+        <select name="basis">
+          <option value="basic">Basic pay</option>
+          <option value="gross">Gross pay</option>
+          <option value="silent">It does not say</option>
+        </select>
+      </label>
+      <label>Days it divides a month by
+        <select name="divisor">
+          <option value="30">30</option>
+          <option value="26">26</option>
+          <option value="other">Another number, such as 31</option>
+          <option value="silent">It does not say</option>
+        </select>
+      </label>
+      <label data-nbc-basic>Monthly basic pay (Rs)
+        <input type="number" name="basic" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label data-nbc-gross hidden>Monthly gross pay (Rs)
+        <input type="number" name="gross" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label data-nbc-other hidden>Your letter's number of days
+        <input type="number" name="other" min="1" max="31" step="0.01" inputmode="decimal" />
+      </label>
+      <label>Notice period in your letter (days)
+        <input type="number" name="notice" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label>Notice days you will have served by your last day
+        <input type="number" name="served" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label>Unused leave days to count against notice (blank if none)
+        <input type="number" name="leave" min="0" step="0.5" inputmode="decimal" />
+      </label>
+      <label>Does your letter or policy allow that?
+        <select name="leaveRule">
+          <option value="silent">It does not say, or I am not sure</option>
+          <option value="yes">Yes, it allows it</option>
+          <option value="no">No, it rules it out</option>
+        </select>
+      </label>
+      <label>Can you pay instead of serving notice?
+        <select name="pay">
+          <option value="silent">Not mentioned or not sure</option>
+          <option value="yes">Yes, the letter allows it</option>
+          <option value="approval">Only if the company agrees</option>
+          <option value="no">No, notice must be served</option>
+        </select>
+      </label>
+      <label>Have you already resigned?
+        <select name="resigned">
+          <option value="no">No, not yet</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label>What comes after this job?
+        <select name="after">
+          <option value="offer">A new job with a written offer</option>
+          <option value="verbal">A job that is only promised so far</option>
+          <option value="business">My own business or freelancing</option>
+          <option value="none">Nothing lined up yet</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="nbc-actions">
+      <button type="submit" class="nbc-btn nbc-btn--main">Work out my buyout</button>
+      <button type="button" class="nbc-btn" data-nbc-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="nbc-result" data-nbc-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="nbc-actions" data-nbc-copyrow hidden>
+    <button type="button" class="nbc-btn nbc-btn--main" data-nbc-copy>Copy result</button>
+    <button type="button" class="nbc-btn" data-nbc-copyletter>Copy only the request</button>
+    <span class="nbc-status" data-nbc-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* calc-start */
+  function num(value) {
+    if (value === undefined || value === null || String(value).trim() === '') return null;
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : NaN;
+  }
+  const rs = (n) => 'Rs ' + Math.round(n).toLocaleString('en-IN');
+  const days = (n) => n + (n === 1 ? ' day' : ' days');
+
+  function calc(data) {
+    const basis = data.basis === 'gross' || data.basis === 'silent' ? data.basis : 'basic';
+    const basic = num(data.basic);
+    const gross = num(data.gross);
+    const notice = num(data.notice);
+    const served = num(data.served);
+    const leaveIn = num(data.leave);
+    const other = num(data.other);
+    const missing = [];
+    const pays = [];
+    if (basis !== 'gross') {
+      if (basic > 0) pays.push({ name: 'basic', value: basic });
+      else missing.push('your monthly basic pay');
+    }
+    if (basis !== 'basic') {
+      if (gross > 0) pays.push({ name: 'gross', value: gross });
+      else missing.push('your monthly gross pay');
+    }
+    let divisors = [30];
+    if (data.divisor === '26') divisors = [26];
+    else if (data.divisor === 'silent') divisors = [30, 26];
+    else if (data.divisor === 'other') {
+      if (other >= 1 && other <= 31) divisors = [other];
+      else missing.push('the number of days your letter divides by (1 to 31)');
+    }
+    if (!(notice > 0 && notice <= 730)) missing.push('the notice period written in your letter (1 to 730 days; if none is written, ask HR which applies)');
+    if (!(served >= 0 && served <= 730)) missing.push('the days you will have served (enter 0 if none)');
+    if (Number.isNaN(leaveIn)) missing.push('a leave figure of 0 or more, or leave it blank');
+    if (missing.length) return { error: 'Add ' + missing.join(', ') + '.' };
+
+    const rule = data.leaveRule === 'yes' || data.leaveRule === 'no' ? data.leaveRule : 'silent';
+    const pay = ['yes', 'approval', 'no'].includes(data.pay) ? data.pay : 'silent';
+    const leave = leaveIn || 0;
+    const unserved = Math.max(0, notice - served);
+    const usable = Math.min(leave, unserved);
+    const setOff = rule === 'yes' ? usable : 0;
+    const chargeable = unserved - setOff;
+
+    const lines = [];
+    pays.forEach((p) => divisors.forEach((d) => {
+      const amount = Math.round((p.value * chargeable) / d);
+      const withLeave = Math.round((p.value * (unserved - usable)) / d);
+      lines.push({
+        name: p.name,
+        divisor: d,
+        amount,
+        withLeave,
+        formula: rs(p.value) + ' ' + p.name + ' pay ÷ ' + d + ' × ' + days(chargeable) + ' = ' + rs(amount),
+      });
+    }));
+    const amounts = lines.map((l) => l.amount);
+    const low = Math.min(...amounts);
+    const high = Math.max(...amounts);
+    const range = low === high ? rs(low) : rs(low) + ' to ' + rs(high);
+
+    let headline;
+    if (chargeable === 0) headline = unserved === 0 ? 'You will have served the full notice, so the buyout figure is Rs 0.' : 'Your leave set-off covers the days left, so the buyout figure is Rs 0.';
+    else if (pay === 'no') headline = 'Your letter asks you to serve. ' + range + ' is only a figure to discuss.';
+    else headline = 'Your buyout works out to ' + (low === high ? 'about ' : '') + range + '.';
+
+    const facts = [
+      'Notice in the letter: ' + days(notice),
+      'Served by your last day: ' + days(served) + '. Not served: ' + days(unserved),
+      'Leave set off in this figure: ' + days(setOff),
+      'Days charged: ' + days(chargeable),
+    ];
+
+    const checks = [];
+    if (chargeable > 0) {
+      if (basis === 'silent') checks.push('Your letter does not name basic or gross pay, so both are shown. Ask HR to confirm which one, and where that is written.');
+      if (data.divisor === 'silent') checks.push('No number of days in a month is written, so 30 and 26 are both shown. Ask which one payroll uses.');
+      if (divisors.includes(26)) checks.push('26 usually stands for working days. Check whether your notice and served days are counted the same way, or in calendar days.');
+      if (leave > 0 && rule === 'silent') {
+        const withL = lines.map((l) => l.withLeave);
+        const a = Math.min(...withL);
+        const b = Math.max(...withL);
+        checks.push('Leave is not deducted above because you have no written rule for it. If HR agrees to set off ' + days(usable) + ', the figure becomes ' + (a === b ? rs(a) : rs(a) + ' to ' + rs(b)) + '.');
+      }
+      if (leave > 0 && rule === 'no') checks.push('Your letter rules out leave set-off, so it is not deducted. Ask what happens to the unused leave in your final settlement.');
+      if (rule === 'yes' && leave > unserved) checks.push('You have more leave than unserved days. Ask what happens to the other ' + days(leave - unserved) + '.');
+      if (rule === 'yes' && setOff > 0) checks.push('Leave set off against notice should not also be paid out as leave money. Check the final statement for both.');
+      if (pay === 'approval') checks.push('Payment needs the company to agree. Do not give a joining date that depends on it until you have the yes in writing.');
+      if (pay === 'silent') checks.push('Find the line on payment in lieu or shortfall recovery. A figure is not a right to leave early.');
+      if (pay === 'no') checks.push('Ask for a waiver or a shorter notice as a favour, with a handover plan. Plan to serve if the answer is no.');
+    }
+    checks.push('Look for a training bond or a joining bonus payback. These are separate from notice.');
+
+    let next;
+    if (data.after === 'none') next = 'Do not pay to leave with nothing lined up. Resigning takes a day, and finding a similar job can take months. Serve the notice and use it to find the next one.';
+    else if (data.after === 'verbal') next = 'Get the offer in writing first, with the joining date and who pays the buyout.';
+    else if (data.after === 'business') next = 'Pay to leave only when your business has clearly paid you more than your job for six months in a row, you have at least six months of household costs saved (ideally two to three years) and you can see how it keeps growing. Those savings come after the buyout is paid.';
+    else if (chargeable === 0) next = 'Get your last working day confirmed in writing and ask for the relieving letter date.';
+    else next = 'Ask the new employer whether it can wait, or repay the buyout. Get the amount, payment date and any payback condition in writing before you pay.';
+
+    const asks = [
+      'Your approval to release me on [last working day], after I have served ' + days(Math.min(served, notice)) + ' of my ' + days(notice) + ' notice period.',
+    ];
+    if (chargeable > 0) asks.push('A waiver of the ' + days(chargeable) + ' not served, in full or in part. I will hand over my work to [name or team] by [date].');
+    if (leave > 0 && rule !== 'no') asks.push('A set-off of ' + days(usable) + ' of unused leave against the days not served' + (rule === 'yes' ? ', as the letter or policy allows.' : ', if the company can agree to it.'));
+    if (chargeable > 0) asks.push((pay === 'no' ? 'If a waiver is not possible, whether payment in place of the days is allowed at all, and if so the amount' : 'The amount payable if a waiver is not possible') + ', with the pay used, the days used for a month, the days counted and the clause it rests on.');
+    asks.push('A written full and final statement, and the date I will get my relieving and experience letters.');
+
+    const letter = [
+      'Subject: Request for early release',
+      '',
+      'Dear [manager and HR name],',
+      '',
+      data.resigned === 'yes'
+        ? 'I resigned on [date] and request an earlier release.'
+        : 'I would like to understand my early release options before I resign. This message is not a resignation.',
+      '',
+      'Please confirm the following in writing by [date]:',
+      ...asks.map((a, i) => i + 1 + '. ' + a),
+      '',
+      'Thank you,',
+      '[your name, employee number]',
+    ].join('\n');
+
+    return { headline, lines, facts, checks, next, letter, unserved, chargeable, setOff, low, high };
+  }
+
+  function report(r) {
+    return [
+      'My notice buyout working (an estimate from my own entries, before any tax or other deductions)',
+      '',
+      r.headline,
+      '',
+      'Formula:',
+      ...r.lines.map((l) => l.formula),
+      '',
+      ...r.facts,
+      '',
+      'Check:',
+      ...r.checks.map((c) => '- ' + c),
+      '',
+      'Next: ' + r.next,
+      '',
+      r.letter,
+    ].join('\n');
+  }
+  /* calc-end */
+
+  const root = document.getElementById('buyout-calculator');
+  const form = root && root.querySelector('[data-nbc-form]');
+  if (form) {
+    const box = root.querySelector('[data-nbc-result]');
+    const copyRow = root.querySelector('[data-nbc-copyrow]');
+    const status = root.querySelector('[data-nbc-status]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (items) => {
+      const ul = el('ul');
+      items.forEach((i) => ul.append(el('li', i)));
+      return ul;
+    };
+
+    const showFields = () => {
+      const basis = form.elements.basis.value;
+      root.querySelector('[data-nbc-basic]').hidden = basis === 'gross';
+      root.querySelector('[data-nbc-gross]').hidden = basis === 'basic';
+      root.querySelector('[data-nbc-other]').hidden = form.elements.divisor.value !== 'other';
+    };
+
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+      full = '';
+      letter = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = {};
+      Array.from(form.elements).forEach((f) => {
+        if (!f.name) return;
+        /* a half-typed number reads as an empty string, so flag it */
+        data[f.name] = f.validity && f.validity.badInput ? 'x' : f.value;
+      });
+      const r = calc(data);
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'nbc-head'));
+      } else {
+        box.append(el('p', r.headline, 'nbc-head'), el('h3', 'Formula used'), list(r.lines.map((l) => l.formula)), list(r.facts));
+        box.append(el('p', 'This is before any tax or other deductions in your final settlement.', 'nbc-note'));
+        box.append(el('h3', 'What to check'), list(r.checks), el('h3', 'What to do next'), el('p', r.next));
+        box.append(el('h3', 'Early release request to send'), el('pre', r.letter));
+        full = report(r);
+        letter = r.letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', () => { hide(); showFields(); });
+    form.addEventListener('change', showFields);
+
+    root.querySelector('[data-nbc-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+      showFields();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-nbc-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-nbc-copyletter]').addEventListener('click', () => copy(letter));
+
+    showFields();
+    form.hidden = false;
+    root.querySelector('[data-nbc-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .nbc {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .nbc h2 { margin-top: 0; }
+  .nbc [hidden] { display: none !important; }
+  .nbc-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .nbc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .nbc label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .nbc input,
+  .nbc select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .nbc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .nbc-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .nbc-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .nbc input:focus-visible,
+  .nbc select:focus-visible,
+  .nbc-btn:focus-visible,
+  .nbc-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .nbc-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .nbc-head { font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .nbc-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .nbc { padding: 0.9rem; }
+    .nbc-grid { grid-template-columns: 1fr; }
+  }
+</style>

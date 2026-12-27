@@ -8785,4 +8785,49 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 6,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'notice-period-buyout-calculator-india',
+    title: "Notice period buyout calculator India: use the formula in your own letter",
+    description:
+      "Notice period buyout calculator for India: basic or gross pay, notice days, days served and leave. See the formula and copy an early release request.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: '30-60-90-day-plan-for-new-job-india',
+    title: "30 60 90 day plan for a new job: one page your manager can check",
+    description:
+      "A 30 60 90 day plan for a new job in India: learn, then deliver, then own one result. Free tool builds your one-page plan with people and review dates.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'not-getting-interview-calls-what-to-fix',
+    title: "Not Getting Interview Calls? Find the Stage That Stops You",
+    description:
+      "Not getting interview calls? Count your applications, replies and calls by route, find the stage that fails and get one test to run next week. Free.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'freelance-quotation-format-india',
+    title: "Freelance quotation format India: build a one-page quote",
+    description:
+      "Freelance quotation format India: put the client problem, scope, price options, deposit, revisions and a valid-until date on one page, then copy or print.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'full-and-final-settlement-not-received-india',
+    title: "Full and final settlement not received: what to do and in what order",
+    description:
+      "Full and final settlement not received? Wages are due in two working days, gratuity in 30. Free tool: see what is late and copy a dated follow-up.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
 ];
