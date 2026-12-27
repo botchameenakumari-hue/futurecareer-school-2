@@ -9172,4 +9172,31 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 8,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'company-not-giving-salary-slip-what-to-do',
+    title: "Company not giving salary slip: what to do and what proof to use",
+    description:
+      "Company not giving salary slip? Ask in writing and use genuine bank, tax and PF records meanwhile. Free tool: your HR request and proof list.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'company-not-giving-form-16-what-to-do',
+    title: "Company not giving Form 16: what to do and how to file anyway",
+    description:
+      "Company not giving Form 16? Ask HR in writing and file from payslips, AIS and Form 26AS. Free tool: your deadline, next step and request to copy.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'employer-not-depositing-pf-what-to-do',
+    title: "Employer not depositing PF: what to do, month by month",
+    description:
+      "Employer not depositing PF? Check the passbook, ask HR in writing, then file on EPFiGMS. Free tool: your missing months, HR email and complaint text.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
 ];
