@@ -1,0 +1,293 @@
+---
+---
+
+<section id="irregular-income-planner" class="iip" aria-labelledby="iip-title">
+  <h2 id="iip-title">Irregular income planner: your fixed monthly pay</h2>
+  <p>Enter six months of money received and your essential costs. You get a monthly pay for yourself, the buffer to build, months of cover and what to set aside from your next payment. Your entries stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The planner needs JavaScript. Do it on paper:</strong></p>
+    <ol>
+      <li>Add the money that reached you in the last six months and divide by six.</li>
+      <li>Take away your tax share, then your monthly business costs. This is what your receipts can support.</li>
+      <li>Pay yourself your essential home costs, if that figure covers them. If it does not, you have a shortfall to close.</li>
+      <li>Multiply essential home and business costs by 6 to 12. That is your buffer.</li>
+      <li>Months of cover: money you can reach, minus money already promised, divided by essential monthly costs.</li>
+    </ol>
+  </noscript>
+
+  <div class="iip-app" hidden>
+    <fieldset>
+      <legend>1. Money that reached you, month by month</legend>
+      <p class="iip-note" id="iip-hint">Count payments received, not invoices raised. Type 0 for an empty month.</p>
+      <div class="iip-months">
+        <label for="iip-m1">6 months ago (₹)<input id="iip-m1" data-f="m1" inputmode="numeric" autocomplete="off" aria-describedby="iip-hint" /></label>
+        <label for="iip-m2">5 months ago (₹)<input id="iip-m2" data-f="m2" inputmode="numeric" autocomplete="off" /></label>
+        <label for="iip-m3">4 months ago (₹)<input id="iip-m3" data-f="m3" inputmode="numeric" autocomplete="off" /></label>
+        <label for="iip-m4">3 months ago (₹)<input id="iip-m4" data-f="m4" inputmode="numeric" autocomplete="off" /></label>
+        <label for="iip-m5">2 months ago (₹)<input id="iip-m5" data-f="m5" inputmode="numeric" autocomplete="off" /></label>
+        <label for="iip-m6">Last month (₹)<input id="iip-m6" data-f="m6" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. What must be paid every month</legend>
+      <label for="iip-home">Essential home costs: rent, food, bills, EMIs, insurance (₹)<input id="iip-home" data-f="home" inputmode="numeric" autocomplete="off" /></label>
+      <label for="iip-work">Essential work costs: internet, software, phone (₹)<input id="iip-work" data-f="work" inputmode="numeric" autocomplete="off" /></label>
+      <label for="iip-tax">Share of each payment you keep for tax (%), as your accountant advises<input id="iip-tax" data-f="tax" inputmode="decimal" autocomplete="off" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Your cushion</legend>
+      <label for="iip-have">Money you can reach now: bank balance and savings you can withdraw (₹)<input id="iip-have" data-f="have" inputmode="numeric" autocomplete="off" /></label>
+      <label for="iip-owed">Of that, already promised: tax kept aside, advances for unfinished work, bills due beyond your monthly costs (₹)<input id="iip-owed" data-f="owed" inputmode="numeric" autocomplete="off" /></label>
+      <label for="iip-months">Buffer you want<select id="iip-months" data-f="months"><option value="6">6 months of essential costs</option><option value="9">9 months of essential costs</option><option value="12">12 months of essential costs</option></select></label>
+      <label for="iip-next">Next payment you expect (₹, optional)<input id="iip-next" data-f="next" inputmode="numeric" autocomplete="off" /></label>
+    </fieldset>
+
+    <div class="iip-result">
+      <h3 data-iip="title" role="status"></h3>
+      <p class="iip-next" data-iip="next"></p>
+      <dl data-iip="stats"></dl>
+      <ul data-iip="notes"></ul>
+    </div>
+
+    <div class="iip-actions">
+      <button type="button" data-iip="copy" class="iip-primary">Copy result</button>
+      <button type="button" data-iip="example">Try a made-up example</button>
+      <button type="button" data-iip="clear">Clear everything</button>
+    </div>
+    <p class="iip-note" data-iip="copied" role="status"></p>
+    <textarea data-iip="fallback" rows="10" aria-label="Result ready to copy" hidden></textarea>
+  </div>
+</section>
+
+<script>
+  // iip-logic-start
+  type Setup = Record<string, string>;
+
+  // null = left blank, NaN = not a usable number
+  function num(raw: string | undefined): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    if (!s) return null;
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e10 ? Number(s) : NaN;
+  }
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const one = (n: number) => (Math.floor(n * 10 + 1e-9) / 10).toLocaleString('en-IN');
+
+  function plan(s: Setup) {
+    const span = (n: number) => `${one(n)} ${one(n) === '1' ? 'month' : 'months'}`;
+    const empty = { stats: [] as [string, string][], notes: [] as string[] };
+    const receipts = [1, 2, 3, 4, 5, 6].map((i) => num(s['m' + i]));
+    const home = num(s.home);
+    const bad: string[] = [];
+    const names: Record<string, string> = { home: 'home costs', work: 'work costs', tax: 'tax share', have: 'money you can reach', owed: 'money already promised', next: 'next payment' };
+    receipts.forEach((v, i) => { if (Number.isNaN(v)) bad.push(`month field ${i + 1}`); });
+    Object.keys(names).forEach((k) => { if (Number.isNaN(num(s[k]))) bad.push(names[k]); });
+    if (bad.length) return { code: 'input', title: 'Check your numbers', next: `Use digits only in: ${bad.join(', ')}.`, ...empty };
+
+    const missing: string[] = [];
+    const blanks = receipts.filter((v) => v === null).length;
+    if (blanks) missing.push(`${blanks} of the six months (type 0 if nothing came)`);
+    if (!home) missing.push('essential home costs');
+    if (missing.length) return { code: 'input', title: 'Add your numbers', next: `Fill in: ${missing.join(' and ')}.`, ...empty };
+
+    const tax = num(s.tax) ?? 0;
+    if (tax >= 100) return { code: 'input', title: 'Check your numbers', next: 'The tax share must be below 100%.', ...empty };
+
+    const got = receipts as number[];
+    const E = home as number;
+    const work = num(s.work) ?? 0;
+    const have = num(s.have) ?? 0;
+    const owed = num(s.owed) ?? 0;
+    const months = [6, 9, 12].includes(Number(s.months)) ? Number(s.months) : 6;
+    const nextPay = num(s.next) ?? 0;
+
+    const keep = 1 - tax / 100;
+    const total = got.reduce((a, b) => a + b, 0);
+    const average = total / 6;
+    const support = average * keep - work;
+    const costs = E + work;
+    const free = Math.max(0, have - owed);
+    const cover = free / costs;
+    const target = costs * months;
+    const gap = Math.max(0, target - free);
+    const short = support < E - 0.5;
+    const pay = short ? Math.max(0, Math.floor(support / 100) * 100) : E;
+    // Money needed if the thin months of this half year arrived first, one after another.
+    const dip = got.reduce((a, v) => a + Math.max(0, pay + work - v * keep), 0);
+    const spare = Math.max(0, support - E);
+
+    let code = '';
+    let title = '';
+    let next = '';
+    if (total === 0) {
+      code = 'none';
+      title = 'No receipts yet: do not count on freelance pay';
+      next = 'Live on other income or savings, cut what you can, and get one paid order or deposit before you plan a salary from this work.';
+    } else if (short) {
+      code = 'short';
+      title = 'Your receipts do not cover your essentials yet';
+      next = pay > 0
+        ? `Take at most ${rs(pay)} a month from the work and close the gap of ${rs(E - pay)} with other income or savings while you win more work or raise your price. If you have a job, keep it.`
+        : 'After tax and work costs nothing is left to pay yourself. Check your price and work costs before you take on more work, and keep any job you have.';
+    } else if (free < dip) {
+      code = 'thin';
+      title = `Plan ${rs(pay)} a month, but build a cushion first`;
+      next = `Your average covers this pay, but thin months in a row could miss a payday. Until you can reach ${rs(dip)}, move every spare rupee into the buffer and delay anything you can.`;
+    } else if (gap > 0) {
+      code = 'build';
+      title = `Pay yourself ${rs(pay)} a month and fill the buffer`;
+      next = 'Pay this on one fixed date. Everything left over goes to the buffer, not to your lifestyle.';
+    } else {
+      code = 'full';
+      title = `Buffer met: pay yourself ${rs(pay)} a month`;
+      next = spare >= 100
+        ? `Your receipts could support up to ${rs(Math.floor(support / 100) * 100)}. Raise your pay slowly, only after you check that next quarter's work looks as strong, and put part of the rise into savings.`
+        : 'Keep the pay where it is. Your receipts leave little spare, so work on price or repeat work next.';
+    }
+
+    const stats: [string, string][] = [
+      ['Fixed monthly pay to yourself', rs(pay)],
+      ['Average received a month', rs(average)],
+      ['Lowest and highest month', `${rs(Math.min(...got))} and ${rs(Math.max(...got))}`],
+      ['Left after tax and work costs', support < 0 ? `${rs(-support)} short` : rs(support)],
+      [`Buffer to build (${months} months)`, rs(target)],
+      ['Still to save', gap > 0 ? rs(gap) : 'Nothing'],
+      ['Months of cover today', one(cover)],
+      ['Cushion for thin months in a row', rs(dip)],
+    ];
+    if (gap > 0 && !short && total > 0) {
+      stats.push(['Months to fill the buffer at your average', spare >= 1 ? String(Math.ceil(gap / spare)) : 'Never at this level']);
+    }
+    if (short && total > 0) {
+      const hole = E - pay;
+      stats.push(['Free money would fill the gap for', span(free / hole)]);
+    }
+
+    const notes: string[] = [];
+    if (nextPay > 0) {
+      const t = (nextPay * tax) / 100;
+      notes.push(`From your next ${rs(nextPay)}: move ${rs(t)} to tax the same day, and ${rs(nextPay - t)} to the holding account.`);
+    } else if (tax) {
+      notes.push(`From every payment: move ${tax}% to tax the same day and the rest to the holding account.`);
+    } else {
+      notes.push('Send every payment to the holding account first, never straight to your home account.');
+    }
+    if (pay > 0) notes.push(`On your pay date, move ${rs(pay)} to your home account${work ? ` and keep ${rs(work)} for work bills` : ''}.`);
+    if (!tax) notes.push('You have kept nothing for tax. Ask an accountant what share to set aside, then enter it above.');
+    if (cover < 6) notes.push('You are below six months of cover, so borrow for nothing new and hold back big purchases.');
+    if (total > 0 && Math.max(...got) > total / 2) notes.push('One month brought more than half of the six. If that was a one-off job, type a normal figure there and compare.');
+    if (got[3] + got[4] + got[5] < (got[0] + got[1] + got[2]) * 0.75) notes.push('Your last three months are well below the three before. Treat this pay as too high until work recovers.');
+
+    return { code, title, next, stats, notes };
+  }
+  // iip-logic-end
+
+  const root = document.querySelector<HTMLElement>('#irregular-income-planner');
+  const app = root?.querySelector<HTMLDivElement>('.iip-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-irregular-income-planner';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const copied = $<HTMLElement>('[data-iip="copied"]');
+    const fallback = $<HTMLTextAreaElement>('[data-iip="fallback"]');
+    let summary = '';
+
+    const setup = (): Setup => Object.fromEntries(fields.map((f) => [f.dataset.f as string, f.value]));
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(setup())); } catch {}
+    };
+    const fill = (data: Setup) => fields.forEach((f) => {
+      f.value = data[f.dataset.f as string] ?? (f.dataset.f === 'months' ? '6' : '');
+    });
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+
+    const update = () => {
+      const r = plan(setup());
+      const title = $<HTMLElement>('[data-iip="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.iip-result').dataset.code = r.code;
+      $<HTMLElement>('[data-iip="next"]').textContent = 'Do next: ' + r.next;
+      $<HTMLElement>('[data-iip="stats"]').replaceChildren(...r.stats.map(([k, v]) => {
+        const box = el('div');
+        box.append(el('dt', k), el('dd', v));
+        return box;
+      }));
+      $<HTMLElement>('[data-iip="notes"]').replaceChildren(...r.notes.map((t) => el('li', t)));
+      summary = [
+        `Irregular income plan: ${r.title}`,
+        `Do next: ${r.next}`,
+        ...r.stats.map(([k, v]) => `${k}: ${v}`),
+        ...r.notes.map((t) => '- ' + t),
+      ].join('\n');
+      copied.textContent = '';
+      fallback.hidden = true;
+    };
+
+    try {
+      fill(JSON.parse(localStorage.getItem(KEY) || '{}') || {});
+    } catch {
+      fill({});
+    }
+
+    fields.forEach((f) => f.addEventListener('input', () => { save(); update(); }));
+    $<HTMLButtonElement>('[data-iip="copy"]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        fallback.hidden = true;
+        copied.textContent = 'Copied.';
+      } catch {
+        fallback.value = summary;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+    $<HTMLButtonElement>('[data-iip="example"]').addEventListener('click', () => {
+      if (fields.some((f) => f.dataset.f !== 'months' && f.value) && !window.confirm('Replace your entries with a made-up example?')) return;
+      fill({ m1: '90000', m2: '0', m3: '40000', m4: '120000', m5: '30000', m6: '80000', home: '35000', work: '4000', tax: '10', have: '80000', owed: '10000', months: '6', next: '50000' });
+      save(); update();
+      copied.textContent = 'Made-up example loaded. The tax share in it is invented too.';
+    });
+    $<HTMLButtonElement>('[data-iip="clear"]').addEventListener('click', () => {
+      if (!window.confirm('Delete your entries from this browser?')) return;
+      fill({});
+      try { localStorage.removeItem(KEY); } catch {}
+      update();
+      copied.textContent = 'Cleared.';
+      fields[0].focus();
+    });
+
+    update();
+  }
+</script>
+
+<style is:global>
+  #irregular-income-planner { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #irregular-income-planner h2 { margin-top: 1.2rem; }
+  #irregular-income-planner fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #irregular-income-planner legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #irregular-income-planner label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #irregular-income-planner input, #irregular-income-planner select, #irregular-income-planner textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #irregular-income-planner .iip-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .8rem; align-items: end; }
+  #irregular-income-planner button { min-height: 44px; margin: .3rem 0; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #irregular-income-planner .iip-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #irregular-income-planner :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #irregular-income-planner .iip-note { font-size: 14px; margin: .4rem 0; }
+  #irregular-income-planner .iip-result { margin-bottom: 1rem; padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.1); }
+  #irregular-income-planner .iip-result[data-code="build"], #irregular-income-planner .iip-result[data-code="full"] { border-left-color: #2dd4bf; background: rgba(45,212,191,.12); }
+  #irregular-income-planner .iip-next { font-weight: 700; }
+  #irregular-income-planner dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0; }
+  #irregular-income-planner dt { font-size: 13px; color: rgba(255,255,255,.68); }
+  #irregular-income-planner dd { margin: 0; font-weight: 700; }
+  #irregular-income-planner .iip-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #irregular-income-planner [hidden] { display: none !important; }
+  @media (max-width: 560px) { #irregular-income-planner { padding-left: .7rem; padding-right: .7rem; } #irregular-income-planner fieldset { padding: .7rem; } #irregular-income-planner .iip-months { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

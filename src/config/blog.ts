@@ -8875,4 +8875,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 6,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-manage-irregular-freelance-income-india',
+    title: "How to manage irregular income as a freelancer: a fixed pay plan",
+    description:
+      "How to manage irregular income as a freelancer: pool every payment, pay yourself a fixed monthly amount and build 6 to 12 months of cover. Planner inside.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'skills',
+    slug: '90-day-plan-to-learn-a-new-skill',
+    title: "90 Day Plan to Learn a New Skill: Dates and 3 Proof Pieces",
+    description:
+      "A 90 day plan to learn a new skill: one checked proof piece each month. Enter your hours and checker to get dated steps you can copy or print.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'how-to-find-time-to-learn-a-skill-with-a-full-time-job',
+    title: "How to find time to learn a skill with a full-time job: audit your 168 hours",
+    description:
+      "Find time to learn a skill with a full-time job: audit your 168 hours, protect 7 hours of sleep and get a week of slots, starting at up to 6 hours.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'career-guidance',
+    slug: 'how-to-ask-someone-to-be-your-mentor',
+    title: "How to Ask Someone to Be Your Mentor: Start With One Question",
+    description:
+      "How to ask someone to be your mentor: send one specific question, not the label. Build your first request and follow-up, with rules for under-18s.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
 ];

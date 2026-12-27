@@ -1,0 +1,285 @@
+---
+// Parallel backup plan builder. Everything runs in the browser; nothing is sent anywhere.
+const checks = [
+  { name: 'uses', label: 'Does it use some knowledge from your main path?' },
+  { name: 'earns', label: 'Can it earn good money within a year of serious effort?' },
+  { name: 'noexam', label: 'Can you start it without another big entrance exam?' },
+  { name: 'grows', label: 'Can it grow on its own, beyond selling more of your hours?' },
+];
+---
+
+<section class="bpb" aria-labelledby="bpb-title">
+  <h2 id="bpb-title">Build your backup plan and switch date</h2>
+  <p class="bpb__intro">Fill in six parts and four checks. You get a one-page plan in your own words, with the gaps marked. Your answers stay in this browser.</p>
+
+  <noscript>
+    <p>The builder needs JavaScript. On paper, write six lines: the task you would be paid for, the skill still missing, the proof a buyer will see, the first buyer by name, hours a week, and the switch date or result. Add who you will tell and the day you start.</p>
+  </noscript>
+
+  <form class="bpb__form" id="bpb-form" novalidate hidden>
+    <fieldset>
+      <legend>Your main plan</legend>
+      <label>What are you aiming for?<input type="text" name="main" maxlength="100" autocomplete="off" /></label>
+      <label>It is mainly
+        <select name="kind">
+          <option value="exam">An exam or selection process</option>
+          <option value="business">A business or freelance idea</option>
+          <option value="career">A career with few openings, such as sport or acting</option>
+          <option value="other">Something else</option>
+        </select>
+      </label>
+      <label class="bpb__tick"><input type="checkbox" name="minor" value="yes" /> I am under 18</label>
+      <label class="bpb__tick"><input type="checkbox" name="agreed" value="yes" /> Under 18 only: my parents and I have agreed the limit and switch date in writing</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>The six parts</legend>
+      <label>1. The task someone would pay you for<input type="text" name="task" maxlength="160" /></label>
+      <label>2. The skill you still need to learn<input type="text" name="skill" maxlength="160" /></label>
+      <label>3. The piece of work that will show a buyer you can do it<input type="text" name="proof" maxlength="160" /></label>
+      <label>4. The first buyer or employer you would approach (a person or business you can name)<input type="text" name="buyer" maxlength="160" /></label>
+      <label>5. Hours a week, as a limit that protects the main plan<input type="number" name="hours" min="0" max="168" step="any" inputmode="decimal" /></label>
+      <label>6. Switch date<input type="date" name="switchDate" /></label>
+      <label>And, or instead, the result that makes the backup your main road<input type="text" name="switchResult" maxlength="160" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Is it a good backup?</legend>
+      {checks.map((c) => (
+        <label>{c.label}
+          <select name={c.name}>
+            <option value="">Choose one</option>
+            <option value="yes">Yes</option>
+            <option value="unsure">Not sure</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>Start</legend>
+      <label>The day you start<input type="date" name="startDate" /></label>
+      <label>Who you will tell<input type="text" name="told" maxlength="80" /></label>
+    </fieldset>
+
+    <div class="bpb__actions">
+      <button type="submit" class="bpb__btn bpb__btn--main">Make my backup plan</button>
+      <button type="button" class="bpb__btn" id="bpb-clear">Clear my answers</button>
+    </div>
+  </form>
+
+  <p class="bpb__msg" id="bpb-msg" role="alert"></p>
+
+  <div class="bpb__result" id="bpb-result" tabindex="-1" hidden>
+    <pre class="bpb__plan" id="bpb-plan"></pre>
+    <div class="bpb__actions">
+      <button type="button" class="bpb__btn bpb__btn--main" id="bpb-copy">Copy result</button>
+      <button type="button" class="bpb__btn" id="bpb-print">Print one page</button>
+    </div>
+    <p class="bpb__msg" id="bpb-status" role="status"></p>
+  </div>
+</section>
+
+<script is:inline>
+  /* bpb-logic-start */
+  function bpbPlan(raw, todayISO) {
+    var t = function (k) { return String(raw[k] === undefined || raw[k] === null ? '' : raw[k]).replace(/\s+/g, ' ').trim(); };
+    var hoursText = t('hours');
+    var hours = hoursText === '' ? null : Number(hoursText);
+    if (hours !== null && (!isFinite(hours) || hours < 0 || hours > 168)) {
+      return { error: 'Hours a week must be a number from 0 to 168.' };
+    }
+
+    var gaps = [];
+    if (!t('task')) gaps.push('the task');
+    if (!t('skill')) gaps.push('the missing skill');
+    if (!t('proof')) gaps.push('the proof');
+    if (!t('buyer')) gaps.push('the first buyer');
+    if (!hours) gaps.push('the hours a week');
+    if (!t('switchDate') && !t('switchResult')) gaps.push('the switch date or result');
+    if (gaps.length === 6 && !t('main')) return { error: 'Fill in your main plan or at least one of the six parts.' };
+
+    var names = {
+      uses: 'it uses knowledge from your main path',
+      earns: 'it can earn good money within a year of serious effort',
+      noexam: 'it needs no other big entrance exam',
+      grows: 'it can grow on its own'
+    };
+    var failed = [];
+    var open = [];
+    Object.keys(names).forEach(function (k) {
+      if (t(k) === 'no') failed.push(names[k]);
+      else if (t(k) !== 'yes') open.push(names[k]);
+    });
+
+    var passed = t('switchDate') !== '' && t('switchDate') < todayISO;
+    var verdict, next;
+    if (passed) {
+      verdict = 'SWITCH DATE HAS PASSED: the backup is now your main road';
+      next = gaps.length
+        ? 'Write ' + gaps.join(', ') + ' today, then approach your first buyer.'
+        : 'Give your main hours to the backup and approach ' + t('buyer') + '.';
+    } else if (gaps.length) {
+      verdict = 'NOT YET A BACKUP: ' + (6 - gaps.length) + ' of 6 parts written';
+      next = 'Write ' + gaps.join(', ') + '. A vague backup is not a backup.';
+    } else if (failed.length) {
+      verdict = 'CHANGE THE BACKUP: it fails ' + failed.length + ' of 4 checks';
+      next = 'Choose a different paid task, or reshape this one, until each "No" becomes "Yes".';
+    } else if (open.length) {
+      verdict = 'CHECK FIRST: ' + open.length + ' of 4 checks not confirmed';
+      next = 'Read current job or client listings and ask ' + t('buyer') + ' what they would pay for. Then answer the open checks.';
+    } else {
+      verdict = 'READY TO BUILD: six parts written, four checks passed by your answers';
+      next = 'Make the proof (' + t('proof') + '), then show it to ' + t('buyer') + '.';
+    }
+
+    var warnings = [];
+    if (raw.minor === 'yes') {
+      if (raw.agreed !== 'yes') warnings.push('Agree the limit and switch date with your parents in writing before you start.');
+      warnings.push('Keep the backup to a few protected hours that never cut into school or exam preparation. Contact buyers only with your parents\' knowledge.');
+    }
+    if (t('kind') === 'exam') warnings.push('Check attempt and age limits in the current official notice. A second drop year needs a clear reason and this backup already running; three or four rarely make sense.');
+    if (t('kind') === 'business') warnings.push('Keep your job, if you have one, until the business has clearly paid you more for six months in a row, you have at least six months of household costs saved and you can see how it will grow.');
+    if (t('startDate') && t('switchDate') && t('startDate') > t('switchDate')) warnings.push('Your start day is after your switch date. Start earlier or move one of them.');
+    if (!t('startDate')) warnings.push('You have no start day. Build the backup alongside the main plan, not after it.');
+    if (!t('told')) warnings.push('Tell one person your limit, so it is harder to move quietly.');
+
+    var or = function (v) { return v === '' || v === null ? 'NOT WRITTEN' : v; };
+    var mark = { yes: 'Yes', no: 'NO', unsure: 'Not sure' };
+    var lines = [
+      'MY BACKUP PLAN (' + todayISO + ')',
+      'Main plan: ' + or(t('main')),
+      '',
+      'RESULT: ' + verdict,
+      'Next step: ' + next,
+      '',
+      '1. Task: ' + or(t('task')),
+      '2. Missing skill: ' + or(t('skill')),
+      '3. Proof: ' + or(t('proof')),
+      '4. First buyer: ' + or(t('buyer')),
+      '5. Hours a week: ' + or(hours ? hours : ''),
+      '6. Switch date or result: ' + or([t('switchDate'), t('switchResult')].filter(Boolean).join(' / ')),
+      '',
+      'CHECKS'
+    ];
+    Object.keys(names).forEach(function (k) {
+      lines.push('- ' + names[k].charAt(0).toUpperCase() + names[k].slice(1) + ': ' + (mark[t(k)] || 'Not answered'));
+    });
+    lines.push('', 'Start day: ' + or(t('startDate')), 'I will tell: ' + or(t('told')));
+    if (warnings.length) {
+      lines.push('', 'WATCH');
+      warnings.forEach(function (w) { lines.push('- ' + w); });
+    }
+    return { verdict: verdict, gaps: gaps, failed: failed.length, open: open.length, warnings: warnings, text: lines.join('\n') };
+  }
+  /* bpb-logic-end */
+
+  (function () {
+    var form = document.getElementById('bpb-form');
+    if (!form) return;
+    var KEY = 'fcs-backup-plan';
+    var msg = document.getElementById('bpb-msg');
+    var box = document.getElementById('bpb-result');
+    var plan = document.getElementById('bpb-plan');
+    var status = document.getElementById('bpb-status');
+    form.hidden = false;
+
+    var read = function () {
+      var out = {};
+      new FormData(form).forEach(function (v, k) { out[k] = v; });
+      return out;
+    };
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.keys(saved).forEach(function (k) {
+        var el = form.elements[k];
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = saved[k] === 'yes';
+        else el.value = saved[k];
+      });
+    } catch (e) {}
+
+    form.addEventListener('input', function () {
+      try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {}
+      box.hidden = true;
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new Date();
+      var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var bad = Array.prototype.some.call(form.elements, function (el) { return el.validity && el.validity.badInput; });
+      var r = bad ? { error: 'One box has something that is not a number or a full date. Please fix it.' } : bpbPlan(read(), today);
+      status.textContent = '';
+      if (r.error) { msg.textContent = r.error; box.hidden = true; return; }
+      msg.textContent = '';
+      plan.textContent = r.text;
+      box.hidden = false;
+      box.focus();
+    });
+
+    document.getElementById('bpb-clear').addEventListener('click', function () {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      box.hidden = true;
+      msg.textContent = 'Cleared.';
+    });
+
+    document.getElementById('bpb-copy').addEventListener('click', function () {
+      var fail = function () {
+        var range = document.createRange();
+        range.selectNodeContents(plan);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        status.textContent = 'Copy was blocked. The plan is selected, so copy it by hand.';
+      };
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(plan.textContent).then(function () { status.textContent = 'Copied.'; }, fail);
+    });
+
+    document.getElementById('bpb-print').addEventListener('click', function () {
+      var sheet = document.createElement('pre');
+      sheet.id = 'bpb-print-sheet';
+      sheet.textContent = plan.textContent;
+      document.body.appendChild(sheet);
+      document.body.classList.add('bpb-printing');
+      var done = function () {
+        document.body.classList.remove('bpb-printing');
+        sheet.remove();
+        window.removeEventListener('afterprint', done);
+      };
+      window.addEventListener('afterprint', done);
+      window.print();
+    });
+  })();
+</script>
+
+<style>
+  .bpb { margin: 2rem 0; padding: 1.25rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 90px; }
+  .bpb h2 { margin-top: 0; }
+  .bpb fieldset { margin: 0 0 1rem; padding: .9rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; min-width: 0; }
+  .bpb legend { padding: 0 .4rem; font-weight: 700; color: rgba(255,255,255,.92); }
+  .bpb label { display: block; margin: 0 0 .8rem; line-height: 1.5; font-size: 15px; }
+  .bpb input, .bpb select { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  .bpb .bpb__tick { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; }
+  .bpb .bpb__tick input { flex: 0 0 auto; width: 20px; height: 20px; min-height: 0; margin: .15rem 0 0; }
+  .bpb input:focus-visible, .bpb select:focus-visible, .bpb__btn:focus-visible { outline: 3px solid #e5b84a; outline-offset: 2px; }
+  .bpb__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .bpb__btn { min-height: 44px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; cursor: pointer; }
+  .bpb__btn--main { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  .bpb__msg { color: #f5d98c; }
+  .bpb__msg:empty { margin: 0; }
+  .bpb__plan { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.7; margin: 0 0 1rem; padding: 1rem; border-radius: 12px; background: #0a0f1e; border: 1px solid rgba(229,184,74,.4); color: rgba(255,255,255,.9); }
+  @media (max-width: 420px) { .bpb { padding: .9rem; } .bpb fieldset { padding: .7rem; } }
+</style>
+
+<style is:global>
+  #bpb-print-sheet { display: none; }
+  @media print {
+    body.bpb-printing { background: #fff !important; }
+    body.bpb-printing > *:not(#bpb-print-sheet) { display: none !important; }
+    body.bpb-printing #bpb-print-sheet { display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: #000; background: #fff; font: 11pt/1.45 system-ui, sans-serif; margin: 0; }
+  }
+</style>

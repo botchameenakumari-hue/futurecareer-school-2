@@ -1,0 +1,327 @@
+---
+
+---
+
+<section id="weekly-time-audit" class="wta" aria-labelledby="wta-title">
+  <h2 id="wta-title">Weekly time audit: your 168 hours</h2>
+  <p>Enter a normal week, not your best one. You get realistic hours and a week of slots, with sleep left untouched. Your entries stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The audit needs JavaScript. Do it on paper instead:</strong></p>
+    <ol>
+      <li>Start with 168 hours.</li>
+      <li>Subtract sleep (at least 7 hours a night), work, travel, family and home duties, meals and exercise, and screen time.</li>
+      <li>Add back only the screen time you will really give up.</li>
+      <li>Plan about 70 percent of what is left, up to 6 hours a week in the first month and up to 10 later.</li>
+      <li>Write the day and time of each slot. Leave one day free if the hours still fit.</li>
+    </ol>
+  </noscript>
+
+  <div class="wta-app" hidden>
+    <fieldset>
+      <legend>1. Sleep and work</legend>
+      <div class="wta-two">
+        <label for="wta-sleep">Sleep, hours a night
+          <input id="wta-sleep" data-f="sleep" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wta-days">Work days a week (0 to 7)
+          <input id="wta-days" data-f="days" inputmode="numeric" autocomplete="off" /></label>
+        <label for="wta-work">Hours at work on a work day
+          <input id="wta-work" data-f="work" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wta-commute">Travel both ways, hours a work day
+          <input id="wta-commute" data-f="commute" inputmode="decimal" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Home, health and screen</legend>
+      <div class="wta-two">
+        <label for="wta-fam-w">Family and home duties, hours on a work day
+          <input id="wta-fam-w" data-f="famWork" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wta-fam-o">Family and home duties, hours on a day off
+          <input id="wta-fam-o" data-f="famOff" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wta-self">Meals, bathing and exercise, hours a day
+          <input id="wta-self" data-f="self" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wta-scr-w">Fun screen time, hours on a work day
+          <input id="wta-scr-w" data-f="screenWork" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wta-scr-o">Fun screen time, hours on a day off
+          <input id="wta-scr-o" data-f="screenOff" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wta-give">Screen hours a week you will give up (blank means half)
+          <input id="wta-give" data-f="give" inputmode="decimal" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Your aim</legend>
+      <label for="wta-goal">What are the hours for?
+        <select id="wta-goal" data-f="goal">
+          <option value="learn">Learning a skill</option>
+          <option value="sell">Learning it and offering it to first buyers</option>
+        </select></label>
+      <label for="wta-when">When is your head clearest on a work day?
+        <select id="wta-when" data-f="when">
+          <option value="before">Before work</option>
+          <option value="after">Soon after work</option>
+          <option value="late">Late at night</option>
+        </select></label>
+    </fieldset>
+
+    <div class="wta-result">
+      <h3 data-wta="title" role="status"></h3>
+      <dl data-wta="stats"></dl>
+      <ul data-wta="notes"></ul>
+      <div data-wta="weekbox" hidden>
+        <p><strong>Your first-month week</strong> (work days are counted from Monday; move slots to match your real days)</p>
+        <ol data-wta="week"></ol>
+      </div>
+      <p class="wta-next" data-wta="next"></p>
+    </div>
+
+    <div class="wta-actions">
+      <button type="button" data-wta="copy" class="wta-primary">Copy result</button>
+      <button type="button" data-wta="example">Show an example</button>
+      <button type="button" data-wta="clear">Clear</button>
+    </div>
+    <p data-wta="copied" role="status"></p>
+    <textarea data-wta="fallback" rows="10" aria-label="Your time audit, ready to copy" hidden></textarea>
+  </div>
+</section>
+
+<script>
+  // wta-logic-start
+  type Week = Record<string, string>;
+  const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const FIELDS: [string, string, number][] = [
+    ['sleep', 'sleep', 16], ['days', 'work days', 7], ['work', 'hours at work', 20], ['commute', 'travel', 12],
+    ['famWork', 'family time on work days', 20], ['famOff', 'family time on days off', 20], ['self', 'meals and exercise', 12],
+    ['screenWork', 'screen time on work days', 18], ['screenOff', 'screen time on days off', 18],
+  ];
+  const fmt = (n: number) => String(Math.round(n * 10) / 10);
+  const downHalf = (n: number) => Math.floor(n * 2 + 1e-9) / 2;
+
+  function audit(p: Week) {
+    const raw = (k: string) => String(p[k] ?? '').trim();
+    const read = (k: string) => (/^(\d+(\.\d+)?|\.\d+)$/.test(raw(k)) ? Number(raw(k)) : null);
+    const empty: string[] = [];
+    const bad: string[] = [];
+    const v: Record<string, number> = {};
+    const days = read('days');
+    for (const [k, label, max] of FIELDS) {
+      const unused = days === 0 && ['work', 'commute', 'famWork', 'screenWork'].includes(k);
+      const unusedOff = days === 7 && ['famOff', 'screenOff'].includes(k);
+      if (unused || unusedOff) { v[k] = 0; continue; }
+      if (!raw(k)) { empty.push(label); continue; }
+      const n = read(k);
+      if (n === null || n > max || (k === 'days' && !Number.isInteger(n))) bad.push(`${label} (0 to ${max}${k === 'days' ? ', whole number' : ''})`);
+      else v[k] = n;
+    }
+    if (raw('give') && read('give') === null) bad.push('screen hours to give up (a number)');
+
+    const blank = { stats: [] as [string, string][], notes: [] as string[], week: [] as string[], month: 0, later: 0, open: 0 };
+    if (empty.length || bad.length) {
+      const parts = [];
+      if (empty.length) parts.push(`Fill in: ${empty.join(', ')}. Type 0 if it does not apply.`);
+      if (bad.length) parts.push(`Check: ${bad.join(', ')}.`);
+      return { ...blank, code: 'missing', title: 'Your week is not complete yet', next: parts.join(' ') };
+    }
+
+    const offDays = 7 - v.days;
+    const sleepPlan = Math.max(v.sleep, 7);
+    const workDayUsed = sleepPlan + v.work + v.commute + v.famWork + v.self + v.screenWork;
+    const offDayUsed = sleepPlan + v.famOff + v.self + v.screenOff;
+    if ((v.days && workDayUsed > 24) || (offDays && offDayUsed > 24)) {
+      const which = v.days && workDayUsed > 24 ? `A work day adds up to ${fmt(workDayUsed)}` : `A day off adds up to ${fmt(offDayUsed)}`;
+      return {
+        ...blank, code: 'over', title: 'Your day has more than 24 hours',
+        next: `${which} hours, counting at least 7 for sleep. Check for hours entered twice. If the figures are true, the load itself is the problem: change work, travel or home duties before adding a skill.`,
+      };
+    }
+
+    const workOpen = 24 - workDayUsed;
+    const offOpen = 24 - offDayUsed;
+    const screen = v.screenWork * v.days + v.screenOff * offDays;
+    const asked = raw('give') ? (read('give') as number) : screen / 2;
+    const give = Math.min(asked, screen);
+    const unplanned = workOpen * v.days + offOpen * offDays;
+    const open = unplanned + give;
+    const room = downHalf(open * 0.7);
+    const month = Math.min(room, 6);
+    const later = Math.min(room, 10);
+
+    // Slots: short on work days, longer on days off, the last day of the week kept free.
+    const share = screen ? give / screen : 0;
+    const dayOpen = DAY_NAMES.map((_, i) => (i < v.days ? workOpen + v.screenWork * share : offOpen + v.screenOff * share));
+    const slots = DAY_NAMES.map(() => 0);
+    let left = month;
+    const fillSlots = (workCap: number, offCap: number, indexes: number[]) => {
+      let added = true;
+      while (left >= 0.5 && added) {
+        added = false;
+        for (const i of indexes) {
+          const cap = downHalf(Math.min(i < v.days ? workCap : offCap, dayOpen[i] * 0.7));
+          if (left >= 0.5 && slots[i] + 0.5 <= cap) { slots[i] += 0.5; left -= 0.5; added = true; }
+        }
+      }
+    };
+    fillSlots(1, 2, [0, 1, 2, 3, 4, 5]);
+    fillSlots(1.5, 3, [0, 1, 2, 3, 4, 5]);
+    fillSlots(1.5, 3, [6]);
+    const planned = month - left;
+
+    const goal = p.goal === 'sell' ? 'sell' : 'learn';
+    const jobs = goal === 'sell' ? ['build a sample', 'contact or follow up buyers'] : ['learn one small piece', 'build with it'];
+    const when = p.when === 'before' ? 'before work' : p.when === 'late' ? 'at night, ending before your sleep time' : 'soon after work';
+    let turn = 0;
+    const week = DAY_NAMES.map((name, i) => {
+      if (!slots[i]) return `${name}: free`;
+      const at = i < v.days ? when : 'day-off block';
+      return `${name}: ${fmt(slots[i])} h, ${at}, ${jobs[turn++ % 2]}`;
+    });
+
+    const notes: string[] = [];
+    if (v.sleep < 7) notes.push(`You sleep ${fmt(v.sleep)} hours. The audit set 7 aside anyway, so none of these hours come out of sleep.`);
+    if (asked > screen) notes.push(`You can give up at most your ${fmt(screen)} screen hours, so that figure was used.`);
+    const workLoad = (v.work + v.commute) * v.days;
+    if (workLoad >= 60) notes.push(`Work and travel take ${fmt(workLoad)} hours a week. Keep the plan small and ask about shift, travel or remote options.`);
+    if (v.self < 1) notes.push('Under an hour a day for meals, bathing and movement is very low. Do not cut it further.');
+    if (give > 0) notes.push(`Giving up ${fmt(give)} screen hours a week is part of this plan. Put the phone in another room during a slot.`);
+    if (p.when === 'late') notes.push('Late slots easily push bedtime back. If that happens, move the slot, not your sleep.');
+    if (goal === 'sell') notes.push('Before you offer anything, check your appointment letter for limits on outside work. Set the most money you can lose and a stopping rule.');
+
+    let code = 'good';
+    let title = `Start with ${fmt(planned)} hours a week`;
+    let next = `Block the slots below in your calendar now. Pick one skill and one small piece of work to finish.`;
+    if (planned < 2) {
+      code = 'none';
+      title = 'No real room yet: free time first';
+      next = 'Do not take it from sleep. Change one thing this week: give up more screen time, share or batch one home task, or ask to change a shift or travel. Until then, do ten minutes on a work task you already have, then run this again.';
+    } else if (planned < 5) {
+      code = 'thin';
+      title = `Thin week: ${fmt(planned)} hours a week`;
+      next = 'Start with these slots. Try to reach 5 hours by giving up more screen time or moving one home task, never by sleeping less.';
+    }
+    if (goal === 'sell' && planned >= 2 && planned < 5) next += ' Testing an offer takes 5 to 10 hours a week, so build the sample first and contact buyers once you have the room.';
+
+    const stats: [string, string][] = [
+      ['Open time now, outside screens', `${fmt(unplanned)} h`],
+      ['With screen time you give up', `${fmt(open)} h`],
+      ['First month, a week', `${fmt(planned)} h`],
+      ['Later ceiling, a week', `${fmt(later)} h`],
+    ];
+    if (planned >= 2) {
+      stats.push(['First 20 hours done in about', `${Math.ceil(20 / planned)} weeks`]);
+      stats.push(['Hours in a year at this pace', String(Math.round(planned * 50))]);
+    }
+    return { code, title, next, stats, notes, week: planned ? week : [], month: planned, later, open };
+  }
+  // wta-logic-end
+
+  const root = document.querySelector<HTMLElement>('#weekly-time-audit');
+  const app = root?.querySelector<HTMLDivElement>('.wta-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-weekly-time-audit';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const copied = $<HTMLElement>('[data-wta="copied"]');
+    const fallback = $<HTMLTextAreaElement>('[data-wta="fallback"]');
+    let summary = '';
+
+    const read = (): Week => Object.fromEntries(fields.map((f) => [f.dataset.f as string, f.value]));
+    const fill = (data: Week) => fields.forEach((f) => {
+      const value = data[f.dataset.f as string];
+      if (f instanceof HTMLSelectElement) f.value = value || f.options[f.dataset.f === 'when' ? 1 : 0].value;
+      else f.value = value ?? '';
+    });
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch {} };
+    const el = (tag: string, text: string) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+
+    const update = () => {
+      const p = read();
+      const r = audit(p);
+      const title = $<HTMLElement>('[data-wta="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.wta-result').dataset.code = r.code;
+      $<HTMLElement>('[data-wta="stats"]').replaceChildren(...r.stats.map(([k, v]) => {
+        const box = document.createElement('div');
+        box.append(el('dt', k), el('dd', v));
+        return box;
+      }));
+      $<HTMLElement>('[data-wta="notes"]').replaceChildren(...r.notes.map((n) => el('li', n)));
+      $<HTMLElement>('[data-wta="weekbox"]').hidden = !r.week.length;
+      $<HTMLElement>('[data-wta="week"]').replaceChildren(...r.week.map((d) => el('li', d)));
+      $<HTMLElement>('[data-wta="next"]').textContent = 'Do next: ' + r.next;
+      summary = [
+        `My weekly time audit: ${r.title}`,
+        ...r.stats.map(([k, v]) => `${k}: ${v}`),
+        ...r.notes.map((n) => '- ' + n),
+        ...(r.week.length ? ['', ...r.week, ''] : []),
+        `Do next: ${r.next}`,
+      ].join('\n');
+      copied.textContent = '';
+      fallback.hidden = true;
+    };
+
+    let saved: Week = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
+    fill(saved);
+    fields.forEach((f) => {
+      f.addEventListener('input', () => { save(); update(); });
+      f.addEventListener('change', () => { save(); update(); });
+    });
+
+    $<HTMLButtonElement>('[data-wta="copy"]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        copied.textContent = 'Copied.';
+      } catch {
+        fallback.value = summary;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+    $<HTMLButtonElement>('[data-wta="example"]').addEventListener('click', () => {
+      if (fields.some((f) => !(f instanceof HTMLSelectElement) && f.value) && !window.confirm('Replace your entries with an example?')) return;
+      fill({ sleep: '7', days: '6', work: '9', commute: '2', famWork: '2', famOff: '5', self: '2', screenWork: '2', screenOff: '4', give: '', goal: 'learn', when: 'after' });
+      save();
+      update();
+    });
+    $<HTMLButtonElement>('[data-wta="clear"]').addEventListener('click', () => {
+      if (!window.confirm('Delete your time audit from this browser?')) return;
+      fill({});
+      try { localStorage.removeItem(KEY); } catch {}
+      update();
+      fields[0].focus();
+    });
+
+    update();
+  }
+</script>
+
+<style is:global>
+  #weekly-time-audit { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #weekly-time-audit h2 { margin-top: 1.2rem; }
+  #weekly-time-audit fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #weekly-time-audit legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #weekly-time-audit label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #weekly-time-audit input, #weekly-time-audit select, #weekly-time-audit textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #weekly-time-audit .wta-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; align-items: end; }
+  #weekly-time-audit button { min-height: 44px; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #weekly-time-audit .wta-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #weekly-time-audit :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #weekly-time-audit .wta-result { padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.1); }
+  #weekly-time-audit .wta-result[data-code="good"] { border-left-color: #2dd4bf; background: rgba(45,212,191,.12); }
+  #weekly-time-audit dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0; }
+  #weekly-time-audit dt { font-size: 13px; color: rgba(255,255,255,.68); }
+  #weekly-time-audit dd { margin: 0; font-weight: 700; }
+  #weekly-time-audit ol { padding-left: 1.3rem; }
+  #weekly-time-audit .wta-next { font-weight: 700; }
+  #weekly-time-audit .wta-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  #weekly-time-audit [hidden] { display: none !important; }
+  @media (max-width: 560px) { #weekly-time-audit { padding-left: .7rem; padding-right: .7rem; } #weekly-time-audit .wta-two { grid-template-columns: minmax(0, 1fr); } }
+</style>
