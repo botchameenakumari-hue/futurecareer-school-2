@@ -34,7 +34,7 @@ export const foundationSkills = [
   { name: 'Collaboration and empathy', why: 'Work through different perspectives, feedback, conflict and shared ownership.', practice: 'Ask for feedback on one behaviour, restate it without defending, then apply one change.' },
   { name: 'Personal operating system', why: 'Manage attention, time, energy, commitments and recovery sustainably.', practice: 'Plan one week around three outcomes, two deep-work blocks and protected recovery time.' },
   { name: 'Digital, data and AI literacy', why: 'Use modern tools safely while verifying outputs, privacy, bias and limitations.', practice: 'Use AI on a real task, fact-check every important output, and record where human judgment mattered.' },
-  { name: 'Career and financial agency', why: 'Build proof, relationships, negotiation ability and basic money resilience.', practice: 'Update a proof-of-work file and calculate your minimum, comfortable and growth monthly income needs.' },
+  { name: 'Career and financial agency', why: 'Build proof, relationships, selling and negotiation ability, money resilience and, over time, things you own that earn.', practice: 'Update a proof-of-work file, then work out your freedom number: 30 to 50 times your yearly spending, and for many Indian families at least ₹10 crore at 2026 prices.' },
 ];
 
 export const careerRoles: CareerRole[] = [
