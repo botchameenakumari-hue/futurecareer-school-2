@@ -8677,4 +8677,49 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 8,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-test-a-business-idea-before-investing',
+    title: "How to test a business idea before investing money: the 30 to 50 buyer test",
+    description:
+      "How to test a business idea before investing money: one offer, 30 to 50 buyers, a written maximum loss and stopping rule. Log buyers, get a verdict.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'guaranteed-placement-course-real-or-fake',
+    title: "Guaranteed placement course: real or fake? Check the offer before you pay",
+    description:
+      "A guaranteed placement course is unproven until the job, refund, batch size and median pay are in writing. Check your offer and copy the questions to send.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'parents',
+    slug: 'how-to-convince-parents-for-your-career-choice',
+    title: "How to convince parents for career choice: offer a deal with dates and numbers",
+    description:
+      "How to convince parents for career choice: answer their real worry, show small proof and offer a deal with a date, a number and a backup. Build yours.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'ai-future',
+    slug: 'will-ai-replace-my-job-check-your-tasks',
+    title: "Will AI Replace My Job? Check Your Own Week, Task by Task",
+    description:
+      "Will AI replace my job? List your weekly tasks and hours, test AI on each, check the output and see what share is at risk and what to learn next.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'lost-my-job-what-to-do-india',
+    title: "Lost my job, what to do in India: count your months first",
+    description:
+      "Lost your job in India? Count how many months your money lasts, write to 20 people and offer one paid service. Free tool builds your plan in order.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
 ];
