@@ -2056,11 +2056,11 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'college-degrees',
     slug: 'education-loan-worth-it-india-private-college',
-    title: 'Education loan worth it India private college: the real math before you sign',
+    title: 'Is it worth taking an education loan? Check it before you sign',
     description:
-      'Education loan worth it India private college depends on placement data, interest cost, and your skill plan - not the campus brochure. Real rates, ROI math, and a decision test inside.',
+      'It is worth taking an education loan only if proven starting pay is at least five times the yearly repayment. Check any course or private college in India.',
     publishedAtISO: '2026-07-06',
-    readTimeMinutes: 19,
+    readTimeMinutes: 10,
   },
   {
     categorySlug: 'college-degrees',
@@ -8719,6 +8719,24 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Lost my job, what to do in India: count your months first",
     description:
       "Lost your job in India? Count how many months your money lasts, write to 20 people and offer one paid service. Free tool builds your plan in order.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'freelance-agreement-format-india',
+    title: "Freelance agreement format India: build your own draft",
+    description:
+      "Freelance agreement format India: fill in scope, price, deposit, revisions and ownership, then copy or print your starting draft. Not legal advice.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'can-i-freelance-while-working-full-time-india',
+    title: "Can I freelance while working full time in India? Check your letter first",
+    description:
+      "Can I freelance while working full time in India? Often yes, if your appointment letter and service rules allow it. Run the check and copy a request.",
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 7,
   },

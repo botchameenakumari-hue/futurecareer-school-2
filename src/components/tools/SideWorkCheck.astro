@@ -1,0 +1,256 @@
+---
+const questions = [
+  { name: 'emp', label: 'Who employs you?', options: [['private', 'A private company, firm or organisation'], ['central', 'The central government (civil service)'], ['public', 'A state government, PSU or other public body']] },
+  { name: 'clause', label: 'What do your appointment letter, handbook and policies say about other work?', options: [['ban', 'No other job or business, or my whole time belongs to the employer'], ['permission', 'Allowed only with written permission'], ['conflict', 'Only competing or conflicting work is barred'], ['silent', 'I read them all and nothing limits outside work'], ['notread', 'I have not read them, or I am not sure']] },
+  { name: 'perm', label: 'Do you have permission for this freelance work?', options: [['full', 'Yes, in writing, and it says I or my client own the work'], ['noown', 'Yes, in writing, but nothing about who owns the work'], ['spoken', 'Only a spoken yes'], ['none', 'No, I have not asked'], ['refused', 'I asked and was refused']] },
+  { name: 'rival', label: 'Is the freelance client a competitor, customer or supplier of your employer?', options: [['no', 'No'], ['unsure', 'Not sure'], ['yes', 'Yes']] },
+  { name: 'time', label: 'Would any of it happen in your working hours?', options: [['no', 'No, only outside them'], ['yes', 'Yes, at least some']] },
+  { name: 'kit', label: 'Would you use an employer laptop, phone, software, network or account?', options: [['no', 'No, all my own'], ['yes', 'Yes, at least one']] },
+  { name: 'data', label: 'Would you reuse employer files, code, templates, data or client contacts?', options: [['no', 'No'], ['yes', 'Yes, at least something']] },
+  { name: 'ip', label: 'What does your letter say about who owns work you create (intellectual property)?', options: [['broad', 'The employer owns what I create, even outside work'], ['job', 'The employer owns only work done for the job or with its resources'], ['none', 'I read it and there is no such clause'], ['notread', 'I have not read it, or I am not sure']] },
+];
+---
+
+<section id="side-work-check" class="swc" aria-labelledby="swc-title">
+  <h2 id="swc-title">Side work check: stop, ask in writing, or go</h2>
+  <p>Keep your appointment letter open and answer for one piece of freelance work. Your answers stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The check needs JavaScript. Do it on paper instead:</strong></p>
+    <ul>
+      <li><strong>Stop</strong> if the client is a competitor, customer or supplier of your employer, you would use its time, equipment or information, you were refused, your letter bans other work and you have no written exception, or you are a government or PSU employee without written sanction.</li>
+      <li><strong>Ask in writing</strong> if you have not read the clauses, permission is needed or only spoken, you are unsure about the client, or the ownership clause is wide or unclear.</li>
+      <li><strong>Go, with limits,</strong> if none of these apply.</li>
+    </ul>
+  </noscript>
+
+  <form class="swc-form" novalidate hidden>
+    {questions.map((q) => (
+      <label for={`swc-${q.name}`}>{q.label}
+        <select id={`swc-${q.name}`} name={q.name}>
+          <option value="">Choose one</option>
+          {q.options.map(([value, text]) => <option value={value}>{text}</option>)}
+        </select>
+      </label>
+    ))}
+    <label for="swc-hours">Freelance hours a week you plan, on top of your job
+      <input id="swc-hours" name="hours" inputmode="numeric" autocomplete="off" />
+    </label>
+    <div class="swc-actions">
+      <button type="submit" class="swc-primary">Check my situation</button>
+      <button type="button" data-swc="clear">Clear</button>
+    </div>
+    <p class="swc-error" role="alert" hidden></p>
+  </form>
+
+  <div class="swc-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // swc-logic-start
+  type Answers = { emp: string; clause: string; perm: string; rival: string; time: string; kit: string; data: string; ip: string; hours: number };
+
+  function judge(d: Answers) {
+    const written = d.perm === 'full' || d.perm === 'noown';
+    const gov = d.emp !== 'private';
+    const stops: string[] = [];
+    const asks: string[] = [];
+
+    if (gov && !written) stops.push(d.emp === 'central'
+      ? 'Central civil servants need previous government sanction for trade, business or other employment (Rule 15, CCS Conduct Rules), and sanction to accept a fee. Occasional literary, artistic or scientific work is a narrow exception to the sanction for employment or business. Get written sanction first.'
+      : 'Government and public-body service rules usually control outside work. Read the conduct rules for your post and get written sanction first.');
+    if (d.rival === 'yes') stops.push('The client is a competitor, customer or supplier of your employer. Drop this client. This is the conflict most likely to cost you the job.');
+    if (d.time === 'yes') stops.push('Some of it falls in your working hours. Move all of it outside them.');
+    if (d.kit === 'yes') stops.push('It uses employer equipment or accounts. Use your own laptop, phone, software, internet and email.');
+    if (d.data === 'yes') stops.push('It reuses employer material or contacts. Take all of it out. Build from nothing that belongs to your employer.');
+    if (d.perm === 'refused') stops.push('You asked and were refused. Do not start, and do not do it quietly.');
+    else if (d.clause === 'ban' && !written && !gov) stops.push('Your letter bars other work. Ask for a written exception and start only if you get it.');
+
+    if (d.clause === 'notread' && !written) asks.push('You have not checked the clauses. Read the letter, handbook and policies, or ask HR for the outside work policy in writing.');
+    if (d.clause === 'permission' && !written) asks.push('Your letter needs written permission. Ask and wait for the reply.');
+    if (d.perm === 'spoken') asks.push('A spoken yes is hard to prove. Get it by email.');
+    if (d.rival === 'unsure') asks.push('You are not sure about the client. Name the type of client, or the client if you may, and ask whether there is a conflict.');
+    if (d.ip === 'broad' && d.perm !== 'full') asks.push('Your ownership clause reaches work done outside the job, so you may not be free to sell it to a client. Ask for a written carve-out.');
+    if (d.ip === 'notread' && d.perm !== 'full') asks.push('You do not know who would own the work. Read the clause before you promise a client ownership.');
+
+    const verdict = stops.length ? 'stop' : asks.length ? 'ask' : 'go';
+    const title = { stop: 'Stop: do not take the paid work yet', ask: 'Ask in writing before you start', go: 'Go, with limits' }[verdict];
+    const reasons = verdict === 'go'
+      ? [written ? 'You have written permission and your answers show no conflict or use of employer resources. Stay inside its terms.' : 'Your answers show no bar, conflict or use of employer resources. A short written notice to your manager or HR still protects you.']
+      : [...stops, ...asks];
+
+    const limits = [
+      'Work only outside your job hours, on your own equipment and accounts.',
+      'No competitors, and none of your employer\'s customers, suppliers, data or contacts.',
+      d.hours === 0 ? 'You entered 0 hours. Set a weekly number before you accept work, or you cannot promise a date.'
+        : d.hours > 10 ? `You plan ${d.hours} hours a week. Our book puts testing beside a job at 5 to 10 hours, so cut back before sleep or your job suffers.`
+          : `Keep to your ${d.hours} hours a week, and protect sleep and job performance.`,
+      'Set the most money you can lose and the point at which you will stop. Do not borrow for an untested idea.',
+    ];
+
+    const next = verdict === 'stop'
+      ? (d.perm === 'refused' ? 'Respect the answer. Build skill and samples that use nothing of your employer\'s, if your letter and service rules allow that, or look for a job whose terms allow side work.'
+        : 'Fix every point above, then run the check again. Do not take money before that.')
+      : verdict === 'ask' ? 'Send the request below, wait for a written reply, then run the check again.'
+        : 'Save your letter and any reply, start with one small paid job and run the check again if the client or terms change.';
+
+    const hours = d.hours > 0 ? String(d.hours) : '[number]';
+    let letter = '';
+    if (d.perm !== 'refused' && !(verdict === 'go' && written)) {
+      const rule = d.emp === 'central' ? 'under Rule 15 of the CCS (Conduct) Rules, 1964' : 'under the conduct rules that apply to my post';
+      letter = [
+        gov ? 'Subject: Request for previous sanction for outside work' : 'Subject: Request for written permission for outside work',
+        '',
+        gov ? 'To: [competent authority]' : 'Dear [manager or HR name],',
+        '',
+        `I request ${gov ? `previous sanction ${rule}` : 'your written permission'} to do [type of work] for [type of client], outside my working hours, for up to ${hours} hours a week, from [start date].${gov ? ' Please include sanction to accept fees for it.' : ''}`,
+        '',
+        'I confirm that:',
+        '- I will not work for a competitor, customer or supplier of my employer.',
+        '- I will not use my employer\'s time, equipment, software, accounts, data or contacts.',
+        '- I will not share confidential information.',
+        '- The work will not affect my duties, and I will stop if you see a conflict.',
+        '',
+        'Please also confirm in writing that work I create for these clients, outside working hours and without employer resources, does not belong to my employer.',
+        '',
+        'Thank you,',
+        '[name], [employee ID]',
+      ].join('\n');
+    }
+
+    return { verdict, title, reasons, limits, next, letter };
+  }
+  // swc-logic-end
+
+  const root = document.querySelector<HTMLElement>('#side-work-check');
+  const form = root?.querySelector<HTMLFormElement>('.swc-form');
+  const out = root?.querySelector<HTMLDivElement>('.swc-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.swc-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-side-work-check';
+    const names = ['emp', 'clause', 'perm', 'rival', 'time', 'kit', 'data', 'ip', 'hours'];
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      names.forEach((n) => { if (typeof data[n] === 'string') field(n).value = data[n]; });
+    } catch {}
+
+    const fail = (name: string, message: string) => {
+      out.hidden = true;
+      err.textContent = message;
+      err.hidden = false;
+      field(name).setAttribute('aria-invalid', 'true');
+      field(name).focus();
+    };
+
+    const el = (tag: string, text: string, cls?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const copyButton = (label: string, text: () => string, target?: HTMLTextAreaElement) => {
+      const wrap = el('p', '');
+      const button = el('button', label) as HTMLButtonElement;
+      button.type = 'button';
+      const note = el('span', '', 'swc-note');
+      note.setAttribute('role', 'status');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(text());
+          note.textContent = 'Copied.';
+        } catch {
+          let box = target || wrap.querySelector('textarea');
+          if (!box) {
+            box = document.createElement('textarea');
+            box.rows = 10;
+            box.setAttribute('aria-label', 'Your result, ready to copy');
+            wrap.append(box);
+          }
+          if (!target) box.value = text();
+          box.select();
+          note.textContent = 'Press Ctrl+C or use your phone menu to copy the selected text.';
+        }
+      });
+      wrap.append(button, note);
+      return wrap;
+    };
+
+    const list = (items: string[]) => {
+      const ul = document.createElement('ul');
+      items.forEach((item) => ul.append(el('li', item)));
+      return ul;
+    };
+
+    const show = (answers: Answers) => {
+      const r = judge(answers);
+      out.replaceChildren();
+      const card = el('div', '', `swc-card swc-${r.verdict}`);
+      card.append(el('h3', r.title), list(r.reasons), el('p', `Do next: ${r.next}`, 'swc-next'));
+      out.append(card, el('h3', 'Limits to keep'), list(r.limits));
+      const summary = [`Side work check: ${r.title}`, ...r.reasons.map((x) => `- ${x}`), `Do next: ${r.next}`, 'Limits:', ...r.limits.map((x) => `- ${x}`), 'Not legal advice.'].join('\n');
+      out.append(copyButton('Copy result', () => summary));
+      if (r.letter) {
+        out.append(el('h3', r.verdict === 'go' ? 'Optional written notice to copy' : 'Permission request to copy'));
+        if (r.verdict === 'stop') out.append(el('p', 'Send it only when every promise in it is true.'));
+        const box = document.createElement('textarea');
+        box.value = r.letter;
+        box.rows = 16;
+        box.setAttribute('aria-label', 'Permission request, edit the parts in square brackets');
+        out.append(box, copyButton('Copy request', () => box.value, box));
+      }
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+      const missing = names.find((n) => n !== 'hours' && field(n).value === '');
+      if (missing) return fail(missing, 'Please answer every question. This one is still empty.');
+      const raw = field('hours').value.trim();
+      const hours = Number(raw);
+      if (!/^\d{1,3}$/.test(raw) || hours > 100) return fail('hours', 'Enter your weekly freelance hours as a whole number from 0 to 100.');
+      const answers = Object.fromEntries(names.map((n) => [n, field(n).value])) as unknown as Record<string, string>;
+      try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch {}
+      show({ ...(answers as unknown as Answers), hours });
+    });
+    form.addEventListener('input', () => { out.hidden = true; });
+    form.querySelector('[data-swc="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      out.hidden = true;
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+      field('emp').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #side-work-check { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #side-work-check h2 { margin-top: 1.2rem; }
+  #side-work-check label { display: block; margin: .9rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.88); }
+  #side-work-check input, #side-work-check select, #side-work-check textarea { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #side-work-check textarea { font-size: 14.5px; line-height: 1.6; }
+  #side-work-check [aria-invalid="true"] { border-color: #fca5a5; }
+  #side-work-check .swc-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #side-work-check button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #side-work-check .swc-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #side-work-check :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #side-work-check .swc-error { color: #fca5a5; }
+  #side-work-check .swc-result { margin-top: 1.2rem; }
+  #side-work-check .swc-card { padding: .2rem .9rem; border-radius: 10px; border-left: 4px solid; }
+  #side-work-check .swc-stop { border-color: #fca5a5; background: rgba(252,165,165,.1); }
+  #side-work-check .swc-ask { border-color: #e5b84a; background: rgba(229,184,74,.1); }
+  #side-work-check .swc-go { border-color: #2dd4bf; background: rgba(45,212,191,.1); }
+  #side-work-check .swc-next { font-weight: 700; }
+  #side-work-check .swc-note { margin-left: .7rem; font-size: 14px; }
+  #side-work-check [hidden] { display: none !important; }
+  @media (max-width: 560px) { #side-work-check { padding-left: .8rem; padding-right: .8rem; } }
+</style>

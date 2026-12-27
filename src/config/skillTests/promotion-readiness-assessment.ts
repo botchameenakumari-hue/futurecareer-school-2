@@ -220,7 +220,7 @@ export const bundle: SkillTestBundle = {
       },
       {
         href: '/career-resources/how-to-ask-for-a-salary-raise-with-scripts/',
-        title: 'How to Ask for a Salary Raise, with Scripts',
+        title: 'How to Ask for a Salary Hike or Raise: Scripts and Proof',
         description: 'Words you can adapt for the conversation with your manager.',
       },
       {
