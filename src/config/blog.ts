@@ -9055,4 +9055,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'offer-letter-revoked-after-resignation',
+    title: "Offer letter revoked after resignation: what to do today",
+    description:
+      "Offer letter revoked after resignation? Ask your old employer to keep you, then get the reason in writing. Free tool: your steps and three messages.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'manager-not-accepting-resignation-what-to-do',
+    title: "Manager not accepting your resignation? What to do and what to send",
+    description:
+      "Manager not accepting your resignation? Put it in writing to HR, check your notice clause and keep working. Free tool: your next step and email to copy.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'course-fee-refund-not-given-what-to-do',
+    title: "Online course not refunding money? What to do, with your request written",
+    description:
+      "Online course not refunding money? Ask in writing, then go to your bank or lender and the National Consumer Helpline on 1915. Get your request written here.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'paid-money-for-fake-job-what-to-do',
+    title: "Paid money for a fake job offer? How to get it back, in order",
+    description:
+      "Paid money for a fake job offer and want it back? Call your bank and 1930 first, then file at cybercrime.gov.in. Free tool: action order and complaint text.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
 ];
