@@ -8740,4 +8740,49 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 7,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-get-your-first-freelance-client-india',
+    title: "How to get your first freelance client in India: contact 30 and track each one",
+    description:
+      "How to get your first freelance client in India: one offer, one client type, 30 to 50 contacts and one follow-up. The tracker shows who to message today.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'freelance-invoice-format-india',
+    title: "Freelance invoice format India: fill it in, see what is due",
+    description:
+      "Freelance invoice format India: add your work, deposit and payment details, get the balance due, then copy or print. No GST unless you are registered.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'how-to-check-job-offer-letter-real-or-fake',
+    title: "How to check if a job offer letter is real or fake in India",
+    description:
+      "How to check if a job offer letter is real or fake: ask the company through a contact you find yourself. Never pay, never share an OTP. Check yours free.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'can-i-leave-job-with-employment-bond-india',
+    title: "Can I leave a job with an employment bond in India? Work out the cost first",
+    description:
+      "Can I leave a job with an employment bond in India? You can resign, but it may cost you. Free tool: your pro-rata figure and a written request to copy.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'cold-email-for-internship-with-proof',
+    title: "Cold Email for Internship: Send Proof, Not a Template",
+    description:
+      "Cold email for internship in India: one true observation, one small sample, one clear ask. Build your email, one follow-up and a send log, free.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
 ];
