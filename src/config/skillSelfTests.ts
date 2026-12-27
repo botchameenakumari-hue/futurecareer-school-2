@@ -251,7 +251,7 @@ const CONFUSED_10: SkillTest = {
     },
     {
       q: 'Is a diploma, polytechnic or ITI a good option after 10th?',
-      a: 'It can be, if the course fits your interests and the work it leads to. Diploma, polytechnic and ITI courses are recognised routes with their own entry rules, duration and next steps, and these differ by trade, branch and state. Read the official page for each course and talk to someone who has studied it before you compare it with Science, Commerce or Arts.',
+      a: 'It can be, and it often lets you earn earlier than a long degree. It is not freedom by itself: check what people actually earn, and plan to build a sellable skill and, later, your own service on top of the trade.',
     },
     {
       q: 'What if my marks are lower than I expected?',
