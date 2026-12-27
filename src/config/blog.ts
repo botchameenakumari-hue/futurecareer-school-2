@@ -8956,4 +8956,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 6,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'job-application-tracker-free',
+    title: "Job Application Tracker: Free, Shows What to Do Today",
+    description:
+      "Free job application tracker for India: add company, role, route and dates, see what to do today and export CSV. No sign-up. Saved in your browser only.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'break-even-calculator-for-small-service-business',
+    title: "Break even calculator for small service business: jobs a month",
+    description:
+      "Break even calculator for small service business: enter costs, price, your pay and hours. See jobs needed a month, if they fit and your maximum loss.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'not-getting-freelance-orders-on-fiverr-or-upwork',
+    title: "Why am I not getting orders on Fiverr or Upwork? Find the failing step",
+    description:
+      "Not getting orders on Fiverr or Upwork? Enter views, proposals, replies and orders, check your offer on four points and get one test to run this week.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'career-guidance',
+    slug: 'weekly-career-review-template',
+    title: "Weekly Career Review Template: 10 Minutes, One Change",
+    description:
+      "Weekly career review template: log hours, proof, people contacted and money saved, get one thing to fix, and keep your past weeks in your browser.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
 ];

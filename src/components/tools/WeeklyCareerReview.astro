@@ -1,0 +1,363 @@
+---
+
+---
+
+<section id="weekly-career-review" class="wcr" aria-labelledby="wcr-title">
+  <h2 id="wcr-title">Your weekly career review</h2>
+  <p>Fill in this week. You get one thing to fix first and a view of your last four saved weeks. Entries stay in this browser only, so do not type private details on a shared phone or computer.</p>
+
+  <noscript>
+    <p><strong>The review needs JavaScript. Copy this into a notebook instead:</strong></p>
+    <ol>
+      <li>Hours I worked on my plan, and hours I had planned.</li>
+      <li>What I finished, and the proof someone else can see.</li>
+      <li>People I contacted, replies, offers or applications, and yeses.</li>
+      <li>Money in, money out, savings I can reach and essential monthly costs.</li>
+      <li>What I learned.</li>
+      <li>One change for next week.</li>
+    </ol>
+  </noscript>
+
+  <div class="wcr-app" hidden>
+    <fieldset>
+      <legend>1. The week</legend>
+      <div class="wcr-two">
+        <label for="wcr-date">Week ending<input id="wcr-date" data-f="date" type="date" /></label>
+        <label for="wcr-aim">This stretch I am
+          <select id="wcr-aim" data-f="aim">
+            <option value="learn">Building a skill and proof</option>
+            <option value="sell">Testing an offer with customers</option>
+            <option value="job">Looking for a job or a move</option>
+          </select></label>
+        <label for="wcr-plan">Hours I planned (optional)<input id="wcr-plan" data-f="plan" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wcr-hours">Hours I actually worked<input id="wcr-hours" data-f="hours" inputmode="decimal" autocomplete="off" /></label>
+        <label for="wcr-missed">Did I miss planned work two days in a row?
+          <select id="wcr-missed" data-f="missed"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Work and proof</legend>
+      <label for="wcr-done">What I finished<textarea id="wcr-done" data-f="done" rows="2" maxlength="500"></textarea></label>
+      <label for="wcr-proof">Proof someone else can see (blank if none)<textarea id="wcr-proof" data-f="proof" rows="2" maxlength="300" placeholder="A sample, a post, a file, a client result"></textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend>3. People</legend>
+      <div class="wcr-two">
+        <label for="wcr-contacts">People I contacted or talked to<input id="wcr-contacts" data-f="contacts" inputmode="numeric" autocomplete="off" /></label>
+        <label for="wcr-replies">Replies or conversations<input id="wcr-replies" data-f="replies" inputmode="numeric" autocomplete="off" /></label>
+        <label for="wcr-offers"><span data-wcr="offers-label">Offers made</span><input id="wcr-offers" data-f="offers" inputmode="numeric" autocomplete="off" /></label>
+        <label for="wcr-yes"><span data-wcr="yes-label">Payments, deposits or signed yeses</span><input id="wcr-yes" data-f="yes" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>4. Money (optional, in rupees or your own currency)</legend>
+      <div class="wcr-two">
+        <label for="wcr-in">Money in this week<input id="wcr-in" data-f="moneyIn" inputmode="numeric" autocomplete="off" /></label>
+        <label for="wcr-out">Money out this week<input id="wcr-out" data-f="moneyOut" inputmode="numeric" autocomplete="off" /></label>
+        <label for="wcr-saved">Savings I can reach, minus money already promised<input id="wcr-saved" data-f="saved" inputmode="numeric" autocomplete="off" /></label>
+        <label for="wcr-costs">Essential costs in a month<input id="wcr-costs" data-f="costs" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>5. Next week</legend>
+      <label for="wcr-learned">What I learned<textarea id="wcr-learned" data-f="learned" rows="2" maxlength="400"></textarea></label>
+      <label for="wcr-change">One change for next week<textarea id="wcr-change" data-f="change" rows="2" maxlength="300"></textarea></label>
+    </fieldset>
+
+    <div class="wcr-result">
+      <h3 data-wcr="title" role="status"></h3>
+      <p class="wcr-next" data-wcr="next"></p>
+      <ul data-wcr="notes"></ul>
+    </div>
+
+    <div class="wcr-actions">
+      <button type="button" data-wcr="save" class="wcr-primary">Save this week</button>
+      <button type="button" data-wcr="copy">Copy result</button>
+      <button type="button" data-wcr="print">Print or save as PDF</button>
+      <button type="button" data-wcr="new">Start a new week</button>
+      <button type="button" data-wcr="example">Try an example</button>
+    </div>
+    <p data-wcr="status" role="status"></p>
+    <textarea data-wcr="fallback" rows="10" aria-label="Your review, ready to copy" readonly hidden></textarea>
+
+    <div data-wcr="pastbox" hidden>
+      <h3>Saved weeks</h3>
+      <ul data-wcr="past" class="wcr-past"></ul>
+      <button type="button" data-wcr="clear">Delete all saved weeks</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { copyText, printSheet, plainText, isoDate, parseIso, fmtDate, type Sheet } from '../../scripts/counsellingToolKit';
+
+  // wcr-logic-start
+  type Week = Record<string, string>;
+  const NUMBERS: [string, string][] = [
+    ['plan', 'hours planned'], ['hours', 'hours worked'], ['contacts', 'people contacted'], ['replies', 'replies'],
+    ['offers', 'offers or applications'], ['yes', 'yeses'], ['moneyIn', 'money in'], ['moneyOut', 'money out'],
+    ['saved', 'savings'], ['costs', 'monthly costs'],
+  ];
+  const clean = (v: unknown) => String(v ?? '').replace(/[,₹\s]/g, '');
+  const num = (v: unknown) => (/^(\d+(\.\d+)?|\.\d+)$/.test(clean(v)) ? Number(clean(v)) : null);
+  const n0 = (v: unknown) => num(v) ?? 0;
+  const text = (v: unknown) => String(v ?? '').trim();
+  const round = (n: number) => String(Math.round(n * 10) / 10);
+  const months = (w: Week) => (num(w.saved) !== null && n0(w.costs) > 0 ? n0(w.saved) / n0(w.costs) : null);
+  const lastFour = (cur: Week, history: Week[]) =>
+    [...history.filter((w) => w.date < cur.date), cur].sort((a, b) => a.date.localeCompare(b.date)).slice(-4);
+
+  function review(cur: Week, history: Week[]) {
+    const notes: string[] = [];
+    const out = (code: string, title: string, next: string) => ({ code, title, next, notes, weeks: lastFour(cur, history) });
+    const bad = NUMBERS.filter(([k]) => text(cur[k]) && num(cur[k]) === null).map(([, label]) => label);
+    if (!cur.date) return out('missing', 'Choose the week', 'Pick the date your week ends.');
+    if (bad.length) return out('missing', 'Check your numbers', `Use digits only for: ${bad.join(', ')}.`);
+    const any = ['hours', 'contacts', 'done', 'proof', 'learned'].some((k) => text(cur[k]));
+    if (!any) return out('empty', 'Nothing to review yet', 'Enter your hours and the people you contacted. A 0 is a real answer.');
+
+    const before = history.filter((w) => w.date < cur.date).sort((a, b) => a.date.localeCompare(b.date));
+    const prev = before[before.length - 1];
+    const all = [...before, cur];
+    const total = (k: string) => all.reduce((s, w) => s + (w.aim === cur.aim ? n0(w[k]) : 0), 0);
+    const hours = n0(cur.hours), plan = n0(cur.plan), contacts = n0(cur.contacts), replies = n0(cur.replies);
+    const offers = n0(cur.offers), yes = n0(cur.yes), aim = cur.aim;
+
+    notes.push(`${round(hours)} hours${plan ? ` of ${round(plan)} planned` : ''}, ${round(contacts)} contacted, ${round(replies)} replies, ${round(offers)} ${aim === 'job' ? 'applications' : 'offers'}, ${round(yes)} ${aim === 'job' ? 'interviews or job offers' : 'paid or signed yeses'}.`);
+    notes.push(text(cur.proof) ? `Proof this week: ${text(cur.proof)}` : 'No proof recorded this week.');
+    if (text(cur.moneyIn) || text(cur.moneyOut)) {
+      const net = n0(cur.moneyIn) - n0(cur.moneyOut);
+      notes.push(`Money this week: ${net < 0 ? 'short by ' : 'ahead by '}${Math.abs(Math.round(net)).toLocaleString('en-IN')}. One week of pay or bills can swing this, so read it over four.`);
+    }
+    const m = months(cur);
+    if (m !== null) {
+      notes.push(m < 6
+        ? `Your savings cover ${round(m)} months of essential costs. Our book calls six months to a year "breathing room", and its rule for leaving a job needs at least six months of household costs.`
+        : `Your savings cover ${round(m)} months of essential costs. That is breathing room. Savings alone are not a reason to leave a job.`);
+    } else if (text(cur.saved) || text(cur.costs)) notes.push('Enter both savings and monthly costs to see the months covered.');
+
+    if (hours === 0 && contacts === 0 && !text(cur.proof)) {
+      return out('restart', 'Restart with the smallest step', 'Do one small thing tomorrow, such as one message or 25 minutes on the first step. Do not try to make up the lost days.');
+    }
+    if (cur.missed === 'yes') {
+      return out('streak', 'Fix the two-day gap first', 'Return at your next slot. Tie it to something you already do every day, such as breakfast, and make the first task small enough that a bad day cannot stop it.');
+    }
+    if (plan > 0 && hours < plan / 2) {
+      return out('hours', 'Your hours fell to less than half the plan', 'Write down where your hours go for one week, cut one thing that gives you little, and fix next week\'s slots before it starts. If the plan was never realistic, lower the planned hours, not the goal.');
+    }
+    if (!text(cur.proof) && prev && !text(prev.proof)) {
+      return out('proof', 'Two saved weeks with no proof', 'Finish one small piece that another person can look at, and show it to someone who knows the work.');
+    }
+    if (aim === 'learn') {
+      if (contacts === 0 && prev && n0(prev.contacts) === 0) {
+        return out('talk', 'Two saved weeks without talking to anyone', 'Message one person who does this work or buys it, and ask one specific question.');
+      }
+    } else {
+      if (contacts === 0) {
+        return out('contact', 'You contacted nobody', 'Write the message first, then send it to a few people you already know. The fear usually gets smaller after the first ten.');
+      }
+      if (replies === 0 && total('replies') === 0) {
+        return total('contacts') < 30
+          ? out('early', 'Too early to judge the silence', `You have contacted ${round(total('contacts'))} people in your saved weeks. Fewer than 30 tells you very little. Keep going and follow up.`)
+          : out('line', 'Change your first line', `${round(total('contacts'))} contacts and no replies. Make the first line speak about their problem, then compare next week.`);
+      }
+      if (aim === 'sell') {
+        if (total('offers') > 0 && total('yes') === 0) {
+          return out('pay', 'Offers made, nothing paid yet', 'Kind words are not demand. Follow up each offer and ask for a small payment, a deposit or a fixed date. Give your time to the people who agree.');
+        }
+        if (total('offers') === 0) {
+          return total('replies') < 10
+            ? out('listen', 'Hold more conversations before you pitch', `You have ${round(total('replies'))} replies or conversations saved. Aim for at least ten real conversations about the problem before you offer.`)
+            : out('offer', 'Make the offer', 'You have had ten or more replies or conversations. Offer one clear result at a fixed price and ask for payment or a booked date.');
+        }
+      } else if (total('offers') === 0) {
+        return out('apply', 'Nothing has been applied for yet', 'Pick one job title, make one work sample for it, and send your first applications with that sample.');
+      } else if (total('offers') >= 30 && total('yes') === 0) {
+        return out('calls', 'Applications, but no interviews', `${round(total('offers'))} applications saved and no interview. Keep one job title, rewrite your resume headline and first lines for it, link one work sample, and compare the next batch.`);
+      }
+    }
+    return out('keep', 'Keep what worked, change one thing', 'Name the one action that moved you most and repeat it. Then change one thing only, so you can see what it does.');
+  }
+
+  function trend(weeks: Week[]) {
+    if (weeks.length < 2) return ['Save a few weeks to see a trend. Do not judge yourself on a single week.'];
+    const first = weeks[0], last = weeks[weeks.length - 1];
+    const move = (label: string, a: number, b: number) => `${label}: ${round(a)} to ${round(b)}`;
+    const lines = [
+      move('Hours', n0(first.hours), n0(last.hours)),
+      move('People contacted', n0(first.contacts), n0(last.contacts)),
+      `Weeks with proof: ${weeks.filter((w) => text(w.proof)).length} of ${weeks.length}`,
+    ];
+    const a = months(first), b = months(last);
+    if (a !== null && b !== null) lines.push(move('Months of costs saved', a, b));
+    return lines;
+  }
+  // wcr-logic-end
+
+  const root = document.querySelector<HTMLElement>('#weekly-career-review');
+  const app = root?.querySelector<HTMLDivElement>('.wcr-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-weekly-career-review-v1';
+    const URL_ = 'https://futurecareerschool.com/blog/career-guidance/weekly-career-review-template/';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const status = $<HTMLElement>('[data-wcr="status"]');
+    const fallback = $<HTMLTextAreaElement>('[data-wcr="fallback"]');
+    let history: Week[] = [];
+    let sheet: Sheet | null = null;
+    let stored = true;
+
+    const read = (): Week => Object.fromEntries(fields.map((f) => [f.dataset.f as string, f.value]));
+    const fill = (data: Week) => fields.forEach((f) => {
+      const value = data[f.dataset.f as string];
+      f.value = value ?? '';
+      if (f instanceof HTMLSelectElement && !value) f.selectedIndex = 0;
+    });
+    const persist = () => {
+      try { localStorage.setItem(KEY, JSON.stringify({ draft: read(), history })); stored = true; } catch { stored = false; }
+    };
+    const el = (tag: string, value: string) => { const node = document.createElement(tag); node.textContent = value; return node; };
+    const day = (w: Week) => { const d = parseIso(w.date); return d ? fmtDate(d) : w.date; };
+    const blank = (): Week => {
+      const last = history[history.length - 1] || {};
+      return { date: isoDate(new Date()), aim: last.aim || 'learn', plan: last.plan || '', costs: last.costs || '' };
+    };
+
+    const labels = () => {
+      const job = read().aim === 'job';
+      $<HTMLElement>('[data-wcr="offers-label"]').textContent = job ? 'Applications sent' : 'Offers made';
+      $<HTMLElement>('[data-wcr="yes-label"]').textContent = job ? 'Interviews or job offers' : 'Payments, deposits or signed yeses';
+    };
+
+    const update = () => {
+      labels();
+      const cur = read();
+      const r = review(cur, history);
+      const ready = r.code !== 'missing' && r.code !== 'empty';
+      const title = $<HTMLElement>('[data-wcr="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.wcr-result').dataset.code = r.code;
+      $<HTMLElement>('[data-wcr="next"]').textContent = 'Do next: ' + r.next;
+      const lines = ready ? [...r.notes, `Last ${r.weeks.length} saved ${r.weeks.length === 1 ? 'week' : 'weeks'}, including this one. ${trend(r.weeks).join('. ')}`] : [];
+      if (ready && !text(cur.change)) lines.push('Write your one change for next week in box 5 before you save.');
+      $<HTMLElement>('[data-wcr="notes"]').replaceChildren(...lines.map((l) => el('li', l)));
+      sheet = ready ? {
+        title: `Weekly career review, week ending ${day(cur)}`,
+        sections: [
+          { h: r.title, p: [`Do next: ${r.next}`], ul: r.notes },
+          { h: 'What I finished', p: [text(cur.done) || 'Not written'] },
+          { h: 'What I learned', p: [text(cur.learned) || 'Not written'] },
+          { h: 'My one change for next week', p: [text(cur.change) || 'Not written'] },
+          { h: 'Last four saved weeks', ul: trend(r.weeks), ol: r.weeks.map((w) => `${day(w)}: ${n0(w.hours)} h, ${n0(w.contacts)} contacted, ${text(w.proof) ? 'proof made' : 'no proof'}. Change: ${text(w.change) || 'not written'}`) },
+        ],
+      } : null;
+      status.textContent = '';
+      fallback.hidden = true;
+    };
+
+    const list = () => {
+      $<HTMLElement>('[data-wcr="pastbox"]').hidden = !history.length;
+      $<HTMLElement>('[data-wcr="past"]').replaceChildren(...[...history].reverse().map((w) => {
+        const li = document.createElement('li');
+        li.append(el('span', `${day(w)}: ${n0(w.hours)} h, ${n0(w.contacts)} contacted, ${text(w.proof) ? 'proof made' : 'no proof'}`));
+        const button = (name: string, label: string, run: () => void) => {
+          const b = el('button', name) as HTMLButtonElement;
+          b.type = 'button';
+          b.setAttribute('aria-label', label);
+          b.addEventListener('click', run);
+          li.append(b);
+        };
+        button('Open', `Open week ending ${day(w)}`, () => { fill(w); persist(); update(); $<HTMLInputElement>('#wcr-date').focus(); });
+        button('Delete', `Delete week ending ${day(w)}`, () => {
+          if (!window.confirm(`Delete the week ending ${day(w)}?`)) return;
+          history = history.filter((x) => x.date !== w.date);
+          persist(); list(); update();
+          $<HTMLInputElement>('#wcr-date').focus();
+        });
+        return li;
+      }));
+    };
+
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      history = Array.isArray(data.history) ? data.history.filter((w: Week) => w && w.date) : [];
+      // An older week that is already saved unchanged gives way to a fresh form.
+      const done = history.find((w) => w.date === data.draft?.date);
+      const stale = done && done.date < isoDate(new Date()) && Object.keys(done).every((k) => done[k] === data.draft[k]);
+      fill(data.draft?.date && !stale ? data.draft : blank());
+    } catch { history = []; fill(blank()); }
+
+    fields.forEach((f) => ['input', 'change'].forEach((type) => f.addEventListener(type, () => { persist(); update(); })));
+
+    const on = (name: string, run: () => void) => $<HTMLButtonElement>(`[data-wcr="${name}"]`).addEventListener('click', run);
+    on('save', () => {
+      if (!sheet) { status.textContent = 'Fill in this week first. The box above says what is missing.'; return; }
+      const cur = read();
+      const replaced = history.some((w) => w.date === cur.date);
+      history = [...history.filter((w) => w.date !== cur.date), cur].sort((a, b) => a.date.localeCompare(b.date)).slice(-104);
+      persist(); list(); update();
+      status.textContent = stored
+        ? `${replaced ? 'Updated' : 'Saved'} the week ending ${day(cur)}. Come back next week and tap "Start a new week".`
+        : 'This browser is blocking storage, so the week will be lost when you leave. Use Copy result to keep it.';
+    });
+    on('copy', async () => {
+      if (!sheet) { status.textContent = 'Fill in this week first, then copy it.'; return; }
+      const out = plainText(sheet, URL_);
+      if (await copyText(out)) { status.textContent = 'Copied.'; return; }
+      fallback.value = out; fallback.hidden = false; fallback.select();
+      status.textContent = 'Select the text below and copy it.';
+    });
+    on('print', () => {
+      if (!sheet) { status.textContent = 'Fill in this week first, then print it.'; return; }
+      printSheet(sheet, URL_);
+    });
+    const unsaved = () => {
+      const cur = read();
+      const same = history.find((w) => w.date === cur.date);
+      return ['hours', 'contacts', 'done', 'proof', 'learned', 'change'].some((k) => text(cur[k]) && text(cur[k]) !== text(same?.[k]));
+    };
+    on('new', () => {
+      if (unsaved() && !window.confirm('This week has unsaved entries. Clear them?')) return;
+      fill(blank()); persist(); update(); $<HTMLInputElement>('#wcr-date').focus();
+    });
+    on('example', () => {
+      if (unsaved() && !window.confirm('Replace your unsaved entries with an invented example?')) return;
+      fill({ date: isoDate(new Date()), aim: 'sell', plan: '6', hours: '5', missed: 'no', done: 'Built a sample reminder sheet for a bike service centre', proof: 'One sample sheet with made-up customer names', contacts: '12', replies: '4', offers: '1', yes: '0', moneyIn: '0', moneyOut: '500', saved: '90000', costs: '30000', learned: 'Owners care about missed service visits', change: 'Ask two owners for a small deposit' });
+      persist(); update();
+      status.textContent = 'This is an invented example.';
+    });
+    on('clear', () => {
+      if (!window.confirm('Delete every saved week from this browser?')) return;
+      history = []; fill(blank());
+      try { localStorage.removeItem(KEY); } catch {}
+      list(); update(); $<HTMLInputElement>('#wcr-date').focus();
+    });
+
+    list();
+    update();
+  }
+</script>
+
+<style is:global>
+  #weekly-career-review { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: anywhere; }
+  #weekly-career-review h2 { margin-top: 1.2rem; }
+  #weekly-career-review fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #weekly-career-review legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #weekly-career-review label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #weekly-career-review input, #weekly-career-review select, #weekly-career-review textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #weekly-career-review .wcr-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; align-items: end; }
+  #weekly-career-review button { min-height: 44px; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #weekly-career-review .wcr-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #weekly-career-review :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #weekly-career-review .wcr-result { padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.1); }
+  #weekly-career-review .wcr-result[data-code="keep"] { border-left-color: #2dd4bf; background: rgba(45,212,191,.12); }
+  #weekly-career-review .wcr-next { font-weight: 700; }
+  #weekly-career-review .wcr-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  #weekly-career-review .wcr-past { list-style: none; padding: 0; }
+  #weekly-career-review .wcr-past li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  #weekly-career-review .wcr-past span { flex: 1 1 200px; }
+  #weekly-career-review [hidden] { display: none !important; }
+  @media (max-width: 560px) { #weekly-career-review { padding-left: .7rem; padding-right: .7rem; } #weekly-career-review .wcr-two { grid-template-columns: minmax(0, 1fr); } }
+</style>

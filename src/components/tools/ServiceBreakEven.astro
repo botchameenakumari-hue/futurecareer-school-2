@@ -1,0 +1,257 @@
+---
+---
+
+<section id="service-break-even" class="sbe" aria-labelledby="sbe-title">
+  <h2 id="sbe-title">Your break-even and jobs a month</h2>
+  <p>Fill in your own numbers. You get the jobs you need each month, whether your hours allow it and your maximum-loss line. Your entries stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The calculator needs JavaScript. Do it on paper:</strong></p>
+    <ol>
+      <li>Price per job minus direct cost per job is your contribution. If it is zero or less, change the price or the cost first.</li>
+      <li>Break-even jobs: fixed monthly costs divided by contribution, rounded up.</li>
+      <li>Jobs for your pay: fixed costs plus the pay you want, divided by contribution, rounded up.</li>
+      <li>Hours needed: those jobs times delivery and selling hours per job. Compare with your weekly hours times 52, divided by 12.</li>
+      <li>Write the most you can lose and still pay your bills. Stop this version there.</li>
+    </ol>
+  </noscript>
+
+  <div class="sbe-app" hidden>
+    <fieldset>
+      <legend>1. Money</legend>
+      <label for="sbe-fixed">Fixed business costs a month (₹): rent, software, phone. Type 0 if none<input id="sbe-fixed" data-f="fixed" inputmode="numeric" autocomplete="off" /></label>
+      <label for="sbe-price">Price of one job (₹), without GST<input id="sbe-price" data-f="price" inputmode="numeric" autocomplete="off" /></label>
+      <label for="sbe-direct">Direct cost of one job (₹): material, travel, helper, platform fee<input id="sbe-direct" data-f="direct" inputmode="numeric" autocomplete="off" /></label>
+      <label for="sbe-pay">Pay you want for yourself a month (₹)<input id="sbe-pay" data-f="pay" inputmode="numeric" autocomplete="off" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Time</legend>
+      <label for="sbe-hours">Hours to deliver one job, revisions included<input id="sbe-hours" data-f="hours" inputmode="decimal" autocomplete="off" /></label>
+      <label for="sbe-sell">Hours to win one job: messages, calls, quotes that fail<input id="sbe-sell" data-f="sell" inputmode="decimal" autocomplete="off" /></label>
+      <label for="sbe-week">Hours a week you can give without harm<input id="sbe-week" data-f="week" inputmode="decimal" autocomplete="off" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Limit (recommended)</legend>
+      <label for="sbe-loss">Most you could lose and still pay your bills and sleep (₹)<input id="sbe-loss" data-f="loss" inputmode="numeric" autocomplete="off" /></label>
+      <label for="sbe-win">Jobs a month you can honestly expect now<input id="sbe-win" data-f="win" inputmode="decimal" autocomplete="off" /></label>
+    </fieldset>
+
+    <div class="sbe-result">
+      <h3 data-sbe="title" role="status"></h3>
+      <p class="sbe-next" data-sbe="next"></p>
+      <dl data-sbe="stats"></dl>
+      <ul data-sbe="notes"></ul>
+    </div>
+
+    <div class="sbe-actions">
+      <button type="button" data-sbe="copy" class="sbe-primary">Copy result</button>
+      <button type="button" data-sbe="example">Try the book's invented example</button>
+      <button type="button" data-sbe="clear">Clear everything</button>
+    </div>
+    <p data-sbe="copied" role="status"></p>
+    <textarea data-sbe="fallback" rows="10" aria-label="Result ready to copy" hidden></textarea>
+  </div>
+</section>
+
+<script>
+  // sbe-logic-start
+  type Setup = Record<string, string>;
+
+  // null = left blank, NaN = not a usable number
+  function num(raw: string | undefined): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    if (!s) return null;
+    return /^(\d+(\.\d*)?|\.\d+)$/.test(s) && Number(s) <= 1e9 ? Number(s) : NaN;
+  }
+  const rs = (n: number) => (n < 0 ? '−₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
+  const one = (n: number) => (Math.round(n * 10) / 10).toLocaleString('en-IN');
+  const count = (n: number, word: string) => `${one(n)} ${word}${one(n) === '1' ? '' : 's'}`;
+  const up = (n: number) => Math.ceil(n - 1e-9);
+
+  function breakEven(s: Setup) {
+    const none = { stats: [] as [string, string][], notes: [] as string[] };
+    const names: Record<string, string> = { fixed: 'fixed costs', price: 'price of one job', direct: 'direct cost', pay: 'pay you want', hours: 'delivery hours', sell: 'hours to win a job', week: 'hours a week', loss: 'maximum loss', win: 'expected jobs' };
+    const v: Record<string, number | null> = {};
+    Object.keys(names).forEach((k) => { v[k] = num(s[k]); });
+    const bad = Object.keys(names).filter((k) => Number.isNaN(v[k]));
+    if (bad.length) return { code: 'input', title: 'Check your numbers', next: `Use digits only, up to 100 crore, in: ${bad.map((k) => names[k]).join(', ')}.`, ...none };
+    const missing = ['fixed', 'price', 'direct', 'pay', 'hours', 'week'].filter((k) => v[k] === null);
+    if (missing.length) return { code: 'input', title: 'Add your numbers', next: `Still needed: ${missing.map((k) => names[k]).join(', ')}. Type 0 where there is no cost.`, ...none };
+
+    const F = v.fixed as number, P = v.price as number, D = v.direct as number, W = v.pay as number;
+    const H = v.hours as number, S = v.sell ?? 0, week = v.week as number;
+    if (week > 168) return { code: 'input', title: 'Check your numbers', next: 'A week has only 168 hours.', ...none };
+    if (H <= 0 || week <= 0) return { code: 'input', title: 'Check your numbers', next: 'Delivery hours per job and hours a week must both be more than 0.', ...none };
+
+    const C = P - D;
+    if (C <= 0) {
+      return { code: 'loss', title: C < 0 ? `You lose ${rs(-C)} on every job` : 'You keep nothing from each job', next: `No number of jobs can break even. Charge more than ${rs(D)} a job, cut the direct cost or change the offer before you sell another.`, stats: [['Left from each job', rs(C)]] as [string, string][], notes: [] as string[] };
+    }
+    const need = F + W;
+    if (need === 0) return { code: 'input', title: 'Nothing to cover yet', next: 'Add your fixed costs or the pay you want. With both at 0, the answer is no jobs, which tells you nothing.', ...none };
+
+    const jobs = up(need / C);
+    const even = up(F / C);
+    const each = H + S;
+    const monthHours = (week * 52) / 12;
+    const maxJobs = Math.floor(monthHours / each + 1e-9);
+    const hours = jobs * each;
+    const weekly = (hours * 12) / 52;
+    const fits = jobs <= maxJobs;
+    const price = !fits && maxJobs >= 1 ? up(D + need / maxJobs) : null;
+
+    let code: string, title: string, next: string;
+    if (!fits) {
+      code = 'nofit';
+      title = `No: ${count(jobs, 'job')} a month will not fit your hours`;
+      next = price !== null
+        ? `You have room for ${count(maxJobs, 'job')}. To get the same pay, charge at least ${rs(price)} a job, cut the hours per job or lower your costs. Test the new price on real buyers.`
+        : `One job takes ${count(each, 'hour')} and you have about ${one(monthHours)} a month. Sell a smaller job first, such as a paid first step.`;
+    } else if (hours > monthHours * 0.8) {
+      code = 'tight';
+      title = `${count(jobs, 'job')} a month fits, with little room`;
+      next = 'One slow client or extra revision can break this month. Raise the price for new buyers or cut hours per job, then get a deposit on the first one.';
+    } else {
+      code = 'fits';
+      title = `${count(jobs, 'job')} a month covers costs and your pay`;
+      next = 'The hours fit, but the buyers are still unproven. Offer this job at this price to 30 to 50 possible buyers and ask for a deposit.';
+    }
+
+    const stats: [string, string][] = [
+      ['Left from each job (contribution)', rs(C)],
+      ['Jobs to break even (business costs only)', String(even)],
+      ['Jobs for costs and your pay', String(jobs)],
+      ['Hours those jobs need', `${one(hours)} a month (about ${one(weekly)} a week)`],
+      ['Most jobs your hours allow', String(maxJobs)],
+      ['Before tax, per hour of work', rs((jobs * C - F) / hours)],
+    ];
+    if (price !== null) stats.push(['Price needed within your hours', rs(price)]);
+
+    const notes: string[] = [];
+    if (v.sell === null) notes.push('You left out the hours to win a job, so the hours above are too hopeful. Add them.');
+    const loss = v.loss;
+    const win = v.win;
+    if (loss === null) {
+      notes.push('Maximum loss: not set. Write the money you could lose and still pay your bills and sleep, before you spend.');
+    } else {
+      notes.push(`Maximum loss: I stop this version when I have lost ${rs(loss)} in total.`);
+      if (loss === 0) notes.push('With a limit of ₹0, spend nothing before a buyer pays a deposit.');
+      else if (F > 0) notes.push(loss < F
+        ? `With no jobs, your fixed costs pass this limit in the first month. Cut them before you start.`
+        : `With no jobs at all, this limit pays your fixed costs for ${count(Math.floor((loss / F) * 10 + 1e-9) / 10, 'month')}.`);
+      else notes.push('You have no fixed costs. Count any money spent on work nobody paid for.');
+    }
+    if (win !== null) {
+      const cash = win * C - F;
+      if (cash < 0) notes.push(`At ${count(win, 'job')} a month you lose ${rs(-cash)} a month${loss ? `, and reach your limit in about ${count(Math.floor((loss / -cash) * 10 + 1e-9) / 10, 'month')}` : ''}.`);
+      else notes.push(`At ${count(win, 'job')} a month, ${rs(cash)} is left for your pay${cash < W ? `, ${rs(W - cash)} short of what you want` : ''}.`);
+      if (win > maxJobs) notes.push('Your expected jobs are more than your hours allow.');
+    }
+
+    return { code, title, next, stats, notes };
+  }
+  // sbe-logic-end
+
+  const root = document.querySelector<HTMLElement>('#service-break-even');
+  const app = root?.querySelector<HTMLDivElement>('.sbe-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-service-break-even';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const copied = $<HTMLElement>('[data-sbe="copied"]');
+    const fallback = $<HTMLTextAreaElement>('[data-sbe="fallback"]');
+    let summary = '';
+
+    const setup = (): Setup => Object.fromEntries(fields.map((f) => [f.dataset.f as string, f.value]));
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(setup())); } catch {} };
+    const fill = (data: Setup) => fields.forEach((f) => { f.value = data[f.dataset.f as string] ?? ''; });
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+
+    const update = () => {
+      const data = setup();
+      const r = breakEven(data);
+      const title = $<HTMLElement>('[data-sbe="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.sbe-result').dataset.code = r.code;
+      $<HTMLElement>('[data-sbe="next"]').textContent = 'Do next: ' + r.next;
+      $<HTMLElement>('[data-sbe="stats"]').replaceChildren(...r.stats.map(([k, val]) => {
+        const box = el('div');
+        box.append(el('dt', k), el('dd', val));
+        return box;
+      }));
+      $<HTMLElement>('[data-sbe="notes"]').replaceChildren(...r.notes.map((t) => el('li', t)));
+      summary = [
+        `Service business break-even: ${r.title}`,
+        `Do next: ${r.next}`,
+        `My numbers: fixed ${data.fixed || '-'}, price ${data.price || '-'}, direct cost ${data.direct || '-'}, pay ${data.pay || '-'}, delivery hours ${data.hours || '-'}, selling hours ${data.sell || '-'}, hours a week ${data.week || '-'}`,
+        ...r.stats.map(([k, val]) => `${k}: ${val}`),
+        ...r.notes.map((t) => '- ' + t),
+      ].join('\n');
+      copied.textContent = '';
+      fallback.hidden = true;
+    };
+
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch { fill({}); }
+
+    fields.forEach((f) => f.addEventListener('input', () => { save(); update(); }));
+    $<HTMLButtonElement>('[data-sbe="copy"]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        fallback.hidden = true;
+        copied.textContent = 'Copied.';
+      } catch {
+        fallback.value = summary;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+    $<HTMLButtonElement>('[data-sbe="example"]').addEventListener('click', () => {
+      if (fields.some((f) => f.value) && !window.confirm('Replace your entries with the invented example?')) return;
+      // Price, costs, pay and delivery hours are the book's invented example; the rest is made up here.
+      fill({ fixed: '5000', price: '25000', direct: '5000', pay: '100000', hours: '12', sell: '8', week: '35', loss: '15000', win: '' });
+      save(); update();
+      copied.textContent = 'Invented example loaded. The selling hours, weekly hours and loss limit are made up too.';
+    });
+    $<HTMLButtonElement>('[data-sbe="clear"]').addEventListener('click', () => {
+      if (!window.confirm('Delete your entries from this browser?')) return;
+      fill({});
+      try { localStorage.removeItem(KEY); } catch {}
+      update();
+      copied.textContent = 'Cleared.';
+      fields[0].focus();
+    });
+
+    update();
+  }
+</script>
+
+<style is:global>
+  #service-break-even { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #service-break-even h2 { margin-top: 1.2rem; }
+  #service-break-even fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #service-break-even legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #service-break-even label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #service-break-even input, #service-break-even textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #service-break-even button { min-height: 44px; margin: .3rem 0; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #service-break-even .sbe-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #service-break-even :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #service-break-even .sbe-result { margin-bottom: 1rem; padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.1); }
+  #service-break-even .sbe-result[data-code="fits"] { border-left-color: #2dd4bf; background: rgba(45,212,191,.12); }
+  #service-break-even .sbe-result[data-code="nofit"], #service-break-even .sbe-result[data-code="loss"] { border-left-color: #f87171; background: rgba(248,113,113,.1); }
+  #service-break-even .sbe-next { font-weight: 700; }
+  #service-break-even dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0; }
+  #service-break-even dt { font-size: 13px; color: rgba(255,255,255,.68); }
+  #service-break-even dd { margin: 0; font-weight: 700; }
+  #service-break-even .sbe-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #service-break-even [hidden] { display: none !important; }
+  @media (max-width: 560px) { #service-break-even { padding-left: .7rem; padding-right: .7rem; } #service-break-even fieldset { padding: .7rem; } #service-break-even dl { grid-template-columns: 1fr; } }
+</style>

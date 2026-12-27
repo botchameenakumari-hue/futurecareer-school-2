@@ -1,0 +1,369 @@
+---
+const modes = [
+  {
+    id: 'gig',
+    legend: 'Fiverr gig numbers',
+    help: 'Read these from your gig statistics for one gig and one period.',
+    fields: [
+      { id: 'shown', label: 'Times shown (impressions)' },
+      { id: 'opened', label: 'Times opened (clicks)' },
+      { id: 'talks', label: 'People who messaged or ordered' },
+      { id: 'orders', label: 'Orders' },
+    ],
+  },
+  {
+    id: 'proposal',
+    legend: 'Upwork or other proposal numbers',
+    help: 'Count proposals for one kind of job in one period.',
+    fields: [
+      { id: 'shown', label: 'Proposals sent' },
+      { id: 'opened', label: 'Proposals viewed' },
+      { id: 'talks', label: 'Clients who replied' },
+      { id: 'orders', label: 'Orders or hires' },
+    ],
+  },
+];
+const checks = [
+  { id: 'buyer', q: 'One client type: does your gig or profile name one kind of client?' },
+  { id: 'problem', q: 'One problem: does the first line name a problem that client would pay to fix?' },
+  { id: 'proof', q: 'Proof: can they see a sample or result like the job they need?' },
+  { id: 'price', q: 'Price clarity: can they see what they get, for what price, by when, and what is not included?' },
+];
+---
+
+<section id="profile-check" class="fpc" aria-labelledby="fpc-title">
+  <h3 id="fpc-title">Freelance order check: which step is failing?</h3>
+  <p>Enter your own counts and answer four questions about your offer. You get the failing step and one test for this week. Your answers stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The check needs JavaScript. Do it on paper instead:</strong></p>
+    <ol>
+      <li>Write four numbers: shown (or proposals sent), opened (or viewed), clients who wrote back, orders.</li>
+      <li>Find the first big drop. With fewer than 30 proposals, send more before you judge.</li>
+      <li>Check that your offer names one kind of client and one problem, shows proof and makes the price clear.</li>
+      <li>Change one thing that matches the drop, and count again.</li>
+    </ol>
+  </noscript>
+
+  <form class="fpc-form" novalidate hidden>
+    <fieldset>
+      <legend>Where do you sell?</legend>
+      {modes.map((m, i) => (
+        <label class="fpc-radio" for={`fpc-mode-${m.id}`}><input type="radio" id={`fpc-mode-${m.id}`} name="mode" value={m.id} checked={i === 0} /> {m.id === 'gig' ? 'Fiverr gig' : 'Upwork or other proposals'}</label>
+      ))}
+    </fieldset>
+
+    {modes.map((m, i) => (
+      <fieldset data-mode={m.id} hidden={i !== 0}>
+        <legend>{m.legend}</legend>
+        <p class="fpc-help" id={`fpc-help-${m.id}`}>{m.help} Leave a box empty if it is zero.</p>
+        <div class="fpc-grid">
+          {m.fields.map((f) => (
+            <label for={`fpc-${m.id}-${f.id}`}>{f.label}
+              <input id={`fpc-${m.id}-${f.id}`} name={`${m.id}-${f.id}`} inputmode="numeric" autocomplete="off" aria-describedby={`fpc-help-${m.id}`} />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+
+    <fieldset>
+      <legend>Your profile and offer</legend>
+      {checks.map((c) => (
+        <label for={`fpc-${c.id}`}>{c.q}
+          <select id={`fpc-${c.id}`} name={c.id}>
+            <option value="">Choose one</option>
+            <option value="2">Yes</option>
+            <option value="1">Partly</option>
+            <option value="0">No</option>
+          </select>
+        </label>
+      ))}
+    </fieldset>
+
+    <div class="fpc-actions">
+      <button type="submit" class="fpc-primary">Find the failing step</button>
+      <button type="button" data-fpc="example">Try made-up numbers</button>
+      <button type="button" data-fpc="clear">Clear</button>
+    </div>
+    <p class="fpc-error" role="alert" hidden></p>
+  </form>
+
+  <div class="fpc-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // fpc-logic-start
+  const STAGES = ['shown', 'opened', 'talks', 'orders'];
+  const CHECKS = ['buyer', 'problem', 'proof', 'price'];
+  const CHECK_NAME = { buyer: 'one client type', problem: 'one problem', proof: 'proof', price: 'price clarity' };
+  const WORD = {
+    gig: { shown: 'times shown', opened: 'times opened', talks: 'people who messaged or ordered', orders: 'orders' },
+    proposal: { shown: 'proposals sent', opened: 'proposals viewed', talks: 'clients who replied', orders: 'orders' },
+  };
+
+  // Working rules only. A step is weak when fewer than 1 in `oneIn` move on.
+  // It is judged only once `min` have reached it. `need` lists the offer checks
+  // that matter most at that step, in order.
+  const STEPS = {
+    gig: [
+      { from: 'shown', to: 'opened', oneIn: 50, min: 500, name: 'People see the gig but do not open it', need: ['buyer', 'problem'] },
+      { from: 'opened', to: 'talks', oneIn: 20, min: 100, name: 'People open the gig but do not write or order', need: ['proof', 'price', 'problem'] },
+      { from: 'talks', to: 'orders', oneIn: 4, min: 8, name: 'People write but do not order', need: ['price', 'proof'] },
+    ],
+    proposal: [
+      { from: 'shown', to: 'opened', oneIn: 3, min: 30, name: 'Proposals are not being viewed', need: ['buyer', 'problem'] },
+      { from: 'opened', to: 'talks', oneIn: 5, min: 15, name: 'Proposals are viewed but get no reply', need: ['problem', 'proof', 'buyer'] },
+      { from: 'talks', to: 'orders', oneIn: 4, min: 8, name: 'Clients reply but do not hire', need: ['price', 'proof'] },
+    ],
+  };
+
+  const FIX = {
+    gig: {
+      buyer: 'name one kind of client in the gig title, such as "for dental clinics"',
+      problem: 'rewrite the gig title and first line around one problem that client pays to fix',
+      proof: 'add one labelled sample made for that client as the first gallery image',
+      price: 'rewrite the first package so it says what they get, the price, the delivery time and what is not included',
+    },
+    proposal: {
+      buyer: 'apply only to one kind of client and one kind of job',
+      problem: 'start each proposal with the client\'s problem from their post, in your own words, not with your name or skills',
+      proof: 'attach one sample that looks like the job, and say in one line what it shows',
+      price: 'state what they get, the price, the date and what is not included, in three short lines',
+    },
+  };
+
+  const DEFAULT = {
+    gig: {
+      opened: 'change only the first image, so it shows the finished result your client wants in words they can read on a phone',
+      talks: 'add three answers to the questions a client would ask before paying, and keep everything else the same',
+      orders: 'answer each new message with one question about their problem, then one fixed offer with price and date',
+    },
+    proposal: {
+      opened: 'apply only to fresh posts where you have a matching sample, and put the problem in your first line',
+      talks: 'end each proposal with one small question the client can answer in a line',
+      orders: 'after each reply, send one fixed offer with price, date and scope, and ask if they would like to start',
+    },
+  };
+
+  function parseCount(raw) {
+    const s = String(raw ?? '').replace(/[,\s]/g, '');
+    if (s === '') return 0;
+    return /^\d+$/.test(s) && Number(s) <= 10000000 ? Number(s) : NaN;
+  }
+
+  // Returns { error, field } or { data }.
+  function readInput(raw) {
+    const mode = raw.mode === 'proposal' ? 'proposal' : 'gig';
+    const counts = {};
+    for (let i = 0; i < STAGES.length; i++) {
+      const stage = STAGES[i];
+      const field = mode + '-' + stage;
+      const n = parseCount(raw[field]);
+      if (Number.isNaN(n)) return { error: `Type a whole number for ${WORD[mode][stage]}, such as 12.`, field };
+      const prev = STAGES[i - 1];
+      if (i > 0 && n > counts[prev]) {
+        return { error: `${WORD[mode][stage][0].toUpperCase() + WORD[mode][stage].slice(1)} (${n}) cannot be more than ${WORD[mode][prev]} (${counts[prev]}). Count each person at every step they reached.`, field };
+      }
+      counts[stage] = n;
+    }
+    const offer = {};
+    for (const c of CHECKS) {
+      if (!['0', '1', '2'].includes(raw[c])) return { error: `Answer the "${CHECK_NAME[c]}" question with yes, partly or no.`, field: c };
+      offer[c] = Number(raw[c]);
+    }
+    return { data: { mode, counts, offer } };
+  }
+
+  // First weakest check among those that matter at this step, or null if all are "yes".
+  function weakest(offer, need) {
+    let pick = null;
+    for (const c of need) if (offer[c] < 2 && (pick === null || offer[c] < offer[pick])) pick = c;
+    return pick;
+  }
+
+  function diagnose({ mode, counts, offer }) {
+    const score = CHECKS.reduce((sum, c) => sum + offer[c], 0);
+    const gaps = CHECKS.filter((c) => offer[c] < 2).map((c) => CHECK_NAME[c]);
+    const lines = [
+      STAGES.map((s) => `${WORD[mode][s]}: ${counts[s]}`).join(', ') + '.',
+      `Offer check: ${score} of 8.${gaps.length ? ' Not yet a clear yes: ' + gaps.join(', ') + '.' : ' All four are a yes.'}`,
+    ];
+    const result = (kind, title, why, test, stage) => ({ kind, title, why, test, stage: stage || null, score, lines });
+    const firstGap = weakest(offer, CHECKS);
+    const offerFix = firstGap ? `Before you send anyone to it, ${FIX[mode][firstGap]}. ` : '';
+
+    if (counts.shown === 0) {
+      const test = mode === 'gig'
+        ? `${offerFix}${offerFix ? 'Then check' : 'Check'} the gig is live, and send the same offer this week to 10 businesses of that one kind outside the platform. Note who replies.`
+        : `${offerFix}${offerFix ? 'Then send' : 'Send'} your first 10 proposals this week, all for one kind of job, and count views and replies.`;
+      return result('empty', 'No one has seen your offer yet', 'With nothing shown or sent, there is no drop to measure.', test);
+    }
+
+    // Stop at the first step below its working line.
+    const step = STEPS[mode].find((s) => counts[s.from] > 0 && counts[s.to] * s.oneIn < counts[s.from]);
+    const first = STEPS[mode][0];
+
+    // With no order and too few reached, more reach comes before any later hint.
+    if (counts.orders === 0 && counts.shown < first.min && !(step && counts[step.from] >= step.min)) {
+      const gap = weakest(offer, first.need);
+      const test = mode === 'gig'
+        ? `${gap ? `This week, ${FIX.gig[gap]}. ` : 'This week, use the words your client would type to search in your title and tags, only where they are true. '}Also send the offer to 10 businesses of that kind outside the platform, because the gig alone is not showing it to enough people.`
+        : `${gap ? `This week, ${FIX.proposal[gap]}. ` : 'This week, keep the same kind of job and the same opening. '}Send proposals until you reach 30 in all (${first.min - counts.shown} more), then count again.`;
+      const why = `${WORD[mode].shown}: ${counts.shown}. Wait for at least ${first.min} before you call any step broken.`.replace(/^./, (ch) => ch.toUpperCase());
+      return result('early', mode === 'gig' ? 'Too few people see the gig to judge it' : 'Too few proposals to judge', why, test, first.to);
+    }
+
+    if (!step) {
+      if (counts.orders > 0) {
+        return result('ok', 'No step is below the working lines', `Orders: ${counts.orders}, out of ${WORD[mode].shown}: ${counts.shown}. You now need more of the right clients, not a new profile.`, 'This week, ask one happy client for a review and one introduction, and message 10 businesses of the same kind outside the platform. If three new clients in a row accept your price without hesitation, raise it for new clients.');
+      }
+      return result('early', 'Too early to judge', 'No step shows a clear drop, and there is no order yet.', `This week, keep the offer the same and ${mode === 'gig' ? 'send it to 10 businesses of that one kind outside the platform' : 'send 10 more proposals for the same kind of job'}. Count again.`);
+    }
+
+    const entered = counts[step.from];
+    const moved = counts[step.to];
+    const counted = `${WORD[mode][step.to]}: ${moved}, out of ${WORD[mode][step.from]}: ${entered}.`.replace(/^./, (ch) => ch.toUpperCase());
+    const gap = weakest(offer, step.need);
+
+    if (entered < step.min) {
+      const test = `This week, ${gap ? FIX[mode][gap] : DEFAULT[mode][step.to]}. Write down what each person asked before they went quiet.`;
+      return result('early', `Watch this step: ${step.name.toLowerCase()}`, `${counted} This is a small count, so treat it as a hint until ${step.min} reach this step.`, test, step.to);
+    }
+
+    const change = gap ? FIX[mode][gap] : DEFAULT[mode][step.to];
+    const size = step === first
+      ? (mode === 'proposal' ? 'Send the next 30 proposals with this one change, then count again.' : `Leave everything else alone until it has been shown ${step.min} more times, then count again.`)
+      : `Change nothing else until ${step.min} more reach this step, then count again.`;
+    return result('failing', step.name, counted, `This week, ${change}. ${size}`, step.to);
+  }
+
+  function summaryText(r) {
+    return [`Freelance order check: ${r.title}`, r.why, ...r.lines, `One test: ${r.test}`].join('\n');
+  }
+  // fpc-logic-end
+
+  const root = document.querySelector('#profile-check');
+  const form = root?.querySelector('.fpc-form');
+  const out = root?.querySelector('.fpc-result');
+  const err = root?.querySelector('.fpc-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-freelance-order-check';
+    const inputs = Array.from(form.querySelectorAll('input:not([type="radio"]), select'));
+    const modeSets = Array.from(form.querySelectorAll('[data-mode]'));
+    const modeValue = () => form.querySelector('input[name="mode"]:checked')?.value || 'gig';
+    const values = () => ({ mode: modeValue(), ...Object.fromEntries(inputs.map((i) => [i.name, i.value])) });
+    const showMode = () => modeSets.forEach((s) => (s.hidden = s.dataset.mode !== modeValue()));
+    const fill = (data) => {
+      const radio = form.querySelector(`input[name="mode"][value="${data.mode === 'proposal' ? 'proposal' : 'gig'}"]`);
+      radio.checked = true;
+      inputs.forEach((i) => (i.value = typeof data[i.name] === 'string' ? data[i.name] : ''));
+      showMode();
+    };
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch {}
+    showMode();
+
+    const reset = () => {
+      err.hidden = true;
+      inputs.forEach((i) => i.removeAttribute('aria-invalid'));
+    };
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const show = (r) => {
+      out.replaceChildren();
+      out.append(el('h4', r.title), el('p', r.why));
+      const list = el('ul', '');
+      r.lines.forEach((line) => list.append(el('li', line)));
+      out.append(list, el('p', `One test: ${r.test}`, 'fpc-next'));
+      out.append(el('p', 'The pass lines in this check are working rules to choose what to test first. They are not Fiverr or Upwork rules or averages.', 'fpc-help'));
+      const copy = el('button', 'Copy result');
+      copy.type = 'button';
+      const note = el('span', '', 'fpc-note');
+      note.setAttribute('role', 'status');
+      const text = summaryText(r);
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          note.textContent = 'Copied.';
+        } catch {
+          let box = out.querySelector('textarea');
+          if (!box) {
+            box = document.createElement('textarea');
+            box.rows = 8;
+            box.setAttribute('aria-label', 'Your result, ready to copy');
+            out.append(box);
+          }
+          box.value = text;
+          box.select();
+          note.textContent = 'Select the text below and copy it.';
+        }
+      });
+      out.append(copy, note);
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      reset();
+      const read = readInput(values());
+      if (read.error) {
+        out.hidden = true;
+        err.textContent = read.error;
+        err.hidden = false;
+        const bad = form.elements.namedItem(read.field);
+        bad.setAttribute('aria-invalid', 'true');
+        bad.focus();
+        return;
+      }
+      try { localStorage.setItem(KEY, JSON.stringify(values())); } catch {}
+      show(diagnose(read.data));
+    });
+    form.addEventListener('input', () => { out.hidden = true; });
+    form.addEventListener('change', () => { out.hidden = true; showMode(); });
+    form.querySelector('[data-fpc="example"]')?.addEventListener('click', () => {
+      fill({ mode: 'proposal', 'proposal-shown': '40', 'proposal-opened': '18', 'proposal-talks': '1', buyer: '1', problem: '0', proof: '1', price: '2' });
+      form.requestSubmit();
+    });
+    form.querySelector('[data-fpc="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      showMode();
+      try { localStorage.removeItem(KEY); } catch {}
+      out.hidden = true;
+      reset();
+      form.querySelector('input[name="mode"]').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #profile-check { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #profile-check h3 { margin-top: 1.2rem; }
+  #profile-check fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #profile-check legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #profile-check label { display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: .6rem; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.86); }
+  #profile-check .fpc-radio { flex-direction: row; align-items: center; justify-content: flex-start; gap: .6rem; min-height: 44px; margin: 0; }
+  #profile-check input[type="radio"] { width: 20px; height: 20px; flex: none; accent-color: #2dd4bf; }
+  #profile-check input:not([type="radio"]), #profile-check select, #profile-check textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #profile-check [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  #profile-check .fpc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  #profile-check .fpc-help { margin: .4rem 0 .7rem; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.7); }
+  #profile-check .fpc-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #profile-check button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #profile-check .fpc-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #profile-check :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #profile-check .fpc-error { color: #fca5a5; }
+  #profile-check .fpc-result { margin-top: 1.2rem; padding: .2rem .9rem .9rem; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.09); border-radius: 10px; }
+  #profile-check .fpc-next { font-weight: 700; }
+  #profile-check .fpc-note { margin-left: .7rem; font-size: 14px; }
+  #profile-check [hidden] { display: none !important; }
+  @media (max-width: 420px) { #profile-check .fpc-grid { grid-template-columns: 1fr; } #profile-check { padding-left: .8rem; padding-right: .8rem; } }
+</style>

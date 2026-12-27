@@ -1,0 +1,467 @@
+---
+const routes = [
+  { id: 'portal', label: 'Job portal or careers page' },
+  { id: 'referral', label: 'Referral' },
+  { id: 'direct', label: 'Direct message or email' },
+  { id: 'other', label: 'Campus, consultant or other' },
+];
+const statuses = [
+  { id: 'toapply', label: 'To apply' },
+  { id: 'applied', label: 'Applied, no reply yet' },
+  { id: 'replied', label: 'A person replied' },
+  { id: 'call', label: 'Screening call' },
+  { id: 'interview', label: 'Interview' },
+  { id: 'offer', label: 'Offer' },
+  { id: 'rejected', label: 'Rejected' },
+  { id: 'closed', label: 'Closed: no reply or I withdrew' },
+];
+---
+
+<section id="application-tracker" class="jat" aria-labelledby="jat-title">
+  <h3 id="jat-title">Your job application tracker</h3>
+  <p>Add each job once. Your list for today appears underneath. Entries are saved in this browser only, and nothing you type is sent to us.</p>
+
+  <noscript>
+    <p><strong>The tracker needs JavaScript. Use a sheet instead:</strong></p>
+    <ol>
+      <li>Make six columns: company, role, route, date applied, status, next action date.</li>
+      <li>Each morning, sort by next action date and do every row dated today or earlier.</li>
+      <li>After one follow-up with no reply, mark the row closed.</li>
+    </ol>
+  </noscript>
+
+  <form class="jat-form" novalidate hidden>
+    <p class="jat-mode" aria-live="polite">Add an application</p>
+    <div class="jat-grid">
+      <label for="jat-company">Company
+        <input id="jat-company" name="company" maxlength="80" autocomplete="off" />
+      </label>
+      <label for="jat-role">Role
+        <input id="jat-role" name="role" maxlength="80" autocomplete="off" />
+      </label>
+      <label for="jat-route">Route
+        <select id="jat-route" name="route">
+          {routes.map((r) => <option value={r.id}>{r.label}</option>)}
+        </select>
+      </label>
+      <label for="jat-status">Status
+        <select id="jat-status" name="status">
+          {statuses.map((s) => <option value={s.id} selected={s.id === 'applied'}>{s.label}</option>)}
+        </select>
+      </label>
+      <label for="jat-date">Date applied (or found)
+        <input id="jat-date" name="date" type="date" />
+      </label>
+      <label for="jat-next">Next action date
+        <input id="jat-next" name="next" type="date" />
+      </label>
+    </div>
+    <label class="jat-check" for="jat-followed"><input id="jat-followed" name="followed" type="checkbox" /> I have already followed up</label>
+    <div class="jat-actions">
+      <button type="submit" class="jat-primary">Add application</button>
+      <button type="button" data-jat="cancel" hidden>Cancel edit</button>
+    </div>
+    <p class="jat-error" role="alert" hidden></p>
+  </form>
+
+  <div class="jat-app" hidden>
+    <p class="jat-status" role="status"></p>
+    <div class="jat-result">
+      <h4 class="jat-today-title" tabindex="-1">Do today</h4>
+      <p class="jat-summary"></p>
+      <ul class="jat-today"></ul>
+      <ul class="jat-routes"></ul>
+      <div class="jat-actions">
+        <button type="button" data-jat="copy">Copy result</button>
+      </div>
+      <textarea class="jat-copybox" rows="8" aria-label="Your result, ready to copy" hidden></textarea>
+    </div>
+
+    <h4>All applications</h4>
+    <ul class="jat-list"></ul>
+    <div class="jat-actions">
+      <button type="button" data-jat="csv">Export CSV</button>
+      <button type="button" data-jat="clear">Clear all</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // jat-logic-start
+  const ROUTE = { portal: 'Job portal or careers page', referral: 'Referral', direct: 'Direct message or email', other: 'Campus, consultant or other' };
+  const STATUS = { toapply: 'To apply', applied: 'Applied, no reply yet', replied: 'A person replied', call: 'Screening call', interview: 'Interview', offer: 'Offer', rejected: 'Rejected', closed: 'Closed: no reply or I withdrew' };
+  // Furthest stage reached: 0 not sent, 1 sent, 2 reply, 3 call, 4 interview, 5 offer.
+  const RANK = { toapply: 0, applied: 1, replied: 2, call: 3, interview: 4, offer: 5 };
+  const DONE = ['rejected', 'closed'];
+
+  const isDate = (s) => {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const d = new Date(s + 'T00:00:00Z');
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  };
+
+  // A rejected or closed job keeps the furthest stage it reached.
+  function reachedFor(status, before) {
+    if (status === 'toapply') return 0;
+    if (status in RANK) return RANK[status];
+    return Math.max(before || 0, 1);
+  }
+
+  function clean(list) {
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter((a) => a && typeof a.company === 'string' && a.company.trim() && typeof a.role === 'string')
+      .map((a, i) => {
+        const status = Object.hasOwn(STATUS, a.status) ? a.status : 'applied';
+        return {
+          id: typeof a.id === 'string' && a.id ? a.id : 'old-' + i,
+          company: a.company.slice(0, 80),
+          role: a.role.slice(0, 80),
+          route: Object.hasOwn(ROUTE, a.route) ? a.route : 'other',
+          status,
+          date: isDate(a.date) ? a.date : '',
+          next: isDate(a.next) ? a.next : '',
+          followed: a.followed === true,
+          reached: Number.isInteger(a.reached) && a.reached >= 0 && a.reached <= 5 ? a.reached : reachedFor(status, 0),
+        };
+      });
+  }
+
+  function stepFor(a) {
+    if (a.status === 'toapply') return 'Check the notice against your experience, then send it with one work sample.';
+    if (a.status === 'applied') {
+      return a.followed
+        ? 'You have followed up once. If there is still no reply, set the status to Closed.'
+        : 'Send one short follow-up to a named person with one useful line, such as a work sample. No named person? Close it, or ask someone there for a referral.';
+    }
+    if (a.status === 'replied') return 'Answer today: joining date or notice period, location, pay expectation and two times you are free.';
+    if (a.status === 'call') return 'Say aloud in one minute why you fit, with one piece of work. Ask what happens next.';
+    if (a.status === 'interview') return 'Practise one piece of work aloud: problem, what you made, one choice, what went wrong, result. After the interview, send your thanks.';
+    if (a.status === 'offer') return 'Get it in writing. Compare learning, closeness to revenue, scope of decisions, people, path up, then pay.';
+    return '';
+  }
+
+  function plan(list, today) {
+    const open = list.filter((a) => !DONE.includes(a.status));
+    const byDate = (a, b) => a.next.localeCompare(b.next) || b.reached - a.reached;
+    const due = open.filter((a) => a.next && a.next <= today).sort(byDate);
+    const undated = open.filter((a) => !a.next).sort((a, b) => b.reached - a.reached);
+    const later = open.filter((a) => a.next > today).sort(byDate);
+    const routes = Object.keys(ROUTE)
+      .map((id) => {
+        const rows = list.filter((a) => a.route === id);
+        const at = (n) => rows.filter((a) => a.reached >= n).length;
+        return { id, sent: at(1), replies: at(2), calls: at(3), interviews: at(4), offers: at(5) };
+      })
+      .filter((r) => r.sent > 0);
+    return { total: list.length, open: open.length, due, undated, later, routes };
+  }
+
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  function headline(p) {
+    if (!p.total) return 'Nothing saved yet. Add your first job above. If you have none, pick one job title and find one opening that fits.';
+    if (!p.open) return 'Every saved job is closed. Add one new opening that fits, or ask one person for a referral.';
+    const next = p.later.length ? ` Next dated action: ${p.later[0].next}.` : '';
+    if (!p.due.length && !p.undated.length) return `Nothing is due today across ${plural(p.open, 'open job', 'open jobs')}.${next} Use the time on one work sample or one new application that fits.`;
+    const parts = [];
+    if (p.due.length) parts.push(`${plural(p.due.length, 'action is', 'actions are')} due`);
+    if (p.undated.length) parts.push(`${plural(p.undated.length, 'open job has', 'open jobs have')} no next date`);
+    return `${parts.join(' and ')}. Start at the top.`;
+  }
+
+  const routeLine = (r) =>
+    `${ROUTE[r.id]}: ${r.sent} sent, ${plural(r.replies, 'reply', 'replies')}, ${plural(r.calls, 'call', 'calls')}, ${plural(r.interviews, 'interview', 'interviews')}, ${plural(r.offers, 'offer', 'offers')}.`;
+
+  function dueLabel(a, today) {
+    if (!a.next) return 'No date set';
+    return a.next < today ? `Overdue since ${a.next}` : 'Due today';
+  }
+
+  function summaryText(p, today) {
+    const lines = [`My job search on ${today}`, headline(p)];
+    [...p.due, ...p.undated].forEach((a) => lines.push(`- ${a.company}, ${a.role} (${dueLabel(a, today)}): ${stepFor(a)}`));
+    if (p.routes.length) lines.push('By route:', ...p.routes.map(routeLine));
+    return lines.join('\n');
+  }
+
+  // Quote every cell, and stop spreadsheet apps reading typed text as a formula.
+  function csvCell(v) {
+    let s = String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function toCsv(list) {
+    const head = ['Company', 'Role', 'Route', 'Date', 'Status', 'Next action date', 'Followed up'];
+    const rows = list.map((a) => [a.company, a.role, ROUTE[a.route], a.date, STATUS[a.status], a.next, a.followed ? 'Yes' : 'No']);
+    return [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n');
+  }
+  // jat-logic-end
+
+  const root = document.querySelector('#application-tracker');
+  const form = root?.querySelector<HTMLFormElement>('.jat-form');
+  const app = root?.querySelector<HTMLElement>('.jat-app');
+
+  if (root && form && app) {
+    const KEY = 'fcs-job-application-tracker';
+    const $ = (sel) => root.querySelector(sel);
+    const field = (name) => form.elements.namedItem(name);
+    const status = $('.jat-status');
+    const err = $('.jat-error');
+    const submit = form.querySelector('[type="submit"]');
+    const cancel = $('[data-jat="cancel"]');
+    const box = $('.jat-copybox');
+    let list = [];
+    let editing = null;
+
+    const today = () => {
+      const d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    };
+
+    const load = () => {
+      let raw = null;
+      try { raw = localStorage.getItem(KEY); } catch { status.textContent = 'This browser is blocking storage. Export a CSV before you leave.'; return; }
+      try {
+        list = clean(JSON.parse(raw || '[]'));
+      } catch {
+        try { localStorage.setItem(KEY + '-backup', raw); } catch {}
+        list = [];
+        status.textContent = 'The saved list could not be read. Start again, or restore from your last CSV.';
+      }
+    };
+
+    const save = (message) => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(list));
+        status.textContent = message;
+      } catch {
+        status.textContent = message + ' Not saved: this browser is blocking storage. Export a CSV before you leave.';
+      }
+    };
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const button = (text, a, onClick) => {
+      const b = el('button', text);
+      b.type = 'button';
+      b.setAttribute('aria-label', `${text}: ${a.company}, ${a.role}`);
+      b.addEventListener('click', () => onClick(b));
+      return b;
+    };
+
+    const resetForm = () => {
+      editing = null;
+      form.reset();
+      field('date').value = today();
+      submit.textContent = 'Add application';
+      $('.jat-mode').textContent = 'Add an application';
+      cancel.hidden = true;
+      err.hidden = true;
+      ['company', 'role'].forEach((n) => field(n).removeAttribute('aria-invalid'));
+    };
+
+    const edit = (a) => {
+      resetForm();
+      editing = a.id;
+      ['company', 'role', 'route', 'status', 'date', 'next'].forEach((n) => (field(n).value = a[n]));
+      field('followed').checked = a.followed;
+      submit.textContent = 'Save changes';
+      $('.jat-mode').textContent = `Editing ${a.company}, ${a.role}`;
+      cancel.hidden = false;
+      field('status').focus();
+    };
+
+    const focusToday = () => $('.jat-today-title').focus();
+
+    const render = () => {
+      const day = today();
+      const p = plan(list, day);
+      $('.jat-summary').textContent = headline(p);
+
+      const todayList = $('.jat-today');
+      todayList.replaceChildren(
+        ...[...p.due, ...p.undated].map((a) => {
+          const li = el('li');
+          li.append(el('strong', `${a.company}: ${a.role}`), el('span', `${dueLabel(a, day)}. ${STATUS[a.status]}.`, 'jat-meta'), el('span', stepFor(a)));
+          const actions = el('div', '', 'jat-actions');
+          if (a.status === 'applied' && !a.followed) {
+            actions.append(button('I followed up', a, () => {
+              a.followed = true;
+              a.next = '';
+              save(`Follow-up noted for ${a.company}. Now pick a date to check again, then press Save changes.`);
+              render();
+              edit(a);
+              field('next').focus();
+            }));
+          }
+          actions.append(button('Update', a, () => edit(a)));
+          li.append(actions);
+          return li;
+        })
+      );
+
+      const routeList = $('.jat-routes');
+      routeList.replaceChildren(...p.routes.map((r) => el('li', routeLine(r))));
+
+      $('.jat-list').replaceChildren(
+        ...list.map((a) => {
+          const li = el('li');
+          li.append(
+            el('strong', `${a.company}: ${a.role}`),
+            el('span', `${ROUTE[a.route]}. ${STATUS[a.status]}.`, 'jat-meta'),
+            el('span', `Date: ${a.date || 'not set'}. Next action: ${a.next || 'not set'}.`, 'jat-meta')
+          );
+          const actions = el('div', '', 'jat-actions');
+          actions.append(
+            button('Edit', a, () => edit(a)),
+            button('Delete', a, (b) => {
+              if (b.dataset.sure !== 'yes') {
+                b.dataset.sure = 'yes';
+                b.textContent = 'Press again to delete';
+                b.setAttribute('aria-label', `Press again to delete: ${a.company}, ${a.role}`);
+                return;
+              }
+              list = list.filter((x) => x.id !== a.id);
+              if (editing === a.id) resetForm();
+              save(`${a.company} deleted.`);
+              render();
+              focusToday();
+            })
+          );
+          li.append(actions);
+          return li;
+        })
+      );
+
+      $('[data-jat="copy"]').disabled = !list.length;
+      $('[data-jat="csv"]').disabled = !list.length;
+      $('[data-jat="clear"]').disabled = !list.length;
+      box.hidden = true;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const company = field('company').value.trim();
+      const role = field('role').value.trim();
+      const missing = !company ? 'company' : !role ? 'role' : '';
+      ['company', 'role'].forEach((n) => field(n).removeAttribute('aria-invalid'));
+      if (missing) {
+        err.textContent = `Type the ${missing} name.`;
+        err.hidden = false;
+        field(missing).setAttribute('aria-invalid', 'true');
+        field(missing).focus();
+        return;
+      }
+      const old = list.find((a) => a.id === editing);
+      const state = field('status').value;
+      const entry = {
+        id: old ? old.id : `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        company,
+        role,
+        route: field('route').value,
+        status: state,
+        date: field('date').value,
+        next: DONE.includes(state) ? '' : field('next').value,
+        followed: field('followed').checked,
+        reached: reachedFor(state, old?.reached),
+      };
+      if (old) list = list.map((a) => (a.id === old.id ? entry : a));
+      else list.unshift(entry);
+      resetForm();
+      save(`${company} ${old ? 'updated' : 'added'}.`);
+      render();
+      field('company').focus();
+    });
+
+    cancel.addEventListener('click', () => { resetForm(); field('company').focus(); });
+
+    $('[data-jat="copy"]').addEventListener('click', async () => {
+      const day = today();
+      const text = summaryText(plan(list, day), day);
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Result copied.';
+      } catch {
+        box.value = text;
+        box.hidden = false;
+        box.select();
+        status.textContent = 'Select the text in the box and copy it.';
+      }
+    });
+
+    $('[data-jat="csv"]').addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob(['\ufeff' + toCsv(list)], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `job-applications-${today()}.csv`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = 'CSV file created. Check your downloads.';
+    });
+
+    const clear = $('[data-jat="clear"]');
+    clear.addEventListener('click', () => {
+      if (clear.dataset.sure !== 'yes') {
+        clear.dataset.sure = 'yes';
+        clear.textContent = 'Press again to erase all';
+        status.textContent = 'This erases every saved application. Export a CSV first if you want a copy.';
+        return;
+      }
+      list = [];
+      try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-backup'); } catch {}
+      resetForm();
+      status.textContent = 'All applications erased.';
+      render();
+      focusToday();
+    });
+    clear.addEventListener('blur', () => {
+      delete clear.dataset.sure;
+      clear.textContent = 'Clear all';
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === KEY || e.key === null) { list = []; resetForm(); load(); render(); }
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+
+    form.hidden = false;
+    app.hidden = false;
+    resetForm();
+    load();
+    render();
+  }
+</script>
+
+<style is:global>
+  #application-tracker { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: anywhere; }
+  #application-tracker h3, #application-tracker h4 { margin-top: 1.2rem; }
+  #application-tracker .jat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  #application-tracker label { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; font-size: 14px; color: rgba(255,255,255,.86); }
+  #application-tracker input:not([type="checkbox"]), #application-tracker select, #application-tracker textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; color-scheme: dark; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #application-tracker input[aria-invalid="true"] { border-color: #fca5a5; }
+  #application-tracker .jat-check { flex-direction: row; justify-content: flex-start; align-items: center; gap: .5rem; min-height: 44px; margin: .5rem 0; }
+  #application-tracker .jat-check input { width: 20px; height: 20px; flex: none; }
+  #application-tracker .jat-mode { font-weight: 700; color: #e5b84a; }
+  #application-tracker .jat-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+  #application-tracker button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #application-tracker button:disabled { opacity: .45; cursor: default; }
+  #application-tracker .jat-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #application-tracker :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #application-tracker .jat-error { color: #fca5a5; }
+  #application-tracker .jat-result { margin-top: 1rem; padding: .1rem .9rem .9rem; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.09); border-radius: 10px; }
+  #application-tracker .jat-today, #application-tracker .jat-list { list-style: none; padding: 0; margin: .6rem 0; }
+  #application-tracker .jat-today li, #application-tracker .jat-list li { margin: 0 0 .7rem; padding: .7rem .8rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; }
+  #application-tracker li strong, #application-tracker li span { display: block; }
+  #application-tracker .jat-meta { font-size: 13.5px; color: rgba(255,255,255,.7); }
+  #application-tracker [hidden] { display: none !important; }
+  @media (max-width: 600px) { #application-tracker .jat-grid { grid-template-columns: minmax(0, 1fr); } #application-tracker { padding-left: .7rem; padding-right: .7rem; } }
+</style>
