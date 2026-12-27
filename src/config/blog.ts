@@ -9145,4 +9145,31 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'company-delaying-joining-date-what-to-do',
+    title: "Company delaying joining date after offer letter: what to do now",
+    description:
+      "Company delaying joining date after offer letter? Ask for the date in writing, set a stop-waiting date and keep applying. Free tool with a status email.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'background-verification-failed-what-to-do',
+    title: "Background verification failed: what to do and what to send",
+    description:
+      "Background verification failed? Ask which item did not match, send proof or an honest correction. Free tool builds your reply and your document list.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'college-degrees',
+    slug: 'education-loan-rejected-what-to-do',
+    title: "Education loan rejected: what to do before your fee date",
+    description:
+      "Education loan rejected? Ask for the reason in writing, fix that one cause, protect your fee date, and check whether the loan is worth taking at all.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 8,
+  },
 ];

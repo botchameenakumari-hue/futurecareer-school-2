@@ -1,0 +1,406 @@
+---
+---
+
+<section class="erl" id="rejection-tool" aria-labelledby="erl-title">
+  <h2 id="erl-title">Build your education loan rejection plan</h2>
+  <div class="erl-fallback" data-erl-fallback>
+    <p>By hand: write to the branch today. Give your application number, the amount, the course, the college and your fee date, and ask for the main reason for the rejection in writing and what would change the decision.</p>
+    <p>The same day, ask the college in writing for more time. Do not pay an agent or take a quick personal loan to fill the gap.</p>
+  </div>
+
+  <form class="erl-form" data-erl-form hidden autocomplete="off" novalidate>
+    <p class="erl-note">Your answers stay in this browser and are not sent anywhere. Only the first two are required.</p>
+
+    <div class="erl-grid">
+      <label>What reason were you given?
+        <select name="reason">
+          <option value="">Choose one</option>
+          <option value="none">No reason, or only said on a call</option>
+          <option value="income">Co-applicant income is too low</option>
+          <option value="credit">Credit score or credit history</option>
+          <option value="course">Course or college not approved or listed</option>
+          <option value="collateral">Collateral or guarantor</option>
+          <option value="documents">Documents</option>
+          <option value="other">Something else</option>
+        </select>
+      </label>
+      <label>Loan amount you asked for, in rupees
+        <input type="number" name="amount" min="1" step="1" inputmode="numeric" />
+      </label>
+      <label>Fee deadline
+        <input type="date" name="deadline" />
+      </label>
+      <label>Who said no?
+        <select name="lender">
+          <option value="bank">A commercial bank</option>
+          <option value="other">An NBFC, co-operative or other lender, or not sure</option>
+        </select>
+      </label>
+      <label>Did you apply through the PM-Vidyalaxmi portal?
+        <select name="portal">
+          <option value="no">No, or not sure</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label>How did you get the seat?
+        <select name="seat">
+          <option value="unsure">Not sure</option>
+          <option value="merit">On merit</option>
+          <option value="quota">Management or NRI quota</option>
+        </select>
+      </label>
+      <label>Median yearly starting salary for this course here (blank if unknown)
+        <input type="number" name="salary" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label>Yearly loan repayment, EMI times 12 (blank if unknown)
+        <input type="number" name="repay" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label>Would the family's only home be pledged?
+        <select name="home">
+          <option value="unsure">Not sure</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label>Where is the course?
+        <select name="place">
+          <option value="india">In India</option>
+          <option value="abroadyes">Abroad, and an ordinary Indian salary could repay it</option>
+          <option value="abroadno">Abroad, and an ordinary Indian salary could not repay it</option>
+          <option value="abroadunsure">Abroad, not checked</option>
+        </select>
+      </label>
+      <label>Application number (optional)
+        <input type="text" name="ref" maxlength="80" />
+      </label>
+      <label>Bank and branch (optional)
+        <input type="text" name="branch" maxlength="120" />
+      </label>
+      <label>Course and college (optional)
+        <input type="text" name="course" maxlength="160" />
+      </label>
+      <label>Your name (optional)
+        <input type="text" name="me" maxlength="80" />
+      </label>
+    </div>
+
+    <div class="erl-actions">
+      <button type="submit" class="erl-btn erl-btn--main">Show my plan and letter</button>
+      <button type="button" class="erl-btn" data-erl-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="erl-result" data-erl-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="erl-actions" data-erl-copyrow hidden>
+    <button type="button" class="erl-btn erl-btn--main" data-erl-copy>Copy result</button>
+    <button type="button" class="erl-btn" data-erl-copyletter>Copy only the letter</button>
+    <span class="erl-status" data-erl-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* judge-start */
+  const DAY = 86400000;
+  const parse = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m || +m[1] < 2000) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCMonth() === +m[2] - 1 ? d : null;
+  };
+  const show = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const addDays = (d, n) => new Date(d.getTime() + n * DAY);
+  const rs = (n) => 'Rs ' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+  const REASONS = {
+    none: {
+      name: 'no written reason yet',
+      ask: 'Please send me the main reason or reasons for the rejection in writing.',
+      fixes: ['Do not guess and reapply. Get the reason on paper first, using the letter below.'],
+    },
+    income: {
+      name: 'co-applicant income',
+      ask: 'Please state the co-applicant income you counted and the minimum you needed.',
+      fixes: [
+        'Check that all of the co-applicant income was shown: salary slips, tax returns, business or farm records.',
+        'Ask if a smaller loan would pass on the same income.',
+        'Add a second earning family member only if that person understands they may have to repay the whole loan.',
+      ],
+    },
+    credit: {
+      name: 'credit score or credit history',
+      ask: 'Please name the person, the credit bureau, the report date and the entry that led to this decision.',
+      fixes: [
+        'Get the free full credit report for each co-applicant. Each credit bureau gives one a year.',
+        'Dispute a wrong entry in writing with the bureau and the lender that reported it. Keep the complaint date.',
+        'If the overdue amount is real, clear it and get a closure letter. A record does not improve overnight, so do not pay anyone who promises that.',
+      ],
+    },
+    course: {
+      name: 'course or college not listed or approved',
+      ask: 'Please name the list or approval you checked, and say whether it is your bank\'s own list.',
+      fixes: [
+        'Check the course approval with its regulator, not with the college brochure.',
+        'Ask two other banks before applying. Each bank can keep its own list.',
+        'If several lenders will not fund it, read that as a warning and check the median pay and placement denominator.',
+      ],
+    },
+    collateral: {
+      name: 'collateral or guarantor',
+      ask: 'Please state what security you asked for at this loan size and what was wrong with what we offered.',
+      fixes: [
+        'Ask which loan-size band you were put in. Loans up to Rs 4 lakh should not need property under the model scheme.',
+        'Ask if the government credit guarantee can cover a loan up to Rs 7.5 lakh.',
+        'Do not offer the family\'s only home to rescue the application.',
+      ],
+    },
+    documents: {
+      name: 'documents',
+      ask: 'Please list every missing or wrong document, so that I can submit the full set once.',
+      fixes: [
+        'Submit the full set together and take a dated acknowledgement.',
+        'Ask for the file to be reconsidered. A missing paper is usually the cheapest reason to fix.',
+      ],
+    },
+    other: {
+      name: 'another reason',
+      ask: 'Please state the exact policy condition that was not met.',
+      fixes: ['Write the reason down in the bank\'s own words, then ask what proof would change it.'],
+    },
+  };
+
+  function judge(data, today) {
+    const R = Object.prototype.hasOwnProperty.call(REASONS, data.reason) ? REASONS[data.reason] : null;
+    const amount = Number(data.amount);
+    const missing = [];
+    if (!R) missing.push('the reason you were given');
+    if (!(amount > 0 && Number.isFinite(amount))) missing.push('the loan amount');
+    if (missing.length) return { error: 'Add ' + missing.join(' and ') + '.' };
+    const num = (v) => (String(v ?? '').trim() === '' ? null : Number(v));
+    const salary = num(data.salary);
+    const repay = num(data.repay);
+    if ((salary !== null && !(salary >= 0)) || (repay !== null && !(repay >= 0))) return { error: 'Salary and repayment cannot be negative.' };
+    const deadline = parse(data.deadline);
+    const bank = data.lender !== 'other';
+
+    // Time
+    let days = null;
+    let time;
+    if (!deadline) time = 'Add your fee date to see how tight this is. If you do not know it, ask the college today.';
+    else {
+      days = Math.round((deadline - today) / DAY);
+      if (days < 0) time = 'The fee date, ' + show(deadline) + ', has passed. Write to the college today and ask if the seat is still held, what late fee applies and the last date to pay.';
+      else if (days < 15) time = days + ' day(s) left. Do not count on a new sanction in time. Ask the college today, in writing, for more time or instalments.';
+      else if (days <= 30) time = days + ' days left. This is tight. Ask the college for more time today while you fix the reason.';
+      else time = days + ' days left. There is room to get the reason, fix it and apply again. Still tell the college early.';
+    }
+
+    // Should this loan be taken at all
+    const stops = [];
+    const unknown = [];
+    let ratio = null;
+    if (data.home === 'yes') stops.push('The only family home would be pledged. Do not do this: if the course does not pay, the family loses the roof too.');
+    else if (data.home !== 'no') unknown.push('Ask exactly what will be pledged.');
+    if (salary === null || repay === null) {
+      unknown.push('Find the verified median starting salary and the yearly repayment. Until you have both, the loan has not passed.');
+    } else if (repay === 0) {
+      unknown.push('A yearly repayment of zero cannot be right. Enter the EMI times 12.');
+    } else {
+      ratio = salary / repay;
+      if (ratio < 5) stops.push('Five-times rule failed. The starting salary is ' + (Math.floor(ratio * 10) / 10) + ' times the yearly repayment. For this repayment it should be at least ' + rs(repay * 5) + ' a year.');
+    }
+    if (salary !== null && salary > 0 && amount > salary) unknown.push('The amount is more than one year of the median salary. For a seven-year loan, a quick rule is to borrow no more than that, counting the interest that builds up during the course.');
+    if (data.place === 'abroadno') stops.push('You could not repay it on an ordinary salary in India. Look for a scholarship, a cheaper country or a smaller loan.');
+    if (data.place === 'abroadunsure') unknown.push('Test whether you could repay on an ordinary salary in India if you cannot stay abroad.');
+
+    const verdict = stops.length ? 'stop' : unknown.length ? 'unproven' : 'pass';
+    const headline = {
+      stop: 'Do not chase this loan as it stands.',
+      unproven: 'Get the reason, but do not call this loan safe yet.',
+      pass: 'The numbers you entered pass. Fix the reason and ask again.',
+    }[verdict];
+    const verdictLines = stops.concat(unknown);
+    if (verdict === 'pass') verdictLines.push('The starting salary is at least five times the yearly repayment. This is only as good as your salary figure, so check its source.');
+
+    // Next options
+    const now = [
+      'Hand in or email the letter below today and keep proof of the date.',
+      'Ask the college in writing for more time or instalments, and what happens to any fee already paid.',
+    ];
+    const fixes = R.fixes.slice();
+    const cheaper = 'Price a smaller loan, a cheaper college or the next intake with work and a skill project in between.';
+    const options = [];
+    if (verdict === 'stop') options.push(cheaper);
+    else options.push('Ask the same branch to reconsider once the reason is fixed.', 'Try another lender only after you know the reason. Run the five-times check again on its rate.');
+    if (data.seat === 'quota') options.push('PM-Vidyalaxmi leaves out management and NRI quota seats, so do not wait for it.');
+    else options.push('Check whether your college is on the PM-Vidyalaxmi list' + (data.seat === 'merit' ? '' : ' and whether your seat counts as merit') + '. Listed merit seats need no collateral or guarantor.');
+    options.push('Look for scholarships and fee concessions, including state schemes and the college\'s own.');
+    if (verdict !== 'stop') options.push(cheaper);
+    if (data.portal === 'yes') options.push('On the portal you can pick up to three banks with one active application. A new one opens only after every chosen bank has closed or rejected it.');
+
+    const warnings = [
+      'Do not fill the gap with a personal loan, an app loan or a card.',
+      'Do not pay anyone who promises a sure approval.',
+    ];
+
+    // Dates for complaint
+    const escalate = [
+      'If the lender does not reply within 30 days of getting your written complaint (' + show(addDays(today, 30)) + ' if it gets it today), or you are not satisfied with the reply, you can complain free at cms.rbi.org.in, if the lender is covered.',
+      'File within 90 days of the later of that date or the lender\'s last reply.',
+      'The RBI Ombudsman does not reopen a lender\'s commercial decision. It can look at service failures, such as no reply or no written reason.',
+    ];
+
+    const clean = (v, f) => String(v || '').trim() || f;
+    const lines = [
+      'Date: ' + show(today),
+      'To: The Manager, ' + clean(data.branch, '[bank and branch]'),
+      'Subject: Reason for rejection and reconsideration of education loan, application ' + clean(data.ref, '[application number]'),
+      '',
+      'Dear Sir or Madam,',
+      '',
+      'I applied for an education loan of ' + rs(amount) + ' for ' + clean(data.course, '[course and college]') + '. I understand it has not been approved.',
+    ];
+    if (deadline) lines.push((days < 0 ? 'The fee date was ' : 'The fee is due on ') + show(deadline) + '.');
+    lines.push('');
+    if (bank) {
+      lines.push(
+        'RBI\'s Responsible Business Conduct Directions for commercial banks say the main reason for rejecting a loan must be given in writing.',
+        '1. ' + R.ask,
+        '2. RBI\'s circular on the model education loan scheme says no application should be rejected without the agreement of the next higher authority. Please confirm that this was taken.',
+      );
+    } else {
+      lines.push('1. ' + R.ask, '2. Please tell me who took the decision and how I can appeal within your organisation.');
+    }
+    lines.push(
+      '3. Please tell me what change or document would lead you to reconsider.',
+      '4. Please give me a complaint or reference number for this letter.',
+      '',
+      'I request a reply by ' + show(addDays(today, days !== null && days >= 0 && days < 14 ? 3 : 7)) + '.',
+      '',
+      'Regards,',
+      clean(data.me, '[your name, phone and email]'),
+    );
+    return { headline, verdict, ratio, days, time, reason: R.name, verdictLines, now, fixes, options, warnings, escalate, letter: lines.join('\n') };
+  }
+
+  function report(r) {
+    const block = (title, items) => ['', title, ...items.map((x) => '- ' + x)];
+    return [
+      'My education loan rejection plan (general information, not financial or legal advice)',
+      '',
+      r.headline,
+      r.time,
+      ...block('Should this loan be taken?', r.verdictLines),
+      ...block('Today', r.now),
+      ...block('Fix: ' + r.reason, r.fixes),
+      ...block('Options, in order', r.options),
+      ...block('Avoid', r.warnings),
+      ...block('If the lender does not answer', r.escalate),
+      '',
+      'Letter',
+      r.letter,
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('rejection-tool');
+  const form = root && root.querySelector('[data-erl-form]');
+  if (form) {
+    const box = root.querySelector('[data-erl-result]');
+    const copyRow = root.querySelector('[data-erl-copyrow]');
+    const status = root.querySelector('[data-erl-status]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const section = (title, items) => {
+      const list = el('ul');
+      items.forEach((i) => list.append(el('li', i)));
+      box.append(el('h3', title), list);
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const now = new Date();
+      const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'erl-head'));
+      } else {
+        box.append(el('p', r.headline, 'erl-head'), el('p', r.time, 'erl-warn'));
+        section('Should this loan be taken?', r.verdictLines);
+        section('Today', r.now);
+        section('Fix: ' + r.reason, r.fixes);
+        box.append(el('h3', 'Your letter'), el('pre', r.letter));
+        section('Options, in order', r.options);
+        section('Avoid', r.warnings);
+        section('If the lender does not answer', r.escalate);
+        full = report(r);
+        letter = r.letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+
+    root.querySelector('[data-erl-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-erl-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-erl-copyletter]').addEventListener('click', () => copy(letter));
+
+    form.hidden = false;
+    root.querySelector('[data-erl-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .erl { margin: 1.8rem 0; padding: 1.2rem; border: 1px solid rgba(45, 212, 191, 0.34); border-radius: 18px; background: rgba(45, 212, 191, 0.05); scroll-margin-top: 90px; }
+  .erl h2 { margin-top: 0; }
+  .erl [hidden] { display: none !important; }
+  .erl-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .erl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .erl label { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; min-width: 0; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
+  .erl input, .erl select { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0.55rem 0.7rem; font: inherit; font-size: 16px; color: #fff; color-scheme: dark; background: #101830; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; }
+  .erl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .erl-btn { min-height: 44px; padding: 0.6rem 1.1rem; font: inherit; font-size: 15px; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; cursor: pointer; }
+  .erl-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .erl input:focus-visible, .erl select:focus-visible, .erl-btn:focus-visible, .erl-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .erl-result { margin-top: 1.2rem; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid rgba(229, 184, 74, 0.36); background: rgba(229, 184, 74, 0.06); overflow-wrap: anywhere; }
+  .erl-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .erl-warn { font-weight: 700; color: #e5b84a; }
+  .erl-result pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 14.5px; line-height: 1.65; padding: 0.9rem; border-radius: 10px; background: rgba(0, 0, 0, 0.28); }
+  @media (max-width: 560px) {
+    .erl { padding: 0.9rem; }
+    .erl-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

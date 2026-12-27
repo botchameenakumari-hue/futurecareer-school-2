@@ -1,0 +1,341 @@
+---
+const choices = [
+  {
+    name: 'news',
+    label: 'Latest word from the company',
+    options: [
+      ['', 'Choose one'],
+      ['written', 'A new joining date, in writing'],
+      ['spoken', 'A new date, only on a call or chat'],
+      ['nodate', 'On hold, with no new date'],
+      ['silent', 'No reply at all'],
+      ['terms', 'A later date with lower pay or a different role'],
+    ],
+  },
+  {
+    name: 'job',
+    label: 'Your job right now',
+    options: [
+      ['', 'Choose one'],
+      ['working', 'Working, and I have not resigned'],
+      ['notice', 'Resigned, serving notice'],
+      ['left', 'Resigned and already left'],
+      ['nojob', 'Fresher or between jobs'],
+    ],
+  },
+  {
+    name: 'declined',
+    label: 'Did you turn down or drop other offers or processes?',
+    options: [
+      ['', 'Choose one'],
+      ['yes', 'Yes'],
+      ['no', 'No'],
+    ],
+  },
+];
+---
+
+<section class="djp" id="delayed-joining-plan" aria-labelledby="djp-title">
+  <h2 id="djp-title">Company delaying joining date: get your email and stop-waiting date</h2>
+  <p class="djp-note">Your answers stay in this browser. This is general information, not legal advice.</p>
+
+  <noscript>
+    <p>With JavaScript off, do this:</p>
+    <ol>
+      <li>Email HR: "Dear [name], my offer dated [date] for [role] gave [date] as my joining date. Please confirm in writing my new joining date, whether my offer is still valid and until when, and whether anything is pending from me. Please reply by [date]. Regards, [your name]"</li>
+      <li>Write down today the date after which you will stop relying on this offer. Pick an earlier date if your money is short.</li>
+      <li>Apply elsewhere from today. Keep the offer open while you do.</li>
+    </ol>
+  </noscript>
+
+  <form class="djp-form" hidden novalidate>
+    <div class="djp-grid">
+      <label><span>Date of your offer letter</span><input name="offer" type="date" /></label>
+      <label><span>First joining date they gave</span><input name="join" type="date" /></label>
+      {choices.map((s) => (
+        <label>
+          <span>{s.label}</span>
+          <select name={s.name}>
+            {s.options.map(([value, text]) => <option value={value}>{text}</option>)}
+          </select>
+        </label>
+      ))}
+      <label><span>New joining date, if they named one</span><input name="newdate" type="date" /></label>
+      <label><span>Months your money lasts with no salary</span><input name="months" type="number" min="0" max="600" step="0.5" inputmode="decimal" aria-describedby="djp-money-help" /></label>
+    </div>
+    <p class="djp-note" id="djp-money-help">Months = savings you can use, divided by must-pay costs each month. Leave it empty only if you are still working and have not resigned.</p>
+
+    <details class="djp-extra">
+      <summary>Names for the email (optional)</summary>
+      <div class="djp-grid">
+        <label><span>Your name</span><input name="me" type="text" autocomplete="name" /></label>
+        <label><span>HR contact</span><input name="hr" type="text" /></label>
+        <label><span>Company</span><input name="company" type="text" /></label>
+        <label><span>Role offered</span><input name="role" type="text" /></label>
+      </div>
+    </details>
+
+    <details class="djp-extra">
+      <summary>Your backup in six lines (optional)</summary>
+      <div class="djp-grid">
+        <label><span>Task you would be paid to do</span><input name="task" type="text" /></label>
+        <label><span>Skill you still need</span><input name="skill" type="text" /></label>
+        <label><span>Work sample that shows you can</span><input name="proof" type="text" /></label>
+        <label><span>First employer or client to approach</span><input name="first" type="text" /></label>
+        <label><span>Hours a week you can give it</span><input name="hours" type="text" /></label>
+      </div>
+    </details>
+
+    <div class="djp-actions">
+      <button type="submit" class="djp-btn djp-btn--main">Show my plan</button>
+      <button type="reset" class="djp-btn">Clear</button>
+    </div>
+  </form>
+
+  <div class="djp-result" tabindex="-1" hidden>
+    <p class="djp-verdict" role="status"></p>
+    <p class="djp-why"></p>
+    <div class="djp-more">
+      <label class="djp-mail"><span>Status email (edit, then send)</span><textarea class="djp-email" rows="14"></textarea></label>
+      <div class="djp-actions"><button type="button" class="djp-btn djp-copymail">Copy email</button></div>
+      <p><strong>Your parallel plan, starting today:</strong></p>
+      <ol class="djp-todo"></ol>
+      <p><strong>Your backup:</strong></p>
+      <ul class="djp-backup"></ul>
+      <div class="djp-actions">
+        <button type="button" class="djp-btn djp-btn--main djp-copy">Copy result</button>
+        <span class="djp-copied" role="status"></span>
+      </div>
+      <textarea class="djp-all" rows="10" readonly hidden aria-label="Result text to copy"></textarea>
+    </div>
+  </div>
+</section>
+
+<script>
+  // djp-logic-start
+  function planDelay(a, todayISO) {
+    const day = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000) : null);
+    const months_ = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const show = (n) => {
+      const d = new Date(n * 86400000);
+      return d.getUTCDate() + ' ' + months_[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    };
+    const clean = (v, fallback) => String(v || '').trim() || fallback;
+
+    const today = day(todayISO);
+    const offer = day(a.offer);
+    const join = day(a.join);
+    const newdate = day(a.newdate);
+    const noSalary = a.job === 'notice' || a.job === 'left' || a.job === 'nojob';
+    const rawMonths = String(a.months == null ? '' : a.months).trim();
+    const months = rawMonths === '' ? null : Number(rawMonths);
+
+    const fix = [];
+    if (offer === null) fix.push('Add the date of your offer letter.');
+    if (join === null) fix.push('Add the first joining date they gave.');
+    if (!a.news) fix.push('Choose the latest word from the company.');
+    if (!a.job) fix.push('Choose your job situation.');
+    if (!a.declined) fix.push('Say whether you turned down other offers.');
+    if (offer !== null && offer > today) fix.push('The offer letter date is in the future. Check it.');
+    if (offer !== null && join !== null && join < offer) fix.push('The joining date is before the offer date. Check both.');
+    if (a.news === 'written' && newdate === null) fix.push('Add the new joining date they wrote to you.');
+    if (newdate !== null && join !== null && newdate < join) fix.push('The new joining date is earlier than the first one. Check it.');
+    if (noSalary && months === null) fix.push('Add how many months your money lasts. Enter 0 if none.');
+    if (months !== null && (!Number.isFinite(months) || months < 0 || months > 600)) fix.push('Enter months of money from 0 to 600.');
+    if (fix.length) return { ok: false, fix };
+
+    // The stop date is the earliest of: the news limit, half of the money, and 90 days.
+    let limit, why;
+    const named = (a.news === 'written' || a.news === 'terms' || a.news === 'spoken') && newdate !== null;
+    if (a.news === 'written' && newdate >= today) {
+      limit = newdate;
+      why = 'It is the new date they gave you in writing.';
+    } else if (a.news === 'written') {
+      limit = today + 14;
+      why = 'The written date has passed, so give them 14 days to fix a new one.';
+    } else if (a.news === 'spoken') {
+      limit = today + 21;
+      why = 'A date said on a call is not confirmed, so give them 21 days to put it in writing.';
+    } else if (a.news === 'nodate') {
+      limit = today + 30;
+      why = 'With no date at all, 30 days is enough to get one.';
+    } else if (a.news === 'silent') {
+      limit = today + 14;
+      why = 'Silence gets a short limit of 14 days.';
+    } else {
+      limit = today + 7;
+      why = 'Changed pay or role needs a decision soon, so take 7 days.';
+    }
+    if (limit > today + 90) {
+      limit = today + 90;
+      why = 'Their date is far off, and we would not plan around one offer for more than 90 days.';
+    }
+    if (noSalary) {
+      const half = today + Math.floor(months * 15);
+      if (half < limit) {
+        limit = half;
+        why = months === 0
+          ? 'You have no money to wait with, so other work comes first.'
+          : 'Half of your money would be gone by then. Keep the other half to search with.';
+      }
+    }
+
+    const reply = Math.min(limit > today ? limit : today + 3, today + (limit - today <= 14 ? 3 : 7));
+    const late = today - join;
+    const delay = late > 0
+      ? 'You are ' + late + (late === 1 ? ' day' : ' days') + ' past the first joining date. '
+      : late === 0 ? 'Your first joining date is today. ' : 'Your first joining date is ' + -late + (late === -1 ? ' day' : ' days') + ' away. ';
+
+    const verdict = limit <= today
+      ? 'Make other work your main plan from today. Keep this offer open.'
+      : 'Stop relying on this offer after ' + show(limit) + ' if you have not joined.';
+
+    const role = clean(a.role, '[role]');
+    const company = clean(a.company, '[company]');
+    const said = {
+      written: 'I have your message moving it to ' + (newdate !== null ? show(newdate) : '[date]') + '.',
+      spoken: 'I was told on a call or chat that it will move' + (named ? ' to ' + show(newdate) : '') + '. I have not received this in writing.',
+      nodate: 'I understand that joining is on hold, and I have no new date.',
+      silent: 'I have not received a reply about my joining.',
+      terms: 'I understand that the date may move' + (named ? ' to ' + show(newdate) : '') + ' and that the pay or role may change.',
+    }[a.news];
+    const asks = [
+      a.news === 'written' && newdate >= today ? 'Is ' + show(newdate) + ' final?' : 'What is my confirmed joining date?',
+      'Is my offer still valid, and until what date?',
+      'Is anything pending from my side, such as documents or checks?',
+    ];
+    if (a.news === 'terms') asks.push('Please send the full revised role, pay and terms in writing. I have not accepted any change.');
+    if (noSalary) asks.push('Is an earlier or interim start possible?');
+    const relied = a.job === 'notice' || a.job === 'left' ? ['I resigned from my previous job in order to join you, so this date matters to my planning.', ''] : [];
+    const email = [
+      'Subject: My joining date for ' + role + ': please confirm',
+      '',
+      'Dear ' + clean(a.hr, '[Name]') + ',',
+      '',
+      'I hold your offer dated ' + show(offer) + ' for the ' + role + ' role at ' + company + ', with joining on ' + show(join) + '. ' + said,
+      '',
+      ...relied,
+      'I remain interested in the role. Please confirm the following in writing:',
+      ...asks.map((q, i) => i + 1 + '. ' + q),
+      '',
+      'I would be grateful for a reply by ' + show(reply) + '.',
+      '',
+      'Regards,',
+      clean(a.me, '[Your name]'),
+    ].join('\n');
+
+    const todo = ['Send the email today. If nothing comes by ' + show(reply) + ', call HR, then write again in the same thread.'];
+    if (a.job === 'notice') todo.push('Today, ask your current employer in writing for a later last working day, or to withdraw your resignation. Count on it only when they agree in writing.');
+    if (a.job === 'left') todo.push('Ask your old manager whether you can return, or take up contract work.');
+    todo.push('Read the offer letter for joining, validity or expiry, postponement, withdrawal and any limit on other work. Save copies of the letter and every message.');
+    todo.push('Restart applications and referral requests today, not after the stop date.');
+    if (a.declined === 'yes') todo.push('Write to the companies you turned down: "My plans have changed. Is the role, or a similar one, still open?"');
+    if (noSalary && months < 6) todo.push('Cut spending you can cut and look for paid work you can start soon. Do not borrow to buy a course while you wait.');
+    if (a.news === 'terms') todo.push('Compare the new terms with your other options before you sign. Silence or a quick "ok" can be read as yes.');
+    todo.push('Pay nobody to get or keep a joining date.');
+
+    const backup = [
+      'Task: ' + clean(a.task, '[what you would be paid to do]'),
+      'Missing skill: ' + clean(a.skill, '[what you still need to learn]'),
+      'Proof: ' + clean(a.proof, '[one piece of work to show]'),
+      'First employer or client: ' + clean(a.first, '[who you will approach first]'),
+      'Hours a week: ' + clean(a.hours, '[your limit]'),
+      'Switch date: ' + (limit <= today ? 'today' : show(limit)),
+    ];
+
+    const after = (limit <= today ? 'Your backup is the main plan now.' : 'On that date your backup becomes the main plan.') + ' You do not have to decline the offer: keep it open until you have something in writing that you prefer.';
+    return { ok: true, stop: limit, today, reply, late, verdict, why: delay + why + ' ' + after, email, todo, backup };
+  }
+  // djp-logic-end
+
+  const root = document.querySelector('.djp');
+  if (root) {
+    const form = root.querySelector('form');
+    const box = root.querySelector('.djp-result');
+    const more = root.querySelector('.djp-more');
+    const mail = root.querySelector('.djp-email');
+    const all = root.querySelector('.djp-all');
+    const copied = root.querySelector('.djp-copied');
+    let current = null;
+    form.hidden = false;
+
+    const fill = (sel, items) =>
+      root.querySelector(sel).replaceChildren(...items.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+
+    const copy = (text) => {
+      const manual = () => {
+        all.value = text;
+        all.hidden = false;
+        all.focus();
+        all.select();
+        copied.textContent = 'Press and hold, or Ctrl+C, to copy the selected text.';
+      };
+      if (!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(text).then(() => (copied.textContent = 'Copied.'), manual);
+    };
+
+    form.addEventListener('input', () => (box.hidden = true));
+    form.addEventListener('reset', () => (box.hidden = true));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const now = new Date();
+      const iso = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+      const values = Object.fromEntries(new FormData(form));
+      // A half-typed date reads as empty; the missing-field message covers it.
+      current = planDelay(values, iso);
+      root.querySelector('.djp-verdict').textContent = current.ok ? current.verdict : 'Add these first';
+      root.querySelector('.djp-why').textContent = current.ok ? current.why : current.fix.join(' ');
+      more.hidden = !current.ok;
+      if (current.ok) {
+        mail.value = current.email;
+        fill('.djp-todo', current.todo);
+        fill('.djp-backup', current.backup);
+      }
+      all.hidden = true;
+      copied.textContent = '';
+      box.hidden = false;
+      box.focus();
+    });
+
+    root.querySelector('.djp-copymail').addEventListener('click', () => copy(mail.value));
+    root.querySelector('.djp-copy').addEventListener('click', () =>
+      copy(
+        [
+          current.verdict,
+          current.why,
+          '',
+          '--- Status email ---',
+          mail.value,
+          '',
+          'Parallel plan:',
+          ...current.todo.map((t, i) => i + 1 + '. ' + t),
+          '',
+          'Backup:',
+          ...current.backup,
+        ].join('\n'),
+      ),
+    );
+  }
+</script>
+
+<style is:global>
+  .djp { margin: 1.8rem 0; padding: 1.2rem; border: 1px solid rgba(45, 212, 191, 0.34); border-radius: 18px; background: rgba(45, 212, 191, 0.05); scroll-margin-top: 90px; }
+  .djp h2 { margin-top: 0; }
+  .djp [hidden] { display: none !important; }
+  .djp-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .djp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .djp label { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; min-width: 0; font-size: 14px; color: rgba(255, 255, 255, 0.84); }
+  .djp input, .djp select, .djp textarea { width: 100%; min-width: 0; min-height: 44px; padding: 0.55rem 0.7rem; font: inherit; font-size: 16px; color: #fff; color-scheme: dark; background: #101830; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; }
+  .djp-extra { margin-top: 0.8rem; }
+  .djp-extra summary { min-height: 44px; padding-top: 0.6rem; cursor: pointer; font-weight: 700; color: #e5b84a; }
+  .djp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .djp-btn { min-height: 44px; padding: 0.6rem 1.1rem; font: inherit; font-size: 15px; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; cursor: pointer; }
+  .djp-btn--main { color: #0a0f1e; font-weight: 700; background: #2dd4bf; border-color: #2dd4bf; }
+  .djp-result { margin-top: 1.2rem; padding: 1rem; border: 1px solid rgba(229, 184, 74, 0.4); border-radius: 14px; background: rgba(229, 184, 74, 0.07); overflow-wrap: anywhere; scroll-margin-top: 90px; }
+  .djp-verdict { margin-top: 0; font-size: 1.2rem; font-weight: 700; color: #e5b84a; }
+  @media (max-width: 600px) {
+    .djp { padding: 0.9rem; }
+    .djp-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

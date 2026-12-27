@@ -1,0 +1,467 @@
+---
+---
+
+<section class="bgv" id="bgv-tool" aria-labelledby="bgv-title">
+  <h2 id="bgv-title">Build your written explanation</h2>
+  <div data-bgv-fallback>
+    <p>By hand, write five lines: the item flagged, what you declared, what your records show, the papers attached, and a request to check again. If the claim was wrong, say so in line two.</p>
+    <p>Never edit or buy a document. If one you already gave is not genuine, speak to a lawyer before you write.</p>
+  </div>
+
+  <form data-bgv-form hidden autocomplete="off" novalidate>
+    <p class="bgv-note">Your answers stay in this browser and are not sent anywhere. Handle one flagged item at a time.</p>
+    <div class="bgv-grid">
+      <label>Which item was flagged?
+        <select name="flag">
+          <option value="">Choose one</option>
+          <option value="dates">Employment dates</option>
+          <option value="designation">Designation or role</option>
+          <option value="salary">Salary</option>
+          <option value="education">Education</option>
+          <option value="address">Address</option>
+          <option value="reference">Reference feedback</option>
+        </select>
+      </label>
+      <label>Was what you declared true?
+        <select name="truth">
+          <option value="">Choose one</option>
+          <option value="true">Yes, it was correct</option>
+          <option value="mistake">No, an honest slip (typo, wrong month, old title)</option>
+          <option value="wrong">No, I stretched or changed it</option>
+          <option value="fake">A document I gave is not genuine</option>
+          <option value="unsure">I am not sure yet</option>
+        </select>
+      </label>
+      <label class="bgv-wide">Where do things stand?
+        <select name="stage">
+          <option value="offer">I have not joined yet</option>
+          <option value="joined">I have already joined</option>
+          <option value="withdrawn">The offer was withdrawn or my job was ended</option>
+        </select>
+      </label>
+    </div>
+
+    <fieldset class="bgv-docs" data-bgv-docs hidden>
+      <legend>Papers you hold now (tick only what you have)</legend>
+      <div data-bgv-doclist></div>
+    </fieldset>
+
+    <div class="bgv-grid">
+      <label>What you declared (optional)
+        <input type="text" name="declared" placeholder="e.g. June 2023 to May 2025" />
+      </label>
+      <label>What your records show (optional)
+        <input type="text" name="actual" placeholder="e.g. August 2023 to May 2025" />
+      </label>
+      <label>Company asking (optional)
+        <input type="text" name="company" />
+      </label>
+      <label>Your name (optional)
+        <input type="text" name="me" />
+      </label>
+      <label class="bgv-wide">Date you will send any missing paper by (optional)
+        <input type="date" name="by" />
+      </label>
+    </div>
+
+    <div class="bgv-actions">
+      <button type="submit" class="bgv-btn bgv-btn--main">Show my reply</button>
+      <button type="button" class="bgv-btn" data-bgv-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="bgv-result" data-bgv-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="bgv-actions" data-bgv-copyrow hidden>
+    <button type="button" class="bgv-btn bgv-btn--main" data-bgv-copy>Copy result</button>
+    <button type="button" class="bgv-btn" data-bgv-copyletter>Copy only the message</button>
+    <span data-bgv-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* judge-start */
+  // Each paper: [key, name, where to get it, main proof for this item (1 or 0)]
+  const ITEMS = {
+    dates: {
+      label: 'employment dates',
+      docs: [
+        ['exp', 'Relieving or experience letter with both dates', 'Ask that employer\'s HR by email.', 1],
+        ['epf', 'EPF service history showing joining and exit dates', 'Log in to the EPFO member portal with your UAN.', 1],
+        ['slips', 'First and last month payslips', 'Payroll portal, or ask HR.', 1],
+        ['bank', 'Bank statement showing salary credits', 'Download it from your bank.', 0],
+        ['appt', 'Appointment letter', 'Your email, or ask HR.', 0],
+        ['exit', 'Resignation and acceptance emails', 'Your personal email.', 0],
+      ],
+    },
+    designation: {
+      label: 'designation',
+      docs: [
+        ['exp', 'Experience letter that states the title', 'Ask that employer\'s HR by email.', 1],
+        ['promo', 'Appointment, promotion or revision letter with the title', 'Your email, or ask HR.', 1],
+        ['slips', 'Payslips that print the designation', 'Payroll portal, or ask HR.', 1],
+        ['mail', 'Review or work emails you are allowed to keep that show the role', 'Your own copies only, never company files.', 0],
+      ],
+    },
+    salary: {
+      label: 'salary',
+      docs: [
+        ['slips', 'Payslips for the period you quoted', 'Payroll portal, or ask HR.', 1],
+        ['ctc', 'Appointment or revision letter with the pay breakup', 'Your email, or ask HR.', 1],
+        ['tax', 'Salary tax certificate (such as Form 16) or your tax record from the income tax portal', 'Ask HR, or log in to the portal.', 1],
+        ['bank', 'Bank statement showing salary credits', 'Download it from your bank.', 0],
+        ['bonus', 'Letter or payslip for bonus or variable pay', 'Ask payroll.', 0],
+      ],
+    },
+    education: {
+      label: 'education details',
+      docs: [
+        ['degree', 'Degree, diploma or provisional certificate', 'Your college or university.', 1],
+        ['marks', 'All marksheets', 'Your college, board or university.', 1],
+        ['nad', 'The award in your DigiLocker account', 'It appears only if your institution has uploaded it.', 1],
+        ['letter', 'Verification or completion letter from the institution', 'Apply to the exam or registrar office.', 1],
+      ],
+    },
+    address: {
+      label: 'address details',
+      docs: [
+        ['rent', 'Rent agreement or rent receipts', 'Your landlord.', 1],
+        ['id', 'Government ID that shows that address', 'The copy you already hold.', 1],
+        ['bill', 'Utility bill or bank statement with that address', 'The provider or your bank.', 1],
+        ['owner', 'Signed letter from the landlord or owner with stay dates', 'Ask them for it.', 0],
+      ],
+    },
+    reference: {
+      label: 'reference feedback',
+      docs: [
+        ['exp', 'Relieving or experience letter', 'Ask that employer\'s HR by email.', 1],
+        ['alt', 'Another referee who has agreed to speak (manager, team lead or HR)', 'Ask them first, then share the contact.', 1],
+        ['praise', 'Written review, rating or thanks from that job', 'Your own copies only.', 1],
+        ['exit', 'Resignation, acceptance and handover emails', 'Your personal email.', 0],
+      ],
+    },
+  };
+
+  const nice = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return '';
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  };
+
+  function judge(data) {
+    const item = Object.prototype.hasOwnProperty.call(ITEMS, data.flag) ? ITEMS[data.flag] : null;
+    const truth = ['true', 'mistake', 'wrong', 'fake', 'unsure'].includes(data.truth) ? data.truth : '';
+    const stage = ['joined', 'withdrawn'].includes(data.stage) ? data.stage : 'offer';
+    if (!item || !truth) {
+      return { error: 'Choose ' + [!item && 'the item that was flagged', !truth && 'whether your claim was true'].filter(Boolean).join(' and ') + '.' };
+    }
+    const ticked = data.docs || [];
+    const held = item.docs.filter((d) => ticked.includes(d[0]));
+    const missing = item.docs.filter((d) => !ticked.includes(d[0]));
+    const main = held.filter((d) => d[3]).length;
+    const label = item.label;
+    const declared = (data.declared || '').trim() || '[what you declared]';
+    const actual = (data.actual || '').trim() || '[what your records show]';
+    const company = (data.company || '').trim() || '[company name]';
+    const me = (data.me || '').trim() || '[your name]';
+    const by = nice(data.by) || '[date]';
+
+    let proof = 'strong';
+    if (main === 0) proof = 'none';
+    else if (main === 1) proof = 'thin';
+
+    let headline;
+    const steps = [];
+    let body;
+
+    if (truth === 'fake') {
+      headline = 'Stop. Do not send another document. Get legal advice first.';
+      steps.push('Do not edit, replace or back up the document with a second one. That makes it much worse.');
+      steps.push('Take the finding, your application form and what you submitted to a lawyer before you explain anything.');
+      steps.push('Send only the short holding message below. It admits nothing and denies nothing, so never add a denial to it.');
+      steps.push('Remove the claim from your resume, job portals and future forms now.');
+      body = ['I have received your finding about my ' + label + '. I am reviewing it and will reply by ' + by + '.'];
+    } else if (truth === 'unsure') {
+      headline = 'Check your records before you defend or admit anything.';
+      steps.push('Ask for the exact entry: what was checked, with whom, and what came back.');
+      steps.push('Compare it with your papers, then run this again with a yes or a no.');
+      body = [
+        'I have received your finding about my ' + label + '. Please share the exact entry that did not match, the source that was checked and what it reported.',
+        'I am checking my own records and will reply by ' + by + '.',
+      ];
+    } else if (truth === 'wrong') {
+      headline = 'Tell the truth now, in your own words, before they find more.';
+      steps.push('Send the correct facts once, plainly. No excuses, no blame on the old employer.');
+      steps.push('Do not create or change any paper to support the old claim.');
+      steps.push('Be ready for a "no". Keep your other applications moving from today.');
+      steps.push('Correct your resume, job portals and forms so the same claim does not travel again.');
+      body = [
+        'The check flagged my ' + label + '. What I declared was not correct, and I take responsibility for it.',
+        'I declared: ' + declared + '.',
+        'The correct position is: ' + actual + '.',
+        'I have not altered any document. I am sorry for the wrong information.',
+        'If you can consider me on the correct facts, I would be grateful for the chance to discuss it.',
+      ];
+    } else if (truth === 'mistake') {
+      headline = 'Correct it yourself, in writing, with proof.';
+      steps.push('Own the slip in one line and give the right detail next to it.');
+      steps.push('Fix the same error in your resume, job portals and forms today.');
+      body = [
+        'The check flagged my ' + label + '. I made an error in what I submitted.',
+        'I declared: ' + declared + '.',
+        'The correct detail is: ' + actual + '.',
+        'This was a mistake on my part. Please update my record and consider the correct detail.',
+      ];
+    } else {
+      headline = proof === 'none'
+        ? 'Your claim may be right, but you need proof before you can show it.'
+        : proof === 'thin'
+          ? 'Send what you have and add a second proof.'
+          : 'Send your proof and ask for a fresh check.';
+      steps.push('Ask what source was checked. A wrong or old record at that source can cause a mismatch.');
+      if (data.flag === 'reference') steps.push('Stick to facts. Do not attack the person who gave the feedback; offer a second referee.');
+      else steps.push('If the source record is wrong, ask that employer or institution to correct it in writing.');
+      body = [
+        'The check flagged my ' + label + '. My records show that what I declared is correct.',
+        'I declared: ' + declared + '.',
+        data.actual && data.actual.trim() ? 'My records show: ' + data.actual.trim() + '.' : '',
+        'Please ask for the ' + label + ' to be checked again, and tell me which source did not match.',
+      ].filter(Boolean);
+    }
+
+    if (truth !== 'fake') {
+      if (held.length) body.push('', 'Attached:', ...held.map((d) => '- ' + d[1]));
+      const chase = missing.filter((d) => d[3]).slice(0, 2);
+      if (chase.length && truth !== 'unsure' && proof !== 'strong') {
+        body.push('', 'I am trying to get these and will send what I can by ' + by + ':', ...chase.map((d) => '- ' + d[1]));
+      }
+      if (stage === 'offer') body.push('', 'Please let me know if this affects my joining date, and give me a chance to respond before any final decision.');
+      if (stage === 'joined') body.push('', 'Please give me a chance to respond before any decision is taken about my employment.');
+      if (stage === 'withdrawn') body.push('', 'Since my offer was withdrawn or my job ended, please give the reason in writing and review that decision in the light of this reply.');
+    }
+
+    if (stage === 'joined') steps.push('Do not resign or sign anything new in a hurry. Take the finding to a labour lawyer first.');
+    if (stage === 'withdrawn') {
+      steps.push('Ask for the reason in writing and show your offer letter to a labour lawyer.');
+      steps.push('Count how many months your money covers. Under three months, take a reasonable job now and keep looking for a better one.');
+    }
+    if (stage === 'offer') steps.push('Do not resign from your current job until they confirm in writing that the check is closed. If you have already resigned, tell them today and ask.');
+
+    const letter = [
+      'Subject: ' + (truth === 'wrong' || truth === 'mistake' ? 'Correction of my ' + label : 'Background check: my ' + label),
+      '',
+      'Dear HR team, ' + company + ',',
+      '',
+      ...body,
+      '',
+      'Regards,',
+      me,
+    ].join('\n');
+
+    const show = truth !== 'fake';
+    return {
+      headline,
+      proof,
+      steps,
+      letter,
+      held: show ? held.map((d) => d[1]) : [],
+      gather: show ? missing.map((d) => ({ name: d[1], where: d[2] })) : [],
+      count: show ? main + ' of ' + item.docs.filter((d) => d[3]).length + ' main proofs ticked' : '',
+    };
+  }
+
+  function report(r) {
+    return [
+      'My background check reply plan (general information, not legal advice)',
+      '',
+      r.headline,
+      r.count,
+      '',
+      'Next steps:',
+      ...r.steps.map((s) => '- ' + s),
+      ...(r.gather.length ? ['', 'Papers to gather if they exist:', ...r.gather.map((g) => '- ' + g.name + ' (' + g.where + ')')] : []),
+      '',
+      'Message',
+      r.letter,
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('bgv-tool');
+  const form = root && root.querySelector('[data-bgv-form]');
+  if (form) {
+    const box = root.querySelector('[data-bgv-result]');
+    const copyRow = root.querySelector('[data-bgv-copyrow]');
+    const status = root.querySelector('[data-bgv-status]');
+    const docBox = root.querySelector('[data-bgv-docs]');
+    const docList = root.querySelector('[data-bgv-doclist]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (items) => {
+      const ul = el('ul');
+      items.forEach((i) => ul.append(el('li', i)));
+      return ul;
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+    const drawDocs = () => {
+      const item = ITEMS[form.elements.flag.value];
+      docList.replaceChildren();
+      docBox.hidden = !item;
+      if (!item) return;
+      item.docs.forEach((d) => {
+        const row = el('label', '', 'bgv-tick');
+        const box2 = document.createElement('input');
+        box2.type = 'checkbox';
+        box2.name = 'docs';
+        box2.value = d[0];
+        row.append(box2, el('span', d[1]));
+        docList.append(row);
+      });
+    };
+
+    form.elements.flag.addEventListener('change', drawDocs);
+    form.addEventListener('input', hide);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd);
+      data.docs = fd.getAll('docs');
+      const r = judge(data);
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'bgv-head'));
+      } else {
+        box.append(el('p', r.headline, 'bgv-head'));
+        if (r.count) box.append(el('p', r.count + '.'));
+        box.append(el('h3', 'Do this next'), list(r.steps));
+        if (r.gather.length) box.append(el('h3', 'Papers to gather if they exist'), list(r.gather.map((g) => g.name + '. ' + g.where)));
+        box.append(el('h3', 'Your message'), el('pre', r.letter));
+        full = report(r);
+        letter = r.letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    root.querySelector('[data-bgv-clear]').addEventListener('click', () => {
+      form.reset();
+      drawDocs();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-bgv-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-bgv-copyletter]').addEventListener('click', () => copy(letter));
+
+    drawDocs();
+    form.hidden = false;
+    root.querySelector('[data-bgv-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .bgv {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .bgv h2 { margin-top: 0; }
+  .bgv [hidden] { display: none !important; }
+  .bgv-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .bgv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 0.9rem; }
+  .bgv-wide { grid-column: 1 / -1; }
+  .bgv label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .bgv input:not([type='checkbox']),
+  .bgv select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .bgv-docs { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; min-width: 0; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; }
+  .bgv .bgv-tick { flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.6rem; min-height: 44px; }
+  .bgv-tick input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: #2dd4bf; }
+  .bgv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .bgv-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .bgv-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .bgv input:focus-visible,
+  .bgv select:focus-visible,
+  .bgv-btn:focus-visible,
+  .bgv-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .bgv-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .bgv-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .bgv-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .bgv { padding: 0.9rem; }
+    .bgv-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
