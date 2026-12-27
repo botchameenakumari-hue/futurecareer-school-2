@@ -9118,4 +9118,31 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'put-on-performance-improvement-plan-what-to-do',
+    title: "Put on a performance improvement plan: what to do before the first review",
+    description:
+      "Put on a performance improvement plan? Ask for measurable goals in writing, log proof every week and start a quiet job search. Free plan check and reply.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'company-forcing-me-to-resign-what-to-do',
+    title: "Company forcing me to resign: what to do before you sign",
+    description:
+      "Company forcing me to resign, what to do? Do not sign today. Ask for it in writing and count your months of money. Free tool with a reply to copy.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'promised-hike-not-given-what-to-do',
+    title: "Promised Salary Hike Not Given? What to Do Before You Quit",
+    description:
+      "Promised salary hike not given? Write the promise back, set one decision date, then stay or leave. A free tool drafts your message and runs the checks.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
 ];
