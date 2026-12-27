@@ -1,0 +1,452 @@
+---
+---
+
+<section class="rlr" id="relieving-tool" aria-labelledby="rlr-title">
+  <h2 id="rlr-title">Find your next step and write the request</h2>
+  <div class="rlr-fallback" data-rlr-fallback>
+    <p>By hand: note your last working day, then mark what is still open: resignation acceptance, notice, handover, company assets and any money you owe.</p>
+    <p>Email HR with that list. Ask for your relieving letter, or a written list of what is pending and who has to clear it, by a date you choose.</p>
+  </div>
+
+  <form class="rlr-form" data-rlr-form hidden autocomplete="off" novalidate>
+    <p class="rlr-note">Your answers stay in this browser and are not sent anywhere.</p>
+
+    <div class="rlr-grid">
+      <label>Your last working day
+        <input type="date" name="lwd" />
+      </label>
+      <label>How did the job end?
+        <select name="exit">
+          <option value="">Choose one</option>
+          <option value="resigned">I resigned</option>
+          <option value="ended">The company ended my job</option>
+          <option value="contract">My fixed-term contract ended</option>
+          <option value="stopped">I stopped going without a proper exit</option>
+        </select>
+      </label>
+      <label>Your resignation (if you resigned)
+        <select name="resign">
+          <option value="">Choose one</option>
+          <option value="accepted">Sent and accepted in writing</option>
+          <option value="sent">Sent in writing, no acceptance</option>
+          <option value="verbal">Only told them by word of mouth</option>
+        </select>
+      </label>
+      <label>Notice period (if you resigned)
+        <select name="notice">
+          <option value="">Choose one</option>
+          <option value="served">Served in full</option>
+          <option value="settled">Shortfall paid, adjusted or waived in writing</option>
+          <option value="short">Shortfall not settled</option>
+          <option value="unsure">I am not sure</option>
+        </select>
+      </label>
+      <label>Handover
+        <select name="handover">
+          <option value="">Choose one</option>
+          <option value="confirmed">Done and confirmed in writing</option>
+          <option value="done">Done, nothing in writing</option>
+          <option value="pending">Not finished</option>
+        </select>
+      </label>
+      <label>Laptop, ID card and other company assets
+        <select name="assets">
+          <option value="">Choose one</option>
+          <option value="receipt">Returned, I have proof</option>
+          <option value="noproof">Returned, no proof</option>
+          <option value="holding">Something is still with me</option>
+          <option value="none">I never had any</option>
+        </select>
+      </label>
+      <label class="rlr-wide">Money the company says you owe (not counting notice)
+        <select name="dues">
+          <option value="none">Nothing</option>
+          <option value="agreed">An amount I agree with, not yet paid</option>
+          <option value="disputed">An amount I dispute</option>
+          <option value="bond">Money under a service or training bond</option>
+          <option value="unsure">I have not been told</option>
+        </select>
+      </label>
+      <label class="rlr-wide">What has HR said?
+        <select name="reply">
+          <option value="none">Nothing clear yet</option>
+          <option value="pending">They named something that is pending</option>
+          <option value="refused">They refuse to issue the letter</option>
+          <option value="pay">They want extra money or a signed paper first</option>
+        </select>
+      </label>
+      <label>Date you first asked in writing (blank if never)
+        <input type="date" name="sent" />
+      </label>
+      <label>Date you followed up (blank if never)
+        <input type="date" name="followed" />
+      </label>
+      <label>Days you give them to reply (your choice)
+        <input type="number" name="wait" min="1" max="60" value="7" inputmode="numeric" />
+      </label>
+      <label>New employer's deadline for the letter (optional)
+        <input type="date" name="deadline" />
+      </label>
+      <label>Company name (optional)
+        <input type="text" name="company" />
+      </label>
+      <label>Your name and employee number (optional)
+        <input type="text" name="me" />
+      </label>
+    </div>
+
+    <div class="rlr-actions">
+      <button type="submit" class="rlr-btn rlr-btn--main">Show my next step</button>
+      <button type="button" class="rlr-btn" data-rlr-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="rlr-result" data-rlr-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="rlr-actions" data-rlr-copyrow hidden>
+    <button type="button" class="rlr-btn rlr-btn--main" data-rlr-copy>Copy result</button>
+    <button type="button" class="rlr-btn" data-rlr-copyletter>Copy only the HR message</button>
+    <span class="rlr-status" data-rlr-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  /* judge-start */
+  const DAY = 86400000;
+  const parse = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCMonth() === +m[2] - 1 && +m[1] > 1990 ? d : null;
+  };
+  const show = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const addDays = (d, n) => new Date(d.getTime() + n * DAY);
+
+  function judge(data, today) {
+    const lwd = parse(data.lwd);
+    const exit = data.exit;
+    const resigned = exit === 'resigned';
+    const missing = [];
+    if (!lwd) missing.push('your last working day');
+    if (!exit) missing.push('how the job ended');
+    if (resigned && !data.resign) missing.push('your resignation status');
+    if (resigned && !data.notice) missing.push('your notice period status');
+    if (!data.handover) missing.push('your handover status');
+    if (!data.assets) missing.push('your company assets status');
+    if (missing.length) return { error: 'Add ' + missing.join(' and ') + '.' };
+
+    const sent = parse(data.sent);
+    const followed = parse(data.followed);
+    if ((sent && sent > today) || (followed && followed > today)) return { error: 'A request date is in the future. Correct it or leave it blank.' };
+    if (followed && !sent) return { error: 'Add the date you first asked, or clear the follow-up date.' };
+    if (sent && followed && followed < sent) return { error: 'The follow-up date is before the first request. Check both dates.' };
+    const raw = Number(data.wait);
+    const wait = Number.isFinite(raw) && raw >= 1 ? Math.min(60, Math.round(raw)) : 7;
+    const deadline = parse(data.deadline);
+
+    const open = [];
+    const done = [];
+    if (resigned) {
+      if (data.resign === 'sent') open.push({ fix: 'Ask HR to accept your resignation in writing and confirm your last working day.', say: 'Please confirm in writing that my resignation is accepted and confirm my last working day.' });
+      else if (data.resign === 'verbal') open.push({ fix: 'Email your resignation today, stating the date you told them. A spoken exit is hard to prove.', say: 'I informed you of my resignation verbally. I am confirming it here in writing. Please record it and confirm my last working day.' });
+      else done.push('My resignation was accepted in writing.');
+
+      if (data.notice === 'served') done.push('I served my full notice period.');
+      else if (data.notice === 'settled') done.push('The notice shortfall has been settled or waived in writing.');
+      else if (data.notice === 'short') open.push({ fix: 'Settle the notice shortfall. Ask for the clause and the amount in writing before you pay.', say: 'Please share the clause and calculation for any notice shortfall so that I can settle it.' });
+      else open.push({ fix: 'Ask HR how many notice days they count as served, and check it against your appointment letter.', say: 'Please confirm the notice days you count as served and any shortfall.' });
+    }
+    if (exit === 'stopped') open.push({ fix: 'Write now to close the exit: give your reason, your last day at work and a request to treat the employment as ended. Get legal advice before you send it.', say: 'I want to formally close my employment. Please tell me the steps you need from me.' });
+
+    if (data.handover === 'confirmed') done.push('My handover is done and confirmed in writing.');
+    else if (data.handover === 'done') open.push({ fix: 'Send a short handover note (work, files, contacts, open items) and ask for a reply confirming it.', say: 'I have completed my handover. Please confirm this in writing or list anything still open.' });
+    else open.push({ fix: 'Finish the handover, or send a written note of every open item and offer a time to explain it.', say: 'Please tell me which handover items you need. I will share them.' });
+
+    if (data.assets === 'receipt') done.push('I returned all company assets and have proof.');
+    else if (data.assets === 'noproof') open.push({ fix: 'List what you returned, with the date and who took it, and ask for a receipt.', say: 'I have returned the company assets given to me. Please acknowledge receipt or tell me what is missing.' });
+    else if (data.assets === 'holding') open.push({ fix: 'Return every company item against a signed receipt or a courier tracking record.', say: 'Some company property is still with me. Please tell me where and to whom I should return it.' });
+
+    if (data.dues === 'agreed') open.push({ fix: 'Pay the agreed amount by bank transfer and save the proof.', say: 'I will pay the agreed amount. Please send the figure and payment details in writing.' });
+    else if (data.dues === 'disputed') open.push({ fix: 'Ask for the clause and calculation, and write that you dispute the amount.', say: 'I dispute the amount claimed from me. Please share the clause and calculation. Please issue my letters while we resolve it.' });
+    else if (data.dues === 'bond') open.push({ fix: 'Read the bond and take it to a labour lawyer before you pay or refuse.', say: 'Please share a signed copy of the bond and how you calculate the amount claimed.' });
+    else if (data.dues === 'unsure') open.push({ fix: 'Ask for a written statement of anything they plan to recover.', say: 'Please send a written statement of any recovery you plan, with the reason.' });
+
+    const lawyer = [];
+    if (exit === 'stopped') lawyer.push('You left without a proper exit, so the company may treat it as absence or breach.');
+    if (data.dues === 'bond') lawyer.push('A bond is involved.');
+    if (data.dues === 'disputed') lawyer.push('You and the company disagree about money.');
+    if (data.reply === 'refused') lawyer.push('HR has refused the letter.');
+    if (data.reply === 'pay') lawyer.push('You are being asked to pay or sign first. Do not sign that you have received everything or give up claims without advice.');
+
+    let stage;
+    let stepDate = today;
+    let step;
+    if (data.reply === 'refused') {
+      stage = 'final';
+      step = 'Send the written notice below today and book a labour lawyer. Ask HR to put the reason for refusing in writing.';
+    } else if (followed) {
+      const due = addDays(followed, wait);
+      stage = 'final';
+      if (today > due) step = 'Both reply dates have passed. Send the written notice below today and book a labour lawyer.';
+      else {
+        stepDate = addDays(due, 1);
+        step = 'Wait until ' + show(due) + '. If nothing comes, send the written notice below on ' + show(stepDate) + '.';
+      }
+    } else if (sent) {
+      const due = addDays(sent, wait);
+      stage = 'follow';
+      if (today > due) step = 'Your reply time has passed. Send the follow-up below today to the head of HR, with your manager copied.';
+      else {
+        stepDate = addDays(due, 1);
+        step = 'Wait until ' + show(due) + '. If nothing comes, send the follow-up below on ' + show(stepDate) + '.';
+      }
+    } else {
+      stage = 'request';
+      step = lwd > today
+        ? 'Send the request below today, before you leave, so open items get cleared while you still have access.'
+        : 'Send the request below today from your personal email, and keep proof that you sent it.';
+    }
+    if (data.reply === 'pay' && stage !== 'final') step += ' Before paying or signing anything extra, ask for the clause in writing.';
+
+    if (data.reply === 'pending') step += ' Clear the item they named, attach your proof, and ask them to confirm that nothing else is open.';
+
+    const replyBy = addDays(lwd > stepDate ? lwd : stepDate, wait);
+    const company = (data.company || '').trim() || '[company name]';
+    const me = (data.me || '').trim() || '[your name, employee number]';
+    const ahead = lwd > today;
+    const how = { resigned: 'after resigning', ended: 'when the company ended my employment', contract: 'at the end of my fixed-term contract', stopped: '' }[exit] || '';
+    const subject = { request: 'Request for my relieving letter', follow: 'Follow-up: my relieving letter is pending', final: 'Written notice: relieving letter not issued' }[stage];
+    const intro = [];
+    if (exit === 'stopped') intro.push('My last day at work ' + (ahead ? 'is ' : 'was ') + show(lwd) + '.');
+    else intro.push('My last working day ' + (ahead ? 'is ' : 'was ') + show(lwd) + ', ' + how + '.');
+    if (stage === 'follow') intro.push('I asked for my relieving letter on ' + show(sent) + ' and it is still pending.');
+    if (stage === 'final') {
+      if (followed) intro.push('I asked for my relieving letter on ' + show(sent) + ' and followed up on ' + show(followed) + '. I have not received it.');
+      else if (sent) intro.push('I asked for my relieving letter on ' + show(sent) + '. I have not received it.');
+      else intro.push('I have not received my relieving letter.');
+    }
+
+    const asks = open.map((o) => o.say);
+    if (data.reply === 'pay') asks.push('You have asked me to pay or sign something before the letter. Please state in writing the clause or policy that requires it.');
+    const letter = [
+      'Date: ' + show(stepDate),
+      'To: HR' + (stage === 'request' ? '' : ' Head') + ', ' + company,
+      'Subject: ' + subject,
+      '',
+      'Dear Sir or Madam,',
+      '',
+      ...intro,
+      ...(done.length ? ['', 'For your records:', ...done.map((d) => '- ' + d)] : []),
+      ...(asks.length ? ['', 'Open points:', ...asks.map((a) => '- ' + a)] : []),
+      '',
+      'Please send my relieving letter and experience letter. If you cannot yet, send a written list of what is pending, who has to clear it and the date I can expect the letters.',
+      'Please reply by ' + show(replyBy) + '.' + (stage === 'final' ? ' If I receive neither by then, I will take legal advice on the next step. I would prefer to close this with you directly.' : ''),
+      '',
+      'Regards,',
+      me,
+    ].join('\n');
+
+    let employer = '';
+    let warning = '';
+    if (deadline) {
+      if (deadline < today) warning = 'Your new employer\'s date has passed. Write to them today and ask for a new date in writing.';
+      else if (deadline <= replyBy) warning = 'Your new employer needs the letter by ' + show(deadline) + ', which may be before HR replies. Tell them today.';
+      else warning = 'Your new employer needs the letter by ' + show(deadline) + '. Tell them early that it is pending.';
+      employer = [
+        'Subject: My relieving letter is pending',
+        '',
+        'Hello,',
+        '',
+        'My relieving letter from ' + company + ' is not issued yet. My last working day there ' + (ahead ? 'is ' : 'was ') + show(lwd) + '.',
+        sent ? 'I asked for it in writing on ' + show(sent) + '.' : 'I am asking for it in writing.',
+        'I can share the other records I have, such as my appointment letter, payslips and exit emails. Will you accept these for now, and what date do you need the letter by?',
+        '',
+        'Regards,',
+        (data.me || '').trim() || '[your name]',
+      ].join('\n');
+    }
+
+    const headline = stepDate > today
+      ? 'Next step on ' + show(stepDate) + '.'
+      : { request: 'Ask in writing today.', follow: 'Follow up today.', final: 'Send a written notice and get legal advice.' }[stage];
+
+    return { headline, stage, step, stepDate, replyBy, open: open.map((o) => o.fix), done, lawyer, warning, letter, employer };
+  }
+
+  function report(r) {
+    return [
+      'My relieving letter plan (general information, not legal advice)',
+      '',
+      r.headline,
+      r.step,
+      r.warning,
+      '',
+      r.open.length ? 'Close these on your side:' : 'On your answers, nothing is open on your side.',
+      ...r.open.map((o) => '- ' + o),
+      ...(r.lawyer.length ? ['', 'See a labour lawyer because:', ...r.lawyer.map((l) => '- ' + l)] : []),
+      '',
+      'HR message',
+      r.letter,
+      ...(r.employer ? ['', 'Message to the new employer', r.employer] : []),
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('relieving-tool');
+  const form = root && root.querySelector('[data-rlr-form]');
+  if (form) {
+    const box = root.querySelector('[data-rlr-result]');
+    const copyRow = root.querySelector('[data-rlr-copyrow]');
+    const status = root.querySelector('[data-rlr-status]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (items) => {
+      const ul = el('ul');
+      items.forEach((i) => ul.append(el('li', i)));
+      return ul;
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const now = new Date();
+      const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'rlr-head'));
+      } else {
+        box.append(el('p', r.headline, 'rlr-head'), el('p', r.step));
+        if (r.warning) box.append(el('p', r.warning, 'rlr-warn'));
+        box.append(el('h3', 'Close these on your side'));
+        box.append(r.open.length ? list(r.open) : el('p', 'On your answers, nothing is open. Say so in your message and ask for the letters.'));
+        if (r.lawyer.length) box.append(el('h3', 'See a labour lawyer because'), list(r.lawyer));
+        box.append(el('h3', 'Your message to HR'), el('pre', r.letter));
+        if (r.employer) box.append(el('h3', 'Message to your new employer'), el('pre', r.employer));
+        full = report(r);
+        letter = r.letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+
+    root.querySelector('[data-rlr-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-rlr-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-rlr-copyletter]').addEventListener('click', () => copy(letter));
+
+    form.hidden = false;
+    root.querySelector('[data-rlr-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .rlr {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .rlr h2 { margin-top: 0; }
+  .rlr [hidden] { display: none !important; }
+  .rlr-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .rlr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .rlr-wide { grid-column: 1 / -1; }
+  .rlr label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .rlr input,
+  .rlr select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .rlr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .rlr-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .rlr-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .rlr input:focus-visible,
+  .rlr select:focus-visible,
+  .rlr-btn:focus-visible,
+  .rlr-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .rlr-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .rlr-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .rlr-warn { font-weight: 700; color: #e5b84a; }
+  .rlr-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .rlr { padding: 0.9rem; }
+    .rlr-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

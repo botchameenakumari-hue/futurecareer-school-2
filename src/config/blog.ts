@@ -8992,4 +8992,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'how-to-decline-a-job-offer-after-accepting',
+    title: "How to decline a job offer after accepting it: check your papers",
+    description:
+      "How to decline a job offer after accepting it: read what you signed, secure your other option, then tell them in writing. Free check and email builder.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'how-to-write-self-appraisal-comments-with-proof',
+    title: "How to Write Self Appraisal Comments: Proof, Not Praise",
+    description:
+      "To write self appraisal comments, state the work, your part, the result and the proof. Build up to five from your own facts and catch weak claims.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'how-to-ask-for-joining-date-extension',
+    title: "Email to Request Extension of Joining Date: When and What to Send",
+    description:
+      "Email to request extension of joining date: give one firm date and your real reason. Build it, see the latest day to send it and plan for a no.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'company-not-giving-relieving-letter-what-to-do',
+    title: "Company not giving relieving letter: your next step and what to send",
+    description:
+      "Company not giving your relieving letter? Ask in writing, close what is pending, then escalate. Free tool: your next dated step and a request to copy.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
 ];

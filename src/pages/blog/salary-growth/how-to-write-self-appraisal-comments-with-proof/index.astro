@@ -1,0 +1,184 @@
+---
+import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+import SelfAppraisalBuilder from '../../../../components/tools/SelfAppraisalBuilder.astro';
+
+const title = 'How to Write Self Appraisal Comments: Proof, Not Praise';
+const description =
+  'To write self appraisal comments, state the work, your part, the result and the proof. Build up to five from your own facts and catch weak claims.';
+const canonical = 'https://futurecareerschool.com/blog/salary-growth/how-to-write-self-appraisal-comments-with-proof/';
+const publishedDateISO = '2026-12-27';
+const publishedDateLabel = '27 December 2026';
+const authorName = 'Allu Vagdevi';
+const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
+const authorRole = 'Career researcher and writer';
+const serviceHref = '/services/career-counselling-and-career-guidance/working-professional-career-guidance/';
+const raiseHref = '/career-resources/how-to-ask-for-a-salary-raise-with-scripts/';
+
+const jumpLinks = [
+  { id: 'examples', label: 'Weak and strong examples' },
+  { id: 'proof', label: 'No numbers? Use this proof' },
+  { id: 'hard-parts', label: 'Misses and team work' },
+  { id: 'private', label: 'What to leave out' },
+  { id: 'raise', label: 'From comments to a raise' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const examples = [
+  { area: 'Support', weak: 'I worked hard on customer tickets.', strong: 'I wrote reply templates for the ten commonest tickets. Average first reply fell from 9 hours to 4, as the helpdesk report shows.' },
+  { area: 'Accounts', weak: 'I am very good with month-end work.', strong: 'I added a checklist to month-end closing. Closing moved from day 7 to day 5 for three months, and my manager signed each one.' },
+  { area: 'Software', weak: 'I helped in various releases.', strong: 'I was one of four on the billing release and wrote its tests. The ticket history shows my part.' },
+  { area: 'Sales', weak: 'I always give my best to clients.', strong: 'I followed up every demo within a day. Replies rose from 6 of 40 to 14 of 40, logged in the CRM.' },
+];
+
+const proofKinds = [
+  { t: 'A before and after', b: 'Time taken, errors, repeat complaints, replies or items cleared. Count the same way both times.' },
+  { t: 'A dated record', b: 'A ticket history, version log, signed checklist or report that shows you did it and when.' },
+  { t: 'Someone who used it', b: 'A colleague, lead or customer-facing teammate who can say what changed for them.' },
+  { t: 'The thing itself', b: 'A guide, tracker, template or fix that others still use. Check that you may show it.' },
+];
+
+const faqItems = [
+  { q: 'How long should a self appraisal comment be?', a: 'Follow the limit on your form. If there is none, two to four sentences for each piece of work is enough: the work, your part, the result and the proof.' },
+  { q: 'What do I write if I did only routine work?', a: 'Say what stayed right because of you, with a count: reports sent on time, errors caught, queries closed. Then name one routine task you will make faster or safer next period.' },
+  { q: 'Should I mention my mistakes?', a: 'Name one that your manager already knows about or that affected others, and say what you changed. Keep it to two sentences and do not apologise at length.' },
+  { q: 'Should I rate myself the highest score?', a: 'Give the rating your proof can carry. Read what each level means on your form, and pick the higher one only if you can show work that matches its wording.' },
+  { q: 'Can I use AI to write my self appraisal?', a: 'Only if your company allows the tool, and never with client, employer or personal data you are not allowed to use. Check every line, because an invented number is still your claim.' },
+];
+
+const jsonLdExtras = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="salary-growth"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  jsonLdExtras={jsonLdExtras}
+  salesHref={serviceHref}
+  salesLabel="Get Career Guidance for Working Professionals"
+>
+  <p class="lead-para">
+    <strong>To write self appraisal comments, state the work, your own part, what changed and the proof someone can check.</strong> Leave out praise words. The same record supports your next pay talk, and higher pay that you save brings financial freedom closer.
+  </p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>One comment per piece of work: <strong>work, your part, result, proof, who can confirm it.</strong></li>
+      <li>Lead with claims that have proof. Shrink or fix the ones that do not.</li>
+      <li>Remove client names, personal details and private figures before you paste.</li>
+    </ul>
+  </div>
+
+  <h2 id="builder">How to write self appraisal comments from your own work</h2>
+  <p>Copied sample lines sound like everyone else. Type up to five things you did, and get comments made only from your facts, with a warning on any claim that has no proof.</p>
+
+  <SelfAppraisalBuilder />
+
+  <p>
+    If your reviews keep going well and your pay or role does not move, see our <a href={serviceHref}>career guidance for working professionals</a>. More on raising income sits in our <a href="/blog/salary-growth/">salary growth guides</a>.
+  </p>
+
+  <nav class="jump-nav" aria-label="Article sections">
+    <p class="jump-nav__label">Jump to section</p>
+    <ul>
+      {jumpLinks.map((l) => <li><a href={`#${l.id}`}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <h2 id="examples">Self appraisal comments examples: weak and strong</h2>
+  <p>All four examples and their numbers are invented to show the pattern. Never borrow a number.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Work area</th><th>Weak comment</th><th>Comment with proof</th></tr></thead>
+      <tbody>
+        {examples.map((e) => (
+          <tr>
+            <td data-label="Work area"><strong>{e.area}</strong></td>
+            <td data-label="Weak comment">{e.weak}</td>
+            <td data-label="Comment with proof">{e.strong}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p><strong>A result counts for more than a task.</strong> "I raised replies by 20 percent" says more than "I sent the emails", if the 20 percent is real.</p>
+
+  <h2 id="proof">No numbers? Use this as proof</h2>
+  <div class="sa-grid">
+    {proofKinds.map((p) => (
+      <div class="sa-card"><p class="sa-card__label">{p.t}</p><p>{p.b}</p></div>
+    ))}
+  </div>
+  <p>If you have none of these, start a short record today: date, what you did, what changed and who saw it. A <a href="/blog/career-guidance/weekly-career-review-template/">weekly career review</a> keeps it from being rebuilt from memory at appraisal time.</p>
+  <p><strong>Each proved result also joins your high-income skill portfolio:</strong> you can use it at the next review, in an interview or with your own customer, once private details are removed.</p>
+
+  <h2 id="hard-parts">Missed targets, weak areas and team work</h2>
+  <ol class="rich-list">
+    <li><strong>A missed target.</strong> Give the target, where you reached, the main reason and what you changed. Do not hide it behind a long list of small wins.</li>
+    <li><strong>A weak area.</strong> Choose a real one and attach one action your manager can see. "I am a perfectionist" fools nobody.</li>
+    <li><strong>Team work.</strong> Say "we" for the result and "I" for your part. Claiming the whole result can cost you the trust of the people who would confirm it.</li>
+  </ol>
+
+  <h2 id="private">What to leave out of your comments</h2>
+  <p>Appraisal forms can be read by more people than your manager. Keep out anything you would not be allowed to forward.</p>
+  <ul>
+    <li>Client and customer names, unless your company's own form asks for them.</li>
+    <li>Phone numbers, emails, ID or account numbers of any person.</li>
+    <li>Unreleased plans, passwords, and private revenue or margin figures. A percentage is not automatically safe either.</li>
+    <li>Complaints about a colleague. Raise those through the proper channel.</li>
+    <li>Do not paste employer or client data into an outside AI tool unless you are allowed to.</li>
+  </ul>
+
+  <h2 id="raise">From appraisal comments to a raise</h2>
+  <p>Proof matters most when you ask for money with evidence of value, not need. Ask your manager what success looks like in the next six months, write the answer down and collect proof against it.</p>
+  <div class="highlight-box">
+    <p><strong>Pick your strongest ready comment</strong> and turn it into a pay request with our <a href={raiseHref}>salary raise scripts</a>. A good review does not set your pay by itself, so name the figure and the date you want an answer.</p>
+  </div>
+  <p>Even strong comments meet limits: your hours, the pay range for your role, and how much of the value you create the company keeps. Check yours with the <a href="/blog/salary-growth/is-my-career-scalable/">career scalability test</a>, or see <a href="/blog/career-guidance/how-to-get-promoted-faster-india/">how to get promoted faster</a> if the next role is the better move.</p>
+  <p>If the raise comes, decide first where it goes. Our rule is at least half of every raise into skills, ownership or savings.</p>
+
+  <h2 id="faq">FAQs on self appraisal comments</h2>
+  <div class="faq-accordion">
+    {faqItems.map((f) => (
+      <details class="faq-item" open>
+        <summary>{f.q}</summary>
+        <div class="faq-a">{f.a}</div>
+      </details>
+    ))}
+  </div>
+
+  <p><strong>Next step:</strong> open your proof for one piece of work and check that the number in your comment matches it.</p>
+
+  <style>
+    h2[id]{scroll-margin-top:108px}
+    .jump-nav{border:1px solid rgba(45,212,191,.2);border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:rgba(45,212,191,.05)}
+    .jump-nav__label{font-size:11px!important;text-transform:uppercase;letter-spacing:.11em;color:#2dd4bf!important;font-weight:800;margin:0 0 .6rem!important}
+    .jump-nav ul{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.2rem .8rem}
+    .jump-nav li{margin:0!important}
+    .jump-nav a{display:flex;align-items:center;min-height:44px}
+    .sa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1.2rem 0}
+    .sa-card{border:1px solid rgba(255,255,255,.1);border-top:3px solid #2dd4bf;border-radius:14px;padding:1rem;background:rgba(255,255,255,.03)}
+    .sa-card:nth-child(2n){border-top-color:#e5b84a}
+    .sa-card:nth-child(3n){border-top-color:#a78bfa}
+    .sa-card{transition:transform .18s ease}
+    @media (hover:hover){.sa-card:hover{transform:translateY(-3px)}}
+    .sa-card p{margin:.3rem 0!important;font-size:.94rem!important;line-height:1.65!important}
+    .sa-card__label{font-weight:800;color:#fff}
+    .highlight-box{border-left:3px solid #e5b84a;border-radius:0 14px 14px 0;padding:.9rem 1.1rem;background:rgba(229,184,74,.06);margin:1.2rem 0}
+    .rich-list{padding-left:0!important}
+    .rich-list li{padding:.7rem .9rem;margin:.5rem 0!important;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.03);list-style-position:inside}
+    .rich-list li::marker{color:#e5b84a;font-weight:800}
+  </style>
+</BlogPostLayout>
