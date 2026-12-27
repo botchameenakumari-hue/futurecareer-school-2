@@ -596,6 +596,10 @@ const covers = new Map([
   ['/blog/college-degrees/computer-courses-for-arts-students-india/', ['/images/blog/covers/computer-courses-for-arts-students-india-cover.webp', 'Art books and color swatches beside a laptop and camera.', '/images/blog/covers/computer-courses-for-arts-students-india-cover-social.jpg']],
   ['/blog/college-degrees/courses-for-school-students-class-8-to-12-india/', ['/images/blog/covers/courses-for-school-students-class-8-to-12-india-cover.webp', 'A robot kit, microscope and art supplies on a school table.', '/images/blog/covers/courses-for-school-students-class-8-to-12-india-cover-social.jpg']],
   ['/blog/college-degrees/courses-for-weak-students-after-10th-india/', ['/images/blog/covers/courses-for-weak-students-after-10th-india-cover.webp', 'A teenager practices a circuit in a vocational workshop.', '/images/blog/covers/courses-for-weak-students-after-10th-india-cover-social.jpg']],
+  ['/blog/skills/how-to-build-vocabulary-skills-english-india/', ['/images/blog/covers/how-to-build-vocabulary-skills-english-india-cover.webp', 'A student studies flashcards beside an open dictionary.', '/images/blog/covers/how-to-build-vocabulary-skills-english-india-cover-social.jpg']],
+  ['/blog/skills/how-to-improve-public-speaking-skills-india/', ['/images/blog/covers/how-to-improve-public-speaking-skills-india-cover.webp', 'A student rehearses a talk for a small seminar group.', '/images/blog/covers/how-to-improve-public-speaking-skills-india-cover-social.jpg']],
+  ['/blog/skills/how-to-improve-sales-and-negotiation-skills-india/', ['/images/blog/covers/how-to-improve-sales-and-negotiation-skills-india-cover.webp', 'A professional and shop owner discuss a product sample.', '/images/blog/covers/how-to-improve-sales-and-negotiation-skills-india-cover-social.jpg']],
+  ['/blog/skills/how-to-improve-writing-skills-india/', ['/images/blog/covers/how-to-improve-writing-skills-india-cover.webp', 'A writer edits a printed draft beside a laptop.', '/images/blog/covers/how-to-improve-writing-skills-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
