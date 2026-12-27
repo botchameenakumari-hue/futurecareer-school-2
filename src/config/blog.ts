@@ -8830,4 +8830,49 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 6,
   },
+  {
+    categorySlug: 'job-search',
+    slug: 'can-i-resign-during-probation-period-india',
+    title: "Can I resign during probation period? Find your last working day",
+    description:
+      "Can I resign during probation period in India? Usually yes, on the terms in your letter. Free tool: your last working day and a resignation letter to copy.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'should-i-accept-a-counter-offer',
+    title: "Should I accept a counter offer? Check your reasons first",
+    description:
+      "Should I accept a counter offer? Only if it fixes why you wanted to leave, in writing. Free check: a verdict and the questions to put to HR.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'job-search',
+    slug: 'how-to-ask-for-a-job-referral',
+    title: "How to Ask for a Referral for a Job: Friend to Stranger",
+    description:
+      "How to ask for a referral: name the exact job, show one piece of work and let them say no. Build your message and one follow-up in your browser.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-raise-freelance-rates-with-existing-clients',
+    title: "How to increase freelance rates with existing clients without betting your income",
+    description:
+      "How to increase freelance rates with existing clients: raise on proof, check what you lose if one client leaves, then send a short notice. Planner inside.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'client-not-paying-freelancer-india',
+    title: "Client not paying a freelancer: what to do in India",
+    description:
+      "Client not paying? Remind in writing, offer two parts, then send a formal notice. Enter your dates and proof to get today’s step and message.",
+    publishedAtISO: '2026-12-27',
+    readTimeMinutes: 6,
+  },
 ];
