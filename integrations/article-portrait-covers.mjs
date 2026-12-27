@@ -664,6 +664,10 @@ const covers = new Map([
   ['/blog/career-options/is-fitness-training-a-good-career-in-india/', ['/images/blog/covers/is-fitness-training-a-good-career-in-india-cover.webp', 'A trainer coaches a client through a kettlebell lift in a gym.', '/images/blog/covers/is-fitness-training-a-good-career-in-india-cover-social.jpg']],
   ['/blog/career-options/physical-education-career-options/', ['/images/blog/covers/physical-education-career-options-cover.webp', 'A physical-education teacher leads a school-field warm-up.', '/images/blog/covers/physical-education-career-options-cover-social.jpg']],
   ['/blog/career-options/sports-science-and-exercise-careers-india/', ['/images/blog/covers/sports-science-and-exercise-careers-india-cover.webp', 'An athlete runs inside a motion-capture laboratory.', '/images/blog/covers/sports-science-and-exercise-careers-india-cover-social.jpg']],
+  ['/blog/career-options/mba-entrepreneurship-and-startup-careers-india/', ['/images/blog/covers/mba-entrepreneurship-and-startup-careers-india-cover.webp', 'A product prototype, packages and dispatch gear fill a small startup studio.', '/images/blog/covers/mba-entrepreneurship-and-startup-careers-india-cover-social.jpg']],
+  ['/blog/freelancing-business/how-to-become-a-solopreneur-india/', ['/images/blog/covers/how-to-become-a-solopreneur-india-cover.webp', 'A small-business owner packs a handmade order in a home studio.', '/images/blog/covers/how-to-become-a-solopreneur-india-cover-social.jpg']],
+  ['/blog/freelancing-business/how-to-become-an-independent-consultant-india/', ['/images/blog/covers/how-to-become-an-independent-consultant-india-cover.webp', 'An independent consultant reviews a small-business process with a client.', '/images/blog/covers/how-to-become-an-independent-consultant-india-cover-social.jpg']],
+  ['/blog/freelancing-business/how-to-monetize-your-skills-online-india/', ['/images/blog/covers/how-to-monetize-your-skills-online-india-cover.webp', 'A craft instructor records a tutorial in a home studio.', '/images/blog/covers/how-to-monetize-your-skills-online-india-cover-social.jpg']],
 ]);
 
 const coverCaptions = new Map([
