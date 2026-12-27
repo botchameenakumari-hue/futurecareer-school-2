@@ -17,6 +17,16 @@ The page-to-image mapping and current asset files are the source of truth. Reuse
 - Write alt text for what the image communicates to someone who cannot see it. Keep it accurate and concise; do not use it as a keyword field or a visible caption. Use empty alt text for purely decorative images.
 - Before replacing an existing asset, compare it with the page and the rendered version. Preserve useful work; change it only when the mismatch or defect is clear.
 
+## Owner's latest review requirements
+
+- Keep the artwork in the site's voice. Do not make it look like a generic AI illustration, a staged stock photo, or a developer's SEO placeholder. Prefer clear editorial illustration, diagrams, comparisons, route maps, and useful still life scenes. Use people only when their action explains the subject; avoid fake-looking photorealistic portraits.
+- A supporting visual must carry useful information from its own page: a real choice, process, relationship, trade-off, evidence, or next step. A decorative image or a shallow diagram with empty labels does not meet this bar. Use the page's actual facts and explain enough for the visual to stand on its own.
+- Any words printed in artwork must be written for the site's audience. Never address the developer or describe the asset as a "page", "infographic", or SEO target. Do not repeat a nearby heading as a decorative tag. A short label is appropriate only when it helps explain the visual.
+- Do not use alt text or captions as keyword stuffing. Alt text should say what a meaningful image communicates; visible captions should add context the image cannot carry by itself. Leave decorative art with empty alt text.
+- Review shared art across blog routes. Reuse it only when the subject and information fit each page; where the content differs, make a distinct visual. Never change an existing page's image just to satisfy a count.
+- For mobile review, check the actual rendered artwork at 360px and 390px. Text in an image must remain comfortably readable without zoom, and the crop must preserve every important label and object. Do not claim that an upscale fixes soft or tiny text.
+- Keep all project work and generated assets on D:. Do not create new project files on C:.
+
 ## Wiring (so context is not lost)
 
 - Mapping from every page to its image id and meaningful alt text: `src/config/bofuImages.ts`. Check this map and the rendered page before changing an assignment.
