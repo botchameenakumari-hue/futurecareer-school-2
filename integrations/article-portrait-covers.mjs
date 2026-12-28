@@ -989,6 +989,8 @@ const coverCaptions = new Map([
   covers.set('/blog/skills/skill-stack-generator-for-career/', ['/images/blog/covers/skill-stack-generator-for-career-cover-v1.webp', 'A career skill stack combines a core skill with complementary strengths.', '/images/blog/covers/skill-stack-generator-for-career-cover-v1-social.jpg']);
   covers.set('/blog/skills/specialist-or-generalist-for-higher-income/', ['/images/blog/covers/specialist-or-generalist-for-higher-income-cover-v1.webp', 'Focused expertise and a broad skill set lead to different earning paths.', '/images/blog/covers/specialist-or-generalist-for-higher-income-cover-v1-social.jpg']);
   covers.set('/blog/skills/which-skill-can-i-sell-in-3-months/', ['/images/blog/covers/which-skill-can-i-sell-in-3-months-cover-v1.webp', 'A first sellable skill grows from practice, a work sample and a small offer.', '/images/blog/covers/which-skill-can-i-sell-in-3-months-cover-v1-social.jpg']);
+covers.set('/blog/career-change/upskilling-for-career-change-india/', ['/images/blog/career-change/upskilling-for-career-change-india/upskilling-for-career-change-india-hero.webp', 'A learner studies a skill plan beside course notes and a project chart.', '/images/blog/career-change/upskilling-for-career-change-india/upskilling-for-career-change-india-social.jpg']);
+
 const portraitSource = (key) => key.startsWith('/images/') ? key : '/images/blog/individual-portraits/' + key + '.webp';
 
 export function isCaptionOptionalPortrait(route, key, src) {
