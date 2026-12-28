@@ -1,0 +1,46 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="aiverify" class="fx-tool" aria-labelledby="aiverify-title">
+  <h2 id="aiverify-title">AI output checklist before sending</h2>
+  <p>Choose what you are sending and how much harm a mistake would do. You get a checklist to copy. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> compare with something independent: the source document, real data, a test or a person who knows. The greater the harm, the stronger the check.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>What is it?<select name="type"><option value="">Choose one</option><option value="text">Text or a document</option><option value="numbers">Figures or a spreadsheet</option><option value="code">Code or an automation</option><option value="facts">Research or factual claims</option><option value="image">Images or video</option></select></label>
+      <label>If it is wrong<select name="harm"><option value="">Choose one</option><option value="low">Minor, easy to fix</option><option value="mid">Client loses time, money or face</option><option value="high">Money, law, health or safety harm</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Make the checklist</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  const C = {
+    text: ['Read every line against the brief and the source.', 'Check names, dates, prices and promises.', 'Remove claims you cannot show.', 'Read it aloud once for tone.'],
+    numbers: ['Recalculate totals by a second method.', 'Trace five figures back to the source records.', 'Check units, periods and missing rows.', 'Ask whether the result is believable at all.'],
+    code: ['Run it on test data, including empty and wrong input.', 'Check what it can change or delete.', 'Remove keys and passwords from the code.', 'Keep a way to undo.'],
+    facts: ['Open each source yourself and confirm it says that.', 'Check the date of the information.', 'Look for one source that disagrees.', 'Mark anything you could not confirm.'],
+    image: ['Check hands, text, logos and backgrounds.', 'Confirm you may use every person, brand and asset.', 'Do not present made images as real events or results.', 'View it on a phone.'],
+  };
+  setup('aiverify', { type: 'facts', harm: 'mid' }, (value) => {
+    if (!value('type') || !value('harm')) return 'Choose what it is and how much harm a mistake would do.';
+    const items = [...C[value('type')]];
+    if (value('harm') !== 'low') items.push('Sleep on it or check it again after a break, then check what you skipped.');
+    if (value('harm') === 'high') items.push('Have a qualified person review it before it is used. Say in writing what was and was not checked.');
+    items.push('Do not treat the same AI, or a second AI agreeing, as a check.');
+    return [
+      { h: value('harm') === 'high' ? 'Full check, with a qualified reviewer' : value('harm') === 'mid' ? 'Careful check' : 'Quick check' },
+      { list: items },
+      { copy: items.map((x) => '[ ] ' + x).join('\n'), label: 'Copy checklist' },
+    ];
+  });
+</script>

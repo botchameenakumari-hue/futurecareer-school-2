@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^ai-proof-your-freelance-service$/, "Selling the part a tool can do alone is a price that keeps falling.", "Add judgment, responsibility and knowledge of the buyer around the task.", ["Run the ten minute test.", "Price the result.", "Check twice a year."]),
+  R(/^how-to-use-ai-without-losing-your-skill$/, "If the tool does all the thinking, your own skill stops growing.", "Try first where you want to improve, delegate the rest and keep unaided practice.", ["Sort tasks into three groups.", "Verify what is costly.", "Test yourself monthly."]),
+  R(/^services-ai-made-cheaper-what-to-sell-instead$/, "Matching a tool on price is a race you cannot win.", "Move to the harder part of the same problem while clients still pay you.", ["Ask what still goes wrong.", "Sell it once, paid.", "Package what repeats."]),
+  R(/^how-to-verify-ai-output-before-sending-to-client$/, "A confident wrong answer under your name can cost a client.", "Check against something independent, as strongly as the harm requires.", ["Open the sources.", "Recalculate figures.", "Record what was not checked."]),
   R(/^financial-freedom-by-age-calculator-india$/, "An early age with a low guess of future spending gives a number that fails when you need it.", "Set the target from real spending, then raise earning power and build ownership to reach it sooner.", ["Use at least 30 times spending.", "Aim for breathing room first.", "Recheck every year."]),
   R(/^inflation-adjusted-retirement-calculator-india$/, "A plan in today’s rupees quietly shrinks every year.", "Plan with a price rise well above the official figure and build income that can rise too.", ["Track your own cost rise.", "Update the target yearly.", "Do not leave savings idle."]),
   R(/^coast-fire-and-barista-fire-calculator-india$/, "Stopping on the strength of a hoped-for return can cost years you cannot get back.", "Treat part-way freedom as a test: keep a buffer, keep skills growing and check the zero-return case.", ["Separate buffer and invested money.", "Prove the lighter income first.", "Review each year."]),
@@ -120,6 +124,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "ai-proof-your-freelance-service": "AI and your service",
+  "how-to-use-ai-without-losing-your-skill": "AI and your skill",
+  "services-ai-made-cheaper-what-to-sell-instead": "Cheaper services",
+  "how-to-verify-ai-output-before-sending-to-client": "Checking AI work",
   "financial-freedom-by-age-calculator-india": "Freedom by a set age",
   "inflation-adjusted-retirement-calculator-india": "Future costs",
   "coast-fire-and-barista-fire-calculator-india": "Coast and Barista FIRE",

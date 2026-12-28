@@ -9460,4 +9460,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'ai-future',
+    slug: 'ai-proof-your-freelance-service',
+    title: "How to AI Proof Your Freelance Service: A Six Point Check",
+    description:
+      "Score your freelance service for AI risk: can the buyer do it alone, are prices falling, and what judgment, ownership and trust can you add.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'ai-future',
+    slug: 'how-to-use-ai-without-losing-your-skill',
+    title: "How to Use AI Without Losing Your Skill: Simple Rules",
+    description:
+      "Stay sharp while using AI: try first on skills you sell, delegate what you only need done, verify what is costly and keep unaided practice.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'ai-future',
+    slug: 'services-ai-made-cheaper-what-to-sell-instead',
+    title: "AI Made My Service Cheaper: What to Sell Instead",
+    description:
+      "If AI is pushing your freelance price down, move to the harder part of the same problem. Pick your work and get offers to test with buyers.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'ai-future',
+    slug: 'how-to-verify-ai-output-before-sending-to-client',
+    title: "How to Verify AI Output Before Sending It to a Client",
+    description:
+      "A checklist for checking AI text, figures, code, research and images against independent sources before a client or manager sees them.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];
