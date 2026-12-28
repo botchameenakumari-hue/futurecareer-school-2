@@ -63,7 +63,7 @@ export const BOFU_PAGE_IMAGES: Record<string, string> = {
   "career-counselling-for-parents": "hero-school-students-parents",
   "career-counselling-for-school-students": "hero-school-students-parents",
   "career-counselling-for-students": "hero-school-students-parents",
-  "career-guidance-after-10th": "hero-school-students-parents",
+  "career-guidance-after-10th": "hero-stream-specific",
   "career-guidance-for-confused-students": "hero-school-students-parents",
   "career-guidance-for-low-board-scores": "hero-school-students-parents",
   "student-career-guidance": "hero-school-students-parents",
