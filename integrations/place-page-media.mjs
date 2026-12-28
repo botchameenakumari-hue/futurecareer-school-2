@@ -1770,7 +1770,9 @@ function wrapNativeArticleStructures(html) {
       ? tag.replace(/\bclass="([^"]*)"/i, (match, value) => 'class="' + (value.split(/\s+/).includes(name) ? value : value + ' ' + name) + '"')
       : tag.replace(/^(<(?:ol|ul|li)\b)/i, '$1 class="' + name + '"');
     let open = addClass(originalOpen, 'article-live-items');
-    open = addClass(open, type === 'chain' ? 'article-live-items--chain' : 'article-live-items--checklist');
+    if (type === 'chain' || type === 'checklist') {
+      open = addClass(open, type === 'chain' ? 'article-live-items--chain' : 'article-live-items--checklist');
+    }
     const markedItems = items.map((item) => item.replace(/<li\b[^>]*>/i, (tag) =>
       addClass(addClass(tag, 'article-live-item'), 'article-live-item--plain')));
     return makeFigure(open + markedItems.join('') + close, type, labelForPart(title, index, total));
@@ -1784,7 +1786,9 @@ function wrapNativeArticleStructures(html) {
       ? tag.replace(/\bclass="([^"]*)"/i, (match, value) => 'class="' + (value.split(/\s+/).includes(name) ? value : value + ' ' + name) + '"')
       : tag.replace(/^(<[\w:-]+\b)/i, '$1 class="' + name + '"');
     let open = addClass(originalOpen, 'article-live-items');
-    open = addClass(open, type === 'chain' ? 'article-live-items--chain' : 'article-live-items--checklist');
+    if (type === 'chain' || type === 'checklist') {
+      open = addClass(open, type === 'chain' ? 'article-live-items--chain' : 'article-live-items--checklist');
+    }
     const markedItems = items.map((item) => {
       const location = item.sourceCodeLocation;
       if (!location || location.startOffset == null || location.endOffset == null) return null;
@@ -1831,13 +1835,16 @@ function wrapNativeArticleStructures(html) {
       }
       const containerClasses = classes(node);
       const isCardCollection = node.tagName === 'div'
-        && containerClasses.some((name) => /^(?:mistake-list|mistakes-list|checkpoint-list|ladder|strand-grid|switcher-grid|step-stack|step-grid|steps)$/i.test(name));
+        && containerClasses.some((name) => /^(?:mistake-list|mistakes-list|checkpoint-list|ladder|strand-grid|switcher-grid|step-stack|step-grid|steps|feature-grid|work-style-grid|lane-grid|track-grid|path-grid|proof-grid|route-grid|non-coding-grid)$/i.test(name));
       if (!nextFigure && !nextDetails && !nextNav && isCardCollection && node.sourceCodeLocation) {
         const items = elementChildren(node).filter((child) => child.tagName === 'article' || child.tagName === 'div');
-        if (items.length >= 2 && items.length <= 10) {
+        const collectionText = plainText(sectionHtml.slice(node.sourceCodeLocation.startOffset, node.sourceCodeLocation.endOffset));
+        const hasPromotionalFiller = /this guide is part of our set of career option guides|earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income|high income opportunities come from finished work in one lane|spend the rest on tools practice and a reserve|the rest can fund a laptop practice time and a reserve|this point needs evidence before choosing|proof you can show supports an earlier path to financial freedom|strongest growth first/i.test(collectionText);
+        if (!hasPromotionalFiller && items.length >= 2 && items.length <= 10) {
           const stepCollection = containerClasses.some((name) => /^(?:ladder|switcher-grid|step-stack|step-grid|steps)$/i.test(name))
             || items.some((item) => classes(item).some((name) => /(?:^|-)step$/i.test(name)));
-          candidates.push({ type: 'cards', node, target: node, items, visualType: stepCollection ? 'chain' : 'checklist' });
+          const detailCollection = containerClasses.some((name) => /^(?:feature-grid|work-style-grid|lane-grid|track-grid|path-grid|proof-grid|route-grid|non-coding-grid)$/i.test(name));
+          candidates.push({ type: 'cards', node, target: node, items, visualType: stepCollection ? 'chain' : detailCollection ? 'detail' : 'checklist' });
         }
       }
       for (const child of node.childNodes || []) collect(child, nextFigure, nextDetails, nextNav, inList || isList);
@@ -1883,7 +1890,7 @@ function wrapNativeArticleStructures(html) {
         const collectionLocation = candidate.node.sourceCodeLocation;
         const collectionHtml = sectionHtml.slice(collectionLocation.startOffset, collectionLocation.endOffset);
         const collectionClasses = classes(candidate.node);
-        const perCard = collectionClasses.includes('mistakes-list') ? 1 : 2;
+        const perCard = collectionClasses.includes('mistakes-list') || candidate.visualType === 'detail' ? 1 : 2;
         const chunks = [];
         for (let item = 0; item < candidate.items.length; item += perCard) chunks.push(candidate.items.slice(item, item + perCard));
         const figures = chunks.map((chunk, index) => cardCollectionFigures(sectionHtml, collectionLocation, chunk, title, candidate.visualType, index + 1, chunks.length));
