@@ -753,6 +753,11 @@ const covers = new Map([
 ]);
 
 const coverCaptions = new Map([
+  ['/blog/career-change/career-plateau-how-to-break-through-india/', 'Build visible proof of new scope before deciding whether the ceiling is internal or structural.'],
+  ['/blog/career-change/it-to-non-it-career-switch-india/', 'Carry your problem-solving skills into a new field, and test the fit before resigning.'],
+  ['/blog/career-change/upskilling-for-career-change-india/', 'A sustainable skill switch is built around the real working week: protected learning time, applied work, and a finish line.'],
+  ['/blog/career-options/e-commerce-operations-career-india-how-to-get-into-ecommerce-ops/', 'A practical e-commerce operations path starts with a specific function, not a vague job title.'],
+  ['/blog/stream-selection/cuet-vs-jee-which-is-better-for-career/', 'The right exam depends on the career destination, preparation runway and kind of work the student wants to sustain.'],
   ['/blog/career-options/social-work-degree-and-msw-careers-india/', 'Field practice connects community visits with careful records and clear boundaries.'],
   ['/blog/career-options/actuarial-science-careers/', 'Actuaries test uncertainty so insurers and households can decide how to prepare before a loss.'],
   ['/blog/career-options/is-forensic-science-a-good-career/', 'A lab finding matters only when its collection, handling and reasoning can stand up to scrutiny.'],
