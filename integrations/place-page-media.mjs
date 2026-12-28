@@ -1231,8 +1231,11 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   if (singleProofFigure && /^FAQs?$/i.test(displayHeading.trim()) && !/<p\b|<section\b|<ul\b|<ol\b/i.test(first + more)) return '';
   const hasExplanatoryContent = /<table\b|class="article-live-stat"|class="article-live-item(?:\s|")|class="article-live-answer"|class="article-live-supporting"/i.test(body);
   if (!hasExplanatoryContent) return '';
-  const ariaLabel = displayHeading || firstAnswer || caption;
-  const headingHtml = displayHeading ? `<h3>${escapeVisualText(displayHeading)}</h3>` : '';
+  const genericSummaryHeading = visual.type === 'summary'
+    && /^key ideas from this article$/i.test(displayHeading.trim());
+  const readerHeading = genericSummaryHeading ? '' : displayHeading;
+  const ariaLabel = genericSummaryHeading ? 'Summary' : readerHeading || firstAnswer || caption;
+  const headingHtml = readerHeading ? `<h3>${escapeVisualText(readerHeading)}</h3>` : '';
   const structurePattern = /<div class="[^"]*\barticle-live-table-wrap\b[^"]*"[^>]*>[\s\S]*?<\/div>|<(ol|ul)\b[^>]*>[\s\S]*?<\/\1>/g;
   const structures = [...body.matchAll(structurePattern)].map(([markup]) => {
     const tableParts = markup.match(/^(<div class="[^"]*\barticle-live-table-wrap\b[^"]*"[^>]*>\s*<table\b[^>]*>\s*<thead\b[^>]*>[\s\S]*?<\/thead>\s*<tbody\b[^>]*>)([\s\S]*?)(<\/tbody>\s*<\/table>\s*<\/div>)$/);
@@ -1270,8 +1273,8 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     ? body.replace(structurePattern, () => {
       const structure = structures[structureIndex++];
       return structure.chunks.map((markup, chunkIndex) => {
-        let panelHeading = displayHeading;
-        if (structure.chunks.length > 1) panelHeading = `${displayHeading} (${chunkIndex + 1} of ${structure.chunks.length})`;
+        let panelHeading = readerHeading;
+        if (structure.chunks.length > 1 && panelHeading) panelHeading = `${panelHeading} (${chunkIndex + 1} of ${structure.chunks.length})`;
         else if (structure.kind === 'matrix' && structures.length > 1 && structure.headers.length) {
           const columns = structure.headers.slice(0, 2).join(' and ');
           if (columns && !isIncompleteVisualHeading(columns)) panelHeading = `${displayHeading}: ${columns}`;

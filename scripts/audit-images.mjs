@@ -175,7 +175,9 @@ for (const file of walk(dist)) {
         fail('stock filler or unsupported ranking in visual', route, visualText.slice(0, 150));
       if (/<th\b[^>]*>\s*Column [2-9]\s*<\/th>|data-label="Column [2-9]"/i.test(match[0]))
         fail('invented table column label', route, 'Column number fallback');
-      if (!/<h3\b/.test(match[0])) fail('live infographic heading missing', route, '');
+      const headingOmittedForGenericSummary = /data-visual-type="summary"/.test(match[0])
+        && /\baria-label="Summary"/.test(match[0]);
+      if (!/<h3\b/.test(match[0]) && !headingOmittedForGenericSummary) fail('live infographic heading missing', route, '');
       const liveHeading = (match[0].match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) || [])[1]?.replace(/<[^>]*>/g, '').trim() || '';
       const isVerbatimSectionHeading = sourceSectionHeadings.includes(normalizeVisibleText(liveHeading));
       if (!isVerbatimSectionHeading && /\b(?:too|because|although|unless|whether|than|but|and|or|with|for|from|into|to|of|in|on|by|at|as|which|that|who|what|how)$/i.test(liveHeading)) fail('live infographic heading is cut off', route, liveHeading);
