@@ -1823,8 +1823,11 @@ export default function placePageMedia() {
           await Promise.all(sequencePages.slice(i, i + 4).map(async ({ file, route }) => {
             const html = fs.readFileSync(file, 'utf8');
             const withSequence = await addArticleSequence(html, route, distDir);
-            if (withSequence !== html) {
-              fs.writeFileSync(file, withSequence);
+            // Sequence artwork is added after the first media pass, so correct
+            // intrinsic image dimensions and social metadata after it is rendered.
+            const finalized = fixSocialImage(fixImageTags(withSequence, publicDir), publicDir);
+            if (finalized !== html) {
+              fs.writeFileSync(file, finalized);
               sequences += 1;
             }
           }));
