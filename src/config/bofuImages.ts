@@ -145,7 +145,7 @@ export const BOFU_PAGE_IMAGES: Record<string, string> = {
   "career-planning-session-online": "hero-online-session",
   "counselling-for-career-planning": "hero-online-session",
   "free-career-counselling-session": "hero-online-session",
-  "hire-a-career-coach": "hero-online-session",
+  "hire-a-career-coach": "hero-evaluation",
   "one-on-one-career-coaching-session": "hero-online-session",
   "online-career-counselling-services": "hero-online-session",
   "trial-career-counselling-session": "hero-online-session",
