@@ -1440,6 +1440,19 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   const hasAuthoredServiceCover = className === 'resource-visual' && /<figure\b[^>]*class="[^"]*\bbofu-image\b[^"]*"/i.test(html);
   let visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
   if (className === 'article-visual') visuals = visuals.flatMap(splitVisualBundlesBySourceSection);
+  if (className === 'article-visual') {
+    const headings = headingTargets(html);
+    const sectionsWithLiveTables = new Set(headings.flatMap((heading, index) => {
+      if (!heading.id) return [];
+      const section = html.slice(heading.end, headings[index + 1]?.start ?? html.length)
+        .replace(/<(figure|details|nav)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+      return /<table\b/i.test(section) ? [heading.id] : [];
+    }));
+    // Native section tables are rendered as selectable, responsive HTML below.
+    // Do not add a second generated matrix for the same section.
+    visuals = visuals.filter((visual) => !(visual.type === 'matrix'
+      && visual.sourceSections?.some((sectionId) => sectionsWithLiveTables.has(sectionId))));
+  }
   const preserveReviewedArticleVisuals = className === 'article-visual'
     && /<figure\b(?=[^>]*\bclass="[^"]*\b(?:article-cover|article-cover-visual|article-visual)(?:\s|")[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(html);
   // Keep the authored service cover as the only cover; add route visuals that explain the page.
@@ -1817,9 +1830,19 @@ function wrapNativeArticleStructures(html) {
       if (!nextFigure && !nextDetails && !nextNav && node.tagName === 'table' && node.sourceCodeLocation) {
         let target = node;
         const parent = node.parentNode;
+        let tableTitle = title;
         if (parent?.tagName === 'div' && classes(parent).some((name) => /^(?:table-wrap|table-scroll|table-responsive)$/i.test(name))
           && elementChildren(parent).length === 1 && parent.sourceCodeLocation) target = parent;
-        candidates.push({ type: 'table', node, target });
+        for (let ancestor = parent; ancestor && ancestor.tagName; ancestor = ancestor.parentNode) {
+          if (!classes(ancestor).includes('track-card')) continue;
+          const trackHeading = findFirst(ancestor, (child) => child.tagName === 'h3');
+          const trackBadge = findFirst(ancestor, (child) => classes(child).includes('track-badge'));
+          const context = [trackBadge && plainText(readText(trackBadge)), trackHeading && plainText(readText(trackHeading))]
+            .filter(Boolean).join(': ');
+          if (context) tableTitle = context;
+          break;
+        }
+        candidates.push({ type: 'table', node, target, title: tableTitle });
       }
       const isList = node.tagName === 'ol' || node.tagName === 'ul';
       if (!nextFigure && !nextDetails && !nextNav && isList && !inList && node.sourceCodeLocation) {
@@ -1853,16 +1876,21 @@ function wrapNativeArticleStructures(html) {
     collect(sectionDoc);
     const unique = [];
     const ranges = [];
-    for (const candidate of candidates.sort((a, b) => (a.target.sourceCodeLocation?.startOffset ?? 0) - (b.target.sourceCodeLocation?.startOffset ?? 0))) {
+    for (const candidate of candidates.sort((a, b) => Number(b.type === 'table') - Number(a.type === 'table')
+      || (a.target.sourceCodeLocation?.startOffset ?? 0) - (b.target.sourceCodeLocation?.startOffset ?? 0))) {
       const location = candidate.target.sourceCodeLocation;
       if (!location || location.startOffset == null || location.endOffset == null) continue;
+      const repeatsVisibleTable = candidate.type === 'cards'
+        && /<figure\b(?=[^>]*\bclass="[^"]*\barticle-live-visual\b)(?=[^>]*\bdata-visual-type="matrix")[^>]*>/i.test(sectionHtml)
+        && candidate.items.some((item) => findFirst(item, (node) => node.tagName === 'table'));
+      if (repeatsVisibleTable) continue;
       if (ranges.some(([start, end]) => location.startOffset < end && location.endOffset > start)) continue;
       ranges.push([location.startOffset, location.endOffset]);
       if (candidate.type === 'table') {
         const tableLocation = candidate.node.sourceCodeLocation;
         if (!tableLocation || tableLocation.startOffset == null || tableLocation.endOffset == null) continue;
         const tableHtml = sectionHtml.slice(tableLocation.startOffset, tableLocation.endOffset);
-        const figures = tableFigures(tableHtml, title);
+        const figures = tableFigures(tableHtml, candidate.title || title);
         if (figures && !hasPromotionalFiller(figures)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures });
       } else if (candidate.type === 'list') {
         const listLocation = candidate.node.sourceCodeLocation;
