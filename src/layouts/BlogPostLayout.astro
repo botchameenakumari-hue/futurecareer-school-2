@@ -21,6 +21,8 @@ export interface Props {
   category: string;
   noindex?: boolean;
   showScalabilityLens?: boolean;
+  // Put the page's own answer above the shared book and scalability boxes.
+  answerFirst?: boolean;
   publishedAt?: string;
   modifiedAt?: string;
   publishedLabel?: string;
@@ -44,6 +46,7 @@ const {
   category,
   noindex = false,
   showScalabilityLens = true,
+  answerFirst = false,
   publishedAt,
   modifiedAt,
   publishedLabel,
@@ -240,9 +243,11 @@ const jsonLd = [
     </header>
 
     <article class="container post-body">
-      <BookView />
-      {showScalabilityLens && <ScalabilityLens category={category} title={title} slug={currentSlug} />}
+      {!answerFirst && <BookView />}
+      {!answerFirst && showScalabilityLens && <ScalabilityLens category={category} title={title} slug={currentSlug} />}
       <slot />
+      {answerFirst && <BookView />}
+      {answerFirst && showScalabilityLens && <ScalabilityLens category={category} title={title} slug={currentSlug} />}
     </article>
 
     <LinkDirectorySection
