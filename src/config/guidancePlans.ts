@@ -38,7 +38,7 @@ export const STUDENT_GUIDANCE_PLAN: GuidancePlanContent = {
   offerLabel: 'Limited-time student offer',
   comparePrice: '\u20B93000',
   price: '\u20B9250',
-  priceNote: 'for the first 1-on-1 session',
+  priceNote: 'for the first session',
   summary:
     "Practical student {{service}} before the wrong path wastes years, money, and future readiness.",
   supportLine:
@@ -56,10 +56,10 @@ export const STUDENT_GUIDANCE_PLAN: GuidancePlanContent = {
   continuationComparePrice: '\u20B929000',
   continuationPrice: '\u20B912000',
   continuationPriceNote:
-    'Includes the 1-on-1 and up to 24 small-group sessions across the year.',
+    'Includes the first session and up to 24 small-group sessions across the year.',
   availabilityNote: 'Online across India',
   ctaHref: BOFU_PAYMENT_LINKS.students,
-  ctaLabel: 'Book 1-on-1',
+  ctaLabel: 'Book a session',
   continuationCtaHref: BOFU_PAYMENT_LINKS.studentContinuousGuidance,
   continuationCtaLabel: 'Continuous Guidance',
 };
@@ -67,16 +67,16 @@ export const STUDENT_GUIDANCE_PLAN: GuidancePlanContent = {
 export const WORKING_PROFESSIONAL_GUIDANCE_PLAN: GuidancePlanContent = {
   audience: 'professional',
   eyebrow: 'Working Professionals',
-  tag: '1-on-1',
+  tag: 'Professional path',
   title: 'Working professional plan',
   offerLabel: 'Limited-time professional offer',
   comparePrice: '\u20B95000',
   price: '\u20B93000',
-  priceNote: 'for one 1-on-1 session',
+  priceNote: 'for one session',
   summary:
     'For professionals who need clearer pivots, stronger compensation, and higher-leverage career moves.',
   supportLine:
-    'Book one sharp 1-on-1 before stagnation, weak positioning, or a bad pivot gets more expensive.',
+    'Book one focused session before stagnation, weak positioning, or a bad pivot gets more expensive.',
   fitLabel: 'Avoid',
   fitText:
     'Salary ceilings, random upskilling, weak positioning, and pivots that waste time and money.',
@@ -88,7 +88,7 @@ export const WORKING_PROFESSIONAL_GUIDANCE_PLAN: GuidancePlanContent = {
     'AI pressure, stagnation, career pivots, and deciding which next skill move can multiply leverage.',
   availabilityNote: 'Online across India',
   ctaHref: BOFU_PAYMENT_LINKS.workingProfessionals,
-  ctaLabel: 'Book 1-on-1',
+  ctaLabel: 'Book a session',
 };
 
 
@@ -104,7 +104,7 @@ export const GUIDANCE_PLAN_PRICE_COPY = {
   studentSessionPriceText: `${formatGuidancePlanAmount(STUDENT_GUIDANCE_PLAN.price)} (limited-time price, down from ${formatGuidancePlanAmount(STUDENT_GUIDANCE_PLAN.comparePrice ?? '')})`,
   studentContinuousPriceText: `${formatGuidancePlanAmount(STUDENT_GUIDANCE_PLAN.continuationPrice ?? '')} (limited-time price, down from ${formatGuidancePlanAmount(STUDENT_GUIDANCE_PLAN.continuationComparePrice ?? '')})`,
   professionalSessionPriceText: `${formatGuidancePlanAmount(WORKING_PROFESSIONAL_GUIDANCE_PLAN.price)} (limited-time price, down from ${formatGuidancePlanAmount(WORKING_PROFESSIONAL_GUIDANCE_PLAN.comparePrice ?? '')})`,
-  studentContinuousIncludesText: 'includes the 1-on-1 and up to 24 small-group sessions across the year',
+  studentContinuousIncludesText: 'includes the first session and up to 24 small-group sessions across the year',
   freeLayerText:
-    'Career and income-growth resources and finder tools are the genuinely free layer. A live 1-on-1 session is paid counsellor time spent on a specific situation.',
+    'Career and income-growth resources and finder tools are the genuinely free layer. A live session is paid counsellor time spent on a specific situation.',
 };
