@@ -855,6 +855,17 @@ function isIncompleteVisualHeading(value) {
   ]).has(last);
 }
 
+function compactSectionHeading(value) {
+  const source = plainText(String(value || '')).replace(/[:;]+$/, '').replace(/\s+/g, ' ').trim();
+  if (!source) return '';
+  const colon = source.lastIndexOf(':');
+  const candidates = [];
+  if (colon >= 0) candidates.push(source.slice(colon + 1).trim());
+  candidates.push(source.replace(/^(?:what|how|why|where|when|the)\s+/i, '')
+    .replace(/\b(?:actually|really|realistic|the|a|an)\b/gi, ' ').replace(/\s+/g, ' ').trim());
+  candidates.push(source);
+  return candidates.find((candidate) => visualWordCount(candidate) <= 8 && !isIncompleteVisualHeading(candidate)) || '';
+}
 // Read numerical evidence from the article body, excluding existing figures.
 // Generated visual metadata can contain a plausible value with the wrong label.
 function articleEvidenceSentences(html) {
@@ -937,10 +948,15 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const sectionHeading = visual.type !== 'hero' && visual.type !== 'summary'
     ? blocks.map((block) => block.sourceSectionTitle || block.heading || '').find((value) => plainText(value).trim())
     : '';
-  const initialHeading = visual.type === 'proof' && articleEvidence
+  const specificHeading = [
+    ...blocks.flatMap((block) => [block.sourceSectionTitle, block.heading]),
+    heading,
+    visual.heading,
+  ].map(compactSectionHeading).find(Boolean) || '';
+  const initialHeading = specificHeading || (visual.type === 'proof' && articleEvidence
     ? 'Figures in context'
     : heroAnswerIsHeading ? plainText(firstAnswer).replace(/[:;]+$/, '').trim()
-      : plainText(sectionHeading || heading).replace(/[:;]+$/, '').trim();
+      : plainText(sectionHeading || heading).replace(/[:;]+$/, '').trim());
   const panelPhrases = new Set();
   const phraseKeys = (value) => {
     const words = plainText(String(value || '')).toLocaleLowerCase().match(/[\p{L}\p{N}₹%]+/gu) || [];
@@ -962,7 +978,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
     ? heading
     : ({ hero: 'A Clearer Decision', summary: 'Key Ideas to Weigh', matrix: 'Compare the Main Options', proof: 'Useful Figures', checklist: 'Questions Worth Asking', chain: 'Practical Next Steps', detail: 'Supporting Evidence' })[visual.type] || 'Career Evidence';
   const initialHeadingWords = visualWordCount(initialHeading);
-  const headingTooLong = initialHeadingWords > (visual.type === 'hero' ? 14 : 7);
+  const headingTooLong = initialHeadingWords > (visual.type === 'hero' ? 14 : 8);
   const headingIsPageTitle = visual.type !== 'hero' && normalizeHeading(initialHeading) === normalizeHeading(pageTitle);
   const headingIsIncomplete = visual.type !== 'hero' && isIncompleteVisualHeading(initialHeading);
   const displayHeading = fitHeading(
@@ -1413,6 +1429,13 @@ function splitVisualBundlesBySourceSection(visual) {
     };
   });
 }
+function sectionHasFigure(html, sectionId) {
+  const headings = headingTargets(html);
+  const index = headings.findIndex((heading) => heading.id === sectionId);
+  if (index < 0) return false;
+  const section = html.slice(headings[index].end, headings[index + 1]?.start ?? html.length);
+  return /<figure\b/i.test(section);
+}
 function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords, coverContext = null) {
   if (!generated.length) return html;
   // Route-level boilerplate heroes add a repeated title, empty wheel and filler caption.
@@ -1420,6 +1443,8 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   const hasAuthoredServiceCover = className === 'resource-visual' && /<figure\b[^>]*class="[^"]*\bbofu-image\b[^"]*"/i.test(html);
   let visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
   if (className === 'article-visual') visuals = visuals.flatMap(splitVisualBundlesBySourceSection);
+  const preserveReviewedArticleVisuals = className === 'article-visual'
+    && /<figure\b(?=[^>]*\bclass="[^"]*\b(?:article-cover|article-cover-visual|article-visual)(?:\s|")[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(html);
   // Keep the authored service cover as the only cover; add route visuals that explain the page.
   if (hasAuthoredServiceCover) visuals = visuals.filter((visual) => visual.type !== 'hero');
   if (className === 'resource-visual') {
@@ -1452,6 +1477,7 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   // supporting visuals, but do not place the pack's fallback hero a second time.
   if (hasEditorialCover) visuals = visuals.filter((visual) => visual.type !== 'hero');
   let out = html.replace(/<figure\b[^>]*class="([^"]*)"[^>]*>[\s\S]*?<\/figure>/gi, (figure, classNames) => {
+    if (preserveReviewedArticleVisuals && /(?:^|\s)(?:article-cover|article-cover-visual|article-visual)(?:\s|$)/i.test(classNames)) return figure;
     if (!/(?:^|\s)(?:article-cover|article-visual|resource-visual|bofu-image|bofu-context-visual|compass-visual|locations-hub-visual)(?:\s|$)/i.test(classNames)) return figure;
     if (preserveBofuHero && /(?:^|\s)bofu-image(?:\s|$)/i.test(classNames)) return figure;
     if (preserveBofuContext && /(?:^|\s)bofu-context-visual(?:\s|$)/i.test(classNames)) return figure;
@@ -1490,6 +1516,10 @@ function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className,
   }
   const used = new Set(); let index = 1;
   for (const visual of placedVisuals) {
+    if (preserveReviewedArticleVisuals && (!visual.sourceSections?.length || visual.sourceSections.some((id) => sectionHasFigure(out, id)))) {
+      index += 1;
+      continue;
+    }
     const figure = visual.content
       ? liveVisualFigure(visual, index, className, pageTitle, pagePhraseState, pageSourceText, articleEvidence)
       : visualFigure(visual, pageTitle, index, className);
@@ -1644,11 +1674,12 @@ function replaceBlogVisuals(html, publicDir, category, pageSlug) {
   // Page-specific art is reviewed as a set. Keep it intact instead of replacing it
   // with the generated fallback pack; the marker is added only after page review.
   const hasReviewedArtworkSet = /<figure\b(?=[^>]*\bclass="[^"]*\b(?:article-cover|article-cover-visual|article-visual)(?:\s|")[^"]*")(?=[^>]*\bdata-visual-set="authored")[^>]*>[\s\S]*?<\/figure>/i.test(withoutLegacyGeneratedImages);
-  if (hasReviewedArtworkSet) return withoutLegacyGeneratedImages.replace(/\sdata-visual-set="authored"/i, "");
+
   const placed = placeGeneratedVisuals(withoutLegacyGeneratedImages, publicDir, generatedBlogFiles(publicDir, category, pageSlug), pageTitle, 'article-visual', {
     summary: ['overview', 'why', 'what', 'meaning'], matrix: ['compare', 'comparison', 'options', 'paths', 'difference'], chain: ['steps', 'process', 'roadmap', 'plan', 'become', 'build'], checklist: ['checklist', 'questions', 'mistakes', 'avoid', 'choose'], proof: ['salary', 'pay', 'cost', 'fee', 'money', 'budget', 'time', 'years'], detail: ['background', 'context', 'why', 'what', 'overview'],
   }, { category, slug: pageSlug });
-  return restoreBlogVisualHeadings(enrichThinBlogVisuals(placed));
+  const restored = restoreBlogVisualHeadings(enrichThinBlogVisuals(placed));
+  return hasReviewedArtworkSet ? restored.replace(/\sdata-visual-set="authored"/i, "") : restored;
 }
 
 function replaceRouteVisuals(html, publicDir, route) {
