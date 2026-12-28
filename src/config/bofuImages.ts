@@ -45,11 +45,11 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "city-kolkata": "Illustration of the Victoria Memorial and a yellow taxi in Kolkata",
   "city-pune": "Illustration of the stone gateway and trees at Shaniwar Wada in Pune",
   "city-ahmedabad": "Illustration of a carved gateway and wooden houses in Ahmedabad’s old city",
-  "region-north": "Illustration of Himalayan foothills above terraced fields and a winding road",
-  "region-west": "Illustration of a sandstone stepwell overlooking a western Indian coastline",
-  "region-south": "Illustration of a palm-lined coast and a distant South Indian temple tower",
-  "region-east": "Illustration of wooden boats among the reeds of an eastern river delta",
-  "region-central": "Illustration of a sandstone fort above a river and forest on the Central Indian plateau"
+  "region-north": "Regional illustration: Himalayan peaks, terraced fields and a winding road.",
+  "region-west": "Regional illustration: a sandstone stepwell beside a western coast.",
+  "region-south": "Regional illustration: a palm-lined South Indian coast and temple tower.",
+  "region-east": "Regional illustration: boats and reeds along a broad river.",
+  "region-central": "Regional illustration: a sandstone fort above a river and forest."
 };
 
 // Keep hero metadata to useful, concise alt text. Add a visible caption only when it explains image content readers need.
