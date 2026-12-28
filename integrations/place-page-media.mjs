@@ -141,12 +141,31 @@ function setAttr(tag, name, value) {
   return tag.replace(/^<img/, `<img ${name}="${escaped}"`);
 }
 
+function conciseAltText(value) {
+  const alt = String(value || '').replace(/\s+/g, ' ').trim();
+  if (alt.length <= 125) return alt;
+  const firstSentence = alt.match(/^.*?[.!?](?=\s|$)/u)?.[0] || alt;
+  if (firstSentence.length >= 35 && firstSentence.length <= 125) return firstSentence;
+  const source = firstSentence.length < 35 ? alt : firstSentence;
+  const limit = 121;
+  const candidates = [...source.slice(0, limit).matchAll(/[,;:—–]/gu)];
+  let end = candidates.at(-1)?.index ?? -1;
+  if (end < 55) end = source.lastIndexOf(' ', limit);
+  const concise = source.slice(0, end > 0 ? end : limit).trim().replace(/[,;:—–]+$/u, '');
+  return concise.length ? concise + '.' : source.slice(0, limit).trim() + '.';
+}
 function fixImageTags(html, publicDir) {
   return html.replace(/<img\b[^>]*>/g, (tag) => {
     const src = (tag.match(/\ssrc="([^"]*)"/) || [])[1];
     if (!src) return tag;
     const local = src.replace(SITE, '');
     let next = tag;
+    const altMatch = next.match(/\salt=("([^"]*)"|'([^']*)')/i);
+    if (altMatch) {
+      const currentAlt = altMatch[2] ?? altMatch[3] ?? '';
+      const conciseAlt = conciseAltText(currentAlt);
+      if (conciseAlt !== currentAlt) next = setAttr(next, 'alt', conciseAlt);
+    }
     // The legacy career-landing prototype keeps one deliberately inline hero
     // image. It is still a real image and needs intrinsic dimensions for CLS.
     if (src.startsWith('data:image/jpeg;base64,') && /\bhero-bg\b/.test(tag)) {
