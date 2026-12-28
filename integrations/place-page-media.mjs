@@ -951,7 +951,7 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   const collidesWithEarlierPanel = (value) => phraseKeys(value).some((key) => pagePhraseState.has(key) || panelPhrases.has(key));
   const fitHeading = (value, fallback) => {
     const text = plainText(value || '').replace(/(?:,\s*|\s*[-–—:]\s*)?strongest growth first\s*[.!]?$/i, '').trim();
-    if (text && !collidesWithEarlierPanel(text)) return text;
+    if (text && !collidesWithEarlierPanel(text) && !isIncompleteVisualHeading(text)) return text;
     return fallback;
   };
   const registerPhrases = (value) => { for (const key of phraseKeys(value)) panelPhrases.add(key); };
@@ -1392,12 +1392,34 @@ function removeRepeatedDetailCopy(html) {
   return html;
 }
 
+function splitVisualBundlesBySourceSection(visual) {
+  const blocks = visual.content?.kind === 'bundle' ? visual.content.blocks || [] : [];
+  if (blocks.length < 2 || visual.placement) return [visual];
+  const groups = new Map();
+  for (const block of blocks) {
+    const id = String(block.sourceSectionId || '').trim();
+    const key = id ? `section:${id}` : 'unscoped';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(block);
+  }
+  if (groups.size < 2) return [visual];
+  return [...groups.values()].map((group) => {
+    const sourceBlock = group.find((block) => block.sourceSectionId);
+    return {
+      ...visual,
+      heading: sourceBlock?.sourceSectionTitle || sourceBlock?.heading || visual.heading,
+      sourceSections: sourceBlock ? [sourceBlock.sourceSectionId] : [],
+      content: { ...visual.content, blocks: group },
+    };
+  });
+}
 function placeGeneratedVisuals(html, publicDir, generated, pageTitle, className, keywords, coverContext = null) {
   if (!generated.length) return html;
   // Route-level boilerplate heroes add a repeated title, empty wheel and filler caption.
   // Keep the page's own cover; only add route visuals that explain route-specific content.
   const hasAuthoredServiceCover = className === 'resource-visual' && /<figure\b[^>]*class="[^"]*\bbofu-image\b[^"]*"/i.test(html);
   let visuals = generated.map((src) => cleanEditorialVisual(restoreSourceTables(visualDescriptor(src, publicDir, pageTitle), html)));
+  if (className === 'article-visual') visuals = visuals.flatMap(splitVisualBundlesBySourceSection);
   // Keep the authored service cover as the only cover; add route visuals that explain the page.
   if (hasAuthoredServiceCover) visuals = visuals.filter((visual) => visual.type !== 'hero');
   if (className === 'resource-visual') {
@@ -1552,6 +1574,7 @@ function enrichThinBlogVisuals(html) {
 }
 
 const reviewedVisualHeadings = {
+  'Which role lines to aim your objective at': 'Which role fits your objective?',
   "India Now Has One of the Largest": "India’s online learning options",
   "Research Says the Picture Is More": "The cost of switching between tasks",
   "There Is One Honest Correction Most": "Cybersecurity tracks and entry routes",
