@@ -37,6 +37,6 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       boss: ['Help them explain it', `Of course${name}. Shall I write a short note about ${job} that you can show them? I can send it today, and we can speak on ${day}.`, 'The note: their problem, what you will do, what they get, the fee and the start date.'],
       time: ['Set a date', `That is fine${name}. When would be a better time to start ${job}? I will note it and come back on that day.`, 'Keep the date. Returning when promised is part of the proof that you deliver.'],
     }[value('doubt')];
-    return [{ h: out[0] }, { copy: out[1], label: 'Copy reply' }, { p: out[2] }, { list: ['A clear no is a fine answer. Thank them.', 'Never invent a last date or a limit.'] }];
+    return [{ h: out[0] }, { copy: out[1], label: 'Copy reply' }, { p: out[2] }, ...(value('doubt') === 'boss' ? [{ h: 'The note they can forward' }, { copy: `Proposal: ${job}\nThe problem today: ____\nWhat will be done: ____\nWhat you will have at the end: ____\nFee and payment dates: ____\nStart date: ____\nQuestions: ____ (your name and number)`, label: 'Copy note' }] : []), { list: ['A clear no is a fine answer. Thank them.', 'Never invent a last date or a limit.'] }];
   });
 </script>

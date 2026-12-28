@@ -38,6 +38,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       other: ['Do not attack the other seller', `That makes sense. What do you like about their offer, and is there anything you would want done differently? My fee for ${job} includes ____ .`, 'Fill the blank with one difference they care about. If you cannot name one, work on the offer.'],
       fit: ['Part politely', `Thank you for being open. It sounds like ${job} may not be what you need right now. If that changes, I am glad to talk again.`, 'A polite goodbye can still bring you a referral.'],
     }[value('why')];
-    return [{ h: out[0] }, { copy: out[1], label: 'Copy reply' }, { p: out[2] }, { list: ['Trade, never just drop: less scope, a longer commitment or payment in advance.', 'Say your price once, calmly, and then wait.'] }];
+    const digits = (s) => Number((s.match(/[\d,]+/) || [''])[0].replace(/,/g, '')) || 0;
+    const part = digits(fee) && digits(sf) && digits(sf) < digits(fee) ? Math.round((digits(sf) / digits(fee)) * 100) : 0;
+    return [{ h: out[0] }, { copy: out[1], label: 'Copy reply' }, { p: out[2] }, ...(part ? [{ p: `Your smaller offer is ${part}% of the full fee. Check that it also takes out about that share of your work.` }] : []), { list: ['Trade, never just drop: less scope, a longer commitment or payment in advance.', 'Say your price once, calmly, and then wait.'] }];
   });
 </script>

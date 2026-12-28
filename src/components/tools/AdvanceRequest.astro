@@ -12,6 +12,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Total fee in rupees<input name="fee" autocomplete="off" placeholder="40000" /></label>
       <label>Advance (%)<input name="pct" autocomplete="off" placeholder="40" /></label>
       <label>When you will start<input name="start" autocomplete="off" placeholder="Monday" /></label>
+      <label>Your direct costs before delivery, optional<input name="costs" autocomplete="off" placeholder="6000" /></label>
       <label>Your situation<select name="case"><option value="">Choose one</option><option value="new">New client, before starting</option><option value="stages">A long job paid in stages</option><option value="nope">They asked to pay only at the end</option><option value="late">Advance is late</option></select></label>
     </div>
     <div class="fx-actions">
@@ -28,7 +29,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 <script>
   // @ts-nocheck
   import { setup } from './toolKit';
-  setup('advance', { name: 'Arjun', job: 'the website redesign', fee: '40000', pct: '40', start: 'Monday', case: 'new' }, (value, num) => {
+  setup('advance', { name: 'Arjun', job: 'the website redesign', fee: '40000', pct: '40', start: 'Monday', case: 'new', costs: '6000' }, (value, num) => {
     const fee = num('fee'), pct = num('pct');
     if (!value('job') || !fee || !value('case')) return 'Add the work, the total fee and your situation.';
     if (pct <= 0 || pct > 100) return 'The advance must be between 1 and 100 percent.';
@@ -41,7 +42,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       nope: ['Offer a smaller first step', `Hello ${name}, I understand. I do not start without an advance, but we can make the first step small: one part of ${job} for ${money(adv)}, paid in advance. If you are happy, we continue on the same terms.`],
       late: ['Remind once and hold the start date', `Hello ${name}, the advance of ${money(adv)} for ${job} has not reached me yet. I will keep your slot until ____ . Once it arrives I will confirm the new start date.`],
     }[value('case')];
-    const notes = ['Put scope, price, payment dates and ownership of the work in writing.', 'Start when the money is in your account, not when you see a screenshot.', 'Never send back the difference if someone overpays. It is a common fraud.'];
+    const costs = num('costs');
+    const notes = [...(costs ? [adv >= costs ? `The advance covers your ${money(costs)} of early costs.` : `The advance is ${money(costs - adv)} short of your early costs. Ask for at least ${Math.ceil((costs / fee) * 100)}%, or buy in stages.`] : []), 'Put scope, price, payment dates and ownership of the work in writing.', 'Start when the money is in your account, not when you see a screenshot.', 'Never send back the difference if someone overpays. It is a common fraud.'];
     return [{ h: out[0] }, { copy: out[1], label: 'Copy request' }, { table: { head: ['Part', 'Amount'], rows: [['Advance', money(adv)], ['Balance', money(rest)]] } }, { list: notes }];
   });
 </script>
