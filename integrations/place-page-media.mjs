@@ -1775,6 +1775,28 @@ function wrapNativeArticleStructures(html) {
       addClass(addClass(tag, 'article-live-item'), 'article-live-item--plain')));
     return makeFigure(open + markedItems.join('') + close, type, labelForPart(title, index, total));
   };
+  const cardCollectionFigures = (sectionHtml, collectionLocation, items, title, type, index, total) => {
+    const collectionHtml = sectionHtml.slice(collectionLocation.startOffset, collectionLocation.endOffset);
+    const originalOpen = collectionHtml.match(/^<(div|section)\b[^>]*>/i)?.[0];
+    const close = collectionHtml.match(/<\/(div|section)\s*>$/i)?.[0];
+    if (!originalOpen || !close) return null;
+    const addClass = (tag, name) => /\bclass="/i.test(tag)
+      ? tag.replace(/\bclass="([^"]*)"/i, (match, value) => 'class="' + (value.split(/\s+/).includes(name) ? value : value + ' ' + name) + '"')
+      : tag.replace(/^(<[\w:-]+\b)/i, '$1 class="' + name + '"');
+    let open = addClass(originalOpen, 'article-live-items');
+    open = addClass(open, type === 'chain' ? 'article-live-items--chain' : 'article-live-items--checklist');
+    const markedItems = items.map((item) => {
+      const location = item.sourceCodeLocation;
+      if (!location || location.startOffset == null || location.endOffset == null) return null;
+      const fragment = sectionHtml.slice(location.startOffset, location.endOffset);
+      const itemOpen = fragment.match(/^<[^>]+>/)?.[0];
+      if (!itemOpen) return null;
+      const markedOpen = addClass(addClass(itemOpen, 'article-live-item'), 'article-live-item--plain');
+      return markedOpen + fragment.slice(itemOpen.length);
+    });
+    if (markedItems.some((item) => item == null)) return null;
+    return makeFigure(open + markedItems.join('') + close, type, labelForPart(title, index, total));
+  };
 
   for (let i = 0; i < headings.length; i += 1) {
     const heading = headings[i];
@@ -1807,6 +1829,17 @@ function wrapNativeArticleStructures(html) {
           || items.length > 0 && items.every((item) => findFirst(item, (child) => child.tagName === 'a'));
         if (!navigation && items.length >= 2 && items.length <= 10) candidates.push({ type: 'list', node, target: node, items });
       }
+      const containerClasses = classes(node);
+      const isCardCollection = node.tagName === 'div'
+        && containerClasses.some((name) => /^(?:mistake-list|mistakes-list|checkpoint-list|ladder|strand-grid|switcher-grid|step-stack|step-grid|steps)$/i.test(name));
+      if (!nextFigure && !nextDetails && !nextNav && isCardCollection && node.sourceCodeLocation) {
+        const items = elementChildren(node).filter((child) => child.tagName === 'article' || child.tagName === 'div');
+        if (items.length >= 2 && items.length <= 10) {
+          const stepCollection = containerClasses.some((name) => /^(?:ladder|switcher-grid|step-stack|step-grid|steps)$/i.test(name))
+            || items.some((item) => classes(item).some((name) => /(?:^|-)step$/i.test(name)));
+          candidates.push({ type: 'cards', node, target: node, items, visualType: stepCollection ? 'chain' : 'checklist' });
+        }
+      }
       for (const child of node.childNodes || []) collect(child, nextFigure, nextDetails, nextNav, inList || isList);
     };
     collect(sectionDoc);
@@ -1823,16 +1856,26 @@ function wrapNativeArticleStructures(html) {
         const tableHtml = sectionHtml.slice(tableLocation.startOffset, tableLocation.endOffset);
         const figures = tableFigures(tableHtml, title);
         if (figures) unique.push({ start: location.startOffset, end: location.endOffset, text: figures });
-      } else {
+      } else if (candidate.type === 'list') {
         const listLocation = candidate.node.sourceCodeLocation;
         const listHtml = sectionHtml.slice(listLocation.startOffset, listLocation.endOffset);
         const itemRanges = candidate.items.map((item) => item.sourceCodeLocation).filter((range) => range?.startOffset != null && range?.endOffset != null);
         const itemHtml = itemRanges.map((range) => sectionHtml.slice(range.startOffset, range.endOffset));
-        const perCard = 2;
+        const parentClasses = classes(candidate.node.parentNode);
+        const perCard = classes(candidate.node).includes('strand-grid') || parentClasses.some((name) => /^compare-card(?:--|$)/.test(name)) ? 1 : 2;
         const chunks = [];
         for (let item = 0; item < itemHtml.length; item += perCard) chunks.push(itemHtml.slice(item, item + perCard));
-        const type = candidate.node.tagName === 'ol' ? 'chain' : 'checklist';
+        const type = candidate.visualType || (candidate.node.tagName === 'ol' ? 'chain' : 'checklist');
         const figures = chunks.map((chunk, index) => listFigures(listHtml, chunk, title, type, index + 1, chunks.length));
+        if (figures.every(Boolean)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
+      } else {
+        const collectionLocation = candidate.node.sourceCodeLocation;
+        const collectionHtml = sectionHtml.slice(collectionLocation.startOffset, collectionLocation.endOffset);
+        const collectionClasses = classes(candidate.node);
+        const perCard = collectionClasses.includes('mistakes-list') ? 1 : 2;
+        const chunks = [];
+        for (let item = 0; item < candidate.items.length; item += perCard) chunks.push(candidate.items.slice(item, item + perCard));
+        const figures = chunks.map((chunk, index) => cardCollectionFigures(sectionHtml, collectionLocation, chunk, title, candidate.visualType, index + 1, chunks.length));
         if (figures.every(Boolean)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
       }
     }
