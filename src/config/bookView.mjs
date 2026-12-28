@@ -6,6 +6,16 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^client-concentration-risk-calculator$/, "One buyer paying most of your income is a job without its protections.", "Keep the client, protect the work and add others while the money is still coming in.", ["Count clients who depend on the same person or platform as one.", "Block selling time in your week before you feel you need it.", "Build six to twelve months of essential costs."]),
+  R(/^client-profitability-calculator$/, "The largest invoice can be the worst use of your hours, and you will not see it until you count them.", "Keep work that pays well for each hour, and repair or reprice the rest.", ["Count selling, revisions and chasing payment as hours.", "Never lower a price without removing something or getting something.", "Check your floor, then price by what the result is worth."]),
+  R(/^monthly-income-goal-to-clients-needed-calculator$/, "A revenue target hides the hours it takes and the clients who will leave.", "Turn the goal into clients and hours, and raise the value of the work when the hours do not fit.", ["Count take-home after costs and tax, not money billed.", "Plan for replacing clients who leave.", "Add fixed costs only after demand is steady."]),
+  R(/^how-many-people-to-contact-to-get-one-client$/, "Quitting after a handful of messages tells you nothing about the offer.", "Count each step, fix the one that loses most people and only then send more.", ["Contact at least 30 to 50 possible buyers before judging.", "Change one thing at a time.", "Count payments, not compliments."]),
+  R(/^hidden-salary-value-of-job-benefits-calculator$/, "A business or freelance income that only matches your salary may pay you less than the job did.", "Know the full value of the job, then build something that pays beyond your own labour.", ["Price the benefits you would have to buy yourself.", "Divide by hours a client would pay for.", "Leave only after the other income has clearly beaten the job for six months."]),
+  R(/^salary-growth-vs-saving-more-calculator$/, "Saving harder has a floor, and a raise that is spent changes nothing.", "Keep spending sensible, raise your earning power and put a fixed share of every raise into ownership.", ["Set your freedom number.", "Pick one skill that moves you closer to revenue.", "Recheck the numbers every year."]),
+  R(/^how-long-will-my-savings-last-without-a-job-calculator$/, "Money runs out faster than a plan made under fear.", "Decide your dates and your maximum loss while you are still calm.", ["Subtract money already promised.", "Cut fixed costs early and keep health cover.", "Sell one small service before the runway gets short."]),
+  R(/^ai-checking-time-calculator$/, "A fast draft can hide slow checking, and tasks AI can do alone lose their price.", "Time the whole task, check against something independent and spend saved hours on harder work.", ["Time one task with and without AI.", "Set the check by the harm a mistake would do.", "Price the finished result, not the hours."]),
+  R(/^high-income-skill-test-free$/, "A skill on a popular list can still earn little if nobody can see it, find you or pay for it.", "Fix the first weak step, and move to harder work when AI makes the easy part cheap.", ["Ask buyers what the problem costs them.", "Make one finished example.", "Treat only payment from a stranger as proof."]),
+  R(/^how-to-know-if-your-skill-has-a-salary-ceiling$/, "Comfortable raises can keep you in a track that will not reach the life you are paying for.", "Name the ceiling, then move towards revenue, decisions or something you own.", ["Compare pay growth with your own cost rise.", "Find what a person ten years ahead earns.", "Test the next rung while your salary still protects you."]),
   R(/^esop-vs-higher-salary-how-to-decide-india$/, 'Equity can look large on an offer letter and turn out to be worth nothing.', 'Value it as if the salary had to stand alone, and keep building ownership you understand and can one day sell.', ['Ask what percentage it is and when it becomes yours.', 'Ask how, and to whom, it can be sold.', 'Leave unsellable options out of your freedom number.']),
   R(/^(company-not-giving-salary-slip-what-to-do|company-not-giving-form-16-what-to-do|company-not-giving-relieving-letter-what-to-do|company-not-paying-salary-what-to-do|employer-not-depositing-pf-what-to-do|full-and-final-settlement-not-received-india|company-forcing-me-to-resign-what-to-do|original-certificates-not-returned-what-to-do|internship-stipend-not-paid-what-to-do|promised-hike-not-given-what-to-do|put-on-performance-improvement-plan-what-to-do|manager-not-accepting-resignation-what-to-do)$/, 'One employer is one buyer. When it fails you, your income and your papers can be stuck with it.', 'Settle this through written records, then build a skill that more than one buyer will pay for.', ['Keep every request and reply in writing.', 'Count how many months your savings cover.', 'Test one small paid offer, within your contract.']),
   R(/^(can-i-leave-job-with-employment-bond-india|can-i-resign-during-probation-period-india|company-delaying-joining-date-what-to-do|how-to-ask-for-joining-date-extension|how-to-compare-two-job-offers|how-to-decline-a-job-offer-after-accepting|should-i-accept-a-counter-offer|offer-letter-revoked-after-resignation|notice-period-buyout-calculator-india|notice-period-last-working-day-calculator|total-work-experience-calculator|background-verification-failed-what-to-do)$/, 'A new employer does not remove the limits of a salary: your hours, the pay band and how much of the value you create stays with the owners.', 'Pick the move that teaches you more and takes you closer to customers, decisions and pay for results.', ['Compare learning, revenue, decisions, people, path and pay.', 'Get every term in writing.', 'Do not resign on a spoken promise.']),
@@ -93,7 +103,21 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
+const TOPICS = {
+  "client-concentration-risk-calculator": "Client concentration",
+  "client-profitability-calculator": "Client profit",
+  "monthly-income-goal-to-clients-needed-calculator": "Income goal",
+  "how-many-people-to-contact-to-get-one-client": "Client outreach",
+  "hidden-salary-value-of-job-benefits-calculator": "Job benefits",
+  "salary-growth-vs-saving-more-calculator": "Raise or save",
+  "how-long-will-my-savings-last-without-a-job-calculator": "Savings runway",
+  "ai-checking-time-calculator": "AI time saving",
+  "high-income-skill-test-free": "Your skill",
+  "how-to-know-if-your-skill-has-a-salary-ceiling": "Salary ceiling",
+};
+
 export function topicName(path) {
+  if (TOPICS[slugOf(path)]) return TOPICS[slugOf(path)];
   const words = slugOf(path).split('-').map((w) => WORDS[w] || (w === 'india' ? 'India' : w));
   const name = words.join(' ');
   return name.charAt(0).toUpperCase() + name.slice(1);

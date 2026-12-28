@@ -1,0 +1,76 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="concentration" class="fx-tool" aria-labelledby="concentration-title">
+  <h2 id="concentration-title">Client concentration risk calculator</h2>
+  <p>List what each client paid you in the last 12 months. See how much rests on the biggest one, how long you would last without them and what it takes to fix it. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> add up what each client paid in 12 months, then divide the biggest figure by the total. Above about one third, start adding other clients now.</p></noscript>
+  <form novalidate hidden>
+    <label>One client per line: name, amount received in 12 months<textarea name="clients" rows="6" placeholder="Clinic A, 360000&#10;Shop B, 90000"></textarea></label>
+    <div class="fx-grid">
+      <label>Essential monthly costs, home and work (₹)<input name="need" type="number" inputmode="decimal" min="0" /></label>
+      <label>Money you could reach today, not already promised (₹)<input name="cash" type="number" inputmode="decimal" min="0" /></label>
+      <label>Notice the biggest client must give (days)<input name="notice" type="number" inputmode="decimal" min="0" /></label>
+      <label>What a new client pays in a year (₹)<input name="newValue" type="number" inputmode="decimal" min="0" /></label>
+      <label>People you contact to win one client, if you know<input name="ratio" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check my risk</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('concentration', { clients: 'Clinic chain, 420000\nCoaching centre, 150000\nBoutique, 90000\nDentist, 60000', need: '40000', cash: '150000', notice: '30', newValue: '120000', ratio: '40' }, (value, num) => {
+    const rows = value('clients').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+      const at = l.indexOf(',');
+      return { name: at > 0 ? l.slice(0, at).trim() : '', paid: at > 0 ? Number(l.slice(at + 1).replace(/[₹,\s]/g, '')) : NaN };
+    });
+    if (!rows.length || rows.some((r) => !r.name || !(r.paid > 0))) return 'Write each line as a name, a comma, then the amount. For example: Clinic A, 360000';
+    rows.sort((a, b) => b.paid - a.paid);
+    const total = rows.reduce((s, r) => s + r.paid, 0);
+    const top = rows[0];
+    const share = top.paid / total;
+    const pct = (v) => `${Math.round(v * 100)}%`;
+    const blocks = [
+      { h: share > 0.5 ? `High risk: ${top.name} is ${pct(share)} of your income` : share > 1 / 3 ? `Above the line: ${top.name} is ${pct(share)}` : `Spread well enough: your biggest client is ${pct(share)}` },
+      { p: share > 1 / 3 ? 'More than about a third from one client means one decision by one person can undo your year. Keep the client and add others now.' : 'No single client is above about a third. Check again when one client grows or another leaves.' },
+      { table: { head: ['Client', 'Paid in 12 months', 'Share'], rows: rows.map((r) => [r.name, rupees(r.paid), pct(r.paid / total)]) } },
+    ];
+    const facts = [];
+    if (rows.length > 3) facts.push(`Your three biggest clients together are ${pct(rows.slice(0, 3).reduce((s, r) => s + r.paid, 0) / total)} of income.`);
+    const need = num('need');
+    if (need > 0) {
+      const left = (total - top.paid) / 12;
+      const gap = need - left;
+      if (gap <= 0) facts.push(`Without ${top.name} you would still receive about ${rupees(left)} a month, which covers your essential costs. The loss would hurt your plans more than your rent.`);
+      else {
+        const months = num('cash') / gap;
+        const cushion = num('notice') / 30;
+        facts.push(`Without ${top.name} you would receive about ${rupees(left)} a month against costs of ${rupees(need)}, short by ${rupees(gap)}.`);
+        facts.push(`Your reachable money covers that gap for about ${months.toFixed(1)} months${cushion ? `, plus about ${cushion.toFixed(1)} months of notice` : ''}. These are averages, so a slow season could be worse.`);
+        if (months + cushion < 3) facts.push('Under three months is urgent. Keep any steady work you have, cut fixed costs and start contacting buyers today.');
+      }
+    } else facts.push('Add your essential monthly costs to see how long you would last without the biggest client.');
+    blocks.push({ list: facts });
+    const extra = 2 * top.paid - (total - top.paid);
+    if (extra > 0) {
+      const plan = [`To bring ${top.name} down to a third while keeping them, you need about ${rupees(extra)} more a year from other clients.`];
+      if (num('newValue') > 0) {
+        const count = Math.ceil(extra / num('newValue'));
+        plan.push(`That is about ${count} new client${count === 1 ? '' : 's'} at ${rupees(num('newValue'))} a year each.`);
+        if (num('ratio') > 0) plan.push(`At your rate of one client per ${Math.round(num('ratio'))} contacts, plan on about ${Math.round(count * num('ratio'))} contacts.`);
+      }
+      plan.push(`Before you add them, check you have the hours to deliver. Do not raise your price with ${top.name} first; raise it with new clients.`);
+      blocks.push({ h: 'What it takes to fix' }, { list: plan });
+    }
+    return blocks;
+  });
+</script>

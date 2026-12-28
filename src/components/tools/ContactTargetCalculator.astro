@@ -1,0 +1,63 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="contacts" class="fx-tool" aria-labelledby="contacts-title">
+  <h2 id="contacts-title">How many people to contact for one client</h2>
+  <p>Enter your own counts so far and the number of clients you want. The calculator shows the contacts it takes, a daily number and the step that loses the most people.</p>
+  <noscript><p><strong>Without JavaScript:</strong> divide customers by people contacted to get your rate, then divide the clients you want by that rate. Fewer than 30 contacts is too few to judge.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>People contacted so far<input name="c" type="number" inputmode="decimal" min="0" /></label>
+      <label>Who replied<input name="r" type="number" inputmode="decimal" min="0" /></label>
+      <label>Real sales talks<input name="t" type="number" inputmode="decimal" min="0" /></label>
+      <label>Who paid<input name="w" type="number" inputmode="decimal" min="0" /></label>
+      <label>Clients you want<input name="want" type="number" inputmode="decimal" min="0" /></label>
+      <label>Working days you have to reach them<input name="days" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Calculate my contacts</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('contacts', { c: '80', r: '7', t: '4', w: '1', want: '3', days: '25' }, (value, num) => {
+    const c = num('c'), r = num('r'), t = num('t'), w = num('w'), want = num('want'), days = num('days');
+    if (!want || !days) return 'Add the number of clients you want and the working days you have.';
+    if (r > c || t > r || w > t) return 'Each count must be no bigger than the one before it: contacted, replied, talks, paid.';
+    const own = c >= 30 && w > 0;
+    const rate = own ? w / c : 1 / 100;
+    const contacts = Math.ceil(want / rate);
+    const daily = Math.ceil(contacts / days);
+    const blocks = [{ h: `About ${contacts.toLocaleString('en-IN')} contacts, or ${daily} a working day` }];
+    blocks.push({ p: own ? `This uses your own rate: ${w} paying ${w === 1 ? 'client' : 'clients'} from ${c} contacts, about 1 in ${Math.round(c / w)}. A rate built on few sales can move a lot, so update it as you go.` : 'You do not yet have at least 30 contacts and one payment, so this uses a placeholder of 1 client in 100 contacts. It is an example, not a market fact. Replace it with your own counts.' });
+    const notes = [];
+    if (daily > 60) notes.push('That is above 60 a day. Improve a step, sell at a higher price so you need fewer clients, or take longer.');
+    else if (daily > 20) notes.push('Above 20 a day needs templates and a list built in advance. Keep every message honest and personal enough to be wanted.');
+    else notes.push('This is a routine you can start today. If you sell to businesses that pay a lot each, a few well-researched messages can be enough.');
+    const chance = 1 - Math.pow(1 - rate, contacts / want);
+    notes.push(`Even at this rate, ${Math.ceil(1 / rate)} contacts give roughly a ${Math.round(chance * 100)}% chance of at least one client, not certainty.`);
+    let stage;
+    if (c >= 30) {
+      if (!r) stage = ['No replies', 'The message is weak or it goes to the wrong people. Begin with their problem, not with you.'];
+      else if (!t) stage = ['Replies but no real talk', 'You ask for too much too soon. Ask one easy question or show a small sample.'];
+      else if (!w) stage = ['Good talks but no sale', 'The offer, price or proof is weak. Ask each person who said no what would have made it a yes.'];
+      else {
+        const list = [[r / c, 0.1, 'Too few reply', 'Narrow who you write to and open with their problem.'], [t / r, 0.4, 'Replies do not turn into talks', 'Make the next step smaller: one question or a short sample.'], [w / t, 0.25, 'Talks do not turn into payment', 'Fix the offer, price or proof before sending more messages.']];
+        const weak = list.sort((a, b) => a[0] / a[1] - b[0] / b[1])[0];
+        if (weak[0] < weak[1]) stage = [weak[2], weak[3]];
+      }
+      if (stage) blocks.push({ h: `Fix first: ${stage[0].toLowerCase()}` }, { p: stage[1] });
+      if (own) blocks.push({ p: `If one step improved by half, the same goal would need about ${Math.ceil(contacts / 1.5).toLocaleString('en-IN')} contacts.` });
+    } else blocks.push({ p: 'Reach at least 30 to 50 people before you judge the offer. A test on eight people has not happened yet.' });
+    blocks.push({ list: notes });
+    return blocks;
+  });
+</script>

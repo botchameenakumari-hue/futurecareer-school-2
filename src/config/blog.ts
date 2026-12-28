@@ -9226,4 +9226,94 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'client-concentration-risk-calculator',
+    title: "Client Concentration Risk Calculator: Are You Too Reliant?",
+    description:
+      "Free client concentration risk calculator for freelancers and small firms. See your biggest client share, months of cover and what it takes to fix it.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'client-profitability-calculator',
+    title: "Client Profitability Calculator: What Each Client Pays an Hour",
+    description:
+      "Free client profitability calculator. Rank clients by pay per real hour, including calls, revisions and chasing payment, and see which to keep or reprice.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'monthly-income-goal-to-clients-needed-calculator',
+    title: "Income Goal Calculator: How Many Clients Do You Need?",
+    description:
+      "Turn a monthly income goal into clients needed. Includes monthly retainers, one-off jobs, clients who leave, tax, slow months and the hours you have.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-many-people-to-contact-to-get-one-client',
+    title: "How Many People to Contact to Get One Client? Calculator",
+    description:
+      "Work out how many people to contact to get one client from your own replies, talks and sales. Daily target, weakest step and what to fix first.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'hidden-salary-value-of-job-benefits-calculator',
+    title: "Job Benefits Value Calculator: The Salary You Do Not See",
+    description:
+      "Value employer PF, gratuity, health cover, leave and paid tools, then see what freelancing or a business must bill each hour to match your job.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'salary-growth-vs-saving-more-calculator',
+    title: "Salary Growth vs Saving More: Calculator to Compare Both",
+    description:
+      "Compare cutting spending with raising income, side by side. See savings per year, your freedom target and how long each plan takes in today money.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'how-long-will-my-savings-last-without-a-job-calculator',
+    title: "How Long Will My Savings Last Without a Job? Calculator",
+    description:
+      "Calculate how many months your savings cover without a salary, with EMIs, yearly bills and health cover, and what to do at your number of months.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'ai-future',
+    slug: 'ai-checking-time-calculator',
+    title: "Is AI Saving Me Time? Checking Time Calculator",
+    description:
+      "Test whether AI saves you time once briefing, checking and fixing are counted. Compare up to three real tasks and decide which to hand over.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'high-income-skill-test-free',
+    title: "High Income Skill Test (Free): What Is Holding Your Pay Back",
+    description:
+      "Free high income skill test. Check one skill for reliability, proof, buyers, price, delivery time and AI risk, and get the next step that raises pay.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'how-to-know-if-your-skill-has-a-salary-ceiling',
+    title: "Salary Ceiling Check: How to Know If Your Skill Has a Limit",
+    description:
+      "Check if your skill or job has a salary ceiling. Compare your real pay growth with your costs and the top of your track, and see which limit binds.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];

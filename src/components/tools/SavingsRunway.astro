@@ -1,0 +1,53 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="runway" class="fx-tool" aria-labelledby="runway-title">
+  <h2 id="runway-title">How long will your savings last without a job?</h2>
+  <p>Count only money you can reach and have not already promised. See how long it lasts at your normal spending and at a leaner one, and what to do at that length.</p>
+  <noscript><p><strong>Without JavaScript:</strong> reachable money minus money already promised, divided by monthly essential costs plus loan payments, less any income that still comes in.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Savings and deposits you can reach (₹)<input name="cash" type="number" inputmode="decimal" min="0" /></label>
+      <label>Already promised: fees, tax, repayments due soon (₹)<input name="promised" type="number" inputmode="decimal" min="0" /></label>
+      <label>Essential monthly costs (₹)<input name="essential" type="number" inputmode="decimal" min="0" /></label>
+      <label>Monthly loan payments (₹)<input name="emi" type="number" inputmode="decimal" min="0" /></label>
+      <label>Other monthly spending you could cut (₹)<input name="other" type="number" inputmode="decimal" min="0" /></label>
+      <label>Health cover premium a year, if your employer pays today (₹)<input name="health" type="number" inputmode="decimal" min="0" /></label>
+      <label>Other yearly bills: school fees, insurance, rent deposit (₹)<input name="yearly" type="number" inputmode="decimal" min="0" /></label>
+      <label>Income that still comes in each month (₹)<input name="income" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Work out my months</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('runway', { cash: '600000', promised: '50000', essential: '45000', emi: '12000', other: '15000', health: '24000', yearly: '60000', income: '10000' }, (value, num) => {
+    if (!num('essential')) return 'Add your essential monthly costs.';
+    const money = Math.max(0, num('cash') - num('promised'));
+    const yearly = (num('health') + num('yearly')) / 12;
+    const lean = num('essential') + num('emi') + yearly - num('income');
+    const normal = lean + num('other');
+    const months = (burn) => (burn <= 0 ? null : money / burn);
+    const say = (m) => (m === null ? 'your income covers this' : `about ${m.toFixed(1)} months`);
+    const m = months(lean);
+    const blocks = [
+      { h: m === null ? 'Your income covers essential costs' : `Your money lasts about ${m.toFixed(1)} months if you cut to essentials` },
+      { table: { head: ['Way of living', 'Goes out a month', 'Lasts'], rows: [['As you spend now', rupees(Math.max(0, normal)), say(months(normal))], ['Essentials only', rupees(Math.max(0, lean)), say(m)], ['Essentials, plus costs rise by a tenth', rupees(Math.max(0, lean + num('essential') * 0.1)), say(months(lean + num('essential') * 0.1))]] } },
+    ];
+    if (m !== null && m < 3) blocks.push({ h: 'Under three months: protect the basics first' }, { list: ['Take reasonable paid work now and keep looking for better work.', 'Pay the highest-interest debt first and ring your lender before you miss a payment.', 'Do not start anything that needs money. Test ideas that cost only time.'] });
+    else if (m !== null && m < 6) blocks.push({ h: 'Three to six months: search and earn at once' }, { list: ['Run a job search and a small paid service side by side.', 'Set a date, about two months before the money ends, to take a steady job if needed.', 'Stop new fixed costs.'] });
+    else if (m !== null && m < 12) blocks.push({ h: 'Six to twelve months: breathing room' }, { list: ['You can choose more carefully, but set a date to review.', 'Spend some time each week finding buyers or roles, not only studying.', 'Keep health cover running.'] });
+    else blocks.push({ h: 'A year or more: room to test properly' }, { list: ['Write a maximum loss and a stopping date for any test.', 'Do not let a long runway become a slow start.', 'Keep savings earning at least a fixed deposit rate.'] });
+    if (!num('health')) blocks.push({ p: 'If your health cover came with a job, add the premium. It is easy to forget and costly to miss.' });
+    return blocks;
+  });
+</script>

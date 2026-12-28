@@ -1,0 +1,61 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="skilltest" class="fx-tool" aria-labelledby="skilltest-title">
+  <h2 id="skilltest-title">Free high income skill test</h2>
+  <p>Pick one skill you already practise or are learning. Six honest answers show the step that is holding its pay down and what to do about it. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> check in order: can you do the work, do it reliably, show it, reach buyers, charge enough and deliver in sensible hours. Fix the first one you fail.</p></noscript>
+  <form novalidate hidden>
+      <label>The skill<input name="skill" autocomplete="off" placeholder="email marketing for online shops" /></label>
+      <label>Who would pay for it<input name="buyer" autocomplete="off" placeholder="owners of small online shops" /></label>
+      <label>Can you do the work?<select name="learn"><option value="">Choose one</option><option value="0">Not yet, I am still learning the basics</option><option value="1">Yes, with tutorials or help</option><option value="2">Yes, on my own on real tasks</option></select></label>
+      <label>Is your work reliable?<select name="perform"><option value="">Choose one</option><option value="0">It often needs redoing</option><option value="1">Mostly fine, sometimes late or uneven</option><option value="2">A checklist and past results back it</option></select></label>
+      <label>Can a buyer see that you can do it?<select name="proof"><option value="">Choose one</option><option value="0">Nothing to show</option><option value="1">Practice samples only</option><option value="2">A real result for a real person</option></select></label>
+      <label>Are you in front of people who pay?<select name="access"><option value="">Choose one</option><option value="0">I have not contacted any</option><option value="1">I have contacted a few, under 30</option><option value="2">I contact buyers regularly or they come to me</option></select></label>
+      <label>What happens when you name a price?<select name="price"><option value="">Choose one</option><option value="0">I have never named one</option><option value="1">I get work only when it is cheap</option><option value="2">People accept a price I can live on</option></select></label>
+      <label>Do your hours run out when you sell?<select name="deliver"><option value="">Choose one</option><option value="0">I have not sold yet</option><option value="1">Yes, each job takes too long</option><option value="2">No, there is room for more</option></select></label>
+      <label>Could a buyer get this alone with AI in ten minutes?<select name="ai"><option value="">Choose one</option><option value="0">Yes, mostly</option><option value="1">Partly</option><option value="2">No, it needs my judgment or presence</option></select></label>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Test my skill</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('skilltest', { skill: 'Email marketing for online shops', buyer: 'owners of small online shops', learn: '2', perform: '2', proof: '1', access: '0', price: '0', deliver: '0', ai: '1' }, (value) => {
+    const keys = ['learn', 'perform', 'proof', 'access', 'price', 'deliver'];
+    if (!value('skill') || !value('buyer') || keys.concat('ai').some((k) => value(k) === '')) return 'Name the skill and the buyer, then answer all seven questions.';
+    const who = value('buyer'), skill = value('skill');
+    const fix = {
+      learn: ['Learning', 'You do not yet know how to do the work.', `Pick one small task ${who} pay for. Learn only what that task needs and build it on your own.`],
+      perform: ['Performance', 'You can do it but not reliably yet.', 'Do five similar pieces, write a checklist from your mistakes and ask someone to test each one.'],
+      proof: ['Proof', 'People cannot see that you can do it.', `Make one finished example for ${who}, ideally a real one, and note the problem, your part and the result.`],
+      access: ['Access', 'You are not in front of people who can pay.', `List 30 to 50 of ${who} and ask about their problem before you offer anything.`],
+      price: ['Pricing', 'The price does not yet support you.', 'Price the result, not the hour. Move to a buyer for whom the result is worth more, or narrow to one painful problem.'],
+      deliver: ['Delivery', 'Each job eats your hours.', 'Write the steps down, automate the routine ones after they work by hand and offer a fixed package.'],
+    };
+    const order = keys.map((k) => ({ k, s: Number(value(k)) }));
+    const first = order.find((o) => o.s < 2 && !(o.k === 'deliver' && o.s === 0 && Number(value('price')) < 2));
+    const passed = order.filter((o) => o.s === 2).length;
+    const blocks = [
+      { h: first ? `Your limit now: ${fix[first.k][0].toLowerCase()}` : 'No clear block: test a higher price' },
+      { p: first ? fix[first.k][1] : `All six steps hold. Quote the next new buyer more for ${skill}, and keep raising while buyers agree without hesitation.` },
+    ];
+    if (first) blocks.push({ p: `Do this next: ${fix[first.k][2]}` });
+    blocks.push({ table: { head: ['Step', 'Your answer'], rows: order.map((o) => [fix[o.k][0], ['Missing', 'Partly', 'Holding'][o.s]]) } });
+    const notes = [`${passed} of 6 steps are holding.`];
+    if (value('ai') === '0') notes.push('Warning: if a buyer can do it alone with AI, pay will keep falling. Move to the part that needs judgment, responsibility or someone on site.');
+    else if (value('ai') === '1') notes.push('Part of this can be done with AI. Use it for the routine part and sell the part that needs your judgment.');
+    notes.push('A score cannot prove demand. Only a payment from someone who is not family or a friend can.');
+    blocks.push({ list: notes });
+    blocks.push({ copy: `I help ${who} by using ${skill} to solve ____ . Can I ask when this last cost you time or money?`, label: 'Copy buyer question' });
+    return blocks;
+  });
+</script>
