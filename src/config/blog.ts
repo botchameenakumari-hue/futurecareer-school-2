@@ -9352,4 +9352,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'follow-up-message-after-sending-quote-no-reply',
+    title: "Follow-Up Message After Sending a Quote With No Reply",
+    description:
+      "Copy a short follow-up for a quote with no reply, a closing message, or a not-now reply, and learn when to stop and find the next client.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-reply-when-client-says-too-expensive',
+    title: "Client Says Too Expensive? What to Reply Without Discounting",
+    description:
+      "Reply calmly when a client says your price is too high. Ask what they compare it with, then show value, shrink the scope or part politely.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-reply-when-client-says-i-will-think-about-it',
+    title: "Client Says I Will Think About It: What to Say Next",
+    description:
+      "What to reply when a client says they will think about it: find the one worry, answer it, agree a day and accept a clear no politely.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-ask-for-advance-payment-politely',
+    title: "How to Ask for Advance Payment Politely: Message Builder",
+    description:
+      "Ask for an advance before you start, split a long job into stages, or answer a client who will only pay at the end. Copy the message.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];

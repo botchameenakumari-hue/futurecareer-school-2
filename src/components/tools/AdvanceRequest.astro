@@ -1,0 +1,47 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="advance" class="fx-tool" aria-labelledby="advance-title">
+  <h2 id="advance-title">Advance payment request builder</h2>
+  <p>Set the advance and get a polite, clear request you can send before starting. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> state the fee, the advance, the date work starts once it arrives and when the rest is due. Ask plainly and do not apologise.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Client name<input name="name" autocomplete="off" placeholder="Arjun" /></label>
+      <label>The work<input name="job" autocomplete="off" placeholder="the website redesign" /></label>
+      <label>Total fee in rupees<input name="fee" autocomplete="off" placeholder="40000" /></label>
+      <label>Advance (%)<input name="pct" autocomplete="off" placeholder="40" /></label>
+      <label>When you will start<input name="start" autocomplete="off" placeholder="Monday" /></label>
+      <label>Your situation<select name="case"><option value="">Choose one</option><option value="new">New client, before starting</option><option value="stages">A long job paid in stages</option><option value="nope">They asked to pay only at the end</option><option value="late">Advance is late</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write my message</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('advance', { name: 'Arjun', job: 'the website redesign', fee: '40000', pct: '40', start: 'Monday', case: 'new' }, (value, num) => {
+    const fee = num('fee'), pct = num('pct');
+    if (!value('job') || !fee || !value('case')) return 'Add the work, the total fee and your situation.';
+    if (pct <= 0 || pct > 100) return 'The advance must be between 1 and 100 percent.';
+    const money = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+    const adv = fee * pct / 100, rest = fee - adv;
+    const name = value('name') || 'there', job = value('job'), start = value('start') || '____';
+    const out = {
+      new: ['Ask before you start', `Hello ${name}, to confirm ${job}: the fee is ${money(fee)}. An advance of ${money(adv)} (${pct}%) books the work, and I will start on ${start} once it arrives. The remaining ${money(rest)} is due on delivery. Shall I send the payment details?`],
+      stages: ['Split the work into stages', `Hello ${name}, for ${job} I suggest ${money(adv)} to begin, ${money(rest / 2)} when the first version is shared and ${money(rest / 2)} on delivery. Each stage starts after its payment. Does this work for you?`],
+      nope: ['Offer a smaller first step', `Hello ${name}, I understand. I do not start without an advance, but we can make the first step small: one part of ${job} for ${money(adv)}, paid in advance. If you are happy, we continue on the same terms.`],
+      late: ['Remind once and hold the start date', `Hello ${name}, the advance of ${money(adv)} for ${job} has not reached me yet. I will keep your slot until ____ . Once it arrives I will confirm the new start date.`],
+    }[value('case')];
+    const notes = ['Put scope, price, payment dates and ownership of the work in writing.', 'Start when the money is in your account, not when you see a screenshot.', 'Never send back the difference if someone overpays. It is a common fraud.'];
+    return [{ h: out[0] }, { copy: out[1], label: 'Copy request' }, { table: { head: ['Part', 'Amount'], rows: [['Advance', money(adv)], ['Balance', money(rest)]] } }, { list: notes }];
+  });
+</script>

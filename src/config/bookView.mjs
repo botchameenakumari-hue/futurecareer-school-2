@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^follow-up-message-after-sending-quote-no-reply$/, "Waiting on one silent quote can cost you the week.", "Follow up once with something useful, close politely and keep contacting new people.", ["Agree a talk day when you send a quote.", "Add one useful point to the follow-up.", "Count quotes, replies, talks and yes answers."]),
+  R(/^how-to-reply-when-client-says-too-expensive$/, "A quick discount tells the buyer your first price was not real.", "Ask what they compare it with, then trade scope or terms, never only the price.", ["Say the fee once and wait.", "Prepare a smaller offer in advance.", "Part politely when it is not a fit."]),
+  R(/^how-to-reply-when-client-says-i-will-think-about-it$/, "Pushing a doubtful buyer can lose both the sale and the referral.", "Find the one worry, make the first step small and accept the answer.", ["Ask which part they are unsure about.", "Agree a real day.", "Treat only payment as a yes."]),
+  R(/^how-to-ask-for-advance-payment-politely$/, "Working first and asking later leaves you funding the client.", "Put terms in the quote, start when the advance arrives and stay close to the money.", ["Write scope and payment dates.", "Check your bank, not a screenshot.", "Offer a smaller first step instead of waiving it."]),
   R(/^freelance-hourly-rate-calculator-india$/, "A rate copied from someone else can lose you money on every job.", "Know your floor, then price by the result and raise it as evidence grows.", ["Count only hours a client pays for.", "Keep a buffer for slow months.", "Never lower a price without trading something."]),
   R(/^how-to-price-a-project-calculator$/, "Guessing a fee leaves out the hours of talking, revision and follow-up that eat it.", "Count every hour, agree the scope and price between your floor and a fair share of the value.", ["Ask what the problem costs them now.", "Write what is not included.", "Take an advance before you start."]),
   R(/^retainer-pricing-calculator-india$/, "A monthly fee with no limits becomes your worst-paid work.", "Fix the outputs and reply time, price every hour and review the fee on a set date.", ["Sell monthly only where the need repeats.", "Quote extras separately.", "Keep looking for the next client."]),
@@ -108,6 +112,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "follow-up-message-after-sending-quote-no-reply": "Quote follow-up",
+  "how-to-reply-when-client-says-too-expensive": "Price pushback",
+  "how-to-reply-when-client-says-i-will-think-about-it": "Buyer doubt",
+  "how-to-ask-for-advance-payment-politely": "Advance payment",
   "freelance-hourly-rate-calculator-india": "Your freelance rate",
   "how-to-price-a-project-calculator": "Project pricing",
   "retainer-pricing-calculator-india": "Retainer pricing",

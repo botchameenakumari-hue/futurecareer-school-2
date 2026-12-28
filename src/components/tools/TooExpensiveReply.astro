@@ -1,0 +1,43 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="expensive" class="fx-tool" aria-labelledby="expensive-title">
+  <h2 id="expensive-title">Reply to "it is too expensive"</h2>
+  <p>Find out what the words mean before you answer. Choose what you heard and get a calm reply. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> ask "Compared with what?" and listen. Then show the value, offer a smaller job for less, or part politely. Never do the same job for less.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>What you offered<input name="job" autocomplete="off" placeholder="a monthly reporting pack" /></label>
+      <label>Your fee<input name="fee" autocomplete="off" placeholder="₹18,000 a month" /></label>
+      <label>A smaller version you could offer<input name="smaller" autocomplete="off" placeholder="the weekly summary only" /></label>
+      <label>Fee for the smaller version<input name="smallfee" autocomplete="off" placeholder="₹9,000 a month" /></label>
+      <label>What the problem costs them, if they told you<input name="cost" autocomplete="off" placeholder="two lost days a week" /></label>
+      <label>What do they seem to mean?<select name="why"><option value="">Choose one</option><option value="unknown">I do not know yet</option><option value="value">They do not see why it is worth it</option><option value="budget">They cannot pay that much</option><option value="other">Someone else is cheaper</option><option value="fit">It is not really for them</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write my message</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('expensive', { job: 'a monthly reporting pack', fee: '₹18,000 a month', smaller: 'the weekly summary only', smallfee: '₹9,000 a month', cost: 'two lost days a week', why: 'budget' }, (value) => {
+    if (!value('job') || !value('why')) return 'Add what you offered and choose what they seem to mean.';
+    const job = value('job'), fee = value('fee'), small = value('smaller'), sf = value('smallfee'), cost = value('cost');
+    const out = {
+      unknown: ['Ask first', `I understand. Compared with what, if I may ask? That will tell me whether I can help in a way that suits you.`, 'Then stay quiet and listen. Their answer tells you which of the other replies to use.'],
+      value: ['Show the value from their side', `That is fair to ask. ${cost ? `You told me this problem costs you ${cost}. ` : 'What does this problem cost you in a normal month? '}For ${fee || 'the fee'}, ${job} is meant to reduce that. Would it help to see one example of how it worked?`, 'Use only numbers they gave you or you can show. Never invent a saving.'],
+      budget: ['Offer a smaller job, not a cheaper one', small ? `I understand the budget. I can do ${small} for ${sf || 'a smaller fee'}. It leaves out the rest of ${job}, and we can add that later if it helps. Shall we start there?` : `I understand the budget. I can do a smaller part of ${job} for a smaller fee. Which part matters most to you right now?`, 'The smaller offer must really be smaller. If the same work costs less, your first price will not be believed again.'],
+      other: ['Do not attack the other seller', `That makes sense. What do you like about their offer, and is there anything you would want done differently? My fee for ${job} includes ____ .`, 'Fill the blank with one difference they care about. If you cannot name one, work on the offer.'],
+      fit: ['Part politely', `Thank you for being open. It sounds like ${job} may not be what you need right now. If that changes, I am glad to talk again.`, 'A polite goodbye can still bring you a referral.'],
+    }[value('why')];
+    return [{ h: out[0] }, { copy: out[1], label: 'Copy reply' }, { p: out[2] }, { list: ['Trade, never just drop: less scope, a longer commitment or payment in advance.', 'Say your price once, calmly, and then wait.'] }];
+  });
+</script>
