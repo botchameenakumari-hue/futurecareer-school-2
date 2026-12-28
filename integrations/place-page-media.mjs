@@ -1706,6 +1706,144 @@ function replaceRouteVisuals(html, publicDir, route) {
   });
 }
 
+function wrapNativeArticleStructures(html) {
+  const document = parse(html, { sourceCodeLocationInfo: true });
+  const headings = [];
+  const readText = (node) => node.nodeName === '#text'
+    ? node.value || ''
+    : (node.childNodes || []).map(readText).join(' ');
+  const visitHeadings = (node) => {
+    if (node.tagName === 'h2' && node.sourceCodeLocation) {
+      headings.push({
+        title: plainText(readText(node)).trim(),
+        start: node.sourceCodeLocation.startOffset,
+        end: node.sourceCodeLocation.endOffset,
+      });
+    }
+    for (const child of node.childNodes || []) visitHeadings(child);
+  };
+  visitHeadings(document);
+  const operations = [];
+  const makeFigure = (content, type, label) =>
+    '<figure class="article-live-visual article-live-visual--source" data-visual-type="' + type
+    + '" role="group" aria-label="' + escapeAttr(label) + '"><div class="article-live-card'
+    + (type === 'matrix' ? ' article-live-card--table' : '') + '"><h3>' + escapeVisualText(label)
+    + '</h3>' + content + '</div></figure>';
+  const labelForPart = (title, index, total) => total > 1 ? title + ' (part ' + index + ' of ' + total + ')' : title;
+  const tableFigures = (tableHtml, title) => {
+    const open = tableHtml.match(/^<table\b[^>]*>/i)?.[0];
+    const head = tableHtml.match(/<thead\b[^>]*>[\s\S]*?<\/thead>/i)?.[0] || '';
+    const body = tableHtml.match(/<tbody\b([^>]*)>([\s\S]*?)<\/tbody>/i);
+    if (!open || !head || !body || /<tfoot\b/i.test(tableHtml)) return null;
+    const rows = [...body[2].matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map((match) => match[0]);
+    if (rows.length < 2) return null;
+    const headers = [...head.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((match) => plainText(match[1]));
+    if (headers.length < 2 || headers.length > 7) return null;
+    const labelledRows = rows.map((row) => {
+      let column = 0, valid = true;
+      const next = row.replace(/<td\b([^>]*)>/gi, (tag, attributes) => {
+        const label = headers[column++];
+        if (!label) valid = false;
+        if (/\bdata-label\s*=/.test(attributes)) return tag;
+        return '<td' + attributes + ' data-label="' + escapeAttr(label || '') + '">';
+      });
+      return valid && column === headers.length ? next : null;
+    });
+    if (labelledRows.some((row) => !row)) return null;
+    const prefix = tableHtml.slice(open.length, tableHtml.indexOf(head));
+    const bodyOpen = '<tbody' + body[1] + '>';
+    const suffix = '</tbody></table>';
+    const perCard = 2;
+    const groups = [];
+    for (let i = 0; i < labelledRows.length; i += perCard) groups.push(labelledRows.slice(i, i + perCard));
+    return groups.map((group, index) => {
+      const table = open + prefix + head + bodyOpen + group.join('') + suffix;
+      const type = group.length > 1 ? 'matrix' : 'detail';
+      return makeFigure('<div class="article-live-table-wrap">' + table + '</div>', type, labelForPart(title, index + 1, groups.length));
+    }).join('\n');
+  };
+  const listFigures = (listHtml, items, title, type, index, total) => {
+    const originalOpen = listHtml.match(/^<(ol|ul)\b[^>]*>/i)?.[0];
+    const close = listHtml.match(/<\/(ol|ul)\s*>$/i)?.[0];
+    if (!originalOpen || !close) return null;
+    const addClass = (tag, name) => /\bclass="/i.test(tag)
+      ? tag.replace(/\bclass="([^"]*)"/i, (match, value) => 'class="' + (value.split(/\s+/).includes(name) ? value : value + ' ' + name) + '"')
+      : tag.replace(/^(<(?:ol|ul|li)\b)/i, '$1 class="' + name + '"');
+    let open = addClass(originalOpen, 'article-live-items');
+    open = addClass(open, type === 'chain' ? 'article-live-items--chain' : 'article-live-items--checklist');
+    const markedItems = items.map((item) => item.replace(/<li\b[^>]*>/i, (tag) =>
+      addClass(addClass(tag, 'article-live-item'), 'article-live-item--plain')));
+    return makeFigure(open + markedItems.join('') + close, type, labelForPart(title, index, total));
+  };
+
+  for (let i = 0; i < headings.length; i += 1) {
+    const heading = headings[i];
+    const title = heading.title;
+    if (!title) continue;
+    const sectionEnd = headings[i + 1]?.start ?? html.length;
+    const sectionHtml = html.slice(heading.end, sectionEnd);
+    if (/<figure\b[^>]*class="[^"]*\b(?:article-live-visual|article-visual|article-cover|article-cover-visual)\b/i.test(sectionHtml)) continue;
+    if (/never take on a larger loan or rent because of a bonus or one good year/i.test(sectionHtml)) continue;
+    const sectionDoc = parse(sectionHtml, { sourceCodeLocationInfo: true });
+    const candidates = [];
+    const collect = (node, inFigure = false, inDetails = false, inNav = false, inList = false) => {
+      const nextFigure = inFigure || node.tagName === 'figure';
+      const nextDetails = inDetails || node.tagName === 'details';
+      const nextNav = inNav || node.tagName === 'nav';
+      if (!nextFigure && !nextDetails && !nextNav && node.tagName === 'table' && node.sourceCodeLocation) {
+        let target = node;
+        const parent = node.parentNode;
+        if (parent?.tagName === 'div' && classes(parent).some((name) => /^(?:table-wrap|table-scroll|table-responsive)$/i.test(name))
+          && elementChildren(parent).length === 1 && parent.sourceCodeLocation) target = parent;
+        candidates.push({ type: 'table', node, target });
+      }
+      const isList = node.tagName === 'ol' || node.tagName === 'ul';
+      if (!nextFigure && !nextDetails && !nextNav && isList && !inList && node.sourceCodeLocation) {
+        const items = elementChildren(node).filter((child) => child.tagName === 'li');
+        const cls = classes(node).join(' ').toLowerCase();
+        const titleKey = title.toLowerCase();
+        const navigation = /next|related|read more|contents|jump|sources|references/.test(titleKey)
+          || /related|next-step|jump-nav|toc|breadcrumb/.test(cls)
+          || items.length > 0 && items.every((item) => findFirst(item, (child) => child.tagName === 'a'));
+        if (!navigation && items.length >= 2 && items.length <= 10) candidates.push({ type: 'list', node, target: node, items });
+      }
+      for (const child of node.childNodes || []) collect(child, nextFigure, nextDetails, nextNav, inList || isList);
+    };
+    collect(sectionDoc);
+    const unique = [];
+    const ranges = [];
+    for (const candidate of candidates.sort((a, b) => (a.target.sourceCodeLocation?.startOffset ?? 0) - (b.target.sourceCodeLocation?.startOffset ?? 0))) {
+      const location = candidate.target.sourceCodeLocation;
+      if (!location || location.startOffset == null || location.endOffset == null) continue;
+      if (ranges.some(([start, end]) => location.startOffset < end && location.endOffset > start)) continue;
+      ranges.push([location.startOffset, location.endOffset]);
+      if (candidate.type === 'table') {
+        const tableLocation = candidate.node.sourceCodeLocation;
+        if (!tableLocation || tableLocation.startOffset == null || tableLocation.endOffset == null) continue;
+        const tableHtml = sectionHtml.slice(tableLocation.startOffset, tableLocation.endOffset);
+        const figures = tableFigures(tableHtml, title);
+        if (figures) unique.push({ start: location.startOffset, end: location.endOffset, text: figures });
+      } else {
+        const listLocation = candidate.node.sourceCodeLocation;
+        const listHtml = sectionHtml.slice(listLocation.startOffset, listLocation.endOffset);
+        const itemRanges = candidate.items.map((item) => item.sourceCodeLocation).filter((range) => range?.startOffset != null && range?.endOffset != null);
+        const itemHtml = itemRanges.map((range) => sectionHtml.slice(range.startOffset, range.endOffset));
+        const perCard = 2;
+        const chunks = [];
+        for (let item = 0; item < itemHtml.length; item += perCard) chunks.push(itemHtml.slice(item, item + perCard));
+        const type = candidate.node.tagName === 'ol' ? 'chain' : 'checklist';
+        const figures = chunks.map((chunk, index) => listFigures(listHtml, chunk, title, type, index + 1, chunks.length));
+        if (figures.every(Boolean)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
+      }
+    }
+    for (const item of unique) operations.push({
+      start: heading.end + item.start,
+      end: heading.end + item.end,
+      text: '\n' + item.text + '\n',
+    });
+  }
+  return splice(html, operations);
+}
 function enhanceMobileComparisonTables(html) {
   return html.replace(/<div class="([^"]*\barticle-live-table-wrap\b[^"]*)"([^>]*)>/gi, (opening, classes, attributes, offset, source) => {
     if (classes.includes('article-live-table-wrap--mobile-scroll')) return opening;
@@ -1811,6 +1949,7 @@ export default function placePageMedia() {
           if ((route.startsWith('/career-resources/') || route.startsWith('/career-skills-compass/') || route.startsWith('/services/')) && generatedRouteFiles(publicDir, route).length > 0) {
             html = replaceRouteVisuals(html, publicDir, route);
           }
+          if (isBlogPost) html = wrapNativeArticleStructures(html);
           const fixed = fixImageTags(html, publicDir);
           if (fixed !== html) stats.attrs += 1;
           html = enhanceMobileComparisonTables(fixed);
