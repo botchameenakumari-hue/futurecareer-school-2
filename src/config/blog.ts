@@ -9424,4 +9424,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'financial-freedom-by-age-calculator-india',
+    title: "Financial Freedom at 35 or 40: How Much Money Do You Need?",
+    description:
+      "How much money you need to be financially free at 35, 40 or any age in India, what to save each month and the income that takes.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'inflation-adjusted-retirement-calculator-india',
+    title: "Inflation Adjusted Retirement Calculator India: Future Cost",
+    description:
+      "See what ₹2 lakh a month becomes in 10, 15 or 20 years and the retirement corpus that matches, with your own price rise figure.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'coast-fire-and-barista-fire-calculator-india',
+    title: "Coast FIRE and Barista FIRE Calculator India",
+    description:
+      "Calculate your Coast FIRE and Barista FIRE numbers in rupees, compare them with full financial freedom and see how much rests on returns.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'lifestyle-inflation-calculator-salary-hike',
+    title: "Lifestyle Inflation Calculator: What Your Salary Hike Does",
+    description:
+      "See how spending 0, 25, 50 or 100 percent of a salary hike changes your savings and your financial freedom date. Decide before it arrives.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];

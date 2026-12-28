@@ -1,0 +1,55 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="byage" class="fx-tool" aria-labelledby="byage-title">
+  <h2 id="byage-title">Financial freedom by age calculator</h2>
+  <p>Enter your age now and the age you want to be free. See the target, what you must save each month and the take-home that needs. All figures are in today’s money.</p>
+  <noscript><p><strong>Without JavaScript:</strong> multiply yearly spending by 30 to 50, use at least ₹10 crore at 2026 prices, subtract what you have and divide by the months left.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Your age now<input name="age" type="number" inputmode="decimal" min="0" /></label>
+      <label>Age you want to be free<input name="goal" type="number" inputmode="decimal" min="0" /></label>
+      <label>Monthly spending for the life you want, today (₹)<input name="spend" type="number" inputmode="decimal" min="0" /></label>
+      <label>Savings and investments that can fund it (₹)<input name="have" type="number" inputmode="decimal" min="0" /></label>
+      <label>Your monthly take-home now (₹)<input name="income" type="number" inputmode="decimal" min="0" /></label>
+      <label>Return above price rise on savings (%)<input name="ret" type="number" inputmode="decimal" min="0" value="0" /></label>
+      <label>Times yearly spending (30 to 50)<input name="times" type="number" inputmode="decimal" min="0" value="30" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Calculate</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('byage', { age: '25', goal: '40', spend: '150000', have: '500000', income: '120000', ret: '0', times: '30' }, (value, num) => {
+    const age = num('age'), goal = num('goal'), spend = num('spend'), times = Math.min(50, Math.max(30, num('times') || 30));
+    if (!age || !goal || !spend) return 'Add your age, the age you want to be free and your monthly spending.';
+    if (goal <= age) return 'The target age must be above your age now.';
+    const months = (goal - age) * 12, r = Math.min(10, num('ret')) / 100 / 12;
+    const target = Math.max(100000000, spend * 12 * times);
+    const grown = num('have') * Math.pow(1 + r, months);
+    const gap = Math.max(0, target - grown);
+    const monthly = r ? gap * r / (Math.pow(1 + r, months) - 1) : gap / months;
+    const needIncome = monthly + num('spend');
+    const rows = [0, 5, 10].map((extra) => { const m = months + extra * 12; const g = num('have') * Math.pow(1 + r, m); const gp = Math.max(0, target - g); return [`Free at ${goal + extra}`, rupees(r ? gp * r / (Math.pow(1 + r, m) - 1) : gp / m)]; });
+    const blocks = [
+      { h: gap ? `Save about ${rupees(monthly)} a month to reach ${rupees(target)} by ${goal}` : `Your savings can already reach ${rupees(target)} by ${goal}` },
+      { p: `With today’s spending, that means a take-home of about ${rupees(needIncome)} a month.` },
+      { table: { head: ['Target age', 'Saving needed a month'], rows } },
+    ];
+    const notes = [];
+    if (spend * 12 * times < 100000000) notes.push(`${times} times your spending is under ₹10 crore, so the ₹10 crore floor at 2026 prices is used.`);
+    if (num('income')) notes.push(needIncome > num('income') ? `You take home ${rupees(num('income'))} now, so income would need to rise about ${(needIncome / num('income')).toFixed(1)} times, or you build ownership income that covers part of your spending.` : 'Your present take-home could cover this if the saving really happens every month.');
+    notes.push('Income you own, such as business profit that needs little of your time, lowers the savings you need.', 'This assumes steady saving. Real pay and returns move up and down.');
+    blocks.push({ list: notes });
+    return blocks;
+  });
+</script>

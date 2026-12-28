@@ -1,0 +1,47 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="futurecost" class="fx-tool" aria-labelledby="futurecost-title">
+  <h2 id="futurecost-title">Inflation adjusted retirement calculator</h2>
+  <p>See what your monthly spending becomes in future rupees and the corpus that goes with it. Use your own price rise figure.</p>
+  <noscript><p><strong>Without JavaScript:</strong> multiply monthly spending by (1 + yearly price rise) once for each year, then multiply the yearly figure by 30 to 50.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Monthly spending today (₹)<input name="spend" type="number" inputmode="decimal" min="0" value="200000" /></label>
+      <label>Years until you stop earning<input name="years" type="number" inputmode="decimal" min="0" /></label>
+      <label>Price rise you plan for each year (%)<input name="rise" type="number" inputmode="decimal" min="0" value="12" /></label>
+      <label>Times yearly spending (30 to 50)<input name="times" type="number" inputmode="decimal" min="0" value="30" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Calculate</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('futurecost', { spend: '200000', years: '15', rise: '12', times: '30' }, (value, num) => {
+    const spend = num('spend'), years = num('years'), rise = Math.min(25, num('rise')) / 100, times = Math.min(50, Math.max(30, num('times') || 30));
+    if (!spend || !years) return 'Add your monthly spending and the number of years.';
+    if (years > 60) return 'Use 60 years or fewer.';
+    const f = (p, y) => Math.pow(1 + p, y);
+    const floor = 100000000, yearly = spend * 12;
+    const todayTarget = Math.max(floor, yearly * times);
+    const blocks = [
+      { h: `In ${years} years, ${rupees(spend)} a month becomes about ${rupees(spend * f(rise, years))}` },
+      { p: `The matching corpus is about ${rupees(todayTarget * f(rise, years))} in the rupees of that year. In today’s money it is ${rupees(todayTarget)}.` },
+      { table: { head: ['If prices rise', 'Monthly spend then', 'Corpus then'], rows: [...new Set([6, 8, 10, Math.round(rise * 100), 14])].sort((a, b) => a - b).map((p) => [`${p}% a year`, rupees(spend * f(p / 100, years)), rupees(todayTarget * f(p / 100, years))]) } },
+    ];
+    const notes = [];
+    if (yearly * times < floor) notes.push(`${times} times your yearly spending is under ₹10 crore, so the ₹10 crore floor at 2026 prices is used.`);
+    notes.push('The corpus grows with prices, so savings that only match price rise stand still in real terms.', 'Recalculate every year with your tracked spending.');
+    blocks.push({ list: notes });
+    return blocks;
+  });
+</script>

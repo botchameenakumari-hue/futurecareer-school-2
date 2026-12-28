@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^financial-freedom-by-age-calculator-india$/, "An early age with a low guess of future spending gives a number that fails when you need it.", "Set the target from real spending, then raise earning power and build ownership to reach it sooner.", ["Use at least 30 times spending.", "Aim for breathing room first.", "Recheck every year."]),
+  R(/^inflation-adjusted-retirement-calculator-india$/, "A plan in today’s rupees quietly shrinks every year.", "Plan with a price rise well above the official figure and build income that can rise too.", ["Track your own cost rise.", "Update the target yearly.", "Do not leave savings idle."]),
+  R(/^coast-fire-and-barista-fire-calculator-india$/, "Stopping on the strength of a hoped-for return can cost years you cannot get back.", "Treat part-way freedom as a test: keep a buffer, keep skills growing and check the zero-return case.", ["Separate buffer and invested money.", "Prove the lighter income first.", "Review each year."]),
+  R(/^lifestyle-inflation-calculator-salary-hike$/, "A raise that is fully spent raises your target and leaves your date where it was.", "Decide the split before the money arrives and keep a fixed share for ownership.", ["Automate the saving.", "Avoid new fixed costs on one-time money.", "Enjoy what you truly value."]),
   R(/^proof-of-work-portfolio-ideas-for-non-coders$/, "Certificates without finished work give a buyer nothing to check.", "Make three small, checkable pieces for one kind of buyer and send them.", ["Pick a real problem.", "Label practice as practice.", "Show it to someone who can pay."]),
   R(/^case-study-template-for-portfolio-with-no-experience$/, "One inflated line can make a reader doubt the whole portfolio.", "Tell it plainly: the problem, your part, what changed and what you learned.", ["Say what kind of work it was.", "Count only what you can show.", "Get permission."]),
   R(/^deliberate-practice-plan-template$/, "Comfortable repetition feels like progress and changes little.", "Practise the failing step, with feedback, on changing examples.", ["Define a checkable result.", "Keep an error record.", "Match learning with doing."]),
@@ -116,6 +120,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "financial-freedom-by-age-calculator-india": "Freedom by a set age",
+  "inflation-adjusted-retirement-calculator-india": "Future costs",
+  "coast-fire-and-barista-fire-calculator-india": "Coast and Barista FIRE",
+  "lifestyle-inflation-calculator-salary-hike": "Spending your raise",
   "proof-of-work-portfolio-ideas-for-non-coders": "Proof of work",
   "case-study-template-for-portfolio-with-no-experience": "Your case study",
   "deliberate-practice-plan-template": "Practice",
