@@ -36,6 +36,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     const tips = ['Add one picture: a before and after, a screenshot or the sheet itself, with private details removed.', 'Ask the person whether you may show it and whether you may quote them.'];
     if (!value('result')) tips.unshift('No result yet is fine. Say so, and add it when you have one. Never guess a number.');
     else if (!/\d/.test(value('result'))) tips.unshift('If you can honestly count something, such as hours, errors or replies, add it.');
-    return [{ h: 'Your case study' }, { copy: text, label: 'Copy case study' }, { list: tips }];
+    const spoken = `${label}. The problem for ${value('for')} was this: ${clean(value('problem'))} I ${value('did').replace(/^I\s+/i, '').replace(/[.\s]+$/, '')}. ${value('result') ? `The change: ${clean(value('result'))}` : 'I have not measured the change yet.'}`;
+    return [{ h: 'Your case study' }, { copy: text, label: 'Copy case study' }, { h: 'To say in an interview' }, { copy: spoken, label: 'Copy spoken version' }, { h: 'To ask for their confirmation' }, { copy: `I wrote a short note about the work we did. Is this accurate, and may I show it to others?\n\n${text}`, label: 'Copy message' }, { list: tips }];
   });
 </script>
