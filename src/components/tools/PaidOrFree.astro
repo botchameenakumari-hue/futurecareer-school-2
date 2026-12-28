@@ -13,6 +13,12 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Could you lose the whole fee without harm?<select name="money"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select></label>
       <label>Can the seller show what past students actually did?<select name="proof"><option value="">Choose one</option><option value="yes">Yes, checkable</option><option value="no">No, or only claims</option></select></label>
     </div>
+    <div class="fx-grid">
+      <label>Course fee and material (₹), optional<input name="fee" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours it asks each week<input name="hrs" type="number" inputmode="decimal" min="0" /></label>
+      <label>Weeks it runs<input name="weeks" type="number" inputmode="decimal" min="0" /></label>
+      <label>What an hour of your time could earn (₹), optional<input name="worth" type="number" inputmode="decimal" min="0" /></label>
+    </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Should I pay now?</button>
       <button type="button" data-example>Try a made-up example</button>
@@ -26,8 +32,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 
 <script>
   // @ts-nocheck
-  import { setup } from './toolKit';
-  setup('paidfree', { lic: 'no', tried: 'no', gap: 'order', money: 'yes', proof: 'no' }, (value) => {
+  import { setup, rupees } from './toolKit';
+  setup('paidfree', { lic: 'no', tried: 'no', gap: 'order', money: 'yes', proof: 'no', fee: '18000', hrs: '6', weeks: '12', worth: '300' }, (value, num) => {
     if (['lic', 'tried', 'gap', 'money', 'proof'].some((k) => !value(k))) return 'Answer all five questions.';
     let head, why;
     if (value('lic') === 'unsure') { head = 'Find out the legal requirement first'; why = 'Ask the official regulator or council for that work before comparing courses.'; }
@@ -35,6 +41,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     else if (value('tried') === 'no' || value('gap') === 'nothing') { head = 'Not yet: try free first'; why = 'Spend about 20 hours and make one small piece. Then you will know what you are paying to fix.'; }
     else if (value('money') === 'no' || value('proof') === 'no') { head = 'Do not pay this one'; why = 'The fee is a risk you cannot carry, or the results cannot be checked.'; }
     else { head = 'Paying can make sense'; why = value('gap') === 'feedback' ? 'Pay for feedback on your own work, and ask for a sample of it first.' : 'Pay for the part you lack, and start with the smallest version sold.'; }
-    return [{ h: head }, { p: why }, { list: ['Ask for the total cost, refund terms and end date in writing.', 'Never borrow for a course sold on income promises.', 'Write what you should be able to do after it, and test that.'] }];
+    const hours = num('hrs') * num('weeks');
+    const cost = num('fee') + hours * num('worth');
+    return [{ h: head }, { p: why }, ...(num('fee') || hours ? [{ h: 'What it really asks' }, { p: `${num('fee') ? `${rupees(num('fee'))} in fees` : 'No fee entered'}${hours ? ` and ${hours} hours` : ''}${num('worth') && hours ? `. Counting your time, that is about ${rupees(cost)}` : ''}. Ask whether a smaller paid piece would close the same gap.` }] : []), { copy: 'Before I decide, please send me: the total cost with all charges, the refund terms in writing, how much of my own work gets feedback, and two past students I can speak to.', label: 'Copy questions for the seller' }, { list: ['Ask for the total cost, refund terms and end date in writing.', 'Never borrow for a course sold on income promises.', 'Write what you should be able to do after it, and test that.'] }];
   });
 </script>

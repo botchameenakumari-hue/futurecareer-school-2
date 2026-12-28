@@ -13,6 +13,10 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Would you enjoy that problem for two years?<select name="like"><option value="">Choose one</option><option value="2">Yes</option><option value="1">Not sure</option><option value="0">No</option></select></label>
       <label>Will the problem still exist in ten years?<select name="last"><option value="">Choose one</option><option value="2">Likely</option><option value="1">Not sure</option><option value="0">Unlikely</option></select></label>
     </div>
+    <div class="fx-grid">
+      <label>Buyer type you might serve, optional<input name="buyer" autocomplete="off" placeholder="small clinics" /></label>
+      <label>Problem you would own<input name="problem" autocomplete="off" placeholder="missed appointments" /></label>
+    </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">What should I do?</button>
       <button type="button" data-example>Try a made-up example</button>
@@ -27,13 +31,14 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 <script>
   // @ts-nocheck
   import { setup } from './toolKit';
-  setup('specialist', { sold: '1', buyers: '2', repeat: '1', like: '1', last: '2' }, (value) => {
+  setup('specialist', { sold: '1', buyers: '2', repeat: '1', like: '1', last: '2', buyer: 'small clinics', problem: 'missed appointments' }, (value) => {
     const k = ['sold', 'buyers', 'repeat', 'like', 'last'];
     if (k.some((x) => !value(x))) return 'Answer all five questions.';
     const n = k.reduce((a, x) => a + Number(value(x)), 0);
     const ready = n >= 8 && value('sold') !== '0';
     const head = ready ? 'Narrow further now' : value('buyers') === '0' || n <= 4 ? 'Stay broad and explore' : 'Test a narrow offer before you commit';
     const steps = ready ? ['Name the buyer and problem on your page and in messages.', 'Turn the repeated work into a package with a fixed scope.', 'Keep some income from elsewhere until the niche holds.'] : head === 'Stay broad and explore' ? ['Do three different small jobs and note which buyers return.', 'Keep a list of problems you hear twice.', 'Come back to this in two months.'] : ['Write one offer for one buyer type at a fixed price.', 'Show it to 30 to 50 of them while you keep current work.', 'Narrow only if some of them pay.'];
-    return [{ h: `${head}: ${n} of 10` }, { list: steps }, { p: 'The points are a thinking aid. A payment counts for more than any score.' }];
+    const line = value('buyer') && value('problem') ? `I help ${value('buyer')} with ${value('problem')}.` : '';
+    return [{ h: `${head}: ${n} of 10` }, { list: steps }, ...(line ? [{ h: 'Your narrow offer to test' }, { copy: `${line} May I ask how you handle it now?`, label: 'Copy message' }] : []), { p: 'The points are a thinking aid. A payment counts for more than any score.' }];
   });
 </script>
