@@ -1,0 +1,45 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="couple" class="fx-tool" aria-labelledby="couple-title">
+  <h2 id="couple-title">Couple freedom planner</h2>
+  <p>Compare the path on two incomes with the path on either one. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> multiply your yearly spending together by 30, use at least ₹10 crore if that fits your family, subtract what you have invested and divide by what you save in a year.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Your take-home a month (₹)<input name="a" type="number" min="0" inputmode="decimal" placeholder="150000" /></label>
+      <label>Partner’s take-home a month (₹)<input name="b" type="number" min="0" inputmode="decimal" placeholder="100000" /></label>
+      <label>Spending together a month, with EMIs (₹)<input name="spend" type="number" min="0" inputmode="decimal" placeholder="120000" /></label>
+      <label>Savings and investments together (₹)<input name="saved" type="number" min="0" inputmode="decimal" placeholder="1500000" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Compare the three paths</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  const big = (v) => (v >= 1e7 ? `₹${(v / 1e7).toFixed(1)} crore` : rupees(v));
+  const years = (gap, saving) => (gap <= 0 ? 'already there' : saving <= 0 ? 'not reached at this saving' : gap / saving / 12 > 60 ? 'over 60 years' : `about ${(gap / saving / 12).toFixed(1)} years`);
+  setup('couple', { a: '150000', b: '100000', spend: '120000', saved: '1500000' }, (value, num) => {
+    if (!num('spend') || !(num('a') + num('b'))) return 'Add your spending and at least one income.';
+    const target = Math.max(num('spend') * 12 * 30, 1e8), gap = target - num('saved');
+    const row = (name, income) => { const s = income - num('spend'); return [name, s < 0 ? `short by ${rupees(-s)}` : rupees(s), years(1e7 - num('saved'), s), years(gap, s)]; };
+    const low = Math.min(num('a'), num('b'));
+    return [
+      { h: `Shared target: ${big(target)}` },
+      { p: 'This is the larger of 30 times your yearly spending and ₹10 crore. It assumes savings only keep pace with prices and spending stays the same.' },
+      { table: { head: ['Who earns', 'Saved a month', 'First ₹1 crore', 'Full target'], rows: [row('Both', num('a') + num('b')), row('You only', num('a')), row('Partner only', num('b'))] } },
+      ...(gap > 0 ? [{ p: `To reach the full target in 20 years, you would need to save about ${rupees(gap / 240)} a month between you. If that is far from today, the lever is earning power or ownership more than spending cuts.` }] : []),
+      { p: low && Math.max(num('a'), num('b')) < num('spend') ? 'Neither income covers your spending alone. Build the buffer first and decide what you would cut.' : 'Check which single income covers your spending. A shortfall is money you would draw from savings each month.' },
+      { list: ['Agree the target and what neither of you will give up.', 'Set a limit for spending or risk that needs both of you to agree.', 'Keep accounts and nominees known to both.'] },
+    ];
+  });
+</script>

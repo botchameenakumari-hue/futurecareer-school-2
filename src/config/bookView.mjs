@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^dual-income-couple-financial-freedom-plan-india$/, "Two salaries spent as two salaries leave you just as tied to work.", "Set one shared target and check the plan on either income alone.", ["Keep fixed costs within one income.", "Agree a risk limit.", "Review together."]),
+  R(/^financial-freedom-with-home-loan-emi$/, "A large EMI removes your choice to earn less while you learn or switch.", "Know when the loan ends and keep a buffer that includes the EMI.", ["Clear costly debt first.", "Keep cover in place.", "Count the amount still owed."]),
+  R(/^supporting-parents-and-retiring-early-india$/, "An unplanned duty can quietly move your date by years.", "Add support and a medical reserve to your target, on clear terms.", ["Ask for the real figures.", "Check their health cover.", "Set a review date."]),
+  R(/^what-to-do-with-first-10-lakh-savings-india$/, "Putting the first savings into something you cannot explain can undo years.", "Protect yourself first, then back your earning power with a capped test.", ["Clear costly debt.", "Build the buffer and cover.", "Cap the skill test."]),
   R(/^ai-proof-your-freelance-service$/, "Selling the part a tool can do alone is a price that keeps falling.", "Add judgment, responsibility and knowledge of the buyer around the task.", ["Run the ten minute test.", "Price the result.", "Check twice a year."]),
   R(/^how-to-use-ai-without-losing-your-skill$/, "If the tool does all the thinking, your own skill stops growing.", "Try first where you want to improve, delegate the rest and keep unaided practice.", ["Sort tasks into three groups.", "Verify what is costly.", "Test yourself monthly."]),
   R(/^services-ai-made-cheaper-what-to-sell-instead$/, "Matching a tool on price is a race you cannot win.", "Move to the harder part of the same problem while clients still pay you.", ["Ask what still goes wrong.", "Sell it once, paid.", "Package what repeats."]),
@@ -124,6 +128,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "dual-income-couple-financial-freedom-plan-india": "Money as a couple",
+  "financial-freedom-with-home-loan-emi": "A home loan",
+  "supporting-parents-and-retiring-early-india": "Supporting parents",
+  "what-to-do-with-first-10-lakh-savings-india": "Your first savings",
   "ai-proof-your-freelance-service": "AI and your service",
   "how-to-use-ai-without-losing-your-skill": "AI and your skill",
   "services-ai-made-cheaper-what-to-sell-instead": "Cheaper services",

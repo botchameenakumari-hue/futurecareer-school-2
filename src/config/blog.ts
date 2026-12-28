@@ -9496,4 +9496,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'dual-income-couple-financial-freedom-plan-india',
+    title: "Dual Income Couple Financial Freedom Plan for India",
+    description:
+      "Plan financial freedom as a couple: a shared target, years on two incomes or one, and the limits to agree before money gets mixed or risky.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'financial-freedom-with-home-loan-emi',
+    title: "Financial Freedom With a Home Loan EMI: What Changes",
+    description:
+      "See how a home loan affects financial freedom: when the loan ends, what an extra payment saves and what savings target remains after it.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'supporting-parents-and-retiring-early-india',
+    title: "Supporting Parents and Still Retiring Early in India",
+    description:
+      "Add parents support to your early retirement plan: monthly help, a medical reserve, the extra years it takes and what to agree at home.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'what-to-do-with-first-10-lakh-savings-india',
+    title: "What to Do With Your First 10 Lakh Savings in India",
+    description:
+      "A safe order for your first 10 lakh: costly debt, emergency buffer, insurance, a capped skill test, then simple assets you can explain.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];
