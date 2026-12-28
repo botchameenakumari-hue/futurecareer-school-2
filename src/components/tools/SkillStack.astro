@@ -1,0 +1,45 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="stack" class="fx-tool" aria-labelledby="stack-title">
+  <h2 id="stack-title">Skill stack builder</h2>
+  <p>Pick one skill for each slot and name a buyer. You get one sentence to test. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> choose a core skill that does the work, a distribution skill that reaches buyers and a multiplier that lets you do more with less, then write who you help with what.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Core skill: does the main work<select name="core"><option value="">Choose one</option><option value="accounting">Accounting and bookkeeping</option><option value="design">Design</option><option value="code">Programming</option><option value="teach">Teaching</option><option value="write">Writing</option><option value="repair">A hands-on trade</option></select></label>
+      <label>Distribution skill: reaches buyers<select name="reach"><option value="">Choose one</option><option value="sell">Selling</option><option value="content">Short videos or posts</option><option value="write">Clear writing</option><option value="relate">Relationships and referrals</option></select></label>
+      <label>Multiplier: does more with less<select name="boost"><option value="">Choose one</option><option value="ai">Using and checking AI</option><option value="auto">Automation</option><option value="data">Data and spreadsheets</option><option value="systems">Written processes and managing people</option></select></label>
+      <label>Type of buyer<input name="buyer" autocomplete="off" placeholder="small coaching centres" /></label>
+      <label>Problem they pay to solve<input name="problem" autocomplete="off" placeholder="fees that arrive late" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Build my stack</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  const C = { accounting: ['bookkeeping', 'keep one month of books correct for a sample business'], design: ['design', 'redo one real notice or menu so it is easier to act on'], code: ['building software', 'make one small tool that removes a repeated step'], teach: ['teaching', 'teach one lesson and measure what the learner can now do'], write: ['writing', 'write one page that answers a buyer’s real question'], repair: ['skilled hands-on work', 'do one supervised job and record it safely'] };
+  const R = { sell: ['selling', 'talk to ten buyers and ask what the problem costs them'], content: ['short videos or posts', 'post three answers to questions your buyer asks'], write: ['clear writing', 'send ten short messages that name one problem each'], relate: ['relationships', 'ask three people you know for one exact introduction'] };
+  const B = { ai: ['AI, checked by you', 'time one task with and without AI, checking included'], auto: ['automation', 'automate one stable step and keep a human check'], data: ['data', 'build one weekly view that leads to an action'], systems: ['written processes', 'write one checklist someone else can follow'] };
+  setup('stack', { core: 'accounting', reach: 'sell', boost: 'auto', buyer: 'small coaching centres', problem: 'fees that arrive late' }, (value) => {
+    if (!value('core') || !value('reach') || !value('boost') || !value('buyer') || !value('problem')) return 'Choose all three skills and name the buyer and the problem.';
+    const c = C[value('core')], r = R[value('reach')], b = B[value('boost')];
+    const sentence = `I help ${value('buyer')} solve ${value('problem')} using ${c[0]}, ${r[0]} and ${b[0]}.`;
+    return [
+      { h: 'Your stack, as one sentence' },
+      { p: sentence },
+      { table: { head: ['Slot', 'Skill', 'First practice'], rows: [['Core', c[0], c[1]], ['Distribution', r[0], r[1]], ['Multiplier', b[0], b[1]]] } },
+      { p: 'Read the sentence to one buyer. If your core skill does not touch their problem, change the skill or the problem. Do not learn all three at once: core first.' },
+      { copy: sentence, label: 'Copy sentence' },
+    ];
+  });
+</script>

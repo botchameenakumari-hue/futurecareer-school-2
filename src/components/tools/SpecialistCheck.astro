@@ -1,0 +1,39 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="specialist" class="fx-tool" aria-labelledby="specialist-title">
+  <h2 id="specialist-title">Should you specialise yet?</h2>
+  <p>Score where you stand. You see whether to narrow now, test first or stay broad. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> narrow after a focused offer has sold, and keep learning a little outside it.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Has anyone paid for a focused version of your work?<select name="sold"><option value="">Choose one</option><option value="2">Yes, more than once</option><option value="1">Once</option><option value="0">Not yet</option></select></label>
+      <label>Can you name a buyer type and reach 30 of them?<select name="buyers"><option value="">Choose one</option><option value="2">Yes</option><option value="1">Partly</option><option value="0">No</option></select></label>
+      <label>Do you see the same problem again and again?<select name="repeat"><option value="">Choose one</option><option value="2">Yes</option><option value="1">Sometimes</option><option value="0">No</option></select></label>
+      <label>Would you enjoy that problem for two years?<select name="like"><option value="">Choose one</option><option value="2">Yes</option><option value="1">Not sure</option><option value="0">No</option></select></label>
+      <label>Will the problem still exist in ten years?<select name="last"><option value="">Choose one</option><option value="2">Likely</option><option value="1">Not sure</option><option value="0">Unlikely</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">What should I do?</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('specialist', { sold: '1', buyers: '2', repeat: '1', like: '1', last: '2' }, (value) => {
+    const k = ['sold', 'buyers', 'repeat', 'like', 'last'];
+    if (k.some((x) => !value(x))) return 'Answer all five questions.';
+    const n = k.reduce((a, x) => a + Number(value(x)), 0);
+    const ready = n >= 8 && value('sold') !== '0';
+    const head = ready ? 'Narrow further now' : value('buyers') === '0' || n <= 4 ? 'Stay broad and explore' : 'Test a narrow offer before you commit';
+    const steps = ready ? ['Name the buyer and problem on your page and in messages.', 'Turn the repeated work into a package with a fixed scope.', 'Keep some income from elsewhere until the niche holds.'] : head === 'Stay broad and explore' ? ['Do three different small jobs and note which buyers return.', 'Keep a list of problems you hear twice.', 'Come back to this in two months.'] : ['Write one offer for one buyer type at a fixed price.', 'Show it to 30 to 50 of them while you keep current work.', 'Narrow only if some of them pay.'];
+    return [{ h: `${head}: ${n} of 10` }, { list: steps }, { p: 'The points are a thinking aid. A payment counts for more than any score.' }];
+  });
+</script>

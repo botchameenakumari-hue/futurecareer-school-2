@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^skill-stack-generator-for-career$/, "A pile of finished courses with no buyer is not a stack.", "Start from one buyer’s problem and add only the skills that solve it.", ["Core skill first.", "Then reach buyers.", "Add the multiplier when work repeats."]),
+  R(/^which-skill-can-i-sell-in-3-months$/, "Studying for months before meeting a buyer often ends with nothing sold.", "Pick one small task with a clear pass mark and ask buyers in week one.", ["Make two checked samples.", "Offer it paid.", "Review at week twelve."]),
+  R(/^should-i-learn-coding-or-sales$/, "Choosing by fashion or fear can cost a year.", "Test both for two weeks and keep the one you repeat and buyers answer.", ["Build one tool.", "Make ten offers.", "Learn a little of the other."]),
+  R(/^specialist-or-generalist-for-higher-income$/, "Narrowing before anyone has paid can leave you with no buyers.", "Test a focused offer while current work continues, then narrow.", ["One buyer type.", "30 to 50 contacts.", "Keep skills that travel."]),
   R(/^dual-income-couple-financial-freedom-plan-india$/, "Two salaries spent as two salaries leave you just as tied to work.", "Set one shared target and check the plan on either income alone.", ["Keep fixed costs within one income.", "Agree a risk limit.", "Review together."]),
   R(/^financial-freedom-with-home-loan-emi$/, "A large EMI removes your choice to earn less while you learn or switch.", "Know when the loan ends and keep a buffer that includes the EMI.", ["Clear costly debt first.", "Keep cover in place.", "Count the amount still owed."]),
   R(/^supporting-parents-and-retiring-early-india$/, "An unplanned duty can quietly move your date by years.", "Add support and a medical reserve to your target, on clear terms.", ["Ask for the real figures.", "Check their health cover.", "Set a review date."]),
@@ -128,6 +132,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "skill-stack-generator-for-career": "Stacking skills",
+  "which-skill-can-i-sell-in-3-months": "A quick first offer",
+  "should-i-learn-coding-or-sales": "Coding or sales",
+  "specialist-or-generalist-for-higher-income": "Going narrow",
   "dual-income-couple-financial-freedom-plan-india": "Money as a couple",
   "financial-freedom-with-home-loan-emi": "A home loan",
   "supporting-parents-and-retiring-early-india": "Supporting parents",

@@ -9532,4 +9532,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'skills',
+    slug: 'skill-stack-generator-for-career',
+    title: "Skill Stack Generator: Build a Career Combination",
+    description:
+      "Build a skill stack in three slots: a core skill, a way to reach buyers and a multiplier. Turn it into one sentence you can test on a buyer.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'which-skill-can-i-sell-in-3-months',
+    title: "Which Skill Can I Sell in 3 Months? Test One Small Job",
+    description:
+      "Find a small service you could offer within three months: pick what you do willingly, see options, and follow a twelve week test with buyers.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'should-i-learn-coding-or-sales',
+    title: "Should I Learn Coding or Sales? A Fit Check and Test",
+    description:
+      "Choose between coding and sales with four honest questions and a two week test for each, including what AI changes about both skills.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'specialist-or-generalist-for-higher-income',
+    title: "Specialist or Generalist for Higher Income?",
+    description:
+      "Should you specialise or stay broad to earn more? Score your evidence and see whether to narrow now, test a focused offer or keep exploring.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];
