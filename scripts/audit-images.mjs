@@ -100,7 +100,7 @@ for (const file of walk(dist)) {
       const parsed = new URL(og, 'https://futurecareerschool.com');
       if (parsed.origin === 'https://futurecareerschool.com') ogPath = decodeURIComponent(parsed.pathname);
     } catch { /* malformed metadata is reported as a missing local image below */ }
-    if (ogPath.startsWith('/images/')) {
+    if (ogPath.startsWith('/')) {
       const info = imageSize(ogPath);
       if (!info.exists) fail('og:image file missing', route, ogPath);
       else {
