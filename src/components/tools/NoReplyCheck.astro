@@ -1,0 +1,47 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="noreply" class="fx-tool" aria-labelledby="noreply-title">
+  <h2 id="noreply-title">No reply diagnosis</h2>
+  <p>Enter your counts. You see where the chain breaks and the one thing to change. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> count messages, replies, conversations and payments; change the step where the numbers fall away.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Messages sent to suitable buyers<input name="sent" type="number" min="0" inputmode="numeric" placeholder="50" /></label>
+      <label>Replies<input name="replies" type="number" min="0" inputmode="numeric" placeholder="2" /></label>
+      <label>Real conversations<input name="talks" type="number" min="0" inputmode="numeric" placeholder="0" /></label>
+      <label>Paying clients<input name="paid" type="number" min="0" inputmode="numeric" placeholder="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Find the weak step</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('noreply', { sent: '50', replies: '2', talks: '0', paid: '0' }, (value, num) => {
+    const sent = num('sent'), rep = num('replies'), talks = num('talks'), paid = num('paid');
+    if (!sent) return 'Enter how many messages you have sent.';
+    if (rep > sent || talks > rep || paid > talks) return 'Each count should not be larger than the one before it.';
+    let head, steps;
+    if (sent < 30) { head = 'Too early to judge'; steps = [`Send ${30 - sent} more to reach 30 before changing the offer.`, 'Keep the message the same so the counts mean something.']; }
+    else if (rep / sent < 0.1) { head = 'The message or the list is the weak step'; steps = ['Check that each person can pay for and decides on this.', 'Open with one true thing about their business.', 'Ask a question that takes five seconds to answer.']; }
+    else if (talks / rep < 0.4) { head = 'Replies are not becoming conversations'; steps = ['Answer the same day.', 'Offer two times for a 15 minute call, or ask one question by message.', 'Cut the long explanation.']; }
+    else if (!paid) { head = 'Talks are not becoming payments'; steps = ['Ask what the problem costs them; it may be small.', 'Offer a smaller paid first step with an end date.', 'Show one finished example and state the price plainly.']; }
+    else { head = 'The chain works: repeat it'; steps = ['Keep the same buyer and message.', 'Ask each client for one introduction.', 'Raise volume only if you can still deliver well.']; }
+    const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '-');
+    return [
+      { h: head },
+      { table: { head: ['Step', 'Count', 'Of the step before'], rows: [['Sent', String(sent), '-'], ['Replies', String(rep), pct(rep, sent)], ['Conversations', String(talks), pct(talks, rep)], ['Paid', String(paid), pct(paid, talks)]] } },
+      { list: steps },
+      { p: 'The cut-off points are rough working rules, not market facts. Change one thing at a time.' },
+    ];
+  });
+</script>

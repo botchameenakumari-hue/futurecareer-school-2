@@ -9640,4 +9640,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-get-referrals-from-past-clients-script',
+    title: "How to Get Referrals From Past Clients: A Script",
+    description:
+      "Ask a past client for one exact introduction: when to ask, what to say and a short line they can forward, without making it awkward.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'what-to-do-after-50-messages-with-no-reply',
+    title: "Sent 50 Messages With No Reply? What to Change First",
+    description:
+      "Diagnose outreach that is not working: count replies, talks and payments, find the step that breaks and change one thing at a time.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-find-businesses-that-need-your-skill',
+    title: "How to Find Businesses That Need Your Skill",
+    description:
+      "Find local buyers by looking for visible problems: pick your skill and area, see buyer types and signs, then build a list you can contact.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-show-work-samples-to-a-business-owner',
+    title: "How to Show Work Samples to a Business Owner",
+    description:
+      "Show a sample in two minutes: start with the owner’s problem, let them try it, say what it changes and what it does not, then ask and wait.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];

@@ -1,0 +1,38 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="sample" class="fx-tool" aria-labelledby="sample-title">
+  <h2 id="sample-title">Plan how to show a work sample</h2>
+  <p>Describe the sample and the owner’s problem. You get a two minute walk-through. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> show their problem, the sample, what changes for them and one question, in about two minutes.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>The owner’s problem<input name="problem" autocomplete="off" placeholder="customers ring to ask if the scooter is ready" /></label>
+      <label>Your sample<input name="sample" autocomplete="off" placeholder="a status message that goes out when a job is done" /></label>
+      <label>What it would change for them<input name="change" autocomplete="off" placeholder="fewer calls during work" /></label>
+      <label>What it does not do<input name="limit" autocomplete="off" placeholder="it does not take payments" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Plan the walk-through</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('sample', { problem: 'customers ring to ask if the scooter is ready', sample: 'a status message that goes out when a job is done', change: 'fewer calls during work', limit: 'it does not take payments' }, (value) => {
+    if (['problem', 'sample', 'change', 'limit'].some((k) => !value(k))) return 'Fill in all four fields.';
+    const rows = [['Their problem', `“You mentioned that ${value('problem')}.”`, '20 sec'], ['Show it', `Open your sample on a phone (${value('sample')}) and let them try it.`, '45 sec'], ['What changes', `“This could mean ${value('change')}.”`, '20 sec'], ['The limit', `“To be clear, ${value('limit')}.”`, '15 sec'], ['Ask', '“Would this be useful here? What would you change?” Then wait.', '20 sec']];
+    return [
+      { h: 'Two minute walk-through' },
+      { table: { head: ['Step', 'Say or do', 'Time'], rows } },
+      { list: ['Label the sample as a sample and use made-up data.', 'Test it offline or carry screenshots in case the network fails.', 'If they are interested, name a small paid first step and a date.'] },
+    ];
+  });
+</script>

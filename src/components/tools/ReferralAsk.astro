@@ -1,0 +1,40 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="referral" class="fx-tool" aria-labelledby="referral-title">
+  <h2 id="referral-title">Referral request builder</h2>
+  <p>Name the client, the result and the kind of person you want to meet. You get an ask and a line they can forward. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> after a good result, ask for one introduction to one exact kind of person and give your client a short line to forward.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Client’s first name<input name="client" autocomplete="off" placeholder="Meena" /></label>
+      <label>What changed for them (true and checkable)<input name="result" autocomplete="off" placeholder="your fee reminders now go out on time" /></label>
+      <label>Who you would like to meet<input name="who" autocomplete="off" placeholder="another coaching centre owner who chases late fees" /></label>
+      <label>Your name<input name="me" autocomplete="off" placeholder="Ravi" /></label>
+      <label>What you do, in a few words<input name="offer" autocomplete="off" placeholder="set up fee reminders for coaching centres" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write the ask</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('referral', { client: 'Meena', result: 'your fee reminders now go out on time', who: 'another coaching centre owner who chases late fees', me: 'Ravi', offer: 'set up fee reminders for coaching centres' }, (value) => {
+    if (['client', 'result', 'who', 'me', 'offer'].some((k) => !value(k))) return 'Fill in all five fields.';
+    const ask = `Hi ${value('client')}, I am glad ${value('result')}. Do you know ${value('who')}? If someone comes to mind, I would be grateful for an introduction. No problem if not.`;
+    const forward = `Meet ${value('me')}, who can ${value('offer')}. Happy to connect you if useful.`;
+    return [
+      { h: 'Your ask' }, { copy: ask, label: 'Copy ask' },
+      { h: 'A line they can forward' }, { copy: forward, label: 'Copy line' },
+      { list: ['Ask soon after they are pleased, not while something is unfixed.', 'Do not contact the person until your client agrees.', 'Tell your client what happened and thank them.'] },
+    ];
+  });
+</script>

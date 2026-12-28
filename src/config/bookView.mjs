@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^how-to-get-referrals-from-past-clients-script$/, "Asking for “anyone” after weak follow-up gets you nobody.", "Fix, check the result and then ask for one exact introduction.", ["Check after a week.", "Ask for one kind of person.", "Say thank you."]),
+  R(/^what-to-do-after-50-messages-with-no-reply$/, "Changing everything at once leaves you knowing nothing.", "Count each step and change only the weakest one.", ["Check the list.", "Change one thing.", "Keep your stopping rule."]),
+  R(/^how-to-find-businesses-that-need-your-skill$/, "A long list of strangers hides whether anyone has the problem.", "Look for a visible problem and confirm it with the owner.", ["Start near.", "List ten.", "Ask before offering."]),
+  R(/^how-to-show-work-samples-to-a-business-owner$/, "A tour of your skills loses a busy owner.", "Start with their problem and show one sample that fits.", ["Use made-up data.", "State the limit.", "Ask and wait."]),
   R(/^20-hour-learning-plan-template$/, "Thinking about a skill for a year teaches you nothing.", "Do twenty focused hours close together and end with a checked piece.", ["Read real posts.", "Build twice.", "Get it checked."]),
   R(/^tutorial-hell-how-to-get-out$/, "Another lesson can feel like progress while nothing gets built.", "Make something for a real person and look up only what blocks you.", ["Pick a small task.", "Build before searching.", "Show it."]),
   R(/^paid-course-or-free-learning-how-to-decide$/, "A fee paid on a promise can cost money and months.", "Try free first and pay only to close a gap you can name.", ["Make one sample.", "Check the claims.", "Pay for feedback."]),
@@ -140,6 +144,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "how-to-get-referrals-from-past-clients-script": "Referrals",
+  "what-to-do-after-50-messages-with-no-reply": "Silent outreach",
+  "how-to-find-businesses-that-need-your-skill": "Finding buyers",
+  "how-to-show-work-samples-to-a-business-owner": "Showing your work",
   "20-hour-learning-plan-template": "Your first 20 hours",
   "tutorial-hell-how-to-get-out": "Endless tutorials",
   "paid-course-or-free-learning-how-to-decide": "Paying for courses",
