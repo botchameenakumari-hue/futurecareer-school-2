@@ -41,6 +41,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       { h: head },
       { table: { head: ['Step', 'Count', 'Of the step before'], rows: [['Sent', String(sent), '-'], ['Replies', String(rep), pct(rep, sent)], ['Conversations', String(talks), pct(talks, rep)], ['Paid', String(paid), pct(paid, talks)]] } },
       { list: steps },
+      ...(sent >= 30 && rep / sent < 0.1 ? [{ h: 'A shape to rewrite your message in' }, { copy: 'Hello ____, I noticed ____ (one true thing about your business). I can ____ (one result). Is that something you want to fix this month?', label: 'Copy shape' }] : []),
+      ...(sent >= 30 && talks > 0 && !paid ? [{ h: 'Ask those who did not buy' }, { copy: 'Thank you for talking with me. No need to reconsider, but it would help me: what would have made this a yes?', label: 'Copy question' }] : []),
+      ...(sent >= 30 && rep && !paid ? [] : sent >= 30 && !rep ? [{ p: 'With no replies at all, also check that the messages are being delivered and that the numbers or addresses are still in use.' }] : []),
       { p: 'The cut-off points are rough working rules, not market facts. Change one thing at a time.' },
     ];
   });

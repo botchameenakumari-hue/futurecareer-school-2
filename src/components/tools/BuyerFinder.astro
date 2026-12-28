@@ -7,7 +7,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   <noscript><p><strong>Without JavaScript:</strong> list businesses where you can see the problem from outside, such as unanswered reviews, outdated menus or slow replies.</p></noscript>
   <form novalidate hidden>
     <div class="fx-grid">
-      <label>Your skill<select name="skill"><option value="">Choose one</option><option value="books">Bookkeeping and spreadsheets</option><option value="design">Design</option><option value="write">Writing</option><option value="video">Video editing</option><option value="web">Websites and automation</option><option value="teach">Teaching</option></select></label>
+      <label>Your skill<select name="skill"><option value="">Choose one</option><option value="books">Bookkeeping and spreadsheets</option><option value="design">Design</option><option value="write">Writing</option><option value="video">Video editing</option><option value="web">Websites and automation</option><option value="teach">Teaching</option><option value="other">Something else</option></select></label>
+      <label>If something else: the problem you fix, optional<input name="problem" autocomplete="off" placeholder="stock that runs out without warning" /></label>
       <label>Your town or area<input name="city" autocomplete="off" placeholder="Mysuru" /></label>
     </div>
     <div class="fx-actions">
@@ -34,11 +35,13 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   };
   setup('finder', { skill: 'web', city: 'Mysuru' }, (value) => {
     if (!value('skill') || !value('city')) return 'Choose a skill and name your area.';
-    const rows = B[value('skill')];
+    if (value('skill') === 'other' && !value('problem')) return 'Say in a few words what problem you fix.';
+    const rows = B[value('skill')] || [['Shops and services you already use', `Ask how they deal with this: ${value('problem')}`], ['Businesses hiring for it', 'A job post that describes the problem'], ['Businesses with public complaints', 'Reviews that mention it']];
     return [
       { h: `Buyers to check in ${value('city')}` },
       { table: { head: ['Buyer type', 'Sign you can see'], rows } },
-      { p: `Search a map for “${rows[0][0].toLowerCase()} in ${value('city')}”, read recent reviews and note ten names where you can see the sign. A sign is a guess until the owner confirms it.` },
+      { p: value('skill') === 'other' ? 'Ask ten owners you already buy from how they handle this, and note their exact words. A sign is a guess until the owner confirms it.' : `Search a map for “${rows[0][0].toLowerCase()} in ${value('city')}”, read recent reviews and note ten names where you can see the sign. A sign is a guess until the owner confirms it.` },
+      { h: 'First question for an owner' }, { copy: 'I noticed ____ and wanted to ask: how do you handle it today, and does it cost you time or money?', label: 'Copy question' },
       { copy: 'Business | What I saw | Who decides | Date contacted | Reply | Next step\n', label: 'Copy buyer list header' },
     ];
   });
