@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^20-hour-learning-plan-template$/, "Thinking about a skill for a year teaches you nothing.", "Do twenty focused hours close together and end with a checked piece.", ["Read real posts.", "Build twice.", "Get it checked."]),
+  R(/^tutorial-hell-how-to-get-out$/, "Another lesson can feel like progress while nothing gets built.", "Make something for a real person and look up only what blocks you.", ["Pick a small task.", "Build before searching.", "Show it."]),
+  R(/^paid-course-or-free-learning-how-to-decide$/, "A fee paid on a promise can cost money and months.", "Try free first and pay only to close a gap you can name.", ["Make one sample.", "Check the claims.", "Pay for feedback."]),
+  R(/^how-to-measure-skill-progress$/, "Courses finished can hide that you cannot yet do the work.", "Test the same task on new material and compare.", ["Note time and errors.", "Keep an error record.", "Ask for one fix."]),
   R(/^cold-message-template-to-offer-a-service-india$/, "A copied message to a hundred strangers gets ignored and can get you blocked.", "Write one true detail for each business and judge only after many contacts.", ["Notice one problem.", "Ask one question.", "Follow up once."]),
   R(/^message-to-friends-asking-for-freelance-work$/, "Favour purchases can look like demand and mislead you.", "Tell people clearly, ask one exact thing and test with strangers too.", ["Name the buyer.", "Leave room for no.", "Thank them."]),
   R(/^pilot-project-proposal-template-for-freelancers$/, "A free trial with no end teaches you little and costs much.", "Sell a small job with a fee, an end date and a measure.", ["Record the starting figure.", "Name what is left out.", "Review and decide."]),
@@ -136,6 +140,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "20-hour-learning-plan-template": "Your first 20 hours",
+  "tutorial-hell-how-to-get-out": "Endless tutorials",
+  "paid-course-or-free-learning-how-to-decide": "Paying for courses",
+  "how-to-measure-skill-progress": "Measuring progress",
   "cold-message-template-to-offer-a-service-india": "First messages",
   "message-to-friends-asking-for-freelance-work": "Asking people you know",
   "pilot-project-proposal-template-for-freelancers": "A paid pilot",

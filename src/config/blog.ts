@@ -9604,4 +9604,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'skills',
+    slug: '20-hour-learning-plan-template',
+    title: "20 Hour Learning Plan Template: Start a Skill Now",
+    description:
+      "A 20 hour learning plan that ends in a checked result: read real job posts, learn one task, build twice, fix the weak step and get feedback.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'tutorial-hell-how-to-get-out',
+    title: "Tutorial Hell: How to Get Out, With or Without Coding",
+    description:
+      "Stuck watching tutorials? Check the signs and take one exit task: make something for a real person, look up only what blocks you, show it.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'paid-course-or-free-learning-how-to-decide',
+    title: "Paid Course or Free Learning? Decide Before You Pay",
+    description:
+      "Five questions before paying for a course: licence needed, what you tried free, the real gap, the money at risk and checkable student results.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'how-to-measure-skill-progress',
+    title: "How to Measure Skill Progress: A Simple Monthly Test",
+    description:
+      "Measure skill progress by repeating one task on new material: time, errors, help needed and whether someone accepts the result.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];

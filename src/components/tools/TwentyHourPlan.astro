@@ -1,0 +1,39 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="twenty" class="fx-tool" aria-labelledby="twenty-title">
+  <h2 id="twenty-title">20 hour learning plan maker</h2>
+  <p>Name the skill and a result someone can check. You get the hours laid out. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> spend the first hours reading real job posts, then learn one task, make two small pieces and get one checked.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Skill<input name="skill" autocomplete="off" placeholder="spreadsheets for shop accounts" /></label>
+      <label>Finished result someone can check<input name="result" autocomplete="off" placeholder="a one page expense report with matching totals" /></label>
+      <label>How will you fit it in?<select name="mode"><option value="">Choose one</option><option value="block">4 days of 5 hours</option><option value="ten">10 days of 2 hours</option><option value="weeks">4 weeks of 5 hours</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Lay out my 20 hours</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('twenty', { skill: 'spreadsheets for shop accounts', result: 'a one page expense report with matching totals', mode: 'ten' }, (value) => {
+    if (!value('skill') || !value('result') || !value('mode')) return 'Name the skill and the result, and choose how to fit it in.';
+    const when = { block: ['Day 1', 'Days 1 and 2', 'Day 2', 'Day 3', 'Days 3 and 4', 'Day 4'], ten: ['Day 1', 'Days 2 and 3', 'Days 4 and 5', 'Days 6 and 7', 'Days 8 and 9', 'Day 10'], weeks: ['Week 1', 'Weeks 1 and 2', 'Week 2', 'Week 3', 'Weeks 3 and 4', 'Week 4'] }[value('mode')];
+    const parts = [['2 h', 'Read 20 job or project posts. Note the tasks that repeat.'], ['4 h', 'Learn only what the commonest task needs, from free sources.'], ['4 h', 'Make the first small piece without copying a tutorial.'], ['4 h', `Aim at the result: ${value('result')}.`], ['4 h', 'Redo the weakest step with new data or a new example.'], ['2 h', 'Have it checked and write what failed.']];
+    return [
+      { h: `20 hours of ${value('skill')}` },
+      { table: { head: ['When', 'Hours', 'Do'], rows: parts.map((p, i) => [when[i], p[0], p[1]]) } },
+      { copy: 'Error | Why it happened | What I changed | Did it work\n', label: 'Copy error record' },
+      { p: 'This gets you past the hard start, not to mastery. Licensed or risky work needs its proper training first.' },
+    ];
+  });
+</script>
