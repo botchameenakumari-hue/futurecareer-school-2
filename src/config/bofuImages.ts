@@ -32,7 +32,7 @@ export const BOFU_IMAGE_ALT: Record<string, string> = {
   "hero-pricing": "A calculator and blank planning sheet suggest comparing the cost of career-guidance options.",
   "hero-evaluation": "A magnifying glass rests over a hand-drawn grid of choices and symbols.",
   "hero-assessment": "A checklist sits beside a circuit board, building model and plant study.",
-  "hero-hub": "Learners compare a route map while building a model bridge across branching paths.",
+  "hero-hub": "A student and adviser review an open notebook together.",
   "hero-career-counselling": "A career counsellor and a client reviewing a decision together",
   "hero-career-guidance": "A person considers paths toward a research lab, studio and market stall.",
   "hero-helpline-whatsapp": "A phone chat beside a route map for framing a career-guidance question",
