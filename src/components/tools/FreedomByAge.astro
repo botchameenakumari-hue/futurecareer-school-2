@@ -15,6 +15,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Return above price rise on savings (%)<input name="ret" type="number" inputmode="decimal" min="0" value="0" /></label>
       <label>Times yearly spending (30 to 50)<input name="times" type="number" inputmode="decimal" min="0" value="30" /></label>
     </div>
+    <div class="fx-grid">
+      <label>Monthly profit you expect from something you own, optional (₹)<input name="own" type="number" inputmode="decimal" min="0" /></label>
+    </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Calculate</button>
       <button type="button" data-example>Try a made-up example</button>
@@ -29,7 +32,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 <script>
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
-  setup('byage', { age: '25', goal: '40', spend: '150000', have: '500000', income: '120000', ret: '0', times: '30' }, (value, num) => {
+  setup('byage', { age: '25', goal: '40', spend: '150000', have: '500000', income: '120000', ret: '0', times: '30', own: '50000' }, (value, num) => {
     const age = num('age'), goal = num('goal'), spend = num('spend'), times = Math.min(50, Math.max(30, num('times') || 30));
     if (!age || !goal || !spend) return 'Add your age, the age you want to be free and your monthly spending.';
     if (goal <= age) return 'The target age must be above your age now.';
@@ -50,6 +53,13 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     if (num('income')) notes.push(needIncome > num('income') ? `You take home ${rupees(num('income'))} now, so income would need to rise about ${(needIncome / num('income')).toFixed(1)} times, or you build ownership income that covers part of your spending.` : 'Your present take-home could cover this if the saving really happens every month.');
     notes.push('Income you own, such as business profit that needs little of your time, lowers the savings you need.', 'This assumes steady saving. Real pay and returns move up and down.');
     blocks.push({ list: notes });
+    const own = Math.min(num('own'), spend);
+    if (own) {
+      const rest = target - own * 12 * times;
+      const save = Math.max(0, rest - grown);
+      const each = r ? save * r / (Math.pow(1 + r, months) - 1) : save / months;
+      blocks.push({ h: 'If something you own pays part of the way' }, { p: `${rupees(own)} a month that needs little of your time does the work of about ${rupees(Math.min(target, own * 12 * times))} in savings. You would then save about ${rupees(each)} a month instead of ${rupees(monthly)}.` }, { p: 'Count it only after it has arrived for many months, and after paying someone to do your share of the work.' });
+    }
     return blocks;
   });
 </script>

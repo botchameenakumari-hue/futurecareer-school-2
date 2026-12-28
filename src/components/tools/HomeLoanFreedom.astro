@@ -13,6 +13,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Extra you could pay each month (₹)<input name="extra" type="number" min="0" inputmode="decimal" placeholder="10000" /></label>
       <label>Other monthly spending, without EMI (₹)<input name="spend" type="number" min="0" inputmode="decimal" placeholder="70000" /></label>
     </div>
+    <div class="fx-grid">
+      <label>Money you could reach if your income stopped (₹), optional<input name="cash" type="number" inputmode="decimal" min="0" /></label>
+    </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Show my loan path</button>
       <button type="button" data-example>Try a made-up example</button>
@@ -31,7 +34,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   const years = (gap, saving) => (gap <= 0 ? 'already there' : saving <= 0 ? 'not reached at this saving' : gap / saving / 12 > 60 ? 'over 60 years' : `about ${(gap / saving / 12).toFixed(1)} years`);
   const run = (loan, r, pay) => { let b = loan, m = 0, i = 0; while (b > 0.5 && m < 1200) { const x = b * r; if (pay <= x) return null; i += x; b = b + x - pay; m++; } return b > 0.5 ? null : { m, i }; };
   const span = (m) => `${Math.floor(m / 12)} years ${m % 12} months`;
-  setup('homeloan', { loan: '4000000', rate: '8.5', emi: '40000', extra: '10000', spend: '70000' }, (value, num) => {
+  setup('homeloan', { loan: '4000000', rate: '8.5', emi: '40000', extra: '10000', spend: '70000', cash: '660000' }, (value, num) => {
     if (!num('loan') || !num('emi') || !num('spend')) return 'Add the loan, the EMI and your other spending.';
     const r = num('rate') / 1200, base = run(num('loan'), r, num('emi'));
     if (!base) return 'This EMI does not reduce the loan at that rate. Check the figures with your lender.';
@@ -44,6 +47,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       { table: { head: ['Plan', 'Time left', 'Interest still to pay'], rows } },
       ...(num('extra') ? [{ p: `The extra saves about ${rupees(base.i - more.i)} in interest and ${span(base.m - more.m)}. Ask your lender about charges for paying early.` }] : []),
       { p: `Freedom target from your other spending: ${big(target)}. If you stop paid work while the loan runs, add what is still owed, today ${big(num('loan'))}.` },
+      ...(num('cash') ? [{ p: `With no income, ${rupees(num('cash'))} would pay your EMI and spending for about ${(num('cash') / (num('emi') + num('spend'))).toFixed(1)} months. ${num('cash') / (num('emi') + num('spend')) < 6 ? 'That is under six months, so build this before you prepay.' : 'That gives you room to think if work stops.'}` }] : []),
       { list: ['Clear card balances and personal loans before paying extra on a home loan.', 'Keep the buffer and health cover before you send spare money to the loan.', 'This compares interest only. It does not say whether to prepay or invest.'] },
     ];
   });

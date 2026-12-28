@@ -12,6 +12,11 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Price rise you plan for each year (%)<input name="rise" type="number" inputmode="decimal" min="0" value="12" /></label>
       <label>Times yearly spending (30 to 50)<input name="times" type="number" inputmode="decimal" min="0" value="30" /></label>
     </div>
+    <div class="fx-grid">
+      <label>One yearly cost that rises fastest, such as school or health (₹), optional<input name="big" type="number" inputmode="decimal" min="0" /></label>
+      <label>Its yearly price rise (%)<input name="bigrise" type="number" inputmode="decimal" min="0" /></label>
+      <label>How much your pay or income rose last year (%), optional<input name="pay" type="number" inputmode="decimal" min="0" /></label>
+    </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Calculate</button>
       <button type="button" data-example>Try a made-up example</button>
@@ -26,7 +31,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 <script>
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
-  setup('futurecost', { spend: '200000', years: '15', rise: '12', times: '30' }, (value, num) => {
+  setup('futurecost', { spend: '200000', years: '15', rise: '12', times: '30', big: '200000', bigrise: '14', pay: '8' }, (value, num) => {
     const spend = num('spend'), years = num('years'), rise = Math.min(25, num('rise')) / 100, times = Math.min(50, Math.max(30, num('times') || 30));
     if (!spend || !years) return 'Add your monthly spending and the number of years.';
     if (years > 60) return 'Use 60 years or fewer.';
@@ -42,6 +47,11 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     if (yearly * times < floor) notes.push(`${times} times your yearly spending is under ₹10 crore, so the ₹10 crore floor at 2026 prices is used.`);
     notes.push('The corpus grows with prices, so savings that only match price rise stand still in real terms.', 'Recalculate every year with your tracked spending.');
     blocks.push({ list: notes });
+    if (num('big') && num('bigrise')) blocks.push({ h: 'Your fastest rising cost' }, { p: `${rupees(num('big'))} a year at ${num('bigrise')}% becomes about ${rupees(num('big') * f(Math.min(25, num('bigrise')) / 100, years))} a year after ${years} years. If it ends sooner, such as school fees, plan it as its own goal.` });
+    if (value('pay') !== '') {
+      const real = (1 + num('pay') / 100) / (1 + rise) - 1;
+      blocks.push({ h: real < 0 ? 'Your income is falling behind' : 'Your income kept ahead last year' }, { p: real < 0 ? `Pay up ${num('pay')}% against costs up ${Math.round(rise * 100)}% is a real cut of about ${(-real * 100).toFixed(1)}%. Raise your skill, your price or your market before you cut small costs.` : `After a ${Math.round(rise * 100)}% price rise, you gained about ${(real * 100).toFixed(1)}%. Save the gain before it becomes new spending.` });
+    }
     return blocks;
   });
 </script>

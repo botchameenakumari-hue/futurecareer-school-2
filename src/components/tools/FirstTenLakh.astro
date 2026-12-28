@@ -40,6 +40,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       { h: short ? 'Finish the earlier steps first' : `${rupees(left)} is left after the safety steps` },
       { table: { head: ['Order', 'Amount', 'Status'], rows } },
       { list: ['Keep the buffer where you can reach it within days.', 'Spend the test money in small parts and stop when you reach your limit.', 'Do not borrow to test an idea, and do not lock money into anything you cannot explain in two sentences.'] },
+      ...(num('test') && !short ? [{ h: 'How to spend the test money' }, { table: { head: ['When', 'Spend', 'What must happen'], rows: [['Days 1 to 30', rupees(num('test') * 0.3), 'One working sample'], ['Days 31 to 60', rupees(num('test') * 0.3), 'One buyer pays'], ['Days 61 to 90', rupees(num('test') * 0.4), 'Spend only if a buyer paid']] } }] : []),
       ...(months !== num('months') && num('months') ? [{ p: 'The buffer is kept between six and twelve months.' }] : []),
     ];
   });
