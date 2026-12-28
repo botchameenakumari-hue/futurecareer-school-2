@@ -14,6 +14,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Clients you want<input name="want" type="number" inputmode="decimal" min="0" /></label>
       <label>Working days you have to reach them<input name="days" type="number" inputmode="decimal" min="0" /></label>
     </div>
+    <div class="fx-grid">
+      <label>Messages you can send on a working day, optional<input name="pace" type="number" inputmode="decimal" min="0" /></label>
+    </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Calculate my contacts</button>
       <button type="button" data-example>Try a made-up example</button>
@@ -28,7 +31,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 <script>
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
-  setup('contacts', { c: '80', r: '7', t: '4', w: '1', want: '3', days: '25' }, (value, num) => {
+  setup('contacts', { c: '80', r: '7', t: '4', w: '1', want: '3', days: '25', pace: '10' }, (value, num) => {
     const c = num('c'), r = num('r'), t = num('t'), w = num('w'), want = num('want'), days = num('days');
     if (!want || !days) return 'Add the number of clients you want and the working days you have.';
     if (r > c || t > r || w > t) return 'Each count must be no bigger than the one before it: contacted, replied, talks, paid.';
@@ -57,6 +60,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       if (stage) blocks.push({ h: `Fix first: ${stage[0].toLowerCase()}` }, { p: stage[1] });
       if (own) blocks.push({ p: `If one step improved by half, the same goal would need about ${Math.ceil(contacts / 1.5).toLocaleString('en-IN')} contacts.` });
     } else blocks.push({ p: 'Reach at least 30 to 50 people before you judge the offer. A test on eight people has not happened yet.' });
+    const pace = num('pace');
+    if (pace) {
+      const need = Math.ceil(contacts / pace);
+      notes.push(`At ${pace} a day, ${contacts.toLocaleString('en-IN')} contacts take about ${need} working days${need > days ? `, longer than the ${days} you set` : ''}.`);
+      if (own && r) {
+        const week = pace * 6;
+        blocks.push({ h: 'What one six day week should show' }, { table: { head: ['Count', 'Expected'], rows: [['Contacts', String(week)], ['Replies', ((week * r) / c).toFixed(1)], ['Sales talks', ((week * t) / c).toFixed(1)], ['Paying clients', ((week * w) / c).toFixed(1)]] } }, { p: 'If replies stay well under this for two weeks, change the message or the list before you send more.' });
+      }
+    }
     blocks.push({ list: notes });
     return blocks;
   });

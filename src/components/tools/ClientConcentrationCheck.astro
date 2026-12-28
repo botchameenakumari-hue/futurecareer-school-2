@@ -66,10 +66,11 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       if (num('newValue') > 0) {
         const count = Math.ceil(extra / num('newValue'));
         plan.push(`That is about ${count} new client${count === 1 ? '' : 's'} at ${rupees(num('newValue'))} a year each.`);
-        if (num('ratio') > 0) plan.push(`At your rate of one client per ${Math.round(num('ratio'))} contacts, plan on about ${Math.round(count * num('ratio'))} contacts.`);
+        if (num('ratio') > 0) plan.push(`At your rate of one client per ${Math.round(num('ratio'))} contacts, plan on about ${Math.round(count * num('ratio'))} contacts. Spread over six months, that is about ${Math.ceil((count * num('ratio')) / 26)} a week.`);
       }
       plan.push(`Before you add them, check you have the hours to deliver. Do not raise your price with ${top.name} first; raise it with new clients.`);
       blocks.push({ h: 'What it takes to fix' }, { list: plan });
+      blocks.push({ h: 'Message to send one past client this week' }, { copy: 'Hello ____, I hope the work we did on ____ is still useful. I have room for one more client from next month. Do you know one person with the same problem? If not, no trouble at all.', label: 'Copy message' });
     }
     return blocks;
   });

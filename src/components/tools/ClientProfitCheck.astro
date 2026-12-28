@@ -52,6 +52,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     const big = rows.reduce((a, b) => (b.paid > a.paid ? b : a));
     if (big !== rows[0]) blocks.push({ p: `${big.name} sends the biggest amount but is not your best work per hour. Do not grow that kind of job until the hourly figure improves.` });
     const low = rows[rows.length - 1];
+    const gain = rows[0].rate * low.hours - (low.paid - low.cost);
+    if (rows.length > 1 && rows[0].rate > 0 && gain > 0) blocks.push({ p: `If the ${low.hours} hours that went to ${low.name} were sold at your best rate, they could bring about ${rupees(gain)} more over the same period. That is real only if buyers are waiting, so find them before you drop anyone.` });
     if (rows.length > 1 && (low.rate <= 0 || (floor && low.rate < floor))) {
       const fair = floor || rows[0].rate / 2;
       blocks.push({ h: 'Message for the weakest client' }, { copy: `Hello, I looked at what our work together now includes, including changes and calls. To keep doing it well, from the next cycle the fee would be ${rupees(Math.ceil((fair * low.hours + low.cost) / 500) * 500)}, or we can keep the current fee with a smaller scope. Which would you prefer?`, label: 'Copy message' });

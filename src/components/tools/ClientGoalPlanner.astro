@@ -20,6 +20,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Selling hours to win one client or job<input name="sell" type="number" inputmode="decimal" min="0" /></label>
       <label>Hours a month you can give<input name="hours" type="number" inputmode="decimal" min="0" /></label>
     </div>
+    <div class="fx-grid">
+      <label>New monthly clients you can realistically win in a month, optional<input name="win" type="number" inputmode="decimal" min="0" step="any" /></label>
+    </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Work out my plan</button>
       <button type="button" data-example>Try a made-up example</button>
@@ -34,7 +37,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 <script>
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
-  setup('goal', { take: '100000', costs: '5000', tax: '10', cushion: '15', retainers: '3', fee: '18000', rhours: '14', stay: '9', job: '20000', jhours: '12', sell: '6', hours: '140' }, (value, num) => {
+  setup('goal', { take: '100000', costs: '5000', tax: '10', cushion: '15', retainers: '3', fee: '18000', rhours: '14', stay: '9', job: '20000', jhours: '12', sell: '6', hours: '140', win: '1' }, (value, num) => {
     if (!num('take') || (!num('fee') && !num('job'))) return 'Add the take-home you want and what one monthly client or one job leaves you.';
     if (num('tax') >= 100) return 'The tax share must be below 100.';
     const needed = (num('take') / (1 - num('tax') / 100) + num('costs')) * (1 + num('cushion') / 100);
@@ -58,6 +61,14 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     if (plans.length) blocks.push({ table: { head: ['Route', 'What it takes', 'Hours a month'], rows: plans.map(([a, b, h]) => [a, b, String(Math.ceil(h))]) } });
     const notes = [];
     if (churn) notes.push(`If a client usually stays ${num('stay')} months, plan to replace about ${Math.max(1, Math.round(churn * 12))} of your current clients each year just to stand still.`);
+    const win = num('win');
+    if (gap && num('fee') && win) {
+      const target = num('retainers') + Math.ceil(gap / num('fee'));
+      let held = num('retainers');
+      let months = 0;
+      while (held < target - 0.001 && months < 60) { held += win - (num('stay') ? held / num('stay') : 0); months += 1; }
+      notes.push(held >= target - 0.001 ? `Winning about ${win} a month, you would hold ${target} monthly clients in about ${months} month${months === 1 ? '' : 's'}. Until then, one-off jobs or savings must cover the gap.` : `At ${win} new clients a month, staying ${num('stay')} months each, you would level off near ${Math.floor(win * num('stay'))} clients, below the ${target} you need. Keep clients longer, win more or charge more.`);
+    }
     const have_h = num('hours');
     if (have_h && plans.length) {
       const fits = plans.filter((p) => p[2] <= have_h);

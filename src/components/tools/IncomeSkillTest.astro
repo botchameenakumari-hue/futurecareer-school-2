@@ -34,7 +34,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     if (!value('skill') || !value('buyer') || keys.concat('ai').some((k) => value(k) === '')) return 'Name the skill and the buyer, then answer all seven questions.';
     const who = value('buyer'), skill = value('skill');
     const fix = {
-      learn: ['Learning', 'You do not yet know how to do the work.', `Pick one small task ${who} pay for. Learn only what that task needs and build it on your own.`],
+      learn: ['Learning', 'You do not yet know how to do the work.', `Pick one small task ${who} pay for. Learn only what that task needs, give it about twenty focused hours and build it on your own.`],
       perform: ['Performance', 'You can do it but not reliably yet.', 'Do five similar pieces, write a checklist from your mistakes and ask someone to test each one.'],
       proof: ['Proof', 'People cannot see that you can do it.', `Make one finished example for ${who}, ideally a real one, and note the problem, your part and the result.`],
       access: ['Access', 'You are not in front of people who can pay.', `List 30 to 50 of ${who} and ask about their problem before you offer anything.`],
@@ -48,7 +48,18 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       { h: first ? `Your limit now: ${fix[first.k][0].toLowerCase()}` : 'No clear block: test a higher price' },
       { p: first ? fix[first.k][1] : `All six steps hold. Quote the next new buyer more for ${skill}, and keep raising while buyers agree without hesitation.` },
     ];
-    if (first) blocks.push({ p: `Do this next: ${fix[first.k][2]}` });
+    if (first) {
+      blocks.push({ p: `Do this next: ${fix[first.k][2]}` });
+      const plan = {
+        learn: ['Note the tasks that repeat in twenty job or project posts.', 'Spend twenty focused hours on the most common one.', 'Finish one small piece without a tutorial.'],
+        perform: ['Make two similar pieces and list every mistake.', 'Turn the mistakes into a checklist and make three more.', 'Ask someone who knows the work to test the last one.'],
+        proof: [`Choose one problem that ${who} have.`, 'Solve it once and note the before, your part and the after.', 'Show it to three likely buyers and ask what is missing.'],
+        access: [`List 30 to 50 of ${who}.`, 'Contact 10 a day with one question about their problem.', 'Count replies and talks, then change one thing.'],
+        price: ['Write down what the problem costs the buyer now.', 'Quote one new buyer a price based on that result.', 'If they refuse, cut the scope before you cut the price.'],
+        deliver: ['Time each step of your next job.', 'Write a checklist and remove or speed up the slowest step.', 'Offer the same work as a fixed package.'],
+      };
+      blocks.push({ h: 'Your next two weeks' }, { table: { head: ['When', 'What to do'], rows: plan[first.k].map((x, i) => [['Days 1 to 3', 'Days 4 to 10', 'Days 11 to 14'][i], x]) } });
+    }
     blocks.push({ table: { head: ['Step', 'Your answer'], rows: order.map((o) => [fix[o.k][0], ['Missing', 'Partly', 'Holding'][o.s]]) } });
     const notes = [`${passed} of 6 steps are holding.`];
     if (value('ai') === '0') notes.push('Warning: if a buyer can do it alone with AI, pay will keep falling. Move to the part that needs judgment, responsibility or someone on site.');

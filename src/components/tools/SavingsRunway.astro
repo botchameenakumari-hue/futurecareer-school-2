@@ -43,6 +43,12 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       { h: m === null ? 'Your income covers essential costs' : `Your money lasts about ${m.toFixed(1)} months if you cut to essentials` },
       { table: { head: ['Way of living', 'Goes out a month', 'Lasts'], rows: [['As you spend now', rupees(Math.max(0, normal)), say(months(normal))], ['Essentials only', rupees(Math.max(0, lean)), say(m)], ['Essentials, plus costs rise by a tenth', rupees(Math.max(0, lean + num('essential') * 0.1)), say(months(lean + num('essential') * 0.1))]] } },
     ];
+    if (m !== null && m < 120) {
+      const month = (n) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + Math.max(0, Math.floor(n))); return d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); };
+      const dates = [`Your money runs out around ${month(m)}, if nothing new comes in.`, m >= 3 ? `Decide about taking a steady job by ${month(m - 2)}.` : 'Act this week, not next month.'];
+      if (lean > 10000) dates.push(`Earning ₹10,000 more a month would stretch it to about ${(money / (lean - 10000)).toFixed(1)} months.`);
+      blocks.push({ h: 'Dates to write down' }, { list: dates });
+    }
     if (m !== null && m < 3) blocks.push({ h: 'Under three months: protect the basics first' }, { list: ['Take reasonable paid work now and keep looking for better work.', 'Pay the highest-interest debt first and ring your lender before you miss a payment.', 'Do not start anything that needs money. Test ideas that cost only time.'] });
     else if (m !== null && m < 6) blocks.push({ h: 'Three to six months: search and earn at once' }, { list: ['Run a job search and a small paid service side by side.', 'Set a date, about two months before the money ends, to take a steady job if needed.', 'Stop new fixed costs.'] });
     else if (m !== null && m < 12) blocks.push({ h: 'Six to twelve months: breathing room' }, { list: ['You can choose more carefully, but set a date to review.', 'Spend some time each week finding buyers or roles, not only studying.', 'Keep health cover running.'] });

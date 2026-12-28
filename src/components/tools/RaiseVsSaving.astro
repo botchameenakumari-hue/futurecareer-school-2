@@ -44,7 +44,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       return { name, save, target, years: total >= target ? years : null };
     };
     const extra = num('income') * (num('raise') / 100);
-    const plans = [plan('Today', num('income'), num('spend')), plan('A: spend less', num('income'), Math.max(0, num('spend') - num('cut'))), plan('B: earn more', num('income') + extra, num('spend') + extra * (1 - num('keep') / 100))];
+    const plans = [plan('Today', num('income'), num('spend')), plan('A: spend less', num('income'), Math.max(0, num('spend') - num('cut'))), plan('B: earn more', num('income') + extra, num('spend') + extra * (1 - num('keep') / 100)), plan('Both A and B', num('income') + extra, Math.max(0, num('spend') - num('cut') + extra * (1 - num('keep') / 100)))];
     const say = (y) => (y === null ? 'over 100 years' : `${y} years`);
     const [, a, b] = plans;
     const score = (p) => (p.years === null ? 1000 : p.years);
@@ -53,6 +53,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       { table: { head: ['Plan', 'Saved a year', 'Target', 'Time to reach it'], rows: plans.map((p) => [p.name, rupees(p.save), rupees(p.target), say(p.years)]) } },
     ];
     const notes = [];
+    const both = plans[3];
+    if (both.years !== null && both.years < Math.min(score(a), score(b))) notes.push(`Doing both reaches the target in ${say(both.years)}, sooner than either alone.`);
     if (plans[0].save <= 0) notes.push('You save nothing today, so the first job is to close that gap. Check expensive debt first.');
     if (plans.some((p) => p.target === 100000000)) notes.push('Where 30 or 50 times spending is under ₹10 crore, the ₹10 crore floor is used.');
     notes.push('Plan B is only real when you can name the skill, the buyer and the first step that would raise your income.');
