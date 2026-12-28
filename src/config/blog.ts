@@ -9388,4 +9388,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'skills',
+    slug: 'proof-of-work-portfolio-ideas-for-non-coders',
+    title: "Proof of Work Ideas for Non-Coders: Projects Buyers Can Check",
+    description:
+      "Portfolio ideas without coding for marketing, sales, finance, design, operations and HR, each with a finished result a buyer or employer can check.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'case-study-template-for-portfolio-with-no-experience',
+    title: "Case Study Template for a Portfolio With No Experience",
+    description:
+      "Write an honest portfolio case study from practice, unpaid or team work: problem, your action, result and lesson. Fill the builder and copy.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'deliberate-practice-plan-template',
+    title: "Deliberate Practice Plan Template: Fix What Keeps Failing",
+    description:
+      "Build a deliberate practice plan with a checkable goal, the step that fails, feedback, an error record and a test a week later. Copy the template.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'when-to-stop-learning-and-start-selling',
+    title: "When to Stop Learning and Start Selling Your Skill",
+    description:
+      "Check if you are ready to charge for a skill: finish one task alone, get it checked, make a sample, name buyers. Find the one gap to close.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];

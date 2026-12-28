@@ -1,0 +1,41 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="casestudy" class="fx-tool" aria-labelledby="casestudy-title">
+  <h2 id="casestudy-title">Case study builder for beginners</h2>
+  <p>Answer six prompts about one piece of work, even a practice one, and copy an honest case study. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> write the situation, the problem, what you did, what changed, what you would do differently and whether it was practice or paid.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>What kind of work was it?<select name="kind"><option value="">Choose one</option><option value="practice">Practice I did on my own</option><option value="free">Unpaid work for a real person</option><option value="paid">Paid work</option><option value="team">Part of a team</option></select></label>
+      <label>Who or what it was for<input name="for" autocomplete="off" placeholder="a neighbourhood bakery" /></label>
+      <label>The problem<input name="problem" autocomplete="off" placeholder="orders came by phone and were often missed" /></label>
+      <label>What you did<input name="did" autocomplete="off" placeholder="set up one order sheet and a daily check" /></label>
+      <label>What changed, only what you can show<input name="result" autocomplete="off" placeholder="two weeks of orders recorded with none missed" /></label>
+      <label>What you would do differently<input name="learnt" autocomplete="off" placeholder="ask about festival weeks before building" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write my case study</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('casestudy', { kind: 'free', for: 'a neighbourhood bakery', problem: 'orders came by phone and were often missed', did: 'set up one order sheet and a daily check', result: 'two weeks of orders recorded with none missed', learnt: 'ask about festival weeks before building' }, (value) => {
+    if (['kind', 'for', 'problem', 'did'].some((k) => !value(k))) return 'Add the kind of work, who it was for, the problem and what you did.';
+    const label = { practice: 'Practice project, not paid client work', free: 'Unpaid work for a real client', paid: 'Paid work', team: 'Team project: the part described is mine' }[value('kind')];
+    const clean = (x) => x ? x.charAt(0).toUpperCase() + x.slice(1).replace(/[.\s]+$/, '') + '.' : '';
+    const text = [label, `For: ${clean(value('for'))}`, `Problem: ${clean(value('problem'))}`, `What I did: ${clean(value('did'))}`, `What changed: ${value('result') ? clean(value('result')) : 'Not measured yet.'}`, ...(value('learnt') ? [`Next time: ${clean(value('learnt'))}`] : [])].join('\n');
+    const tips = ['Add one picture: a before and after, a screenshot or the sheet itself, with private details removed.', 'Ask the person whether you may show it and whether you may quote them.'];
+    if (!value('result')) tips.unshift('No result yet is fine. Say so, and add it when you have one. Never guess a number.');
+    else if (!/\d/.test(value('result'))) tips.unshift('If you can honestly count something, such as hours, errors or replies, add it.');
+    return [{ h: 'Your case study' }, { copy: text, label: 'Copy case study' }, { list: tips }];
+  });
+</script>

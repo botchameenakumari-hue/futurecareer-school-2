@@ -1,0 +1,45 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="ready" class="fx-tool" aria-labelledby="ready-title">
+  <h2 id="ready-title">Ready to sell check</h2>
+  <p>Answer six questions. You find out whether to offer paid work now, or which one thing to close first. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> you are ready for a small paid task when you can finish it alone to a standard someone can check, have one sample, can name the buyer and can say the price and limits.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Can you finish one small task without a tutorial?<select name="alone"><option value="">Choose one</option><option value="1">Yes</option><option value="0">Not yet</option></select></label>
+      <label>Would it pass if someone who knows checked it?<select name="check"><option value="">Choose one</option><option value="1">Yes, someone has checked</option><option value="0">Nobody has checked</option><option value="n">It was checked and did not pass</option></select></label>
+      <label>Do you have one finished sample?<select name="sample"><option value="">Choose one</option><option value="1">Yes</option><option value="0">No</option></select></label>
+      <label>Can you name ten people or firms who have this problem?<select name="buyer"><option value="">Choose one</option><option value="1">Yes</option><option value="0">No</option></select></label>
+      <label>If you get it wrong, what happens?<select name="risk"><option value="">Choose one</option><option value="low">Small, easy to fix</option><option value="high">Money, health, legal or safety harm</option></select></label>
+      <label>How long have you been learning without offering it?<select name="months"><option value="">Choose one</option><option value="short">A few weeks</option><option value="long">More than three months</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check me</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('ready', { alone: '1', check: '0', sample: '1', buyer: '0', risk: 'low', months: 'long' }, (value) => {
+    const keys = ['alone', 'check', 'sample', 'buyer', 'risk', 'months'];
+    if (keys.some((k) => !value(k))) return 'Answer all six questions.';
+    let head, next;
+    if (value('risk') === 'high' && value('check') !== '1') { head = 'Not yet: the harm from a mistake is too high'; next = 'Get the right training or licence and work under a qualified person before anyone relies on you.'; }
+    else if (value('alone') === '0') { head = 'Not yet: close one gap first'; next = 'Pick one small task and practise it until you finish it alone. Stop studying the rest of the subject.'; }
+    else if (value('check') !== '1') { head = 'Nearly: get it checked'; next = 'Show your best piece to one person who does this work and ask what would stop them paying for it.'; }
+    else if (value('sample') === '0') { head = 'Nearly: make one sample'; next = 'Turn your checked work into one finished piece a buyer can understand in a minute.'; }
+    else if (value('buyer') === '0') { head = 'Ready to work, now find buyers'; next = 'List ten who have the problem, then thirty to fifty. Ask about the problem before offering.'; }
+    else { head = 'Ready: offer one small paid task'; next = 'Write the result, the price and what is not included, and offer it to the first five on your list this week.'; }
+    const notes = ['Sell only what your work can pass when checked.'];
+    if (value('months') === 'long') notes.push('You have been learning for a while. Set a date for your first offer, because waiting often takes longer than learning.');
+    return [{ h: head }, { p: next }, { list: notes }];
+  });
+</script>

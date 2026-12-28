@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^proof-of-work-portfolio-ideas-for-non-coders$/, "Certificates without finished work give a buyer nothing to check.", "Make three small, checkable pieces for one kind of buyer and send them.", ["Pick a real problem.", "Label practice as practice.", "Show it to someone who can pay."]),
+  R(/^case-study-template-for-portfolio-with-no-experience$/, "One inflated line can make a reader doubt the whole portfolio.", "Tell it plainly: the problem, your part, what changed and what you learned.", ["Say what kind of work it was.", "Count only what you can show.", "Get permission."]),
+  R(/^deliberate-practice-plan-template$/, "Comfortable repetition feels like progress and changes little.", "Practise the failing step, with feedback, on changing examples.", ["Define a checkable result.", "Keep an error record.", "Match learning with doing."]),
+  R(/^when-to-stop-learning-and-start-selling$/, "Another course can be a comfortable way to avoid the first offer.", "Offer one small task at the level your work passes a check.", ["Finish one task alone.", "Get it checked.", "Set the date of your first offer."]),
   R(/^follow-up-message-after-sending-quote-no-reply$/, "Waiting on one silent quote can cost you the week.", "Follow up once with something useful, close politely and keep contacting new people.", ["Agree a talk day when you send a quote.", "Add one useful point to the follow-up.", "Count quotes, replies, talks and yes answers."]),
   R(/^how-to-reply-when-client-says-too-expensive$/, "A quick discount tells the buyer your first price was not real.", "Ask what they compare it with, then trade scope or terms, never only the price.", ["Say the fee once and wait.", "Prepare a smaller offer in advance.", "Part politely when it is not a fit."]),
   R(/^how-to-reply-when-client-says-i-will-think-about-it$/, "Pushing a doubtful buyer can lose both the sale and the referral.", "Find the one worry, make the first step small and accept the answer.", ["Ask which part they are unsure about.", "Agree a real day.", "Treat only payment as a yes."]),
@@ -112,6 +116,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "proof-of-work-portfolio-ideas-for-non-coders": "Proof of work",
+  "case-study-template-for-portfolio-with-no-experience": "Your case study",
+  "deliberate-practice-plan-template": "Practice",
+  "when-to-stop-learning-and-start-selling": "Ready to sell",
   "follow-up-message-after-sending-quote-no-reply": "Quote follow-up",
   "how-to-reply-when-client-says-too-expensive": "Price pushback",
   "how-to-reply-when-client-says-i-will-think-about-it": "Buyer doubt",
