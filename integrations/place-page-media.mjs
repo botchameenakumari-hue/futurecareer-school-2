@@ -166,12 +166,6 @@ function fixImageTags(html, publicDir) {
       const conciseAlt = conciseAltText(currentAlt);
       if (conciseAlt !== currentAlt) next = setAttr(next, 'alt', conciseAlt);
     }
-    // The legacy career-landing prototype keeps one deliberately inline hero
-    // image. It is still a real image and needs intrinsic dimensions for CLS.
-    if (src.startsWith('data:image/jpeg;base64,') && /\bhero-bg\b/.test(tag)) {
-      next = setAttr(next, 'width', 1920);
-      next = setAttr(next, 'height', 1080);
-    }
     // Image title tooltips add repetitive, reader-facing text and are not needed
     // when the image already has meaningful alt text.
     next = next.replace(/\s+title=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '');
