@@ -1198,13 +1198,13 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
   if (!hasExplanatoryContent) return '';
   const ariaLabel = displayHeading || firstAnswer || caption;
   const headingHtml = displayHeading ? `<h3>${escapeVisualText(displayHeading)}</h3>` : '';
-  const structurePattern = /<div class="article-live-table-wrap">[\s\S]*?<\/div>|<(ol|ul)\b[^>]*>[\s\S]*?<\/\1>/g;
+  const structurePattern = /<div class="[^"]*\barticle-live-table-wrap\b[^"]*"[^>]*>[\s\S]*?<\/div>|<(ol|ul)\b[^>]*>[\s\S]*?<\/\1>/g;
   const structures = [...body.matchAll(structurePattern)].map(([markup]) => {
-    const tableParts = markup.match(/^(<div class="article-live-table-wrap"><table[^>]*><thead>[\s\S]*?<\/thead><tbody>)([\s\S]*?)(<\/tbody><\/table><\/div>)$/);
+    const tableParts = markup.match(/^(<div class="[^"]*\barticle-live-table-wrap\b[^"]*"[^>]*>\s*<table\b[^>]*>\s*<thead\b[^>]*>[\s\S]*?<\/thead>\s*<tbody\b[^>]*>)([\s\S]*?)(<\/tbody>\s*<\/table>\s*<\/div>)$/);
     if (tableParts) {
-      const headers = [...tableParts[1].matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)]
+      const headers = [...tableParts[1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)]
         .map(([, value]) => plainText(value)).filter(Boolean);
-      const rows = [...tableParts[2].matchAll(/<tr>[\s\S]*?<\/tr>/g)].map(([row]) => row);
+      const rows = [...tableParts[2].matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row);
       const chunks = [];
       for (let i = 0; i < rows.length; i += 2)
         chunks.push(rows.slice(i, i + 2));
@@ -1633,6 +1633,27 @@ function replaceRouteVisuals(html, publicDir, route) {
   });
 }
 
+function enhanceMobileComparisonTables(html) {
+  return html.replace(/<div class="([^"]*\barticle-live-table-wrap\b[^"]*)"([^>]*)>/gi, (opening, classes, attributes, offset, source) => {
+    if (classes.includes('article-live-table-wrap--mobile-scroll')) return opening;
+    const rest = source.slice(offset + opening.length, offset + opening.length + 30000);
+    const head = rest.match(/<thead\b[^>]*>[\s\S]*?<tr\b[^>]*>([\s\S]*?)<\/tr>/i)?.[1] || '';
+    const columns = (head.match(/<th\b[^>]*>/gi) || []).length;
+    if (columns < 2) return opening;
+    const widthClass = columns >= 7 ? ' article-live-table-wrap--columns-7plus'
+      : columns >= 4 ? ' article-live-table-wrap--columns-4to6'
+      : columns === 3 ? ' article-live-table-wrap--columns-3'
+      : ' article-live-table-wrap--columns-2';
+    const previous = source.slice(Math.max(0, offset - 800), offset);
+    const headingMarkup = [...previous.matchAll(/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>/gi)].at(-1)?.[1] || '';
+    const heading = plainText(headingMarkup).trim();
+    const label = heading ? `${heading}. Scroll horizontally to compare all columns.`
+      : 'Comparison table. Scroll horizontally to compare all columns.';
+    const safeAttributes = attributes.replace(/\s(?:tabindex|role|aria-label)="[^"]*"/gi, '');
+    return `<div class="${classes} article-live-table-wrap--mobile-scroll${widthClass}"${safeAttributes} tabindex="0" role="region" aria-label="${escapeVisualText(label)}"><span class="article-live-table-scroll-hint">Swipe to compare all columns</span>`;
+  });
+}
+
 export default function placePageMedia() {
   return {
     name: 'place-page-media',
@@ -1719,7 +1740,7 @@ export default function placePageMedia() {
           }
           const fixed = fixImageTags(html, publicDir);
           if (fixed !== html) stats.attrs += 1;
-          html = fixed;
+          html = enhanceMobileComparisonTables(fixed);
           if (html !== original) fs.writeFileSync(file, html);
           if (isBlogPost && !route.startsWith('/blog/assessments/') && (html.includes('data-cover-art=') || /<figure[^>]*class="[^"]*article-live-visual/.test(html))) sequencePages.push({ file, route });
         };
