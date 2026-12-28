@@ -9588,6 +9588,78 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'freelancing-business',
+    slug: 'one-page-offer-template-for-service',
+    title: "One Page Offer Template for a Service You Sell",
+    description:
+      "Fill seven lines and get a one page service offer: buyer, problem, result, what they provide, price, finish point and what is left out.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'niche-selection-test-for-freelancers',
+    title: "Niche Selection Test for Freelancers: Compare Three",
+    description:
+      "Score up to three freelance niches on pain, spending, reach, knowledge and staying power, then get a ten conversation test for the best one.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-offer-a-service-on-whatsapp-without-spamming',
+    title: "How to Offer a Service on WhatsApp Without Spamming",
+    description:
+      "Check whether you may message someone, then get a short WhatsApp offer, one follow up and a clean stop reply. Based on WhatsApp’s own business rule.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'free-trial-or-paid-pilot-for-first-client',
+    title: "Free Trial or Paid Pilot for Your First Client?",
+    description:
+      "Answer six questions to see whether to offer a small free sample, a paid pilot or neither, with a message that sets the limit in writing.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'value-based-pricing-calculator-for-service',
+    title: "Value Based Pricing Calculator for a Service",
+    description:
+      "Enter what the problem costs a client, the share you can fix and your hours. See a price range above your floor and well below the value.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'effective-hourly-rate-calculator-freelance',
+    title: "Effective Hourly Rate Calculator for Freelance Jobs",
+    description:
+      "Count selling, revisions, admin and payment chasing to see what each freelance job really paid an hour, and which hours to cut first.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'three-tier-pricing-template-for-services',
+    title: "Three Tier Pricing Template for Services",
+    description:
+      "Build basic, standard and full packages, check each against your hourly floor and copy a clear price sheet with limits and exclusions.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'when-to-stop-charging-hourly',
+    title: "When to Stop Charging Hourly, and What to Switch To",
+    description:
+      "Six answers show whether to keep hourly billing, use a fixed price or mix both, with a fixed quote and the message to tell your client.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
     slug: 'pilot-project-proposal-template-for-freelancers',
     title: "Pilot Project Proposal Template for Freelancers",
     description:

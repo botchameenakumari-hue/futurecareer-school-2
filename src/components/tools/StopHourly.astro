@@ -1,0 +1,58 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="stophourly" class="fx-tool" aria-labelledby="stophourly-title">
+  <h2 id="stophourly-title">Should this job stay hourly?</h2>
+  <p>Answer for one kind of job you sell. You get a verdict, a fixed quote and words for the client. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use a fixed price if you have done the job at least three times, can define finished and the hours do not swing widely. Otherwise bill hourly with a cap.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>The job<input name="job" autocomplete="off" placeholder="a monthly sales report" /></label>
+      <label>How often have you done it?<select name="times"><option value="">Choose one</option><option value="0">Never or once</option><option value="1">Twice</option><option value="3">Three times or more</option></select></label>
+      <label>Can you write what "finished" means?<select name="done"><option value="">Choose one</option><option value="1">Yes</option><option value="0">Not really</option></select></label>
+      <label>Does the client change their mind midway?<select name="change"><option value="">Choose one</option><option value="0">Rarely</option><option value="1">Often</option></select></label>
+      <label>Your hourly rate now, ₹<input name="rate" type="number" min="0" inputmode="decimal" placeholder="800" /></label>
+      <label>Fewest hours it has taken<input name="low" type="number" min="0" inputmode="decimal" placeholder="6" /></label>
+      <label>Most hours it has taken<input name="high" type="number" min="0" inputmode="decimal" placeholder="9" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check this job</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('stophourly', {"job":"a monthly sales report","times":"3","done":"1","change":"0","rate":"800","low":"6","high":"9"}, (value, num) => {
+    if (!value('job') || value('times') === '' || value('done') === '' || value('change') === '' || !num('rate') || !num('low') || !num('high')) return 'Answer every question for one job.';
+    if (num('high') < num('low')) return 'The most hours cannot be less than the fewest.';
+    const rate = num('rate'), usual = (num('low') + num('high')) / 2, wide = num('high') > num('low') * 1.6;
+    const fixed = Math.ceil(rate * num('high') / 100) * 100;
+    if (value('times') !== '3' || value('done') === '0') return [
+      { h: 'Keep it hourly for now' },
+      { p: value('done') === '0' ? 'You cannot yet say when it is finished, so a fixed price has no edge to hold.' : 'You have not done it enough times to know how long it takes.' },
+      { list: ['Give an estimate with a cap, and tell them before you reach it.', 'Note the hours and the steps every time.', 'Check again after the third job.'] },
+      { copy: `For ${value('job')} I bill ${rupees(rate)} an hour. I expect about ${usual} hours and will ask you before going past ${num('high')}.`, label: 'Copy estimate message' },
+    ];
+    if (value('change') === '1' || wide) return [
+      { h: 'Mix both: fixed core, hourly extras' },
+      { p: wide ? 'Your hours swing widely, so fix only the part that stays the same.' : 'Changes are common, so fix the agreed work and bill changes separately.' },
+      { copy: `For ${value('job')}: ${rupees(rate * num('low'))} covers ____ with one round of changes. Anything added is ${rupees(rate)} an hour, agreed before I start it.`, label: 'Copy message' },
+      { list: ['Write the fixed part as a list.', 'Get a yes to each extra in writing.'] },
+    ];
+    const faster = usual * 0.7;
+    return [
+      { h: `Switch to a fixed price of about ${rupees(fixed)}` },
+      { p: `That is your rate times your slowest time. At your usual ${usual} hours it earns ${rupees(fixed / usual)} an hour.` },
+      { table: { head: ['If you get 30% faster', 'You are paid'], rows: [['Hourly billing', rupees(rate * faster)], ['Fixed price', rupees(fixed)]] } },
+      { copy: `From next time, ${value('job')} will be a fixed ${rupees(fixed)}, so you know the cost before we start. It includes ____ and one round of changes. Does that work for you?`, label: 'Copy switch message' },
+      { list: ['Start with new jobs. Finish current ones on the old terms.', 'Review after three jobs and adjust for new quotes.'] },
+    ];
+  });
+</script>

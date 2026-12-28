@@ -1,0 +1,52 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="trialpilot" class="fx-tool" aria-labelledby="trialpilot-title">
+  <h2 id="trialpilot-title">Free sample or paid pilot: a six question check</h2>
+  <p>Answer for one real buyer. You get a choice, a limit and the message to send. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> if the buyer has the problem now and it takes more than a little time, ask for a paid pilot. If they only doubt your skill, give one small sample with a paid next step.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Do they have the problem now?<select name="problem"><option value="">Choose one</option><option value="1">Yes, they described it</option><option value="0">Not sure</option></select></label>
+      <label>Can you show similar work?<select name="proof"><option value="">Choose one</option><option value="1">Yes</option><option value="0">No</option></select></label>
+      <label>Hours the small first job takes<input name="hours" type="number" min="0" inputmode="decimal" placeholder="6" /></label>
+      <label>Unpaid hours you can afford to lose<input name="free" type="number" min="0" inputmode="decimal" placeholder="2" /></label>
+      <label>Fee you would ask for the pilot, ₹<input name="fee" type="number" min="0" inputmode="decimal" placeholder="3000" /></label>
+      <label>What did they say about money?<select name="asked"><option value="">Choose one</option><option value="pay">They asked the price</option><option value="free">They asked for it free</option><option value="none">Nothing yet</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show my answer</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('trialpilot', {"problem":"1","proof":"0","hours":"6","free":"2","fee":"3000","asked":"free"}, (value, num) => {
+    if (value('problem') === '' || value('proof') === '' || !value('asked') || !num('hours')) return 'Answer the questions and add the hours the small job takes.';
+    if (value('problem') === '0') return [{ h: 'Neither yet: find the problem first' }, { p: 'Free work for someone without a clear problem usually ends in a thank you. Ask when it last happened and what it cost.' }, { copy: 'Before I suggest anything: when did this last cause trouble, and what did it cost you in time or money?', label: 'Copy question' }];
+    const needSample = value('proof') === '0';
+    const free = num('free');
+    const sample = Math.min(free, Math.max(1, Math.round(num('hours') * 0.3)));
+    if (needSample && free > 0) return [
+      { h: 'A small free sample, then a paid pilot' },
+      { p: `Give no more than about ${sample} hour${sample > 1 ? 's' : ''} on one slice of the job. The full first job is ${num('hours')} hours and is paid.` },
+      { copy: `I will do one small sample so you can judge the quality: ____. It is free and limited to that. If you like it, the first full piece is ${num('fee') ? rupees(num('fee')) : '₹____'}, with half paid before I start.`, label: 'Copy sample message' },
+      { list: ['Say the price before you make the sample, not after.', 'Keep the sample yours until the pilot is agreed, if it can be reused against you.', 'No second free round.'] },
+    ];
+    const rate = num('fee') ? Math.round(num('fee') / num('hours')) : 0;
+    return [
+      { h: 'Ask for a paid pilot' },
+      { p: needSample ? 'You have no spare unpaid time, so make the paid job very small and the risk to them low.' : 'You can already show similar work, so free work adds little.' },
+      ...(rate ? [{ p: `Your fee works out to ${rupees(rate)} an hour for ${num('hours')} hours. Count calls and corrections in those hours.` }] : [{ p: 'Add a fee. A pilot with no price is a free trial with a better name.' }]),
+      { copy: `Let us try one small piece first: ____. Fee ${num('fee') ? rupees(num('fee')) : '₹____'}, half before I start. We judge it by ____. After that, you are free to stop.`, label: 'Copy pilot message' },
+      ...(value('asked') === 'free' ? [{ h: 'Since they asked for free' }, { copy: 'I understand wanting to see it first. I can show you earlier work today. For new work on your material I charge, and I keep the first job small so your risk is small.', label: 'Copy reply' }] : []),
+    ];
+  });
+</script>

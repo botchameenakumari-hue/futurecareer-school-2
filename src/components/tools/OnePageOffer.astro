@@ -1,0 +1,49 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="offerpage" class="fx-tool" aria-labelledby="offerpage-title">
+  <h2 id="offerpage-title">One page offer builder</h2>
+  <p>Fill seven lines. You get the full page, a two line version for messages and a list of weak spots. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> write the buyer, the problem, what they receive, what they must give you, the price, the finish point and what is left out.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>One kind of buyer<input name="buyer" autocomplete="off" placeholder="coaching centres near me" /></label>
+      <label>Their problem, in their words<input name="problem" autocomplete="off" placeholder="fees come in late" /></label>
+      <label>What they receive<input name="get" autocomplete="off" placeholder="fee reminder messages set up for one batch" /></label>
+      <label>What they must give you<input name="give" autocomplete="off" placeholder="the student list and due dates" /></label>
+      <label>Price and when it is paid<input name="price" autocomplete="off" placeholder="₹5,000, half before I start" /></label>
+      <label>It is finished when<input name="done" autocomplete="off" placeholder="the first reminders have been sent" /></label>
+      <label>What is left out<input name="not" autocomplete="off" placeholder="calling parents or collecting money" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Build my offer page</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('offerpage', {"buyer":"coaching centres near me","problem":"fees come in late","get":"fee reminder messages set up for one batch","give":"the student list and due dates","price":"₹5,000, half before I start","done":"the first reminders have been sent","not":"calling parents or collecting money"}, (value, num) => {
+    const k = ['buyer', 'problem', 'get', 'give', 'price', 'done', 'not'];
+    if (k.some((x) => !value(x))) return 'Fill all seven lines. A missing line is where a buyer will guess.';
+    const weak = [];
+    if (/\b(and|,)\b.*(,| and )/.test(value('buyer')) || /\b(anyone|everyone|all|any)\b/i.test(value('buyer'))) weak.push('The buyer line is wide. Pick the one kind of buyer you can list thirty of.');
+    if (/\b(unlimited|all your|everything|any)\b/i.test(value('get'))) weak.push('"Unlimited" or "everything" lets one demanding client take all your time. Name a number or a list.');
+    if (!/\d/.test(value('price'))) weak.push('The price has no figure. A buyer cannot say yes to "depends".');
+    if (/\b(satisf|happy|good|quality)/i.test(value('done'))) weak.push('"Satisfied" or "good" cannot be checked. Name something both of you can see.');
+    const page = [`For: ${value('buyer')}`, `The problem: ${value('problem')}`, `What you get: ${value('get')}`, `What I need from you: ${value('give')}`, `Price: ${value('price')}`, `Finished when: ${value('done')}`, `Not included: ${value('not')}`, 'Changes: one round of corrections is included.', 'This price holds until: ____'].join('\n');
+    const short = `For ${value('buyer')}: if ${value('problem')}, I provide ${value('get')}. ${value('price')}. Shall I send the one page?`;
+    return [
+      { h: 'Your one page offer' }, { copy: page, label: 'Copy offer page' },
+      { h: 'The two line version' }, { copy: short, label: 'Copy short version' },
+      { h: weak.length ? 'Fix these before you send it' : 'No weak words found. Now test it on a person' },
+      { list: weak.length ? weak : ['Read it to someone outside your field and ask them to repeat it back. Where they stumble, rewrite.', 'Send it to ten buyers and write down every question. A question asked twice belongs on the page.'] },
+    ];
+  });
+</script>
