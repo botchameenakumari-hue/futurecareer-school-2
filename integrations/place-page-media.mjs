@@ -1862,9 +1862,20 @@ function wrapNativeArticleStructures(html) {
         const itemRanges = candidate.items.map((item) => item.sourceCodeLocation).filter((range) => range?.startOffset != null && range?.endOffset != null);
         const itemHtml = itemRanges.map((range) => sectionHtml.slice(range.startOffset, range.endOffset));
         const parentClasses = classes(candidate.node.parentNode);
-        const perCard = classes(candidate.node).includes('strand-grid') || parentClasses.some((name) => /^compare-card(?:--|$)/.test(name)) ? 1 : 2;
+        const maxItems = classes(candidate.node).includes('strand-grid') || parentClasses.some((name) => /^compare-card(?:--|$)/.test(name)) ? 1 : 2;
         const chunks = [];
-        for (let item = 0; item < itemHtml.length; item += perCard) chunks.push(itemHtml.slice(item, item + perCard));
+        let chunk = [], chunkTextLength = 0;
+        for (const item of itemHtml) {
+          const itemTextLength = plainText(item).length;
+          if (chunk.length && (chunk.length >= maxItems || chunkTextLength + itemTextLength > 280)) {
+            chunks.push(chunk);
+            chunk = [];
+            chunkTextLength = 0;
+          }
+          chunk.push(item);
+          chunkTextLength += itemTextLength;
+        }
+        if (chunk.length) chunks.push(chunk);
         const type = candidate.visualType || (candidate.node.tagName === 'ol' ? 'chain' : 'checklist');
         const figures = chunks.map((chunk, index) => listFigures(listHtml, chunk, title, type, index + 1, chunks.length));
         if (figures.every(Boolean)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
