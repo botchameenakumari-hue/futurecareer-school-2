@@ -9199,4 +9199,31 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 5,
   },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'how-many-years-to-financial-freedom-calculator-india',
+    title: "Years to Financial Freedom Calculator: India, by Your Income",
+    description:
+      "See how many years your income and spending need to reach financial freedom in India, and what earning more or spending less changes. Free, private.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'salary-growth',
+    slug: 'esop-vs-higher-salary-how-to-decide-india',
+    title: "ESOP vs Higher Salary: How to Decide Before You Accept",
+    description:
+      "ESOP or higher salary? Check what you give up, what will have vested and how much the shares must be worth to break even. Free check with questions to ask.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-turn-freelance-service-into-fixed-price-package',
+    title: "Freelance Service Packages: Turn Repeat Work Into a Fixed Price",
+    description:
+      "Turn repeated freelance work into a fixed-price package: one result, clear scope, price floor and revision rounds. Free builder you can copy from.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 5,
+  },
 ];
