@@ -1721,6 +1721,7 @@ function wrapNativeArticleStructures(html) {
   };
   visitHeadings(document);
   const operations = [];
+  const hasPromotionalFiller = (value) => /this guide is part of our set of career option guides|earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income|high income opportunities come from finished work in one lane|spend the rest on tools practice and a reserve|the rest can fund a laptop practice time and a reserve|this point needs evidence before choosing|proof you can show supports an earlier path to financial freedom|strongest growth first/i.test(plainText(value));
   const makeFigure = (content, type, label) =>
     '<figure class="article-live-visual article-live-visual--source" data-visual-type="' + type
     + '" role="group" aria-label="' + escapeAttr(label) + '"><div class="article-live-card'
@@ -1805,7 +1806,7 @@ function wrapNativeArticleStructures(html) {
     if (!title) continue;
     const sectionEnd = headings[i + 1]?.start ?? html.length;
     const sectionHtml = html.slice(heading.end, sectionEnd);
-    if (/<figure\b[^>]*class="[^"]*\b(?:article-live-visual|article-visual|article-cover|article-cover-visual)\b/i.test(sectionHtml)) continue;
+    // Existing visuals can coexist with an unwrapped table or list in this section. `collect` skips content already inside figures.
     if (/never take on a larger loan or rent because of a bonus or one good year/i.test(sectionHtml)) continue;
     const sectionDoc = parse(sectionHtml, { sourceCodeLocationInfo: true });
     const candidates = [];
@@ -1836,12 +1837,12 @@ function wrapNativeArticleStructures(html) {
       if (!nextFigure && !nextDetails && !nextNav && isCardCollection && node.sourceCodeLocation) {
         const items = elementChildren(node).filter((child) => child.tagName === 'article' || child.tagName === 'div');
         const collectionText = plainText(sectionHtml.slice(node.sourceCodeLocation.startOffset, node.sourceCodeLocation.endOffset));
-        const hasPromotionalFiller = /this guide is part of our set of career option guides|earlier financial freedom|faster path to financial freedom|earlier path to financial freedom|decisions that unlock high income|high income opportunities come from finished work in one lane|spend the rest on tools practice and a reserve|the rest can fund a laptop practice time and a reserve|this point needs evidence before choosing|proof you can show supports an earlier path to financial freedom|strongest growth first/i.test(collectionText);
+        const hasPromotionalFillerInCollection = hasPromotionalFiller(collectionText);
         const detailCollection = containerClasses.some((name) => /^(?:scorecard-grid|comparison-grid|tracks-grid|source-grid|stage-grid|scheme-grid|streams-grid|feature-grid|work-style-grid|lane-grid|track-grid|path-grid|proof-grid|route-grid|non-coding-grid|ai-stage-list)$/i.test(name));
         const stepCollection = containerClasses.some((name) => /^(?:protocol-stack|stage-stack|ceiling-stack|decision-stack)$/i.test(name));
         const singleCardVisual = detailCollection || stepCollection;
         const maxItems = singleCardVisual ? 20 : 10;
-        if (!hasPromotionalFiller && items.length >= 2 && items.length <= maxItems) {
+        if (!hasPromotionalFillerInCollection && items.length >= 2 && items.length <= maxItems) {
           const isChainCollection = stepCollection || containerClasses.some((name) => /^(?:ladder|switcher-grid|step-stack|step-grid|steps)$/i.test(name))
             || items.some((item) => classes(item).some((name) => /(?:^|-)step$/i.test(name)));
           candidates.push({ type: 'cards', node, target: node, items, visualType: isChainCollection ? 'chain' : detailCollection ? 'detail' : 'checklist' });
@@ -1862,7 +1863,7 @@ function wrapNativeArticleStructures(html) {
         if (!tableLocation || tableLocation.startOffset == null || tableLocation.endOffset == null) continue;
         const tableHtml = sectionHtml.slice(tableLocation.startOffset, tableLocation.endOffset);
         const figures = tableFigures(tableHtml, title);
-        if (figures) unique.push({ start: location.startOffset, end: location.endOffset, text: figures });
+        if (figures && !hasPromotionalFiller(figures)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures });
       } else if (candidate.type === 'list') {
         const listLocation = candidate.node.sourceCodeLocation;
         const listHtml = sectionHtml.slice(listLocation.startOffset, listLocation.endOffset);
@@ -1885,7 +1886,7 @@ function wrapNativeArticleStructures(html) {
         if (chunk.length) chunks.push(chunk);
         const type = candidate.visualType || (candidate.node.tagName === 'ol' ? 'chain' : 'checklist');
         const figures = chunks.map((chunk, index) => listFigures(listHtml, chunk, title, type, index + 1, chunks.length));
-        if (figures.every(Boolean)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
+        if (figures.every(Boolean) && !hasPromotionalFiller(figures.join('\n'))) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
       } else {
         const collectionLocation = candidate.node.sourceCodeLocation;
         const collectionHtml = sectionHtml.slice(collectionLocation.startOffset, collectionLocation.endOffset);
@@ -1895,7 +1896,7 @@ function wrapNativeArticleStructures(html) {
         const chunks = [];
         for (let item = 0; item < candidate.items.length; item += perCard) chunks.push(candidate.items.slice(item, item + perCard));
         const figures = chunks.map((chunk, index) => cardCollectionFigures(sectionHtml, collectionLocation, chunk, title, candidate.visualType, index + 1, chunks.length));
-        if (figures.every(Boolean)) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
+        if (figures.every(Boolean) && !hasPromotionalFiller(figures.join('\n'))) unique.push({ start: location.startOffset, end: location.endOffset, text: figures.join('\n') });
       }
     }
     for (const item of unique) operations.push({
