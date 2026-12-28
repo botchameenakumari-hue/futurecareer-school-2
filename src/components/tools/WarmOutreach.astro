@@ -1,0 +1,40 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="warm" class="fx-tool" aria-labelledby="warm-title">
+  <h2 id="warm-title">Message to someone you know</h2>
+  <p>Choose who you are writing to and name the work. You get a note that asks for one exact thing. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> say what you now do, for whom, and ask for one specific introduction or one piece of advice, with an easy way to say no.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Their first name<input name="name" autocomplete="off" placeholder="Anita" /></label>
+      <label>Who are they?<select name="who"><option value="">Choose one</option><option value="friend">A friend or classmate</option><option value="colleague">A past colleague</option><option value="client">A past client or employer</option><option value="family">A relative or family friend</option></select></label>
+      <label>What you now do<input name="work" autocomplete="off" placeholder="clean up fee records" /></label>
+      <label>For whom<input name="buyer" autocomplete="off" placeholder="coaching centres" /></label>
+      <label>What do you want?<select name="ask"><option value="">Choose one</option><option value="intro">One introduction</option><option value="advice">Ten minutes of advice</option><option value="try">Their own trial job</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write the note</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('warm', { name: 'Anita', who: 'colleague', work: 'clean up fee records', buyer: 'coaching centres', ask: 'intro' }, (value) => {
+    if (!value('name') || !value('who') || !value('work') || !value('buyer') || !value('ask')) return 'Fill in all five fields.';
+    const open = { friend: 'Hope you are doing well.', colleague: 'I hope things are good at your end.', client: 'I hope the work we did is still serving you well.', family: 'I hope you and everyone at home are well.' };
+    const ask = { intro: `Do you know one person who runs or manages ${value('buyer')} and might find this useful?`, advice: `Could I ask you ten minutes about how ${value('buyer')} handle this? I am not selling to you.`, try: `Would you like me to try it once for you, with the price agreed first?` };
+    const note = `Hi ${value('name')}. ${open[value('who')]} I have started helping ${value('buyer')}: I ${value('work')}. ${ask[value('ask')]} No problem at all if not.`;
+    return [
+      { h: 'Your note' }, { copy: note, label: 'Copy note' },
+      { list: ['Send it one person at a time, not to a group.', 'If they help, tell them what happened and thank them.', 'Do not treat their praise or a favour purchase as proof that strangers will buy.'] },
+    ];
+  });
+</script>

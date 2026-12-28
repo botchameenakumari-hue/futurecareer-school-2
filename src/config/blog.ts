@@ -9568,4 +9568,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'cold-message-template-to-offer-a-service-india',
+    title: "Cold Message Template to Offer a Service in India",
+    description:
+      "Write a short first message to a business you do not know: what you noticed, what you can do, one true proof and an easy question.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'message-to-friends-asking-for-freelance-work',
+    title: "Message to Friends Asking for Freelance Work",
+    description:
+      "How to tell friends, colleagues and past clients about your service without begging: ask for one exact introduction and leave room for no.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'pilot-project-proposal-template-for-freelancers',
+    title: "Pilot Project Proposal Template for Freelancers",
+    description:
+      "A one page paid pilot proposal: problem, deliverable, exclusions, fee, length, how success is judged and what happens at the end.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'discovery-call-script-for-service-business',
+    title: "Discovery Call Script for a Service Business",
+    description:
+      "A discovery call script for freelancers and small service businesses: what to ask, in what order, how long, and how to end with a next step.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];

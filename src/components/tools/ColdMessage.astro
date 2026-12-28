@@ -1,0 +1,42 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="coldmsg" class="fx-tool" aria-labelledby="coldmsg-title">
+  <h2 id="coldmsg-title">Cold message builder</h2>
+  <p>Fill in five facts. You get a first message and one follow-up to edit. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> write who you noticed, one problem you can see, what you offer, one proof and an easy question, in under seventy words.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Their name or business<input name="name" autocomplete="off" placeholder="Sharma Service Centre" /></label>
+      <label>What you actually noticed<input name="seen" autocomplete="off" placeholder="your customers ask about service dates in the reviews" /></label>
+      <label>What you can do for them<input name="offer" autocomplete="off" placeholder="set up service reminders on WhatsApp" /></label>
+      <label>One true proof (leave blank if none)<input name="proof" autocomplete="off" placeholder="a sample I built for a two-wheeler garage" /></label>
+      <label>Your name<input name="me" autocomplete="off" placeholder="Ravi" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write my message</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('coldmsg', { name: 'Sharma Service Centre', seen: 'some reviews mention missed service dates', offer: 'set up service reminders on WhatsApp', proof: 'a sample I built for a two-wheeler garage', me: 'Ravi' }, (value) => {
+    if (!value('name') || !value('seen') || !value('offer') || !value('me')) return 'Add the business, what you noticed, your offer and your name.';
+    const proof = value('proof') ? ` Here is what I can show: ${value('proof')}.` : '';
+    const first = `Hello ${value('name')}, I noticed that ${value('seen')}. I can ${value('offer')}.${proof} Is this something you would like to see in two minutes? ${value('me')}`;
+    const second = `Hello again. I wrote to you because I noticed that ${value('seen')}. If it is not useful now, just say so and I will not message again. ${value('me')}`;
+    const words = first.split(/\s+/).length;
+    return [
+      { h: 'First message' }, { copy: first, label: 'Copy first message' },
+      { h: 'One follow-up, a few days later' }, { copy: second, label: 'Copy follow-up' },
+      { list: [words > 70 ? `It is ${words} words. Cut it to about 70.` : `${words} words: short enough to read on a phone.`, 'Say only what you really saw, and only proof you can show.', 'Stop when they say no or ask you to stop, and follow do-not-disturb rules.'] },
+    ];
+  });
+</script>
