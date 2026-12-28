@@ -6,6 +6,10 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^freelance-hourly-rate-calculator-india$/, "A rate copied from someone else can lose you money on every job.", "Know your floor, then price by the result and raise it as evidence grows.", ["Count only hours a client pays for.", "Keep a buffer for slow months.", "Never lower a price without trading something."]),
+  R(/^how-to-price-a-project-calculator$/, "Guessing a fee leaves out the hours of talking, revision and follow-up that eat it.", "Count every hour, agree the scope and price between your floor and a fair share of the value.", ["Ask what the problem costs them now.", "Write what is not included.", "Take an advance before you start."]),
+  R(/^retainer-pricing-calculator-india$/, "A monthly fee with no limits becomes your worst-paid work.", "Fix the outputs and reply time, price every hour and review the fee on a set date.", ["Sell monthly only where the need repeats.", "Quote extras separately.", "Keep looking for the next client."]),
+  R(/^emergency-fund-calculator-for-freelancers-india$/, "One late client can push a good freelancer into bad work.", "Build six to twelve months of essential costs before you take bigger risks.", ["Clear costly debt first.", "Keep tax money apart.", "Get health cover while the buffer grows."]),
   R(/^client-concentration-risk-calculator$/, "One buyer paying most of your income is a job without its protections.", "Keep the client, protect the work and add others while the money is still coming in.", ["Count clients who depend on the same person or platform as one.", "Block selling time in your week before you feel you need it.", "Build six to twelve months of essential costs."]),
   R(/^client-profitability-calculator$/, "The largest invoice can be the worst use of your hours, and you will not see it until you count them.", "Keep work that pays well for each hour, and repair or reprice the rest.", ["Count selling, revisions and chasing payment as hours.", "Never lower a price without removing something or getting something.", "Check your floor, then price by what the result is worth."]),
   R(/^monthly-income-goal-to-clients-needed-calculator$/, "A revenue target hides the hours it takes and the clients who will leave.", "Turn the goal into clients and hours, and raise the value of the work when the hours do not fit.", ["Count take-home after costs and tax, not money billed.", "Plan for replacing clients who leave.", "Add fixed costs only after demand is steady."]),
@@ -104,6 +108,10 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "freelance-hourly-rate-calculator-india": "Your freelance rate",
+  "how-to-price-a-project-calculator": "Project pricing",
+  "retainer-pricing-calculator-india": "Retainer pricing",
+  "emergency-fund-calculator-for-freelancers-india": "Freelance buffer",
   "client-concentration-risk-calculator": "Client concentration",
   "client-profitability-calculator": "Client profit",
   "monthly-income-goal-to-clients-needed-calculator": "Income goal",

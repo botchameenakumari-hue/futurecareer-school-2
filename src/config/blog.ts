@@ -9316,4 +9316,40 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'freelance-hourly-rate-calculator-india',
+    title: "Freelance Hourly Rate Calculator India: Find Your Floor",
+    description:
+      "Calculate your freelance hourly floor in rupees from living costs, business costs, tax money and sellable hours. Test a package price against it.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-price-a-project-calculator',
+    title: "How to Price a Project: Calculator With Three Quote Levels",
+    description:
+      "Price a project from all the hours, costs and risk, check it against what the result is worth, and copy a clear quote with advance and revisions.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'retainer-pricing-calculator-india',
+    title: "Retainer Pricing Calculator India: Set a Fair Monthly Fee",
+    description:
+      "Set a monthly retainer fee from real hours and costs, see what extra requests do to your hourly pay, and copy a clear agreement outline.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'emergency-fund-calculator-for-freelancers-india',
+    title: "Emergency Fund Calculator for Freelancers in India",
+    description:
+      "How big should a freelance emergency fund be? Set it from costs, income swings, client share and payment delay, and plan what to set aside.",
+    publishedAtISO: '2026-12-28',
+    readTimeMinutes: 4,
+  },
 ];
