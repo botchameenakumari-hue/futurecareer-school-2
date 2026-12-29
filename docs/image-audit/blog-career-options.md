@@ -14934,74 +14934,21 @@ The previous red entry’s generic-fallback description is outdated: the current
 
 **H1:** PCB career options without NEET: real paths beyond MBBS pressure  
 **Category:** career-options · **Words:** 4488 · **H2 sections:** 20 · **Search priority:** P3 (0 clicks, 2 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — HERO AND FIVE BODY VISUALS PRESENT; FULL-PAGE RENDER PENDING**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “PCB career options without NEET: real paths beyond MBBS…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/pcb-career-options-without-neet*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why this feels like the…”, “PCB without NEET path…”, “Healthcare without MBBS”, “Choose by work style”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current article-specific visuals**
 
-**Current images**
+- Article hero and matching social image are present in the repository and referenced by the page.
+- Five body visuals: work-style overview; work-style route buckets; common route checks; NEET drop-year trade-off; and a four-step reset plan.
+- The two comparison graphics previously ran into their footers. They now use desktop/mobile SVG replacements with all five route rows visible and readable. Rendered previews were reviewed for both sizes.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 91%, 92%… of the page, i.e. after the article).
+**Still pending**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `pcb-career-options-without-neet.webp`, `pcb-career-options-without-neet-detail.webp`, `pcb-career-options-without-neet-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `pcb-career-options-without-neet-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `pcb-career-options-without-neet-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a Class 12 or first-year medical aspirant, a home study corner with natural window light. Props that belong to “PCB career options without NEET: real paths beyond MBBS pressure”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: PCB career options without NEET: real paths beyond MBBS pressure
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `pcb-career-options-without-neet-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: PCB career options without NEET include nursing, physiotherapy, pharmacy, biotech, life sciences, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why PCB without NEET can suddenly feel like the end of the road / PCB career options without NEET are still strong / If you still want healthcare, start with the non-MBBS care routes / Choose no-NEET PCB routes by work style, not by fear / If you still like biology but do not want hospitals or patient care
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “PCB career options without NEET: real paths beyond MBBS pressure”
-- Title attribute: At a glance: PCB career options without NEET: real paths beyond MBBS…
-- Caption (also keep the key point in the HTML text): PCB career options without NEET include nursing, physiotherapy, pharmacy, biotech, life sciences, and health-adjacent paths.
-**V2 — Comparison table** (place after the H2 “PCB career options without NEET are still strong” #no-neet)
-- File: `pcb-career-options-without-neet-comparison-pcb-career-options-without.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: In Maharashtra specifically, a lot of this no-NEET route runs through one state exam.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: Nursing and serious… | Students who still want… | A strong route when you… / Row: Physiotherapy and… | Students who like… | Good when healing through… / Row: Pharmacy and drug sciences | Students who like… | Better when you… / Row: Biotech, microbiology… | Students who enjoy… | A real route for the… / Row: Health-adjacent human and… | Students whose interest… | Useful when you want…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “PCB career options without NEET are still strong”: Path bucket | Best for | Reality check; Nursing and serious… | Students who…; Physiotherapy…
-- Title attribute: PCB career options without NEET are still strong
-- Caption (also keep the key point in the HTML text): In Maharashtra specifically, a lot of this no-NEET route runs through one state exam.
-**V3 — Comparison table** (place after the H2 “Compare the common PCB routes without NEET properly” #compare)
-- File: `pcb-career-options-without-neet-comparison-compare-common-pcb-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Nursing, physiotherapy, pharmacy, and life-science routes are not small variations of the same decision.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | Best for | What to watch / Row: BSc Nursing | Students who want… | Only strong when you… / Row: BPT / physiotherapy | Students who like… | Better for students who… / Row: BPharm | Students who like… | Treat it as a… / Row: Biotech, microbiology, or… | Students who like labs… | This path needs clearer… / Row: Psychology-related… | Students who care about… | Fit matters a lot. Choose…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Compare the common PCB routes without NEET properly”: Route | Best for | What to watch; BSc Nursing | Students who want… |…; BPT /…
-- Title attribute: Compare the common PCB routes without NEET properly
-- Caption (also keep the key point in the HTML text): Nursing, physiotherapy, pharmacy, and life-science routes are not small variations of the same decision.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Should you take a NEET drop year or move to another PCB path?” #drop)
-- File: `pcb-career-options-without-neet-asymmetrical-should-take-neet-drop.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A drop year may make sense when MBBS still feels like the real fit, not only the family image.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): MBBS still feels like the real fit, not only the family image. / Your preparation gap is specific and fixable. / You can explain why another year changes the result instead of only delaying panic. / You still like biology or healthcare, but not the full doctor route. / The pressure is stronger than the actual fit.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Should you take a NEET drop year or move to another…”: MBBS still feels like the real fit…; Your preparation gap is…
-- Title attribute: Should you take a NEET drop year or move to another PCB path?
-- Caption (also keep the key point in the HTML text): A drop year may make sense when MBBS still feels like the real fit, not only the family image.
-**V5 — Linear process chain or roadmap** (place after the H2 “A practical step-by-step reset if NEET did not go your way” #reset-plan)
-- File: `pcb-career-options-without-neet-linear-practical-step-step-reset.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A missed target becomes more dangerous when the family reacts faster than the thinking.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): First, calm the identity panic. Do not make a lifelong decision while still reacting… / Then shortlist two or three serious no-NEET PCB paths. Make the list concrete: nursing… / Run The 4-Checkpoint Protocol and one proof task. Compare work style, context, market… / Finally, compare cost, college logic, and family alignment. This is where you filter out…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “A practical step-by-step reset if NEET did not go your…”: First, calm the identity panic. Do…; Then shortlist two or three…
-- Title attribute: A practical step-by-step reset if NEET did not go your way
-- Caption (also keep the key point in the HTML text): A missed target becomes more dangerous when the family reacts faster than the thinking.
+1. Render the full page at 390 px and 1280 px and inspect figure placement and overall layout.
+2. Confirm the final generated HTML uses the route visuals and own social image. No project build or verification command has been run.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+The old RED entry’s fallback-component description no longer matches current source: `BaseLayout.astro` does not import `BlogFallbackVisual`. Repository-wide removal of unused category/page-card assets remains part of the sitewide per-category cleanup.
 
----
 
 ### /blog/career-options/pcb-career-options/
 
