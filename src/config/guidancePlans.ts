@@ -74,7 +74,7 @@ export const WORKING_PROFESSIONAL_GUIDANCE_PLAN: GuidancePlanContent = {
   price: '\u20B93000',
   priceNote: 'for one session',
   summary:
-    'For professionals who need clearer pivots, stronger compensation, and higher-leverage career moves.',
+    'For professionals who need clearer pivots, stronger compensation, and career moves that pay off more.',
   supportLine:
     'Book one focused session before stagnation, weak positioning, or a bad pivot gets more expensive.',
   fitLabel: 'Avoid',
