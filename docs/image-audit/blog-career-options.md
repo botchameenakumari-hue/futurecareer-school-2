@@ -2709,73 +2709,25 @@ The cover and all supporting desktop and phone files were opened. The phone asse
 ### /blog/career-options/upsc-alternative-careers-for-humanities-students-india/
 
 **H1:** UPSC alternative careers for humanities students India: 10 real paths that pay  
-**Category:** career-options · **Words:** 4335 · **H2 sections:** 19 · **Search priority:** P1 (1 clicks, 242 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Re-audited:** 2026-12-29
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “UPSC alternative careers for humanities students India: 10…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/upsc-alternative-careers-for-humanities-students-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why this decision feels…”, “The real UPSC odds, in…”, “What your prep years…”, “10 real alternative…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Status: RE-AUDITED — page-specific cover and six supporting visuals are in place**
 
-**Current images**
+The previous “generic fallback only” entry was stale. Current main has a distinct illustrated 2:3 cover with a separate social preview and six supporting visuals, each with a wide and phone version: decision frame, preparation-to-work transfer map, State PSC syllabus check, communications samples, financial runway reckoner, and parallel-path test.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 90%, 91%… of the page, i.e. after the article).
+**Current visual state**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `upsc-alternative-careers-for-humanities-students-india.webp`, `upsc-alternative-careers-for-humanities-students-india-detail.webp`, `upsc-alternative-careers-for-humanities-students-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `upsc-alternative-careers-for-humanities-students-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `upsc-alternative-careers-for-humanities-students-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a Class 12 or first-year medical aspirant, a classroom desk after hours. Props that belong to “UPSC alternative careers for humanities students India: 10 real paths that pay”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: UPSC alternative careers for humanities students India: 10 real paths…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `upsc-alternative-careers-for-humanities-students-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: UPSC alternative careers for humanities students India include state PSC, policy research, journalism…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why this decision feels so heavy / The real UPSC odds, in plain numbers / What your prep years are actually worth / UPSC alternative careers for humanities students: 10 real paths / Law through CLAT-adjacent routes
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “UPSC alternative careers for humanities students India: 10 real paths…”
-- Title attribute: At a glance: UPSC alternative careers for humanities students India…
-- Caption (also keep the key point in the HTML text): UPSC alternative careers for humanities students India include state PSC, policy research, journalism, teaching, HR, law, and development-sector…
-**V2 — Comparison table** (place after the H2 “UPSC alternative careers for humanities students: 10 real paths” #paths)
-- File: `upsc-alternative-careers-for-humanities-students-india-comparison-upsc-alternative-careers-humanities.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the full picture before the detail.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Best for | Reality check / Row: Law through CLAT-adjacent… | Aspirants who liked the… | CLAT has no age limit and… / Row: Civil-services-adjacent… | Aspirants who want to… | Government relations, ESG… / Row: State PSC (state civil… | Aspirants who already… | Roughly 70-80% syllabus… / Row: Public policy and think… | Aspirants who liked the… | Entry-level policy… / Row: Journalism and media | Aspirants strong in… | Entry-level reporter and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Top National Law University graduates can start above Rs 15-18 LPA; tier-2 outcomes are far more modest, but an independent practice built over years can scale well past any salaried figure on this list. | Roughly 70-80% syllabus overlap with UPSC General Studies, plus a state-specific portion. | Selection ratios are still tough, but usually better than 0.1%.
-- Alt: Comparison table for “UPSC alternative careers for humanities students: 10…”: Path | Best for | Reality check; Law through CLAT-adjacent… |……
-- Title attribute: UPSC alternative careers for humanities students: 10 real paths
-- Caption (also keep the key point in the HTML text): Here is the full picture before the detail.
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “State PSC: the closest adjacent path” #state-psc)
-- File: `upsc-alternative-careers-for-humanities-students-india-stat-state-psc-closest-adjacent.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If your UPSC attempt window is still open, this is usually the first thing worth checking, not the last.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): State PSC is a lesser exam, only worth it if UPSC completely fails. / Preparing for both wastes time because they are unrelated syllabuses. / A state-level post is a step down from an all-India service. / State PSC shares roughly 70-80% of its General Studies syllabus with UPSC, so most of… / A state cadre officer usually gets a stable posting within one state instead of frequent…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Better thinking State PSC shares roughly 70-80% of its General Studies syllabus with UPSC, so most of your existing prep carries over directly.
-- Alt: Stat panel or bar chart (only the numbers listed) for “State PSC: the closest adjacent path”: State PSC is a lesser exam, only…; Preparing for both wastes time…; A…
-- Title attribute: State PSC: the closest adjacent path
-- Caption (also keep the key point in the HTML text): If your UPSC attempt window is still open, this is usually the first thing worth checking, not the last.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Content and corporate communications” #content-comms)
-- File: `upsc-alternative-careers-for-humanities-students-india-stat-content-corporate-communications.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A steadier, more predictable version of the writing-and-issue-tracking skill set that journalism also rewards.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A steadier, more predictable version of the writing-and-issue-tracking skill… / Entry route Content writer, corporate communications executive, or public… / Reality check More predictable pay than media, less prestige than a civil…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reality check More predictable pay than media, less prestige than a civil service post Entry-level content and comms roles usually start around Rs 3-5 LPA. | Corporate affairs and government-relations-adjacent comms roles pay noticeably more once you have 3-4 years in.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Content and corporate communications”: A steadier, more predictable version…; Entry route Content writer…
-- Title attribute: Content and corporate communications
-- Caption (also keep the key point in the HTML text): A steadier, more predictable version of the writing-and-issue-tracking skill set that journalism also rewards.
-**V5 — Comparison table** (place after the H2 “The money and runway reality” #money)
-- File: `upsc-alternative-careers-for-humanities-students-india-comparison-money-runway-reality.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Families rarely run this math until savings are already thin.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Cost item | Typical range / Row: Full-time coaching plus… | Roughly Rs 1.5-3 lakh a… / Row: Opportunity cost of one… | Roughly Rs 4-6 lakh in… / Row: Realistic total cost of 3… | Commonly Rs 15-25 lakh…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Cost item Typical range Full-time coaching plus material plus test series (1 year, Delhi/other coaching hub) Roughly Rs 1.5-3 lakh a year, before rent and living cost in a coaching city. | Opportunity cost of one prep year for a graduate who could earn Rs 4-6 LPA instead Roughly Rs 4-6 lakh in foregone income, repeated for every additional attempt year. | Realistic total cost of 3 serious attempts (fees, coaching, foregone income) Commonly Rs 15-25 lakh all-in, once foregone income is counted honestly.
-- Alt: Comparison table for “The money and runway reality”: Cost item | Typical range; Full-time coaching plus… | Roughly Rs…; Opportunity cost of one… | Roughly Rs…
-- Title attribute: The money and runway reality
-- Caption (also keep the key point in the HTML text): Families rarely run this math until savings are already thin.
+- The cover and phone cover keep the same forked-path scene. Supporting images show distinct relationships and actions instead of repeating a summary-card template.
+- The State PSC graphic avoids a blanket syllabus-overlap percentage; it asks readers to compare current papers topic by topic and verify separate eligibility and exam stages.
+- The runway visual keeps cash budget separate from opportunity cost and says to use personal figures for the same period.
+- Every referenced image is present in the page-specific image directory.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Manual review**
+
+The cover and all six supporting visuals were opened in their wide and phone variants. Content is complete and legible in the image previews. A full page render at 390 px and 1280 px was not run in this pass. No build or automated image audit was run.
+
+**Next route in this audit sequence:** continue with the next route heading in this file.
+
 
 ---
 
