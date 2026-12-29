@@ -14913,74 +14913,22 @@ The route has an article-specific illustrated hero and six new explanatory visua
 
 **H1:** Mortuary Science Careers in India: The Honest Reality  
 **Category:** career-options · **Words:** 4085 · **H2 sections:** 14 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — HERO AND FIVE BODY VISUALS ON MAIN; FULL-PAGE RENDER PENDING**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Mortuary Science Careers in India: The Honest Reality”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/mortuary-science-careers-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The honest short answer”, “Why this search leads…”, “What genuinely exists…”, “Why this route is a…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current article-specific visuals**
 
-**Current images**
+- Hero photo: `mortuary-science-careers-india-hero.jpg` (1600×900). Social image: `mortuary-science-careers-india-social.jpg` (1200×630). The page references these assets with descriptive alt text, title, caption, and matching dimensions.
+- Five body visuals: at-a-glance summary; four realities that are often conflated; India-vs-US ownership reality; route-fit comparison; and the two-exam/seniority sequence.
+- The route-fit WebP had black cards with low-contrast text. Replaced it in the article with desktop/mobile SVG versions using the same route facts and readable contrast. Added a separate desktop/mobile visual for the NEET-UG, NEET-PG, and later-seniority stages.
+- Rendered previews were reviewed for all four replacement SVG variants. Their copy fits within the cards and the mobile versions remain legible.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+**Still pending**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `mortuary-science-careers-india.webp`, `mortuary-science-careers-india-detail.webp`, `mortuary-science-careers-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `mortuary-science-careers-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `mortuary-science-careers-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Mortuary Science Careers in India: The Honest Reality”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Mortuary Science Careers in India: The Honest Reality
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `mortuary-science-careers-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Mortuary science careers in India don't exist as a formal degree path.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The honest short answer on mortuary science careers in India / Why this search leads to confusion in India / What genuinely exists in India today / Route 1: MBBS plus a forensic medicine specialisation / Why this route is a genuine two-gate competition
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Mortuary Science Careers in India: The Honest Reality”
-- Title attribute: At a glance: Mortuary Science Careers in India: The Honest Reality
-- Caption (also keep the key point in the HTML text): Mortuary science careers in India don't exist as a formal degree path.
-**V2 — Chronological timeline** (place after the H2 “What genuinely exists in India today” #what-exists)
-- File: `mortuary-science-careers-india-chronological-genuinely-exists-india-today.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Four distinct things exist in this general space in India, and conflating them is where most of the confusion…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Four distinct things exist in this general space in India, and conflating them… / 01 The genuine medical specialisation Forensic medicine, practised by… / This is a real, respected, competitive medical specialisation, not a separate…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “What genuinely exists in India today”: Four distinct things exist in this…; 01 The genuine medical specialisation…; This is a real…
-- Title attribute: What genuinely exists in India today
-- Caption (also keep the key point in the HTML text): Four distinct things exist in this general space in India, and conflating them is where most of the confusion starts.
-**V3 — Comparison table** (place after the H2 “Which route has the real ceiling, and why” #route-comparison)
-- File: `mortuary-science-careers-india-comparison-route-has-real-ceiling.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Between the two genuine adjacent paths, they are not equal, and the difference is worth stating plainly…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Factor | Forensic medicine… | Forensic science… / Row: What the work actually is | Performing legal… | Analysing biological… / Row: Entry route | NEET-UG, MBBS… | A science-stream 12th… / Row: Real income ceiling | Follows the government… | Government FSL tracks… / Row: Time to a working income | Roughly 9-10 years end to… | Roughly 3-5 years: a BSc…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Time to a working income Roughly 9-10 years end to end: MBBS plus internship, then a 3-year postgraduate specialisation, before a candidate is a practising forensic medicine specialist. | Roughly 3-5 years: a BSc or integrated BSc-MSc, followed by exam preparation for a government lab seat, or a certification-led route into digital forensics or forensic accounting.
-- Alt: Comparison table for “Which route has the real ceiling, and why”: Factor | Forensic medicine… |…; What the work actually is |…; Entry route | NEET-UG, MBBS… | A…
-- Title attribute: Which route has the real ceiling, and why
-- Caption (also keep the key point in the HTML text): Between the two genuine adjacent paths, they are not equal, and the difference is worth stating plainly instead of leaving it buried in a table.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Is there an ownership or scaling path here?” #ownership)
-- File: `mortuary-science-careers-india-asymmetrical-there-ownership-scaling-path.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: In the US, mortuary science has a real ownership angle: a licensed funeral director can eventually own or run…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): In the US, mortuary science has a real ownership angle: a licensed funeral… / It is worth being equally honest about the absence of that path in India… / Both real adjacent paths in India, forensic medicine and forensic science, are…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Is there an ownership or scaling path here?”: In the US, mortuary science has a…; It is worth being equally honest…; Both…
-- Title attribute: Is there an ownership or scaling path here?
-- Caption (also keep the key point in the HTML text): In the US, mortuary science has a real ownership angle: a licensed funeral director can eventually own or run a funeral home, a genuinely scalable…
-**V5 — Linear process chain or roadmap** (place after the H2 “Who each real route genuinely fits” #who-fits)
-- File: `mortuary-science-careers-india-linear-who-each-real-route.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Forensic medicine fits you if You are drawn to determining cause of death and standing behind that finding in…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You are drawn to determining cause of death and standing behind that finding in court… / You are genuinely prepared to clear NEET-UG and NEET-PG, two separate competitive gates… / You want the highest real income ceiling of the options on this page, built on a… / You are drawn to evidence analysis, biological, digital, chemical, or financial, more… / You want a faster route to a working income, roughly 3-5 years, without a second national…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): You want a faster route to a working income, roughly 3-5 years, without a second national postgraduate exam.
-- Alt: Linear process chain or roadmap for “Who each real route genuinely fits”: You are drawn to determining cause of…; You are genuinely prepared to clear…; You want the…
-- Title attribute: Who each real route genuinely fits
-- Caption (also keep the key point in the HTML text): Forensic medicine fits you if You are drawn to determining cause of death and standing behind that finding in court, not to preparing or presenting a…
+1. Render the full article at 390 px and 1280 px and inspect placement and page layout.
+2. Confirm the final generated HTML contains these five body figures and the intended social metadata. No project build or verification command has been run.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+The previous red entry’s generic-fallback description is outdated: the current `BaseLayout.astro` does not import `BlogFallbackVisual`. Any repository-wide deletion of old unused category/page-card assets remains part of the sitewide per-category cleanup.
 
----
 
 ### /blog/career-options/pcb-career-options-without-neet/
 
