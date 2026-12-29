@@ -9479,6 +9479,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'client-onboarding-checklist-freelancer',
+    title: "Client Onboarding Checklist for Freelancers (Free Builder)",
+    description:
+      "Client onboarding checklist freelancer template: six steps before and after you start, a dated builder, a welcome message and what blocks the start.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'client-offboarding-and-handover-template',
+    title: "Client Offboarding and Handover Template (Free Builder)",
+    description:
+      "Client offboarding and handover template for freelancers: files, access, open items and money due in one note. Free builder and filled sample.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-ask-for-a-case-study-permission',
+    title: "How to Ask for a Case Study Permission (With Message Builder)",
+    description:
+      "How to ask for a case study permission: when to ask, what the client is agreeing to, a message with four choices and what to do if they say no.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 5,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

@@ -1,0 +1,119 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="builder" class="fx-tool" aria-labelledby="builder-title">
+  <h2 id="builder-title">Onboarding checklist builder</h2>
+  <p>Fill in your new job. You get a dated checklist, what still blocks the start and a welcome message to copy. Your answers stay in this browser until you press Clear.</p>
+  <noscript><p><strong>Without JavaScript:</strong> copy the six-step table on this page and tick each row for your own client.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Client name<input name="client" autocomplete="off" placeholder="Sunrise Coaching Centre" /></label>
+      <label>Job in one line<input name="job" autocomplete="off" /></label>
+      <label>Start date<input name="start" type="date" /></label>
+      <label>First small piece the client will see<input name="first" autocomplete="off" /></label>
+      <label>Working days from start to that piece<input name="days" type="number" min="1" max="60" inputmode="numeric" /></label>
+      <label>The one person who approves<input name="approver" autocomplete="off" /></label>
+      <label>Files, details and access you need (one on each line)<textarea name="inputs" rows="4"></textarea></label>
+      <label>Where you will talk<input name="channel" autocomplete="off" placeholder="Email, or one WhatsApp group" /></label>
+      <label>You reply within (working hours)<input name="reply" type="number" min="1" inputmode="numeric" /></label>
+      <label>Written scope<select name="scope"><option value="no">Not agreed yet</option><option value="yes">Agreed in writing</option></select></label>
+      <label>First payment<select name="paid"><option value="no">Not received yet</option><option value="yes">Received in my account</option><option value="none">None agreed</option></select></label>
+      <label>Will you see their customers' personal data?<select name="data"><option value="no">No</option><option value="yes">Yes</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Build my checklist</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<style>
+  textarea, select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; }
+  textarea { resize: vertical; }
+  .fx-result :global(pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('builder', {
+    client: 'Sunrise Coaching Centre',
+    job: 'Fee reminders for parents',
+    start: '2027-01-04',
+    first: 'A test reminder sent to your own phone',
+    days: '3',
+    approver: 'Meera, the centre head',
+    inputs: 'Student list with due dates\nThe wording you use now\nInvite to the messaging account',
+    channel: 'One WhatsApp group',
+    reply: '8',
+    scope: 'yes', paid: 'no', data: 'yes',
+  }, (value) => {
+    const clean = (k) => value(k).replace(/[.!?;,\s]+$/, '');
+    const client = clean('client'), job = clean('job'), first = clean('first'), approver = clean('approver'), channel = clean('channel');
+    const inputs = value('inputs').split('\n').map((s) => s.replace(/^[-*•\s]+/, '').replace(/[.;,\s]+$/, '')).filter(Boolean);
+    const days = Number(value('days')), reply = Number(value('reply'));
+    const start = new Date(`${value('start')}T00:00:00Z`);
+    if (!client) return 'Add the client name.';
+    if (!job) return 'Write the job in one line.';
+    if (!value('start') || Number.isNaN(start.getTime())) return 'Pick a start date.';
+    if (!first) return 'Name one small piece the client will see early.';
+    if (!(Number.isInteger(days) && days >= 1 && days <= 60)) return 'Enter the working days to that piece, from 1 to 60.';
+    if (!(reply >= 1)) return 'Enter your reply time as 1 working hour or more.';
+    const fmt = (d) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const show1 = new Date(start);
+    for (let left = days; left > 0; ) {
+      show1.setUTCDate(show1.getUTCDate() + 1);
+      if (show1.getUTCDay() !== 0 && show1.getUTCDay() !== 6) left--;
+    }
+    const scope = value('scope') === 'yes', paid = value('paid'), data = value('data') === 'yes';
+    const box = (done) => (done ? '[x]' : '[ ]');
+    const block = [];
+    if (!scope) block.push('The scope is not agreed in writing. Send it and wait for a yes.');
+    if (paid === 'no') block.push('The first payment has not reached your account. Check your bank, not a screenshot.');
+    if (!approver) block.push('No single person approves the work. Ask the client to name one.');
+    if (!inputs.length) block.push('You have not listed what you need. Think about files, logins and facts.');
+    const warn = [];
+    if (paid === 'none') warn.push('No first payment is agreed. Decide how much unpaid work you can afford to lose before you start.');
+    if (data) warn.push('Ask in writing what data you may use, where it is kept and whether any AI tool may see it.');
+    if (inputs.some((s) => /password|otp|pin\b/i.test(s))) warn.push('Your list mentions a password or code. Ask to be added as a user instead. Never ask for an OTP or PIN.');
+    const list = [
+      `Onboarding checklist: ${client}`,
+      `Job: ${job}.`,
+      '',
+      `${box(scope)} Scope and finish test agreed in writing`,
+      `${box(paid === 'yes')} ${paid === 'none' ? 'No first payment agreed' : 'First payment received'}`,
+      `${box(!!approver)} Approver: ${approver || '(to be named)'}`,
+      ...(inputs.length ? inputs.map((s) => `[ ] Received: ${s}`) : ['[ ] List what you need from the client']),
+      `[ ] Talk on: ${channel || '(to be agreed)'}. Reply within ${reply} working ${reply === 1 ? 'hour' : 'hours'}.`,
+      ...(data ? ['[ ] Data rules agreed in writing'] : []),
+      `[ ] Kick-off call, then a written summary (${fmt(start)})`,
+      `[ ] Show: ${first} (${fmt(show1)})`,
+      '[ ] Agree the next date before that call ends',
+    ].join('\n');
+    const msg = [
+      `Hello, thank you for choosing me for this job: ${job}.`,
+      '',
+      `I plan to start on ${fmt(start)}. By ${fmt(show1)} you will see: ${first}.`,
+      ...(inputs.length ? ['', 'To start on time, I need:', ...inputs.map((s, i) => `${i + 1}. ${s}`)] : []),
+      '',
+      approver ? `One person approves the work: ${approver}. Please correct me if that is wrong.` : 'Please name one person who approves the work.',
+      `${channel ? `We will talk here: ${channel}. ` : ''}I reply within ${reply} working ${reply === 1 ? 'hour' : 'hours'}.`,
+      ...(scope ? [] : ['Please read the scope I shared and reply "agreed", or tell me what to change.']),
+      ...(paid === 'no' ? ['I begin once the first payment reaches my account.'] : []),
+      'Please do not send passwords or codes in chat. Add me as a user where the tool allows it.',
+      'If something on your list will be late, tell me early. The dates will move with it.',
+    ].join('\n');
+    return [
+      { h: block.length ? `Not ready to start: ${block.length} to fix` : 'No start blockers found' },
+      block.length ? { list: block } : { p: 'Scope, payment choice, approver and input list are filled in. Still collect each item before the dated steps.' },
+      ...(warn.length ? [{ h: 'Take care' }, { list: warn }] : []),
+      { h: 'Your checklist' }, { copy: list, label: 'Copy checklist' },
+      { h: 'Welcome message' }, { copy: msg, label: 'Copy message' },
+      { p: 'Dates count Monday to Friday only. Move them for holidays and for your own free hours.' },
+    ];
+  });
+</script>
