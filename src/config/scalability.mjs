@@ -64,7 +64,7 @@ export const SCALE_TIPS = {
 export const BLOG_LENS = {
   'government-jobs': { scale: 'low', text: 'Government exams are rank-based selections where very large numbers compete for few posts, often over several attempts. We rate them Not so scalable. Keep a parallel skill running, and plan a business layer such as coaching, content or consulting.' },
   'freelancing-business': { scale: 'high', text: 'Skill-led work you sell directly is the most scalable route we know: you set the price, add clients and later add people or products.' },
-  'business-ownership': { scale: 'high', text: 'A business grows past your own hours only when offers, records and other people can carry the work. Test demand before you spend.' },
+  'business-ownership': { scale: 'high', text: 'A business grows past your own hours only when offers, records and other people can carry the work, so test demand before you spend.' },
   'skill-roadmaps': { scale: 'high', text: 'A skill with proof of work and a paid offer is scalable. The roadmap works best when you finish projects and sell the result.' },
   'skills': { scale: 'high', text: 'Skills grow your income when you turn them into proof of work and a paid offer.' },
 };

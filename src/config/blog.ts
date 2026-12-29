@@ -9575,6 +9575,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 7,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'digital-product-ideas-from-your-job-skill',
+    title: "Digital Product Ideas From Your Job Skill: Find and Test One",
+    description:
+      "Digital product ideas from your job skill start with repeat work: a checklist, template or calculator. Score your own ideas with a free finder.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'how-to-validate-a-digital-product-before-creating-it',
+    title: "How to Validate a Digital Product Before Creating It: Pre-Sell",
+    description:
+      "How to validate a digital product before creating it: offer it to 30 to 50 buyers, take paid pre-orders and check how many sales pay back the build.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 9,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'online-course-idea-validation-checklist',
+    title: "Online Course Idea Validation Checklist: Test Before You Record",
+    description:
+      "Online course idea validation checklist: talk to 10 learners, sell seats to strangers and teach live before you record. Free checker and seat math.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

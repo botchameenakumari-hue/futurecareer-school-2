@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^digital-product-ideas-from-your-job-skill$/, "Building a full course or file from work material before anyone has paid can cost months and your job.", "Start from a problem that repeats, make it from scratch and sell a simple version first.", ["Check your contract.","Ask ten people with the problem.","Get paid for a small first version."]),
+  R(/^how-to-validate-a-digital-product-before-creating-it$/, "Likes and sign-ups can send you into weeks of building something nobody pays for.", "Offer it at one price before you build and count only real payments.", ["Write one page with buyer, result and price.","Offer it to 30 to 50 likely buyers.","Build after strangers pay."]),
+  R(/^online-course-idea-validation-checklist$/, "Recording for months on the strength of praise or a waiting list is a common loss.", "Sell a few seats in a small live batch, teach it, then record only what learners needed.", ["Name one learner and one result.","Offer paid seats.","Fix where people stop."]),
   R(/^freelancer-capacity-planner$/, "A full client list can still be a job you own, because income stops when your hours stop.", "Keep part of each week unplanned and turn repeated work into a package before adding more clients.", ["Track one real week.","Test a heavy week before you say yes.","Write down one repeated task."]),
   R(/^revision-limit-clause-wording$/, "A price with open-ended changes can fall below what your hours are worth.", "Fix the number of rounds, say what one round is and price the next one before you start it.", ["Count your last change hours.","Ask for one combined list.","Note why changes were asked."]),
   R(/^how-to-productize-consulting-service-india$/, "A neat package does not create demand.", "Sell a small paid diagnosis first, then package only what keeps repeating.", ["List your last ten jobs.","Write one diagnosis offer.","Ask buyers about the problem."]),
@@ -187,6 +190,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "digital-product-ideas-from-your-job-skill": "Product ideas",
+  "how-to-validate-a-digital-product-before-creating-it": "Testing a digital product",
+  "online-course-idea-validation-checklist": "Selling a course",
   "freelancer-capacity-planner": "Freelance capacity",
   "revision-limit-clause-wording": "Revision limits",
   "how-to-productize-consulting-service-india": "Productizing consulting",
