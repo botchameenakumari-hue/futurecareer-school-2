@@ -9201,6 +9201,15 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'salary-growth',
+    slug: 'savings-rate-calculator-years-to-retire-india',
+    title: "Savings Rate Calculator: Years to Retire in India",
+    description:
+      "Find your savings rate and the years to retire in India, with PF counted properly, a ₹10 crore floor check and the rate your target date needs.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'salary-growth',
     slug: 'how-many-years-to-financial-freedom-calculator-india',
     title: "Years to Financial Freedom Calculator: India, by Your Income",
     description:
