@@ -1,0 +1,184 @@
+---
+// Double-demand test for a business: monthly sums at today's and twice today's orders, then the first fix.
+import FreedomToolStyles from './FreedomToolStyles.astro';
+const numbers = [
+  ['orders', 'Orders or clients you serve in a month'],
+  ['price', 'Price of one order (₹)'],
+  ['direct', 'Money you pay out for one order: materials, fees, delivery (₹)'],
+  ['hours', 'Your own hours on one order'],
+  ['fixed', 'Monthly costs that stay the same: rent, tools, salaries, not your own pay (₹)'],
+  ['cap', 'Hours a month you can honestly give to delivering orders'],
+  ['helper', 'What one hour of trained help would cost (₹)'],
+  ['replace', 'Monthly pay for someone to do your present work (₹)'],
+  ['share', 'Share of sales from your largest customer (%)'],
+  ['days', 'Days you usually wait to be paid after the work'],
+  ['cash', 'Cash the business can spare today (₹)'],
+];
+const checks = [
+  ['offer', 'You sell a standard offer with a fixed scope and price'],
+  ['steps', 'The work is written down as steps someone else could follow'],
+  ['others', 'A trained person can deliver most of it to your standard'],
+  ['channel', 'At least one way of finding customers works again and again'],
+  ['engine', 'Part of it is becoming a product, content or software'],
+];
+---
+<section id="double-test" class="fx-tool" aria-labelledby="bs-title">
+  <h2 id="bs-title">Business scalability test free: double your orders</h2>
+  <p>Use a normal month, not your best one. If you have no sales yet, use your plan and read the result as a guess. Nothing you type leaves your browser.</p>
+  <noscript>
+    <p><strong>On paper:</strong> double your orders. Work out the new sales, costs, hours and helper pay. Subtract pay for your own work from the profit, then note what breaks first.</p>
+  </noscript>
+  <form class="bs-form" novalidate hidden>
+    <div class="fx-grid">
+      {numbers.map(([n, label]) => (
+        <label>{label}<input name={n} type="number" min="0" step="any" inputmode="decimal" /></label>
+      ))}
+    </div>
+    <fieldset class="fx-set">
+      <legend>True today, with proof</legend>
+      {checks.map(([n, label]) => (
+        <label>{label}
+          <select name={n}>
+            <option value="">Choose one</option>
+            <option value="yes">Yes</option>
+            <option value="partly">Partly</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      ))}
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Run the test</button>
+      <button type="button" data-bs="example">Try a made-up example</button>
+      <button type="button" data-bs="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result bs-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  // bs-logic-start
+  const BS_NUMBERS = ['orders', 'price', 'direct', 'hours', 'fixed', 'cap', 'helper', 'replace', 'share', 'days', 'cash'];
+  const BS_CHECKS = ['offer', 'steps', 'others', 'channel', 'engine'];
+
+  function bsRupees(n) {
+    return (n < 0 ? 'minus ₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
+  }
+
+  function bsEvaluate(a) {
+    const bad = BS_NUMBERS.filter((k) => a[k] === '' || a[k] === undefined || !Number.isFinite(Number(a[k])) || Number(a[k]) < 0);
+    const blank = BS_CHECKS.filter((k) => !a[k]);
+    if (bad.length || blank.length) return { ok: false, field: bad[0] || blank[0], message: 'Fill every box and choose every answer. Put 0 where nothing applies.' };
+    const v = Object.fromEntries(BS_NUMBERS.map((k) => [k, Number(a[k])]));
+    if (!v.orders || !v.price || !v.cap) return { ok: false, field: !v.orders ? 'orders' : !v.price ? 'price' : 'cap', message: 'Orders, price and your monthly hours must be above 0.' };
+    if (v.share > 100) return { ok: false, field: 'share', message: 'The largest customer share must be 100 or less.' };
+
+    const month = (times) => {
+      const orders = v.orders * times;
+      const sales = orders * v.price;
+      const hours = orders * v.hours;
+      const over = Math.max(0, hours - v.cap);
+      const helpers = over * v.helper;
+      const paidOut = orders * v.direct + v.fixed + helpers;
+      return { sales, hours, over, helpers, paidOut, profit: sales - paidOut };
+    };
+    const now = month(1);
+    const twice = month(2);
+    const afterNow = now.profit - v.replace;
+    const afterTwice = twice.profit - v.replace;
+    const extraCash = Math.max(0, twice.paidOut - now.paidOut) * (v.days / 30);
+
+    const fixes = [];
+    const add = (stage, text) => fixes.push({ stage, text });
+    if (now.profit <= 0) add('Stabilize', 'A normal month makes no profit. Change the price or the cost of one order before you seek more orders.');
+    if (twice.profit <= now.profit) add('Stabilize', 'Twice the orders does not add profit. Each extra order costs you as much as it brings, or more.');
+    if (extraCash > v.cash) add('Stabilize', 'Growth would need about ' + bsRupees(extraCash) + ' before customers pay, more than your spare cash. Ask for a deposit or faster payment.');
+    if (v.share > 33) add('Stabilize', 'One customer gives more than a third of sales. Win other customers before you add capacity.');
+    if (a.offer !== 'yes') add('Simplify', 'Turn your most repeated job into one offer: the result, what is included, what is not and the price.');
+    if (a.steps !== 'yes') add('Systematize', 'Write the steps of the next order while you do it, with a finished example and a short check list.');
+    if (a.others !== 'yes') add('Delegate', twice.over > 0
+      ? 'At double demand you are ' + Math.round(twice.over) + ' hours short and no helper is ready. Train one person on one step, with paid trial work.'
+      : 'Only you can deliver to standard. Train one person on one step before the orders arrive.');
+    if (a.channel !== 'yes') add('Expand', 'Make one way of finding customers reliable, so that demand can double on purpose.');
+    if (a.engine !== 'yes') add('Expand', 'Pick one part that many customers need in the same form, and test it as a template, lesson or small tool.');
+
+    const blocked = now.profit <= 0 || twice.profit <= now.profit;
+    let verdict;
+    if (blocked) verdict = 'Do not grow yet: more orders would not pay.';
+    else if (twice.over > 0 && a.others === 'no') verdict = 'It breaks at your own hours: this is still a bigger job, not yet a scalable business.';
+    else if (afterTwice <= 0) verdict = 'Doubling still does not pay a manager to do your work. The business lives on your unpaid effort.';
+    else if (fixes.length) verdict = 'It can grow, with fixes first.';
+    else verdict = 'Ready for a small, controlled growth test.';
+
+    return { ok: true, now, twice, afterNow, afterTwice, extraCash, fixes, verdict };
+  }
+
+  function bsLines(r) {
+    return [
+      r.verdict,
+      'Today, a month: sales ' + bsRupees(r.now.sales) + ', profit ' + bsRupees(r.now.profit) + ', your work needs ' + Math.round(r.now.hours) + ' hours.',
+      'At double orders: sales ' + bsRupees(r.twice.sales) + ', profit ' + bsRupees(r.twice.profit) + ', the work needs ' + Math.round(r.twice.hours) + ' hours. Helper cost counted: ' + bsRupees(r.twice.helpers) + '.',
+      'Profit after paying someone to do your present work: ' + bsRupees(r.afterNow) + ' today, ' + bsRupees(r.afterTwice) + ' at double.',
+      'Rough extra cash tied up while you wait to be paid at double: ' + bsRupees(r.extraCash) + '.',
+    ];
+  }
+  // bs-logic-end
+
+  const root = document.querySelector('#double-test');
+  const form = root?.querySelector('.bs-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.bs-out');
+    const err = root.querySelector('.fx-error');
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    form.addEventListener('input', () => { out.hidden = true; err.hidden = true; });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      err.hidden = true;
+      const r = bsEvaluate(Object.fromEntries(new FormData(form).entries()));
+      if (!r.ok) {
+        err.textContent = r.message;
+        err.hidden = false;
+        out.hidden = true;
+        form.elements.namedItem(r.field)?.focus();
+        return;
+      }
+      const lines = bsLines(r);
+      const fixes = r.fixes.map((f) => f.stage + ': ' + f.text);
+      out.replaceChildren();
+      out.append(el('h3', 'Your result'));
+      lines.forEach((line, i) => { const p = el('p'); p.append(i === 0 ? el('strong', line) : line); out.append(p); });
+      if (fixes.length) {
+        out.append(el('p', 'Fix in this order, one at a time:'));
+        const list = el('ol');
+        fixes.forEach((f) => list.append(el('li', f)));
+        out.append(list);
+      } else {
+        out.append(el('p', 'Take a few more orders than usual, on purpose, and note what slips. A sum on a screen is not proof.'));
+      }
+      const actions = el('div');
+      actions.className = 'fx-actions';
+      const copy = el('button', 'Copy result');
+      copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText([...lines, ...fixes].join('\n')); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy is blocked in this browser'; }
+      });
+      actions.append(copy);
+      out.append(actions);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-bs="example"]').addEventListener('click', () => {
+      form.reset();
+      const example = { orders: 20, price: 5000, direct: 1200, hours: 8, fixed: 15000, cap: 180, helper: 250, replace: 35000, share: 40, days: 30, cash: 20000, offer: 'yes', steps: 'no', others: 'partly', channel: 'partly', engine: 'no' };
+      Object.entries(example).forEach(([k, v]) => (form.elements.namedItem(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-bs="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

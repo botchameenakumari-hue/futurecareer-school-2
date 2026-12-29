@@ -1,0 +1,203 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+const ideas = [1, 2, 3];
+---
+<section id="ranker" class="fx-tool" aria-labelledby="sb-title">
+  <h2 id="sb-title">Rank your service ideas: which one can you run beside your job?</h2>
+  <p>Enter one to three ideas. You will see which to test first, what blocks it and what each hour really pays. Use your own honest guesses. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> drop any idea your contract bans or that touches your employer's clients. For the rest, take the price minus costs, then divide by the hours to do the job plus the hours to find it.</p></noscript>
+  <form class="sb-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Who employs you?
+        <select name="job">
+          <option value="private">A private employer</option>
+          <option value="govt">Government or a public body</option>
+        </select>
+      </label>
+      <label>What does your contract or rule say about outside work?
+        <select name="clause">
+          <option value="">Choose one</option>
+          <option value="ok">I have written permission</option>
+          <option value="silent">I read it and found no limit</option>
+          <option value="ask">It needs permission, which I do not have yet</option>
+          <option value="ban">It bans outside work</option>
+          <option value="unread">I have not checked</option>
+        </select>
+      </label>
+      <label>Hours a month you can depend on<input name="hours" type="number" inputmode="numeric" min="0" /></label>
+    </div>
+    {ideas.map((n) => (
+      <fieldset class="fx-set">
+        <legend>Idea {n}{n > 1 ? ' (optional)' : ''}</legend>
+        <label>The service, in a few words<input name={`name${n}`} type="text" maxlength="70" /></label>
+        <div class="fx-grid">
+          <label>Does anyone pay for this now?
+            <select name={`demand${n}`}>
+              <option value="0">I am guessing</option>
+              <option value="1">People have asked me</option>
+              <option value="2">I know people who pay for it</option>
+            </select>
+          </label>
+          <label>Can you show your own sample of it?
+            <select name={`proof${n}`}>
+              <option value="0">Not yet</option>
+              <option value="2">Yes</option>
+            </select>
+          </label>
+          <label>When must you be available?
+            <select name={`time${n}`}>
+              <option value="2">Any time before a deadline</option>
+              <option value="1">Fixed slots outside office hours</option>
+              <option value="0">Often during office hours</option>
+            </select>
+          </label>
+          <label>Can you sell it as a fixed package?
+            <select name={`pack${n}`}>
+              <option value="0">No, every job differs</option>
+              <option value="1">Partly</option>
+              <option value="2">Yes</option>
+            </select>
+          </label>
+          <label>Close to your employer's work or clients?
+            <select name={`near${n}`}>
+              <option value="no">No</option>
+              <option value="unsure">Not sure</option>
+              <option value="yes">Yes</option>
+            </select>
+          </label>
+          <label>Price for one job (₹)<input name={`price${n}`} type="number" inputmode="numeric" min="0" /></label>
+          <label>Costs for one job (₹)<input name={`cost${n}`} type="number" inputmode="numeric" min="0" /></label>
+          <label>Hours to do one job<input name={`do${n}`} type="number" inputmode="decimal" min="0" step="0.5" /></label>
+          <label>Hours to find one job<input name={`find${n}`} type="number" inputmode="decimal" min="0" step="0.5" /></label>
+        </div>
+      </fieldset>
+    ))}
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Rank my ideas</button>
+      <button type="button" data-sb="example">Try a made-up example</button>
+      <button type="button" data-sb="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result sb-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#ranker');
+  const form = root?.querySelector('.sb-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.sb-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const rs = (v) => `${v < 0 ? 'a loss of ' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+    const num = (n) => Math.max(0, Number(f(n).value) || 0);
+
+    const fail = (msg) => { err.textContent = msg; err.hidden = false; out.hidden = true; };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const job = f('job').value;
+      const clause = f('clause').value;
+      const hours = num('hours');
+      if (!clause || !hours) return fail('Choose your contract status and add your dependable hours.');
+
+      let stop = '';
+      if (clause === 'ban') stop = 'Do not start. Your rule bans it. Build the skill and your savings, or raise it openly with your employer.';
+      else if (clause === 'unread') stop = 'Read your appointment letter and policies before you take any money.';
+      else if (clause === 'ask') stop = 'Get written permission first. Until then, do not sell or deliver.';
+      else if (job === 'govt' && clause !== 'ok') stop = 'Government service rules usually need sanction first. Get it in writing before you start.';
+
+      const list = [];
+      for (const n of [1, 2, 3]) {
+        const name = f(`name${n}`).value.trim();
+        if (!name) continue;
+        const price = num(`price${n}`);
+        const cost = num(`cost${n}`);
+        const work = num(`do${n}`);
+        const find = num(`find${n}`);
+        if (!price || !work) return fail(`Add a price and the hours to do one job for idea ${n}.`);
+        const near = f(`near${n}`).value;
+        const demand = Number(f(`demand${n}`).value);
+        const proof = Number(f(`proof${n}`).value);
+        const time = Number(f(`time${n}`).value);
+        const pack = Number(f(`pack${n}`).value);
+        const left = price - cost;
+        const each = work + find;
+        const jobs = Math.floor(hours / each);
+        const score = demand + proof + time + pack + (near === 'no' ? 2 : 0);
+        const fixes = [];
+        if (near === 'yes') fixes.push('Drop it, or get written approval. It is too close to your employer.');
+        if (near === 'unsure') fixes.push('Ask in writing whether this competes with your employer.');
+        if (!demand) fixes.push('Find one person who already pays for this.');
+        if (!proof) fixes.push('Make one sample from made-up or your own details.');
+        if (time === 0) fixes.push('It clashes with your job. Move it to deadline work or drop it.');
+        if (!pack) fixes.push('Cut it down to one part with a clear finish.');
+        if (left <= 0) fixes.push('The price does not cover the costs.');
+        if (!jobs) fixes.push('One job does not fit in your monthly hours.');
+        const blocked = near === 'yes' || time === 0 || left <= 0 || !jobs;
+        list.push({ name, score, blocked, hourly: left / each, jobs, month: jobs * left, fixes });
+      }
+      if (!list.length) return fail('Name at least one service idea.');
+      list.sort((a, b) => a.blocked - b.blocked || b.score - a.score || b.hourly - a.hourly);
+
+      const best = list[0];
+      let head;
+      if (stop) head = 'Clear your contract before any test';
+      else if (best.blocked) head = 'None of these is ready to test';
+      else head = `Test first: ${best.name}`;
+
+      out.replaceChildren();
+      out.append(el('h3', head));
+      if (stop) out.append(el('p', stop));
+      const lines = [head];
+      if (stop) lines.push(stop);
+      list.forEach((x, i) => {
+        const facts = [
+          `Fit score: ${x.score} out of 10${x.blocked ? ' (blocked for now)' : ''}`,
+          `Real pay for each hour, with finding time: ${rs(x.hourly)}`,
+          `Jobs that fit in your hours: ${x.jobs}. Left before tax if you win them all: ${rs(x.month)}`,
+          ...x.fixes,
+        ];
+        const box = el('div');
+        const ul = el('ul');
+        facts.forEach((t) => ul.append(el('li', t)));
+        const title = el('p');
+        title.append(el('strong', `${i + 1}. ${x.name}`));
+        box.append(title, ul);
+        out.append(box);
+        lines.push(`${i + 1}. ${x.name}`, ...facts);
+      });
+      if (!stop && !best.blocked) {
+        const offer = `I am testing a small service: ${best.name}. Can I ask how you handle this today, and show you one sample?`;
+        out.append(el('p', `Message to try: "${offer}"`));
+        lines.push(offer);
+      }
+      const b = el('button', 'Copy my ranking');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(lines.join('\n')); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(b);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-sb="example"]').addEventListener('click', () => {
+      form.reset();
+      Object.entries({
+        job: 'private', clause: 'silent', hours: '24',
+        name1: 'monthly books tidy-up for small shops', demand1: '2', proof1: '2', time1: '2', pack1: '2', near1: 'no', price1: '2500', cost1: '100', do1: '4', find1: '2',
+        name2: 'weekend event photography', demand2: '1', proof2: '2', time2: '1', pack2: '1', near2: 'no', price2: '8000', cost2: '1500', do2: '14', find2: '6',
+      }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-sb="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

@@ -9710,6 +9710,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 8,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'business-without-investment-from-your-skill',
+    title: "Business Without Investment From Your Skill: Start With One Paid Task",
+    description:
+      "Business without investment from your skill: list what you own, offer one small paid task, count every hour and set a stop rule. Free starter planner.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'service-business-ideas-for-salaried-professionals',
+    title: "Service Business Ideas for Salaried Professionals After Work",
+    description:
+      "Service business ideas for salaried professionals that fit after work. Rank your ideas on contract risk, demand and real hourly pay, then test one safely.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'business-scalability-test-free',
+    title: "Business Scalability Test Free: Can It Double?",
+    description:
+      "Business scalability test free: double your orders on paper and see hours, profit, cash and what breaks first. No sign-up, and figures stay with you.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
