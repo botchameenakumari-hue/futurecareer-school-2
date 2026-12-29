@@ -9344,6 +9344,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-sell-to-local-businesses-in-india',
+    title: "How to Sell to Local Businesses in India: Visit to Payment",
+    description:
+      "How to sell to local businesses in India: pick one trade, ask about one problem, offer a small paid job, answer doubts and get paid. With a visit planner.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-charge-us-clients-from-india',
+    title: "How to Charge US Clients From India: Price, Deposit, Invoice",
+    description:
+      "How to charge US clients from India: quote one price in dollars, take a deposit, set clear payment terms and know what to do if they ask for W-8BEN.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'usd-rate-for-indian-freelancer-by-skill',
+    title: "USD Rate for an Indian Freelancer by Skill: How to Research It",
+    description:
+      "USD rate for an Indian freelancer by skill: how to research it from buyer prices, check it against your floor and test it. Free range calculator.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

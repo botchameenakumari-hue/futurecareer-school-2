@@ -1,0 +1,75 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="usquote" class="fx-tool" aria-labelledby="usquote-title">
+  <h2 id="usquote-title">US client quote and payment terms builder</h2>
+  <p>Enter your job and your dollar price. You get a quote message with payment terms, and the rupees it may leave you. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> write the client's name, the finished work, one price in US dollars, the deposit, the revision rounds, the delivery time, the due date and who pays transfer fees.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Client or company name<input name="client" autocomplete="off" placeholder="Maple Dental" /></label>
+      <label>What they will receive<input name="work" autocomplete="off" placeholder="four edited videos a month" /></label>
+      <label>Price for the job (US$)<input name="price" type="number" min="1" inputmode="decimal" /></label>
+      <label>Deposit before work (%)<input name="dep" type="number" min="0" max="100" inputmode="numeric" /></label>
+      <label>Revision rounds included<input name="rev" type="number" min="0" inputmode="numeric" /></label>
+      <label>Delivery time<input name="days" autocomplete="off" placeholder="10 working days after I get the files" /></label>
+      <label>Balance due (days after invoice)<input name="due" type="number" min="0" inputmode="numeric" /></label>
+      <label>Today's rupees for one dollar<input name="rate" type="number" min="1" step="any" inputmode="decimal" /></label>
+      <label>Platform and transfer fees (%)<input name="fee" type="number" min="0" max="99" step="any" inputmode="decimal" /></label>
+      <label>All hours, with calls and changes (optional)<input name="hours" type="number" min="1" inputmode="numeric" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Build my quote</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('usquote', { client: 'Maple Dental', work: 'four edited videos a month', price: '600', dep: '50', rev: '2', days: '10 working days after I get the files', due: '7', rate: '95', fee: '5', hours: '24' }, (value) => {
+    const v = (k) => value(k).trim().replace(/[.!?]+$/, '');
+    const n = (k) => (v(k) === '' ? NaN : Number(v(k)));
+    if (!v('client') || !v('work') || !v('days')) return 'Add the client name, what they will receive and the delivery time.';
+    const price = n('price'), dep = n('dep'), rev = n('rev'), due = n('due'), rate = n('rate'), fee = n('fee'), hours = n('hours');
+    if (!(price > 0)) return 'Enter a price above zero, in US dollars.';
+    if (!(dep >= 0 && dep <= 100)) return 'Enter a deposit from 0 to 100 percent.';
+    if (!(rev >= 0) || !(due >= 0)) return 'Enter the revision rounds and the days to pay. Use 0 if there are none.';
+    if (!(rate > 0)) return 'Check today’s rate and enter the rupees for one dollar.';
+    if (!(fee >= 0 && fee < 100)) return 'Enter the fees as a percent below 100. Use 0 only if you have confirmed there are none.';
+    if (v('hours') !== '' && !(hours > 0)) return 'Enter hours above zero, or leave that box empty.';
+    const usd = (x) => `US$${(Math.round(x * 100) / 100).toLocaleString('en-US')}`;
+    const first = (price * dep) / 100;
+    const rest = price - first;
+    const net = price * (1 - fee / 100) * rate;
+    const low = net * 0.9;
+    const pay = dep === 100
+      ? `The full ${usd(price)} is paid before work starts.`
+      : dep === 0
+        ? `The full ${usd(price)} is due within ${due} days of my invoice.`
+        : `A deposit of ${usd(first)} is paid before work starts. The balance of ${usd(rest)} is due within ${due} days of my final invoice.`;
+    const quote = `Quote for ${v('client')}\n\nYou will receive: ${v('work')}.\nPrice: ${usd(price)} for this work.\nDelivery: ${v('days')}.\nRevisions included: ${rev}. Further changes and extra work are quoted first.\nPayment: ${pay}\nBank and transfer charges on your side are paid by you.\nOwnership of the finished work passes to you when it is paid in full.\nIf this works for you, reply "agreed" and I will send the written agreement.`;
+    const rows = [
+      ['Before work starts', usd(first)],
+      ['Still to collect', usd(rest)],
+      ['Rupees after fees, at your rate', rupees(net)],
+      ['If the rupee value of a dollar is 10% lower', rupees(low)],
+    ];
+    if (hours > 0) rows.push(['Each hour, before costs and tax', `${rupees(net / hours)} (lower rate: ${rupees(low / hours)})`]);
+    const checks = [
+      dep === 0 ? 'You have no deposit. With a new client, ask for part of the money first.' : 'Start only after the deposit has reached your account.',
+      'Compare the price with at least three current sources for similar work in the US.',
+      'This is not take-home pay. Subtract your costs and tax.',
+    ];
+    return [
+      { h: 'Your quote message' }, { copy: quote, label: 'Copy quote' },
+      { h: 'What the money looks like' }, { table: { head: ['Item', 'Amount'], rows } },
+      { h: 'Before you send it' }, { list: checks },
+    ];
+  });
+</script>
