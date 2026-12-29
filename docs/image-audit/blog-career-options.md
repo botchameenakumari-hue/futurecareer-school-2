@@ -2735,90 +2735,26 @@ The cover and all six supporting visuals were opened in their wide and phone var
 
 **H1:** Actuarial Science Careers in India: The Real Exam Grind, Pay, and Verdict  
 **Category:** career-options · **Words:** 7772 · **H2 sections:** 23 · **Search priority:** P2 (0 clicks, 102 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM VISUALS PRESENT; POLICY VISUAL UPDATE STILL NEEDED** · social image: article-specific JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Actuarial Science Careers in India: The Real Exam Grind…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/actuarial-science-careers*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Why this is a different…”, “What an actuary…”, “The exam pipeline: five…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
 
-**Current images**
+The page has an article-specific social crop, a custom hero with a separate portrait crop, and seven explanatory visual families with desktop/mobile variants: AI accountability, IAI exam stages, qualification timeframe, IAI/IFoA choice, pay by stage, dated workforce signals, and career fit checks. The supporting graphics are purpose-built and readable in their mobile variants. The pay graphic separates IAI and SOA references and warns that the samples and definitions differ. The workforce graphic labels the 761 headcount (March 2025) and 25,000 target (stated 2023) as separate dated facts and says the target is not a vacancy count.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 93%, 93%, 94%… of the page, i.e. after the article).
+**Finding**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `actuarial-science-careers.webp`, `actuarial-science-careers-detail.webp`, `actuarial-science-careers-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `actuarial-science-careers-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `actuarial-science-careers-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Actuarial Science Careers in India: The Real Exam Grind, Pay, and Verdict”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Actuarial Science Careers in India: The Real Exam Grind, Pay, and…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 7 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `actuarial-science-careers-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Actuarial science careers in India: real multi-stage exam pass rates, the honest 7-10 year Fellowship…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on actuarial science careers / Why this is a different kind of hard / What an actuary actually does all day / The exam pipeline: five separate competitions, not one hard filter / How long Fellowship actually takes
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Actuarial Science Careers in India: The Real Exam Grind, Pay, and…”
-- Title attribute: At a glance: Actuarial Science Careers in India: The Real Exam Grind…
-- Caption (also keep the key point in the HTML text): Actuarial science careers in India: real multi-stage exam pass rates, the honest 7-10 year Fellowship timeline, sector pay, and whether AI is…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Why this is a different kind of hard” #why-different)
-- File: `actuarial-science-careers-asymmetrical-different-kind-hard.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most competitive career paths in India have one hard filter: a single entrance exam, a single licensing test…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): There is no single "actuary licence exam." There are roughly a dozen separate papers… / Unlike a college entrance exam, this pipeline is not a one-shot filter you clear once at… / A degree in "actuarial science" does not replace any stage of this pipeline. It can build… / At the same time, India has just over 600 qualified actuaries against a stated need for…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Why this is a different kind of hard”: There is no single "actuary licence…; Unlike a college entrance exam, this…; A…
-- Title attribute: Why this is a different kind of hard
-- Caption (also keep the key point in the HTML text): Most competitive career paths in India have one hard filter: a single entrance exam, a single licensing test, a single selection round.
-**V3 — Chronological timeline** (place after the H2 “What an actuary actually does all day” #daily-work)
-- File: `actuarial-science-careers-chronological-actuary-actually-all-day.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before comparing pay or the exam pipeline in detail, it helps to see the actual daily texture of the work…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Before comparing pay or the exam pipeline in detail, it helps to see the actual… / The boring 80% of actuarial work is building and checking spreadsheet and… / The dramatic "actuary predicts exact mortality rates" image is a small…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The boring 80% of actuarial work is building and checking spreadsheet and code-based models, reconciling data from policy administration systems, documenting every assumption behind a reserving or pricing number, and writing reports precise enough to survive a
-- Alt: Chronological timeline for “What an actuary actually does all day”: Before comparing pay or the exam…; The boring 80% of actuarial work is…; The dramatic "actuary…
-- Title attribute: What an actuary actually does all day
-- Caption (also keep the key point in the HTML text): Before comparing pay or the exam pipeline in detail, it helps to see the actual daily texture of the work, not the "genius who predicts the future…
-**V4 — Comparison table** (place after the H2 “The exam pipeline: five separate competitions, not one hard filter” #exam-pipeline)
-- File: `actuarial-science-careers-comparison-exam-pipeline-five-separate.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the single most important structural fact in this entire article, and it is also the clearest…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | What it tests | Real pass-rate reality / Row: Core Principles (CB1… | Foundational actuarial… | Genuinely volatile paper… / Row: Core Practices (CP1, CP2… | Applying the theory to… | Institute-published… / Row: Specialist Principles… | Deep technical knowledge… | Pass rates here… / Row: Specialist Advanced (one… | The closest thing this… | SA1 has an effective pass…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): CB1 has swung between roughly 8% and 92% pass rates across different sittings, effectively averaging near 45%. | CS1 has swung between roughly 13% and 57%, effectively averaging near 32%. | SA1 has an effective pass rate of roughly 22% across 28 recorded sittings since 2007, with a low of about 4% and a high of about 57% depending on the sitting.
-- Alt: Comparison table for “The exam pipeline: five separate competitions, not one…”: Stage | What it tests | Real…; Core Principles (CB1… | Foundational…; Core Practices…
-- Title attribute: The exam pipeline: five separate competitions, not one hard filter
-- Caption (also keep the key point in the HTML text): This is the single most important structural fact in this entire article, and it is also the clearest real-world example of a pattern worth naming…
-**V5 — Decision tree** (place after the H2 “IAI or IFoA: which body to sit exams with” #ifoa-vs-iai)
-- File: `actuarial-science-careers-decision-iai-ifoa-body-sit.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Indian students choose between two exam-granting bodies: the Institute of Actuaries of India (IAI) and the…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Significantly cheaper per paper: a subject like CS1 runs roughly Rs 11,500, against… / Offers subject exemptions for chartered accountants, cost accountants, company… / An IAI Fellowship converts into an IFoA Fellowship later by paying a conversion fee, with… / Carries a stronger global brand for candidates who are certain, from the start, that they… / Costs meaningfully more per paper, an important factor across a pipeline you will likely…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): IAI (India) Significantly cheaper per paper: a subject like CS1 runs roughly Rs 11,500, against roughly Rs 22,000-34,000 for the same subject through IFoA.
-- Alt: Decision tree for “IAI or IFoA: which body to sit exams with”: Significantly cheaper per paper: a…; Offers subject exemptions for…; An IAI Fellowship converts into…
-- Title attribute: IAI or IFoA: which body to sit exams with
-- Caption (also keep the key point in the HTML text): Indian students choose between two exam-granting bodies: the Institute of Actuaries of India (IAI) and the UK's Institute and Faculty of Actuaries…
-**V6 — Comparison table** (place after the H2 “Real pay, stage by stage” #pay-reality)
-- File: `actuarial-science-careers-comparison-real-pay-stage-stage.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Actuary salary in India" as a single number is close to meaningless, because the gap between an unqualified…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical pay | Why the gap exists / Row: Actuarial trainee /… | Roughly Rs 3.5-6 LPA | Entry point at an… / Row: Actuarial analyst… | Roughly Rs 5-9 LPA, with… | The first real pay step… / Row: Senior analyst (Core… | Roughly Rs 8-15 LPA… | This is where the gap… / Row: Associate Actuary… | Roughly Rs 16-26 LPA | The field's clearest… / Row: Actuarial / senior… | Roughly Rs 24-40 LPA… | Pay here starts depending…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical pay Why the gap exists Actuarial trainee / intern (0-2 papers cleared) Roughly Rs 3.5-6 LPA Entry point at an insurer, reinsurer, KPO, or actuarial analytics firm. | Actuarial analyst (several Core Principles papers cleared, 1-2 years experience) Roughly Rs 5-9 LPA, with global consultancies and reinsurance offices at the upper end The first real pay step, usually tied to clearing a handful of papers and showing you can bu | Senior analyst (Core Practices largely cleared, into Specialist Principles, 2-4 years) Roughly Rs 8-15 LPA, reinsurance and offshore analytics teams reaching Rs 9-15 LPA This is where the gap between someone still failing Core Practices repeatedly and someone 
-- Alt: Comparison table for “Real pay, stage by stage”: Stage | Typical pay | Why the gap…; Actuarial trainee /… | Roughly Rs…; Actuarial analyst… | Roughly Rs 5-9…
-- Title attribute: Real pay, stage by stage
-- Caption (also keep the key point in the HTML text): "Actuary salary in India" as a single number is close to meaningless, because the gap between an unqualified trainee and a Fellow-level Appointed…
-**V7 — Self-assessment checklist** (place after the H2 “Use The 4-Checkpoint Protocol before you commit” #checkpoint)
-- File: `actuarial-science-careers-self-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A salary figure or a relative's opinion about "actuaries are always in demand" cannot tell you whether this…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A salary figure or a relative's opinion about "actuaries are always in demand"… / The 4-Checkpoint Protocol narrows the decision to what actually matters for you. / 01 Fit This path rewards people who genuinely enjoy slow, exacting quantitative…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The real cost is time and repeated exam fees spread across years, not one large upfront tuition bill: IAI exam fees run far lower than IFoA's (roughly Rs 11,500 for a paper like CS1 versus roughly Rs 22,000-34,000 for the same subject through IFoA), and there  | The Swiss Re Institute projects India's insurance sector to grow roughly 7.1% a year through 2028, the fastest pace among G20 nations.
-- Alt: Self-assessment checklist for “Use The 4-Checkpoint Protocol before you commit”: A salary figure or a relative's…; The 4-Checkpoint Protocol narrows the…; 01 Fit…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit
-- Caption (also keep the key point in the HTML text): A salary figure or a relative's opinion about "actuaries are always in demand" cannot tell you whether this specific, multi-year exam pipeline fits…
+IAI’s revised 2026 Fellowship format requires candidates seeking admission through the IAI examination route to complete a Professionalism MCQ before registering for the India Fellowship Seminar. A transition provision covers candidates who already hold a completion certificate from the 46th IFS or earlier. The page’s exam-stage and runway graphics currently show the seminar but omit the MCQ and transition detail. This was verified against IAI’s [revised IFS requirements](https://www.actuariesindia.org/India-Fellowship-Seminar). The IAI 2026 education page also confirms the 13-subject structure and phased CS3 transition.
 
-**Done when:** hero + 7 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Completed in this review**
 
----
+- Updated the timeline copy, exam-route image alt text, and caption to state the revised Professionalism MCQ requirement and transition provision.
+- Visually reviewed the article hero and all seven desktop/mobile explanatory pairs. The hero is a stylized risk-and-protection still life; the body graphics are specific to the article and their mobile versions remain legible.
+- Confirmed that the 13-subject layout matches IAI’s current four-group path before the CS3 transition begins.
+
+**Next work**
+
+1. Update the exam-stage and qualification-runway graphics to include the Professionalism MCQ before IFS, with the transition provision noted.
+2. Recheck the article page at mobile and desktop widths. Those full-page renders have not been done in this audit.
 
 ### /blog/career-options/bba-career-options/
 
