@@ -14852,82 +14852,22 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** MBA career options in India: the doors your first job actually opens  
 **Category:** career-options · **Words:** 5106 · **H2 sections:** 13 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM VISUALS ADDED; FULL-PAGE RESPONSIVE RENDER PENDING** · social image: article-specific JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “MBA career options in India: the doors your first job…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/mba-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The nine MBA career…”, “Which doors open at…”, “Career after MBA in…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
 
-**Current images**
+The route has an article-specific illustrated hero and six new explanatory visual families, each with desktop and mobile SVG variants: nine MBA career lanes, institute-tier entry doors, six finance sub-lanes, weekly work by lane, four lane-selection checks, and three proof gates.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+**Completed in this review**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `mba-career-options.webp`, `mba-career-options-detail.webp`, `mba-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `mba-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `mba-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a final-year student or recent graduate, a home desk near a window in the evening. Props that belong to “MBA career options in India: the doors your first job actually opens”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: MBA career options in India: the doors your first job actually opens
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `mba-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: MBA career options in India by lane: consulting, finance, product, sales, operations, HR, regulators.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on MBA career options / The nine MBA career lanes, led by growth headroom / Which MBA doors open at which institute tier / Career after MBA in finance: the real sub-lanes / What the work looks like in a normal week
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “MBA career options in India: the doors your first job actually opens”
-- Title attribute: At a glance: MBA career options in India: the doors your first job…
-- Caption (also keep the key point in the HTML text): MBA career options in India by lane: consulting, finance, product, sales, operations, HR, regulators.
-**V2 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The nine MBA career lanes, led by growth headroom” #lane-map)
-- File: `mba-career-options-stat-nine-mba-career-lanes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: We ordered the lanes by how far income and responsibility can scale, not by prestige.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Advisory, corporate strategy, transformation / Product management, business analytics, growth / Corporate finance, FP&A, equity research, credit, risk, wealth / Business development, key accounts, relationship management / Operations, procurement, logistics, plant and network planning
-- Numbers: use ONLY these facts from the article (exact values, no new ones): In 2024-26 consulting took about 45% of offers at IIM Bangalore, 41% at IIM Indore, 39% at IIM Lucknow, 38% at IIM Calcutta and 36% at XLRI. | Below that tier it opens after 3-5 years, usually from a strong industry seat. | Associate product manager roles run 18-24 month rotations, and Instahyre 2025-26 hiring data puts typical APM pay at Rs 12-22 LPA.
-- Alt: Stat panel or bar chart (only the numbers listed) for “The nine MBA career lanes, led by growth headroom”: Advisory, corporate strategy…; Product management…
-- Title attribute: The nine MBA career lanes, led by growth headroom
-- Caption (also keep the key point in the HTML text): We ordered the lanes by how far income and responsibility can scale, not by prestige.
-**V3 — Comparison table** (place after the H2 “Which MBA doors open at which institute tier” #tier-doors)
-- File: `mba-career-options-comparison-mba-doors-open-institute.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Use the row that matches your institute, not the one that matches your ambition.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Institute tier | Recent numbers | Doors that open at… / Row: Top IIMs and a handful of… | IIM Calcutta 2026… | Consulting, finance… / Row: Lower IIMs and strong… | IIM Lucknow 2024-26… | Consulting at second-tier… / Row: Tier-2 private institutes | Careers360 puts the… | BFSI relationship and… / Row: Tier-3 and low-cutoff… | In NIRF 2022 data… | Sales, tele-banking… / What share of a top-institute batch goes into each lane
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Institute tier Recent numbers Doors that open at entry Top IIMs and a handful of elite institutes IIM Calcutta 2026: average Rs 36 LPA, median Rs 35 LPA, 458 students, 542 offers, 202 recruiters. | IIM Bangalore 2024-26: average Rs 35.35 LPA. | Lower IIMs and strong private institutes IIM Lucknow 2024-26: average Rs 33.2 LPA, median Rs 32.9 LPA.
-- Alt: Comparison table for “Which MBA doors open at which institute tier”: Institute tier | Recent numbers |…; Top IIMs and a handful of… | IIM…; Lower IIMs and strong… |…
-- Title attribute: Which MBA doors open at which institute tier
-- Caption (also keep the key point in the HTML text): Use the row that matches your institute, not the one that matches your ambition.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “What hiring data says right now” #market-now)
-- File: `mba-career-options-stat-hiring-data-says-right.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Consulting leads at the top.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Consulting leads at the top. It was the largest hiring domain at IIM Mumbai in 2026 and… / BFSI is mixed. IIM Mumbai reported BFSI hiring up 33%, yet Naukri JobSpeak showed… / Frontline roles are growing. Naukri's May 2026 data showed fresher relationship manager… / AI and machine-learning hiring is up 22% year on year in May 2026 and 25% in June, while… / Pay at the top is flat to slightly lower. IIM Indore's average fell from Rs 29.57 lakh…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): It was the largest hiring domain at IIM Mumbai in 2026 and took 36% to 45% of offers at the institutes in the table above. | IIM Mumbai reported BFSI hiring up 33%, yet Naukri JobSpeak showed banking-sector hiring down 15% year on year in May 2026 and 12% in June. | Naukri's May 2026 data showed fresher relationship manager roles up 75%, loan officer roles up 62% and retail sales up 50%.
-- Alt: Stat panel or bar chart (only the numbers listed) for “What hiring data says right now”: Consulting leads at the top. It was…; BFSI is mixed. IIM Mumbai reported……
-- Title attribute: What hiring data says right now
-- Caption (also keep the key point in the HTML text): Consulting leads at the top.
-**V5 — Self-assessment checklist** (place after the H2 “AI and the entry-level MBA job” #ai-and-mba-jobs)
-- File: `mba-career-options-self-entry-level-mba-job.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The honest risk is at the bottom of the ladder.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Use AI for research drafts, then check every number yourself. / Rebuild one part of your current or project work with AI and record the time saved. / Learn SQL and spreadsheets well enough to spot a wrong AI answer. / Designing workflows for a team, not just using tools yourself. / Owning a decision with a P&L or target attached.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): GMAC's 2026 Corporate Recruiters Survey found that one-third of employers have already replaced at least some entry-level roles with AI, most often in technology (40%) and manufacturing (36%). | Recruiters ranked communication (64%), problem-solving (62%) and data analysis (59%) as the skills they value now, and AI tool proficiency (53%) as the top skill for the next five years.
-- Alt: Self-assessment checklist for “AI and the entry-level MBA job”: Use AI for research drafts, then…; Rebuild one part of your current or…; Learn SQL and spreadsheets…
-- Title attribute: AI and the entry-level MBA job
-- Caption (also keep the key point in the HTML text): The honest risk is at the bottom of the ladder.
-**V6 — Comparison table** (place after the H2 “The money check before you sign a fee form” #money-check)
-- File: `mba-career-options-comparison-money-check-before-sign.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Use a strict planning heuristic: if the full education budget is Rs 10 lakh, about Rs 1 lakh is a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Institute | Approximate fee | Average package | Fee as a multiple of… / Row: IIM Tiruchirappalli | Rs 14.5 lakh | Rs 19.27 LPA | 0.75x / Row: IIM Ranchi | Rs 19.2 lakh | Rs 19 LPA | 1.0x / Row: IIM Raipur | Rs 20 lakh | Rs 18 LPA | 1.1x / Row: IMI Delhi | Rs 23.54 lakh | Rs 17 LPA | 1.4x / Row: SIBM Bangalore | Rs 21.4 lakh | Rs 14 LPA | 1.5x / Ask for the median package, the share of the batch that opted for placement, and the role…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Use a strict planning heuristic: if the full education budget is Rs 10 lakh, about Rs 1 lakh is a conservative starting benchmark for college fees, and spending above roughly 20% is a serious caution point that needs course specific evidence. | A fee of Rs 20 lakh would only pass the 20% caution line for a family with a Rs 1 crore education budget, so most MBA plans rest on a loan. | Institute Approximate fee Average package Fee as a multiple of one year's average pay IIM Tiruchirappalli Rs 14.5 lakh Rs 19.27 LPA 0.75x IIM Ranchi Rs 19.2 lakh Rs 19 LPA 1.0x IIM Raipur Rs 20 lakh Rs 18 LPA 1.1x IMI Delhi Rs 23.54 lakh Rs 17 LPA 1.4x SIBM Ba
-- Alt: Comparison table for “The money check before you sign a fee form”: Institute | Approximate fee | Average…; IIM Tiruchirappalli | Rs 14.5 lakh |…; IIM Ranchi | Rs…
-- Title attribute: The money check before you sign a fee form
-- Caption (also keep the key point in the HTML text): Use a strict planning heuristic: if the full education budget is Rs 10 lakh, about Rs 1 lakh is a conservative starting benchmark for college fees…
+- Added the six visuals at the matching article sections and wrote descriptive alt text, titles and captions.
+- Built each visual from the route’s current lane and table content; the tier diagram avoids presenting placement averages as guarantees.
+- Rendered and reviewed all twelve SVGs. Shortened mobile headings and enlarged mobile card text; fixed the tier diagram subtitle so the full message fits.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Remaining**
 
----
+1. Check the full article render at mobile and desktop widths. A page-wide render has not been done.
+2. Continue the image audit at the next career-options route below.
 
 ### /blog/career-options/medical-laboratory-science-career-options/
 
