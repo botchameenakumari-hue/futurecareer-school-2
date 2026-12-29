@@ -84,81 +84,26 @@ All current desktop and mobile artwork was inspected, including the responsive c
 ### /blog/career-options/best-mba-specialization-for-engineers/
 
 **H1:** Best MBA specialization for engineers: what actually pays off, not what sounds safe  
-**Category:** career-options · **Words:** 5769 · **H2 sections:** 20 · **Search priority:** P1 (4 clicks, 580 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific social JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Best MBA specialization for engineers: what actually pays…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/best-mba-specialization-for-engineers*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Why engineers even need…”, “6 MBA specializations…”, “Operations and supply…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The historical findings were stale. The current article uses a custom engineering-to-business editorial cover, a separate social crop, and six supporting visuals placed with the relevant sections. Each supporting visual has a mobile-specific version.
 
-**Current images**
+- The decision map links engineering strengths to operations, analytics, product management, and finance, with work-fit and placement checks.
+- The IIM Udaipur chart shows all 12 domestic function rows, median fixed yearly cash and sample count. I checked the numbers against Table 5.6.4 of the linked placement audit report. Its small-sample and “not a market average” caveats are visible in both desktop and mobile artwork.
+- The product example connects an engineering constraint to user evidence, a product brief, and a test, and marks the scenario as illustrative.
+- The finance visual turns four finance tasks into a low-cost work-fit check.
+- The fresher-versus-work-first visual compares evidence, fit, cost, and proof without treating experience as a blanket eligibility rule.
+- The MBA cash-flow model compares full investment and take-home difference against staying employed, and states that zero or negative monthly gain means no simple payback.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 91%, 92%… of the page, i.e. after the article).
+I inspected the cover, social crop, all six desktop visuals, and all six mobile versions. The artwork carries complete copy and no extra numerical claims beyond the audited placement chart.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `best-mba-specialization-for-engineers.webp`, `best-mba-specialization-for-engineers-detail.webp`, `best-mba-specialization-for-engineers-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `best-mba-specialization-for-engineers-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `best-mba-specialization-for-engineers-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a final-year student or recent graduate, a neighbourhood cafe table. Props that belong to “Best MBA specialization for engineers: what actually pays off, not what sounds…”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Best MBA specialization for engineers: what actually pays off, not…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `best-mba-specialization-for-engineers-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The best MBA specialization for engineers depends on your branch, work style, and timeline.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer: match the specialization to your branch and your… / Why this decision matters more for engineers than the average MBA… / 6 MBA specializations compared, with real salary data / Operations and supply chain management: the underrated fit for… / Business analytics: the strongest quantitative fit for CSE, IT, and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Best MBA specialization for engineers: what actually pays off, not…”
-- Title attribute: At a glance: Best MBA specialization for engineers: what actually…
-- Caption (also keep the key point in the HTML text): The best MBA specialization for engineers depends on your branch, work style, and timeline.
-**V2 — Comparison table** (place after the H2 “6 MBA specializations compared, with real salary data” #specializations)
-- File: `best-mba-specialization-for-engineers-comparison-mba-specializations-compared-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is how the six specializations that matter most for engineers actually compare, based on current salary…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Specialization | Best for | Realistic salary range / Row: Product management | Engineers who want to… | Rs 12-22 LPA entry; Rs… / Row: Finance | Engineers strong in math… | Rs 8-12 LPA general… / Row: Operations & supply chain | Mechanical, industrial… | Rs 8-12 LPA fresher MBA… / Row: Business analytics | CSE, IT, EEE engineers… | Rs 6-10 LPA fresher; Rs… / Row: General/consulting-track… | Engineers who are not… | Rs 15-32 LPA at top IIMs…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Rs 12-22 LPA entry; Rs 21.6 LPA average; Rs 50-90 LPA at senior/lead level in Bengaluru, Hyderabad, Gurugram. | Rs 8-12 LPA general finance fresher; Rs 12-19 LPA analyst-level investment banking; Rs 30-60 LPA at global banks post-MBA associate entry. | Rs 8-12 LPA fresher MBA; Rs 12-15 LPA with experience; Rs 30 LPA+ in digital supply chain and procurement leadership.
-- Alt: Comparison table for “6 MBA specializations compared, with real salary data”: Specialization | Best for | Realistic…; Product management | Engineers who…; Finance |…
-- Title attribute: 6 MBA specializations compared, with real salary data
-- Caption (also keep the key point in the HTML text): Here is how the six specializations that matter most for engineers actually compare, based on current salary and placement data rather than brochure…
-**V3 — Self-assessment checklist** (place after the H2 “Product management: high ceiling, but rarely a direct fresher entry” #product-management)
-- File: `best-mba-specialization-for-engineers-self-product-management-high-ceiling.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Product management gets pitched to engineers as the ideal "stay technical, go business" role, and the pitch…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): An MBA in product management leads straight into a product manager title. / Technical background alone is enough to be trusted with product decisions. / Salary jumps immediately to senior-level numbers post-MBA. / Most product managers, even post-MBA, spent 2-4 years first as an engineer, analyst, or… / Domain context (hardware, manufacturing, energy systems) is often a faster entry route…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What actually happens for most engineers Most product managers, even post-MBA, spent 2-4 years first as an engineer, analyst, or in a customer-facing technical role before the product move. | Entry-level product manager compensation runs roughly Rs 12-22 LPA, with Rs 50-90 LPA reserved for senior and lead roles, mostly in Bengaluru, Hyderabad, and Gurugram.
-- Alt: Self-assessment checklist for “Product management: high ceiling, but rarely a direct…”: An MBA in product management leads…; Technical background alone is enough……
-- Title attribute: Product management: high ceiling, but rarely a direct fresher entry
-- Caption (also keep the key point in the HTML text): Product management gets pitched to engineers as the ideal "stay technical, go business" role, and the pitch is not wrong on outcomes.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Finance: strong for the right quantitative engineer, weak as a status chase” #finance)
-- File: `best-mba-specialization-for-engineers-stat-finance-strong-right-quantitative.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Finance is the specialization engineers pick most often for the wrong reason: prestige.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Finance is the specialization engineers pick most often for the wrong reason… / It is also genuinely one of the strongest paths, but only for engineers who… / A general MBA finance fresher typically starts around Rs 8-12 LPA.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): A general MBA finance fresher typically starts around Rs 8-12 LPA. | Post-MBA hires into investment banking usually enter at the associate level, skipping the multi-year analyst grind entirely, with packages typically in the Rs 30-60 LPA range at global banks, though entry-analyst-track compensation across the wider finance mar
-- Alt: Stat panel or bar chart (only the numbers listed) for “Finance: strong for the right quantitative engineer…”: Finance is the specialization…; It is also genuinely…
-- Title attribute: Finance: strong for the right quantitative engineer, weak as a status…
-- Caption (also keep the key point in the HTML text): Finance is the specialization engineers pick most often for the wrong reason: prestige.
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “When to do the MBA: fresher vs after work experience” #timing)
-- File: `best-mba-specialization-for-engineers-asymmetrical-mba-fresher-after-work.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: IIMs do not mandate work experience for admission, and freshers are genuinely and regularly admitted; at some…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): IIMs do not mandate work experience for admission, and freshers are genuinely… / But the average profile at top IIMs still skews toward experienced candidates… / Most admissions counsellors and institutes treat roughly 2-4 years…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): But the average profile at top IIMs still skews toward experienced candidates, with IIM Ahmedabad, IIM Bangalore, and IIM Calcutta averaging around 3.9 to 4.8 years of work experience in recent incoming classes. | Most admissions counsellors and institutes treat roughly 2-4 years, specifically a 30-36 month window, as the ideal work-experience range for flagship MBA programs.
-- Alt: Asymmetrical pros-and-cons comparison for “When to do the MBA: fresher vs after work experience”: IIMs do not mandate work experience…; But the average profile at…
-- Title attribute: When to do the MBA: fresher vs after work experience
-- Caption (also keep the key point in the HTML text): IIMs do not mandate work experience for admission, and freshers are genuinely and regularly admitted; at some IIMs freshers make up a quarter or more…
-**V6 — Comparison table** (place after the H2 “The real ROI math behind the specialization choice” #roi)
-- File: `best-mba-specialization-for-engineers-comparison-real-roi-math-behind.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The specialization you pick only pays off if the institute behind it actually places well into that function.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Typical cost | Realistic payback / Row: Tier-1 IIM (2-year MBA… | Rs 20-25 lakh total fees | Average CTC Rs 20-35 LPA… / Row: Tier-2 private B-school… | Rs 8-18 lakh total fees | Average CTC often Rs 5-10… / Row: Low-cost government/state… | Rs 0.5-3 lakh total fees | Lower ceiling on starting… / Row: Staying an extra 2 years… | Opportunity cost of 2… | Depends entirely on…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Typical cost Realistic payback Tier-1 IIM (2-year MBA, top specializations) Rs 20-25 lakh total fees Average CTC Rs 20-35 LPA; break-even typically inside 2-4 years for strong performers. | Tier-2 private B-school with weaker placement record Rs 8-18 lakh total fees Average CTC often Rs 5-10 LPA; break-even can stretch well beyond 4-5 years, sometimes longer. | Low-cost government/state MBA with real placement support Rs 0.5-3 lakh total fees Lower ceiling on starting CTC, but faster break-even since the fee base is small.
-- Alt: Comparison table for “The real ROI math behind the specialization choice”: Path | Typical cost | Realistic…; Tier-1 IIM (2-year MBA… | Rs 20-25…; Tier-2 private…
-- Title attribute: The real ROI math behind the specialization choice
-- Caption (also keep the key point in the HTML text): The specialization you pick only pays off if the institute behind it actually places well into that function.
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for placement, scaling, overflow, and caption wrapping. Source-level responsive markup and artwork were inspected; a rendered-page check has not been completed.
+2. Keep current programme eligibility and fee rules verified against each institution before presenting them as current. The timing visual points readers to IIMA’s official page and says each programme sets its own rules.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current set. The visuals explain distinct choices and evidence; no replacement is needed from this review.
 
 ---
 
