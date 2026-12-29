@@ -9506,6 +9506,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 5,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'client-retention-message-templates',
+    title: "Client Retention Message Templates: 10 to Copy and Send",
+    description:
+      "Client retention message templates for freelancers and small service firms: check-ins, quiet clients, mistakes and renewals. Free message picker.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-upsell-a-service-without-pushing',
+    title: "How to Upsell a Service Without Pushing: Check and Message",
+    description:
+      "How to upsell a service without pushing: check one real client, see if more work would help them, and copy a short offer that is easy to refuse.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'freelancer-pipeline-tracker',
+    title: "Freelancer Pipeline Tracker: Will Next Month's Money Arrive?",
+    description:
+      "Free freelancer pipeline tracker: list each job from enquiry to payment, see booked, overdue and quoted money, and your gap for the next 30 days.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
