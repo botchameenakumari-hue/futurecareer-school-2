@@ -9201,6 +9201,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'salary-growth',
+    slug: 'how-much-income-do-i-need-to-retire-in-15-years',
+    title: "How Much Income Do I Need to Retire in 15 Years?",
+    description:
+      "How much income you need to retire in 15 years in India: a free calculator, worked monthly figures and the yearly rise your pay would need.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'is-my-skill-in-demand-how-to-check',
+    title: "Is My Skill in Demand? How to Check It Yourself",
+    description:
+      "Is your skill in demand? Check it yourself with four counts: paid posts, buyers who pay, price direction and what AI can do. Free check inside.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'skill-vs-degree-return-calculator',
+    title: "Skill vs Degree Return Calculator: Which Pays Sooner?",
+    description:
+      "Free skill vs degree return calculator for India. Compare money left after fees, loan interest and lost income, and see when a degree catches up.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'salary-growth',
     slug: 'savings-rate-calculator-years-to-retire-india',
     title: "Savings Rate Calculator: Years to Retire in India",
     description:

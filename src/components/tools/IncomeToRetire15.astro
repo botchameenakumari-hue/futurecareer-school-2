@@ -1,0 +1,81 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="income15" class="fx-tool" aria-labelledby="income15-title">
+  <h2 id="income15-title">Income needed to retire in 15 years: calculator</h2>
+  <p>Use monthly figures in today's rupees. "Money coming in" means take-home pay plus provident fund money.</p>
+  <noscript><p><strong>Without JavaScript:</strong> take 30 times the yearly spending you want, use at least ₹10 crore, and take away what your present savings can count for. Divide by 180 months, then add what you spend each month now.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Monthly spending you want after retiring (₹)<input name="later" type="number" inputmode="numeric" min="0" /></label>
+      <label>Monthly spending now (₹)<input name="now" type="number" inputmode="numeric" min="0" /></label>
+      <label>Money coming in each month now (₹)<input name="take" type="number" inputmode="numeric" min="0" /></label>
+      <label>Savings kept for retirement, total (₹)<input name="have" type="number" inputmode="numeric" min="0" /></label>
+      <label>Times yearly spending (30 to 50)<input name="times" type="number" inputmode="numeric" min="30" max="50" value="30" /></label>
+      <label>Yearly pay rise above price rise (%)<input name="rise" type="number" inputmode="decimal" min="0" max="30" value="0" /></label>
+      <label>Return above price rise on savings (%)<input name="ret" type="number" inputmode="decimal" min="0" max="8" step="0.5" value="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show the income I need</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  const YEARS = 15;
+  setup('income15', { later: '200000', now: '60000', take: '100000', have: '500000', times: '30', rise: '8', ret: '0' }, (value, num) => {
+    const later = num('later'), now = num('now'), take = num('take'), have = num('have');
+    const times = num('times') || 30, rise = num('rise') / 100, r = num('ret') / 100;
+    if (!later || !now) return 'Add the monthly spending you want later and what you spend now.';
+    if (times < 30 || times > 50) return 'Keep the multiple between 30 and 50.';
+    if (rise > 0.3) return 'Keep the yearly pay rise at 30 percent or less.';
+    if (r > 0.08) return 'Keep the return at 8 percent or less.';
+    const target = Math.max(1e8, later * 12 * times);
+    const spend = now * 12;
+    // Value after 15 years. Spending stays flat in today's money, so every rise is saved.
+    const end = (income, g) => {
+      let v = have * Math.pow(1 + r, YEARS);
+      for (let k = 0; k < YEARS; k++) v += Math.max(0, income * Math.pow(1 + g, k) - spend) * Math.pow(1 + r, YEARS - 1 - k);
+      return v;
+    };
+    const least = (fn, high) => {
+      let a = 0, b = high;
+      for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if (fn(m)) b = m; else a = m; }
+      return b;
+    };
+    const blocks = [];
+    if (have * Math.pow(1 + r, YEARS) >= target) {
+      blocks.push({ h: `Your present savings can already reach ${rupees(target)} in 15 years` }, { p: 'This assumes the return you typed really happens and you do not draw on the money.' });
+      return blocks;
+    }
+    const flat = least((i) => end(i, 0) >= target, target + spend) / 12;
+    const start = least((i) => end(i, rise) >= target, target + spend) / 12;
+    blocks.push(
+      { h: `You need about ${rupees(flat)} a month coming in, every month for 15 years` },
+      { p: `That is ${rupees(now)} for today's spending and ${rupees(flat - now)} saved, aimed at ${rupees(target)}.` },
+    );
+    const list = [];
+    if (rise) list.push(`If pay rises ${(rise * 100).toFixed(1)}% a year above prices and you save every rise, you can start at about ${rupees(start)} a month and reach ${rupees(start * Math.pow(1 + rise, YEARS - 1))} in year 15.`);
+    if (later * 12 * times < 1e8) list.push('Your own multiple came to less than ₹10 crore, so ₹10 crore at 2026 prices is used as the floor.');
+    if (take) {
+      if (end(take * 12, 0) >= target) list.push('What comes in now is already enough, if the saving really happens each month.');
+      else if (end(take * 12, 1) < target) list.push(`From ${rupees(take)} a month, saving alone cannot reach this in 15 years. You need ownership: something that pays you.`);
+      else {
+        const g = least((x) => end(take * 12, x) >= target, 1);
+        list.push(`From ${rupees(take)} a month now, what comes in must rise about ${(g * 100).toFixed(1)}% every year above price rise, with spending held flat.`);
+        list.push(g > 0.1 ? 'That is far faster than ordinary pay rises. Plan a higher-value skill first, then a business or a share in one.' : 'This pace is possible for some people. Check it against your real raises each year.');
+      }
+    }
+    if (list.length) blocks.push({ list });
+    blocks.push({ p: 'Add a margin for job gaps, health costs and family duties.' });
+    blocks.push({ copy: `Income needed, 15 years: ${rupees(flat)} a month flat. Target ${rupees(target)}.`, label: 'Copy result' });
+    return blocks;
+  });
+</script>
