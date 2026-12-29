@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 32053)
-Total output lines: 2078
-
 // Places page media in the right spot in the finished HTML, with no browser JavaScript.
 //
 // Why this exists: the layout used to append every image group to the end of <body> and rely on an
@@ -1048,7 +1045,126 @@ function liveVisualFigure(visual, index, className, pageTitle = '', pagePhraseSt
         const { rows, columns } = table;
         for (const row of rows) registerPhrases(row.join(' '));
         const head = columns.map((column) => '<th scope="col">' + escapeVisualText(String(column ?? '')) + '</th>').join('');
-        const body = rows.map((row) => '<tr>' + columns.map((column, i) => '<td data-label="' + escapeAttr(cleanVisualText(column)) + '">' + escapeVisualText…2053 tokens truncated…ourceSections.join(','))}"` : '';
+        const body = rows.map((row) => '<tr>' + columns.map((column, i) => '<td data-label="' + escapeAttr(cleanVisualText(column)) + '">' + escapeVisualText(String(row[i] ?? '')) + '</td>').join('') + '</tr>').join('');
+        return '<div class="article-live-table-wrap"><table><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+      }).join('');
+      return answer + rendered + renderSectionLink() + stepsHtml + renderSupporting();
+    }
+    if (block.kind === 'figures') {
+      const normalizeFigureIdentity = (value) => plainText(String(value || '')).toLocaleLowerCase()
+        .replace(/(?:₹|\b(?:rs\.?|inr)\b|\$)/giu, ' ')
+        .replace(/[^\p{L}\p{N}%]+/gu, ' ')
+        .replace(/\s+/gu, ' ')
+        .trim();
+      const figureSourceSimilarity = (left, right) => {
+        const stop = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'not', 'are', 'is', 'was', 'were', 'a', 'an', 'of', 'to', 'on', 'in', 'as', 'it', 'can', 'be']);
+        const a = new Set(normalizeFigureIdentity(left).split(' ').filter((word) => word.length > 2 && !stop.has(word)));
+        const b = new Set(normalizeFigureIdentity(right).split(' ').filter((word) => word.length > 2 && !stop.has(word)));
+        if (!a.size || !b.size) return 0;
+        const overlap = [...a].filter((word) => b.has(word)).length;
+        return overlap / new Set([...a, ...b]).size;
+      };
+      const rawFigures = Array.isArray(block.figures) ? block.figures : [];
+      const seenFigureIdentity = new Set();
+      const figures = rawFigures.filter((figure) => {
+        const value = normalizeFigureIdentity(figure.value);
+        const source = normalizeFigureIdentity(figure.source || figure.text);
+        const label = normalizeFigureIdentity(figure.label);
+        if (!value) return true;
+        const genericBudget = (candidate) => /^education budget(?: example)?$/.test(normalizeFigureIdentity(candidate.label));
+        if (genericBudget(figure) && rawFigures.some((other) => other !== figure
+          && normalizeFigureIdentity(other.value) === value
+          && !genericBudget(other)
+          && figureSourceSimilarity(figure.source || figure.text, other.source || other.text) >= 0.68)) return false;
+        const identity = value + '|' + (source || label);
+        if (seenFigureIdentity.has(identity)) return false;
+        seenFigureIdentity.add(identity);
+        return true;
+      });
+      // The stored source is usually an excerpt from the article, not a citation.
+      // Show a complete, relevant sentence when it adds context to the figure.
+      const contextForFigure = (figure) => {
+        const source = cleanVisualText(plainText(String(figure.source || ''))).trim();
+        const value = String(figure.value || '').match(/\d+(?:[.,]\d+)*/g) || [];
+        const labelWords = new Set(normalizeFigureIdentity(figure.label).split(' ')
+          .filter((word) => word.length > 3 && !['from', 'with', 'that', 'this', 'than'].includes(word)));
+        if (!source || !value.length) return '';
+        const sentences = source.split(/(?<=[.!?])\s+(?=[A-Z₹])/u);
+        return sentences.map((sentence) => {
+          const words = new Set(normalizeFigureIdentity(sentence).split(' '));
+          const numbers = sentence.match(/\d+(?:[.,]\d+)*/g) || [];
+          const numberMatch = value.some((number) => numbers.includes(number));
+          const overlap = [...labelWords].filter((word) => words.has(word)).length;
+          return { sentence, score: (numberMatch ? 4 : 0) + overlap };
+        }).filter(({ sentence, score }) => score >= 4 && sentence.length >= 35 &&
+          sentence.length <= 260 && /[.!?]$/.test(sentence) &&
+          !/^https?:/i.test(sentence))
+          .sort((a, b) => b.score - a.score)[0]?.sentence || '';
+      };
+      if (articleEvidence) {
+        // Display the complete article statement so a value cannot acquire an
+        // unrelated label from generated metadata.
+        const sentences = [...new Set(figures.map((figure) => figure.source).filter(Boolean))];
+        const evidence = sentences.map((sentence) =>
+          renderCopy(sentence, 'article-live-supporting', visible, block)).join('');
+        return evidence + stepsHtml + renderSupporting();
+      }
+      const renderFigure = (figure, compact = false, labelOverride = '') => {
+        const value = cleanVisualText(figure.value || '');
+        let label = labelOverride || cleanVisualText(figure.label || '');
+        if (compact) label = compactVisualLabel(label);
+        const valueTokens = `<span class="article-live-stat__value${value.length > 12 ? ' article-live-stat__value--compact' : ''}">${escapeVisualText(value)}</span>`;
+        return `<div class="article-live-stat${figure.inlineLabel ? ' article-live-stat--inline' : ''}"><strong>${valueTokens}</strong><span${label.length > 80 ? ' class="article-live-stat__context"' : ''}>${escapeVisualText(label)}</span></div>`;
+      };
+      const shown = [];
+      if (!visible) for (const figure of figures) {
+        const label = cleanVisualText(figure.label || '');
+        const text = `${cleanVisualText(figure.value || '')} ${label}`;
+        if (collidesWithEarlierPanel(text)) continue;
+        registerPhrases(text);
+        shown.push({ figure, label });
+      }
+      else for (const figure of figures) {
+        const value = cleanVisualText(figure.value || '');
+        let label = cleanVisualText(figure.label || '');
+        if (collidesWithEarlierPanel(`${value} ${label}`)) label = compactVisualLabel(label);
+        if (collidesWithEarlierPanel(`${value} ${label}`)) continue;
+        const words = visualWordCount(value) + visualWordCount(label);
+        shown.push({ figure, label });
+        visibleWordCount += words;
+        registerPhrases(`${value} ${label}`);
+      }
+      const stats = shown.length ? `<div class="article-live-stats">${shown.map(({ figure, label }) => renderFigure(figure, false, label)).join('')}</div>` : '';
+      const contextNotes = [...new Set(shown.map(({ figure, label }) => label === figure.source ? '' : contextForFigure(figure)).filter(Boolean))]
+        .map((sentence) => renderCopy(sentence, 'article-live-supporting', visible)).join('');
+      return `${answer}${stats}${contextNotes}${stepsHtml}${renderSupporting()}`;
+    }
+    const items = Array.isArray(block.items) ? block.items : [];
+    const listTag = block.type === 'chain' ? 'ol' : 'ul';
+    const listClass = block.type === 'checklist' ? ' article-live-items--checklist' : block.type === 'chain' ? ' article-live-items--chain' : '';
+    const visibleItems = items.map((item) => {
+      let text = cleanVisualText(item.text || '').replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
+      if (text && !/[.!?]$/.test(text)) text += '.';
+      const itemHeading = cleanVisualText(item.heading || '').replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase());
+      const itemCopy = `${itemHeading} ${text}`;
+      if (!visible) {
+        if (collidesWithEarlierPanel(itemCopy)) return '';
+        registerPhrases(itemCopy);
+        return `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`;
+      }
+      const itemWords = visualWordCount(itemHeading) + visualWordCount(text);
+      if (collidesWithEarlierPanel(itemCopy)) return '';
+      visibleWordCount += itemWords;
+      registerPhrases(itemCopy);
+      return `<li class="article-live-item${itemHeading ? '' : ' article-live-item--plain'}">${itemHeading ? `<span class="article-live-item__label">${escapeVisualText(itemHeading)}</span>` : ''}<span class="article-live-item__text">${escapeVisualText(text)}</span></li>`;
+    });
+    const itemsHtml = visibleItems.some(Boolean) ? `<${listTag} class="article-live-items${listClass}">${visibleItems.join('')}</${listTag}>` : '';
+    return `${answer}${itemsHtml}${renderSectionLink()}${stepsHtml}${renderSupporting()}`;
+  };
+  const sourceSections = content.kind === 'bundle'
+    ? [...new Set((content.blocks || []).map((block) => block.sourceSectionId).filter(Boolean))]
+    : [content.sourceSectionId].filter(Boolean);
+  const sourceAttr = sourceSections.length ? ` data-source-sections="${escapeAttr(sourceSections.join(','))}"` : '';
   const genericCaption = /^(?:career overview for|a short visual summary of|evidence card about|focused evidence about|summary of|career direction at a glance for|based on article content|more context from the article|further context for this section|key points at a glance|compare the listed options|key ideas from the article|compare the options side by side|figures and their source notes|questions to use before deciding|questions to consider before choosing|evidence from the article|steps in the order they happen|context from the article|additional article context|a concise article summary|a side by side options comparison|evidence with its source context|a practical set of decision questions|the next steps in order|further evidence from the article)/i;
   const captionCandidate = plainText(visual.caption || '').replace(/[:;]+$/, '').trim();
   const repeatsTitle = pageTitle && normalizeHeading(captionCandidate) === normalizeHeading(pageTitle);
@@ -1959,4 +2075,3 @@ export default function placePageMedia() {
     },
   };
 }
-
