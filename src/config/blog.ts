@@ -9425,6 +9425,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'scope-of-work-template-india',
+    title: "Scope of Work Template India: Free Builder and Example",
+    description:
+      "Scope of work template India freelancers can copy: what is in, what is out, how you both know it is done, and a free builder that flags vague lines.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-turn-one-time-client-into-retainer',
+    title: "How to Turn a One-Time Client Into a Retainer (With Builder)",
+    description:
+      "How to turn a one-time client into a retainer: check that the need repeats, offer a short monthly trial and keep them. Free offer message builder.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'retainer-agreement-template-india',
+    title: "Retainer Agreement Template India: Free Builder and Clauses",
+    description:
+      "A retainer agreement template India freelancers can use: monthly work and limits, unused work, advance billing, notice, ownership and handover.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
