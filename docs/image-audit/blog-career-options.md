@@ -137,73 +137,26 @@ I inspected the cover, social crop, five desktop supporting visuals, and all fiv
 ### /blog/career-options/biotechnology-career-objective-and-goals/
 
 **H1:** Career Objective for Biotechnology: Resume Examples & Real Goals  
-**Category:** career-options · **Words:** 4319 · **H2 sections:** 12 · **Search priority:** P1 (4 clicks, 122 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific 1200×630 JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career Objective for Biotechnology: Resume Examples & Real…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/biotechnology-career-objective-and-goals*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Career objective vs…”, “Do you actually need an…”, “The…”, “Skills worth naming in…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The historical generic-fallback findings were stale. The current article has an editorial biotechnology cover, a separate social crop, and four supporting visuals placed with relevant sections. Each supporting visual has a mobile-specific version. The source points to these authored images and includes captions and descriptive alt/title text.
 
-**Current images**
+- **Cover:** a text-free paper collage connects DNA, a notebook and assay marks, lab glassware, plant material, and greenhouse imagery. The mobile crop preserves the same subject and composition.
+- **Objective vs. resume summary:** distinguishes future direction and relevant proof from results already earned, with separate situations for when each opening is useful.
+- **Role, proof, and work:** connects quality control, bioinformatics, and agricultural research roles to example evidence and the work it supports. The image marks scientific writing as a useful skill and cautions readers to claim only skills they can explain.
+- **Career-goal horizons:** maps example early, middle, and later stages to plausible next steps. The article and image frame these as routes to test, not guaranteed timelines or outcomes.
+- **Rewrite example:** contrasts a vague objective with a role-specific biotechnology example and identifies the role, proof, and direction inside the sentence. The mobile version shows the full example and its parts.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+I inspected the cover, social crop, all four desktop supporting visuals, and all five mobile versions including the cover variant. All 11 files in the article image directory are below 200 KB; the largest is the social JPEG at 173,669 bytes. The cover loads eagerly with high fetch priority.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `biotechnology-career-objective-and-goals.webp`, `biotechnology-career-objective-and-goals-detail.webp`, `biotechnology-career-objective-and-goals-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `biotechnology-career-objective-and-goals-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `biotechnology-career-objective-and-goals-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Career Objective for Biotechnology: Resume Examples & Real Goals”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career Objective for Biotechnology: Resume Examples & Real Goals
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `biotechnology-career-objective-and-goals-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Real career objective examples for a biotechnology resume — fresher, MSc, bioinformatics, and career-switcher…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Career objective vs resume summary: they are not the same thing / Do you actually need a career objective in 2026? / The Role-Proof-Direction Formula / Skills worth naming in a biotechnology career objective / 10 real career objective examples for a biotechnology resume
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career Objective for Biotechnology: Resume Examples & Real Goals”
-- Title attribute: At a glance: Career Objective for Biotechnology: Resume Examples &…
-- Caption (also keep the key point in the HTML text): Real career objective examples for a biotechnology resume — fresher, MSc, bioinformatics, and career-switcher — plus how to set real career goals in…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Career objective vs resume summary: they are not the same thing” #objective-vs-summary)
-- File: `biotechnology-career-objective-and-goals-asymmetrical-career-objective-resume-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A huge share of the confusion around this topic starts here.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Forward-looking: focused on the role and direction you want next. / Built for freshers, students, interns, and career-switchers who do not yet have a work… / Answers: "Where am I headed, and what do I bring to get there?" / Two to three sentences, placed at the very top of the resume. / Backward-looking: leads with what you have already achieved.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Career objective vs resume summary: they are not the…”: Forward-looking: focused on the role…; Built for freshers…
-- Title attribute: Career objective vs resume summary: they are not the same thing
-- Caption (also keep the key point in the HTML text): A huge share of the confusion around this topic starts here.
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “Skills worth naming in a biotechnology career objective” #skills)
-- File: `biotechnology-career-objective-and-goals-asymmetrical-skills-worth-naming-biotechnology.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The "proof" part of the formula needs a real skill or tool name, not just "lab skills" or "good with…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Wet-lab technique: microbial culturing, PCR, ELISA, western blotting, cell culture… / Regulatory and quality: GMP, GLP, GCP, SOP documentation, pharmacovigilance basics… / Data and computation: Python or R for biological data, NGS pipeline basics… / Field and agri-specific: crop trait screening, tissue culture, biosafety protocol… / Scientific writing: turning a technique or dataset into a report a non-specialist can act…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Skills worth naming in a biotechnology career objective”: Wet-lab technique: microbial…; Regulatory and quality: GMP…
-- Title attribute: Skills worth naming in a biotechnology career objective
-- Caption (also keep the key point in the HTML text): The "proof" part of the formula needs a real skill or tool name, not just "lab skills" or "good with technology." Use these as a starting list, then…
-**V4 — Comparison table** (place after the H2 “How to set real career goals in biotechnology, not just a resume line” #goals)
-- File: `biotechnology-career-objective-and-goals-comparison-set-real-career-goals.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A career objective is a compressed, one-sentence version of an actual direction.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Time horizon | What the goal should… | Example in… / Row: Short-term — roughly your… | Build one real technical… | A BSc graduate targeting… / Row: Medium-term — roughly… | Specialise. Add one… | A QC analyst moving into… / Row: Long-term — roughly 7-10+… | Reach a senior… | A Scientist-grade…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Time horizon What the goal should look like Example in biotechnology Short-term — roughly your first 1-2 years Build one real technical skill deep enough that someone can trust you with it, and get your first paid or supervised role in a specific sector.
-- Alt: Comparison table for “How to set real career goals in biotechnology, not…”: Time horizon | What the goal should……; Short-term — roughly your… | Build…; Medium-term…
-- Title attribute: How to set real career goals in biotechnology, not just a resume line
-- Caption (also keep the key point in the HTML text): A career objective is a compressed, one-sentence version of an actual direction.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that sink a biotechnology career objective” #mistakes)
-- File: `biotechnology-career-objective-and-goals-mistakes-mistakes-sink-biotechnology-career.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most weak objectives fail for one of these ten reasons.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It sounds like it was written for any resume, in any field. A recruiter reads hundreds of… / It stays vague on purpose. "Seeking a challenging position to utilise my skills" says… / It is copy-pasted from a template site. Certain phrasing patterns repeat across thousands… / It doesn't match the job actually applied to. Sending the same objective to a QC role and… / It talks about what you want, not what you bring. "Looking for a stable job with growth…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes that sink a biotechnology career objective”: It sounds like it was written for any…; It stays vague on purpose.…
-- Title attribute: Mistakes that sink a biotechnology career objective
-- Caption (also keep the key point in the HTML text): Most weak objectives fail for one of these ten reasons.
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for image placement, scaling, overflow, and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Recheck the route’s role-specific technical examples and career-goal horizon claims against the article’s cited sources before treating them as current.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current set. The cover and four supporting visuals are specific to the article and explain its distinction, proof formula, route examples, and editing step. No additional visual is proposed from this review.
+
 
 ---
 
