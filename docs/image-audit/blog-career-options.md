@@ -2757,83 +2757,23 @@ The page has an article-specific social crop, a custom hero with a separate port
 ### /blog/career-options/bba-career-options/
 
 **H1:** BBA career options: real paths after the degree, not just the MBA default  
-**Category:** career-options · **Words:** 4916 · **H2 sections:** 22 · **Search priority:** P2 (1 clicks, 120 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 4916 · **H2 sections:** 22 · **Search priority:** P2 (1 click, 120 impressions)  
+**Status: AMBER — CUSTOM VISUALS PRESENT; FULL-PAGE RESPONSIVE RENDER PENDING** · social image: article-specific JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “BBA career options: real paths after the degree, not just…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/bba-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why BBA advice goes…”, “What BBA actually gives…”, “Real BBA career paths”, “Modern high-growth…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
 
-**Current images**
+The article uses an illustrated, article-specific hero and five custom explanatory visual families with desktop/mobile variants: BBA role paths, BBA vs BCom, MBA decision, proof-building examples and a year-by-year plan. Visuals use clear typography and the mobile variants remain legible. The role-path comparison originally omitted entrepreneurship, one of the article’s six stated paths.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 92%, 93%… of the page, i.e. after the article).
+**Completed in this review**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `bba-career-options.webp`, `bba-career-options-detail.webp`, `bba-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `bba-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `bba-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a final-year student or recent graduate, a home desk near a window in the evening. Props that belong to “BBA career options: real paths after the degree, not just the MBA default”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: BBA career options: real paths after the degree, not just the MBA…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `bba-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: BBA career options include marketing, sales, HR, operations, business analysis, and entrepreneurship.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why BBA career advice usually goes wrong / What BBA actually gives you and what it does not / BBA career options: the real path buckets after the degree / Modern, high-growth business roles to aim for / BBA vs BCom: choose by target work, not by popularity
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “BBA career options: real paths after the degree, not just the MBA…”
-- Title attribute: At a glance: BBA career options: real paths after the degree, not…
-- Caption (also keep the key point in the HTML text): BBA career options include marketing, sales, HR, operations, business analysis, and entrepreneurship.
-**V2 — Mistakes versus smarter move panel** (place after the H2 “Why BBA career advice usually goes wrong” #why)
-- File: `bba-career-options-mistakes-bba-career-advice-usually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most BBA advice is too vague to be useful.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Do BBA if you want business. / Do MBA later and everything will work out. / BBA naturally leads to management. / Any private college is fine if the degree name sounds modern.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Why BBA career advice usually goes wrong”: Do BBA if you want business.; Do MBA later and everything will work…; BBA…
-- Title attribute: Why BBA career advice usually goes wrong
-- Caption (also keep the key point in the HTML text): Most BBA advice is too vague to be useful.
-**V3 — Comparison table** (place after the H2 “BBA career options: the real path buckets after the degree” #paths)
-- File: `bba-career-options-comparison-bba-career-options-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: It is better to compare role families than chase the word “management.” The order below leads with the paths…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path family | Best for | What to build first | Reality check / Row: Sales and business… | Students who like… | Learn selling, outreach… | One of the fastest BBA… / Row: Entrepreneurship or… | Students who want… | Pick one business… | The biggest upside path… / Row: Business analysis and… | Students who like… | Learn Excel… | One of the strongest… / Row: Marketing and digital… | Students who like… | Build campaign ideas… | Good path when you… / Row: E-commerce and… | Students who like online… | Learn catalog handling… | Strong for students who…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “BBA career options: the real path buckets after the…”: Path family | Best for | What to…; Sales and business… | Students who……
-- Title attribute: BBA career options: the real path buckets after the degree
-- Caption (also keep the key point in the HTML text): It is better to compare role families than chase the word “management.” The order below leads with the paths that carry the strongest real income…
-**V4 — Comparison table** (place after the H2 “Modern, high-growth business roles to aim for” #rising-roles)
-- File: `bba-career-options-comparison-modern-high-growth-business.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Beyond the classic management labels, a set of newer business roles is hiring strongly because they sit close…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | Why it is rising / Row: Business and data analyst | Companies want people who… / Row: Growth and performance… | Measurable… / Row: Product and program… | Someone has to make… / Row: Sales and revenue… | Roles tied directly to… / Row: Fintech and operations… | Fast-growing companies…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Modern, high-growth business roles to aim for”: Role | Why it is rising; Business and data analyst | Companies…; Growth and performance… |…
-- Title attribute: Modern, high-growth business roles to aim for
-- Caption (also keep the key point in the HTML text): Beyond the classic management labels, a set of newer business roles is hiring strongly because they sit close to data, growth, or revenue.
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “BBA vs BCom: choose by target work, not by popularity” #bba-vs-bcom)
-- File: `bba-career-options-asymmetrical-bba-bcom-choose-target.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is one of the most common degree comparisons around the BBA path.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You lean toward marketing, sales, HR, operations, customer success, or general business… / You want presentation, communication, and business execution to matter early. / You may want MBA later, but you do not want your whole path to depend on it. / You are comparing CA, CMA, accounting, taxation, finance analysis, or banking-heavy… / You want a broader commerce base before specialising.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “BBA vs BCom: choose by target work, not by popularity”: You lean toward marketing, sales, HR…; You want presentation…
-- Title attribute: BBA vs BCom: choose by target work, not by popularity
-- Caption (also keep the key point in the HTML text): This is one of the most common degree comparisons around the BBA path.
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “If you are comparing regular BBA with integrated IPM or BBA-MBA routes” #integrated-route)
-- File: `bba-career-options-asymmetrical-comparing-regular-bba-integrated.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is one of the most practical decisions around BBA, especially for students choosing right after 12th.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You still want room to test sales, marketing, HR, operations, analysis, and ownership… / You want to control costs more carefully and build proof alongside the degree. / You may or may not want MBA later, and you do not want to force that decision too early. / You understand the admissions path, selection pressure, fees, and long-term structure in… / You want a more structured management path from early on, not just a generic business…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “If you are comparing regular BBA with integrated IPM…”: You still want room to test sales…; You want to control costs…
-- Title attribute: If you are comparing regular BBA with integrated IPM or BBA-MBA routes
-- Caption (also keep the key point in the HTML text): This is one of the most practical decisions around BBA, especially for students choosing right after 12th.
+- Replaced the role-path comparison with desktop and mobile SVGs showing all six paths: sales, marketing, operations, HR, business analysis and entrepreneurship.
+- Added work examples and first proof for each path; updated the image alt text and caption.
+- Rendered both replacement SVGs and checked the content and spacing.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Remaining**
 
----
+1. Check the full article render at mobile and desktop widths. A page-wide render has not been done.
+2. Continue the image audit at the next career-options route below.
 
 ### /blog/career-options/biomedical-science-career-options/
 
