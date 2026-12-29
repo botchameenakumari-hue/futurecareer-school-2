@@ -32,48 +32,26 @@ All current files are below 200 KB; the cover WebP is 90,742 bytes and the socia
 ### /blog/career-options/best-career-options-with-high-salary/
 
 **H1:** Best career options with high salary: what actually pays  
-**Category:** career-options · **Words:** 4596 · **H2 sections:** 20 · **Search priority:** P1 (1 clicks, 243 impressions)  
-**Status: AMBER — AUTHORED** · og:image: /images/blog/career-options/best-career-options-with-high-salary/best-skills-for-high-salary-india-cover.webp
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific social JPEG
 
-> **ON THE OWNER'S EXCLUSION LIST.** This route was explicitly excluded in the earlier visual brief (38 routes, listed in the deleted `BLOG-VISUAL-AUDIT.md`, commit 26b8e33~1). Do not create or replace images here unless the owner confirms. The findings below are for the owner's decision.
+**Current state reviewed on main**
+The historic exclusion note and image findings here were stale. The live page uses its own editorial portrait cover, its own social crop, and five supporting visuals placed beside the ideas they explain. The old unused cover file was compared with the current version, and removed after confirming it had no source references. The current version gives the workplace/value metaphor a clearer focal point.
 
-**Findings**
-1. 11 authored images on the page (hero + 10 supporting).
-2. The first six images are byte-identical to the set on /blog/skills/best-skills-for-high-salary-in-india/. Two pages share one image set.
-3. Salary bands (Rs LPA) need source verification.
-4. 4-Checkpoint, 3-Gates and "reality test" images are three versions of the same idea.
-5. Hero is a graphic/flat-lay/illustration rather than a natural human scene. Keep it only if it is clear; otherwise add a natural editorial hero.
-6. 10 of 11 images have no title attribute.
-7. DUPLICATE IMAGES: identical files are also used on `/blog/skills/best-skills-for-high-salary-in-india/`, `/blog/skills/best-skills-for-high-salary-in-india/`, `/blog/skills/best-skills-for-high-salary-in-india/`, `/blog/skills/best-skills-for-high-salary-in-india/`, `/blog/skills/best-skills-for-high-salary-in-india/`, `/blog/skills/best-skills-for-high-salary-in-india/`. Keep one owner page per image and create new visuals for the other.
-8. Numbers read from the images (OCR) that do not appear in the article text, verify or remove: `high-salary-salary-bands-compared-india.webp`: 20 LPA, 80 LPA, 18 LPA, 50 LPA, 15 LPA, 38 LPA, 70 LPA, 35 LPA; `choose-the-pay-pattern-you-can-live-with-1080.webp`: 3558, 6310. OCR can misread, so check by eye.
+- The cover connects a workplace, foundations, and a lever to the article’s point about what supports income. The illustration is specific and feed-ready; keep the current version.
+- The skill-to-proof sequence follows a core skill through context, a work sample, and a market check, then grounds it with a data-analyst example.
+- The pay timeline compares credential-led, proof-led, and variable-income routes, including their different timing and uncertainty.
+- The pay-pattern visual distinguishes salary with specialism, proof-led roles, performance pay, and ownership, with a concrete caution for each.
+- The salary-claim checklist asks about place, role, pay type, sample, source, and range.
+- The career-proof map pairs six work areas with a small sample and a fit question.
 
-**Current images**
-| File | Real size | Attr size | Loading | Position | Issues |
-|---|---|---|---|---|---|
-| `career-options/best-career-options-with-high-salary/best-skills-for-high-salary-india-cover.webp` | 1600x900 | 1600x900 | eager | 10% | ok |
-| `career-options/high-salary-careers/what-actually-creates-high-salary-1080.webp` | 1080x1350 | 1080x1350 | lazy | 18% | no title attr |
-| `career-options/high-salary-careers/high-income-skills-that-lift-pay-1080.webp` | 1080x1350 | 1080x1350 | lazy | 23% | no title attr |
-| `career-options/best-career-options-with-high-salary/high-salary-skills-ranked-india.webp` | 1122x1402 | 1122x1402 | lazy | 24% | no title attr |
-| `career-options/best-career-options-with-high-salary/high-salary-salary-bands-compared-india.webp` | 1122x1402 | 1122x1402 | lazy | 31% | no title attr |
-| `career-options/high-salary-careers/high-salary-career-families-1080.webp` | 1080x1350 | 1080x1350 | lazy | 32% | no title attr |
-| `career-options/best-career-options-with-high-salary/scarce-vs-oversaturated-skills-india.webp` | 1122x1402 | 1122x1402 | lazy | 35% | no title attr |
-| `career-options/high-salary-careers/choose-the-pay-pattern-you-can-live-with-1080.webp` | 1080x1350 | 1080x1350 | lazy | 48% | no title attr |
-| `career-options/best-career-options-with-high-salary/four-checkpoint-protocol-high-salary-skills.webp` | 1122x1402 | 1122x1402 | lazy | 52% | no title attr |
-| `career-options/best-career-options-with-high-salary/three-gates-job-ready-skill-choice.webp` | 1122x1402 | 1122x1402 | lazy | 55% | no title attr |
-| `career-options/high-salary-careers/high-salary-career-reality-test-three-gates-sprint-1080.webp` | 1080x1350 | 1080x1350 | lazy | 71% | no title attr |
+All five supporting visuals have separate mobile versions. The artwork was inspected directly, including desktop WebP and mobile SVG versions. The cover and social crop were compared side by side. Current assets are under 250 KB each; the portrait cover is 239,932 bytes and the social crop is 224,047 bytes. The mobile artwork keeps the complete steps and labels visible in its source.
 
-**Required actions**
-1. HERO: optional upgrade. Keep the current graphic hero if it reads clearly; otherwise add a natural scene hero using the brief below.
-- Reason: current hero is a graphic, not a human scene
-- File: `best-career-options-with-high-salary-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `best-career-options-with-high-salary-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “Best career options with high salary: what actually pays”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Best career options with high salary: what actually pays
-- Caption: one sentence tying the scene to the article's decision.
-2. FIX attributes on every kept image: meaningful kebab-case filename; alt that describes what is visible; title attribute; caption (figcaption) for every explanatory image; width/height equal to the real pixel size; `loading="lazy"` below the fold, hero eager with fetchpriority; WebP under 200 KB.
-3. Mobile check at 390px: no horizontal overflow, text inside images readable without zoom (body text on the image at least about 16 px when the image is displayed at 360 px wide), captions wrap.
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for placement, scaling, overflow, and caption wrapping. Source-level responsive markup and the images themselves were reviewed; a rendered-page check has not been completed.
+2. Review figure placement against adjacent prose in the rendered article. The source places each visual after the section it explains, but the complete responsive page has not been rendered in this check.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current set. No new art is needed for this page based on the visual review.
 
 ---
 
