@@ -5,81 +5,27 @@
 ### /blog/career-options/best-career-for-analytical-thinkers-india/
 
 **H1:** Best career for analytical thinkers in India: not the same as being good at maths  
-**Category:** career-options · **Words:** 6428 · **H2 sections:** 16 · **Search priority:** P1 (2 clicks, 224 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific 1200×630 JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Best career for analytical thinkers in India: not the same…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/best-career-for-analytical-thinkers-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The 4-Lens Diagnostic…”, “The 4 real lanes for…”, “Lane 1: Data and…”, “Lane 4: Systems and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The old RED findings below were stale. The page now contains an editorial 2:3 cover, a separate social crop, and six supporting visuals placed through the article. The source no longer uses the listed category fallback or old page-card filenames. All 13 current image files were inspected directly: cover, six desktop visuals, and six responsive mobile versions.
 
-**Current images**
+- **Cover:** hand-printed editorial illustration of a reader comparing evidence and mapping a route. The cover is distinctive and relevant; keep it.
+- **Career test sequence:** name a reasoning lens, inspect real work, build proof, then compare training cost and route.
+- **Hiring evidence:** keeps the LinkedIn recruiter difficulty result separate from Wheebox employability and says neither establishes a pay premium.
+- **Worked example:** applies pattern, evidence, systems, and decision questions to one explicitly hypothetical late-delivery report.
+- **Four career lanes:** compares each lane’s working question with a practical portfolio proof.
+- **Consulting sample:** shows the IIM Ahmedabad PGPX 2025 domestic offer range, mean, and median for 38 offers, with the cohort limitation visible.
+- **Assumption tests:** pairs five common career shortcuts with a concrete way to test the actual work.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+All current files are below 200 KB; the cover WebP is 90,742 bytes and the social JPEG is 163,016 bytes. The cover is set eager; supporting figures have descriptive alt text, concise titles, captions, and separate mobile artwork. Desktop and mobile artwork was inspected for complete copy and legibility.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `best-career-for-analytical-thinkers-india.webp`, `best-career-for-analytical-thinkers-india-detail.webp`, `best-career-for-analytical-thinkers-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `best-career-for-analytical-thinkers-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `best-career-for-analytical-thinkers-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of an Indian student or adult at a home desk, a quiet public library table. Props that belong to “Best career for analytical thinkers in India: not the same as being good at…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Best career for analytical thinkers in India: not the same as being…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `best-career-for-analytical-thinkers-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Best career for analytical thinkers in India, tested against real reasoning research and current Indian…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "logical career" lists miss the real test / Analytical thinking is not the same as being good at maths / Why employers are paying more for this exact skill / What is actually different in an analytical thinker's mind / The 4-Lens Diagnostic before you pick a lane
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Best career for analytical thinkers in India: not the same as being…”
-- Title attribute: At a glance: Best career for analytical thinkers in India: not the…
-- Caption (also keep the key point in the HTML text): Best career for analytical thinkers in India, tested against real reasoning research and current Indian salary data across data, strategy, research…
-**V2 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Why employers are paying more for this exact skill” #demand)
-- File: `best-career-for-analytical-thinkers-india-stat-employers-paying-more-exact.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is not a soft, feel-good skill claim.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is not a soft, feel-good skill claim. / It shows up consistently in labour-market research that has nothing to do with… / What the World Economic Forum keeps finding Analytical thinking has topped the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What India-specific data adds to the picture LinkedIn's Skills on the Rise 2026 report for India lists AI and automation, data and analytics, and IT and cybersecurity among the five fastest-growing skill stacks nationally, while 74% of Indian recruiters say th | The Wheebox India Skills Report 2026 - built on over 100,000 candidate assessments - found employability climbing to 56.35% nationally, yet still flagged a persistent, wide gap in critical thinking and structured problem-solving even among technically competen
-- Alt: Stat panel or bar chart (only the numbers listed) for “Why employers are paying more for this exact skill”: This is not a soft, feel-good skill…; It shows up…
-- Title attribute: Why employers are paying more for this exact skill
-- Caption (also keep the key point in the HTML text): This is not a soft, feel-good skill claim.
-**V3 — Comparison table** (place after the H2 “The 4-Lens Diagnostic before you pick a lane” #lenses)
-- File: `best-career-for-analytical-thinkers-india-comparison-lens-diagnostic-before-pick.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before picking any path, most career decisions benefit from a structured check rather than a vibe-based guess.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Lens | What to actually ask… / Row: Pattern Lens | Do you spot the one line… / Row: Evidence Lens | Do you get uncomfortable… / Row: System Lens | Do you want to know how… / Row: Decision Lens | Can you stop researching…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The 4-Lens Diagnostic before you pick a lane”: Lens | What to actually ask…; Pattern Lens | Do you spot the one…; Evidence Lens | Do you get…
-- Title attribute: The 4-Lens Diagnostic before you pick a lane
-- Caption (also keep the key point in the HTML text): Before picking any path, most career decisions benefit from a structured check rather than a vibe-based guess.
-**V4 — Comparison table** (place after the H2 “The 4 real lanes for analytical income in India” #four-lanes)
-- File: `best-career-for-analytical-thinkers-india-comparison-real-lanes-analytical-income.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of one flat list of job titles, it helps to think in lanes - broad categories of work that genuinely…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Lane | Coding load | Exam / credential… | Pay ceiling / Row: Data and BI | Moderate (SQL always… | No | Solid, fastest early… / Row: Strategy and consulting | Low to none | No (MBA helps, not… | Highest, but… / Row: Research and assurance | Low, tool-based (Excel… | Sometimes (CFA, FRM… | Moderate, rises fast with… / Row: Systems and architecture | High | Sometimes… | Highest long-term…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Cybersecurity analysts start around Rs 3.5-7 LPA as freshers, rising to Rs 8-12 LPA with certifications like CEH or CompTIA Security+ plus real project proof, while enterprise and systems architects start near Rs 3-7 LPA and climb to Rs 20-45 LPA or more with  | system-lens heavy highest long-term ceiling requires depth over breadth Lane 1 Data and business intelligence work India's data and analytics workforce is growing over 25% a year, yet the country still runs an estimated shortfall of more than 11 lakh trained d | Entry-level data analysts earn roughly Rs 3.5-6 LPA, while business analysts average close to Rs 9.8 LPA overall (Rs 6.3 LPA at 1-2 years, rising past Rs 10 LPA in engineering and software-heavy departments).
-- Alt: Comparison table for “The 4 real lanes for analytical income in India”: Lane | Coding load | Exam /…; Data and BI | Moderate (SQL always… |…; Strategy and…
-- Title attribute: The 4 real lanes for analytical income in India
-- Caption (also keep the key point in the HTML text): Instead of one flat list of job titles, it helps to think in lanes - broad categories of work that genuinely reward a structured, evidence-driven…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Lane 2: Strategy, consulting, and operations work” #lane-2)
-- File: `best-career-for-analytical-thinkers-india-stat-lane-strategy-consulting-operations.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This lane rewards a different lens combination: Evidence Lens plus Decision Lens, applied to business…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Management consulting and strategy roles, where structured hypothesis-testing replaces… / Business operations and growth roles, where a recommendation has to survive a leadership… / Product strategy and go-to-market roles, where the deliverable is a decision, not a… / Comfort presenting a recommendation to people who will challenge it in the room, not just… / Willingness to commit to one answer under incomplete information, not endless further…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Pre-MBA analyst and associate roles at Indian consulting firms pay roughly Rs 8-16 LPA depending on firm tier, and post-MBA consultant roles pay Rs 20-40 LPA, with Tier-1 MBA graduates at top-tier firms starting near Rs 25-35 LPA and MBB-level hires reaching R | The general market average for a fresher MBA consultant sits closer to Rs 13 LPA, which shows how much the specific institute and firm tier changes the number.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Lane 2: Strategy, consulting, and operations work”: Management consulting and strategy…; Business operations…
-- Title attribute: Lane 2: Strategy, consulting, and operations work
-- Caption (also keep the key point in the HTML text): This lane rewards a different lens combination: Evidence Lens plus Decision Lens, applied to business problems that rarely have one clean, calculable…
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes analytical thinkers make when picking a career” #mistakes)
-- File: `best-career-for-analytical-thinkers-india-mistakes-mistakes-analytical-thinkers-make.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the mismatch does not come from picking the "wrong" industry - it comes from a handful of reasoning…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Treating "I'm analytical" as a finished career answer. Naming the trait does not say… / Confusing "good at maths" with "analytical thinker" and stopping there. Analytical skill… / Analysis paralysis - mistaking more research for progress. The Decision Lens is the one… / Assuming analytical work means sitting alone with data all day. Strategy and consulting… / Ignoring communication until it becomes the ceiling. The best-paid analytical roles in…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes analytical thinkers make when picking a career”: Treating "I'm analytical" as a…; Confusing "good at maths" with……
-- Title attribute: Mistakes analytical thinkers make when picking a career
-- Caption (also keep the key point in the HTML text): Most of the mismatch does not come from picking the "wrong" industry - it comes from a handful of reasoning errors that show up again and again in…
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for placement, scaling, overflow, and caption wrapping. Source-level responsive markup and the images themselves were inspected; a rendered-page check has not been completed.
+2. Recheck each figure’s facts against the linked primary source, especially the recruiter sample/method and the Wheebox reported employability figure and candidate count. The images distinguish these measures; source verification remains open.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current set. No replacement was proposed because the reviewed visuals already explain specific page material and the cover is purpose-built for this article.
 
 ---
 
