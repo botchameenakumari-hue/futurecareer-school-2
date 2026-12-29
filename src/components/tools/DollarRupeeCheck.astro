@@ -1,0 +1,114 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="dollar-check" class="fx-tool" aria-labelledby="dc-title">
+  <h2 id="dc-title">Dollar job check: what reaches you in rupees an hour</h2>
+  <p>Enter one job you have done or plan to quote. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> take off all fees, multiply by your exchange rate, take off your costs and tax, then divide by every hour.</p></noscript>
+  <form class="dc-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Job price in US dollars<input name="price" type="number" inputmode="decimal" min="0" step="any" /></label>
+      <label>Platform fee, % of the price<input name="fee" type="number" inputmode="decimal" min="0" max="99" step="any" value="0" /></label>
+      <label>Transfer and bank charges, in dollars<input name="transfer" type="number" inputmode="decimal" min="0" step="any" value="0" /></label>
+      <label>Rupees you get for one dollar<input name="rate" type="number" inputmode="decimal" min="1" step="any" value="92.65" /></label>
+      <label>Your costs for this job, in rupees<input name="costs" type="number" inputmode="numeric" min="0" step="any" value="0" /></label>
+      <label>Tax you set aside, % of what is left<input name="tax" type="number" inputmode="decimal" min="0" max="99" step="any" value="0" /></label>
+      <label>All hours, with finding the client, calls and changes<input name="hours" type="number" inputmode="decimal" min="0" step="any" /></label>
+      <label>Least you can accept, rupees an hour (optional)<input name="floor" type="number" inputmode="numeric" min="0" step="any" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show my rupees an hour</button>
+      <button type="button" data-dc="example">Try a made-up example</button>
+      <button type="button" data-dc="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#dollar-check');
+  const form = root?.querySelector('.dc-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.fx-result');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const inr = (n) => (Math.round(n) < 0 ? '-₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (k, empty = 0) => (f(k).value.trim() === '' ? empty : Number(f(k).value));
+      const d = {
+        price: num('price', NaN), fee: num('fee'), transfer: num('transfer'), rate: num('rate', NaN),
+        costs: num('costs'), tax: num('tax'), hours: num('hours', NaN), floor: num('floor'),
+      };
+      let bad = '';
+      if (!(d.price > 0)) bad = 'Enter the job price in dollars.';
+      else if (!(d.rate > 0)) bad = 'Enter how many rupees you get for one dollar.';
+      else if (!(d.hours > 0)) bad = 'Enter all the hours, more than zero.';
+      else if ([d.fee, d.transfer, d.costs, d.tax, d.floor].some((v) => !(v >= 0))) bad = 'Fees, costs, tax and your minimum cannot be below zero.';
+      else if (d.fee >= 100 || d.tax >= 100) bad = 'A fee or tax share must be below 100%.';
+      if (bad) {
+        err.textContent = bad;
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const dollars = d.price - d.price * (d.fee / 100) - d.transfer;
+      const left = (rate) => {
+        const before = dollars * rate - d.costs;
+        return before > 0 ? before * (1 - d.tax / 100) : before;
+      };
+      const now = left(d.rate);
+      const weak = left(d.rate * 0.9);
+      const hour = now / d.hours;
+      const weakHour = weak / d.hours;
+
+      let title = `About ${inr(hour)} an hour reaches you`;
+      let next = 'Compare this with what the same hours earn from your best local work.';
+      if (now <= 0) {
+        title = 'This job leaves you nothing';
+        next = 'Fees and costs eat the whole price. Raise the price, cut the scope or do not take the job.';
+      } else if (d.floor && hour < d.floor) {
+        next = 'This is under your minimum. Raise the price for the next client or make the job smaller.';
+      } else if (d.floor && weakHour < d.floor) {
+        next = 'It clears your minimum today but not if the rate is 10% lower. Leave more room in your price.';
+      } else if (d.floor) {
+        next = 'It clears your minimum, even with a rate 10% lower. Deliver it well, then ask for the next job.';
+      }
+      const lines = [
+        `Dollars left after fees: $${Math.max(dollars, 0).toLocaleString('en-US', { maximumFractionDigits: 2 })}`,
+        `Rupees left after costs and tax: ${inr(now)}`,
+        `For ${d.hours} hours: ${inr(hour)} an hour`,
+        `If a dollar gets you 10% fewer rupees: ${inr(weakHour)} an hour`,
+      ];
+      if (now <= 0) lines.length = 2;
+      out.replaceChildren();
+      const h = document.createElement('h3');
+      h.textContent = title;
+      const ul = document.createElement('ul');
+      lines.forEach((l) => { const li = document.createElement('li'); li.textContent = l; ul.append(li); });
+      const p = document.createElement('p');
+      p.textContent = next;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Copy result';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText([title, ...lines, next].join('\n')); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text above to copy'; }
+      });
+      out.append(h, ul, p, b);
+      out.hidden = false;
+      out.focus();
+    });
+    form.addEventListener('input', () => { out.hidden = true; });
+    root.querySelector('[data-dc="example"]').addEventListener('click', () => {
+      Object.entries({ price: 500, fee: 10, transfer: 10, rate: 92.65, costs: 2000, tax: 0, hours: 20, floor: 900 }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-dc="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

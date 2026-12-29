@@ -9219,6 +9219,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'skills',
+    slug: 'non-tech-high-income-skills-with-proof-of-work',
+    title: "Non Tech High Income Skills With Proof of Work: What to Show",
+    description:
+      "Non tech high income skills with proof of work: five to compare, weak and strong proof for each, a one-page proof sheet and dated pay figures for India.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'rare-skill-combinations-that-pay-more-in-india',
+    title: "Rare Skill Combinations That Pay More in India",
+    description:
+      "Rare skill combinations that pay more in India: what studies measured, pairs worth testing and how to check that your mix is both rare and paid for.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'skills-that-pay-in-dollars-from-india',
+    title: "Skills That Pay in Dollars From India: How to Pick One",
+    description:
+      "Skills that pay in dollars from India: the online work to test, how to pick one, and a free check of what a $500 job leaves you per hour.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'skills',
     slug: 'skill-vs-degree-return-calculator',
     title: "Skill vs Degree Return Calculator: Which Pays Sooner?",
     description:
