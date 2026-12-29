@@ -1,0 +1,95 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+const stageNumbers = [1, 2, 3, 4];
+---
+<section id="milestones" class="fx-tool" aria-labelledby="milestones-title">
+  <h2 id="milestones-title">Payment milestone schedule builder</h2>
+  <p>Enter your price, your deposit and your stages. You get a schedule to copy and the most unpaid work you may carry at one time. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the template table on this page. Write each stage, what the client can check and the amount due.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Client or project name<input name="client" autocomplete="off" placeholder="Sunrise Coaching Centre" /></label>
+      <label>Total price (₹)<input name="total" type="number" min="1" inputmode="numeric" /></label>
+      <label>Deposit before work (%)<input name="dep" type="number" min="0" max="99" inputmode="numeric" /></label>
+      <label>Days the client has to check each stage<input name="review" type="number" min="0" inputmode="numeric" /></label>
+      <label>Days to pay after approval<input name="due" type="number" min="0" inputmode="numeric" /></label>
+      <label>Most unpaid work you could afford to lose (₹, optional)<input name="loss" type="number" min="0" inputmode="numeric" /></label>
+    </div>
+    {stageNumbers.map((n) => (
+      <fieldset>
+        <legend>{`Stage ${n}${n > 1 ? ' (leave empty if not needed)' : ''}`}</legend>
+        <div class="fx-grid">
+          <label>What the client can check<input name={`name${n}`} autocomplete="off" /></label>
+          <label>Payment for this stage (%)<input name={`pay${n}`} type="number" min="0" max="100" inputmode="numeric" /></label>
+          <label>Share of all work in this stage (%)<input name={`work${n}`} type="number" min="0" max="100" inputmode="numeric" /></label>
+        </div>
+      </fieldset>
+    ))}
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Build my schedule</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<style>
+  fieldset { border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 10px; margin: 0.9rem 0; padding: 0.6rem 0.8rem; min-width: 0; }
+  legend { padding: 0 0.3rem; font-weight: 700; }
+</style>
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  import { milestonePlan } from '../../scripts/milestoneScheduleMath.mjs';
+  setup('milestones', {
+    client: 'Sunrise Coaching Centre', total: '40000', dep: '30', review: '3', due: '5', loss: '10000',
+    name1: 'Plan and one sample reminder, approved', pay1: '20', work1: '30',
+    name2: 'Full setup, tested on 20 student records', pay2: '30', work2: '50',
+    name3: 'Handover note and one training call', pay3: '20', work3: '20',
+  }, (value) => {
+    const n = (k) => (value(k) === '' ? NaN : Number(value(k)));
+    const stages = [1, 2, 3, 4]
+      .filter((i) => value(`name${i}`) || value(`pay${i}`) || value(`work${i}`))
+      .map((i) => ({ name: value(`name${i}`).replace(/[.!?]+$/, ''), pay: n(`pay${i}`), work: n(`work${i}`) }));
+    const client = value('client');
+    const review = n('review'), due = n('due'), loss = n('loss');
+    if (!client) return 'Add the client or project name.';
+    if (!(review >= 1) || !(due >= 0)) return 'Give the client at least 1 day to check, and enter the days to pay (0 means on approval).';
+    const total = n('total'), dep = n('dep');
+    const plan = milestonePlan({ total, dep, stages });
+    if (plan.error) return plan.error;
+    const lines = plan.rows.map((r, i) => `Stage ${i + 1}: ${r.name}. ${rupees(r.amount)}, ${due > 0 ? `due within ${due} ${due === 1 ? 'day' : 'days'} of approval` : 'due on approval'}.`);
+    const text = [
+      `Payment schedule for ${client}`,
+      `Total price: ${rupees(total)}`,
+      plan.depAmount > 0 ? `Deposit: ${rupees(plan.depAmount)}, paid before work starts.` : 'Deposit: none.',
+      ...lines,
+      `You have ${review} ${review === 1 ? 'day' : 'days'} to approve each stage or list what does not match what we agreed.`,
+      'If I hear nothing, I will send a reminder and pause the work until you reply.',
+      'The next stage starts after the payment for the last one arrives.',
+      'If the work stops, you pay for the stages already finished. Extra work is priced and agreed first.',
+    ].join('\n');
+    const table = {
+      head: ['Stage', 'Amount', 'Unpaid work before it is paid'],
+      rows: [
+        ['Deposit, before work', rupees(plan.depAmount), rupees(0)],
+        ...plan.rows.map((r) => [r.name, rupees(r.amount), rupees(r.unpaid)]),
+      ],
+    };
+    const checks = [];
+    if (plan.depAmount === 0) checks.push('You have no deposit. With a new client, ask for part of the money first.');
+    if (plan.worst.amount > 0) checks.push(`Your largest risk is ${rupees(plan.worst.amount)} of unpaid work, in the stage "${plan.worst.stage}".`);
+    else checks.push('On these numbers your work never runs ahead of the money. Check that the client will find this fair.');
+    if (loss >= 0 && plan.worst.amount > loss) checks.push(`That is above the ${rupees(loss)} you can afford to lose. Raise an earlier payment or cut the big stage into two.`);
+    else if (loss >= 0) checks.push(`That stays within the ${rupees(loss)} you can afford to lose.`);
+    checks.push('Unpaid work is valued at your price. It counts only stages in order, each paid before the next starts.');
+    return [
+      { h: 'Your payment schedule' }, { copy: text, label: 'Copy schedule' },
+      { h: 'Where your money is at risk' }, { table }, { list: checks },
+    ];
+  });
+</script>

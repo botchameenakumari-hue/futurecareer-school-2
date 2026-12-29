@@ -9398,6 +9398,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-receive-international-payments-freelancer-india',
+    title: "How to Receive International Payments as a Freelancer in India",
+    description:
+      "How to receive international payments as a freelancer in India: pick a route, compare what reaches your bank, keep proof of each payment and avoid scams.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'discount-request-reply-generator',
+    title: "Discount Request Reply Generator: Trade, Do Not Just Cut",
+    description:
+      "Free discount request reply generator: see what a price cut costs you for each hour, then copy a polite reply that asks for something in return.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'payment-milestone-schedule-template',
+    title: "Payment Milestone Schedule Template With Free Builder",
+    description:
+      "Payment milestone schedule template for freelancers: split a fee into stages the client can check, see your unpaid risk and copy the finished schedule.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
