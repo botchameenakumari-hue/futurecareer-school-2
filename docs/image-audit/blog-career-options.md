@@ -14897,7 +14897,7 @@ The route has an article-specific illustrated hero and six new explanatory visua
 
 **Current article-specific visuals**
 
-- Hero photo: `mht-cet-pcb-career-options-hero.jpg` (1600×900). Social image: `mht-cet-pcb-career-options-social.jpg` (1200×630). Page source now points to both files and supplies descriptive alt, title, caption, and matching dimensions.
+- Hero photo: `mht-cet-pcb-career-options-hero.jpg` (1600×900). Social image: `mht-cet-pcb-career-options-social.jpg` (1200×630). Page source points to both files and supplies descriptive alt, title, caption, and matching dimensions. The JPGs were re-encoded and verified at 1600×900 and 1200×630.
 - Five body visuals: at-a-glance overview; complete seven-course comparison; MHT-CET vs NEET comparison; registration-to-seat process; and degree-to-work map.
 - Replaced the previous course comparison after its rendered preview clipped the lower rows and omitted biotechnology and food technology. The replacement desktop and mobile SVGs include all seven course families listed in the article.
 - Rendered previews were reviewed for both desktop/mobile variants of the new course comparison and degree-to-work map. Text fits, and all course rows are visible.
@@ -14906,7 +14906,7 @@ The route has an article-specific illustrated hero and six new explanatory visua
 **Still pending**
 
 1. Render the whole article at 390 px and 1280 px and inspect image placement and page layout.
-2. Confirm the final generated HTML contains the intended article figures and social metadata. No project build or verification command has been run.
+2. The full GitHub build rendered all 1,790 pages and its browser checks passed. The image audit found malformed PCM/MHT JPG outputs; those files are now re-encoded and verified. A final verification rerun remains pending.
 
 
 ### /blog/career-options/mortuary-science-careers-india/
@@ -14984,7 +14984,7 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 
 **Current images**
 
-- Hero: `pcm-career-options-hero.jpg` (1600×900), eager-loaded; social image: `pcm-career-options-social.jpg` (1200×630).
+- Hero: `pcm-career-options-hero.jpg` (1600×900, about 220 KB), eager-loaded; social image: `pcm-career-options-social.jpg` (1200×630). Both JPGs were re-encoded and decoded successfully.
 - Six body figures use responsive desktop/mobile SVG pairs: at-a-glance, path buckets, maths without coding, engineering fit check, government route map, and course doubt reset.
 - The route-specific figure links now resolve to the article assets. The category fallback and sitewide page-card cleanup remains tracked separately.
 
@@ -14996,15 +14996,14 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 
 **Still pending**
 
-- Render the full page at 390px and 1280px and inspect generated HTML/image loading.
-- Confirm rendered Open Graph and Twitter metadata resolve to the social JPG.
+- Inspect the full page at 390px and 1280px. The prior GitHub build rendered the route, but the final local image correction needs a fresh image audit.
+- Confirm the fresh verification run after the image correction.
 - Continue the sitewide per-category fallback and page-card cleanup.
 
 ### /blog/career-options/pcm-with-computer-science-career-options/
 
 **H1:** Career options in PCM with Computer Science: what the fourth subject actually unlocks  
 **Category:** career-options · **Words:** 6256 · **H2 sections:** 20 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
 
 **Status: AMBER — article-specific hero and six supporting visuals are on main; full-page verification remains**
 
@@ -15019,13 +15018,12 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 **Still pending**
 
 - Render the complete article at 390px and 1280px and inspect layout, image loading, and social metadata in generated HTML.
-- Run `pnpm verify`. The available local checkout folders have broken Git `HEAD` references, so this repository-wide command has not been run here.
+- Re-run `pnpm verify` after the PCM/MHT JPEG repair and PCMB page-reference fix. The prior run built all pages and passed browser checks but failed the image audit; the repaired files now decode and the latest workflow run will provide final confirmation.
 
 ### /blog/career-options/pcmb-career-options/
 
 **H1:** PCMB career options: what taking all four subjects after 12th actually buys you  
 **Category:** career-options · **Words:** 4834 · **H2 sections:** 18 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
 
 **Status: AMBER — article-specific hero and six responsive support visuals are on main; complete page verification remains**
 
