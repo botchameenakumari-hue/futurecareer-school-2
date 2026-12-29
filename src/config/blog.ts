@@ -9683,6 +9683,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 8,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'no-code-micro-product-ideas-for-professionals',
+    title: "No Code Micro Product Ideas for Professionals: Small Tools",
+    description:
+      "No code micro product ideas for professionals: small tools that do one job, such as a quote maker or renewal reminder. Pick your build with a free checker.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'licensing-and-royalty-income-basics-india',
+    title: "Licensing and Royalty Income Basics in India: Before You Sign",
+    description:
+      "Licensing and royalty income basics in India: let others use your work for a fee or a share, keep ownership and write the terms. Free offer checker.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'automate-client-work-with-ai-as-a-freelancer',
+    title: "Automate Client Work With AI as a Freelancer: What to Hand Over",
+    description:
+      "Automate client work with AI as a freelancer: start with repeat steps you can check, ask before using client data and keep the judgment. Free sorter.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 8,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

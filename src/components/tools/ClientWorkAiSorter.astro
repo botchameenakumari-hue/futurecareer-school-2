@@ -1,0 +1,177 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="sorter" class="fx-tool" aria-labelledby="cw-title">
+  <h2 id="cw-title">Sort your client tasks: automate, assist or keep?</h2>
+  <p>Add the steps you repeat in client work. Use rough hours and no client names. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> keep anything the client has not allowed, anything with passwords or payment details, and anything you cannot check. Automate fixed steps where a mistake is small. Use AI for drafts that you check.</p></noscript>
+  <form class="cw-form" novalidate hidden>
+    <div class="cw-rows"></div>
+    <div class="fx-actions">
+      <button type="button" data-cw="add">Add another task</button>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Sort my client work</button>
+      <button type="button" data-cw="example">Try a made-up example</button>
+      <button type="button" data-cw="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <template class="cw-template">
+    <fieldset class="fx-set cw-row">
+      <legend>Task</legend>
+      <label>What is the task?<input data-k="name" type="text" maxlength="60" autocomplete="off" /></label>
+      <div class="fx-grid">
+        <label>Hours it takes in a month<input data-k="hours" type="number" inputmode="decimal" min="0" step="0.5" /></label>
+        <label>What kind of step is it?
+          <select data-k="kind"><option value="draft">Making a first draft</option><option value="rule">Same fixed steps each time</option><option value="judge">Advice, taste or a final decision</option></select>
+        </label>
+        <label>Can you do it well by hand now?
+          <select data-k="hand"><option value="yes">Yes, and the steps are clear</option><option value="no">Not yet, or it changes each time</option></select>
+        </label>
+        <label>Can you check the result?
+          <select data-k="check"><option value="yes">Yes, against a source or a test</option><option value="no">No, I would have to trust it</option></select>
+        </label>
+        <label>If a mistake slips through
+          <select data-k="harm"><option value="small">Small and easy to undo</option><option value="big">Costs money, trust or safety</option></select>
+        </label>
+        <label>What goes into the tool?
+          <select data-k="data"><option value="open">Public or my own material</option><option value="client">Client files or customer details</option><option value="secret">Passwords, ID, payment or health details</option></select>
+        </label>
+        <label>What has the client said about AI?
+          <select data-k="ok"><option value="silent">Nothing yet</option><option value="yes">Allowed in writing, for this kind of data</option><option value="no">Not allowed</option></select>
+        </label>
+      </div>
+      <button type="button" data-cw="remove">Remove this task</button>
+    </fieldset>
+  </template>
+  <div class="fx-result cw-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#sorter');
+  const form = root?.querySelector('.cw-form');
+  if (form) {
+    form.hidden = false;
+    const rows = form.querySelector('.cw-rows');
+    const tpl = root.querySelector('.cw-template');
+    const out = root.querySelector('.cw-out');
+    const err = root.querySelector('.fx-error');
+    const addBtn = form.querySelector('[data-cw="add"]');
+    const MAX = 10;
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const hrs = (v) => { const n = Math.round(v * 10) / 10; return `${n} hour${n === 1 ? '' : 's'}`; };
+
+    const renumber = () => {
+      rows.querySelectorAll('legend').forEach((l, i) => { l.textContent = `Task ${i + 1}`; });
+      addBtn.disabled = rows.children.length >= MAX;
+    };
+    const addRow = (values = {}) => {
+      if (rows.children.length >= MAX) return;
+      const node = tpl.content.firstElementChild.cloneNode(true);
+      Object.entries(values).forEach(([k, v]) => { node.querySelector(`[data-k="${k}"]`).value = v; });
+      rows.append(node);
+      renumber();
+    };
+    const reset = (n) => { rows.replaceChildren(); for (let i = 0; i < n; i += 1) addRow(); out.hidden = true; err.hidden = true; };
+
+    const GROUPS = [
+      ['auto', 'Automate, then spot-check', 'Let a fixed rule or tool run it. Keep a log and look at samples.'],
+      ['assist', 'Let AI assist, and check before it goes out', 'AI makes the draft. You check it against the source and put your name to it.'],
+      ['ask', 'Ask the client first', 'Do not paste their material until they say yes in writing.'],
+      ['hand', 'Get it right by hand first', 'Write the steps and checks, then try a tool on one step.'],
+      ['keep', 'Keep it yourself', 'Judgment, secrets, things you cannot check and work the client has ruled out.'],
+    ];
+    const sortTask = (t) => {
+      if (t.ok === 'no') return ['keep', 'client does not allow AI'];
+      if (t.data === 'secret') return ['keep', 'secrets stay out of AI tools'];
+      if (t.kind === 'judge') return ['keep', 'this is what the client pays you to decide'];
+      if (t.check === 'no') return ['keep', 'you cannot check the result'];
+      if (t.data === 'client' && t.ok !== 'yes') return ['ask', 'client material, no written yes'];
+      if (t.hand === 'no') return ['hand', 'steps not stable yet'];
+      if (t.kind === 'rule' && t.harm === 'small') return ['auto', 'fixed steps, small risk'];
+      return ['assist', t.harm === 'big' ? 'a mistake is costly' : 'draft that needs your eye'];
+    };
+
+    const copyButton = (label, text) => {
+      const b = el('button', label);
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      return b;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const tasks = [...rows.children].map((row) => {
+        const t = {};
+        row.querySelectorAll('[data-k]').forEach((i) => { t[i.dataset.k] = i.value.trim(); });
+        t.hours = Math.max(0, Number(t.hours) || 0);
+        return t;
+      }).filter((t) => t.name || t.hours);
+      if (!tasks.length || tasks.some((t) => !t.name || !t.hours)) {
+        err.textContent = 'Give each task you use a name and its hours in a month.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      tasks.forEach((t) => { [t.group, t.why] = sortTask(t); });
+      tasks.sort((a, b) => b.hours - a.hours);
+      const first = tasks.find((t) => t.group === 'auto') || tasks.find((t) => t.group === 'assist' && t.harm === 'small') || tasks.find((t) => t.group === 'assist');
+      const asks = tasks.filter((t) => t.group === 'ask');
+      let head, note;
+      if (first) { head = `Test first: ${first.name}`; note = `It takes about ${hrs(first.hours)} a month. Time one full round, with checking, before you count any saving.`; }
+      else if (asks.length) { head = 'Start with a question to your client'; note = 'You need a written yes before a tool touches their material.'; }
+      else { head = 'Nothing to automate yet'; note = 'Look at the groups below. Steady steps and a clear check come before any tool.'; }
+      out.replaceChildren();
+      out.append(el('h3', head), el('p', note));
+      const lines = [head, note];
+      GROUPS.forEach(([key, title, why]) => {
+        const list = tasks.filter((t) => t.group === key);
+        if (!list.length) return;
+        const sum = list.reduce((s, t) => s + t.hours, 0);
+        const h = `${title} (${hrs(sum)} a month)`;
+        const ul = el('ul');
+        list.forEach((t) => ul.append(el('li', `${t.name}: ${t.why}`)));
+        out.append(el('h4', h), el('p', why), ul);
+        lines.push('', h, ...list.map((t) => `- ${t.name}: ${t.why}`));
+      });
+      out.append(copyButton('Copy my list', lines.join('\n')));
+      if (asks.length) {
+        const msg = `I would like to use an AI tool to help with: ${asks.map((t) => t.name).join('; ')}. This would mean putting [which files or details] into [tool name]. I will check the output myself before you get it. Are you happy with this? If not, I will do it by hand.`;
+        out.append(el('h4', 'A message you can send'), el('p', msg), copyButton('Copy message', msg));
+      }
+      out.hidden = false;
+      out.focus();
+    });
+
+    form.addEventListener('input', () => { out.hidden = true; });
+    form.addEventListener('click', (e) => {
+      const action = e.target.closest('[data-cw]')?.dataset.cw;
+      if (action === 'add') addRow();
+      if (action === 'remove') {
+        e.target.closest('.cw-row').remove();
+        if (!rows.children.length) addRow();
+        renumber();
+        out.hidden = true;
+      }
+      if (action === 'clear') reset(3);
+      if (action === 'example') {
+        rows.replaceChildren();
+        [
+          { name: 'Sending meeting reminders', hours: '2', kind: 'rule', hand: 'yes', check: 'yes', harm: 'small', data: 'open', ok: 'silent' },
+          { name: 'First drafts of social captions', hours: '10', kind: 'draft', hand: 'yes', check: 'yes', harm: 'small', data: 'open', ok: 'silent' },
+          { name: 'Monthly report from client sales files', hours: '8', kind: 'draft', hand: 'yes', check: 'yes', harm: 'big', data: 'client', ok: 'silent' },
+          { name: 'Advising what to do next month', hours: '3', kind: 'judge', hand: 'yes', check: 'yes', harm: 'big', data: 'client', ok: 'silent' },
+          { name: 'Logging in to post for the client', hours: '2', kind: 'rule', hand: 'yes', check: 'yes', harm: 'big', data: 'secret', ok: 'silent' },
+        ].forEach(addRow);
+        form.requestSubmit();
+      }
+    });
+    reset(3);
+  }
+</script>

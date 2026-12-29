@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^no-code-micro-product-ideas-for-professionals$/, "A tool nobody asked for, or one that needs your help on every use, can cost more time than it earns.", "Start with one repeated task you know well and get one person to pay for a plain version.", ["Watch someone do the task.","Make a sheet or form for one case.","Offer it at a real price."]),
+  R(/^licensing-and-royalty-income-basics-india$/, "Signing away all rights for a small fee, or licensing work you do not own, is hard to undo.", "Keep ownership, license one clear use first and write the time, area and payment.", ["Check who owns the work.","Offer one short non-exclusive licence.","Check the first report and payment."]),
+  R(/^automate-client-work-with-ai-as-a-freelancer$/, "Do not paste client material into an AI tool before you know you are allowed to.", "Automate one written, checkable step and keep the judgment yourself.", ["Ask what the client allows.","Redo one old job and time it with checking.","Keep the step only if it is as good and faster."]),
   R(/^sop-template-for-solo-business$/, "Work that lives only in your head stops when you stop, and nobody can take it over.", "Write one repeat task as you really do it, test it on a real job, then automate or hand it over.", ["Pick a task that repeats.","Follow your page once and fill the gaps.","Log each mistake and fix the page."]),
   R(/^what-to-delegate-first-in-a-small-business$/, "Handing over an unclear or costly task can bring it back to you with a new problem.", "Stop what is not needed, then hand over one written, repeating task and check it.", ["List a month of tasks with hours.","Write the steps for one.","Test one batch and check it."]),
   R(/^freelancer-to-agency-transition-india$/, "A team with fixed salaries and thin profit is only a bigger job, and one lost client can put it into loss.", "Grow with project helpers first and add a fixed cost only when repeat income already covers it.", ["Check profit without your largest client.","Let someone else deliver once.","Add one fixed cost with a review date."]),
@@ -199,6 +202,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "no-code-micro-product-ideas-for-professionals": "Small tools without code",
+  "licensing-and-royalty-income-basics-india": "Licensing your work",
+  "automate-client-work-with-ai-as-a-freelancer": "Automating client work",
   "sop-template-for-solo-business": "Writing down your work",
   "what-to-delegate-first-in-a-small-business": "Delegating your first task",
   "freelancer-to-agency-transition-india": "Freelancer to agency",
