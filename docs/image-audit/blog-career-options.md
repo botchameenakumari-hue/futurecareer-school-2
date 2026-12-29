@@ -248,81 +248,27 @@ I inspected the cover and social crop, all six desktop support visuals, and thei
 ### /blog/career-options/biotechnology-careers-salary/
 
 **H1:** Biotechnology careers salary: the full list and what each one pays  
-**Category:** career-options · **Words:** 5935 · **H2 sections:** 19 · **Search priority:** P1 (0 clicks, 445 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific 1200×630 social JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Biotechnology careers salary: the full list and what each…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/biotechnology-careers-salary*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why the range is so wide”, “Full salary list”, “City-wise biotechnology…”, “Research associate and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The old generic-fallback findings were stale. The live route uses its own editorial portrait cover and social crop, plus six supporting visuals placed in the article. Each support has a mobile-specific version, and the source supplies descriptive alt text and contextual captions.
 
-**Current images**
+- **Cover and social crop:** an open field guide branches into biotechnology research, regulation, and medicine production. The composition is specific to the India career-and-pay topic and remains legible in the portrait crop.
+- **Pay context:** shows how function, employer, and qualification affect which offers can fairly be compared.
+- **Pay systems by role:** distinguishes employer-set salaries, clinical-trial sponsors/CROs, research fellowships, public pay matrices, college scales, and variable sales pay. It closes with a like-for-like comparison rule.
+- **Research associate and JRF/SRF:** separates employee salary from fellowship stipend, including the two-year JRF then SRF progression. The stipend amounts were checked against the [UGC fellowship terms](https://www.ugc.gov.in/Fellowship/stu_Fellowship1) and [CSIR research schemes](https://www.csirhrdg.res.in/Home/Index/1/Default/3283/63).
+- **Regulatory affairs pay:** presents four source snapshots with role, pay measure, sample size, and date. It explicitly says the estimates are not a promotion ladder. I refreshed the Glassdoor executive sample from 28 to 29 reports and updated its date to 2 Nov 2024, matching the current [Glassdoor India salary page](https://www.glassdoor.co.in/Salaries/india-regulatory-affairs-executive-salary-SRCH_IL.0%2C5_KO6%2C34.htm).
+- **Clinical research pay:** separates CRA base pay, senior CRA total pay, and a single older Lead CRA report. I corrected the CRA base range from ₹3–5 LPA to ₹3–6 LPA in the article and both responsive SVGs to match the current [Glassdoor India salary page](https://www.glassdoor.co.in/Salaries/india-clinical-research-associate-salary-SRCH_IL.0%2C5_KO6%2C33.htm).
+- **Government and private pay:** compares pay basis and progression rules without claiming one route always pays more.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 92%, 93%… of the page, i.e. after the article).
+I inspected the cover, social crop, all six desktop support visuals, and all six mobile variants. The mobile layouts keep their labels and explanations visible. The 15 current image files are below 250 KB; the largest inspected asset is the mobile pay-systems visual at 172,582 bytes. The current source does not reference the old generated-r11 pack.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `biotechnology-careers-salary.webp`, `biotechnology-careers-salary-detail.webp`, `biotechnology-careers-salary-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `biotechnology-careers-salary-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `biotechnology-careers-salary-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Biotechnology careers salary: the full list and what each one pays”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Biotechnology careers salary: the full list and what each one pays
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `biotechnology-careers-salary-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Biotechnology careers salary in India: research, QC/QA, regulatory, bioinformatics, sales, academia…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why biotechnology careers salary figures online feel so confusing / The full biotechnology careers list and salaries table / City-wise biotechnology pay: Bengaluru, Hyderabad, Pune, and Delhi-NCR / Research associate and JRF pay: the research runway / QC / QA-QC analyst pay: the most common first industry job
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Biotechnology careers salary: the full list and what each one pays”
-- Title attribute: At a glance: Biotechnology careers salary: the full list and what…
-- Caption (also keep the key point in the HTML text): Biotechnology careers salary in India: research, QC/QA, regulatory, bioinformatics, sales, academia, ICAR/CSIR/DBT scientist pay - entry level to…
-**V2 — Comparison table** (place after the H2 “The full biotechnology careers list and salaries table” #table)
-- File: `biotechnology-careers-salary-comparison-full-biotechnology-careers-list.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is every major biotech-adjacent role side by side - entry pay in private/industry and government…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | Entry … | Entry … | Experienced / senior / Row: Regulatory affairs… | Rs 2.6-4.4 LPA | Not a common distinct… | Rs 8-12 LPA senior RA… / Row: Clinical research… | Rs 1.8-4.5 LPA… | Uncommon as a pure… | Rs 16-22 LPA Lead CRA; Rs… / Row: Bioinformatics analyst | Rs 3.4-6.3 LPA (higher in… | Research-institute… | Rs 10-16+ LPA with strong… / Row: Production / process… | Rs 3.5-6.5 LPA | Comparable PSU/CPSE… | Rs 12-18+ LPA at… / Row: Research associate… | Rs 2.5-6.2 LPA | CSIR/UGC-JRF ~Rs… | Rs 6-10 LPA with 5+…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The list leads with regulatory affairs, clinical research, and bioinformatics on purpose: these three carry the widest real ceiling and the clearest skill-driven route to a senior, higher-paying seat of any function here (commonly Rs 16-50+ LPA), well ahead of | Role Entry - private/industry Entry - government/institute Experienced / senior Biggest ceiling lever Regulatory affairs executive Rs 2.6-4.4 LPA Not a common distinct government track Rs 8-12 LPA senior RA; Head of Regulatory Affairs Rs 30-50 LPA Internationa
-- Alt: Comparison table for “The full biotechnology careers list and salaries table”: Role | Entry … | Entry … |…; Regulatory affairs… | Rs 2.6-4.4 LPA…; Clinical…
-- Title attribute: The full biotechnology careers list and salaries table
-- Caption (also keep the key point in the HTML text): Here is every major biotech-adjacent role side by side - entry pay in private/industry and government settings, a realistic experienced-level range…
-**V3 — Comparison table** (place after the H2 “Research associate and JRF pay: the research runway” #research-associate)
-- File: `biotechnology-careers-salary-comparison-research-associate-jrf-pay.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Research associate" and "JRF" get used almost interchangeably by students, but they are financially very…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | What it typically pays / Row: Industry research… | Roughly Rs 2.5-5.5 LPA… / Row: CSIR/UGC Junior Research… | A fixed government… / Row: Senior Research… | Upgrades to roughly Rs… / Row: DBT-Research… | A separate, senior…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage What it typically pays Industry research associate, BSc entry Roughly Rs 2.5-5.5 LPA (about Rs 21,000-41,000/month), the most common first job after a biotech or life-science BSc. | Industry research associate, MSc entry Roughly Rs 3-6.2 LPA. | CSIR/UGC Junior Research Fellowship (JRF) A fixed government stipend, currently around Rs 37,000/month (roughly Rs 4.4 LPA equivalent) for the first two years of a funded PhD, plus HRA and institutional benefits.
-- Alt: Comparison table for “Research associate and JRF pay: the research runway”: Stage | What it typically pays; Industry research… | Roughly Rs…; CSIR/UGC Junior…
-- Title attribute: Research associate and JRF pay: the research runway
-- Caption (also keep the key point in the HTML text): "Research associate" and "JRF" get used almost interchangeably by students, but they are financially very different things.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Regulatory affairs pay: the quiet high-ceiling track” #regulatory)
-- File: `biotechnology-careers-salary-stat-regulatory-affairs-pay-quiet.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Regulatory affairs rarely gets the glamour of "scientist" titles, but it is one of the strongest pay ladders…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Roughly Rs 2.6-4.4 LPA at the 25th-75th percentile (Glassdoor India), for dossier… / The broader "regulatory affairs" title (mixing junior and senior roles) averages closer… / Senior Regulatory Affairs roles commonly run Rs 8-12 LPA once you can own a full… / Regulatory Affairs Manager averages around Rs 13.8 LPA (Payscale India), and Head of… / International filing experience - US FDA, EU, or WHO-GMP dossiers - is the single fastest…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry: Regulatory Affairs Executive Roughly Rs 2.6-4.4 LPA at the 25th-75th percentile (Glassdoor India), for dossier compilation, labelling checks, and submission support under supervision. | The broader "regulatory affairs" title (mixing junior and senior roles) averages closer to Rs 5.5 LPA, with a wide Rs 3.2-9 LPA spread. | Experienced and senior Senior Regulatory Affairs roles commonly run Rs 8-12 LPA once you can own a full submission independently.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Regulatory affairs pay: the quiet high-ceiling track”: Roughly Rs 2.6-4.4 LPA at the…; The broader…
-- Title attribute: Regulatory affairs pay: the quiet high-ceiling track
-- Caption (also keep the key point in the HTML text): Regulatory affairs rarely gets the glamour of "scientist" titles, but it is one of the strongest pay ladders open to a biotech or pharma graduate…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Clinical research associate (CRA) pay: the clearest ladder on this list” #cra)
-- File: `biotechnology-careers-salary-stat-clinical-research-associate-cra.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Clinical research pays one of the most predictable, named-step ladders of any biotech-adjacent function.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Entry-adjacent clinical operations role. Roughly Rs 1.8-4.5 LPA - the common first… / CRA I / Junior CRA. Roughly Rs 3.5-6.5 LPA once you carry the actual Clinical Research… / CRA II / Senior CRA (3-6 years). Roughly Rs 8-14 LPA, where independent site-management… / Lead CRA / Clinical Trial Manager. Roughly Rs 16-22 LPA, running multiple sites or a full… / Director-level, global CRO. Roughly Rs 30-50 LPA and above - a realistic outcome only…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Roughly Rs 1.8-4.5 LPA - the common first foothold, often not yet titled "CRA." CRA I / Junior CRA. | Roughly Rs 3.5-6.5 LPA once you carry the actual Clinical Research Associate title. | CRA II / Senior CRA (3-6 years).
-- Alt: Stat panel or bar chart (only the numbers listed) for “Clinical research associate (CRA) pay: the clearest…”: Entry-adjacent clinical operations…; CRA I / Junior…
-- Title attribute: Clinical research associate (CRA) pay: the clearest ladder on this…
-- Caption (also keep the key point in the HTML text): Clinical research pays one of the most predictable, named-step ladders of any biotech-adjacent function.
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “Government versus private biotechnology pay: the trade-off behind the number” #govt-vs-private)
-- File: `biotechnology-careers-salary-asymmetrical-government-versus-private-biotechnology.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Government science jobs pay badly" is not really true once you read the full package, and "private always…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A published, verifiable pay matrix (7th CPC levels) instead of a verbal offer you have to… / Dearness Allowance, House Rent Allowance, and pension-linked benefits most private… / A slower but predictable climb through Career Advancement Scheme grades, rather than… / Faster access to higher pay through specialisation, company hopping, or a move into… / No pension-linked security by default, and pay structure varies sharply by company…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Government versus private biotechnology pay: the…”: A published, verifiable pay matrix…; Dearness Allowance, House Rent……
-- Title attribute: Government versus private biotechnology pay: the trade-off behind the…
-- Caption (also keep the key point in the HTML text): "Government science jobs pay badly" is not really true once you read the full package, and "private always pays more" is not true either.
+**Still open**
+1. Check the fully rendered route at 360, 390, 768, and 1366 px for placement, scaling, overflow, and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Recheck the article’s remaining role, city, and company salary estimates against their linked platform pages. The source calls those directional estimates and asks readers to confirm current listings; the two illustrated salary snapshots and fellowship amounts noted above were checked.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current cover and supporting set. Each support explains a distinct salary comparison, and the source-backed figure corrections make the two salary charts more accurate. No new artwork is needed from this review.
 
 ---
 
