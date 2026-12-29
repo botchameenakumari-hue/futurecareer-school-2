@@ -9629,6 +9629,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 10,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'youtube-for-client-acquisition-professionals',
+    title: "YouTube for Client Acquisition: A Professional's Video Plan",
+    description:
+      "YouTube for client acquisition works when each video answers a client's question and gives one next step. Free planner: video titles and client maths.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 9,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'how-to-hire-your-first-freelancer-as-a-solo-business',
+    title: "How to Hire Your First Freelancer as a Solo Business: Test First",
+    description:
+      "How to hire your first freelancer as a solo business: hand over one repeat task, pay for a small test and agree it in writing. Free cost and time check.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'subcontracting-margin-calculator-freelance',
+    title: "Subcontracting Margin Calculator for Freelancers: Real Profit",
+    description:
+      "Subcontracting margin calculator for freelance work: count their fee, your checking hours, rework and late client payment to see what you really keep.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

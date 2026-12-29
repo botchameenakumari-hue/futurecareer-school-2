@@ -1,0 +1,124 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="checker" class="fx-tool" aria-labelledby="fh-title">
+  <h2 id="fh-title">Can your first freelancer pay for themselves?</h2>
+  <p>Take one repeat task. Enter what it brings in, what a freelancer would charge and the time you would still spend. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> subtract your checking hours from the hours you spend on the task now. Divide the freelancer's fee by that number to see what each freed hour costs you.</p></noscript>
+  <form class="fh-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>What the client pays you for one job (₹)<input name="price" type="number" inputmode="numeric" min="0" /></label>
+      <label>Your other costs for one job (₹)<input name="costs" type="number" inputmode="numeric" min="0" /></label>
+      <label>Freelancer's fee for the part you hand over (₹)<input name="fee" type="number" inputmode="numeric" min="0" /></label>
+      <label>Hours you spend on that part now, per job<input name="now" type="number" inputmode="decimal" min="0" step="0.1" /></label>
+      <label>Hours you will spend briefing, checking and fixing<input name="check" type="number" inputmode="decimal" min="0" step="0.1" /></label>
+      <label>What one of your hours is worth (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+      <label>Jobs like this in a month<input name="jobs" type="number" inputmode="numeric" min="1" step="1" /></label>
+      <label>Jobs you may pay for before the client pays you<input name="ahead" type="number" inputmode="numeric" min="0" step="1" /></label>
+      <label>Cash you can spare for this (₹)<input name="cash" type="number" inputmode="numeric" min="0" /></label>
+    </div>
+    <fieldset class="fh-gates">
+      <legend>Tick only what is true today</legend>
+      <label><input type="checkbox" name="g1" /> This task repeats and I have written its steps</label>
+      <label><input type="checkbox" name="g2" /> My client agreement allows outside help, or the client has said yes</label>
+      <label><input type="checkbox" name="g3" /> I could pay this fee even in a slow month</label>
+      <label><input type="checkbox" name="g4" /> I know what I will do with the freed time</label>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check this hire</button>
+      <button type="button" data-fh="example">Try a made-up example</button>
+      <button type="button" data-fh="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result fh-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<style>
+  .fh-gates { border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; margin: 1rem 0; padding: 0.8rem 1rem; min-width: 0; }
+  .fh-gates label { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.35rem 0; }
+  .fh-gates input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; margin-top: 0.2rem; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#checker');
+  const form = root?.querySelector('.fh-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.fh-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const names = ['price', 'costs', 'fee', 'now', 'check', 'rate', 'jobs', 'ahead', 'cash'];
+    const gates = [
+      ['g1', 'Write the steps for this task.'],
+      ['g2', 'Check your client agreement and get a yes for outside help.'],
+      ['g3', 'Wait until your work could pay the fee in a slow month.'],
+      ['g4', 'Decide what the freed time is for.'],
+    ];
+    form.addEventListener('input', () => { out.hidden = true; });
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const rs = (v) => `${v < 0 ? '-' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+    const hrs = (v) => `${Math.round(v * 10) / 10} hour${Math.round(v * 10) / 10 === 1 ? '' : 's'}`;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (n) => Math.max(0, Number(f(n).value) || 0);
+      const price = num('price'), costs = num('costs'), fee = num('fee'), now = num('now'), check = num('check');
+      const rate = num('rate'), jobs = Math.floor(num('jobs')), ahead = Math.floor(num('ahead')), cash = num('cash');
+      if (!price || !fee || !now || !rate || jobs < 1) {
+        err.textContent = 'Add the client price, the fee, your hours now, your hourly worth and at least one job a month.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const left = price - costs - fee;
+      const freed = now - check;
+      const front = fee * ahead;
+      const todo = gates.filter(([n]) => !f(n).checked).map(([, t]) => t);
+      const lines = [
+        `Left from each job after the freelancer and your costs: ${rs(left)}.`,
+        `Monthly: ${rs(left * jobs)} left before tax, after paying ${rs(fee * jobs)} in fees.`,
+        freed > 0 ? `Time freed: ${hrs(freed)} a job, ${hrs(freed * jobs)} a month.` : 'Time freed: none. Checking takes as long as doing it.',
+      ];
+      if (freed > 0) lines.push(`Each freed hour costs you ${rs(fee / freed)}. You value your hour at ${rs(rate)}.`);
+      if (ahead) lines.push(`Money you may pay before the client pays: ${rs(front)}.`);
+      let head, note;
+      if (left <= 0) { head = 'Do not hire at these numbers'; note = 'The job does not cover the fee and your costs. Raise your price, cut the handed-over part or keep doing it yourself.'; }
+      else if (freed <= 0) { head = 'This hire does not free your time'; note = 'Write clearer steps or choose an easier task, then count again.'; }
+      else if (front > cash) { head = 'Fix the cash gap first'; note = 'Ask the client for an advance, agree stage payments or start with fewer jobs.'; }
+      else if (todo.length) { head = 'The sums work, but you are not ready yet'; note = 'Clear the points below, then pay for one small test job.'; }
+      else if (fee / freed > rate) { head = 'Test only if the freed time earns more'; note = 'You pay more per hour than you value your own. Test one job and name the better work the time will go to.'; }
+      else { head = 'Worth one paid test job'; note = 'Hand over one job first. Time your checking and count again before you promise regular work.'; }
+      out.replaceChildren();
+      out.append(el('h3', head));
+      const ul = el('ul');
+      lines.forEach((l) => ul.append(el('li', l)));
+      out.append(ul, el('p', note));
+      if (todo.length) {
+        out.append(el('p', 'Still to clear:'));
+        const t = el('ul');
+        todo.forEach((l) => t.append(el('li', l)));
+        out.append(t);
+      }
+      const b = el('button', 'Copy result');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        const card = ['My first hire check', head, ...lines, note, ...todo].join('\n');
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(b);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-fh="example"]').addEventListener('click', () => {
+      Object.entries({ price: '6000', costs: '200', fee: '1500', now: '5', check: '1.5', rate: '700', jobs: '8', ahead: '4', cash: '10000' }).forEach(([k, v]) => (f(k).value = v));
+      gates.forEach(([n]) => (f(n).checked = true));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-fh="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

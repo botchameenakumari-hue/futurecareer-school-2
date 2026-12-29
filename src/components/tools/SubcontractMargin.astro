@@ -1,0 +1,120 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="calculator" class="fx-tool" aria-labelledby="sc-title">
+  <h2 id="sc-title">Subcontracting margin calculator</h2>
+  <p>Enter one job. Leave GST out of the prices, and use your own guess for rework and waiting. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> start with the client price. Take away the subcontractor fee, other costs, the value of your hours, the likely cost of rework and the cost of waiting for payment. Divide what is left by the client price.</p></noscript>
+  <form class="sc-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Price the client pays you (₹)<input name="price" type="number" inputmode="numeric" min="0" /></label>
+      <label>Fee you pay the subcontractor (₹)<input name="sub" type="number" inputmode="numeric" min="0" /></label>
+      <label>Other costs: tools, fees, travel (₹)<input name="other" type="number" inputmode="numeric" min="0" /></label>
+      <label>What one of your hours is worth (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+      <label>Your hours: briefing and client talk<input name="brief" type="number" inputmode="decimal" min="0" /></label>
+      <label>Your hours: checking and correcting<input name="review" type="number" inputmode="decimal" min="0" /></label>
+      <label>Chance of a rework round you must cover (%)<input name="chance" type="number" inputmode="numeric" min="0" max="100" /></label>
+      <label>Your extra hours if that happens<input name="fix" type="number" inputmode="decimal" min="0" /></label>
+      <label>Extra you would pay someone to fix it (₹)<input name="extra" type="number" inputmode="numeric" min="0" /></label>
+      <label>Days between paying them and being paid<input name="days" type="number" inputmode="numeric" min="0" /></label>
+      <label>Cost of money tied up (% a year)<input name="money" type="number" inputmode="decimal" min="0" max="60" value="12" /></label>
+      <label>Margin you want to keep (%, optional)<input name="target" type="number" inputmode="numeric" min="0" max="90" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Work out my margin</button>
+      <button type="button" data-sc="example">Try a made-up example</button>
+      <button type="button" data-sc="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result sc-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#calculator');
+  const form = root?.querySelector('.sc-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.sc-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const names = ['price', 'sub', 'other', 'rate', 'brief', 'review', 'chance', 'fix', 'extra', 'days', 'money', 'target'];
+    const KEY = 'fcs-subcontract-margin';
+    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); names.forEach((n) => { if (typeof s[n] === 'string') f(n).value = s[n]; }); } catch {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, f(n).value])))); } catch {} };
+    form.addEventListener('input', () => { out.hidden = true; save(); });
+
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const rs = (v) => `${Math.round(v) < 0 ? '-' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+    const pc = (v) => `${Math.round(v * 100)}%`;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (n) => Math.max(0, Number(f(n).value) || 0);
+      const price = num('price');
+      const sub = num('sub');
+      const chance = num('chance');
+      const target = num('target') / 100;
+      if (!price || !sub || !num('rate') || chance > 100 || target > 0.9) {
+        err.textContent = 'Add the client price, the subcontractor fee and what your hour is worth. Keep the chance at 100 or less and the wanted margin at 90 or less.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const other = num('other');
+      const rate = num('rate');
+      const own = num('brief') + num('review');
+      const fix = num('fix');
+      const extra = num('extra');
+      const days = num('days');
+      const money = num('money') / 100;
+      const p = chance / 100;
+      const waitFor = (d) => sub * money * d / 365;
+      const wait = waitFor(days);
+      const hours = own + p * fix;
+      const cash = price - sub - other - p * extra - wait;
+      const left = cash - hours * rate;
+      const margin = left / price;
+      const bad = price - sub - other - extra - (own + fix) * rate - waitFor(days + 30);
+      const lines = [
+        `First guess (price minus their fee): ${rs(price - sub)}, or ${pc((price - sub) / price)}.`,
+        `Cash left after costs, likely rework and waiting: ${rs(cash)}.`,
+        `Margin left after paying yourself for your hours: ${rs(left)}, or ${pc(margin)}.`,
+      ];
+      if (hours) lines.push(`Cash left for each hour you spend: ${rs(cash / hours)}.`);
+      lines.push(`Bad case (rework happens and payment comes 30 days later): ${rs(bad)}.`);
+      lines.push(`If the client never pays, you lose ${rs(sub + other)} in cash, plus your time.`);
+      if (target) {
+        const need = (sub + other + p * extra + wait + hours * rate) / (1 - target);
+        lines.push(`Price needed to keep a ${pc(target)} margin: ${rs(Math.ceil(need / 100 - 1e-9) * 100)}.`);
+      }
+      let head = 'This job pays for your time and leaves a margin';
+      let note = 'Check the bad case before you agree. Could you pay the subcontractor from your own savings if the client is late?';
+      if (left < 0) { head = 'This job does not pay for your own hours'; note = 'Raise the price, cut your checking time with a clearer brief, or turn the job down.'; }
+      else if (bad < 0) { head = 'One bad round would turn this into a loss'; note = 'Raise the price, take an advance or agree who pays for rework before you start.'; }
+      else if (target && margin < target) { head = 'Below the margin you want'; note = 'Ask for a higher price or a smaller scope before you hand the work on.'; }
+      const card = ['My subcontracting margin', ...lines, note].join('\n');
+      out.replaceChildren();
+      const ul = el('ul');
+      lines.forEach((l) => ul.append(el('li', l)));
+      const b = el('button', 'Copy result');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(el('h3', head), ul, el('p', note), b);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-sc="example"]').addEventListener('click', () => {
+      Object.entries({ price: '60000', sub: '36000', other: '2000', rate: '900', brief: '4', review: '6', chance: '30', fix: '6', extra: '3000', days: '30', money: '12', target: '25' }).forEach(([k, v]) => (f(k).value = v));
+      save();
+      form.requestSubmit();
+    });
+    root.querySelector('[data-sc="clear"]').addEventListener('click', () => { form.reset(); try { localStorage.removeItem(KEY); } catch {} out.hidden = true; err.hidden = true; });
+  }
+</script>
