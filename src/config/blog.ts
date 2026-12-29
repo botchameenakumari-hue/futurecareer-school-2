@@ -9452,6 +9452,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-fire-a-bad-client-politely-message',
+    title: "How to Fire a Bad Client Politely (Message and Builder)",
+    description:
+      "How to fire a bad client politely: a short message that ends the work, what to settle before you send it and a free builder that fits your case.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'red-flag-client-checklist',
+    title: "Red Flag Client Checklist: Spot Risk Before You Say Yes",
+    description:
+      "Red flag client checklist: mark what you saw, get a stop, ask or go result for that buyer, and copy a message to send before you say yes.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 5,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'monthly-client-report-template',
+    title: "Monthly Client Report Template (Free One-Page Builder)",
+    description:
+      "Monthly client report template for freelancers: work done, one result number, problems and next month on one page. Free builder and filled sample.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
