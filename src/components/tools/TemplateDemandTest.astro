@@ -1,0 +1,144 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="demand-test" class="fx-tool" aria-labelledby="td-title">
+  <h2 id="td-title">Template demand test: read your own result</h2>
+  <p>Offer one template at one price, then enter what happened. You get what a sale leaves you in rupees and what your numbers can tell you so far. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> take the price, subtract the platform and payment fees, and divide your cash and working time by what is left. Judge demand only after at least 30 suitable people have seen the price and could pay.</p></noscript>
+  <form class="td-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Where the sale happens<select name="route">
+        <option value="gumroad">Gumroad, your own link</option>
+        <option value="discover">Gumroad, found through Discover</option>
+        <option value="etsy">Etsy (buyers outside India)</option>
+        <option value="link">Indian payment link (buyers in India)</option>
+      </select></label>
+      <label><span data-td="price-label">Price of one template (US dollars)</span><input name="price" type="number" inputmode="decimal" min="0" step="any" /></label>
+      <label data-td="fx-row">Rupees you expect for one dollar<input name="fx" type="number" inputmode="decimal" min="0" step="any" value="95" /></label>
+      <label>Suitable people who saw the price and could pay<input name="asked" type="number" inputmode="numeric" min="0" /></label>
+      <label>How many of them paid (not friends or family)<input name="paid" type="number" inputmode="numeric" min="0" /></label>
+      <label>Cash spent so far (₹)<input name="cash" type="number" inputmode="numeric" min="0" /></label>
+      <label>Hours spent making and selling it<input name="hours" type="number" inputmode="decimal" min="0" /></label>
+      <label>What one of your hours is worth (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Read my test</button>
+      <button type="button" data-td="example">Try a made-up example</button>
+      <button type="button" data-td="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result td-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#demand-test');
+  const form = root?.querySelector('.td-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.td-result');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const names = ['route', 'price', 'fx', 'asked', 'paid', 'cash', 'hours', 'rate'];
+    const KEY = 'fcs-template-demand-test';
+    const routeSetup = () => {
+      const local = f('route').value === 'link';
+      root.querySelector('[data-td="price-label"]').textContent = local ? 'Price of one template (₹)' : 'Price of one template (US dollars)';
+      root.querySelector('[data-td="fx-row"]').hidden = local;
+    };
+    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); names.forEach((n) => { if (typeof s[n] === 'string') f(n).value = s[n]; }); } catch {}
+    routeSetup();
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, f(n).value])))); } catch {} };
+    form.addEventListener('input', () => { out.hidden = true; save(); });
+    f('route').addEventListener('change', () => { f('price').value = ''; routeSetup(); out.hidden = true; save(); });
+
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const rs = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
+    const people = (n) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'person' : 'people'}`;
+
+    // Published fee rates, checked 30 December 2026.
+    const takeHome = (route, price, fx) => {
+      if (route === 'link') return price - price * 0.02 * 1.18;
+      let usd;
+      if (route === 'gumroad') usd = (price - (price * 0.1 + 0.5) - (price * 0.029 + 0.3)) * 0.98;
+      else if (route === 'discover') usd = price * 0.7 * 0.98;
+      else usd = price - price * 0.065 - price * 0.05 - 0.2;
+      return usd * fx - (route === 'etsy' ? 25 : 0);
+    };
+    const leftOut = {
+      gumroad: 'Not counted: what PayPal charges to convert dollars, and your tax.',
+      discover: 'Not counted: what PayPal charges to convert dollars, and your tax.',
+      etsy: 'Not counted: the one-time $10 set-up fee, Payoneer charges, ads, any tax on fees and your income tax.',
+      link: 'Not counted: your tax, and any change in the provider’s rate.',
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (n) => Math.max(0, Number(f(n).value) || 0);
+      const route = f('route').value;
+      const asked = Math.floor(num('asked'));
+      const paid = Math.floor(num('paid'));
+      let problem = '';
+      if (!num('price')) problem = 'Add the price of one template.';
+      else if (route !== 'link' && !num('fx')) problem = 'Add the rupees you expect for one dollar.';
+      else if (paid > asked) problem = 'People who paid cannot be more than people who saw the price.';
+      if (problem) {
+        err.textContent = problem;
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const net = takeHome(route, num('price'), num('fx'));
+      let head;
+      let next;
+      if (net <= 0) {
+        head = 'This price loses money';
+        next = 'Fees are as large as the price. Raise the price, or sell a bundle that solves more of the problem.';
+      } else if (asked < 30) {
+        head = paid ? 'Early payments. Keep going before you judge' : 'Too few people to judge';
+        next = `Show the same offer to at least ${people(30 - asked)} more. A quiet result from a small group says almost nothing.`;
+      } else if (paid === 0) {
+        head = 'No payment signal for this offer';
+        next = 'Ask why, then change one thing: the group, the problem, the preview, the price or how you reach them. Do not build more files yet.';
+      } else if (paid === 1) {
+        head = 'One sale is a hint, not yet demand';
+        next = 'Ask that customer what made them pay and where they got stuck. Fix that, then test a fresh group.';
+      } else {
+        head = 'People are paying. Test whether it repeats';
+        next = 'Deliver well, fix what confused them, then offer it to a fresh group through one channel.';
+      }
+      const lines = [`Each sale leaves about ${net > 0 ? rs(net) : '₹0'}. ${leftOut[route]}`];
+      if (asked) lines.push(`${paid} of ${people(asked)} paid (${Math.round((paid / asked) * 1000) / 10}%).`);
+      const cost = num('cash') + num('hours') * num('rate');
+      if (net > 0 && cost) {
+        const sales = Math.ceil(cost / net);
+        lines.push(`Your cash and time come to ${rs(cost)}. That takes ${sales.toLocaleString('en-IN')} ${sales === 1 ? 'sale' : 'sales'} to get back.`);
+        if (paid) lines.push(`At your present rate, ${sales} sales means reaching about ${people(Math.ceil((sales * asked) / paid))} in total. Treat this as a rough guess from a small sample.`);
+      }
+      out.replaceChildren();
+      out.append(el('h3', head));
+      const ul = el('ul');
+      lines.forEach((l) => ul.append(el('li', l)));
+      out.append(ul, el('p', `Next: ${next}`));
+      const b = el('button', 'Copy result');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(['My template demand test', head, ...lines, `Next: ${next}`].join('\n')); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(b);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-td="example"]').addEventListener('click', () => {
+      f('route').value = 'gumroad';
+      routeSetup();
+      Object.entries({ price: '9', fx: '95', asked: '40', paid: '3', cash: '1500', hours: '30', rate: '500' }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-td="clear"]').addEventListener('click', () => { form.reset(); try { localStorage.removeItem(KEY); } catch {} routeSetup(); out.hidden = true; err.hidden = true; });
+  }
+</script>

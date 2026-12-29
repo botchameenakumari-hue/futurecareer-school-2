@@ -1,0 +1,169 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="model-check" class="fx-tool" aria-labelledby="nm-title">
+  <h2 id="nm-title">Newsletter income check: which model fits your list?</h2>
+  <p>Enter your own numbers. You see what each way of earning could leave you in a month, and how big a list a paid plan would need. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> for a paid plan, multiply your price by the part you keep after fees, then by the share of subscribers who pay. Divide your monthly goal plus costs by that amount to get the list size you need.</p></noscript>
+  <form class="nm-form" novalidate hidden>
+    <fieldset class="fx-set">
+      <legend>Your newsletter</legend>
+      <div class="fx-grid">
+        <label>Subscribers who chose to join<input name="subs" type="number" inputmode="numeric" min="0" /></label>
+        <label>Money you want from it a month, after costs (₹)<input name="goal" type="number" inputmode="numeric" min="0" /></label>
+        <label>Tool and other costs a month (₹)<input name="cost" type="number" inputmode="numeric" min="0" /></label>
+        <label>Your hours on it a month<input name="hours" type="number" inputmode="decimal" min="0" /></label>
+      </div>
+    </fieldset>
+    <fieldset class="fx-set">
+      <legend>A service for your readers' problem</legend>
+      <div class="fx-grid">
+        <label>What one client leaves you a month (₹)<input name="client" type="number" inputmode="numeric" min="0" /></label>
+        <label>Clients you expect per 1,000 subscribers<input name="clientrate" type="number" inputmode="decimal" min="0" /></label>
+        <label>Most clients you can serve at once<input name="clientmax" type="number" inputmode="numeric" min="0" /></label>
+      </div>
+    </fieldset>
+    <fieldset class="fx-set">
+      <legend>A paid subscription</legend>
+      <div class="fx-grid">
+        <label>Price a month (₹)<input name="price" type="number" inputmode="numeric" min="0" /></label>
+        <label>Platform and payment fees (%)<input name="fee" type="number" inputmode="decimal" min="0" max="100" /></label>
+        <label>Share of subscribers who pay (%)<input name="paying" type="number" inputmode="decimal" min="0" max="100" /></label>
+        <label>Paying members who leave each month (%)<input name="leave" type="number" inputmode="decimal" min="0" max="100" /></label>
+      </div>
+    </fieldset>
+    <fieldset class="fx-set">
+      <legend>A product and sponsors</legend>
+      <div class="fx-grid">
+        <label>Price of your product (₹)<input name="product" type="number" inputmode="numeric" min="0" /></label>
+        <label>Share of subscribers who buy it in a month (%)<input name="buying" type="number" inputmode="decimal" min="0" max="100" /></label>
+        <label>Fee for one sponsored mention (₹)<input name="sponsor" type="number" inputmode="numeric" min="0" /></label>
+        <label>Sponsored mentions you can sell a month<input name="spots" type="number" inputmode="numeric" min="0" /></label>
+      </div>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Compare the models</button>
+      <button type="button" data-nm="example">Try a made-up example</button>
+      <button type="button" data-nm="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#model-check');
+  const form = root?.querySelector('.nm-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.fx-result');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const rs = (v) => `${v < 0 ? '-' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+    const count = (v) => v.toLocaleString('en-IN');
+    const names = [...form.querySelectorAll('input')].map((i) => i.name);
+    const KEY = 'fcs-newsletter-model';
+    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); names.forEach((n) => { if (typeof s[n] === 'string') f(n).value = s[n]; }); } catch {}
+    form.addEventListener('input', () => {
+      out.hidden = true;
+      try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, f(n).value])))); } catch {}
+    });
+    const fail = (message) => { err.textContent = message; err.hidden = false; out.hidden = true; };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (n) => Math.max(0, Number(f(n).value) || 0);
+      const subs = num('subs');
+      const goal = num('goal');
+      const cost = num('cost');
+      const hours = num('hours');
+      if (!goal) return fail('Add the money you want from the newsletter in a month.');
+      if (['fee', 'paying', 'leave', 'buying'].some((n) => num(n) > 100)) return fail('A percentage cannot be more than 100.');
+      const need = goal + cost;
+      const models = [];
+      const lines = [];
+
+      if (num('client') && num('clientrate')) {
+        const expected = Math.floor((subs * num('clientrate')) / 1000);
+        const clients = num('clientmax') ? Math.min(expected, num('clientmax')) : expected;
+        const money = clients * num('client') - cost;
+        const wanted = Math.ceil(need / num('client'));
+        const list = Math.ceil((wanted * 1000) / num('clientrate'));
+        models.push(['A service', money]);
+        lines.push(`A service: ${count(clients)} client${clients === 1 ? '' : 's'} from your list, about ${rs(money)} a month after costs. Your goal needs ${count(wanted)} client${wanted === 1 ? '' : 's'}, or a list of about ${count(list)}.`);
+        if (num('clientmax') && wanted > num('clientmax')) lines.push('You cannot serve that many clients at once. Raise the price, narrow the work or add help after the money is there.');
+      }
+      if (num('price') && num('paying')) {
+        const each = num('price') * (1 - num('fee') / 100);
+        const payers = Math.floor((subs * num('paying')) / 100);
+        const money = payers * each - cost;
+        models.push(['A paid subscription', money]);
+        if (each > 0) {
+          const wanted = Math.ceil(need / each);
+          const list = Math.ceil((wanted * 100) / num('paying'));
+          lines.push(`Paid subscription: ${count(payers)} paying, about ${rs(money)} a month after fees and costs. Your goal needs ${count(wanted)} paying members, or a list of about ${count(list)}.`);
+          if (num('leave')) lines.push(`If ${num('leave')}% leave each month, you must win about ${count(Math.ceil((wanted * num('leave')) / 100))} new paying members every month only to stay at that goal.`);
+        }
+      }
+      if (num('product') && num('buying')) {
+        const sales = Math.floor((subs * num('buying')) / 100);
+        const each = num('product') * (1 - num('fee') / 100);
+        const money = sales * each - cost;
+        models.push(['Your own product', money]);
+        lines.push(`Your own product: ${count(sales)} sale${sales === 1 ? '' : 's'} a month, about ${rs(money)} after fees and costs. A list this size rarely buys at the same rate every month, so treat this as a high case.`);
+      }
+      if (num('sponsor') && num('spots')) {
+        const money = num('sponsor') * num('spots') - cost;
+        models.push(['Sponsors', money]);
+        lines.push(`Sponsors: about ${rs(money)} a month after costs. Your goal needs ${count(Math.ceil(need / num('sponsor')))} sponsored mentions a month at this fee.`);
+      }
+      if (!models.length) return fail('Fill in at least one way of earning: a service, a paid subscription, a product or sponsors.');
+
+      models.sort((a, b) => b[1] - a[1]);
+      const [best, money] = models[0];
+      let head;
+      let next;
+      if (!subs) {
+        head = 'Build the list before you pick a paid model.';
+        next = 'Write for one group, invite people one by one and offer your service to those who reply.';
+      } else if (money <= 0) {
+        head = 'No model covers your costs yet.';
+        next = 'Spend less on tools, and test one small paid offer with the people who already reply to you.';
+      } else if (money >= goal) {
+        head = `${best} could reach your goal on these numbers.`;
+        next = 'These are guesses until people pay. Sell it to a few people first and replace each guess with what happened.';
+      } else {
+        head = `${best} is your strongest option, but short of the goal.`;
+        next = 'Start with it, improve the weakest number and add a second way to earn only when the first one works.';
+      }
+      if (hours && money > 0) lines.push(`The strongest option pays about ${rs(money / hours)} for each hour you put in. Count the hours you spend serving clients too.`);
+      lines.push('Each line treats one model on its own. Do not add them up until you have tested them together.');
+
+      const card = ['My newsletter income check', head, `Next: ${next}`, ...lines].join('\n');
+      out.replaceChildren();
+      const h = document.createElement('h3');
+      h.textContent = head;
+      const p = document.createElement('p');
+      p.textContent = next;
+      const ul = document.createElement('ul');
+      lines.forEach((l) => { const li = document.createElement('li'); li.textContent = l; ul.append(li); });
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Copy result';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(h, p, ul, b);
+      out.hidden = false;
+      out.focus();
+    });
+    root.querySelector('[data-nm="example"]').addEventListener('click', () => {
+      Object.entries({ subs: '800', goal: '60000', cost: '2000', hours: '40', client: '20000', clientrate: '4', clientmax: '4', price: '299', fee: '12', paying: '1', leave: '8', product: '999', buying: '0.5', sponsor: '3000', spots: '2' }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-nm="clear"]').addEventListener('click', () => { form.reset(); try { localStorage.removeItem(KEY); } catch {} out.hidden = true; err.hidden = true; });
+  }
+</script>

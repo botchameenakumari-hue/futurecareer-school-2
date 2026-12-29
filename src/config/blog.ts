@@ -9602,6 +9602,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 7,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'paid-workshop-pricing-calculator',
+    title: "Paid Workshop Pricing Calculator: Seat Price and Break-Even",
+    description:
+      "Paid workshop pricing calculator: enter your hours, costs and likely paid seats to get a lowest seat price, a group fee and your break-even point.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'sell-templates-online-from-india',
+    title: "Sell Templates Online From India: How to Test Demand First",
+    description:
+      "Sell templates online from India only after a small paid test. Ask 30 to 50 people, count payments and see what Gumroad or Etsy leaves in rupees.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 9,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'newsletter-business-model-for-professionals-india',
+    title: "Newsletter Business Model for Professionals in India: 4 Ways to Earn",
+    description:
+      "Newsletter business model for professionals in India: start free, sell a service first, then add products, sponsors or a paid plan. Check your list size.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 10,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

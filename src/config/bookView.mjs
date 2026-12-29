@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^paid-workshop-pricing-calculator$/, "A full room is a guess until people pay, and a price worked out from the chairs can leave your time unpaid.", "Set a floor from all your hours and costs, then sell the seats before you book the room.", ["Count preparing, finding and teaching hours.","Offer one class to 30 to 50 people.","Take payments with a refund date."]),
+  R(/^sell-templates-online-from-india$/, "Building many files before one stranger has paid can waste months.", "Offer one template for one kind of person at a real price.", ["Write your loss limit and judging date.","Show one sample with its price.","Count payments before making more."]),
+  R(/^newsletter-business-model-for-professionals-india$/, "A big list with nothing to sell can earn less than a small list of the right people.", "Write for one kind of person and sell help with their problem before you try a paid subscription.", ["Pick one reader and one problem.","Offer one small paid service.","Add sponsors only after people pay."]),
   R(/^digital-product-ideas-from-your-job-skill$/, "Building a full course or file from work material before anyone has paid can cost months and your job.", "Start from a problem that repeats, make it from scratch and sell a simple version first.", ["Check your contract.","Ask ten people with the problem.","Get paid for a small first version."]),
   R(/^how-to-validate-a-digital-product-before-creating-it$/, "Likes and sign-ups can send you into weeks of building something nobody pays for.", "Offer it at one price before you build and count only real payments.", ["Write one page with buyer, result and price.","Offer it to 30 to 50 likely buyers.","Build after strangers pay."]),
   R(/^online-course-idea-validation-checklist$/, "Recording for months on the strength of praise or a waiting list is a common loss.", "Sell a few seats in a small live batch, teach it, then record only what learners needed.", ["Name one learner and one result.","Offer paid seats.","Fix where people stop."]),
@@ -190,6 +193,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "paid-workshop-pricing-calculator": "Workshop pricing",
+  "sell-templates-online-from-india": "Selling templates",
+  "newsletter-business-model-for-professionals-india": "Earning from a newsletter",
   "digital-product-ideas-from-your-job-skill": "Product ideas",
   "how-to-validate-a-digital-product-before-creating-it": "Testing a digital product",
   "online-course-idea-validation-checklist": "Selling a course",
