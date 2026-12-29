@@ -9318,6 +9318,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'skills',
+    slug: 'learn-copywriting-by-rewriting-real-pages',
+    title: "Learn Copywriting by Rewriting Real Pages: A 6-Step Method",
+    description:
+      "Learn copywriting by rewriting real pages: pick a weak page, find its buyer, rewrite one part, test it on a person and keep honest samples. Free checker.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'portfolio-proof-of-work',
+    slug: 'public-learning-log-ideas',
+    title: "Public Learning Log Ideas That Show Real Progress",
+    description:
+      "Public learning log ideas that show what you can do: 20 entry types, examples by skill, what never to post and a free builder for your next entry.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'linkedin-message-to-get-clients-not-a-job',
+    title: "LinkedIn Message to Get Clients, Not a Job (With Builder)",
+    description:
+      "A LinkedIn message to get clients, not a job: a note that does not sell, a short first message, one follow-up and a headline buyers understand.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
     description:

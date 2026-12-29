@@ -1,0 +1,57 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="linkmsg" class="fx-tool" aria-labelledby="linkmsg-title">
+  <h2 id="linkmsg-title">LinkedIn client message builder</h2>
+  <p>Fill in what you saw and what you can give. You get a connection note, a first message, one follow-up and a headline. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> send a short note that says what you noticed and does not sell. After they accept, name one problem, offer one useful thing and ask an easy question.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Their first name<input name="name" autocomplete="off" placeholder="Meera" /></label>
+      <label>Type of buyer you help<input name="buyer" autocomplete="off" placeholder="coaching centres" /></label>
+      <label>What you saw about them<input name="seen" autocomplete="off" placeholder="your new branch in Kukatpally" /></label>
+      <label>The problem you noticed<input name="problem" autocomplete="off" placeholder="your website does not show batch timings" /></label>
+      <label>The result you help with<input name="result" autocomplete="off" placeholder="show batch timings clearly" /></label>
+      <label>One useful thing you can send<input name="give" autocomplete="off" placeholder="a one-page note on how to fix it" /></label>
+      <label>Your name<input name="me" autocomplete="off" placeholder="Ravi" /></label>
+      <label>Your headline today (optional)<input name="headline" autocomplete="off" placeholder="Fresher seeking opportunities" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write my messages</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('linkmsg', { name: 'Meera', buyer: 'coaching centres', seen: 'your new branch in Kukatpally', problem: 'your website does not show batch timings', result: 'show batch timings clearly', give: 'a one-page note on how to fix it', me: 'Ravi', headline: 'Fresher seeking opportunities' }, (value) => {
+    const v = (k) => value(k).trim().replace(/[.!?]+$/, '');
+    if (!v('name') || !v('buyer') || !v('seen') || !v('problem') || !v('result') || !v('give') || !v('me')) return 'Fill in every box except the headline, which you may leave blank.';
+    let note = `Hello ${v('name')}, I saw ${v('seen')}. I work on problems that ${v('buyer')} face and would like to connect. ${v('me')}`;
+    if (note.length > 200) note = `Hello ${v('name')}, I saw ${v('seen')} and would like to connect. ${v('me')}`;
+    const first = `Thank you for connecting, ${v('name')}. I noticed that ${v('problem')}. I help ${v('buyer')} ${v('result')}, and I have ${v('give')}. Would you like me to send it?`;
+    const talk = `Thank you for connecting, ${v('name')}. I am learning how ${v('buyer')} deal with this: ${v('problem')}. When did it last cause trouble, and what did it cost?`;
+    const second = `Hello ${v('name')}, one last note: I noticed that ${v('problem')}. If it is not useful now, just say so and I will not message again. ${v('me')}`;
+    const headline = `I help ${v('buyer')} ${v('result')}`;
+    const jobWords = v('headline').match(/\b(seeking|looking|open to|opportunit\w*|fresher|intern\w*|job|hiring|resume)\b/gi);
+    const checks = [
+      note.length > 200 ? `The note is ${note.length} characters. Shorten what you saw until it is 200 or fewer.` : `The note is ${note.length} of 200 characters and sells nothing.`,
+      jobWords ? `Your headline today may read as a job search (${[...new Set(jobWords.map((w) => w.toLowerCase()))].join(', ')}). Try the client headline above.` : v('headline') ? 'Your headline has none of the usual job-search words. Check that it still names a buyer and a result.' : 'Add your headline to check it for job-search words.',
+      'Say only what you really saw, and offer only what you have ready.',
+    ];
+    return [
+      { h: 'Connection note (no selling)' }, { copy: note, label: 'Copy note' },
+      { h: 'First message, after they accept' }, { copy: first, label: 'Copy first message' },
+      { h: 'Your first ten people: ask before you offer' }, { copy: talk, label: 'Copy question' },
+      { h: 'One follow-up, a few days later' }, { copy: second, label: 'Copy follow-up' },
+      { h: 'Headline that speaks to clients' }, { copy: headline, label: 'Copy headline' },
+      { h: 'Checks' }, { list: checks },
+    ];
+  });
+</script>

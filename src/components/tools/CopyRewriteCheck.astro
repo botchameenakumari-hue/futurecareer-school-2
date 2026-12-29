@@ -1,0 +1,83 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+
+<FreedomToolStyles />
+
+<section id="copy-rewrite-check" class="fx-tool" aria-labelledby="cr-title">
+  <h2 id="cr-title">Rewrite checker: compare your version with the page</h2>
+  <p>Paste one short part of a real page and your rewrite. You get a side by side count and the next things to fix. Your text stays in this browser.</p>
+  <noscript>
+    <p><strong>Check by hand:</strong> count the words and the longest sentence in both versions. See whether yours speaks to "you", names one next step and adds no claim you cannot prove.</p>
+  </noscript>
+  <form hidden novalidate>
+    <label>Words on the page now<textarea name="old" rows="5"></textarea></label>
+    <label>Your rewrite<textarea name="new" rows="5"></textarea></label>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check my rewrite</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result" tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  import { setup } from './toolKit';
+
+  const stats = (text: string) => {
+    const sentences = text.split(/[.!?]+(?:\s+|$)|\n+/).map((s) => s.trim()).filter(Boolean);
+    const count = (s: string) => (s.match(/\S+/g) || []).length;
+    return {
+      words: count(text),
+      longest: Math.max(0, ...sentences.map(count)),
+      you: (text.match(/\b(you|your|yours)\b/gi) || []).length,
+      we: (text.match(/\b(we|our|ours|us|I|my)\b/g) || []).length + (text.match(/\b(We|Our|My)\b/g) || []).length,
+      numbers: (text.match(/\d[\d,.]*/g) || []).map((n) => n.replace(/[,.]+$/, '')),
+      step: /\b(call|message|whatsapp|book|buy|order|send|get|try|visit|reply|download|start|join|register|apply|ask|contact|email|see|choose)\b/i.test(sentences.slice(-2).join(' ')),
+      claims: text.match(/\b(best|guaranteed?|number one|no\.? ?1|cheapest|leading|world[- ]class|trusted|100%)/gi) || [],
+    };
+  };
+
+  setup(
+    'copy-rewrite-check',
+    {
+      old: 'We are a leading tuition centre and we have been providing quality education with our experienced faculty to students of all classes for many years in a friendly environment. Our doors are open.',
+      new: 'Is your child in class 9 or 10 and stuck in maths? Batches have 12 students. Each week you get a short note on what was taught and what to practise. Message us to sit in on one class.',
+    },
+    (v) => {
+      const a = stats(v('old'));
+      const b = stats(v('new'));
+      if (a.words < 8) return 'Paste at least one full sentence from the page.';
+      if (b.words < 8) return 'Write your rewrite, at least one full sentence.';
+      if (v('old').toLowerCase() === v('new').toLowerCase()) return 'Both boxes hold the same words. Change your version first.';
+      const fix: string[] = [];
+      if (b.longest > 20) fix.push(`Your longest sentence has ${b.longest} words. Split it into two.`);
+      if (!b.you) fix.push('Nothing speaks to the buyer. Try a line that uses "you" or "your".');
+      if (b.we > b.you) fix.push('You talk about the seller more than the buyer. Start a line with what the buyer gets.');
+      if (!b.step) fix.push('Your last lines name no clear next step. Say what to do, such as call, message or book.');
+      const added = b.numbers.filter((n) => !a.numbers.includes(n));
+      if (added.length) fix.push(`You added these numbers: ${added.join(', ')}. Keep each one only if you can show it is true.`);
+      if (b.claims.length) fix.push(`Claim words found: ${b.claims.join(', ')}. Replace each with a fact the buyer can check.`);
+      return [
+        { h: 'Side by side' },
+        {
+          table: {
+            head: ['What was counted', 'The page', 'Your rewrite'],
+            rows: [
+              ['Words', String(a.words), String(b.words)],
+              ['Longest sentence (words)', String(a.longest), String(b.longest)],
+              ['"You" words', String(a.you), String(b.you)],
+              ['"We" and "I" words', String(a.we), String(b.we)],
+              ['Next step near the end', a.step ? 'Found' : 'Not found', b.step ? 'Found' : 'Not found'],
+            ],
+          },
+        },
+        { h: 'Fix next' },
+        { list: fix.length ? fix : ['These surface checks pass. Now find out if it works: show it to one likely buyer.'] },
+        { p: 'This counts words. It cannot tell whether your version is true, clear to this buyer or able to sell. Ask a person: "What is offered, for whom, and what would you do next?"' },
+      ];
+    },
+  );
+</script>
