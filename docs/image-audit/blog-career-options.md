@@ -14976,11 +14976,11 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 **Category:** career-options · **Words:** 4624 · **H2 sections:** 22 · **Search priority:** P3 (0 clicks, 0 impressions)  
 **Status: AMBER — article-specific hero and six responsive supporting visuals are on main; full-page render/output audit remains** · social image is article-specific JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “PCM career options: real paths after 12th, not just…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/pcm-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why PCM feels confusing”, “The real PCM path…”, “Choose by work style”, “Maths but not coding”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Route findings**
+
+- The former six route-specific WebP figure paths were absent from the repository. They now point to article-specific responsive SVG pairs.
+- Shared category fallback and generated page-card cleanup remain tracked as sitewide work; no longer count those as the article's six supporting figures.
+- The page source passes the article-specific 1200×630 JPG to `BlogPostLayout` for social metadata. Rendered HTML and browser viewport behavior still need an end-to-end review.
 
 **Current images**
 
@@ -14997,7 +14997,7 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 **Still pending**
 
 - Render the full page at 390px and 1280px and inspect generated HTML/image loading.
-- Confirm page-specific Open Graph and Twitter metadata resolve to the social JPG.
+- Confirm rendered Open Graph and Twitter metadata resolve to the social JPG.
 - Continue the sitewide per-category fallback and page-card cleanup.
 
 ### /blog/career-options/pcm-with-computer-science-career-options/
