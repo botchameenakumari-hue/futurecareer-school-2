@@ -218,82 +218,30 @@ I inspected the cover and social crop, all six desktop supporting visuals, and t
 
 ### /blog/career-options/biotechnology-careers-in-medical-field/
 
-**H1:** Biotechnology Careers in the Medical Field: The Real Job Map  
-**Category:** career-options · **Words:** 6140 · **H2 sections:** 19 · **Search priority:** P1 (3 clicks, 426 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**H1:** Biotechnology Careers in the Medical Field: 12 Roles and Real Growth  
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific 1200×630 JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Biotechnology Careers in the Medical Field: The Real Job Map”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/biotechnology-careers-in-medical-field*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What this actually means”, “Why this is not an MBBS…”, “The real job map”, “Pharma R&D and drug…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The historical generic-fallback findings were stale. The current route has an editorial lab cover, a separate social crop, and six supporting visuals with responsive mobile artwork. The source places them beside the relevant sections and supplies descriptive alt text, titles, and captions.
 
-**Current images**
+- **Cover:** a hand-printed laboratory scene shows sample handling, assay equipment, microscopy, and research notes. It presents medical biotechnology as lab and evidence work, not clinical practice.
+- **Work map:** groups four kinds of work—make or improve, measure, test in people, and control or authorise—and names example roles and outputs.
+- **Clinical boundary:** distinguishes biotechnology evidence tasks from clinicians’ diagnosis, treatment, and patient-care decisions.
+- **Twelve-role map:** groups job examples by discovery, measurement, clinical evidence, and quality/access. Its caption says the article table supplies qualifications and pay, while this figure maps each role’s contribution.
+- **Regulatory route map:** distinguishes seven product or activity frameworks. I checked its medical-device licence split against the [CDSCO 2025 circular](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadCircularFile/Circular-17-11-2025.pdf), trial and ethics review against the [New Drugs and Clinical Trials Rules](https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/NewDrugs_CTRules_2019.pdf), the updated similar-biologics guidance against the [final 2025 CDSCO–DBT guideline](https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/DgSimilaBiologics25.pdf), and its Schedule M, PvPI, and NABL references against the [Schedule M notification](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadGazette_NotificationsFiles/2023.12.28_DR_Final%20G.S.R.%20922%28E%29_Notification%20of%20Schedule%20M%20of.pdf), [Indian Pharmacopoeia Commission PvPI guidance](https://ipc.gov.in/PvPI/faq.html), and [NABL accreditation scope](https://nabl-india.org/about-us/).
+- **Work-style comparison:** contrasts hands-on lab/plant work with desk-based document/data work and notes roles can mix both.
+- **Skill portfolio:** connects a core technical skill and a multiplier skill to an inspectable project or internship, and cautions that audit/submission exposure comes later with experience.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 93%, 93%… of the page, i.e. after the article).
+I inspected the cover and social crop, all six desktop support visuals, and their six mobile versions. All 16 files in the directory are below 250 KB; the largest current cover is 182,260 bytes. A separate landscape illustration, `biotechnology-careers-in-medical-field-hero.webp`, is also in the directory but is not referenced by the live route source; I inspected it and retained it pending a deliberate reuse or cleanup decision.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `biotechnology-careers-in-medical-field.webp`, `biotechnology-careers-in-medical-field-detail.webp`, `biotechnology-careers-in-medical-field-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `biotechnology-careers-in-medical-field-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `biotechnology-careers-in-medical-field-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of a Class 12 or first-year medical aspirant, a classroom desk after hours. Props that belong to “Biotechnology Careers in the Medical Field: The Real Job Map”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Biotechnology Careers in the Medical Field: The Real Job Map
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `biotechnology-careers-in-medical-field-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Biotechnology careers in the medical field span pharma R&D, clinical trials, diagnostics, and regulatory…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What "biotechnology careers in the medical field" actually means / Why this is not an MBBS or clinical path / The real medical-biotech job map / Pharma R&D and drug discovery / Clinical trials and CRO roles
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Biotechnology Careers in the Medical Field: The Real Job Map”
-- Title attribute: At a glance: Biotechnology Careers in the Medical Field: The Real Job…
-- Caption (also keep the key point in the HTML text): Biotechnology careers in the medical field span pharma R&D, clinical trials, diagnostics, and regulatory affairs - not an MBBS path.
-**V2 — Linear process chain or roadmap** (place after the H2 “Why this is not an MBBS or clinical path” #not-doctor)
-- File: `biotechnology-careers-in-medical-field-linear-mbbs-clinical-path.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the single most common confusion around this keyword, so it gets its own section instead of a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A biotechnology degree does not register you with the National Medical Commission, the… / A Clinical Research Associate does not treat trial participants. They check that a site… / A Pharmacovigilance Associate does not treat a patient's side effect. They process the… / A genomics associate flags a variant in sequencing data. A genetic counsellor - a… / A Medical Writer writes the protocol and the report about a drug. They do not write the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Why this is not an MBBS or clinical path”: A biotechnology degree does not…; A Clinical Research Associate does…; A…
-- Title attribute: Why this is not an MBBS or clinical path
-- Caption (also keep the key point in the HTML text): This is the single most common confusion around this keyword, so it gets its own section instead of a footnote.
-**V3 — Comparison table** (place after the H2 “The real medical-biotech job map” #role-map)
-- File: `biotechnology-careers-in-medical-field-comparison-real-medical-biotech-job.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Twelve real, hireable roles, compared by what you would actually do, what degree gets you in, and what…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | What the daily work… | Typical entry… | Fresher pay / Row: Regulatory Affairs… | Compiling and filing the… | Biotechnology, pharmacy… | Roughly Rs 2.6-4.4 LPA at… / Row: Genomics / Bioinformatics… | Analysing sequencing data… | Biotechnology or… | Roughly Rs 3.4-6.3 LPA at… / Row: Bioprocess /… | Running or supporting… | BTech Biotechnology or… | Roughly Rs 3.5-6.5 LPA at… / Row: Medical Writer | Drafting clinical study… | Biotechnology, pharmacy… | Commonly reported around… / Row: QA / GMP Compliance… | Owning the quality system… | A few years as a QC… | Roughly Rs 8-15 LPA at QA…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Roughly Rs 2.6-4.4 LPA at entry, Rs 8-12 LPA senior, Rs 30-50 LPA at Head of Regulatory Affairs level Genomics / Bioinformatics Associate (clinical genomics) Analysing sequencing data to flag variants relevant to a genetic-testing report, working alongside (no | Roughly Rs 3.4-6.3 LPA at entry, Rs 10-16+ LPA with strong pipeline depth Bioprocess / Manufacturing Associate - vaccines and biologics Running or supporting upstream fermentation and downstream purification steps on a GMP-certified biologics or vaccine produc | Roughly Rs 3.5-6.5 LPA at entry, Rs 12-18+ LPA senior at CDMO/biologics plants Medical Writer Drafting clinical study protocols, investigator brochures, clinical study reports, and regulatory submission documents in plain, precise scientific English.
-- Alt: Comparison table for “The real medical-biotech job map”: Role | What the daily work… | Typical…; Regulatory Affairs… | Compiling and…; Genomics / Bioinformatics… |…
-- Title attribute: The real medical-biotech job map
-- Caption (also keep the key point in the HTML text): Twelve real, hireable roles, compared by what you would actually do, what degree gets you in, and what fresher pay commonly looks like.
-**V4 — Comparison table** (place after the H2 “Regulatory affairs: CDSCO, DCGI, and the rules you will work inside” #regulatory)
-- File: `biotechnology-careers-in-medical-field-comparison-regulatory-affairs-cdsco-dcgi.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every drug, biologic, and device role in this article eventually touches this section - regulatory affairs is…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Body / framework | Why it matters for… / Row: CDSCO (Central Drugs… | India's national drug… / Row: New Drugs and Clinical… | Sets the framework every… / Row: Schedule M (revised, GMP) | The Good Manufacturing… / Row: Guidelines on Similar… | Jointly issued by CDSCO… / Row: Medical Device Rules, 2017 | Classifies medical…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Regulatory affairs: CDSCO, DCGI, and the rules you…”: Body / framework | Why it matters for…; CDSCO (Central Drugs… | India's…; New Drugs and…
-- Title attribute: Regulatory affairs: CDSCO, DCGI, and the rules you will work inside
-- Caption (also keep the key point in the HTML text): Every drug, biologic, and device role in this article eventually touches this section - regulatory affairs is where science meets law, and it is one…
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “Hands-on lab work vs desk-based regulatory work” #work-style)
-- File: `biotechnology-careers-in-medical-field-asymmetrical-hands-lab-work-desk.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the split that decides whether you will actually enjoy this career, and it matters more than which…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Molecular diagnostics and NGS lab technologist roles, QC sample testing… / Daily reality: gloves on, instruments, sterile technique, shift-based schedules in… / Suits someone who wants tangible, physical work and gets restless at a desk for eight… / Regulatory affairs, medical writing, pharmacovigilance case processing, clinical data… / Daily reality: documents, databases, deadlines, and structured written communication …
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Hands-on lab work vs desk-based regulatory work”: Molecular diagnostics and NGS lab…; Daily reality: gloves on…; Suits…
-- Title attribute: Hands-on lab work vs desk-based regulatory work
-- Caption (also keep the key point in the HTML text): This is the split that decides whether you will actually enjoy this career, and it matters more than which specific role you pick first.
-**V6 — Skill map** (place after the H2 “Skills that raise your pay ceiling, not just your degree” #skills)
-- File: `biotechnology-careers-in-medical-field-skill-skills-raise-pay-ceiling.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A biotechnology degree gets you into an entry-level lane.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Real molecular-technique depth: PCR, cell culture, or NGS sample-prep skill you can… / GLP/GMP-style documentation discipline - the habit of recording what you did precisely… / At least one completed project, internship, or dissertation you can walk a recruiter… / Basic Python or R for genomic and clinical-trial data, even at a beginner level - this is… / Regulatory-writing ability - the skill that moves someone from routine lab or QC work…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Skill map for “Skills that raise your pay ceiling, not just your…”: Real molecular-technique depth: PCR…; GLP/GMP-style documentation…; At least one completed…
-- Title attribute: Skills that raise your pay ceiling, not just your degree
-- Caption (also keep the key point in the HTML text): A biotechnology degree gets you into an entry-level lane.
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for placement, scaling, overflow, and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Recheck the medical-role pay ranges in the article’s comparison table against their salary-tracking sources. The role-map graphic itself contains no pay numbers and explicitly leaves qualifications and pay to the table.
+3. Decide whether to reuse or remove the unreferenced landscape `biotechnology-careers-in-medical-field-hero.webp`. No image file was changed in this review.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current referenced set. The six supporting visuals explain the role map, clinical boundary, regulatory route, work-style fit, and evidence-building skill portfolio. No replacement is proposed from this review.
+
 
 ---
 
