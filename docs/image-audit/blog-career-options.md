@@ -2686,84 +2686,26 @@ The collage cover and all supporting desktop visuals were opened; all paired pho
 ### /blog/career-options/tier-2-college-student-career-options-india/
 
 **H1:** Tier 2 college student career options India: the real gap, and how to close it  
-**Category:** career-options · **Words:** 4501 · **H2 sections:** 14 · **Search priority:** P1 (2 clicks, 337 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Re-audited:** 2026-12-29
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Tier 2 college student career options India: the real gap…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/tier-2-college-student-career-options-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What”, “The real gap: what the…”, “Why the gap exists (it…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Status: RE-AUDITED — article-specific cover and six supporting visuals are present**
 
-**Current images**
+The previous “generic fallback only” entry was stale. Current main has a distinctive campus-workbench cover, a separate social preview, and six section visuals with desktop and phone variants: the placement-access summary, short-answer route filters, city/college-tier distinction, placement-report checklist, off-campus proof trail, and four-question checkpoint.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+**Current visual state**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `tier-2-college-student-career-options-india.webp`, `tier-2-college-student-career-options-india-detail.webp`, `tier-2-college-student-career-options-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `tier-2-college-student-career-options-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `tier-2-college-student-career-options-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a Class 12 or first-year medical aspirant, a quiet public library table. Props that belong to “Tier 2 college student career options India: the real gap, and how to close it”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Tier 2 college student career options India: the real gap, and how to…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `tier-2-college-student-career-options-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Tier 2 college student career options India: real placement-gap data, off-campus and GATE-PSU routes, and a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer for tier 2 college student career options in India / What "tier 2 college" actually means in India / The real gap: what the placement data actually shows / Why the gap exists (it is not a talent gap) / Career options by branch and degree for tier 2 college students
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Tier 2 college student career options India: the real gap, and how to…”
-- Title attribute: At a glance: Tier 2 college student career options India: the real…
-- Caption (also keep the key point in the HTML text): Tier 2 college student career options India: real placement-gap data, off-campus and GATE-PSU routes, and a skill plan that closes the brand gap…
-**V2 — Framework cards** (place after the H2 “The short answer for tier 2 college student career options in India” #short-answer)
-- File: `tier-2-college-student-career-options-india-framework-short-answer-tier-college.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: You are not choosing between "settle for less" and "somehow become a tier 1 student." You are choosing which…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It either denies the placement gap exists, which insults your intelligence, or treats… / It rarely explains which specific routes are brand-blind by design, so students waste a… / It skips real placement and package numbers, leaving students to guess instead of plan… / It treats "get more certificates" as the answer instead of naming the real lever: one…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Framework cards for “The short answer for tier 2 college student career…”: It either denies the placement gap…; It rarely explains which specific…; It skips real…
-- Title attribute: The short answer for tier 2 college student career options in India
-- Caption (also keep the key point in the HTML text): You are not choosing between "settle for less" and "somehow become a tier 1 student." You are choosing which brand-blind route fits your branch, your…
-**V3 — Comparison table** (place after the H2 “What "tier 2 college" actually means in India” #what-tier-2-means)
-- File: `tier-2-college-student-career-options-india-comparison-tier-college-actually-means.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Tier 2 college" is not an official government category — it is informal shorthand students and recruiters…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: City tier | What it generally… / Row: Tier 1 | Population 100,000+.… / Row: Tier 2 | Population 50,000-99,999… / Row: Tier 3 | Population 20,000-49,999.…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “What "tier 2 college" actually means in India”: City tier | What it generally…; Tier 1 | Population 100,000+.…; Tier 2 | Population…
-- Title attribute: What "tier 2 college" actually means in India
-- Caption (also keep the key point in the HTML text): "Tier 2 college" is not an official government category — it is informal shorthand students and recruiters use, usually meaning any college outside…
-**V4 — Comparison table** (place after the H2 “The real gap: what the placement data actually shows” #real-gap)
-- File: `tier-2-college-student-career-options-india-comparison-real-gap-placement-data.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Numbers work better than vague reassurance here.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Metric | Tier 1 | Tier 2 | Why it matters / Row: Average placement rate | 80-90% | 50-75% | Tier 1 numbers also… / Row: Average fresher package | Rs 12-25 LPA (with select… | Rs 3-8 LPA typical, Rs… | Median matters more than… / Row: Recruiter count on campus | Higher volume, more… | Fewer recruiters… | This is exactly why…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Metric Tier 1 Tier 2 Why it matters Average placement rate 80-90% 50-75% Tier 1 numbers also include unregistered non-placement seekers less often; always ask for placed/total batch, not placed/registered. | Average fresher package Rs 12-25 LPA (with select tier-1 outliers going far higher) Rs 3-8 LPA typical, Rs 7-16 LPA at the stronger tier 2 institutes Median matters more than the headline highest package quoted in a college brochure. | Honest take The India Skills Report 2026 puts overall graduate employability at 56.35%, up from 54.81% the year before, with computer science and IT graduates topping the list at 78-80% employability.
-- Alt: Comparison table for “The real gap: what the placement data actually shows”: Metric | Tier 1 | Tier 2 | Why it…; Average placement rate | 80-90% |…; Average fresher…
-- Title attribute: The real gap: what the placement data actually shows
-- Caption (also keep the key point in the HTML text): Numbers work better than vague reassurance here.
-**V5 — Framework cards** (place after the H2 “Off-campus hiring: the strategy tier 1 students barely need” #off-campus)
-- File: `tier-2-college-student-career-options-india-framework-off-campus-hiring-strategy.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Off-campus hiring now accounts for close to half of all fresher hiring in India.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Register on fresher-specific platforms early , not only in final year — many list… / Take open national qualifier-style tests run by large employers, since these accept… / Build one portfolio piece that solves a real, specific problem — a project tied to an… / Use warm outreach, not cold spam — a short, specific message to an alum or a professional…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Framework cards for “Off-campus hiring: the strategy tier 1 students barely…”: Register on fresher-specific…; Take open national qualifier-style…; Build one…
-- Title attribute: Off-campus hiring: the strategy tier 1 students barely need
-- Caption (also keep the key point in the HTML text): Off-campus hiring now accounts for close to half of all fresher hiring in India.
-**V6 — Linear process chain or roadmap** (place after the H2 “Use The 4-Checkpoint Protocol before picking your route” #checkpoint)
-- File: `tier-2-college-student-career-options-india-linear-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The 4-Checkpoint Protocol keeps this decision grounded in your actual fit and runway instead of copying…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The 4-Checkpoint Protocol keeps this decision grounded in your actual fit and… / 01 Biology Does the work you are chasing suit how you actually like to work —… / A tier 2 label should never push you into a path that does not fit your energy…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Use The 4-Checkpoint Protocol before picking your route”: The 4-Checkpoint Protocol keeps this…; 01 Biology Does the work you…
-- Title attribute: Use The 4-Checkpoint Protocol before picking your route
-- Caption (also keep the key point in the HTML text): The 4-Checkpoint Protocol keeps this decision grounded in your actual fit and runway instead of copying whichever route a friend or senior happened…
+- The page cover now uses a 768 × 1152 portrait collage; the existing 1200 × 630 social preview remains separate.
+- The six supporting visuals were reviewed in both wide and phone variants. They explain different ideas and use varied layouts rather than repeating a single card grid.
+- The city-size graphic separates RBI centre population tiers from the informal “Tier 2 college” label. Its caption now says the RBI population bands use Census 2011 and links the RBI source.
+- The placement graphic teaches readers to compare the full graduating batch, medians and programme-level recruiter access; it avoids unsupported school-wide placement-rate estimates.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Manual review**
+
+The cover and all supporting desktop and phone files were opened. The phone assets contain complete, legible content in the rendered image previews. A full page render at 390 px and 1280 px was not run in this pass. No build or automated image audit was run.
+
+**Next route in this audit sequence:** continue with the following page heading in this file.
 
 ---
-
 ### /blog/career-options/upsc-alternative-careers-for-humanities-students-india/
 
 **H1:** UPSC alternative careers for humanities students India: 10 real paths that pay  
