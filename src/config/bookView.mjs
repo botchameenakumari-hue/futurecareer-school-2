@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^sop-template-for-solo-business$/, "Work that lives only in your head stops when you stop, and nobody can take it over.", "Write one repeat task as you really do it, test it on a real job, then automate or hand it over.", ["Pick a task that repeats.","Follow your page once and fill the gaps.","Log each mistake and fix the page."]),
+  R(/^what-to-delegate-first-in-a-small-business$/, "Handing over an unclear or costly task can bring it back to you with a new problem.", "Stop what is not needed, then hand over one written, repeating task and check it.", ["List a month of tasks with hours.","Write the steps for one.","Test one batch and check it."]),
+  R(/^freelancer-to-agency-transition-india$/, "A team with fixed salaries and thin profit is only a bigger job, and one lost client can put it into loss.", "Grow with project helpers first and add a fixed cost only when repeat income already covers it.", ["Check profit without your largest client.","Let someone else deliver once.","Add one fixed cost with a review date."]),
   R(/^youtube-for-client-acquisition-professionals$/, "Views and followers can grow for months without one person paying you.", "Answer one kind of client’s real questions, keep contacting people directly and count enquiries and paid work.", ["List five questions clients asked you.","Post one video with one clear next step.","Ask every new client how they found you."]),
   R(/^how-to-hire-your-first-freelancer-as-a-solo-business$/, "Hiring before the work repeats and pays can add cost and checking time instead of freeing you.", "Write the steps of one repeat task and test one person on a small paid job first.", ["Write one task and its done list.","Check the fee against a slow month.","Pay for one test job."]),
   R(/^subcontracting-margin-calculator-freelance$/, "The gap between the client price and the helper’s fee is not profit until your own hours, rework and late payment are paid for.", "Hand over one small job first, count every hour you still spend and keep cash to pay the helper if the client is late.", ["Write a one-page brief.","Run the bad case before you agree.","Test one small paid job."]),
@@ -196,6 +199,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "sop-template-for-solo-business": "Writing down your work",
+  "what-to-delegate-first-in-a-small-business": "Delegating your first task",
+  "freelancer-to-agency-transition-india": "Freelancer to agency",
   "youtube-for-client-acquisition-professionals": "Videos that bring clients",
   "how-to-hire-your-first-freelancer-as-a-solo-business": "Hiring your first freelancer",
   "subcontracting-margin-calculator-freelance": "Subcontracting margin",

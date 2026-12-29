@@ -9656,6 +9656,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 7,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'sop-template-for-solo-business',
+    title: "SOP Template for Solo Business: Free Builder and Example",
+    description:
+      "SOP template for solo business: write the start, steps and done checks for one repeat task, then copy a one-page document. Free builder and example.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'what-to-delegate-first-in-a-small-business',
+    title: "What to Delegate First in a Small Business: Free Task Sorter",
+    description:
+      "What to delegate first in a small business: a task that repeats, takes real hours and is easy to check. Sort your own tasks with a free tool.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'freelancer-to-agency-transition-india',
+    title: "Freelancer to Agency Transition in India: Check Before You Hire",
+    description:
+      "Freelancer to agency transition in India works when repeat income can carry a team in a bad month. Free cash check, growth stages and legal basics.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 8,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
