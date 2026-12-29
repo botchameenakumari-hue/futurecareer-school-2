@@ -1630,7 +1630,7 @@ const EXTRA_ASSESSMENT_PAGES: AssessmentPage[] = [
       {
         question: 'Is this a test, or does it come with actual guidance?',
         answer:
-          "It's a free test first. The result gives you real direction on its own, and updated one-on-one guidance is there as the next step if you want a full plan built around it.",
+          "It's a free test first. The result gives you real direction on its own, and updated personal guidance is there as the next step if you want a full plan built around it.",
       },
     ],
   }),
