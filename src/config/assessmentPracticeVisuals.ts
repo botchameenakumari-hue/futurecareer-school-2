@@ -129,7 +129,7 @@ export const ASSESSMENT_COVER_GROUPS: Record<string, keyof typeof ASSESSMENT_COV
   "career-aptitude-test-for-students": "decision",
   "career-inclination-test": "decision",
   "career-interest-test": "decision",
-  "career-role-test": "work",
+  "career-role-test": "decision",
   "career-test": "decision",
   "career-test-for-8th-graders": "study",
   "entrepreneurial-aptitude-test": "work",
