@@ -14974,7 +14974,7 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 
 **H1:** PCM career options: real paths after 12th, not just engineering  
 **Category:** career-options · **Words:** 4624 · **H2 sections:** 22 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — article-specific hero and six responsive supporting visuals are on main; full-page render/output audit remains** · social image is article-specific JPG
 
 **Findings**
 1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “PCM career options: real paths after 12th, not just…”.
@@ -14984,72 +14984,21 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 
 **Current images**
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+- Hero: `pcm-career-options-hero.jpg` (1600×900), eager-loaded; social image: `pcm-career-options-social.jpg` (1200×630).
+- Six body figures use responsive desktop/mobile SVG pairs: at-a-glance, path buckets, maths without coding, engineering fit check, government route map, and course doubt reset.
+- The route-specific figure links now resolve to the article assets. The category fallback and sitewide page-card cleanup remains tracked separately.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `pcm-career-options.webp`, `pcm-career-options-detail.webp`, `pcm-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `pcm-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `pcm-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a Class 11-12 student with a parent or sibling nearby, a living-room sofa with notebooks on a low table. Props that belong to “PCM career options: real paths after 12th, not just engineering”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: PCM career options: real paths after 12th, not just engineering
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `pcm-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: PCM career options include engineering, software, research, architecture, and quant paths.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why PCM career options feel more confusing than they should / PCM career options: the real path buckets after 12th / Choose PCM career options by work style, not only by subject labels / If you like maths but not coding, PCM career options are still strong / If you do not want default engineering, PCM still gives you strong…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “PCM career options: real paths after 12th, not just engineering”
-- Title attribute: At a glance: PCM career options: real paths after 12th, not just…
-- Caption (also keep the key point in the HTML text): PCM career options include engineering, software, research, architecture, and quant paths.
-**V2 — Comparison table** (place after the H2 “PCM career options: the real path buckets after 12th” #paths)
-- File: `pcm-career-options-comparison-pcm-career-options-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list of twenty labels is not useful.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: Software, data, and… | Students who enjoy logic… | One of the strongest PCM… / Row: Quant, statistics, and… | Students who like maths… | This lane can become… / Row: Engineering and applied… | Students who like… | Still a strong route, but… / Row: Architecture and planning | Students who mix spatial… | This is not a casual… / Row: Pure sciences and research | Students who truly enjoy… | A strong path for the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “PCM career options: the real path buckets after 12th”: Path bucket | Best for | Reality check; Software, data, and… | Students who…; Quant…
-- Title attribute: PCM career options: the real path buckets after 12th
-- Caption (also keep the key point in the HTML text): A flat list of twenty labels is not useful.
-**V3 — Comparison table** (place after the H2 “If you like maths but not coding, PCM career options are still strong” #maths-no-coding)
-- File: `pcm-career-options-comparison-like-maths-but-coding.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is a common blind spot.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path family | Why it can still fit / Row: Architecture, planning… | Good when you like… / Row: Statistics, pure maths… | Useful when you genuinely… / Row: Core engineering with… | Better fit for students… / Row: Physics, research, and… | Strong for students who…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “If you like maths but not coding, PCM career options…”: Path family | Why it can still fit; Architecture, planning… | Good when…; Statistics…
-- Title attribute: If you like maths but not coding, PCM career options are still strong
-- Caption (also keep the key point in the HTML text): This is a common blind spot.
-**V4 — Decision tree by situation** (place after the H2 “If you do not want default engineering, PCM still gives you strong options” #not-engineering)
-- File: `pcm-career-options-decision-want-default-engineering-pcm.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is where many students panic too early.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It sounds prestigious from far away. / You only know the exam, not the work. / You are copying what everyone else is doing. / You can explain why the actual work fits you. / You have tested interest with small proof already.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “If you do not want default engineering, PCM still…”: It sounds prestigious from far away.; You only know the exam, not the work.…
-- Title attribute: If you do not want default engineering, PCM still gives you strong…
-- Caption (also keep the key point in the HTML text): This is where many students panic too early.
-**V5 — Linear process chain or roadmap** (place after the H2 “PCM routes into government, defense, and public sector jobs” #govt-defense)
-- File: `pcm-career-options-linear-pcm-routes-into-government.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Many families associate PCM with only private engineering or NEET.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Defense and armed forces / Research and public sector units / NDA (National Defence Academy): Entry into the Army, Navy, and Air Force through a… / Technical Entry Scheme (TES): Direct entry into the Army as a Short Service Commissioned… / Air Force AFCAT: Entry into the Air Force's technical, flying, and ground duty branches.… / ISRO and DRDO: Scientist/Engineer-B posts are filled through ISRO Centralised Recruitment… / PSUs (Public Sector Undertakings): BHEL, ONGC, NTPC, IOCL, and GAIL recruit through GATE…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry salary ₹15–25 LPA all-in with non-monetary benefits. | A GATE-qualified B.Tech can lead to stable government-sector engineering roles at ₹8–15 LPA + perks. | Entry-level deck officers and engineers earn ₹3–5 LPA onshore; at sea, the earning potential is significantly higher (₹6–15 LPA tax-free for some ranks).
-- Alt: Linear process chain or roadmap for “PCM routes into government, defense, and public sector…”: Defense and armed forces; Research and public sector units; NDA…
-- Title attribute: PCM routes into government, defense, and public sector jobs
-- Caption (also keep the key point in the HTML text): Many families associate PCM with only private engineering or NEET.
-**V6 — Decision tree by situation** (place after the H2 “If you already joined a PCM course and now you doubt it” #already-joined)
-- File: `pcm-career-options-decision-already-joined-pcm-course.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This happens more often than people admit.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Do not panic and overreact in one bad week. Doubt is not proof that the whole path is… / Map what still transfers. Maths, physics reasoning, discipline, communication, and any… / Build proof in the lane you are curious about. Use a side project, short tool-based… / Review the move with cost and timing in mind. A small early correction is usually cheaper…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “If you already joined a PCM course and now you doubt it”: Do not panic and overreact in one bad…; Map what still transfers. Maths……
-- Title attribute: If you already joined a PCM course and now you doubt it
-- Caption (also keep the key point in the HTML text): This happens more often than people admit.
+**Completed in this pass**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+1. Replaced the broken six WebP figure references with responsive SVG pairs and retained their captions and descriptive alt/title text.
+2. Corrected the path-buckets mobile SVG canvas to 780×1770.
+3. Corrected hero dimensions to 1600×900 and added a descriptive title; the social JPG is available at 1200×630.
 
----
+**Still pending**
+
+- Render the full page at 390px and 1280px and inspect generated HTML/image loading.
+- Confirm page-specific Open Graph and Twitter metadata resolve to the social JPG.
+- Continue the sitewide per-category fallback and page-card cleanup.
 
 ### /blog/career-options/pcm-with-computer-science-career-options/
 
