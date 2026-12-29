@@ -9291,6 +9291,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'skills',
+    slug: 'learn-sales-without-a-sales-job',
+    title: "Learn Sales Without a Sales Job: A 90-Day Practice Plan",
+    description:
+      "Learn sales without a sales job by selling something small to real people. Where to practise, a 90-day plan, what to say and how to read your numbers.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 9,
+  },
+  {
+    categorySlug: 'portfolio-proof-of-work',
+    slug: 'prove-communication-skill-to-employer',
+    title: "How to Prove Communication Skill to an Employer: 6 Proofs",
+    description:
+      "Prove communication skill to an employer with six small work samples: what each one shows, how it gets checked, a sample email and a two-minute talk.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'portfolio-proof-of-work',
+    slug: 'prove-ai-skills-to-employers',
+    title: "How to Prove AI Skills to Employers: A 4-Part Work Sample",
+    description:
+      "Prove AI skills to employers with a four-part work sample: the task, the before and after, what you checked and what you kept away from AI. With examples.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 8,
+  },
+  {
+    categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
     description:
