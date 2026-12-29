@@ -9236,6 +9236,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 7,
   },
   {
+    categorySlug: 'portfolio-proof-of-work',
+    slug: 'build-portfolio-without-clients',
+    title: "Build a Portfolio Without Clients: Samples Buyers Can Check",
+    description:
+      "Build a portfolio without clients: write your own brief, make three honest samples, test them on a real person and turn them into a first paid job.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'how-to-choose-one-skill-when-interested-in-many',
+    title: "How to Choose One Skill When Interested in Many Things",
+    description:
+      "How to choose one skill when interested in many: park the rest, score three, try two and give one a fair run. Nothing you like has to be deleted.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'skills',
+    slug: 'skill-return-on-time-calculator',
+    title: "Skill Return on Time Calculator: Is It Worth Your Hours?",
+    description:
+      "Free skill return on time calculator. Count learning, selling and working hours, see what each hour really returns, and compare two skills.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
