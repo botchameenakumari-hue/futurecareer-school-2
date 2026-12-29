@@ -110,73 +110,27 @@ I inspected the cover, social crop, all six desktop visuals, and all six mobile 
 ### /blog/career-options/best-paying-jobs-for-humanities-students-india/
 
 **H1:** Best paying jobs for humanities students India: ranked by real pay, not prestige  
-**Category:** career-options · **Words:** 4468 · **H2 sections:** 15 · **Search priority:** P1 (6 clicks, 838 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific 1200×630 JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Best paying jobs for humanities students India: ranked by…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/best-paying-jobs-for-humanities-students-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“How this ranking…”, “The ranking: 7 paths by…”, “1. Law through CLAT and…”, “2. Policy and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The historical fallback findings were stale. The current page uses its own editorial cover, a separate social crop, and five supporting visuals positioned beside the sections they explain. Each supporting visual has a mobile-specific version. The route source points to these authored assets rather than the old generic category and generated page-card artwork.
 
-**Current images**
+- **Cover:** an open humanities book connects to policy, product, newsroom, and navigation cues. It fits the article’s premise that a degree is a starting point and different paths require different proof.
+- **Corporate communications workflow:** verify the source, translate what changed, and give each audience a clear next step. The mobile version retains all three stages and the portfolio-proof prompt.
+- **UX writing portfolio evidence:** an explicitly illustrative button rewrite leads into a case-study evidence trail. The image and caption tell readers to use a real case for a portfolio.
+- **Pay-route factors:** separates entry gate, employer sector, and senior role scope. It says these examples do not promise a salary, and the caption says to compare each factor with current evidence before inferring pay.
+- **Skill portfolio chain:** connects subject knowledge to an adjacent skill, visible work, and a specific lane; the conclusion says this does not guarantee income.
+- **Path test:** asks readers to make a small work sample, get practitioner feedback, price the first years, and judge fit by doing the work. Its mobile version preserves all four checks.
+- **Social crop:** the article has its own 1200×630 JPEG for social metadata.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+I inspected the cover, social crop, five desktop supporting visuals, and all five mobile versions. All 12 current image files are below 200 KB; the largest is the mobile pay-route visual at 159,512 bytes. The cover loads eagerly with high fetch priority. Supporting images have descriptive alt text, titles, and captions in the route source.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `best-paying-jobs-for-humanities-students-india.webp`, `best-paying-jobs-for-humanities-students-india-detail.webp`, `best-paying-jobs-for-humanities-students-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `best-paying-jobs-for-humanities-students-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `best-paying-jobs-for-humanities-students-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a Class 12 or first-year medical aspirant, a school or college corridor bench. Props that belong to “Best paying jobs for humanities students India: ranked by real pay, not prestige”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Best paying jobs for humanities students India: ranked by real pay…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `best-paying-jobs-for-humanities-students-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Best paying jobs for humanities students India, ranked by actual salary progression: law, UX writing, policy…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): How this ranking actually works / The ranking: 7 paths by real pay / 1. Law through CLAT and NLUs / 2. Policy and management consulting / 3. HR and L&D leadership
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Best paying jobs for humanities students India: ranked by real pay…”
-- Title attribute: At a glance: Best paying jobs for humanities students India: ranked…
-- Caption (also keep the key point in the HTML text): Best paying jobs for humanities students India, ranked by actual salary progression: law, UX writing, policy consulting, HR and L&D, corporate…
-**V2 — Comparison table** (place after the H2 “The ranking: 7 paths by real pay” #ranked-table)
-- File: `best-paying-jobs-for-humanities-students-india-comparison-ranking-paths-real-pay.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Compare entry pay and ceiling side by side before reading the detail on each path below.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic entry pay | Realistic senior… | What decides the gap / Row: Law (CLAT to NLU to law… | Rs 3.6-4.8 LPA at a… | Rs 40 LPA-plus as a… | CLAT rank plus college… / Row: Policy and management… | Rs 16-24 LPA at MBB/Big… | Rs 55 LPA-plus (Rs 5.5… | A postgraduate degree… / Row: HR and L&D leadership | Rs 2.5-5 LPA as an HR… | Rs 25-42 LPA as Head of… | Sector choice (IT, BFSI… / Row: Corporate communications | Rs 3-5 LPA as a comms… | Rs 19.9-55 LPA as Head of… | A regulated-sector… / Row: UX writing and content… | Rs 6-10 LPA at a mid-size… | Rs 15-32 LPA as a senior… | A portfolio of shipped…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic entry pay Realistic senior ceiling What decides the gap Law (CLAT to NLU to law firm) Rs 3.6-4.8 LPA at a non-top NLU; Rs 12-20 LPA at a top-5 NLU into a top firm Rs 40 LPA-plus as a senior associate or partner track by year 8-10 CLAT rank plus 
-- Alt: Comparison table for “The ranking: 7 paths by real pay”: Path | Realistic entry pay |…; Law (CLAT to NLU to law… | Rs 3.6-4.8…; Policy and management… | Rs 16-24…
-- Title attribute: The ranking: 7 paths by real pay
-- Caption (also keep the key point in the HTML text): Compare entry pay and ceiling side by side before reading the detail on each path below.
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “4. Corporate communications” #comms)
-- File: `best-paying-jobs-for-humanities-students-india-stat-corporate-communications.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Corporate communications rewards the same writing and issue-tracking instincts that make someone good at…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Corporate communications rewards the same writing and issue-tracking instincts… / How you get in A content writer, PR associate, or corporate communications… / The real pay split The regulated-sector premium is real and shows up early…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The real pay split The regulated-sector premium is real and shows up early Entry-level content and communications roles typically start around Rs 3-5 LPA. | Corporate affairs and government-relations-adjacent communications roles pay noticeably more once you have 3-4 years of experience and a track record with a regulated employer. | Where the ceiling is high Head of Corporate Communications is a genuinely well-paid senior track The average pay for a Head of Corporate Communications in India runs around Rs 41.6 lakh a year, with the typical range spanning roughly Rs 19.9-55 lakh depending 
-- Alt: Stat panel or bar chart (only the numbers listed) for “4. Corporate communications”: Corporate communications rewards the…; How you get in A content writer, PR……
-- Title attribute: 4. Corporate communications
-- Caption (also keep the key point in the HTML text): Corporate communications rewards the same writing and issue-tracking instincts that make someone good at journalism or policy work, but inside a…
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “5. UX writing and content strategy” #ux-writing)
-- File: `best-paying-jobs-for-humanities-students-india-stat-writing-content-strategy.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the newest lane on this list, and the one with the least family recognition, even though it currently…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the newest lane on this list, and the one with the least family… / How you get in A portfolio of shipped product copy, UX case studies, or content… / The real pay split Product and tech companies pay meaningfully more than…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The real pay split Product and tech companies pay meaningfully more than agencies UX writers in India commonly earn between Rs 8-18 lakh a year at product companies, with average reported pay around Rs 17.1 lakh once you include senior and specialised roles. | Where the ceiling is high Content strategy in IT and fintech is one of the fastest-growing humanities-adjacent lanes A content strategist working in a high-demand sector such as IT or fintech can expect a salary range of roughly Rs 15-32 lakh, with SaaS-focuse
-- Alt: Stat panel or bar chart (only the numbers listed) for “5. UX writing and content strategy”: This is the newest lane on this list…; How you get in A portfolio of…
-- Title attribute: 5. UX writing and content strategy
-- Caption (also keep the key point in the HTML text): This is the newest lane on this list, and the one with the least family recognition, even though it currently pays some of the fastest-growing…
-**V5 — Comparison table** (place after the H2 “Why some paths have a low pay ceiling” #ceiling)
-- File: `best-paying-jobs-for-humanities-students-india-comparison-some-paths-have-low.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The gap between a Rs 8 LPA humanities career and a Rs 50 LPA one is rarely about the subject you studied.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: What raises the… | Low-ceiling example | High-ceiling example / Row: A licensing or… | Clinical psychology… | CLAT-gated corporate law… / Row: The role sits inside a… | Generalist reporting… | BFSI or pharma corporate… / Row: Growth requires a… | Staying a reporter… | Reporter to managing…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The gap between a Rs 8 LPA humanities career and a Rs 50 LPA one is rarely about the subject you studied.
-- Alt: Comparison table for “Why some paths have a low pay ceiling”: What raises the… | Low-ceiling…; A licensing or… | Clinical…; The role sits inside a… | Generalist…
-- Title attribute: Why some paths have a low pay ceiling
-- Caption (also keep the key point in the HTML text): The gap between a Rs 8 LPA humanities career and a Rs 50 LPA one is rarely about the subject you studied.
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for image placement, scaling, overflow, and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Recheck any pay or salary claims in the article against their linked sources before treating them as current. The supporting artwork reviewed here avoids presenting a salary guarantee.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current set. The visuals are article-specific and explain useful work samples, route factors, and practical checks. No replacement is proposed from this review.
 
 ---
 
