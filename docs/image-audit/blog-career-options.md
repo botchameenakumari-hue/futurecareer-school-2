@@ -14873,74 +14873,21 @@ The route has an article-specific illustrated hero and six new explanatory visua
 
 **H1:** Medical Laboratory Science Career Options in India: The Real Path Map  
 **Category:** career-options · **Words:** 4081 · **H2 sections:** 16 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ARTICLE VISUALS REVIEWED; TEMPLATE CLEANUP AND FULL-PAGE CHECK PENDING**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Medical Laboratory Science Career Options in India: The…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/medical-laboratory-science-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What lab science work…”, “DMLT vs BMLT vs BSc…”, “The real employer…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current article-specific visuals**
 
-**Current images**
+- Hero: `medical-laboratory-science-career-options-hero.webp`; social image: `medical-laboratory-science-career-options-social.jpg`.
+- Five body visuals: at-a-glance summary, DMLT/BMLT/BSc MLT comparison, career ladder, pay by stage, and government-vs-private comparison.
+- Career ladder and pay charts now have dedicated desktop and mobile SVG variants. Their text and layout were reviewed from rendered previews. The desktop ladder’s senior-scientist label and the government and lab-ownership pay rows were adjusted to wrap inside their cards.
+- The mobile ladder and pay chart previews are legible, with no overlap or footnote collision.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+**Still to resolve**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `medical-laboratory-science-career-options.webp`, `medical-laboratory-science-career-options-detail.webp`, `medical-laboratory-science-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `medical-laboratory-science-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `medical-laboratory-science-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a Class 12 or first-year medical aspirant, a quiet public library table. Props that belong to “Medical Laboratory Science Career Options in India: The Real Path Map”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Medical Laboratory Science Career Options in India: The Real Path Map
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `medical-laboratory-science-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Medical laboratory science career options in India: DMLT vs BMLT entry, real pay by employer, NABL…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on medical laboratory science career options / How this differs from paramedical scope and biomedical science / What lab science work actually involves day to day / DMLT vs BMLT vs BSc MLT: entry routes compared / The registration gate, and a separate government-exam gate
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Medical Laboratory Science Career Options in India: The Real Path Map”
-- Title attribute: At a glance: Medical Laboratory Science Career Options in India: The…
-- Caption (also keep the key point in the HTML text): Medical laboratory science career options in India: DMLT vs BMLT entry, real pay by employer, NABL accreditation, and the path to owning a diagnostic…
-**V2 — Comparison table** (place after the H2 “DMLT vs BMLT vs BSc MLT: entry routes compared” #entry-routes)
-- File: `medical-laboratory-science-career-options-comparison-dmlt-bmlt-bsc-mlt.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Three real entry points exist, and they lead to different starting points in the career ladder below.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | Duration | Entry requirement | What it actually gets… / Row: DMLT (Diploma in Medical… | 2 years, some colleges… | 10+2 PCB (Science with… | Fastest, cheapest route… / Row: BMLT / B.MLS (Bachelor of… | 3-4 years including a… | 10+2 PCB; state or… | Opens supervisory roles… / Row: M.Sc in Medical… | 2 years after a BMLT or a… | BMLT or a related… | Needed for teaching…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Route Duration Entry requirement What it actually gets you DMLT (Diploma in Medical Laboratory Technology) 2 years, some colleges add a short internship 10+2 PCB (Science with Biology); merit-based or college-level entrance in most states Fastest, cheapest rou | Keep total course spending at or under roughly 10% of your family's realistic education budget as a starting guardrail, and only go higher for a specific, verifiable reason — real NABL/clinical lab access and a track record of placement outcomes, not campus pr
-- Alt: Comparison table for “DMLT vs BMLT vs BSc MLT: entry routes compared”: Route | Duration | Entry requirement…; DMLT (Diploma in Medical… | 2 years…; BMLT / B.MLS…
-- Title attribute: DMLT vs BMLT vs BSc MLT: entry routes compared
-- Caption (also keep the key point in the HTML text): Three real entry points exist, and they lead to different starting points in the career ladder below.
-**V3 — Linear process chain or roadmap** (place after the H2 “The career ladder, technologist to lab owner” #career-ladder)
-- File: `medical-laboratory-science-career-options-linear-career-ladder-technologist-lab.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Inside any of the employer types above, the real ladder looks like this.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Inside any of the employer types above, the real ladder looks like this. / 01 Lab technologist Entry point at a diagnostic chain, hospital lab, or… / 02 Senior lab scientist / section in-charge Owns a full lab section, trains…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): This rung typically needs 3-6 years of hands-on experience. | Honest take A salaried lab-tech career in this field caps out somewhere around Rs 11-18 LPA even at a senior quality-manager level in a large chain, and that ceiling is fixed by someone else's pay band.
-- Alt: Linear process chain or roadmap for “The career ladder, technologist to lab owner”: Inside any of the employer types…; 01 Lab technologist Entry point at a…; 02…
-- Title attribute: The career ladder, technologist to lab owner
-- Caption (also keep the key point in the HTML text): Inside any of the employer types above, the real ladder looks like this.
-**V4 — Comparison table** (place after the H2 “Real pay by employer type and experience” #pay-table)
-- File: `medical-laboratory-science-career-options-comparison-real-pay-employer-type.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Stage Typical pay DMLT graduate, entry-level (diagnostic chain or hospital lab) Roughly Rs 1.5-2.5 LPA BMLT /…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical pay / Row: DMLT graduate… | Roughly Rs 1.5-2.5 LPA / Row: BMLT / B.MLS graduate… | Roughly Rs 2.5-4.5 LPA / Row: Senior lab scientist /… | Roughly Rs 3.5-6 LPA / Row: Lab manager / quality… | Roughly Rs 6-11 LPA / Row: Government lab… | A fixed government pay…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical pay DMLT graduate, entry-level (diagnostic chain or hospital lab) Roughly Rs 1.5-2.5 LPA BMLT / B.MLS graduate, entry-level Roughly Rs 2.5-4.5 LPA Senior lab scientist / section in-charge (3-6 years experience) Roughly Rs 3.5-6 LPA Lab manager / 
-- Alt: Comparison table for “Real pay by employer type and experience”: Stage | Typical pay; DMLT graduate… | Roughly Rs 1.5-2.5…; BMLT / B.MLS graduate… | Roughly Rs…
-- Title attribute: Real pay by employer type and experience
-- Caption (also keep the key point in the HTML text): Stage Typical pay DMLT graduate, entry-level (diagnostic chain or hospital lab) Roughly Rs 1.5-2.5 LPA BMLT / B.MLS graduate, entry-level Roughly Rs…
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “Government labs vs private diagnostic chains” #govt-vs-private)
-- File: `medical-laboratory-science-career-options-asymmetrical-government-labs-private-diagnostic.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Beyond the recruitment-exam hurdle already covered above, the two routes trade off differently once you are…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A fixed, predictable pay scale that rises with grade and years of service, not market… / Pension-linked retirement benefits and stronger job security than most private diagnostic… / Selection is through a separate, genuinely competitive recruitment exam (RRB paramedical… / Faster hiring, and starting pay in metro corporate hospitals or chains often beats a… / A real promotion path toward section in-charge, lab manager, and quality manager exists…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Government labs vs private diagnostic chains”: A fixed, predictable pay scale that…; Pension-linked retirement benefits……
-- Title attribute: Government labs vs private diagnostic chains
-- Caption (also keep the key point in the HTML text): Beyond the recruitment-exam hurdle already covered above, the two routes trade off differently once you are actually working.
+1. The shared category fallback and generated page-card visuals are still present for this route; remove these route-level template visuals and their generated route files as planned in this audit.
+2. The article’s hero/social metadata and all body figure alt text, titles, and captions still need a final source-level check against the images.
+3. Full-page rendering at 390 px and 1280 px remains pending. No project build or verification command has been run.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/mht-cet-pcb-career-options/
 
