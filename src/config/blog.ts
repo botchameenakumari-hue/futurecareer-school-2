@@ -198,6 +198,21 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     secondaryCtaHref: '/services/career-counselling-and-career-guidance/',
   },
   {
+    slug: 'business-ownership',
+    title: 'Business Ownership',
+    description:
+      'Turn a skill into something you own: fixed offers, products, first hires, and checks on whether the work can run without you.',
+    primaryIntents: [
+      'business without investment',
+      'productize a service',
+      'start a business from a skill',
+      'business that runs without you',
+    ],
+    exampleSlugs: ['how-to-productize-consulting-service-india'],
+    primaryCtaHref: '/services/career-counselling-and-career-guidance/career-coaching-for-entrepreneurs/',
+    secondaryCtaHref: '/career-skills-compass/',
+  },
+  {
     slug: 'job-search',
     title: 'Job Search',
     description:
@@ -9529,6 +9544,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Freelancer Pipeline Tracker: Will Next Month's Money Arrive?",
     description:
       "Free freelancer pipeline tracker: list each job from enquiry to payment, see booked, overdue and quoted money, and your gap for the next 30 days.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'freelancer-capacity-planner',
+    title: "Freelancer Capacity Planner: How Many Clients Can I Handle?",
+    description:
+      "Freelancer capacity planner: see how many clients you can handle from your real weekly hours, current work, a heavy week and a 70% planning limit.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'revision-limit-clause-wording',
+    title: "Revision Limit Clause Wording: Free Builder and Examples",
+    description:
+      "Revision limit clause wording you can copy: rounds included, what one round means, reply time, extra round price and a free builder. Not legal advice.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'how-to-productize-consulting-service-india',
+    title: "How to Productize a Consulting Service in India: 3 Offers",
+    description:
+      "Productize consulting in India: turn repeat advice into a paid diagnosis, a fixed project and monthly support. Free planner for price and hours.",
     publishedAtISO: '2026-12-30',
     readTimeMinutes: 7,
   },

@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^freelancer-capacity-planner$/, "A full client list can still be a job you own, because income stops when your hours stop.", "Keep part of each week unplanned and turn repeated work into a package before adding more clients.", ["Track one real week.","Test a heavy week before you say yes.","Write down one repeated task."]),
+  R(/^revision-limit-clause-wording$/, "A price with open-ended changes can fall below what your hours are worth.", "Fix the number of rounds, say what one round is and price the next one before you start it.", ["Count your last change hours.","Ask for one combined list.","Note why changes were asked."]),
+  R(/^how-to-productize-consulting-service-india$/, "A neat package does not create demand.", "Sell a small paid diagnosis first, then package only what keeps repeating.", ["List your last ten jobs.","Write one diagnosis offer.","Ask buyers about the problem."]),
   R(/^savings-rate-calculator-years-to-retire-india$/, "A high savings rate on a small income still leaves a far-off date.", "Keep spending sensible, then raise what you earn and put a fixed share of each rise into ownership.", ["Use your real spending.","Test a lower return.","Raise earning power."]),
   R(/^how-much-income-do-i-need-to-retire-in-15-years$/, "A salary alone rarely closes a 15 year gap.", "Work out the income the date needs, then build skills and ownership that can reach it.", ["Price future spending.","Compare with today.","Plan the gap."]),
   R(/^is-my-skill-in-demand-how-to-check$/, "Lists of hot skills do not show that anyone will pay you.", "Read live openings and ask real buyers before you study for months.", ["Count recent openings.","Ask ten buyers.","Sell one small task."]),
@@ -184,6 +187,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "freelancer-capacity-planner": "Freelance capacity",
+  "revision-limit-clause-wording": "Revision limits",
+  "how-to-productize-consulting-service-india": "Productizing consulting",
   "savings-rate-calculator-years-to-retire-india": "Savings rate",
   "how-much-income-do-i-need-to-retire-in-15-years": "Retiring in 15 years",
   "is-my-skill-in-demand-how-to-check": "Skill demand",

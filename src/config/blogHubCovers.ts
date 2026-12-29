@@ -71,6 +71,10 @@ export const blogHubCovers: Record<string, { key: string; alt: string }> = {
     "key": "after-class-10",
     "alt": "A student draws a geometric construction beside a pressed leaf in an exercise book"
   },
+  "business-ownership": {
+    "key": "skills-without-degree",
+    "alt": "A learner builds a prototype beside a portfolio notebook and laptop"
+  },
   "portfolio-proof-of-work": {
     "key": "skills-without-degree",
     "alt": "A learner builds a prototype beside a portfolio notebook and laptop"
