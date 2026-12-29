@@ -14893,74 +14893,21 @@ The route has an article-specific illustrated hero and six new explanatory visua
 
 **H1:** MHT-CET PCB career options: the courses CET actually admits you to  
 **Category:** career-options · **Words:** 3880 · **H2 sections:** 16 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — SIX ARTICLE VISUALS ON MAIN; FULL-PAGE RENDER AND OUTPUT AUDIT PENDING**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “MHT-CET PCB career options: the courses CET actually admits…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/mht-cet-pcb-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What MHT-CET actually is”, “What CET admits you to”, “What CET doesn”, “PCB exam pattern”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current article-specific visuals**
 
-**Current images**
+- Hero photo: `mht-cet-pcb-career-options-hero.jpg` (1600×900). Social image: `mht-cet-pcb-career-options-social.jpg` (1200×630). Page source now points to both files and supplies descriptive alt, title, caption, and matching dimensions.
+- Five body visuals: at-a-glance overview; complete seven-course comparison; MHT-CET vs NEET comparison; registration-to-seat process; and degree-to-work map.
+- Replaced the previous course comparison after its rendered preview clipped the lower rows and omitted biotechnology and food technology. The replacement desktop and mobile SVGs include all seven course families listed in the article.
+- Rendered previews were reviewed for both desktop/mobile variants of the new course comparison and degree-to-work map. Text fits, and all course rows are visible.
+- The current page source does not include the old generic category fallback or page-card figures. `BaseLayout.astro` no longer imports `BlogFallbackVisual`; the audit’s previous description of that component was stale. Repository-wide deletion of old unused category/page-card assets is still governed by the sitewide per-category cleanup.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 90%, 91%… of the page, i.e. after the article).
+**Still pending**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `mht-cet-pcb-career-options.webp`, `mht-cet-pcb-career-options-detail.webp`, `mht-cet-pcb-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `mht-cet-pcb-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `mht-cet-pcb-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a Class 12 or first-year medical aspirant, a family dining table in the evening. Props that belong to “MHT-CET PCB career options: the courses CET actually admits you to”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: MHT-CET PCB career options: the courses CET actually admits you to
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `mht-cet-pcb-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: MHT-CET PCB career options include B.Pharm, Pharm.D, agriculture, and biotech degrees.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What MHT-CET actually is, and why "CET" and "NEET" keep getting mixed… / What an MHT-CET PCB score actually gets you into / What MHT-CET does not get you into — the part that trips up families / MHT-CET PCB exam pattern: marks, subjects, and timing / MHT-CET vs NEET for PCB students
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “MHT-CET PCB career options: the courses CET actually admits you to”
-- Title attribute: At a glance: MHT-CET PCB career options: the courses CET actually…
-- Caption (also keep the key point in the HTML text): MHT-CET PCB career options include B.Pharm, Pharm.D, agriculture, and biotech degrees.
-**V2 — Comparison table** (place after the H2 “What an MHT-CET PCB score actually gets you into” #admits)
-- File: `mht-cet-pcb-career-options-comparison-mht-cet-pcb-score.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most generic "PCB career options" advice skips entirely.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Course | What it actually… / Row: B.Pharm and Pharm.D | The core pharmacy route… / Row: BSc Agriculture and… | Biology (not maths) is… / Row: BSc (Hons) Forestry | A PCB-only entry point… / Row: BFSc (Fisheries Science) | Also a PCB-only route… / Row: Agribusiness Management | A management-leaning…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “What an MHT-CET PCB score actually gets you into”: Course | What it actually…; B.Pharm and Pharm.D | The core…; BSc Agriculture and… | Biology…
-- Title attribute: What an MHT-CET PCB score actually gets you into
-- Caption (also keep the key point in the HTML text): This is the part most generic "PCB career options" advice skips entirely.
-**V3 — Comparison table** (place after the H2 “MHT-CET PCB exam pattern: marks, subjects, and timing” #pattern)
-- File: `mht-cet-pcb-career-options-comparison-mht-cet-pcb-exam.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The PCB paper is built very differently from NEET, and that difference changes how you should prepare and how…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Subject | Marks | Questions | Note / Row: Biology (Botany + Zoology) | 100 | 100 | Highest weightage in the… / Row: Physics | 50 | 50 | Shared paper structure… / Row: Chemistry | 50 | 50 | Shared paper structure…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The paper totals 200 marks, runs as a computer-based test, and gives you 180 minutes. | There is no negative marking, and roughly 20% of questions draw from the Class 11 syllabus with the remaining 80% from Class 12.
-- Alt: Comparison table for “MHT-CET PCB exam pattern: marks, subjects, and timing”: Subject | Marks | Questions | Note; Biology (Botany + Zoology) | 100 |…; Physics | 50…
-- Title attribute: MHT-CET PCB exam pattern: marks, subjects, and timing
-- Caption (also keep the key point in the HTML text): The PCB paper is built very differently from NEET, and that difference changes how you should prepare and how you should feel about a single wrong…
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “MHT-CET vs NEET for PCB students” #cet-vs-neet)
-- File: `mht-cet-pcb-career-options-asymmetrical-mht-cet-neet-pcb.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once you know what each exam actually opens, the comparison gets much simpler.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): One national exam, 720 marks, negative marking on every wrong answer. / Opens MBBS, BDS, and AYUSH courses across the whole country. / A single all-India rank drives admission almost everywhere. / Very high stakes per question; one bad guess costs you real rank. / A Maharashtra state exam, 200 marks, no negative marking.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): NEET One national exam, 720 marks, negative marking on every wrong answer. | MHT-CET (PCB group) A Maharashtra state exam, 200 marks, no negative marking.
-- Alt: Asymmetrical pros-and-cons comparison for “MHT-CET vs NEET for PCB students”: One national exam, 720 marks…; Opens MBBS, BDS, and AYUSH courses…; A single all-India…
-- Title attribute: MHT-CET vs NEET for PCB students
-- Caption (also keep the key point in the HTML text): Once you know what each exam actually opens, the comparison gets much simpler.
-**V5 — Linear process chain or roadmap** (place after the H2 “Step-by-step: from CET registration to an actual admitted seat” #process)
-- File: `mht-cet-pcb-career-options-linear-step-step-cet-registration.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Sitting the exam is the easy part.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Register on the official CET Cell portal during the January-February window. Applications… / Sit the PCB paper in the April exam window. The test is computer-based, 180 minutes, all… / Wait for the result and your percentile, not a raw score. MHT-CET reports a percentile… / Register for CAP (Centralised Admission Process) and fill your choices. This is a… / Work through the CAP rounds and confirm your seat. Recent years have run three to four…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The test is computer-based, 180 minutes, all MCQs, and covers roughly 20% Class 11 and 80% Class 12 syllabus.
-- Alt: Linear process chain or roadmap for “Step-by-step: from CET registration to an actual…”: Register on the official CET Cell…; Sit the PCB paper in the April exam……
-- Title attribute: Step-by-step: from CET registration to an actual admitted seat
-- Caption (also keep the key point in the HTML text): Sitting the exam is the easy part.
+1. Render the whole article at 390 px and 1280 px and inspect image placement and page layout.
+2. Confirm the final generated HTML contains the intended article figures and social metadata. No project build or verification command has been run.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/mortuary-science-careers-india/
 
