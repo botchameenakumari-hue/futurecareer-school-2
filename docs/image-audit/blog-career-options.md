@@ -58,81 +58,26 @@ All five supporting visuals have separate mobile versions. The artwork was inspe
 ### /blog/career-options/best-careers-for-introverts-in-india/
 
 **H1:** Best careers for introverts in India: the fit test, not just a job list  
-**Category:** career-options · **Words:** 5147 · **H2 sections:** 16 · **Search priority:** P1 (1 clicks, 232 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific social JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Best careers for introverts in India: the fit test, not…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/best-careers-for-introverts-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What is actually…”, “The Fit Checkpoint…”, “The 4 real lanes that…”, “Lane 1: Deep-focus…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The historical generic-fallback findings were stale. The current article has a purpose-made illustrated cover, its own social crop, and six supporting visuals placed beside their topics. The six supporting visuals also have dedicated mobile variants.
 
-**Current images**
+- The cover shows one-to-one listening with team discussion in view, which fits the article’s point that introversion does not mean avoiding people.
+- The fit test turns a personality label into checks for contact rhythm, task texture, recovery, and one real role.
+- The “quiet job” comparison replaces four job-list assumptions with checks for actual tasks, contact, ambiguity, and market evidence.
+- The research visual separates mixed group-level findings from an individual career decision, then points to observable workweek conditions.
+- The four-part worksheet asks about weekly fit, route cost, current demand, and where human judgment remains as AI changes a role.
+- The ambivert chart clearly limits its numbers to a U.S. outbound call-center sample. The article and image report 340 representatives over three months and 24%/32% higher revenue; the underlying Grant study supports these numbers and also makes clear this is sales revenue, not a general career or salary prediction.
+- The final visual pairs three common career assumptions with checks that can be tried in real work.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
+All current desktop and mobile artwork was inspected, including the responsive cover and social crop. The mobile versions preserve complete copy. The 2013 sales-study figures were checked against the linked primary paper.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `best-careers-for-introverts-in-india.webp`, `best-careers-for-introverts-in-india-detail.webp`, `best-careers-for-introverts-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `best-careers-for-introverts-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `best-careers-for-introverts-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Best careers for introverts in India: the fit test, not just a job list”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Best careers for introverts in India: the fit test, not just a job…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `best-careers-for-introverts-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Best careers for introverts in India go beyond a generic job list - the real filter is energy pattern…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "quiet job" lists miss the real question / What is actually different in an introvert's brain / The Fit Checkpoint before you pick a lane / The 4 real lanes that fit an introvert's energy / Lane 1: Deep-focus technical and analytical work
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Best careers for introverts in India: the fit test, not just a job…”
-- Title attribute: At a glance: Best careers for introverts in India: the fit test, not…
-- Caption (also keep the key point in the HTML text): Best careers for introverts in India go beyond a generic job list - the real filter is energy pattern, deep-work capacity, and proof style.
-**V2 — Self-assessment checklist** (place after the H2 “Why "quiet job" lists miss the real question” #myth)
-- File: `best-careers-for-introverts-in-india-self-quiet-job-lists-miss.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Type "best careers for introverts" into any search engine and you get nearly identical lists: librarian…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It repeats the same five job titles regardless of what specifically drains or energises… / It treats "quiet" and "low-social" as the same thing, when a research role with constant… / It rarely separates energy pattern (social recovery need) from ambiguity tolerance… / It skips real Indian salary, demand, and hiring-pattern data entirely, leaving you with a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “Why "quiet job" lists miss the real question”: It repeats the same five job titles…; It treats "quiet" and "low-social" as…; It…
-- Title attribute: Why "quiet job" lists miss the real question
-- Caption (also keep the key point in the HTML text): Type "best careers for introverts" into any search engine and you get nearly identical lists: librarian, accountant, writer, programmer, sometimes…
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “What is actually different in an introvert's brain” #brain)
-- File: `best-careers-for-introverts-in-india-asymmetrical-actually-different-introvert-brain.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is not vibes-based personality talk - there is real neuroscience behind why certain work environments…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is not vibes-based personality talk - there is real neuroscience behind… / Understanding the mechanism helps you evaluate any job by its actual daily… / The neurochemical difference Extroverts run on a more reactive dopamine pathway…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “What is actually different in an introvert's brain”: This is not vibes-based personality…; Understanding the mechanism…
-- Title attribute: What is actually different in an introvert's brain
-- Caption (also keep the key point in the HTML text): This is not vibes-based personality talk - there is real neuroscience behind why certain work environments feel effortless to one person and…
-**V4 — Comparison table** (place after the H2 “The Fit Checkpoint before you pick a lane” #checkpoint)
-- File: `best-careers-for-introverts-in-india-comparison-fit-checkpoint-before-pick.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before picking any path, run it through The 4-Checkpoint Protocol : Fit (your energy pattern and work style)…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Checkpoint | What to actually ask… / Row: Fit | Does the role match your… / Row: Context | What life stage are you… / Row: Market | Is there real, current… / Row: Survival | Does the role still need…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The Fit Checkpoint before you pick a lane”: Checkpoint | What to actually ask…; Fit | Does the role match your…; Context | What life stage are…
-- Title attribute: The Fit Checkpoint before you pick a lane
-- Caption (also keep the key point in the HTML text): Before picking any path, run it through The 4-Checkpoint Protocol : Fit (your energy pattern and work style), Context (your life stage and financial…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The ambivert data nobody puts in these lists” #ambivert)
-- File: `best-careers-for-introverts-in-india-stat-ambivert-data-nobody-puts.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most people are not pure introverts or pure extroverts - they sit somewhere in the middle, and that middle…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Most people are not pure introverts or pure extroverts - they sit somewhere in… / Adam Grant's 2013 Wharton sales study found ambiverts earned 24% more revenue… / The reason: ambiverts naturally shift between talking and listening, which lets…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Adam Grant's 2013 Wharton sales study found ambiverts earned 24% more revenue than introverts and 32% more than extroverts over a three-month sales period, while pure introverts and pure extroverts performed at roughly the same level as each other.
-- Alt: Stat panel or bar chart (only the numbers listed) for “The ambivert data nobody puts in these lists”: Most people are not pure introverts…; Adam Grant's 2013…
-- Title attribute: The ambivert data nobody puts in these lists
-- Caption (also keep the key point in the HTML text): Most people are not pure introverts or pure extroverts - they sit somewhere in the middle, and that middle position turns out to be a genuine…
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes introverts make when picking a career” #mistakes)
-- File: `best-careers-for-introverts-in-india-mistakes-mistakes-introverts-make-picking.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the mismatch does not come from picking the "wrong" industry - it comes from a handful of reasoning…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Treating "introvert" as a finished career answer. A personality label narrows the search… / Assuming quiet automatically means low-social. A lab job with constant meetings and… / Avoiding leadership because "introverts can't lead". Research from Wharton found… / Picking total isolation over sustainable structure. A fully solo job with zero human… / Waiting to feel fully confident before building any proof. Confidence in a chosen lane…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The real filters are task mix, energy pattern, and tolerance for the unglamorous 80% of any role, not the label itself. | Research from Wharton found introverted leaders drove 28% higher productivity from proactive teams than extroverted leaders did, because introverted leaders are more likely to let good ideas from the team surface instead of dominating the room with their own e
-- Alt: Mistakes versus smarter move panel for “Mistakes introverts make when picking a career”: Treating "introvert" as a finished…; Assuming quiet automatically means……
-- Title attribute: Mistakes introverts make when picking a career
-- Caption (also keep the key point in the HTML text): Most of the mismatch does not come from picking the "wrong" industry - it comes from a handful of reasoning errors that show up again and again in…
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for placement, scaling, overflow, and caption wrapping. Source-level responsive markup and artwork were inspected; a rendered-page check has not been completed.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current set. No generic replacements or new supporting visuals are needed based on this review.
 
 ---
 
