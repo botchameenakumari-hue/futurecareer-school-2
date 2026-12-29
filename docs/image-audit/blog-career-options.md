@@ -14954,82 +14954,21 @@ The old RED entry’s fallback-component description no longer matches current s
 
 **H1:** PCB career options: the honest lane-by-lane map after Class 12  
 **Category:** career-options · **Words:** 6285 · **H2 sections:** 17 · **Search priority:** P3 (0 clicks, 0 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — HERO AND FIVE BODY VISUALS PRESENT; FULL-PAGE RENDER PENDING**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “PCB career options: the honest lane-by-lane map after Class…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/pcb-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“PCB is a starting key…”, “The NEET seat and rank…”, “PCB career options in…”, “Entry gates, checked…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current article-specific visuals**
 
-**Current images**
+- The route has its own hero and social image, with descriptive figure metadata.
+- Five body visuals: at-a-glance summary; official entry-gate map; parent decision checklist; first short test; and an eight-lane career overview.
+- The eight-lane desktop and mobile SVGs were rendered and reviewed. All eight lane labels and their short entry notes fit. The four existing body-image previews were also reviewed; their content is readable and no clipping was found in those image previews.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 93%, 94%… of the page, i.e. after the article).
+**Still pending**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `pcb-career-options.webp`, `pcb-career-options-detail.webp`, `pcb-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `pcb-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `pcb-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a Class 12 or first-year medical aspirant, a school or college corridor bench. Props that belong to “PCB career options: the honest lane-by-lane map after Class 12”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: PCB career options: the honest lane-by-lane map after Class 12
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `pcb-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: PCB career options in eight lanes, from MBBS and nursing to pharma and health-tech, with NEET seat maths…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): PCB is a starting key, not a career / The NEET seat and rank maths / PCB career options, sorted into eight lanes / Entry gates, checked against official notices / Why "without NEET" keeps shifting
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “PCB career options: the honest lane-by-lane map after Class 12”
-- Title attribute: At a glance: PCB career options: the honest lane-by-lane map after…
-- Caption (also keep the key point in the HTML text): PCB career options in eight lanes, from MBBS and nursing to pharma and health-tech, with NEET seat maths, verified entry gates and a test for your…
-**V2 — Self-assessment checklist** (place after the H2 “PCB is a starting key, not a career” #not-a-career)
-- File: `pcb-career-options-self-pcb-starting-key-career.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Students ask questions like "what if NEET does not work out?", "is there anything besides MBBS?" and "which…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): NEET UG, which feeds MBBS, BDS, BAMS, BHMS, BUMS, BVSc and AH, and in a growing number of… / State counselling for B.Pharm and Pharm.D at PCI-approved colleges. / CUET UG for BSc life sciences at central universities, and the ICAR route into… / IISER Aptitude Test for the five-year BS-MS science programmes. / Every BSc, BA, BCom, BBA, law and design route that has no stream rule at all.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “PCB is a starting key, not a career”: NEET UG, which feeds MBBS, BDS, BAMS…; State counselling for B.Pharm and…; CUET UG for BSc life…
-- Title attribute: PCB is a starting key, not a career
-- Caption (also keep the key point in the HTML text): Students ask questions like "what if NEET does not work out?", "is there anything besides MBBS?" and "which field has good scope and pay without…
-**V3 — Comparison table** (place after the H2 “The NEET seat and rank maths” #neet-maths)
-- File: `pcb-career-options-comparison-neet-seat-rank-maths.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Look at the numbers once, calmly, because they explain why planning only around one exam is risky.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Numbers | The sum / Row: Appeared to qualified | About 20 lakh appeared… | 11.21 / 20 = about 56… / Row: Qualified to any MBBS seat | 11.21 lakh qualified… | 11,21,000 / 1,40,664 =… / Row: Qualified to a government… | 11.21 lakh qualified… | 11,21,000 / 64,121 =… / Row: Qualified to any… | 11.21 lakh qualified… | About 5 qualifiers per… / Row: Second filter… | About 2.66 lakh appeared… | 2,65,980 / 86,360 = about…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Close to 20 lakh candidates appeared in NEET UG 2026 (held 21 June 2026) 11.21 lakh qualified when NTA declared the result on 16 July 2026 About 1.41 lakh MBBS seats in the NMC matrix revised on 21 September 2026: 64,121 government and 76,543 private (1,40,664 | Among the 11.21 lakh who qualified, that is about eight qualified candidates for each MBBS seat. | Stage Numbers The sum Appeared to qualified About 20 lakh appeared, 11.21 lakh qualified 11.21 / 20 = about 56 percent cleared the qualifying line, but qualifying is not a seat Qualified to any MBBS seat 11.21 lakh qualified, 1,40,664 MBBS seats 11,21,000 / 1,
-- Alt: Comparison table for “The NEET seat and rank maths”: Stage | Numbers | The sum; Appeared to qualified | About 20 lakh…; Qualified to any MBBS seat | 11.21…
-- Title attribute: The NEET seat and rank maths
-- Caption (also keep the key point in the HTML text): Look at the numbers once, calmly, because they explain why planning only around one exam is risky.
-**V4 — Comparison table** (place after the H2 “Entry gates, checked against official notices” #entry-gates)
-- File: `pcb-career-options-comparison-entry-gates-checked-against.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Save this table.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | Entry gate | What to check / Row: MBBS, BDS, BAMS, BHMS… | NEET UG | In 2026 the General/EWS… / Row: BSc Nursing (Andhra… | Appearing in NEET UG | The Dr NTR University of… / Row: BPT and BOT | Class 12 marks for… | NCAHP wrote to UGC in… / Row: Optometry, nutrition and… | Reports conflict; check… | A December 2025 NCAHP… / Row: Psychology and… | University or institute… | NCAHP's January 2026…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Route Entry gate What to check MBBS, BDS, BAMS, BHMS, BUMS, BVSc and AH NEET UG In 2026 the General/EWS qualifying line was the 50th percentile (reported as about 213 marks out of 720) and OBC/SC/ST the 40th (about 177). | BSc Nursing (Andhra Pradesh) Appearing in NEET UG The Dr NTR University of Health Sciences notification for 2026-27 asks for Physics, Chemistry, Biology and English in Class 12, with 45% in science subjects (40% for SC, ST and BC) and appearance in NEET UG 202 | BPT and BOT Class 12 marks for 2026-27; NEET planned from 2027-28 NCAHP wrote to UGC in March 2026 that NEET is not mandatory for BPT and BOT in 2026-27, citing logistics, and deferred it to 2027-28.
-- Alt: Comparison table for “Entry gates, checked against official notices”: Route | Entry gate | What to check; MBBS, BDS, BAMS, BHMS… | NEET UG | In…; BSc Nursing…
-- Title attribute: Entry gates, checked against official notices
-- Caption (also keep the key point in the HTML text): Save this table.
-**V5 — Decision tree** (place after the H2 “What parents should check” #parents)
-- File: `pcb-career-options-decision-parents-should-check.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Ask for the approval, not the brochure.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Ask for the approval, not the brochure. The regulator or council approval, the attached… / Do the total-cost sum for every year. Add tuition, hostel, exam and clinical fees for the… / Keep one backup running in parallel. A backup lane is not a lack of faith. It protects… / Let the student describe the daily work. If your child can explain what a nurse, a lab…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree for “What parents should check”: Ask for the approval, not the…; Do the total-cost sum for every year.…; Keep one backup running in parallel.…
-- Title attribute: What parents should check
-- Caption (also keep the key point in the HTML text): Ask for the approval, not the brochure.
-**V6 — Decision tree** (place after the H2 “Your first short test” #first-test)
-- File: `pcb-career-options-decision-first-short-test.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A short test beats months of opinions.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Pick two lanes, not five. Choose the two that survive the 4-Checkpoint Protocol. Drop the… / Read the real eligibility page for each. Use the official portal named in the entry-gate… / See the work once. Arrange a short visit, a call or a shadowing day with someone in each… / Make one small proof piece per lane. A one-page patient-education note, a literature… / Decide, write it down and tell your family. Write the choice, the reason, the budget and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree for “Your first short test”: Pick two lanes, not five. Choose the…; Read the real eligibility page for…; See the work once. Arrange a short…
-- Title attribute: Your first short test
-- Caption (also keep the key point in the HTML text): A short test beats months of opinions.
+1. Render the full page at 390 px and 1280 px and inspect image placement and overall article layout.
+2. Confirm the generated HTML contains the authored figures and correct social image. No project build or verification command has been run.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+The previous RED entry’s generic-fallback description is outdated: current `BaseLayout.astro` does not import `BlogFallbackVisual`. Removing old unused category/page-card assets remains part of sitewide per-category cleanup.
 
----
 
 ### /blog/career-options/pcm-career-options/
 
