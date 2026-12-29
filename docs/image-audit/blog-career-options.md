@@ -190,81 +190,29 @@ I inspected the current cover, four desktop supporting visuals, and their five m
 ### /blog/career-options/biotechnology-careers-abroad/
 
 **H1:** Biotechnology Career Abroad: USA, Canada, and Australia, Decided Honestly  
-**Category:** career-options · **Words:** 5899 · **H2 sections:** 16 · **Search priority:** P1 (1 clicks, 192 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific 1200×630 JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Biotechnology Career Abroad: USA, Canada, and Australia…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/biotechnology-careers-abroad*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What”, “The one route that…”, “The real decision…”, “Canada: PGWP and where…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The old generic-fallback findings were stale. The page has an editorial cover, a separate social crop, and six supporting visuals placed beside the country and route sections. Every visual has a mobile-specific version.
 
-**Current images**
+- **Cover:** a student weighs three study and biotech-work routes across distinct campus and city settings. The art is editorial and text-free; the social crop carries the same subject.
+- **Route summary:** connects the study-to-work route, portable skill lane, country rules, and financial runway, and says a destination name alone does not make a career route.
+- **Route map:** explains the common study, work-window, and employer-proof sequence beside the narrower direct-sponsorship route. It warns that a work window does not guarantee employment.
+- **US work-authorisation chart:** separates F-1 study, 12-month OPT, the eligible 24-month STEM OPT extension, and FY2027 wage-weighted H-1B selection. The graphic says STEM eligibility depends on the exact degree code and that selection is not visa approval. I checked these claims against [USCIS OPT guidance](https://www.uscis.gov/working-in-the-united-states/stem-employment-pathways/nonimmigrant-pathways-for-stem-employment-in-the-united-states) and [USCIS H-1B cap guidance](https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations-and-fashion-models/h-1b-cap-season).
+- **Australia 485 chart:** separates the first graduate-work stream from the regional second stream. Its Indian-national master’s and doctorate stay periods, and the second stream’s 1–2 year range, match [Home Affairs guidance](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/second-post-higher-education-work). The graphic labels its rule check as December 2026 and points readers back to current eligibility.
+- **Sponsorship preparation:** gives five concrete actions before arrival: adapt the CV, name a lane, track vacancies, talk to alumni, and show research proof.
+- **Cost comparison:** shows the article’s Canada, US, and Australia two-year all-in estimates and labels them as planning estimates, not quotes. It asks readers to get current quotes and allow for exchange-rate changes.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+I inspected the cover and social crop, all six desktop supporting visuals, and the mobile versions of the cover and all six figures. All 16 files in the route directory are below 250 KB; the largest current asset is the portrait cover at 249,768 bytes. The route source includes captions and descriptive alt/title text. A separate landscape file, `biotechnology-careers-abroad-hero.webp`, remains in the directory but is not referenced by the current page.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `biotechnology-careers-abroad.webp`, `biotechnology-careers-abroad-detail.webp`, `biotechnology-careers-abroad-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `biotechnology-careers-abroad-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `biotechnology-careers-abroad-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a student and parent comparing study-abroad costs, a family dining table in the evening. Props that belong to “Biotechnology Career Abroad: USA, Canada, and Australia, Decided Honestly”: passport, university brochures, a cost spreadsheet printout. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Biotechnology Career Abroad: USA, Canada, and Australia, Decided…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `biotechnology-careers-abroad-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Biotechnology career abroad, decided honestly: the real USA, Canada, Australia visa-to-job route, real costs…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What "biotechnology career abroad" actually means / The one route that actually works, and the one that mostly doesn't / The real decision before you compare countries / USA: OPT, the H-1B lottery, and the real biotech clusters / Canada: PGWP, and where the biotech jobs actually sit
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Biotechnology Career Abroad: USA, Canada, and Australia, Decided…”
-- Title attribute: At a glance: Biotechnology Career Abroad: USA, Canada, and Australia…
-- Caption (also keep the key point in the HTML text): Biotechnology career abroad, decided honestly: the real USA, Canada, Australia visa-to-job route, real costs, OPT/PGWP/485 odds, and when India wins…
-**V2 — Linear process chain or roadmap** (place after the H2 “The one route that actually works, and the one that mostly doesn't” #route)
-- File: `biotechnology-careers-abroad-linear-one-route-actually-works.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before comparing countries, get clear on which of these two paths you are actually planning for.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The dominant, realistic route. Structured post-study work windows exist specifically for… / International recruiters expect this path. It is what their hiring pipelines and visa… / Still requires a real budget, a real lane decision, and a real backup plan — it is a… / Realistic mainly for senior PhD-level researchers with published work, or bioprocess/GMP… / Sometimes possible through an intra-company transfer, if you already work at an MNC's…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “The one route that actually works, and the one that…”: The dominant, realistic route.…; International recruiters expect this……
-- Title attribute: The one route that actually works, and the one that mostly doesn't
-- Caption (also keep the key point in the HTML text): Before comparing countries, get clear on which of these two paths you are actually planning for.
-**V3 — Comparison table** (place after the H2 “USA: OPT, the H-1B lottery, and the real biotech clusters” #usa)
-- File: `biotechnology-careers-abroad-comparison-usa-opt-lottery-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The USA is still the most-searched destination for a reason: it has the deepest biotech industry in the world…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | What happens | The realistic risk / Row: F-1 student visa, MS or… | A biotechnology… | Most biotech master's… / Row: Optional Practical… | 12 months of work… | This is your first real… / Row: STEM OPT extension | An additional 24 months… | Requires your employer to… / Row: H-1B lottery | A wage-weighted lottery.… | You typically get one…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage What happens The realistic risk F-1 student visa, MS or PhD A biotechnology, bioinformatics, or bioengineering master's (usually 1.5-2 years) or a funded PhD at a US university. | A PhD often is, through a research or teaching assistantship, but selection is competitive and the commitment runs 4-6 years. | Optional Practical Training (OPT) 12 months of work authorisation tied to your degree, usable with any employer in your field.
-- Alt: Comparison table for “USA: OPT, the H-1B lottery, and the real biotech…”: Stage | What happens | The realistic…; F-1 student visa, MS or… | A…; Optional Practical……
-- Title attribute: USA: OPT, the H-1B lottery, and the real biotech clusters
-- Caption (also keep the key point in the HTML text): The USA is still the most-searched destination for a reason: it has the deepest biotech industry in the world by funding and headcount.
-**V4 — Comparison table** (place after the H2 “Australia: the 485 visa and the Melbourne-Sydney split” #australia)
-- File: `biotechnology-careers-abroad-comparison-australia-485-visa-melbourne.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Australia's biotech industry is smaller than the US or Canada's by absolute headcount, but it is dense…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Visa stream | Typical duration | Who qualifies / Row: Standard coursework… | Usually 2 years | Most applicants, under 35… / Row: Master's by research or… | Usually 3 years | Research-master's and PhD… / Row: Second 485 / bridge into… | Not guaranteed | From around mid-2026, a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Visa stream Typical duration Who qualifies Standard coursework master's / bachelor's stream Usually 2 years Most applicants, under 35 years old at the time of application (reduced from under 50 starting 1 July 2024). | Master's by research or PhD stream Usually 3 years Research-master's and PhD graduates get a longer window, plus an age exception up to 49 for this category and for Hong Kong/BN(O) passport holders. | A 2-year Australian biotech master's typically costs AUD 130,000-170,000 all-in (roughly ₹72-95 lakh) — the most expensive of the three countries covered here, even before the higher visa fee.
-- Alt: Comparison table for “Australia: the 485 visa and the Melbourne-Sydney split”: Visa stream | Typical duration | Who…; Standard coursework… | Usually 2…; Master's by…
-- Title attribute: Australia: the 485 visa and the Melbourne-Sydney split
-- Caption (also keep the key point in the HTML text): Australia's biotech industry is smaller than the US or Canada's by absolute headcount, but it is dense, well-funded per capita, and anchored by one…
-**V5 — Linear process chain or roadmap** (place after the H2 “Build your sponsorship odds before you land, not after” #proof)
-- File: `biotechnology-careers-abroad-linear-build-sponsorship-odds-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most students treat the job search as something that starts after arriving.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Build a country-specific resume or CV format before you apply for anything — a US resume… / Build a target-employer list specific to your lane and city cluster. The clusters named… / Track real open roles months before you need one, using LinkedIn and sector-specific… / Reach out to alumni from your specific program who already work in your target country.… / Treat your thesis, capstone, or research project as real proof of work — something you…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Build your sponsorship odds before you land, not after”: Build a country-specific resume or CV…; Build a target-employer list…
-- Title attribute: Build your sponsorship odds before you land, not after
-- Caption (also keep the key point in the HTML text): Most students treat the job search as something that starts after arriving.
-**V6 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The real cost and the financial risk nobody puts on the brochure” #money)
-- File: `biotechnology-careers-abroad-stat-real-cost-financial-risk.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Treat a large biotech-abroad loan as high risk specifically because repayment depends on three things you do…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Treat a large biotech-abroad loan as high risk specifically because repayment… / Run the numbers honestly. / If a family's total education budget across degrees is, say, ₹40-50 lakh, and a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): If a family's total education budget across degrees is, say, ₹40-50 lakh, and a single biotech master's abroad costs ₹55 lakh to ₹95 lakh on its own, that one degree already exceeds the whole family's education budget before counting the undergraduate years —  | Use roughly 10-25% of your family's total education budget as a strict planning ceiling for the abroad component specifically, and test that number against your family's actual financial security, not against what feels achievable on paper.
-- Alt: Stat panel or bar chart (only the numbers listed) for “The real cost and the financial risk nobody puts on…”: Treat a large biotech-abroad loan as…; Run the numbers…
-- Title attribute: The real cost and the financial risk nobody puts on the brochure
-- Caption (also keep the key point in the HTML text): Treat a large biotech-abroad loan as high risk specifically because repayment depends on three things you do not control: whether you win a lottery…
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for placement, scaling, overflow, and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Recheck the three all-in cost estimates against the cited tuition, living-cost, and exchange-rate inputs. The graphics preserve the article figures and label them as estimates, but that calculation was not independently re-run in this audit.
+3. Decide whether to remove or reuse the unreferenced landscape `biotechnology-careers-abroad-hero.webp`. Its content was inspected; it resembles the current social crop and no replacement is proposed.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current referenced set. The six support visuals explain route choice, country rules, preparation, and financial exposure. No new image is proposed from this review.
+
 
 ---
 
