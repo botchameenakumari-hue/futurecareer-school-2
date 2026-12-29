@@ -162,74 +162,28 @@ I inspected the cover, social crop, all four desktop supporting visuals, and all
 
 ### /blog/career-options/biotechnology-career-path/
 
-**H1:** Biotechnology career path: the real 10-15 year roadmap, role by role  
-**Category:** career-options · **Words:** 4029 · **H2 sections:** 10 · **Search priority:** P1 (3 clicks, 158 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**H1:** Biotechnology Career Path: The Real 10–15 Year Roadmap, Role by Role  
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific 1200×630 JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Biotechnology career path: the real 10-15 year roadmap…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/biotechnology-career-path*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Where the roadmap…”, “The four-stage climb…”, “Three real progression…”, “Skills and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The historical fallback findings were stale. The current article uses an editorial cover, its own social crop, and four supporting visuals placed beside the relevant sections. Each visual has responsive mobile artwork. The route source references the current cover and four support pairs, with descriptive alt text and captions.
 
-**Current images**
+- **Cover:** hand-printed illustration connects lab research, quality and regulatory work, and bioinformatics through distinct rising paths.
+- **Career stages:** four stages explain how ownership changes from protocol work to projects, workstreams, and team outcomes; separate track endpoints show how the paths diverge. The captions explicitly say stage ranges are guides, not a countdown.
+- **Switch or stay:** a decision tree compares when a new employer adds a rung with when staying compounds regulatory trust, mentorship, or proof.
+- **Stalls and portable evidence:** five common career stalls are paired with a practical action, such as recording owned work or checking credential eligibility.
+- **Course-fee check:** makes a clearly labeled planning example tangible: a ₹5 lakh family budget, a near-10% guide, an above-20% caution point, and the arithmetic for a ₹50,000 fee. It states that these are planning rules, not quoted course fees, and that low-cost learning needs a lighter check.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+I inspected the current cover, four desktop supporting visuals, and their five mobile versions. All 12 files in the route directory are below 250 KB; the current portrait cover is 247,094 bytes. The unused landscape file `biotechnology-career-path-hero.webp` is also in the directory but is not referenced by the current route source; its content was inspected separately.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `biotechnology-career-path.webp`, `biotechnology-career-path-detail.webp`, `biotechnology-career-path-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `biotechnology-career-path-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `biotechnology-career-path-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a quiet public library table. Props that belong to “Biotechnology career path: the real 10-15 year roadmap, role by role”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Biotechnology career path: the real 10-15 year roadmap, role by role
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `biotechnology-career-path-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career path in biotechnology, mapped year by year: real designations from entry to team lead, three named…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Where the biotechnology career path actually starts / The four-stage climb: what actually changes every few years / Three real progression tracks, named and mapped / The skills and certifications that unlock each transition / MSc and PhD: when they actually speed up the roadmap, and when they…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Biotechnology career path: the real 10-15 year roadmap, role by role”
-- Title attribute: At a glance: Biotechnology career path: the real 10-15 year roadmap…
-- Caption (also keep the key point in the HTML text): Career path in biotechnology, mapped year by year: real designations from entry to team lead, three named tracks, and the skills that unlock each…
-**V2 — Comparison table** (place after the H2 “Three real progression tracks, named and mapped” #tracks)
-- File: `biotechnology-career-path-comparison-three-real-progression-tracks.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Biotechnology career" hides at least three genuinely different climbs.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Role | What you're actually… / Row: Years 0-2 | Junior Bioinformatics… | Runs existing pipelines… / Row: Years 2-5 | Bioinformatics Analyst /… | Builds and modifies… / Row: Years 5-8 | Senior Bioinformatics… | Owns the full analysis… / Row: Years 8-12 | Bioinformatics Team Lead… | Manages 3-6 analysts… / Row: Years 12-15+ | Director of Computational… | Sets data strategy across… / Bioinformatics analyst to computational biology team lead
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Three real progression tracks, named and mapped”: Stage | Role | What you're actually…; Years 0-2 | Junior Bioinformatics… |…; Years 2-5 |…
-- Title attribute: Three real progression tracks, named and mapped
-- Caption (also keep the key point in the HTML text): "Biotechnology career" hides at least three genuinely different climbs.
-**V3 — Comparison table** (place after the H2 “The skills and certifications that unlock each transition” #skills)
-- File: `biotechnology-career-path-comparison-skills-certifications-unlock-each.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Years on the job alone rarely move you to the next designation.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Transition | Bench track | QC-to-regulatory track | Bioinformatics track / Row: Entry to Independent… | GLP-compliant… | GMP fundamentals, basic… | Python/R fluency, comfort… / Row: Independent to Senior… | Statistical design of… | OOS root-cause analysis… | NGS pipeline tools… / Row: Senior to first… | People-management basics… | RAC certification… | Cloud infrastructure… / Row: Leadership entry to… | Hiring and team-building… | Multi-market regulatory… | Cross-functional…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The skills and certifications that unlock each…”: Transition | Bench track |…; Entry to Independent… |…; Independent to Senior… | Statistical…
-- Title attribute: The skills and certifications that unlock each transition
-- Caption (also keep the key point in the HTML text): Years on the job alone rarely move you to the next designation.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Switch employers or stay put? The honest trade-off at each stage” #switch-stay)
-- File: `biotechnology-career-path-asymmetrical-switch-employers-stay-put.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most roadmap advice skips entirely, and it changes real decisions between years 2 and 12.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Bench and QC roles, where internal promotion budgets are limited and a new employer will… / Any stage where your current employer has no clear next designation above you, regardless… / Bioinformatics, once you have one complete, ownable pipeline you can describe end-to-end… / Regulatory affairs, where trust compounds with a stable, consistent submission history… / Any stage where you are actively building one of The 3 Promotion Levers below and a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Switch employers or stay put? The honest trade-off at…”: Bench and QC roles, where internal…; Any stage where your…
-- Title attribute: Switch employers or stay put? The honest trade-off at each stage
-- Caption (also keep the key point in the HTML text): This is the part most roadmap advice skips entirely, and it changes real decisions between years 2 and 12.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that stall the climb” #mistakes)
-- File: `biotechnology-career-path-mistakes-mistakes-stall-climb.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Staying purely technical for 8+ years with no visible ownership.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Staying purely technical for 8+ years with no visible ownership. Real depth at the bench… / Chasing a PhD without a target role in mind. A PhD adds four to six years and matters… / Treating quality and regulatory literacy as "someone else's job". Bench scientists and… / Never writing down what you actually did. When you want to switch tracks or employers, an… / Waiting for the company to fund your certification. RAC, Six Sigma, and cloud…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): A 10-15 year climb is not a countdown.
-- Alt: Mistakes versus smarter move panel for “Mistakes that stall the climb”: Staying purely technical for 8+ years…; Chasing a PhD without a target role…; Treating…
-- Title attribute: Mistakes that stall the climb
-- Caption (also keep the key point in the HTML text): Staying purely technical for 8+ years with no visible ownership.
+**Still open**
+1. Check the fully rendered page at 360, 390, 768, and 1366 px for image placement, scaling, overflow, and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Recheck the article’s 10–15 year timeline and course-budget heuristics against their cited support and keep the rule-of-thumb framing visible.
+3. Decide whether to remove or reuse the unreferenced landscape `biotechnology-career-path-hero.webp`. No asset change was made because the current editorial cover and social crop already serve the live page.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current referenced set. The four supporting visuals explain career stages, employer decisions, common stalls, and a course-fee planning example. No replacement is proposed from this review.
+
 
 ---
 
