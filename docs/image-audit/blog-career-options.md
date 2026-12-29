@@ -2662,84 +2662,27 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 ### /blog/career-options/teaching-vs-corporate-career-india-which-to-choose/
 
 **H1:** Teaching vs corporate career India: which to choose, decided honestly  
-**Category:** career-options · **Words:** 4602 · **H2 sections:** 12 · **Search priority:** P1 (2 clicks, 344 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Re-audited:** 2026-12-29
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Teaching vs corporate career India: which to choose…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/teaching-vs-corporate-career-india-which-to-choose*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Teaching”, “Corporate Career India…”, “The short answer”, “Income trajectory…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Status: RE-AUDITED — page-specific visuals in place; responsive cover and mobile chart updates shipped**
 
-**Current images**
+The earlier “generic fallback only” findings below this route were stale. The current page has an article-specific paper-collage cover, a separate social image, and supporting visuals for the decision, pay measures, offer comparison, weekly rhythm, personal fit checks, and career re-entry.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
+**Current visual state**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `teaching-vs-corporate-career-india-which-to-choose.webp`, `teaching-vs-corporate-career-india-which-to-choose-detail.webp`, `teaching-vs-corporate-career-india-which-to-choose-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `teaching-vs-corporate-career-india-which-to-choose-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `teaching-vs-corporate-career-india-which-to-choose-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Teaching vs corporate career India: which to choose, decided honestly”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Teaching vs corporate career India: which to choose, decided honestly
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `teaching-vs-corporate-career-india-which-to-choose-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Teaching vs corporate career India which to choose: real income trajectories, job security, academic calendar…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to teaching vs corporate career India which to choose / Income trajectory: teaching vs corporate, stage by stage / Job security: the real gap, not the assumed one / Academic calendar vs corporate hours: the weekly reality / The meaning and impact factor, honestly weighed
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Teaching vs corporate career India: which to choose, decided honestly”
-- Title attribute: At a glance: Teaching vs corporate career India: which to choose…
-- Caption (also keep the key point in the HTML text): Teaching vs corporate career India which to choose: real income trajectories, job security, academic calendar vs corporate hours, and the honest…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “The short answer to teaching vs corporate career India which to choose” #short-answer)
-- File: `teaching-vs-corporate-career-india-which-to-choose-asymmetrical-short-answer-teaching-corporate.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: There is no universal winner here, and any article that hands you one has not actually looked at how…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): There is no universal winner here, and any article that hands you one has not… / Teaching wins on predictability: a fixed calendar, an automatic pay ladder on… / Corporate work wins on ceiling and speed: pay can grow faster through job…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The short answer to teaching vs corporate career India…”: There is no universal winner here…; Teaching wins on…
-- Title attribute: The short answer to teaching vs corporate career India which to choose
-- Caption (also keep the key point in the HTML text): There is no universal winner here, and any article that hands you one has not actually looked at how differently these two paths pay out over ten…
-**V3 — Comparison table** (place after the H2 “Income trajectory: teaching vs corporate, stage by stage” #income)
-- File: `teaching-vs-corporate-career-india-which-to-choose-comparison-income-trajectory-teaching-corporate.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most comparisons on this keyword either quote a single flattering number for teaching or a single flattering…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Career stage | Corporate | Teaching / Row: Entry level | Roughly Rs 3.5-8 LPA for… | Government PRT/TGT scales… / Row: Mid-career, 8-12 years | Wide range, but a… | A government teacher on… / Row: What moves the number most | Job switches for a raise… | Government scale…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Career stage Corporate Teaching Entry level Roughly Rs 3.5-8 LPA for a fresher in IT services, sales, operations, or a general corporate role, with wide variation by sector and city. | Government PRT/TGT scales start near Rs 35,400-44,900 basic under the 7th Pay Commission (plus DA and HRA, pushing gross meaningfully higher); private school teachers typically earn 50-70% of the equivalent government salary, roughly Rs 20,000-50,000 a month d | Mid-career, 8-12 years Wide range, but a corporate professional who has switched jobs 2-3 times for role upgrades is commonly in the Rs 12-30 LPA band, with outliers well above that in tech, finance, and management roles.
-- Alt: Comparison table for “Income trajectory: teaching vs corporate, stage by…”: Career stage | Corporate | Teaching; Entry level | Roughly Rs 3.5-8 LPA…; Mid-career…
-- Title attribute: Income trajectory: teaching vs corporate, stage by stage
-- Caption (also keep the key point in the HTML text): Most comparisons on this keyword either quote a single flattering number for teaching or a single flattering number for corporate work.
-**V4 — Comparison table** (place after the H2 “Academic calendar vs corporate hours: the weekly reality” #rhythm)
-- File: `teaching-vs-corporate-career-india-which-to-choose-comparison-academic-calendar-corporate-hours.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Work-life rhythm is where this decision is usually won or lost in practice, more than the salary chart.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Aspect | Corporate | Teaching / Row: Daily working hours | Typically 8-10 official… | School hours are fixed… / Row: Annual time off | Statutory and company… | Summer break, winter… / Row: Predictability of the week | Highly variable by role… | The academic calendar is… / Row: Pressure type | Pressure is often… | Pressure is concentrated…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Honest take A 2025 survey found 72% of Indian employees report feeling burned out at some point in their current role, up from 58% just three years earlier, and IT-sector workers report some of the highest hours of any industry.
-- Alt: Comparison table for “Academic calendar vs corporate hours: the weekly…”: Aspect | Corporate | Teaching; Daily working hours | Typically 8-10…; Annual time off |…
-- Title attribute: Academic calendar vs corporate hours: the weekly reality
-- Caption (also keep the key point in the HTML text): Work-life rhythm is where this decision is usually won or lost in practice, more than the salary chart.
-**V5 — Linear process chain or roadmap** (place after the H2 “Use The 4-Checkpoint Protocol before you commit to either path” #checkpoint)
-- File: `teaching-vs-corporate-career-india-which-to-choose-linear-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A salary chart and a calendar comparison cannot tell you which one fits your actual life and finances.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A salary chart and a calendar comparison cannot tell you which one fits your… / The 4-Checkpoint Protocol narrows this decision to what genuinely matters for… / 01 Biology Teaching rewards people who get real energy from explaining the same…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Can your household absorb a pay cut of 30-60% for the first several years if you move from a mid-level corporate role into teaching, especially in a private school?
-- Alt: Linear process chain or roadmap for “Use The 4-Checkpoint Protocol before you commit to…”: A salary chart and a calendar…; The 4-Checkpoint Protocol narrows…; 01…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit to either path
-- Caption (also keep the key point in the HTML text): A salary chart and a calendar comparison cannot tell you which one fits your actual life and finances.
-**V6 — Decision tree by situation** (place after the H2 “The re-entry problem: what happens if you leave corporate and want to go back” #re-entry)
-- File: `teaching-vs-corporate-career-india-which-to-choose-decision-entry-problem-happens-leave.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most "should I become a teacher" articles skip entirely, and it is often the most…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the part most "should I become a teacher" articles skip entirely, and… / 01 The resume gap reads differently depending on the direction Moving from… / A recruiter hiring for a corporate role after a multi-year teaching stint will…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “The re-entry problem: what happens if you leave…”: This is the part most "should I…; 01 The resume gap reads differently…; A…
-- Title attribute: The re-entry problem: what happens if you leave corporate and want to…
-- Caption (also keep the key point in the HTML text): This is the part most "should I become a teacher" articles skip entirely, and it is often the most consequential part of the decision if there is any…
+- The page cover now uses a 768 × 1152 portrait collage; the existing 1200 × 630 social preview remains separate.
+- At-a-glance, short-answer, weekly-rhythm, checkpoint, and re-entry graphics have dedicated desktop and phone files.
+- Teaching-pay and corporate-offer SVGs now have phone variants at 400 × 790. Their 16 px smallest body labels remain at least 14 px when scaled to a 360 px display width.
+- The pay visual keeps KVS basic pay separate from private-school self-reported monthly medians. Its caption links the KVS scale and the private salary sample.
+- The weekly-rhythm visual labels the 48.8% figure as 2025, India-wide, all employed people, and not corporate-only. Its caption links the report and calculation method.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Manual review**
+
+The collage cover and all supporting desktop visuals were opened; all paired phone graphics were opened, including the new pay and offer variants rendered at 360 px. The comparisons are page-specific and vary by purpose. No build or automated image audit was run in this pass.
+
+**Next route in this audit sequence:** /blog/career-options/tier-2-college-student-career-options-india/
 
 ---
-
 ### /blog/career-options/tier-2-college-student-career-options-india/
 
 **H1:** Tier 2 college student career options India: the real gap, and how to close it  
