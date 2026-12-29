@@ -9263,6 +9263,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 7,
   },
   {
+    categorySlug: 'portfolio-proof-of-work',
+    slug: 'portfolio-project-ideas-for-sales-skill',
+    title: "Portfolio Project Ideas for Sales Skill: 8 Proofs to Build",
+    description:
+      "Portfolio project ideas for sales skill: eight things you can build with or without a sales job, how each one is checked and how to show it honestly.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'portfolio-proof-of-work',
+    slug: 'portfolio-ideas-marketing-without-a-job',
+    title: "Portfolio Ideas for Marketing Without a Job: 8 You Can Check",
+    description:
+      "Portfolio ideas for marketing without a job: eight samples built with free tools and no client, what each one proves and how someone can check it.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'portfolio-proof-of-work',
+    slug: 'how-to-get-feedback-on-your-work-from-professionals',
+    title: "How to Get Feedback on Your Work From Professionals",
+    description:
+      "How to get feedback on your work from professionals: show one finished piece, ask one person about one part, then fix it. Free places and a message builder.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
