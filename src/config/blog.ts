@@ -9371,6 +9371,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 7,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'export-of-services-lut-for-freelancers',
+    title: "Export of Services LUT for Freelancers: File Before You Bill",
+    description:
+      "Export of services LUT for freelancers: who can bill a foreign client without paying IGST, how to file Form RFD-11 and which dates to watch. Free check.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'gst-on-freelance-income-from-foreign-clients',
+    title: "GST on Freelance Income From Foreign Clients: Does It Apply?",
+    description:
+      "GST on freelance income from foreign clients: when it counts as an export, the registration limit, what to file and a free checker for your own case.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'freelancing-business',
+    slug: 'presumptive-taxation-44ada-calculator-for-freelancers',
+    title: "Presumptive Taxation 44ADA Calculator for Freelancers (2026-27)",
+    description:
+      "Presumptive taxation 44ADA calculator for freelancers, updated for section 58: check your limit, estimate tax for 2026-27 and see what to set aside.",
+    publishedAtISO: '2026-12-29',
+    readTimeMinutes: 6,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
