@@ -26,6 +26,62 @@ function draw(panel, mobile) {
     const lines = wrap(s,ww,size), leading = size*1.36;
     return { h: lines.length*leading, s: lines.map((line,i) => '<text x="'+x+'" y="'+(y+size+i*leading)+'" font-family="Arial,DejaVu Sans,sans-serif" font-size="'+size+'" font-weight="'+(bold?700:400)+'" fill="'+col+'">'+esc(line)+'</text>').join('') };
   };
+
+  if (panel.layout === 'decision') {
+    const decision = panel.decision;
+    const criteria = panel.steps.slice(0, 4);
+    if (!decision || criteria.length !== 4) throw new Error('Decision panels need four criteria and two outcomes');
+    let out = '', py = pad;
+    const card = (x, top, ww, label, detail, fill, labelSize, bodySize) => {
+      const a = words(x + 18, top + 16, label, ww - 36, labelSize, green, true);
+      const b = words(x + 18, top + 20 + a.h, detail, ww - 36, bodySize, ink);
+      const h = a.h + b.h + 46;
+      return { x, y: top, w: ww, h, markup: rect(x, top, ww, h, fill) + a.s + b.s };
+    };
+    if (mobile) {
+      const ww = w - 2 * pad;
+      criteria.forEach((_, i) => {
+        const built = card(pad, py, ww, criteria[i][0], criteria[i][1], i % 2 ? pale : white, 27, 27);
+        if (i) out += '<path d="M '+(w/2)+' '+(py-16)+' V '+py+'" stroke="'+green+'" stroke-width="2"/>';
+        out += built.markup; py += built.h + 20;
+      });
+      const q = words(pad + 18, py + 14, decision.question, ww - 36, 27, green, true);
+      const qh = q.h + 34;
+      out += '<path d="M '+(w/2)+' '+(py-20)+' V '+py+'" stroke="'+green+'" stroke-width="2"/>';
+      out += rect(pad, py, ww, qh, white) + q.s;
+      py += qh + 30;
+      const first = card(pad, py, ww, decision.repeatTitle, decision.repeatDetail, pale, 26, 26);
+      out += first.markup; py += first.h + 10;
+      const or = words(w/2, py + 4, 'OR', ww, 22, rust, true);
+      out += or.s; py += or.h + 14;
+      const second = card(pad, py, ww, decision.alternateTitle, decision.alternateDetail, white, 26, 26);
+      out += second.markup; py += second.h;
+    } else {
+      const cw = (w - 2 * pad - gap) / 2;
+      const first = criteria.slice(0, 2).map(([label, detail], i) => card(pad + i * (cw + gap), pad, cw, label, detail, i ? pale : white, 24, 24));
+      const row1 = Math.max(...first.map(v => v.h));
+      const secondY = pad + row1 + 38;
+      const second = criteria.slice(2, 4).map(([label, detail], i) => card(pad + i * (cw + gap), secondY, cw, label, detail, i ? white : pale, 24, 24));
+      const row2 = Math.max(...second.map(v => v.h));
+      const qy = secondY + row2 + 42;
+      const q = words(pad + 18, qy + 16, decision.question, w - 2 * pad - 36, 23, green, true);
+      const qh = q.h + 34;
+      out += '<path d="M '+(pad+cw/2)+' '+(pad+row1)+' V '+(secondY-8)+' M '+(pad+cw+gap+cw/2)+' '+(pad+row1)+' V '+(secondY-8)+' M '+(pad+cw/2)+' '+(secondY+row2)+' L '+(w/2-10)+' '+(qy-18)+' M '+(pad+cw+gap+cw/2)+' '+(secondY+row2)+' L '+(w/2+10)+' '+(qy-18)+' M '+(w/2)+' '+(qy-18)+' V '+qy+'" fill="none" stroke="'+green+'" stroke-width="2"/>';
+      for (const c of first) out += c.markup;
+      for (const c of second) out += c.markup;
+      out += rect(pad, qy, w - 2 * pad, qh, white) + q.s;
+      const oy = qy + qh + 42;
+      const outputs = [
+        card(pad, oy, cw, decision.repeatTitle, decision.repeatDetail, pale, 21, 22),
+        card(pad + cw + gap, oy, cw, decision.alternateTitle, decision.alternateDetail, white, 21, 22)
+      ];
+      out += '<path d="M '+(w/2)+' '+(qy+qh)+' V '+(oy-18)+' H '+(pad+cw/2)+' V '+oy+' M '+(w/2)+' '+(oy-18)+' H '+(pad+cw+gap+cw/2)+' V '+oy+'" fill="none" stroke="'+green+'" stroke-width="2"/>';
+      for (const c of outputs) out += c.markup;
+      py = oy + Math.max(...outputs.map(v => v.h));
+    }
+    const height = Math.ceil(py + pad);
+    return { svg: '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+height+'">'+rect(0,0,w,height,paper)+out+'</svg>' };
+  }
   let shapes = '', y = pad;
   if (mobile) {
     panel.steps.forEach(([label,detail],i) => {
