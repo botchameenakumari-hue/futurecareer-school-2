@@ -15027,80 +15027,20 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 **Category:** career-options · **Words:** 4834 · **H2 sections:** 18 · **Search priority:** P3 (0 clicks, 0 impressions)  
 **Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “PCMB career options: what taking all four subjects after…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/pcmb-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What PCMB actually buys…”, “The real cost of a…”, “Two separate…”, “PCMB career options…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Status: AMBER — article-specific hero and six responsive support visuals are on main; complete page verification remains**
 
-**Current images**
+**Current image state**
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 91%, 92%… of the page, i.e. after the article).
+- Hero: `pcmb-career-options-hero.webp`, 1600×900, about 134 KB; eagerly loaded with high fetch priority.
+- Social image: `pcmb-career-options-social.jpg`, 1200×630; passed to `BlogPostLayout` as the social image.
+- Six body figures now use desktop/mobile SVG pairs for the at-a-glance summary, workload cost, crossover paths, PCMB fit, PCM/PCB choice, and parent checks.
+- Existing alt text, title attributes, and captions remain on the figures. Mobile diagrams were rendered and reviewed; desktop footer placement was corrected after preview.
+- Shared category visuals are no longer injected by `BaseLayout.astro`. The three route-specific generated page-card assets are absent.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `pcmb-career-options.webp`, `pcmb-career-options-detail.webp`, `pcmb-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `pcmb-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `pcmb-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a Class 11-12 student with a parent or sibling nearby, a living-room sofa with notebooks on a low table. Props that belong to “PCMB career options: what taking all four subjects after 12th actually buys you”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: PCMB career options: what taking all four subjects after 12th…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `pcmb-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: PCMB career options keep engineering and medicine both open via JEE and NEET.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What PCMB actually buys you after 12th / The real cost of a fourth subject nobody mentions / PCMB means two separate competitive exams, not one combined shortcut / PCMB career options after 12th, ordered by real scalability / Paths only PCMB makes genuinely easy
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “PCMB career options: what taking all four subjects after 12th…”
-- Title attribute: At a glance: PCMB career options: what taking all four subjects after…
-- Caption (also keep the key point in the HTML text): PCMB career options keep engineering and medicine both open via JEE and NEET.
-**V2 — Comparison table** (place after the H2 “The real cost of a fourth subject nobody mentions” #real-cost)
-- File: `pcmb-career-options-comparison-real-cost-fourth-subject.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every PCMB conversation talks about what it opens.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Factor | PCM | PCB | PCMB / Row: Board exam load | Physics, Chemistry, Maths… | Physics, Chemistry… | Physics, Chemistry… / Row: Daily study hours needed | Demanding, especially if… | Demanding, especially if… | Genuinely higher. You are… / Row: Entrance exam prep | One serious target: JEE… | One serious target: NEET… | Two full entrance… / Row: Exam-day advantage from… | — | — | None. NEET does not…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The real cost of a fourth subject nobody mentions”: Factor | PCM | PCB | PCMB; Board exam load | Physics, Chemistry…; Daily study hours needed…
-- Title attribute: The real cost of a fourth subject nobody mentions
-- Caption (also keep the key point in the HTML text): Every PCMB conversation talks about what it opens.
-**V3 — Comparison table** (place after the H2 “PCMB career options after 12th, ordered by real scalability” #paths)
-- File: `pcmb-career-options-comparison-pcmb-career-options-after.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list of "you can become an engineer or a doctor" is not useful.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Best for | Reality check / Row: Health-tech, medical… | Students who want to… | The strongest growth lane… / Row: Biomedical engineering… | Students who like… | A genuinely PCMB-shaped… / Row: Software, data, and AI… | Students who enjoy logic… | Flexible and scalable… / Row: Bioinformatics and… | Students who like maths… | A niche but growing lane… / Row: Engineering (JEE route… | Students who decide… | Identical to what a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “PCMB career options after 12th, ordered by real…”: Path | Best for | Reality check; Health-tech, medical… | Students who…; Biomedical…
-- Title attribute: PCMB career options after 12th, ordered by real scalability
-- Caption (also keep the key point in the HTML text): A flat list of "you can become an engineer or a doctor" is not useful.
-**V4 — Decision tree by situation** (place after the H2 “Who should actually take PCMB” #who-should)
-- File: `pcmb-career-options-decision-who-should-actually-take.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is not a decision to make out of fear of choosing wrong.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You are already comfortably strong in both Maths and Biology, not just tolerating one to… / You have a real target that specifically needs both — biomedical engineering… / Your family can fund and sustain two exam-prep tracks if you decide to sit both JEE and… / You handle a heavy, sustained daily workload without your grades or your mental health… / You already lean clearly toward one side and are only adding the fourth subject out of…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “Who should actually take PCMB”: You are already comfortably strong in…; You have a real target that…; Your family can fund and…
-- Title attribute: Who should actually take PCMB
-- Caption (also keep the key point in the HTML text): This is not a decision to make out of fear of choosing wrong.
-**V5 — Decision tree by situation** (place after the H2 “Who should drop to PCM or PCB instead” #who-shouldnt)
-- File: `pcmb-career-options-decision-who-should-drop-pcm.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Dropping the fourth subject is not failure.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Biology has consistently been your weaker subject, not just unfamiliar. / You have already tested interest and lean clearly toward engineering, technology, or… / You want to protect your Maths depth for JEE instead of splitting attention. / Maths has consistently been your weaker subject, not just unfamiliar.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “Who should drop to PCM or PCB instead”: Biology has consistently been your…; You have already tested interest and…; You want to…
-- Title attribute: Who should drop to PCM or PCB instead
-- Caption (also keep the key point in the HTML text): Dropping the fourth subject is not failure.
-**V6 — Decision tree** (place after the H2 “What parents should evaluate before pushing PCMB” #parents)
-- File: `pcmb-career-options-decision-parents-should-evaluate-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Keep both doors open" sounds like the safest possible advice.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Ask why PCMB specifically, not just "to be safe". If nobody can name a real career the… / Ask how the extra workload is actually being managed. A heavier load needs a real plan —… / Ask what happens if one subject starts slipping. Decide in advance, calmly, what triggers… / Ask what the coaching and exam-fee budget looks like for two tracks. Sitting both JEE and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree for “What parents should evaluate before pushing PCMB”: Ask why PCMB specifically, not just…; Ask how the extra workload is…; Ask what happens if one…
-- Title attribute: What parents should evaluate before pushing PCMB
-- Caption (also keep the key point in the HTML text): "Keep both doors open" sounds like the safest possible advice.
+**Still pending**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
+- Render the full article at 390px and 1280px and inspect actual layout, image loading, and social metadata in generated HTML.
+- Run `pnpm verify` on the final branch state. A prior GitHub `Verify site` workflow was cancelled during successive commits before the verification step ran.
 
 ### /blog/career-options/research-scientist-career-options/
 
