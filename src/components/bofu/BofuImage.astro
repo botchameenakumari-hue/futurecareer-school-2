@@ -39,6 +39,7 @@ const assessmentHeroBySlug: Record<string, string> = {
   'class-11-to-12': 'hero-class-11-12',
   // College-to-work and early-career readiness.
   'business-skills-quiz-for-college-students': 'hero-business-degree-decisions',
+  'entrepreneurial-aptitude-test': 'hero-business-degree-decisions',
   'career-aptitude-test-for-college-students': 'hero-graduates-college',
   'career-test-after-graduation': 'hero-graduates-college',
   'computer-skills-self-assessment-test': 'hero-graduates-college',
@@ -65,7 +66,7 @@ const id = pathname === '/services/' || pathname === '/services'
   : pathname.startsWith('/services/assessments/')
     ? assessmentHeroBySlug[assessmentSlug] ?? 'hero-assessment'
     : BOFU_PAGE_IMAGES[slug];
-const coverGroup = assessmentSlug === 'business-skills-quiz-for-college-students' ? undefined : ASSESSMENT_COVER_GROUPS[assessmentSlug || slug];
+const coverGroup = ['business-skills-quiz-for-college-students', 'entrepreneurial-aptitude-test'].includes(assessmentSlug) ? undefined : ASSESSMENT_COVER_GROUPS[assessmentSlug || slug];
 const cover = coverGroup ? ASSESSMENT_COVERS[coverGroup] : null;
 // These tools explain personality or learning dimensions; the generic route-choice hero implies a career-match test.
 const suppressAssessmentHero = new Set([
