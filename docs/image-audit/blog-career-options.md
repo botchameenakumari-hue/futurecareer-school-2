@@ -15006,80 +15006,20 @@ The previous RED entry’s generic-fallback description is outdated: current `Ba
 **Category:** career-options · **Words:** 6256 · **H2 sections:** 20 · **Search priority:** P3 (0 clicks, 0 impressions)  
 **Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options in PCM with Computer Science: what the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/pcm-with-computer-science-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What PCM with Computer…”, “The real unlock (it is…”, “What Maths already gave…”, “Where this combination…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Status: AMBER — article-specific hero and six supporting visuals are on main; full-page verification remains**
 
-**Current images**
+**Current image state**
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+- Hero: `pcm-with-computer-science-career-options-hero.webp`, 1600×900, about 73 KB; loaded eagerly with high fetch priority.
+- Social image: `pcm-with-computer-science-career-options-social.jpg`, 1200×630; passed to `BlogPostLayout` as `ogImage`.
+- Six article body figures use desktop/mobile SVG pairs: at-a-glance, eligibility decision, path comparison, software-to-ownership route, core CSE route, and competitive-programming ladder.
+- All six figures retain the article's alt text, title attributes, and captions. Their concise visible labels and mobile layouts were reviewed from SVG renders; clipped labels and misleading comparison arrows were corrected.
+- The three obsolete route-specific page-card files are absent. `BaseLayout.astro` no longer references `BlogFallbackVisual`; shared category assets remain a sitewide cleanup concern.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `pcm-with-computer-science-career-options.webp`, `pcm-with-computer-science-career-options-detail.webp`, `pcm-with-computer-science-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `pcm-with-computer-science-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `pcm-with-computer-science-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a Class 11-12 student with a parent or sibling nearby, a counselling room with a plain wooden table. Props that belong to “Career options in PCM with Computer Science: what the fourth subject actually…”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options in PCM with Computer Science: what the fourth subject…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `pcm-with-computer-science-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options in PCM with Computer Science: what the fourth subject really changes versus plain PCM, and how…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What PCM with Computer Science actually means / The real unlock: a head start, not new eligibility / What Maths already gave you (so you stop overpaying for what CS… / Where PCM with Computer Science actually leads / Choose by work style, not by how technical the label sounds
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options in PCM with Computer Science: what the fourth subject…”
-- Title attribute: At a glance: Career options in PCM with Computer Science: what the…
-- Caption (also keep the key point in the HTML text): Career options in PCM with Computer Science: what the fourth subject really changes versus plain PCM, and how to use the coding head start it gives…
-**V2 — Decision tree by situation** (place after the H2 “What Maths already gave you (so you stop overpaying for what CS supposedly adds)” #eligibility-clarity)
-- File: `pcm-with-computer-science-career-options-decision-maths-already-gave-stop.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: It helps to separate the two subjects cleanly, because families often conflate them when planning coaching…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It does not add anything to JEE Main or JEE Advanced eligibility. Mathematics, alongside… / It does not make you more eligible for a BSc Computer Science (Hons) seat than a… / It does not automatically mean you should pick Computer Science Engineering as your… / It gives you working fluency in Python, basic SQL, and computational thinking roughly a… / It lets you start building a visible project, a GitHub profile, or a small freelance gig…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “What Maths already gave you (so you stop overpaying…”: It does not add anything to JEE Main…; It does not make you more eligible……
-- Title attribute: What Maths already gave you (so you stop overpaying for what CS…
-- Caption (also keep the key point in the HTML text): It helps to separate the two subjects cleanly, because families often conflate them when planning coaching, colleges, and money.
-**V3 — Comparison table** (place after the H2 “Where PCM with Computer Science actually leads” #path-map)
-- File: `pcm-with-computer-science-career-options-comparison-where-pcm-computer-science.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once the eligibility myth is out of the way, the real map gets much clearer.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: Software building… | Students who like… | The highest ceiling on… / Row: Quant, fintech, and… | Students who like maths… | A rarer combination than… / Row: Core Computer Science… | Students who want the… | Strong and legitimate… / Row: Competitive programming… | Students who genuinely… | A real multi-stage… / Row: Government and PSU… | Students who value… | Real, respected, and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Where PCM with Computer Science actually leads”: Path bucket | Best for | Reality check; Software building… | Students who…; Quant, fintech…
-- Title attribute: Where PCM with Computer Science actually leads
-- Caption (also keep the key point in the HTML text): Once the eligibility myth is out of the way, the real map gets much clearer.
-**V4 — Linear process chain or roadmap** (place after the H2 “Software building, freelancing, and product ownership: the highest-ceiling lane” #software-building)
-- File: `pcm-with-computer-science-career-options-linear-software-building-freelancing-product.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the lane most students overlook because it does not come with an admission form.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A finished, deployed side project — even a small one — is something almost no other… / Freelance and independent software work scale in a way a fixed role does not: you set… / The honest trade-off is early income unpredictability. The first paying client or the… / This lane rewards the student who treats "building in public" as a skill to practice now…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Software building, freelancing, and product ownership…”: A finished, deployed side project —…; Freelance and independent…
-- Title attribute: Software building, freelancing, and product ownership: the…
-- Caption (also keep the key point in the HTML text): This is the lane most students overlook because it does not come with an admission form.
-**V5 — Linear process chain or roadmap** (place after the H2 “Core Computer Science engineering: the direct, in-demand route” #core-cse)
-- File: `pcm-with-computer-science-career-options-linear-core-computer-science-engineering.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the lane most families already have in mind, and for good reason.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): BTech CSE and IT remain the most direct, best-understood hiring pipeline in India — a… / The honest limit is that the role itself is a salaried ceiling. Pay grows with skill… / Placement outcomes vary hugely by college tier and by what the student built beyond the… / Product companies and strong startups increasingly filter on visible skill (projects…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Core Computer Science engineering: the direct…”: BTech CSE and IT remain the most…; The honest limit is that the role……
-- Title attribute: Core Computer Science engineering: the direct, in-demand route
-- Caption (also keep the key point in the HTML text): This is the lane most families already have in mind, and for good reason.
-**V6 — Chronological timeline** (place after the H2 “Competitive programming and the Olympiad-to-research ladder: the honest…” #competitive-programming)
-- File: `pcm-with-computer-science-career-options-chronological-competitive-programming-olympiad-research.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the lane that gets glamorised the most and explained honestly the least.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The Olympiad-style ladder for computing runs through school and state-level rounds, then… / Competitive-programming platforms and college-level contests (ICPC-style events) form a… / If research or academia is the eventual goal, a third stage follows after graduation… / Most students on this path need a backup employability plan running in parallel, because… / Real algorithmic thinking and problem-solving speed that shows up well in technical…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “Competitive programming and the Olympiad-to-research…”: The Olympiad-style ladder for…; Competitive-programming platforms and…; If…
-- Title attribute: Competitive programming and the Olympiad-to-research ladder: the…
-- Caption (also keep the key point in the HTML text): This is the lane that gets glamorised the most and explained honestly the least.
+**Still pending**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
+- Render the complete article at 390px and 1280px and inspect layout, image loading, and social metadata in generated HTML.
+- Run `pnpm verify`. The available local checkout folders have broken Git `HEAD` references, so this repository-wide command has not been run here.
 
 ### /blog/career-options/pcmb-career-options/
 
