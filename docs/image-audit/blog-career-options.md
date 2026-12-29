@@ -2735,26 +2735,24 @@ The cover and all six supporting visuals were opened in their wide and phone var
 
 **H1:** Actuarial Science Careers in India: The Real Exam Grind, Pay, and Verdict  
 **Category:** career-options · **Words:** 7772 · **H2 sections:** 23 · **Search priority:** P2 (0 clicks, 102 impressions)  
-**Status: AMBER — CUSTOM VISUALS PRESENT; POLICY VISUAL UPDATE STILL NEEDED** · social image: article-specific JPG
+**Status: AMBER — CUSTOM VISUALS PRESENT; FULL-PAGE RESPONSIVE RENDER PENDING** · social image: article-specific JPG
 
 **Current image set**
 
-The page has an article-specific social crop, a custom hero with a separate portrait crop, and seven explanatory visual families with desktop/mobile variants: AI accountability, IAI exam stages, qualification timeframe, IAI/IFoA choice, pay by stage, dated workforce signals, and career fit checks. The supporting graphics are purpose-built and readable in their mobile variants. The pay graphic separates IAI and SOA references and warns that the samples and definitions differ. The workforce graphic labels the 761 headcount (March 2025) and 25,000 target (stated 2023) as separate dated facts and says the target is not a vacancy count.
-
-**Finding**
-
-IAI’s revised 2026 Fellowship format requires candidates seeking admission through the IAI examination route to complete a Professionalism MCQ before registering for the India Fellowship Seminar. A transition provision covers candidates who already hold a completion certificate from the 46th IFS or earlier. The page’s exam-stage and runway graphics currently show the seminar but omit the MCQ and transition detail. This was verified against IAI’s [revised IFS requirements](https://www.actuariesindia.org/India-Fellowship-Seminar). The IAI 2026 education page also confirms the 13-subject structure and phased CS3 transition.
+The page has an article-specific social crop, a custom hero with a separate portrait crop, and seven explanatory visual families with desktop/mobile variants: AI accountability, IAI exam stages, qualification timeframe, IAI/IFoA choice, pay by stage, dated workforce signals, and career fit checks. The pay graphic separates IAI and SOA reference points and warns that samples and labels differ. The workforce graphic labels the 761 qualified-actuary count (March 2025) and 25,000 target (stated in 2023) as separate dated facts and says the target is not a vacancy count.
 
 **Completed in this review**
 
-- Updated the timeline copy, exam-route image alt text, and caption to state the revised Professionalism MCQ requirement and transition provision.
-- Visually reviewed the article hero and all seven desktop/mobile explanatory pairs. The hero is a stylized risk-and-protection still life; the body graphics are specific to the article and their mobile versions remain legible.
-- Confirmed that the 13-subject layout matches IAI’s current four-group path before the CS3 transition begins.
+- Replaced the exam-stage and qualification-runway graphics with custom desktop and mobile SVGs.
+- The route graphic shows 7 Core Principles, 3 Core Practices, 2 Specialist Principles and 1 Specialist Advanced subject; it also states the 3-year relevant-work requirement and revised Professionalism MCQ → IFS order.
+- Both graphics explain that transition provisions apply to candidates with a 46th-or-earlier IFS completion certificate. The caption and alt text link the facts to current IAI rules.
+- Updated the page timeline copy and figures to describe the revised requirement.
+- Visually rendered all four replacement SVGs and checked their text and spacing. The mobile versions remain readable at their declared 780 px width.
 
-**Next work**
+**Remaining**
 
-1. Update the exam-stage and qualification-runway graphics to include the Professionalism MCQ before IFS, with the transition provision noted.
-2. Recheck the article page at mobile and desktop widths. Those full-page renders have not been done in this audit.
+1. Check the full article render at mobile and desktop widths. A page-wide render has not been done.
+2. Continue the image audit at the next career-options route below.
 
 ### /blog/career-options/bba-career-options/
 
