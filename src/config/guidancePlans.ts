@@ -85,7 +85,7 @@ export const WORKING_PROFESSIONAL_GUIDANCE_PLAN: GuidancePlanContent = {
     'More useful skills, sharper positioning, and clearer next moves.',
   continuationLabel: 'Use it for',
   continuationText:
-    'AI pressure, stagnation, career pivots, and deciding which next skill move can multiply leverage.',
+    'AI pressure, stagnation, career pivots, and deciding which next skill move can pay off most.',
   availabilityNote: 'Online across India',
   ctaHref: BOFU_PAYMENT_LINKS.workingProfessionals,
   ctaLabel: 'Book a session',
