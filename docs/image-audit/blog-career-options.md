@@ -2127,82 +2127,18 @@ Check the rendered page at 360, 390, 768, and 1366 px. Confirm the salary cards 
 
 **H1:** Is Aeronautical Engineering a Good Career in India? Pay, AME Confusion, the Real Catch  
 **Category:** career-options · **Words:** 6016 · **H2 sections:** 20 · **Search priority:** P2 (1 clicks, 102 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM HERO AND SIX EXPLAINERS; MOBILE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Aeronautical Engineering a Good Career in India? Pay…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-aeronautical-engineering-a-good-career-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Where to study it: the…”, “Real pay, sector by…”, “Where the real growth…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The route has a custom hero and six authored explainers. Each support visual now selects a mobile SVG at widths up to 640 px while retaining its desktop WebP. The pay visual preserves the article's sector ranges and labels them as directional.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+The six explainers cover role differences, pay by sector, growth signals, fit checks, and backup routes. Mobile copy avoids treating market forecasts or employer growth as guaranteed job openings.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-aeronautical-engineering-a-good-career-in-india.webp`, `is-aeronautical-engineering-a-good-career-in-india-detail.webp`, `is-aeronautical-engineering-a-good-career-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-aeronautical-engineering-a-good-career-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-aeronautical-engineering-a-good-career-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a final-year student or recent graduate, a modest office desk after hours. Props that belong to “Is Aeronautical Engineering a Good Career in India? Pay, AME Confusion, the…”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Aeronautical Engineering a Good Career in India? Pay, AME…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-aeronautical-engineering-a-good-career-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is aeronautical engineering a good career in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is aeronautical engineering a good career" / Why "aeronautical" and "aerospace" are not quite the same branch / Aeronautical engineer vs AME vs pilot: what each one actually does / What an aeronautical engineer actually does all day / Where to study it: the colleges still using the "aeronautical" name
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Aeronautical Engineering a Good Career in India? Pay, AME…”
-- Title attribute: At a glance: Is Aeronautical Engineering a Good Career in India? Pay…
-- Caption (also keep the key point in the HTML text): Is aeronautical engineering a good career in India?
-**V2 — Comparison table** (place after the H2 “Aeronautical engineer vs AME vs pilot: what each one actually does” #confusion)
-- File: `is-aeronautical-engineering-a-good-career-in-india-comparison-aeronautical-engineer-ame-pilot.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the confusion that costs families the most money and time, and it deserves a direct answer before…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | What they actually do | How you qualify | Where they work / Row: Aeronautical engineer… | Designs, analyses, and… | JEE Main, state CETs, or… | Design offices, defence… / Row: Aircraft Maintenance… | Inspects, maintains, and… | A separate 3-year DGCA… | Airline maintenance… / Row: Commercial pilot | Physically flies the… | A Commercial Pilot… | Airlines, charter…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Role What they actually do How you qualify Where they work Aeronautical engineer (B.Tech/B.E., 4 years) Designs, analyses, and tests aircraft structures, propulsion systems, and avionics on the ground, before an aircraft ever flies commercially.
-- Alt: Comparison table for “Aeronautical engineer vs AME vs pilot: what each one…”: Role | What they actually do | How…; Aeronautical engineer… | Designs…; Aircraft…
-- Title attribute: Aeronautical engineer vs AME vs pilot: what each one actually does
-- Caption (also keep the key point in the HTML text): This is the confusion that costs families the most money and time, and it deserves a direct answer before anything else in this article.
-**V3 — Comparison table** (place after the H2 “Real pay, sector by sector” #pay-reality)
-- File: `is-aeronautical-engineering-a-good-career-in-india-comparison-real-pay-sector-sector.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Aeronautical engineering salary in India" is close to a meaningless single number, because the gap between a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Sector | Typical entry pay | Why the gap exists / Row: Generic private-college… | Rs 3-4.5 LPA entry at… | The largest single… / Row: Airline and private MRO… | Rs 3.5-6 LPA entry… | Roles at maintenance and… / Row: Private OEM and Tier-1… | Rs 6-9 LPA entry; higher… | Airbus and Boeing… / Row: HAL and DRDO through the… | Rs 8-14 LPA entry CTC at… | Hindustan Aeronautics… / Row: DGCA AME-licensed… | Rs 3-6 LPA entry, rising… | This is a genuinely…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Sector Typical entry pay Why the gap exists Generic private-college aeronautical design roles (no specialisation) Rs 3-4.5 LPA entry at most private aeronautical programs The largest single outcome pool for aeronautical graduates from smaller private colleges, | Airline and private MRO engineering support roles Rs 3.5-6 LPA entry; higher with hands-on exposure to a specific aircraft type Roles at maintenance and engineering-support arms like AIESL, GMR Aero Technic, and Indamer sit next to, not inside, DGCA-licensed A | Private OEM and Tier-1 defence-manufacturing design work Rs 6-9 LPA entry; higher with structural analysis, propulsion, or systems-integration specialisation Airbus and Boeing engineering centres in India, and private defence-manufacturing groups such as Tata 
-- Alt: Comparison table for “Real pay, sector by sector”: Sector | Typical entry pay | Why the…; Generic private-college… | Rs 3-4.5…; Airline and private MRO… | Rs 3.5-6…
-- Title attribute: Real pay, sector by sector
-- Caption (also keep the key point in the HTML text): "Aeronautical engineering salary in India" is close to a meaningless single number, because the gap between a generic design-office offer and a…
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Where the real growth is right now” #growth-lanes)
-- File: `is-aeronautical-engineering-a-good-career-in-india-stat-where-real-growth-right.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Set aside the assumption that aeronautical engineering means either "government job for life" or "no real…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Set aside the assumption that aeronautical engineering means either "government… / Real growth Domestic aircraft-component and defence manufacturing The… / Real growth MRO and airline engineering-support expansion India's aviation MRO…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Real growth Domestic aircraft-component and defence manufacturing The Production Linked Incentive scheme and a record Rs 63,733.94 crore capital outlay for aircraft and aero engines in the 2026-27 budget are pulling private OEMs and Tier-1 suppliers to build d | Real growth MRO and airline engineering-support expansion India's aviation MRO market is projected to grow from roughly USD 1.8 billion in 2021 to USD 3 billion by 2031 as airlines route more maintenance work domestically instead of sending aircraft abroad, cr | Real growth HAL and DRDO design-trainee hiring tied to defence orders The Ministry of Defence signed a record 193 contracts worth roughly Rs 2,09,050 crore in a single recent financial year.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Where the real growth is right now”: Set aside the assumption that…; Real growth Domestic…; Real growth MRO…
-- Title attribute: Where the real growth is right now
-- Caption (also keep the key point in the HTML text): Set aside the assumption that aeronautical engineering means either "government job for life" or "no real jobs exist." Three lanes tied directly to…
-**V5 — Self-assessment checklist** (place after the H2 “Use The 4-Checkpoint Protocol before you commit” #checkpoint)
-- File: `is-aeronautical-engineering-a-good-career-in-india-self-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A single salary figure or a relative's opinion cannot tell you whether aeronautical engineering fits your…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A single salary figure or a relative's opinion cannot tell you whether… / The 4-Checkpoint Protocol narrows the decision to what actually matters for you. / 01 Fit Aeronautical engineering rewards people who genuinely enjoy reasoning…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Most colleges still named "Aeronautical Engineering" are private institutions charging roughly Rs 4-12 lakh over four years. | Use roughly 10% of your family's total education budget as a starting benchmark for the college fee itself, keeping the rest available for CAD/FEA software access, internships, and project costs.
-- Alt: Self-assessment checklist for “Use The 4-Checkpoint Protocol before you commit”: A single salary figure or a…; The 4-Checkpoint Protocol narrows the…; 01 Fit…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit
-- Caption (also keep the key point in the HTML text): A single salary figure or a relative's opinion cannot tell you whether aeronautical engineering fits your specific situation.
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “GATE-PSU, M.Tech, or a DGCA AME add-on: which backup is worth it” #higher-studies)
-- File: `is-aeronautical-engineering-a-good-career-in-india-asymmetrical-gate-psu-tech-dgca.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This question runs differently for aeronautical engineering than for most branches, because the field has two…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This question runs differently for aeronautical engineering than for most… / Hindustan Aeronautics Limited, a Maharatna PSU, and DRDO both recruit design… / The competition for these seats is real, since a small national pool of…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “GATE-PSU, M.Tech, or a DGCA AME add-on: which backup…”: This question runs differently for…; Hindustan Aeronautics…
-- Title attribute: GATE-PSU, M.Tech, or a DGCA AME add-on: which backup is worth it
-- Caption (also keep the key point in the HTML text): This question runs differently for aeronautical engineering than for most branches, because the field has two genuinely different structured backup…
+**Remaining review**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+Check the rendered page at 360, 390, 768, and 1366 px. Confirm role and pay text remain legible and captions wrap.
 
----
 
 ### /blog/career-options/is-aerospace-engineering-a-good-career-in-india/
 
