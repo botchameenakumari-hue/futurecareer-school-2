@@ -1934,73 +1934,28 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Computer Science Engineering Career Options: What the "Engineering" Label Actually Unlocks  
 **Category:** career-options · **Words:** 1925 · **H2 sections:** 11 · **Search priority:** P2 (0 clicks, 28 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Computer Science Engineering Career Options: What the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/computer-science-engineering-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What the”, “Where a CSE degree…”, “Real pay by route”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The source already contained a route-specific hero and four authored explainers. The earlier RED findings about generic category and page-card images did not match the current source.
+2. A campus-placement comparison visual has been added, bringing the article to five supporting visuals. All five now select mobile-specific SVG layouts up to 640 px wide.
+3. The article hero now uses a newly generated 1200×675 CSE study scene. Full-page rendering and verification of exam eligibility, placement, and compensation claims remain open.
 
 **Current images**
+- 1 route-specific hero and 5 authored explanatory visuals; no generic category or page-card images are referenced.
+- Responsive source selection is present for all five explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 84%, 85%, 86%… of the page, i.e. after the article).
+**Completed**
+- Added a generated CSE study hero.
+- Added an authored campus-placement comparison and mobile versions of all five explainers.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `computer-science-engineering-career-options.webp`, `computer-science-engineering-career-options-detail.webp`, `computer-science-engineering-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `computer-science-engineering-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `computer-science-engineering-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a final-year student or recent graduate, a shared neighbourhood workspace. Props that belong to “Computer Science Engineering Career Options: What the "Engineering" Label…”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Computer Science Engineering Career Options: What the "Engineering"…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `computer-science-engineering-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Computer Science Engineering (CSE/B.Tech) career options in India: GATE and PSU eligibility, campus placement…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on Computer Science Engineering career options / What the "engineering" label specifically unlocks / GATE, PSUs, and M.Tech: the routes only an engineering degree opens / The honest campus-placement picture by college tier / Where a CSE degree leads day to day
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Computer Science Engineering Career Options: What the "Engineering"…”
-- Title attribute: At a glance: Computer Science Engineering Career Options: What the…
-- Caption (also keep the key point in the HTML text): Computer Science Engineering (CSE/B.Tech) career options in India: GATE and PSU eligibility, campus placement reality by college tier, and where a…
-**V2 — Comparison table** (place after the H2 “What the "engineering" label specifically unlocks” #label-advantage)
-- File: `computer-science-engineering-career-options-comparison-engineering-label-specifically-unlocks.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Advantage What it actually means GATE eligibility GATE (Graduate Aptitude Test in Engineering) is open to…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Advantage | What it actually means / Row: GATE eligibility | GATE (Graduate Aptitude… / Row: PSU technical recruitment | Public-sector… / Row: Certain… | Roles that sit at the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “What the "engineering" label specifically unlocks”: Advantage | What it actually means; GATE eligibility | GATE (Graduate…; PSU technical…
-- Title attribute: What the "engineering" label specifically unlocks
-- Caption (also keep the key point in the HTML text): Advantage What it actually means GATE eligibility GATE (Graduate Aptitude Test in Engineering) is open to engineering-degree holders and is the…
-**V3 — Linear process chain or roadmap** (place after the H2 “GATE, PSUs, and M.Tech: the routes only an engineering degree opens” #gate-route)
-- File: `computer-science-engineering-career-options-linear-gate-psus-tech-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: GATE (Graduate Aptitude Test in Engineering) is the single biggest concrete advantage a CSE degree holds over…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): GATE (Graduate Aptitude Test in Engineering) is the single biggest concrete… / Clearing it opens IIT/IISc and other top-tier M.Tech admissions, and a strong… / This is worth preparing for even for a student mainly planning a private-sector…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “GATE, PSUs, and M.Tech: the routes only an engineering…”: GATE (Graduate Aptitude Test in…; Clearing it opens IIT/IISc and…
-- Title attribute: GATE, PSUs, and M.Tech: the routes only an engineering degree opens
-- Caption (also keep the key point in the HTML text): GATE (Graduate Aptitude Test in Engineering) is the single biggest concrete advantage a CSE degree holds over a BSc or BCA.
-**V4 — Comparison table** (place after the H2 “The honest campus-placement picture by college tier” #placement-reality)
-- File: `computer-science-engineering-career-options-comparison-honest-campus-placement-picture.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: College tier Honest placement reality IITs, NITs, and top-tier private engineering colleges The strongest…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: College tier | Honest placement… / Row: IITs, NITs, and top-tier… | The strongest placement… / Row: Mid-tier private… | Placement quality varies… / Row: Lower-tier or newer… | Campus placement support…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The honest campus-placement picture by college tier”: College tier | Honest placement…; IITs, NITs, and top-tier… | The…; Mid-tier private… |…
-- Title attribute: The honest campus-placement picture by college tier
-- Caption (also keep the key point in the HTML text): College tier Honest placement reality IITs, NITs, and top-tier private engineering colleges The strongest placement outcomes on this list, with…
-**V5 — Chronological timeline** (place after the H2 “Where a CSE degree leads day to day” #tracks)
-- File: `computer-science-engineering-career-options-chronological-where-cse-degree-leads.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Software development, data engineering and data science, AI/ML, cybersecurity, product management, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Software development, data engineering and data science, AI/ML, cybersecurity… / A CSE-specific addition sits at the boundary of software and hardware: embedded…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “Where a CSE degree leads day to day”: Software development, data…; A CSE-specific addition sits at the…
-- Title attribute: Where a CSE degree leads day to day
-- Caption (also keep the key point in the HTML text): Software development, data engineering and data science, AI/ML, cybersecurity, product management, and research, the same nine-track map covered in…
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current exam, placement, and salary claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all six article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/content-writing-vs-copywriting-career-india/
