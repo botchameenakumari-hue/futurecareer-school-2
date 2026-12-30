@@ -9737,6 +9737,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'month-off-test-for-business-owners',
+    title: "Month Off Test for Business Owners: Can You Leave?",
+    description:
+      "Month off test for business owners: check who covers delivery, money and decisions while you are away, what pays you, and how to build up from one day.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'bootstrapping-checklist-india',
+    title: "Bootstrapping Checklist India: Grow on Your Own Money",
+    description:
+      "Bootstrapping checklist India: price for profit, watch your cash and add costs only after sales. Tick the checks and find the first thing to fix, free.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'udyam-registration-benefits-for-freelancers',
+    title: "Udyam Registration Benefits for Freelancers in India",
+    description:
+      "Udyam registration benefits for freelancers: a free signup, a late-payment route for later bills and bank lending status. Check what applies to you.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 5,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

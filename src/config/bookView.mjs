@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^month-off-test-for-business-owners$/, "If work or money stops when you leave, you still own a job.", "Build cover one job at a time and count the profit left after paying for it.", ["Name who covers each job.","Take one day away and note every call.","Fix the biggest gap, then try longer."]),
+  R(/^bootstrapping-checklist-india$/, "A busy month can still leave you short of cash, and costs added before sales arrive are the most dangerous.", "Get paid early, keep every sale profitable and add a cost only when sales already pay for it.", ["Write your maximum loss and stopping rule.","Keep business money apart.","Keep a reserve before new spending."]),
+  R(/^udyam-registration-benefits-for-freelancers$/, "Registering after a client stops paying will not cover that old bill, and a certificate is not a client.", "Register free before your next bill, and still protect yourself with written terms and a deposit.", ["Check which benefits apply to you.","Register on the official portal only.","Put price, scope and pay date in writing."]),
   R(/^business-without-investment-from-your-skill$/, "No money to start does not mean no cost: hours spent on an offer nobody pays for are a real loss.", "Sell one small finished task with what you already own, and spend only after people pay.", ["Write one task, customer type and price.","Ask for a paid trial.","Count every hour and apply your stop rule."]),
   R(/^service-business-ideas-for-salaried-professionals$/, "Starting from a trend list, or using your employer’s clients, files or time, can cost you the job.", "Clear your contract, then pick a deadline-based service you can package.", ["Check the outside-work rules.","Sell one small fixed job.","Package what repeats."]),
   R(/^business-scalability-test-free$/, "More orders can turn a small business into a bigger job that eats your hours and cash.", "Double the orders on paper first, and grow only when profit, delivery and cash still hold.", ["Run a normal month through the test.","Fix the first weak point.","Try a few extra orders and check quality."]),
@@ -205,6 +208,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "month-off-test-for-business-owners": "Stepping back from your business",
+  "bootstrapping-checklist-india": "Growing on your own money",
+  "udyam-registration-benefits-for-freelancers": "Udyam registration",
   "business-without-investment-from-your-skill": "Starting with no money",
   "service-business-ideas-for-salaried-professionals": "Side service beside a salary",
   "business-scalability-test-free": "Scaling a business",

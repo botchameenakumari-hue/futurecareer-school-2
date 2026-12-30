@@ -1,0 +1,125 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="udyam-check" class="fx-tool" aria-labelledby="ub-title">
+  <h2 id="ub-title">Which Udyam benefits apply to you?</h2>
+  <p>Answer five questions about your own work. Nothing you pick leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the benefits table and the eligibility list below.</p></noscript>
+  <form class="ub-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>What is your paid work?
+        <select name="work">
+          <option value="">Choose one</option>
+          <option value="services">A service, such as design, writing or code</option>
+          <option value="making">Making goods</option>
+          <option value="trading">Only buying and reselling goods</option>
+        </select>
+      </label>
+      <label>Do you have Aadhaar and PAN?
+        <select name="ids">
+          <option value="">Choose one</option>
+          <option value="both">I have both</option>
+          <option value="nopan">Aadhaar, but no PAN</option>
+          <option value="noaadhaar">No Aadhaar yet</option>
+        </select>
+      </label>
+      <label>Where are your clients?
+        <select name="clients">
+          <option value="">Choose one</option>
+          <option value="india">In India</option>
+          <option value="both">In India and abroad</option>
+          <option value="abroad">Only outside India</option>
+        </select>
+      </label>
+      <label>Is a client late with money now?
+        <select name="late">
+          <option value="">Choose one</option>
+          <option value="none">No</option>
+          <option value="before">Yes, billed before I registered (or I am not registered)</option>
+          <option value="after">Yes, billed after I registered</option>
+        </select>
+      </label>
+      <label>Are you thinking of a business loan?
+        <select name="loan">
+          <option value="">Choose one</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show my result</button>
+      <button type="button" data-ub="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result ub-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#udyam-check');
+  const form = root?.querySelector('.ub-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.ub-out');
+    const err = root.querySelector('.fx-error');
+    const v = (n) => form.elements.namedItem(n).value;
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const work = v('work'), ids = v('ids'), clients = v('clients'), late = v('late'), loan = v('loan');
+      if (!work || !ids || !clients || !late || !loan) {
+        err.textContent = 'Please answer all five questions.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const trading = work === 'trading';
+      const lines = [];
+      if (late === 'after') lines.push(['Registration', 'You say you are already registered. Keep your details current.']);
+      else if (ids === 'both') lines.push(['Registration', 'You have the two main IDs. GSTIN is needed only if GST law requires it for you.']);
+      else if (ids === 'nopan') lines.push(['Registration', 'Get a PAN first. Informal micro businesses without one have a separate Udyam Assist route with narrower use.']);
+      else lines.push(['Registration', 'Aadhaar is required. A District Industries Centre can help you with the next step.']);
+
+      if (trading) lines.push(['Late payment route', 'Not for you. Retail and wholesale traders get the lending benefit only.']);
+      else if (clients === 'abroad') lines.push(['Late payment route', 'Do not count on it for a client outside India. Take part of the fee before you start.']);
+      else lines.push(['Late payment route', 'Can apply to Indian clients, for bills dated after your registration.' + (clients === 'both' ? ' Do not count on it for clients abroad.' : '')]);
+
+      lines.push(['Bank lending', 'Loans to registered small businesses can count as priority sector lending. The bank still decides.']);
+      lines.push(['Tenders and schemes', trading ? 'Not for traders.' : 'May help with government tenders and some schemes. Read the rules of each one.']);
+
+      let step;
+      if (late === 'before') step = 'This unpaid bill cannot use the Udyam route. Send a written reminder now, then register before your next bill if you qualify.';
+      else if (late === 'after' && !trading && clients !== 'abroad') step = 'Collect the work order, bill and proof of delivery. If the Indian client is past the legal pay-by date, read the filing steps at odr.msme.gov.in.';
+      else if (late === 'after') step = 'Do not rely on the Udyam route here. Send a written reminder, stop new work and take advice on a large sum.';
+      else if (ids === 'noaadhaar') step = 'Sort out Aadhaar, then register.';
+      else if (ids === 'nopan') step = 'Apply for your PAN, then register on the official portal.';
+      else step = 'Register free on udyamregistration.gov.in before you send your next bill.';
+
+      if (loan === 'yes') lines.push(['Loan warning', 'Borrow only if customers keep paying, the loan buys something that earns, you can repay in a bad month and half the growth still works.']);
+
+      out.replaceChildren();
+      out.append(el('h3', 'Your result'));
+      const ul = el('ul');
+      lines.forEach(([k, t]) => { const li = el('li'); li.append(el('strong', k + ': '), t); ul.append(li); });
+      out.append(ul);
+      const p = el('p'); p.append(el('strong', 'Do this first: '), step); out.append(p);
+      const actions = el('div'); actions.className = 'fx-actions';
+      const copy = el('button', 'Copy result'); copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        const text = [...lines.map(([k, t]) => `${k}: ${t}`), 'Do this first: ' + step].join('\n');
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy is blocked in this browser'; }
+      });
+      actions.append(copy); out.append(actions);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-ub="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>
