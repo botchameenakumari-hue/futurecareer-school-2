@@ -1825,81 +1825,28 @@ The diagrams keep the distinctions between persuasion, precision, mediation and 
 
 **H1:** Commerce with Computer Science Career Options: The Real Combination Map  
 **Category:** career-options · **Words:** 5418 · **H2 sections:** 17 · **Search priority:** P2 (0 clicks, 141 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social image
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Commerce with Computer Science Career Options: The Real…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/commerce-with-computer-science-career*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What this combination…”, “The honest frame: a…”, “Where this combination…”, “BCA: the most direct…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The current source already contained a route-specific hero and six authored explainers. The previous RED findings about generic category and page-card images did not match this source state.
+2. Six explainers now use mobile-specific SVG layouts up to 640 px wide; desktop WebP images remain the default.
+3. The article hero now uses a newly generated 1200×675 commerce-study scene. Full-page rendering and verification of course, cost, and career claims remain open.
 
 **Current images**
+- 1 route-specific hero and 6 authored explanatory visuals; no generic category or page-card images are referenced by the article.
+- Responsive source selection is present for all six explanatory visuals.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
+**Completed**
+- Added a distinct home-study hero showing a commerce student and parent reviewing financial material.
+- Added mobile layouts for the overview, framework, skill stack, career paths, course-cost comparison, and timing guide.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `commerce-with-computer-science-career.webp`, `commerce-with-computer-science-career-detail.webp`, `commerce-with-computer-science-career-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `commerce-with-computer-science-career-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `commerce-with-computer-science-career-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a Class 11-12 student with a parent or sibling nearby, a living-room sofa with notebooks on a low table. Props that belong to “Commerce with Computer Science Career Options: The Real Combination Map”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Commerce with Computer Science Career Options: The Real Combination…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `commerce-with-computer-science-career-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Commerce with computer science career options, mapped honestly: BCA, business analytics, fintech, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What "commerce with computer science" actually means / The honest frame: this is a skill stack, not a job title / Where this combination actually leads / BCA: the most direct formal route / Business analytics and fintech: the highest-ceiling lane
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Commerce with Computer Science Career Options: The Real Combination…”
-- Title attribute: At a glance: Commerce with Computer Science Career Options: The Real…
-- Caption (also keep the key point in the HTML text): Commerce with computer science career options, mapped honestly: BCA, business analytics, fintech, and self-taught coding routes, and why this is a…
-**V2 — Framework cards** (place after the H2 “What "commerce with computer science" actually means” #what-it-means)
-- File: `commerce-with-computer-science-career-framework-commerce-computer-science-actually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Search for this phrase and you will not find one degree page, one entrance exam, or one syllabus that owns it.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Treating "commerce with computer science" as if it were one clear, recognised programme… / Assuming a coding certificate on top of a BCom automatically makes you attractive to… / Telling commerce students that "everyone needs to learn to code" without naming which… / Ignoring Informatics Practices as an option because it sounds less prestigious than the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Framework cards for “What "commerce with computer science" actually means”: Treating "commerce with computer…; Assuming a coding certificate on top…; Telling…
-- Title attribute: What "commerce with computer science" actually means
-- Caption (also keep the key point in the HTML text): Search for this phrase and you will not find one degree page, one entrance exam, or one syllabus that owns it.
-**V3 — Skill map** (place after the H2 “The honest frame: this is a skill stack, not a job title” #honest-frame)
-- File: `commerce-with-computer-science-career-skill-honest-frame-skill-stack.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Honest take This is a genuinely smaller, less conventional combination than most of the paths this site…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It does not create a new degree track. Universities do not have a widely recognised… / It does not automatically qualify you for software developer roles. Companies hiring core… / It does not replace the commerce fundamentals — accounting, taxation, financial… / It lets you read, question, and work with financial data instead of only entering it —… / It opens a narrow but real hiring lane in business analytics, financial data analysis…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Skill map for “The honest frame: this is a skill stack, not a job…”: It does not create a new degree…; It does not automatically qualify you…; It does not replace…
-- Title attribute: The honest frame: this is a skill stack, not a job title
-- Caption (also keep the key point in the HTML text): Honest take This is a genuinely smaller, less conventional combination than most of the paths this site covers, and it deserves to be treated that…
-**V4 — Comparison table** (place after the H2 “Where this combination actually leads” #real-routes)
-- File: `commerce-with-computer-science-career-comparison-where-combination-actually-leads.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once the "it is one degree" myth is out of the way, the real map becomes clearer, but it is honestly a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: Business analytics… | Commerce students who… | The highest realistic… / Row: BCA (Bachelor of Computer… | Commerce students who… | The most direct… / Row: Self-taught coding into… | Commerce students who… | A genuinely usable path… / Row: CA, CMA, or CS with a… | Students committed to the… | This does not change the… / Row: Generic "IT support" or… | Nobody, honestly. This is… | Picking up a few tech…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Where this combination actually leads”: Path bucket | Best for | Reality check; Business analytics… | Commerce…; BCA (Bachelor of Computer… |…
-- Title attribute: Where this combination actually leads
-- Caption (also keep the key point in the HTML text): Once the "it is one degree" myth is out of the way, the real map becomes clearer, but it is honestly a shorter and narrower map than the…
-**V5 — Comparison table** (place after the H2 “College, course, and cost reality for this combination” #college-cost)
-- File: `commerce-with-computer-science-career-comparison-college-course-cost-reality.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A genuine skill combination does not cancel out a bad financial decision, and this niche combination attracts…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | Best for | What to watch / Row: BCom (Honours) with a… | Students who want to stay… | These electives vary… / Row: BCA after a commerce… | Students who decide the… | You are competing against… / Row: BBA in Business Analytics… | Students who want a… | Verify the actual… / Row: Plain BCom or a generic… | Rarely the right default.… | Treat roughly 10% of the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Treat roughly 10% of the family's total education budget as a starting benchmark for college spending, with the rest kept for tools, an internet connection, projects, and the outside learning this combination genuinely needs.
-- Alt: Comparison table for “College, course, and cost reality for this combination”: Route | Best for | What to watch; BCom (Honours) with a… | Students who…; BCA after a…
-- Title attribute: College, course, and cost reality for this combination
-- Caption (also keep the key point in the HTML text): A genuine skill combination does not cancel out a bad financial decision, and this niche combination attracts more marketing hype than most.
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “If you are still in school vs already in a commerce degree” #timing)
-- File: `commerce-with-computer-science-career-asymmetrical-still-school-already-commerce.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The right first move is different depending on where you actually are.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Class 11-12 Commerce students. Check whether your school offers Informatics Practices and… / Students choosing a degree after 12th. Decide honestly whether the commerce side or the… / Current BCom, BBA, or CA/CMA/CS students. You do not need to switch degrees. Add SQL… / Working commerce graduates. Look for the automation and reporting parts of your current…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “If you are still in school vs already in a commerce…”: Class 11-12 Commerce students. Check…; Students choosing a degree…
-- Title attribute: If you are still in school vs already in a commerce degree
-- Caption (also keep the key point in the HTML text): The right first move is different depending on where you actually are.
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify course and compensation claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all seven article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/computer-science-career-options/
