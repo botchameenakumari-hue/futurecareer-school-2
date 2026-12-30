@@ -476,75 +476,19 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/career-objective-for-computer-science-fresher/
 
 **H1:** Career Objective for Computer Science Fresher: Real Resume Examples  
-**Category:** career-options · **Words:** 1526 · **H2 sections:** 9 · **Search priority:** P1 (0 clicks, 181 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC ARTWORK REVIEWED; RESPONSIVE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career Objective for Computer Science Fresher: Real Resume…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-objective-for-computer-science-fresher*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Do you actually need an…”, “The…”, “What to name instead of”, “6 real career objective…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- The current source contains one custom screen-print cover, six supporting visuals, and an article-specific social image. I reviewed the cover and four current WebP support images; the two SVG supports have concise, relevant text: when to use an objective versus summary, and how to connect a target role with project or internship proof and explainable skills.
+- The cover links software-project sketches and resume evidence toward a career doorway. The current supporting set gives a sample objective structure, turns broad skill claims into checkable project evidence, compares weak and stronger resume wording, and gives a four-step edit sequence.
+- The previous generic-fallback/page-card findings are stale. The current art is article-specific; source markup includes descriptive alt text and captions for the explanatory figures.
 
-**Current images**
+**Open checks**
+1. Inspect the two SVGs at their rendered sizes and the four WebP mobile variants.
+2. Render and inspect the complete page at 360, 390, 768, and 1366 px, including text size, figure placement, and caption flow.
+3. Verify each resume example against the adjacent article guidance and confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 81%, 82%, 83%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-objective-for-computer-science-fresher.webp`, `career-objective-for-computer-science-fresher-detail.webp`, `career-objective-for-computer-science-fresher-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-objective-for-computer-science-fresher-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-objective-for-computer-science-fresher-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a recent graduate preparing job applications, a neighbourhood cafe table. Props that belong to “Career Objective for Computer Science Fresher: Real Resume Examples”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career Objective for Computer Science Fresher: Real Resume Examples
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-objective-for-computer-science-fresher-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Real career objective examples for a computer science fresher resume: software developer, web developer…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Do you actually need an objective? / The Role-Proof-Direction Formula / What to name instead of "hardworking and dedicated" / 6 real career objective examples / Mistakes that sink a CS fresher objective
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career Objective for Computer Science Fresher: Real Resume Examples”
-- Title attribute: At a glance: Career Objective for Computer Science Fresher: Real…
-- Caption (also keep the key point in the HTML text): Real career objective examples for a computer science fresher resume: software developer, web developer, data/ML, and QA/testing, built with the…
-**V2 — Skill map** (place after the H2 “The Role-Proof-Direction Formula” #formula)
-- File: `career-objective-for-computer-science-fresher-skill-role-proof-direction-formula.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every working example below follows the same three-part structure: name the specific role you want, name one…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Every working example below follows the same three-part structure: name the… / Skipping any one of the three is what turns an objective into filler.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Skill map for “The Role-Proof-Direction Formula”: Every working example below follows…; Skipping any one of the three is what…
-- Title attribute: The Role-Proof-Direction Formula
-- Caption (also keep the key point in the HTML text): Every working example below follows the same three-part structure: name the specific role you want, name one real piece of proof (a project with a…
-**V3 — Framework cards** (place after the H2 “What to name instead of "hardworking and dedicated"” #skills)
-- File: `career-objective-for-computer-science-fresher-framework-name-instead-hardworking-dedicated.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Languages and core CS Name the specific languages and data-structure/algorithm depth you actually have, not…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Languages and core CS Name the specific languages and data-structure/algorithm… / A real project, with a link One project with a live link or GitHub repo says… / Name what it does and what you built it with.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Framework cards for “What to name instead of "hardworking and dedicated"”: Languages and core CS Name the…; A real project, with a link One…; Name what it does and…
-- Title attribute: What to name instead of "hardworking and dedicated"
-- Caption (also keep the key point in the HTML text): Languages and core CS Name the specific languages and data-structure/algorithm depth you actually have, not "programming languages" as a category.
-**V4 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that sink a CS fresher objective” #mistakes)
-- File: `career-objective-for-computer-science-fresher-mistakes-mistakes-sink-fresher-objective.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Listing every language and framework you have ever touched in one line A recruiter skims an objective in…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Listing every language and framework you have ever touched in one line A… / Naming one or two real strengths with proof beats a comma-separated list of a… / 02 Writing "seeking a challenging position to utilise my skills" with no…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes that sink a CS fresher objective”: 01 Listing every language and…; Naming one or two real strengths with…; 02…
-- Title attribute: Mistakes that sink a CS fresher objective
-- Caption (also keep the key point in the HTML text): 01 Listing every language and framework you have ever touched in one line A recruiter skims an objective in seconds.
-**V5 — Linear next-step plan** (place after the H2 “What to do next” #next-step)
-- File: `career-objective-for-computer-science-fresher-linear-next.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Pick the example closest to your actual situation, swap in your own project names, tools, and numbers, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Pick the example closest to your actual situation, swap in your own project… / If you are earlier in the process and still deciding what to build a portfolio…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear next-step plan for “What to do next”: Pick the example closest to your…; If you are earlier in the process and…
-- Title attribute: What to do next
-- Caption (also keep the key point in the HTML text): Pick the example closest to your actual situation, swap in your own project names, tools, and numbers, and skip any line you cannot back up with real…
-
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-options-in-pcb-with-computer-science/
 
