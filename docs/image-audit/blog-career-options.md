@@ -416,84 +416,26 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 ### /blog/career-options/career-after-mechanical-engineering-in-india/
 
-**H1:** Career after mechanical engineering in India: 13 paths from GATE-PSU to EV and robotics  
-**Category:** career-options · **Words:** 6056 · **H2 sections:** 20 · **Search priority:** P1 (0 clicks, 157 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**H1:** Career after mechanical engineering in India: 13 career options from GATE-PSU to EV and robotics  
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — ARTICLE-SPECIFIC ARTWORK PRESENT; RESPONSIVE AND RENDER CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after mechanical engineering in India: 13 paths from…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-mechanical-engineering-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why mechanical feels…”, “What a mechanical…”, “13 real paths, grouped…”, “Design and CAD: the…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- The route source now contains a distinct portrait workshop hero and six article-specific supporting figures. Its hero depicts mechanical design and production alongside automation equipment; each supporting figure explains a route map, GATE-to-PSU selection, EV/robotics/automation work, postgraduate study decisions, a mechanical-to-data project, or salary-claim comparison.
+- Visually reviewed the hero and all six desktop WebP files. Their text is readable at the supplied 1600×900 desktop dimensions, and the diagrams support the adjacent article topics.
+- The source has descriptive alt text, titles, and captions for the hero and each supporting visual. The support figures provide mobile picture sources; their visual appearance has not yet been reviewed.
+- The old generic fallback and generated-card findings below this route are stale: this page now uses the authored article visuals.
 
 **Current images**
+- 1 article-specific hero and 6 article-specific desktop support visuals.
+- 6 mobile variants are referenced in source and remain to be visually checked.
+- The page's own social image and actual browser rendering still need verification.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+**Open checks**
+1. Inspect the six mobile variants and confirm the hero/social image metadata.
+2. Render and inspect at 360, 390, 768, and 1366 px, including spacing and image placement.
+3. Verify the article's salary and route claims against their cited sources, then confirm the latest Verify site workflow result.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-mechanical-engineering-in-india.webp`, `career-after-mechanical-engineering-in-india-detail.webp`, `career-after-mechanical-engineering-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-mechanical-engineering-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-mechanical-engineering-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a final-year student or recent graduate, a modest office desk after hours. Props that belong to “Career after mechanical engineering in India: 13 paths from GATE-PSU to EV and…”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after mechanical engineering in India: 13 paths from GATE-PSU…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-mechanical-engineering-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after mechanical engineering in India spans GATE-PSU jobs, EV and robotics roles, design engineering…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why mechanical feels stuck between "core" and "give up" / What a mechanical degree actually built in you, stripped of the… / Career after mechanical engineering in India: 13 real paths, grouped… / GATE and PSU jobs: the ladder nobody explains well enough / EV, robotics, and automation: where the growth actually is right now
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after mechanical engineering in India: 13 paths from GATE-PSU…”
-- Title attribute: At a glance: Career after mechanical engineering in India: 13 paths…
-- Caption (also keep the key point in the HTML text): Career after mechanical engineering in India spans GATE-PSU jobs, EV and robotics roles, design engineering, ESE, MBA, M.Tech, and data-analytics…
-**V2 — Linear process chain or roadmap** (place after the H2 “GATE and PSU jobs: the ladder nobody explains well enough” #psu-gate)
-- File: `career-after-mechanical-engineering-in-india-linear-gate-psu-jobs-ladder.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the path with the biggest gap between how casually it gets mentioned on campus and how genuinely…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the path with the biggest gap between how casually it gets mentioned on… / Over 70 PSUs, including NTPC, ONGC, BHEL, IOCL, GAIL, PowerGrid, HAL, and SAIL… / Entry-level CTC typically runs roughly Rs 8-15 LPA once allowances are…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level CTC typically runs roughly Rs 8-15 LPA once allowances are included, with median PSU-through-GATE pay commonly cited around Rs 8-15 LPA depending on the specific PSU and role. | A PSU-shortlist-worthy score takes real, structured preparation, usually 8-12 months, on top of your final-year coursework, and Mechanical's competition for that score is genuinely stiff.
-- Alt: Linear process chain or roadmap for “GATE and PSU jobs: the ladder nobody explains well…”: This is the path with the biggest gap…; Over 70 PSUs, including NTPC…
-- Title attribute: GATE and PSU jobs: the ladder nobody explains well enough
-- Caption (also keep the key point in the HTML text): This is the path with the biggest gap between how casually it gets mentioned on campus and how genuinely tough the qualifying score actually is for…
-**V3 — Comparison table** (place after the H2 “EV, robotics, and automation: where the growth actually is right now” #ev-robotics)
-- File: `career-after-mechanical-engineering-in-india-comparison-robotics-automation-where-growth.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If you want the honest answer to "is mechanical still relevant," this is the section that answers it, not a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | What it actually… / Row: Battery thermal / EV… | Owns cooling, pack… / Row: Robotics and automation… | Designs and integrates… / Row: Manufacturing automation… | Bridges classic…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reported entry-level EV design pay commonly runs Rs 7-15 LPA, with specialised, experienced battery-thermal or power-electronics-adjacent roles reaching Rs 20-40 LPA in high-demand pockets. | Reported pay for EV design roles commonly runs Rs 7-15 LPA, with specialised battery-thermal or power-electronics-adjacent roles in high-demand pockets reaching Rs 20-40 LPA at the experienced end.
-- Alt: Comparison table for “EV, robotics, and automation: where the growth…”: Role | What it actually…; Battery thermal / EV… | Owns cooling…; Robotics and automation… |…
-- Title attribute: EV, robotics, and automation: where the growth actually is right now
-- Caption (also keep the key point in the HTML text): If you want the honest answer to "is mechanical still relevant," this is the section that answers it, not a general mood on campus.
-**V4 — Chronological timeline** (place after the H2 “M.Tech, MS abroad, and research: strong when specific, weak when used to delay…” #mtech-research)
-- File: `career-after-mechanical-engineering-in-india-chronological-tech-abroad-research-strong.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A postgraduate degree, in India or abroad, is a genuine path, not automatically a stronger one than going…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Decide the actual reason first. A stronger GATE score for a better PSU rank, a specific… / Pick the specialisation, not just the institute name. Thermal, design, manufacturing, or… / Check the GATE score band for your target IIT/NIT honestly. IIT M.Tech admission runs on… / Compare against the GATE-PSU alternative before committing two years. The same GATE score…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): IIT M.Tech placements vary sharply by institute and specialisation, average outcomes commonly land somewhere around Rs 7-16 LPA, though this range moves a great deal depending on the specific lab, specialisation, and year. | Honest take Working for 1-3 years before an MS abroad, then applying with a defined specialisation, generally improves both admission outcomes and post-degree ROI compared to going straight from your bachelor's degree with no work experience and no specific go
-- Alt: Chronological timeline for “M.Tech, MS abroad, and research: strong when specific…”: Decide the actual reason first. A…; Pick the specialisation, not just the……
-- Title attribute: M.Tech, MS abroad, and research: strong when specific, weak when used…
-- Caption (also keep the key point in the HTML text): A postgraduate degree, in India or abroad, is a genuine path, not automatically a stronger one than going straight into work.
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Pivoting into data, product, or software: the branch matters less than you think” #analytics-pivot)
-- File: `career-after-mechanical-engineering-in-india-stat-pivoting-into-data-product.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If coding or coding-adjacent analytical work genuinely interests you, mechanical engineering is not a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): If coding or coding-adjacent analytical work genuinely interests you… / Mechanical graduates already carry strong mathematics, MATLAB familiarity, and… / Several large IT services firms, including names like TCS, Wipro, Infosys, and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Fresher analyst pay typically starts around Rs 4-8 LPA, moving to roughly Rs 8-14 LPA by the two-to-three-year mark for people who add Python, SQL, and visualisation depth. | Entry-level data scientist roles report starting around Rs 5 LPA, rising toward Rs 20-26 LPA range with experience and a demonstrated project portfolio.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Pivoting into data, product, or software: the branch…”: If coding or coding-adjacent…; Mechanical graduates…
-- Title attribute: Pivoting into data, product, or software: the branch matters less…
-- Caption (also keep the key point in the HTML text): If coding or coding-adjacent analytical work genuinely interests you, mechanical engineering is not a disqualifying background.
-**V6 — Comparison table** (place after the H2 “Salary reality by path, not by forum screenshots” #salary-reality)
-- File: `career-after-mechanical-engineering-in-india-comparison-salary-reality-path-forum.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic range | Context / Row: GATE-PSU mechanical… | Rs 8-15 LPA CTC | Basic pay of roughly Rs… / Row: Core-sector fresher… | Rs 3-4.5 LPA typical, up… | Large MNC campus offers… / Row: EV design /… | Rs 7-15 LPA entry, Rs… | Premium goes to engineers… / Row: Robotics and automation… | Rs 4.5-10 LPA typical… | Reported averages vary… / Row: CAD/design engineer… | Rs 3-4 LPA entry, rising… | CATIA-certified designers…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic range Context GATE-PSU mechanical engineer (fresher, top PSUs) Rs 8-15 LPA CTC Basic pay of roughly Rs 50,000-60,000/month plus allowances; Mechanical is one of the more competitive branches for PSU-shortlist GATE scores, often needing 700+. | Core-sector fresher (private manufacturing, automotive) Rs 3-4.5 LPA typical, up to Rs 5 LPA for strong candidates Large MNC campus offers at firms like Siemens, Bosch, and Tata Motors can run meaningfully higher, roughly Rs 8-18 LPA, for selective campus trac | EV design / battery-thermal engineer Rs 7-15 LPA entry, Rs 20-40 LPA in specialised, experienced roles Premium goes to engineers who add CFD, battery thermal management, or power-electronics adjacency on top of core mechanical skills.
-- Alt: Comparison table for “Salary reality by path, not by forum screenshots”: Path | Realistic range | Context; GATE-PSU mechanical… | Rs 8-15 LPA…; Core-sector fresher……
-- Title attribute: Salary reality by path, not by forum screenshots
-- Caption (also keep the key point in the HTML text): Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-in-biotechnology-after-12th/
 
