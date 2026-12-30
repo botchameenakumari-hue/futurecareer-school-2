@@ -1796,82 +1796,29 @@ The diagrams keep the distinctions between persuasion, precision, mediation and 
 ### /blog/career-options/careers-for-people-who-love-to-teach-india/
 
 **H1:** Careers for people who love to teach in India: the honest map beyond the classroom  
-**Category:** career-options · **Words:** 6752 · **H2 sections:** 16 · **Search priority:** P2 (1 clicks, 92 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 6752 · **H2 sections:** 16 · **Search priority:** P2 (1 click, 92 impressions)  
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Careers for people who love to teach in India: the honest…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/careers-for-people-who-love-to-teach-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Lane 1: School and…”, “Lane 2: Coaching…”, “Lane 3: Corporate…”, “A short test before you…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The current article source already contained one authored hero and six authored explainers. The previous RED findings about generic category and page-card images did not match the current source.
+2. Six explainers now select mobile-specific SVG layouts at widths up to 640 px. Desktop WebP images remain the default.
+3. The article hero now uses a newly generated 1200×675 teaching scene. The route-specific social JPG remains set for social previews. Full-page rendering and verification of the labor-market and salary claims remain open.
 
 **Current images**
+- 1 route-specific hero and 6 authored explainers; no generic category or page-card images are referenced by this article.
+- Responsive source selection is present for all six explanatory visuals.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+**Completed**
+- Added a distinct learning-studio hero showing an instructor helping an adult learner.
+- Added mobile layouts for the teaching-lanes overview, teaching motivations, market signals, lane comparison, corporate training, and career-choice mistakes.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `careers-for-people-who-love-to-teach-india.webp`, `careers-for-people-who-love-to-teach-india-detail.webp`, `careers-for-people-who-love-to-teach-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `careers-for-people-who-love-to-teach-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `careers-for-people-who-love-to-teach-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Careers for people who love to teach in India: the honest map beyond the…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Careers for people who love to teach in India: the honest map beyond…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `careers-for-people-who-love-to-teach-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Careers for people who love to teach in India go beyond the classroom - real pay data across teaching…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "just become a teacher" is bad advice by itself / Loving to teach is not one trait - it is three different things / Why India is paying real attention to this exact skill right now / What actually predicts whether you will be good at this / The 3-Layer Explainer Check before you pick a lane
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Careers for people who love to teach in India: the honest map beyond…”
-- Title attribute: At a glance: Careers for people who love to teach in India: the…
-- Caption (also keep the key point in the HTML text): Careers for people who love to teach in India go beyond the classroom - real pay data across teaching, coaching, corporate training, and edtech…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Loving to teach is not one trait - it is three different things” #three-things)
-- File: `careers-for-people-who-love-to-teach-india-asymmetrical-loving-teach-one-trait.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This confusion deserves its own section before anything else, because it changes which lane actually fits.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Loving the performance of explaining - the energy of holding a room, live, in real time. / Loving one specific subject so much you want to pass it on, regardless of the audience. / Loving the transformation moment - watching confusion turn into a real "oh, I get it" in… / A genuine calling toward the work itself, not just the idea of the job title. / "Good with kids" - patience is not the same skill as knowing how to re-explain a wrong…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Her research found that people with a genuine calling orientation experience less negative emotional impact from the hard parts of a job, which matters enormously in teaching-shaped work, because every one of the four lanes below has a hard, repetitive, unglam
-- Alt: Asymmetrical pros-and-cons comparison for “Loving to teach is not one trait - it is three…”: Loving the performance of explaining…; Loving one specific subject so…
-- Title attribute: Loving to teach is not one trait - it is three different things
-- Caption (also keep the key point in the HTML text): This confusion deserves its own section before anything else, because it changes which lane actually fits.
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Why India is paying real attention to this exact skill right now” #demand)
-- File: `careers-for-people-who-love-to-teach-india-stat-india-paying-real-attention.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is not a soft, feel-good claim about the nobility of teaching.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is not a soft, feel-good claim about the nobility of teaching. / It shows up as hard demand and real money across three separate, fast-growing… / What the money is actually doing right now India's corporate training market…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What the money is actually doing right now India's corporate training market was worth roughly Rs 52,000 crore in 2024 and is projected to grow at a 14% CAGR through 2028, driven by tech and digital-skills training inside companies. | Layer on top of that an edtech sector worth close to Rs 64,875 crore (about $7.5 billion) today, projected to reach roughly Rs 2,50,850 crore (about $29-30 billion) by 2030-31. | What is happening underneath India's coaching economy India's coaching and test-prep industry has crossed Rs 58,000 crore with more than 7.1 crore students enrolled, growing 15-20% a year, while the test-preparation segment specifically is valued near $11.6 bi
-- Alt: Stat panel or bar chart (only the numbers listed) for “Why India is paying real attention to this exact skill…”: This is not a soft, feel-good claim…; It shows up…
-- Title attribute: Why India is paying real attention to this exact skill right now
-- Caption (also keep the key point in the HTML text): This is not a soft, feel-good claim about the nobility of teaching.
-**V4 — Comparison table** (place after the H2 “The 4 real lanes for people who love to teach in India” #four-lanes)
-- File: `careers-for-people-who-love-to-teach-india-comparison-real-lanes-people-who.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of one flat "become a teacher" answer, it helps to think in lanes - broad categories of work that all…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Lane | Credential gate | Pay ceiling | Stress / burnout risk / Row: Classroom teaching | B.Ed / D.El.Ed + CTET or… | Stable, slow-growing… | Moderate to high in… / Row: Coaching and tuition | None formally required | Highest, but… | High in exam-factory… / Row: Corporate training / L&D | None required; domain… | Solid, wide variance by… | Low to moderate… / Row: EdTech / instructional… | None required; content… | Highest at senior level | Low; deadline-driven, not…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Lane 4 EdTech content, instructional design, and course-building Instructional designers earn roughly Rs 4.5-7.5 lakh entry-level, Rs 9-16 lakh mid-career, and Rs 20-35 lakh-plus at senior levels, inside a sector that surged 15-20% on salaries during the edtec | scale over live delivery highest senior-level ceiling least repetition fatigue Lane 2 Coaching, test-prep, and tuition India's coaching industry has crossed Rs 58,000 crore with 7.1 crore-plus students. | Open-marketplace tutors earn roughly Rs 200-500/hour for school subjects and Rs 800-3,000+/hour for JEE, NEET, or specialised professional coaching, while top educators on revenue-share platforms can eventually clear Rs 2.5 lakh or more a month.
-- Alt: Comparison table for “The 4 real lanes for people who love to teach in India”: Lane | Credential gate | Pay ceiling…; Classroom teaching | B.Ed / D.El.Ed +……
-- Title attribute: The 4 real lanes for people who love to teach in India
-- Caption (also keep the key point in the HTML text): Instead of one flat "become a teacher" answer, it helps to think in lanes - broad categories of work that all reward the same explaining instinct but…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Lane 3: Corporate training and L&D” #lane-3)
-- File: `careers-for-people-who-love-to-teach-india-stat-lane-corporate-training.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This lane rewards the Translation Layer redirected at working adults inside companies rather than students…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Domain depth - a trainer who also understands sales, compliance, or a technical function… / Facilitation proof - a documented change in participant skill or performance after a… / Company size and sector - technical and financial-services L&D roles typically pay above… / A B.Ed, CTET, or state TET clearance of any kind. / Working with children - the audience is entirely working adults, a genuinely different…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): India's corporate training market was worth roughly Rs 52,000 crore in 2024 and is projected to grow at a 14% CAGR through 2028, driven heavily by tech and digital-skills upskilling as companies push more of it in-house or through specialised vendors. | Corporate trainer pay is genuinely one of the widest-variance numbers in this article, because the title spans everything from onboarding facilitators to senior leadership-development consultants: reported averages range from roughly Rs 3.5-6 lakh a year for g
-- Alt: Stat panel or bar chart (only the numbers listed) for “Lane 3: Corporate training and L&D”: Domain depth - a trainer who also…; Facilitation proof - a documented……
-- Title attribute: Lane 3: Corporate training and L&D
-- Caption (also keep the key point in the HTML text): This lane rewards the Translation Layer redirected at working adults inside companies rather than students, with a genuinely lighter Repetition Layer…
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes people who love to teach make when picking a lane” #mistakes)
-- File: `careers-for-people-who-love-to-teach-india-mistakes-mistakes-people-who-love.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the mismatch here does not come from picking the "wrong" subject or age group - it comes from a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Confusing empathy for translation skill. Being patient and warm with people is a real… / Treating the classroom as the only "real" teaching career. Corporate training… / Chasing the social respect while ignoring the pay data. India ranks 8th of 35 countries… / Picking the highest-pressure lane without checking repetition tolerance first. A… / Getting a B.Ed "just in case" before testing the quiet work. The live moment of…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): India ranks 8th of 35 countries on public respect for teachers, and 54% of Indians say they would encourage their own child to become one - the highest share of any country surveyed. | It does not change the fact that the average private-school teacher earns close to Rs 21,500 a month nationally. | A Rajasthan survey of over 350 school teachers found 85% reporting frequent anxiety or stress and nearly three-quarters reporting high overall stress levels.
-- Alt: Mistakes versus smarter move panel for “Mistakes people who love to teach make when picking a…”: Confusing empathy for translation…; Treating the classroom as the…
-- Title attribute: Mistakes people who love to teach make when picking a lane
-- Caption (also keep the key point in the HTML text): Most of the mismatch here does not come from picking the "wrong" subject or age group - it comes from a handful of reasoning errors that show up…
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify market-size and compensation figures against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all seven article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/commerce-with-computer-science-career/
