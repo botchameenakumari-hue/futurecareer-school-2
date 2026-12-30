@@ -1138,83 +1138,28 @@ I inspected the cover, social crop, all six desktop explainers and all six phone
 
 **H1:** Career after B.Tech civil engineering India: 12 paths from site work to BIM and structural design  
 **Category:** career-options · **Words:** 6335 · **H2 sections:** 20 · **Search priority:** P2 (0 clicks, 82 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after B.Tech civil engineering India: 12 paths from…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-civil-engineering-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why civil feels stuck…”, “What a civil degree…”, “12 real paths, grouped…”, “GATE and PSU jobs…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. The article uses its own illustrated hero and social crop, plus six authored explainers with responsive mobile versions. Its source no longer references category fallback or generated page-card image files. Each figure has contextual alt text, a title, and a caption.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+- **Career proof map:** pairs six civil skill lanes with a reviewable sample a student can build.
+- **UPSC ESE result:** shows 2026 written-qualified counts by branch and says these are not vacancies or personal selection odds.
+- **Task exposure:** separates routine work, changing tasks, and decisions that still need professional accountability.
+- **Course budget:** labels the ₹5 lakh household budget as an example and marks the 10% and 20% points as working benchmarks.
+- **Site engineering:** pairs the reported entry and mid-level pay ranges with the early-income benefit and the work’s slower pay growth and shift demands.
+- **BIM skill stack:** shows Revit, Navisworks, a chosen lane, and one coordinated portfolio model, alongside the article’s reported pay ranges.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-civil-engineering-in-india.webp`, `career-after-civil-engineering-in-india-detail.webp`, `career-after-civil-engineering-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-civil-engineering-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-civil-engineering-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a final-year student or recent graduate, a modest office desk after hours. Props that belong to “Career after B.Tech civil engineering India: 12 paths from site work to BIM and…”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after B.Tech civil engineering India: 12 paths from site work…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-civil-engineering-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after B.Tech civil engineering India spans GATE-PSU jobs, UPSC ESE, structural design, BIM, real…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why civil feels stuck between "government job" and "site labour" / What a civil degree actually built in you, stripped of the branch… / Career after B.Tech civil engineering India: 12 real paths, grouped… / GATE and PSU jobs: NHAI, RVNL, and the rest of the ladder nobody… / UPSC ESE: the branch with the best odds, not a guaranteed seat
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after B.Tech civil engineering India: 12 paths from site work…”
-- Title attribute: At a glance: Career after B.Tech civil engineering India: 12 paths…
-- Caption (also keep the key point in the HTML text): Career after B.Tech civil engineering India spans GATE-PSU jobs, UPSC ESE, structural design, BIM, real estate, site engineering, and M.Tech.
-**V2 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Why civil feels stuck between "government job" and "site labour"” #why)
-- File: `career-after-civil-engineering-in-india-stat-civil-feels-stuck-between.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every engineering campus in India runs on the same three words: placements, package, product-based.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): If you did not get a great placement, just prepare for GATE or ESE and hope for the best. / Civil engineering only leads to site work, and site work does not pay well. / Government jobs are the only stable option in civil engineering. / Civil engineering is a "saturated" branch now that everyone is doing IT.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): It is a base skill set that at least seven genuinely different career tracks are built on top of, and India's continuing infrastructure spend, roughly Rs 143 lakh crore planned across seven fiscal years through 2030, is creating real demand across nearly all o
-- Alt: Stat panel or bar chart (only the numbers listed) for “Why civil feels stuck between "government job" and…”: If you did not get a great placement…; Civil…
-- Title attribute: Why civil feels stuck between "government job" and "site labour"
-- Caption (also keep the key point in the HTML text): Every engineering campus in India runs on the same three words: placements, package, product-based.
-**V3 — Comparison table** (place after the H2 “Career after B.Tech civil engineering India: 12 real paths, grouped into 7…” #paths)
-- File: `career-after-civil-engineering-in-india-comparison-career-after-tech-civil.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list of twelve job titles is not useful by itself.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: BIM and Revit-based… | Students comfortable with… | Government mandate on… / Row: Real estate, PMC, and… | Students who want to sit… | Some of the widest pay… / Row: Structural design (STAAD… | Students who like… | Entry pay is modest, but… / Row: GATE to PSU (NHAI, RVNL… | Students who want… | Entry CTC runs roughly Rs… / Row: UPSC ESE (civil) | Students who want… | Civil carries the largest…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Government mandate on projects above Rs 100 crore is driving real hiring growth, and BIM-skilled engineers earn a genuine premium over non-BIM peers, but this is a skill you add, not a degree track. | Entry CTC runs roughly Rs 7-15 LPA at top PSUs, but Civil sits among the harder branches for a PSU-shortlist GATE score, not an easy fallback exam.
-- Alt: Comparison table for “Career after B.Tech civil engineering India: 12 real…”: Path bucket | Best for | Reality check; BIM and Revit-based… | Students…; Real estate…
-- Title attribute: Career after B.Tech civil engineering India: 12 real paths, grouped…
-- Caption (also keep the key point in the HTML text): A flat list of twelve job titles is not useful by itself.
-**V4 — Comparison table** (place after the H2 “UPSC ESE: the branch with the best odds, not a guaranteed seat” #ese)
-- File: `career-after-civil-engineering-in-india-comparison-upsc-ese-branch-best.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If you want the one government-exam fact that most students never hear clearly stated, this is it.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: ESE-eligible branch | 2026 cycle vacancies / Row: Civil | 257 / Row: Electronics & Telecom | 121 / Row: Mechanical | 89 / Row: Electrical | 73
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry basic pay starts around Rs 56,100 under the 7th Pay Commission, modest compared to a strong BIM or real estate offer, but the value is the structured, time-bound promotion ladder across a full career, not the starting number. | Preparation realistically needs the same 8-12 month structured window as GATE-PSU prep, sometimes longer if you are balancing it with a job or a second attempt.
-- Alt: Comparison table for “UPSC ESE: the branch with the best odds, not a…”: ESE-eligible branch | 2026 cycle…; Civil | 257; Electronics & Telecom | 121
-- Title attribute: UPSC ESE: the branch with the best odds, not a guaranteed seat
-- Caption (also keep the key point in the HTML text): If you want the one government-exam fact that most students never hear clearly stated, this is it.
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Site engineering: the fastest paying job, the slowest ceiling” #site-engineering)
-- File: `career-after-civil-engineering-in-india-stat-site-engineering-fastest-paying.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the path most civil graduates start on, whether they planned to or not, because it is the fastest…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Immediate income, usually within months of graduating, not after a year of exam prep. / Direct exposure to how buildings and infrastructure actually get built, not just modelled… / A fast route to become the person clients and contractors trust on the ground. / Pay growth is genuinely slower than office-based design or planning roles at the same… / Shift-based, physically demanding hours for longer than most desk-based tracks require.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level site engineer pay typically runs Rs 2.5-5 LPA, and mid-level site roles, where the engineer is coordinating across multiple contractors and regulatory requirements, commonly land around Rs 6-8 LPA.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Site engineering: the fastest paying job, the slowest…”: Immediate income, usually within…; Direct exposure…
-- Title attribute: Site engineering: the fastest paying job, the slowest ceiling
-- Caption (also keep the key point in the HTML text): This is the path most civil graduates start on, whether they planned to or not, because it is the fastest route from degree to paycheck.
-**V6 — Decision tree** (place after the H2 “BIM and Revit: the fastest-growing skill lane in Indian construction” #bim)
-- File: `career-after-civil-engineering-in-india-decision-bim-revit-fastest-growing.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If you want the honest answer to "is civil engineering still relevant to modern construction," this is the…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Start with Revit, not a scattered tool list. Revit is the core modelling tool behind most… / Add Navisworks for clash detection once Revit is solid. Navisworks is what turns a Revit… / Pick architectural, structural, or MEP BIM as your lane. MEP BIM engineers consistently… / Build one real coordinated model as your portfolio piece. A single well-documented…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The Indian government now requires BIM on all projects above Rs 100 crore, and job postings mentioning BIM have grown roughly 55% over the past two years. | Fresher BIM pay commonly starts around Rs 2.5-4.5 LPA, with Revit-certified candidates or those with a real BIM portfolio starting closer to Rs 4-4.5 LPA. | Mid-level BIM professionals with three to five years of experience report Rs 7-12 LPA, and senior BIM roles move well beyond Rs 15 LPA.
-- Alt: Decision tree for “BIM and Revit: the fastest-growing skill lane in…”: Start with Revit, not a scattered…; Add Navisworks for clash detection…; Pick architectural…
-- Title attribute: BIM and Revit: the fastest-growing skill lane in Indian construction
-- Caption (also keep the key point in the HTML text): If you want the honest answer to "is civil engineering still relevant to modern construction," this is the section that answers it, not a general…
+I inspected the hero, social crop, four existing desktop explainers and their four mobile variants. The existing copy is legible and its ESE, task-exposure, and illustrative-budget caveats remain visible. The two newly added SVG explainers use the same cream, teal, rust, blue, and serif treatment; their displayed figures and copy match the current article text.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Still open**
+1. Check the fully rendered page at 390 px and 1280 px for placement, scaling, overflow, and caption wrapping. The new visuals have not yet been checked in the rendered article.
+2. Verify current salary and exam claims against the article’s linked sources. The visuals preserve the article’s reported-range and result-count caveats.
+
+**Decision:** retain the current hero and social crop, and keep the six route-specific explainers. The old RED section’s “generic fallback only” findings and image prompts no longer match the current article source.
 
 ---
-
 ### /blog/career-options/career-in-finance-vs-accounting-india/
 
 **H1:** Career in finance vs accounting India: the honest head-to-head  
