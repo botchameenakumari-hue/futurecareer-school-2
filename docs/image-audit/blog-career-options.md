@@ -302,82 +302,21 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Career after BA English literature India: 9 real paths beyond content writing and NET  
 **Category:** career-options · **Words:** 4941 · **H2 sections:** 18 · **Search priority:** P1 (1 clicks, 195 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUAL SET PRESENT; RENDER AND SOURCE CHECKS OPEN** · route-specific social image is set in article metadata
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after BA English literature India: 9 real paths…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-ba-english-literature-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The question that…”, “9 real career paths…”, “Book publishing and…”, “Content writing and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed current source and artwork**
 
-**Current images**
+- The article has a route-specific portrait cover and social crop. The cover’s cut-paper book connects a reading room, publishing press, and classroom to the career decision; its alt and caption describe the connection.
+- Six authored supporting figures are placed through the article body. They explain the distinct work paths, replace default advice with useful questions, compare nine routes by first proof and constraint, distinguish civil-service cohorts, compare corporate communications with technical writing, and guide the final route choice.
+- Desktop/mobile pairs were reviewed. The figures have descriptive alt text, titles, and captions. The two UPSC figures are appropriately cautious: the art separates the 2025 overall cycle (5,76,793 appeared, 14,161 qualified for Mains, 958 recommended) from English Literature optional results (8 of 54 in CSE Main 2022), and says the small historical cohort cannot predict an individual result.
+- Article markup sets its own social JPG at 1200×630. The outdated report that it used the generic site SVG and only had generic fallback/page-card images no longer describes the current branch.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+**Open checks**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-ba-english-literature-india.webp`, `career-after-ba-english-literature-india-detail.webp`, `career-after-ba-english-literature-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-ba-english-literature-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-ba-english-literature-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Career after BA English literature India: 9 real paths beyond content writing…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after BA English literature India: 9 real paths beyond content…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-ba-english-literature-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after BA English literature India spans publishing, editing, academia, civil services, law…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The question that actually matters / What an English literature degree already built in you / The postgraduate fork: which door your next degree opens / Career after BA English literature India: 9 real paths, compared / Book publishing and editing
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after BA English literature India: 9 real paths beyond content…”
-- Title attribute: At a glance: Career after BA English literature India: 9 real paths…
-- Caption (also keep the key point in the HTML text): Career after BA English literature India spans publishing, editing, academia, civil services, law, translation, and ELT abroad.
-**V2 — Self-assessment checklist** (place after the H2 “The question that actually matters” #question)
-- File: `career-after-ba-english-literature-india-self-question-actually-matters.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "What will you even do with a BA in English literature" is the wrong question, because it assumes content…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Just become a content writer, that is what English literature is for. / Do an MA in whatever, it does not matter which one. / Teaching is the safe fallback if nothing else works out. / A literature degree is basically wasted unless you clear NET or UPSC.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “The question that actually matters”: Just become a content writer, that is…; Do an MA in whatever, it does not…; Teaching is the safe…
-- Title attribute: The question that actually matters
-- Caption (also keep the key point in the HTML text): "What will you even do with a BA in English literature" is the wrong question, because it assumes content writing is the only real answer.
-**V3 — Comparison table** (place after the H2 “Career after BA English literature India: 9 real paths, compared” #paths)
-- File: `career-after-ba-english-literature-india-comparison-career-after-english-literature.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the full map before the detail, led by the paths with the strongest real scalability and growth…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Best for | Reality check / Row: Translation and… | Graduates fluent in a… | Fresher translators… / Row: Law through CLAT | Graduates whose strongest… | CLAT has no age limit and… / Row: Corporate communications… | Graduates who want… | Technical writer pay in… / Row: Book publishing and… | Graduates who want to… | Entry-level editorial… / Row: Content writing and… | Graduates who want faster… | Fresher content-writer…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Fresher translators typically earn Rs 3-5 LPA, mid-career translators Rs 6-10 LPA, and experts in rare language pairs Rs 12-25 LPA or more. | Top NLU graduates can start above Rs 15-18 LPA; tier-2 and tier-3 law college outcomes are far more modest. | Technical writer pay in India commonly runs Rs 4.4 LPA and above at entry, climbing faster with a specific tool or domain skill layered on top.
-- Alt: Comparison table for “Career after BA English literature India: 9 real…”: Path | Best for | Reality check; Translation and… | Graduates fluent…; Law through CLAT |…
-- Title attribute: Career after BA English literature India: 9 real paths, compared
-- Caption (also keep the key point in the HTML text): Here is the full map before the detail, led by the paths with the strongest real scalability and growth headroom — translation's scarcity pricing…
-**V4 — Comparison table** (place after the H2 “Civil services: UPSC and State PSC with English Literature optional” #civil-services)
-- File: `career-after-ba-english-literature-india-comparison-civil-services-upsc-state.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: English Literature is one of UPSC's smallest optional pools, largely because few aspirants outside a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Metric (CSE 2025… | Figure / Row: Vacancies | 1,087 posts / Row: Candidates who appeared | 5,76,793 / Row: Candidates finally… | 958 / Row: Overall selection ratio | Roughly 0.1% / Row: English Literature… | Roughly 9-27%, varying by…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reality check A small pool with a strong success rate is still a genuinely hard exam The optional's success rate has ranged roughly 9-27% across recent cycles, well above the overall Civil Services Examination selection ratio of about 0.1% in the 2025 cycle. | Metric (CSE 2025 cycle) Figure Vacancies 1,087 posts Candidates who appeared 5,76,793 Candidates finally selected 958 Overall selection ratio Roughly 0.1% English Literature optional success rate (recent cycles) Roughly 9-27%, varying by year, on a very small 
-- Alt: Comparison table for “Civil services: UPSC and State PSC with English…”: Metric (CSE 2025… | Figure; Vacancies | 1,087 posts; Candidates who appeared | 5,76,793
-- Title attribute: Civil services: UPSC and State PSC with English Literature optional
-- Caption (also keep the key point in the HTML text): English Literature is one of UPSC's smallest optional pools, largely because few aspirants outside a literature degree have the reading background…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Corporate communications and technical writing” #corporate)
-- File: `career-after-ba-english-literature-india-stat-corporate-communications-technical-writing.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The path with the least literary flavour on this list, and often the most stable private-sector income once…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The path with the least literary flavour on this list, and often the most… / Entry route Corporate communications executive, internal-comms writer, or… / A short writing test or sample memo usually decides the interview, more than…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reality check Less creative, more stable, and a real income ceiling once you add a domain skill Technical writer pay in India commonly starts around Rs 4.4 LPA and climbs meaningfully once you add a tool skill (documentation platforms, API references, or a reg
-- Alt: Stat panel or bar chart (only the numbers listed) for “Corporate communications and technical writing”: The path with the least literary…; Entry route Corporate…
-- Title attribute: Corporate communications and technical writing
-- Caption (also keep the key point in the HTML text): The path with the least literary flavour on this list, and often the most stable private-sector income once you add a domain skill.
-**V6 — Linear process chain or roadmap** (place after the H2 “How to actually choose between these” #choose)
-- File: `career-after-ba-english-literature-india-linear-actually-choose-between-these.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Run through these four questions honestly before you commit to a credential or an exam.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Do you want to stay inside literature, or use it as a base for something adjacent.… / Do you want a government-gated door or a private-sector door. Civil services and… / Can you commit to another degree, or do you need to start earning sooner. Academia and a… / Is your real advantage English itself, or a second language on top of it. If your English…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Academia and a Publishing Diploma effectively require another 1-2 years of study.
-- Alt: Linear process chain or roadmap for “How to actually choose between these”: Do you want to stay inside…; Do you want a government-gated door…; Can you commit to…
-- Title attribute: How to actually choose between these
-- Caption (also keep the key point in the HTML text): Run through these four questions honestly before you commit to a credential or an exam.
+1. Render and inspect the page at the project’s required widths: 360, 390, 768, and 1366 px. The mobile artwork is tall; verify the displayed sizing and legibility in the actual page.
+2. Verify the UPSC counts against the linked PIB release and UPSC annual report, and complete the remaining source checks for the figures used in the route comparison and corporate-writing visual.
+3. Confirm the latest Verify site workflow result after it finishes.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-after-ba-history-india/
 
