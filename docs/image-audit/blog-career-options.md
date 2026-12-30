@@ -1769,89 +1769,28 @@ The diagrams keep the distinctions between persuasion, precision, mediation and 
 
 **H1:** Career for people who don't like desk jobs in India: the 4 Movement Signals before you pick a lane  
 **Category:** career-options · **Words:** 7410 · **H2 sections:** 18 · **Search priority:** P2 (0 clicks, 62 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific generated JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career for people who don't like desk jobs in India: the 4…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/careers-for-people-who-dont-like-desk-jobs-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Lane 3: Culinary arts…”, “Mistakes people make…”, “What proof of work…”, “A short test before you…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The source contains a route-specific hero and seven authored explainers, each with descriptive alt text, title, and caption. The earlier RED findings about generic category and page-card images described an earlier source state.
+2. The seven explainers now select mobile-specific SVG layouts at widths up to 640 px. Desktop WebP assets remain the default.
+3. The generated 1200×675 hero is used in the article and social metadata. Full-page rendering and verification of labor, health, and pay claims remain open.
 
 **Current images**
+- 1 custom hero and 7 authored explanatory visuals; no generic category or page-card images are referenced by the article.
+- Responsive source selection is present for all seven explanatory visuals.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 93%, 93%… of the page, i.e. after the article).
+**Completed**
+- Replaced the prior hero with a generated site-work image.
+- Added mobile-specific versions for the summary, four signals, sitting evidence, signal test, lane comparison, site-engineering figures, and decision mistakes.
+- Updated article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `careers-for-people-who-dont-like-desk-jobs-india.webp`, `careers-for-people-who-dont-like-desk-jobs-india-detail.webp`, `careers-for-people-who-dont-like-desk-jobs-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `careers-for-people-who-dont-like-desk-jobs-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Career for people who don't like desk jobs in India: the 4 Movement Signals…”: a printed resume, a job description, a notebook, a phone. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career for people who don't like desk jobs in India: the 4 Movement…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 7 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career for people who don't like desk jobs in India, tested against real pay data across fitness, culinary…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "just join the police or become a chef" is bad, incomplete advice / Not liking desk jobs is not one feeling - it is four different signals / Why sitting for 8-10 hours a day is a real health problem, not just a… / What actually predicts whether you will thrive outside a desk / The 4 Movement Signals test before you pick a lane
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career for people who don't like desk jobs in India: the 4 Movement…”
-- Title attribute: At a glance: Career for people who don't like desk jobs in India: the…
-- Caption (also keep the key point in the HTML text): Career for people who don't like desk jobs in India, tested against real pay data across fitness, culinary, construction, defence, and logistics …
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Not liking desk jobs is not one feeling - it is four different signals” #signals)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-asymmetrical-liking-desk-jobs-one.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This confusion deserves its own section before anything else, because it changes which lane actually fits.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Body Signal - your body genuinely feels foggier, more restless, or achier after a few… / Space Signal - you need to see a different physical scene during the day - a site, a… / Output Signal - you need to point at something finished today that you can see or touch … / Rhythm Signal - you need a working day shaped by a task, a shift, or a client, not one… / "Cannot sit still" or "lazy" - a double shift on your feet in a kitchen or on a site is…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Not liking desk jobs is not one feeling - it is four…”: Body Signal - your body genuinely…; Space Signal - you need to…
-- Title attribute: Not liking desk jobs is not one feeling - it is four different signals
-- Caption (also keep the key point in the HTML text): This confusion deserves its own section before anything else, because it changes which lane actually fits.
-**V3 — Chronological timeline** (place after the H2 “Why sitting for 8-10 hours a day is a real health problem, not just a mood” #health)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-chronological-sitting-hours-day-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is not a soft complaint about uncomfortable office chairs.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is not a soft complaint about uncomfortable office chairs. / It shows up as hard, current medical data, including research done specifically… / What a 2025 study of Hyderabad's own IT workforce found A University of…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What a 2025 study of Hyderabad's own IT workforce found A University of Hyderabad study of 345 IT employees, accepted for publication in Scientific Reports (Nature Portfolio) and funded by the Ministry of Education's Institution of Eminence programme, found th | What a large pooled analysis found on sitting and mortality A meta-analysis covering close to 595,000 adults and over 29,000 deaths found each additional hour of daily sitting raised all-cause mortality risk by roughly 2% after adjusting for physical activity,
-- Alt: Chronological timeline for “Why sitting for 8-10 hours a day is a real health…”: This is not a soft complaint about…; It shows up as hard, current medical…; What a…
-- Title attribute: Why sitting for 8-10 hours a day is a real health problem, not just a…
-- Caption (also keep the key point in the HTML text): This is not a soft complaint about uncomfortable office chairs.
-**V4 — Comparison table** (place after the H2 “The 4 Movement Signals test before you pick a lane” #signals-test)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-comparison-movement-signals-test-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before picking any lane, most people benefit from a structured check rather than a vague "I hate my job"…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Signal | What to actually ask… / Row: Body Signal | Do you feel more alert… / Row: Space Signal | Do you get restless… / Row: Output Signal | At the end of a working… / Row: Rhythm Signal | Do you do your best work…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The 4 Movement Signals test before you pick a lane”: Signal | What to actually ask…; Body Signal | Do you feel more alert…; Space Signal | Do…
-- Title attribute: The 4 Movement Signals test before you pick a lane
-- Caption (also keep the key point in the HTML text): Before picking any lane, most people benefit from a structured check rather than a vague "I hate my job" feeling.
-**V5 — Comparison table** (place after the H2 “The 6 real lanes for people who don't want a desk job in India” #lanes)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-comparison-real-lanes-people-who.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of one flat "join the army or become a chef" answer, it helps to think in lanes - broad categories of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Lane | Entry gate | Pay ceiling | Risk / reality / Row: Uniformed forces, police… | Age and fitness cut-offs… | Stable government scale… | Multi-year exam prep… / Row: Fitness and physical rehab | Certification (training)… | Strong at senior and… | Inconsistent early… / Row: Culinary and hospitality | Apprenticeship or… | High at executive and… | Long unsocial hours… / Row: Site engineering and… | Engineering degree or… | Steady rise with… | Site safety and travel… / Row: Logistics and delivery | None required, platform… | Low to moderate, thinning… | Most automation-exposed…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Judged strictly on scalability and growth headroom rather than familiarity, two lanes lead this list: site engineering and field real estate, where real estate income carries no fixed ceiling inside a construction sector projected to reach 100 million jobs by  | The Indian Army is scaling Agniveer recruitment from around 50,000 in 2025 toward a planned 1.1 lakh a year to help close an estimated 1.8 lakh soldier shortfall, with Navy and Air Force intake layered on top. | Police constables sit on 7th Pay Commission Level 3 (Rs 21,700-69,100 basic), with in-hand starting pay commonly Rs 25,000-32,000 a month including allowances.
-- Alt: Comparison table for “The 6 real lanes for people who don't want a desk job…”: Lane | Entry gate | Pay ceiling |…; Uniformed forces, police… | Age and…; Fitness and…
-- Title attribute: The 6 real lanes for people who don't want a desk job in India
-- Caption (also keep the key point in the HTML text): Instead of one flat "join the army or become a chef" answer, it helps to think in lanes - broad categories of work that all reward this preference…
-**V6 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Lane 4: Site engineering, construction, and field real estate” #lane-4)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-stat-lane-site-engineering-construction.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This lane runs on Space and Output Signal - you can point at a building, a road, or a closed deal and say you…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This lane runs on Space and Output Signal - you can point at a building, a… / Construction is India's second-largest employer after agriculture, at roughly… / Junior site engineers earn Rs 2.5-5 lakh a year, mid-level engineers Rs 6-8…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Construction is India's second-largest employer after agriculture, at roughly 70-71 million people in 2025, in a sector worth close to $1.2 trillion and projected to employ around 100 million people by 2030, adding an estimated 8 million jobs a year. | Junior site engineers earn Rs 2.5-5 lakh a year, mid-level engineers Rs 6-8 lakh, and senior civil engineers with 10-plus years of experience Rs 10-20 lakh, with metro postings in Mumbai, Delhi, or Bengaluru paying meaningfully above small-town rates. | Real estate agents commonly earn Rs 23,750-60,000 a month, but the structure carries genuinely no fixed ceiling - and no fixed floor either.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Lane 4: Site engineering, construction, and field real…”: This lane runs on Space and Output…; Construction…
-- Title attribute: Lane 4: Site engineering, construction, and field real estate
-- Caption (also keep the key point in the HTML text): This lane runs on Space and Output Signal - you can point at a building, a road, or a closed deal and say you made that happen.
-**V7 — Mistakes versus smarter move panel** (place after the H2 “Mistakes people make when they say "I just don't want a desk job"” #mistakes)
-- File: `careers-for-people-who-dont-like-desk-jobs-india-mistakes-mistakes-people-make-they.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the mismatch here does not come from picking the "wrong" industry - it comes from a handful of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Assuming "not a desk job" only means police, army, or manual labour. This ignores… / Assuming physical work has a low pay ceiling by default. Executive chefs commonly clear… / Treating gig delivery as a long-term destination rather than a bridge. Advertised… / Ignoring that every hands-on lane still needs a multiplier skill. Site engineers still… / Confusing "I hate my current desk job" with "I would hate any task involving a screen".…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Executive chefs commonly clear Rs 1.8-3.5 lakh or more a month at large hotel groups, senior civil engineers reach Rs 10-20 lakh a year, and real estate sales carry no fixed ceiling at all - the pay data across these lanes says otherwise, even though the stere | Advertised delivery pay of Rs 25,000-40,000 a month is rarely the real number once fuel and falling per-order rates are counted, and this is also the single most automation-exposed lane on this entire list.
-- Alt: Mistakes versus smarter move panel for “Mistakes people make when they say "I just don't want…”: Assuming "not a desk job" only means…; Assuming physical work has a…
-- Title attribute: Mistakes people make when they say "I just don't want a desk job"
-- Caption (also keep the key point in the HTML text): Most of the mismatch here does not come from picking the "wrong" industry - it comes from a handful of reasoning errors that show up again and again…
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current industry, health, and salary figures against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 7 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all eight article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/careers-for-people-who-love-to-teach-india/
