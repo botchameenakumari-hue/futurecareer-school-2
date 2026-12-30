@@ -1379,75 +1379,26 @@ The source already contained an article-specific hero and five section visuals. 
 ### /blog/career-options/career-options-after-12th-for-girls-in-india/
 
 **H1:** Career options after 12th for girls in India: the real map, not the safe list  
-**Category:** career-options · **Words:** 4223 · **H2 sections:** 16 · **Search priority:** P2 (1 clicks, 111 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 4223 · **H2 sections:** 16 · **Search priority:** P2 (1 click, 111 impressions)  
+**Status: AMBER — AUTHORED VISUALS PRESENT; RESPONSIVE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options after 12th for girls in India: the real map…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-after-12th-for-girls-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why this decision is…”, “The real numbers behind…”, “Options after 12th…”, “Options after 12th…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The current source already had a route-specific cover and five article-specific explainers. I retained those desktop assets and added portrait mobile SVGs for the five supporting figures. Each figure selects its mobile layout up to 640 px.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+- **Stream map:** preserves science, commerce, and arts as broad starting points, with funding, safety, support, and proof as planning layers.
+- **Decision lens:** connects choices to route fit, full cost, campus and city checks, and visible skill evidence.
+- **Participation figures:** keeps five article-reported measures separate and labels the scope and years shown in the article.
+- **Tech representation:** distinguishes the article's nearly 30% IT-BPM workforce estimate from its 23% senior-leadership figure.
+- **Funding options:** separates eligibility and support type for Pragati, CSSS, INSPIRE, Vigyan Jyoti, and PMSS.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-after-12th-for-girls-in-india.webp`, `career-options-after-12th-for-girls-in-india-detail.webp`, `career-options-after-12th-for-girls-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-after-12th-for-girls-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-after-12th-for-girls-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of a Class 11-12 student with a parent or sibling nearby, a counselling room with a plain wooden table. Props that belong to “Career options after 12th for girls in India: the real map, not the safe list”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options after 12th for girls in India: the real map, not the…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-after-12th-for-girls-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options after 12th for girls in India span every stream, plus scholarships, safety-aware college…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why career options after 12th for girls in India need a different lens / The real numbers behind the advice / Career options after 12th science for girls / Career options after 12th commerce for girls / Career options after 12th arts for girls
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options after 12th for girls in India: the real map, not the…”
-- Title attribute: At a glance: Career options after 12th for girls in India: the real…
-- Caption (also keep the key point in the HTML text): Career options after 12th for girls in India span every stream, plus scholarships, safety-aware college choices, and family-negotiation tactics most…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Why career options after 12th for girls in India need a different lens” #why)
-- File: `career-options-after-12th-for-girls-in-india-asymmetrical-career-options-after-12th.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The stream-to-career map is the same for everyone.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It either ignores gender entirely (pretending the decision is identical for everyone) or… / It skips the scholarships that exist specifically for girls, so families assume ambitious… / It treats "family will not allow it" as a dead end instead of a negotiation that has a… / It rarely mentions where women are already winning with hard numbers — aviation, civil…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Why career options after 12th for girls in India need…”: It either ignores gender entirely…; It skips the scholarships…
-- Title attribute: Why career options after 12th for girls in India need a different lens
-- Caption (also keep the key point in the HTML text): The stream-to-career map is the same for everyone.
-**V3 — Comparison table** (place after the H2 “The real numbers behind the advice” #reality)
-- File: `career-options-after-12th-for-girls-in-india-comparison-real-numbers-behind-advice.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before picking a stream or path, it helps to see what is actually true right now, not what feels true from…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Number | What it measures | Why it matters for… / Row: 41.7% | Female labour force… | Up from 23.3% in 2017-18.… / Row: 28.5 GER | Female Gross Enrollment… | Up from 22.9 in 2014-15.… / Row: 58% | Share of female NEET… | Women out-register and… / Row: 30.2% | Women in undergraduate… | Down from 33.7% in 2012.… / Row: 12.4% | Female commercial pilots… | The highest share of any…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Number What it measures Why it matters for your decision 41.7% Female labour force participation rate, 2023-24 Up from 23.3% in 2017-18. | Economic Survey 2025-26 projects it could reach 55% by 2050. | 58% Share of female NEET applicants Women out-register and out-qualify men in NEET UG, yet remain 23-30% of seats at premier government medical colleges like AIIMS.
-- Alt: Comparison table for “The real numbers behind the advice”: Number | What it measures | Why it…; 41.7% | Female labour force… | Up…; 28.5 GER | Female Gross…
-- Title attribute: The real numbers behind the advice
-- Caption (also keep the key point in the HTML text): Before picking a stream or path, it helps to see what is actually true right now, not what feels true from family anecdotes or old assumptions.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Fields where Indian women are already winning, with the numbers to prove it” #high-growth)
-- File: `career-options-after-12th-for-girls-in-india-stat-fields-where-indian-women.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of guessing which fields are "encouraging" toward women, look at where the hard data already shows…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Instead of guessing which fields are "encouraging" toward women, look at where… / Tech and IT Software, data, and product roles Nearly 30% of India's IT-BPM… / This leads the list because tech carries the strongest scalability and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Tech and IT Software, data, and product roles Nearly 30% of India's IT-BPM workforce is women, higher than most Western countries. | The real issue shows up later: women hold only 23% of senior tech leadership roles, so the entry door is open but the ladder still needs climbing deliberately. | The bottleneck is seat access at the most prestigious government colleges, not ability or demand — private and mid-tier colleges already show 50-60%+ women in some cases.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Fields where Indian women are already winning, with…”: Instead of guessing which fields are…; Tech and IT…
-- Title attribute: Fields where Indian women are already winning, with the numbers to…
-- Caption (also keep the key point in the HTML text): Instead of guessing which fields are "encouraging" toward women, look at where the hard data already shows strong or fast-growing female…
-**V5 — Comparison table** (place after the H2 “Scholarships and funding built specifically for girls” #money)
-- File: `career-options-after-12th-for-girls-in-india-comparison-scholarships-funding-built-specifically.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: One of the biggest gaps in general career advice is that it never mentions funding that exists only because…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Scheme | Who it is for | What it covers / Row: AICTE Pragati Scholarship… | Class 12 pass girls… | ₹50,000 per year for up… / Row: Central Sector Scheme of… | Top 80th percentile board… | ₹10,000-₹20,000 per year… / Row: INSPIRE Scholarship (DST) | Top-ranking Class 12… | Central science… / Row: Vigyan Jyoti Programme | Meritorious girls in… | Free mentoring, lab… / Row: Prime Minister's… | Wards of specific service… | ₹2,250 per month for…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Scheme Who it is for What it covers AICTE Pragati Scholarship for Girls Class 12 pass girls entering technical diploma or degree courses ₹50,000 per year for up to 3 years (degree) or 2 years (diploma lateral entry) Central Sector Scheme of Scholarship (CSSS)  | A ₹50,000-per-year AICTE Pragati scholarship, stacked with a state scheme or an education loan under Stand-Up India-linked women's lending, can change what "unaffordable" actually means.
-- Alt: Comparison table for “Scholarships and funding built specifically for girls”: Scheme | Who it is for | What it…; AICTE Pragati Scholarship… | Class 12…; Central…
-- Title attribute: Scholarships and funding built specifically for girls
-- Caption (also keep the key point in the HTML text): One of the biggest gaps in general career advice is that it never mentions funding that exists only because you are a girl.
+**Still open**
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+1. Inspect the desktop and mobile artwork directly and check the rendered page at 360, 390, 768, and 1366 px for scaling, legibility, placement, overflow, and caption wrapping.
+2. Verify participation figures, scholarship amounts, and eligibility against the article's cited primary sources and current official notices.
 
----
+**Decision:** retain the route-specific desktop cover and explainers. The new portrait variants preserve the figures and decision steps in a phone-oriented layout; no additional desktop visual is proposed.
+
 
 ### /blog/career-options/career-options-after-ma-in-india/
 
