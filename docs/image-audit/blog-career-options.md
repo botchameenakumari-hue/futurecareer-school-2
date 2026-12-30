@@ -2090,82 +2090,29 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 ### /blog/career-options/e-commerce-operations-career-india-how-to-get-into-ecommerce-ops/
 
 **H1:** E-commerce Operations Career India: How to Get Into Ecommerce Ops  
-**Category:** career-options · **Words:** 4601 · **H2 sections:** 13 · **Search priority:** P2 (1 clicks, 49 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 4601 · **H2 sections:** 13 · **Search priority:** P2 (1 click, 49 impressions)  
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “E-commerce Operations Career India: How to Get Into…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/e-commerce-operations-career-india-how-to-get-into-ecommerce-ops*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What e-commerce…”, “The e-commerce ops…”, “Who actually hires for…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The current article source already contained six authored explanatory visuals. The previous RED findings about generic category and page-card images did not match the source.
+2. A route-specific hero has been added. All six explainers now select mobile-specific SVG layouts up to 640 px wide; their desktop WebP versions remain the default.
+3. The route-specific social image remains in the page metadata. Full-page rendering and verification of salary, hiring, and automation claims remain open.
 
 **Current images**
+- 1 route-specific hero and 6 authored explainers; no generic category or page-card images are referenced.
+- Responsive source selection is present for all six explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
+**Completed**
+- Added a generated fulfilment-centre hero with an operations professional, inventory dashboard, and labelled parcels.
+- Added mobile layouts for the six functions, general versus e-commerce operations, role ladder, four checkpoints, salary progression, and common mistakes.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops.webp`, `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-detail.webp`, `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of a Class 11-12 student with a parent or sibling nearby, a living-room sofa with notebooks on a low table. Props that belong to “E-commerce Operations Career India: How to Get Into Ecommerce Ops”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: E-commerce Operations Career India: How to Get Into Ecommerce Ops
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: E-commerce operations career India, mapped role by role: inventory and warehouse work, marketplace and seller…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What this guide covers / The short answer on getting into e-commerce operations in India / What e-commerce operations actually covers / How this is different from a general operations manager role / The e-commerce ops career ladder
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “E-commerce Operations Career India: How to Get Into Ecommerce Ops”
-- Title attribute: At a glance: E-commerce Operations Career India: How to Get Into…
-- Caption (also keep the key point in the HTML text): E-commerce operations career India, mapped role by role: inventory and warehouse work, marketplace and seller ops, catalog management, D2C…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “How this is different from a general operations manager role”)
-- File: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-asymmetrical-different-general-operations-manager.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A general operations manager role can sit inside manufacturing, hospitality, IT services, or logistics, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A general operations manager role can sit inside manufacturing, hospitality, IT… / E-commerce operations is narrower and more tool-specific: it is built around… / If you already know operations management broadly interests you but have not…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “How this is different from a general operations…”: A general operations manager role can…; E-commerce operations is…
-- Title attribute: How this is different from a general operations manager role
-- Caption (also keep the key point in the HTML text): A general operations manager role can sit inside manufacturing, hospitality, IT services, or logistics, and the daily reality changes a lot by…
-**V3 — Comparison table** (place after the H2 “The e-commerce ops career ladder”)
-- File: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-comparison-commerce-ops-career-ladder.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The title changes as you move up, but so does the scope of what you are accountable for.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical experience | What the job actually… / Row: Operations executive /… | 0-2 years | Executing the daily work… / Row: Operations manager /… | 3-5 years | Owning one function end… / Row: Category lead / supply… | 5-8 years | Owning a category or a… / Row: Head of operations / VP… | 8-12+ years | Owning the operating…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical experience What the job actually becomes Operations executive / catalog associate 0-2 years Executing the daily work inside one function — updating listings, processing orders, tracking a courier queue, resolving a seller-panel ticket. | Operations manager / marketplace manager 3-5 years Owning one function end to end — a fulfilment centre's SLA, a marketplace channel's account health, or a D2C brand's order-to-delivery pipeline — and being accountable for a real number attached to it, not jus | Category lead / supply chain lead 5-8 years Owning a category or a cross-functional supply chain outcome across multiple channels — inventory allocation across warehouses, vendor terms across a product line, or peak-season capacity planning across the whole op
-- Alt: Comparison table for “The e-commerce ops career ladder”: Stage | Typical experience | What the…; Operations executive /… | 0-2 years |…; Operations manager /… | 3-5…
-- Title attribute: The e-commerce ops career ladder
-- Caption (also keep the key point in the HTML text): The title changes as you move up, but so does the scope of what you are accountable for.
-**V4 — Linear process chain or roadmap** (place after the H2 “The 4-Checkpoint Protocol before you commit to this path”)
-- File: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-linear-checkpoint-protocol-before-commit.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If you are unsure whether to invest real time in e-commerce operations specifically, run it through the same…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Biology / Context / Market / Survival
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Entry-level e-commerce operations pay in India typically starts around Rs 4-7 LPA.
-- Alt: Linear process chain or roadmap for “The 4-Checkpoint Protocol before you commit to this…”: Biology; Context; Market
-- Title attribute: The 4-Checkpoint Protocol before you commit to this path
-- Caption (also keep the key point in the HTML text): If you are unsure whether to invest real time in e-commerce operations specifically, run it through the same filter used across other career…
-**V5 — Comparison table** (place after the H2 “Realistic e-commerce operations salary progression in India”)
-- File: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-comparison-realistic-commerce-operations-salary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Pay in this field tracks fairly closely with general operations pay, trending toward the higher end because…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Career stage | Typical experience | Typical pay range / Row: Operations executive /… | 0-2 years | Rs 4-7 LPA / Row: Assistant manager | ~2 years | Rs 7-11 LPA / Row: Operations / marketplace… | 4-5 years | Rs 12-20 LPA / Row: Senior lead / head of… | 8-10+ years | Rs 20-35 LPA
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Career stage Typical experience Typical pay range Operations executive / catalog associate 0-2 years Rs 4-7 LPA Assistant manager ~2 years Rs 7-11 LPA Operations / marketplace manager 4-5 years Rs 12-20 LPA Senior lead / head of operations 8-10+ years Rs 20-35
-- Alt: Comparison table for “Realistic e-commerce operations salary progression in…”: Career stage | Typical experience |…; Operations executive /… | 0-2 years |……
-- Title attribute: Realistic e-commerce operations salary progression in India
-- Caption (also keep the key point in the HTML text): Pay in this field tracks fairly closely with general operations pay, trending toward the higher end because of the sector's complexity and pace.
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that stall an e-commerce operations career”)
-- File: `e-commerce-operations-career-india-how-to-get-into-ecommerce-ops-mistakes-mistakes-stall-commerce-operations.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Treating every e-commerce ops role as interchangeable Warehouse-side inventory work, marketplace seller…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Treating every e-commerce ops role as interchangeable / Ignoring the India-specific friction points / Never touching a real WMS, ERP, or seller dashboard before applying / Staying in task-execution mode past the first couple of years / Skipping the general operations-manager overview if you are still…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes that stall an e-commerce operations career”: Treating every e-commerce ops role as…; Ignoring the India-specific…
-- Title attribute: Mistakes that stall an e-commerce operations career
-- Caption (also keep the key point in the HTML text): 01 Treating every e-commerce ops role as interchangeable Warehouse-side inventory work, marketplace seller operations, and D2C fulfilment are…
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current salary, hiring, and automation claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all seven article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/environmental-science-career-options/
