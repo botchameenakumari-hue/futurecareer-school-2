@@ -608,82 +608,29 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Is Data Engineer a Good Career? The Honest 2026 Verdict for India  
 **Category:** career-options · **Words:** 5998 · **H2 sections:** 16 · **Search priority:** P1 (3 clicks, 338 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image uses the article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Data Engineer a Good Career? The Honest 2026 Verdict for…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-data-engineer-a-good-career*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The real tension nobody…”, “Data engineer vs…”, “Real salaries, fresher…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed**
+- The route has an illustrated, route-specific pipeline cover and social image, five authored bitmap explainers, and two authored SVG decision diagrams.
+- Reviewed all six bitmap desktop images and all six mobile variants. The pipeline metaphor fits the cover; other panels explain the day-to-day fit, roles, salary bands, AI task changes, and a skill progression. The two SVG diagrams ask readers to test production debugging/reliability and collaboration/on-call expectations.
+- The role comparison clarifies how data engineers support analysts and scientists. The AI panel separates assisted first drafts from production decisions and accountability.
+- The salary visual labels itself as a reference rather than a promised offer and exposes a disagreement between the article source’s quick summary and detailed bands in its caption. Treat the bands as provisional until checked against stronger, current evidence.
+- Source markup provides descriptive alt text and captions; six bitmap support figures use responsive mobile variants. The SVGs have accessible titles and descriptions.
 
-**Current images**
+**Open checks**
+1. Render the page at 390 px and 1280 px and check image sizing, text legibility, placement and layout, including the two SVGs.
+2. Review the salary ranges and source methodology against current job postings or a stronger primary dataset; resolve the entry-level range discrepancy in the article and visual.
+3. Verify the AI, career progression and hiring-demand claims against current sources and ensure the article’s text and visuals agree.
+4. Confirm the route-specific social metadata and that no generic fallback or page-card imagery appears on the rendered page.
+5. Check the latest `Verify site` workflow after the audit update.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 92%, 93%… of the page, i.e. after the article).
+**Current image set**
+- 1 route-specific illustrated cover and 1 social JPG.
+- 5 authored bitmap support visuals, each with a visually reviewed mobile variant.
+- 2 authored, accessible SVG decision diagrams.
+- No visual replacement is indicated by this image review; salary evidence and rendered-page checks remain open.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-data-engineer-a-good-career.webp`, `is-data-engineer-a-good-career-detail.webp`, `is-data-engineer-a-good-career-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-data-engineer-a-good-career-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-data-engineer-a-good-career-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a learner at a laptop with a small project, a family dining table in the evening. Props that belong to “Is Data Engineer a Good Career? The Honest 2026 Verdict for India”: a laptop with a live project, job description printouts, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Data Engineer a Good Career? The Honest 2026 Verdict for India
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-data-engineer-a-good-career-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is data engineer a good career?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is data engineer a good career" / The real tension nobody names: everyone wants to be a data scientist… / Data engineer vs data analyst vs data scientist: which one are you… / Real salaries, fresher to senior / Will AI replace data engineers
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Data Engineer a Good Career? The Honest 2026 Verdict for India”
-- Title attribute: At a glance: Is Data Engineer a Good Career? The Honest 2026 Verdict…
-- Caption (also keep the key point in the HTML text): Is data engineer a good career?
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Data engineer vs data analyst vs data scientist: which one are you actually…” #roles)
-- File: `is-data-engineer-a-good-career-asymmetrical-data-engineer-data-analyst.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Data" careers get lumped together under one umbrella term, and picking the wrong lane under that umbrella is…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): "Data" careers get lumped together under one umbrella term, and picking the… / Data engineer leads this comparison on purpose, not by convention: of the… / Data Engineer Pipelines, warehouses, and the "can I trust this data" question…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Data engineer vs data analyst vs data scientist: which…”: "Data" careers get lumped together…; Data engineer leads this…
-- Title attribute: Data engineer vs data analyst vs data scientist: which one are you…
-- Caption (also keep the key point in the HTML text): "Data" careers get lumped together under one umbrella term, and picking the wrong lane under that umbrella is a common, expensive mistake that only…
-**V3 — Comparison table** (place after the H2 “Real salaries, fresher to senior” #salary-data)
-- File: `is-data-engineer-a-good-career-comparison-real-salaries-fresher-senior.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Data engineer salary in India" is close to a meaningless single number, because the spread between an…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical range | Reality / Row: Fresher, services… | Rs 5-8 LPA | The realistic floor… / Row: Fresher, with a cloud… | Rs 7-14 LPA | One pipeline that… / Row: Fresher, top institute… | Rs 14-20 LPA, some offers… | Reserved for a smaller… / Row: Mid-level, 3-5 years… | Rs 16-22 LPA | A steady but…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical range Reality Fresher, services company, plain degree, no shipped pipeline Rs 5-8 LPA The realistic floor without proof. | Fresher, with a cloud certification and one real deployed pipeline Rs 7-14 LPA One pipeline that actually moves and transforms real data end to end — not a course exercise — is consistently what moves a candidate out of the services-floor range and into this b | Fresher, top institute into a product company or GCC Rs 14-20 LPA, some offers Rs 20-28 LPA Reserved for a smaller slice of graduates combining a strong CS foundation with a genuine, explainable systems project — GCC and product-company data platform teams fil
-- Alt: Comparison table for “Real salaries, fresher to senior”: Stage | Typical range | Reality; Fresher, services… | Rs 5-8 LPA | The…; Fresher, with a cloud… | Rs 7-14…
-- Title attribute: Real salaries, fresher to senior
-- Caption (also keep the key point in the HTML text): "Data engineer salary in India" is close to a meaningless single number, because the spread between an unproven fresher and a specialised senior…
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Will AI replace data engineers” #ai-risk)
-- File: `is-data-engineer-a-good-career-stat-will-replace-data-engineers.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the question every "is data engineer a good career" search is really asking underneath the salary…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): How to actually use this instead of fearing it / Boilerplate ETL/ELT script generation and first-draft SQL transformations, where a tool… / Schema-mapping suggestions and auto-generated pipeline documentation — the repetitive… / First-pass data-quality checks and anomaly flags, catching obvious formatting or… / Architecture decisions — choosing between batch and streaming, picking a warehouse versus… / Data-quality judgment that goes beyond obvious errors: knowing when numbers are…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Bureau of Labor Statistics projects roughly 34% growth for data-scientist-adjacent roles from 2024-2034 as a proxy for the wider data and analytics sector, and the World Economic Forum names "AI and big data" among the fastest-growing skill categories globally
-- Alt: Stat panel or bar chart (only the numbers listed) for “Will AI replace data engineers”: How to actually use this instead of…; Boilerplate ETL/ELT script…
-- Title attribute: Will AI replace data engineers
-- Caption (also keep the key point in the HTML text): This is the question every "is data engineer a good career" search is really asking underneath the salary numbers.
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “How the biggest earners in data engineering actually scale” #growth-scaling)
-- File: `is-data-engineer-a-good-career-stat-biggest-earners-data-engineering.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A data engineering job can plateau exactly like any other job — a pure execution role, taking tickets and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A data engineering job can plateau exactly like any other job — a pure… / But the field itself has genuine headroom to scale toward significantly higher… / Go deep on one cloud platform, not five Genuine depth in Snowflake, BigQuery…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Move from services to product, once, deliberately The single biggest salary lever here is the services-to-product or GCC switch around year 2-3, commonly worth a 40-70% jump.
-- Alt: Stat panel or bar chart (only the numbers listed) for “How the biggest earners in data engineering actually…”: A data engineering job can plateau…; But the field…
-- Title attribute: How the biggest earners in data engineering actually scale
-- Caption (also keep the key point in the HTML text): A data engineering job can plateau exactly like any other job — a pure execution role, taking tickets and building pipelines exactly as specified…
-**V6 — Comparison table** (place after the H2 “Who should not choose data engineering” #who-should-not)
-- File: `is-data-engineer-a-good-career-comparison-who-should-choose-data.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the section most "is data engineer good" articles skip, because it does not make for a good sales…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Warning sign | What is actually true / Row: You want the data… | Data engineering work is… / Row: You dislike… | This is not a "data role"… / Row: You want a job where… | Pipeline failures do not… / Row: You are choosing data… | That is directionally…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Who should not choose data engineering”: Warning sign | What is actually true; You want the data… | Data engineering…; You dislike… | This is…
-- Title attribute: Who should not choose data engineering
-- Caption (also keep the key point in the HTML text): This is the section most "is data engineer good" articles skip, because it does not make for a good sales pitch.
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
+**Done when:** the rendered page and social metadata match this inventory, image text agrees with verified article claims, and all open checks are resolved.
 
 ### /blog/career-options/is-forensic-science-a-good-career/
 
