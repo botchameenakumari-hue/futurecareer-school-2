@@ -1,0 +1,348 @@
+---
+---
+
+<section id="family-deal" class="fcd" aria-labelledby="fcd-title">
+  <h2 id="fcd-title">Write your family career deal</h2>
+  <p>Fill in your own facts. You get a one-page proposal your parents can read, and a list of weak spots to fix before you show it. Your answers stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The builder needs JavaScript. Write these on one page instead:</strong></p>
+    <ol>
+      <li>The career you want and the road your family wants.</li>
+      <li>Your parents' worry in your words, checked with them: money, safety, status, being proved wrong or losing you.</li>
+      <li>The number or result you will show, the last date for it and a review date before that.</li>
+      <li>The most money you can lose, and whether any of it is borrowed.</li>
+      <li>Your backup: task, missing skill, proof, first buyer, hours a week and switch date.</li>
+      <li>What happens if you miss the number, and what you ask from your parents.</li>
+    </ol>
+  </noscript>
+
+  <form class="fcd-form" novalidate hidden>
+    <fieldset>
+      <legend>1. The two roads</legend>
+      <label><span>Your age group</span>
+        <select name="age">
+          <option value="adult">18 or older</option>
+          <option value="minor">Under 18</option>
+        </select>
+      </label>
+      <label><span>Career I want (required)</span><input name="want" maxlength="100" required placeholder="For example: product design" /></label>
+      <label><span>What my family wants instead (required)</span><input name="safe" maxlength="100" required placeholder="For example: a government job exam" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Their real worry</legend>
+      <label><span>Which fear is speaking most?</span>
+        <select name="fear">
+          <option value="">Choose one</option>
+          <option value="money">Money</option>
+          <option value="safety">Safety</option>
+          <option value="status">Status</option>
+          <option value="wrong">Being proved wrong</option>
+          <option value="losing">Losing me</option>
+        </select>
+      </label>
+      <label><span>My parents' case, in my own words</span><textarea name="worry" rows="3" maxlength="400" placeholder="You are afraid that after college I will have no steady income..."></textarea></label>
+      <label class="fcd-tick"><input type="checkbox" name="agreed" value="yes" /> <span>A parent heard this and agreed that is what they mean</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Numbers and dates</legend>
+      <label><span>What will count as evidence?</span>
+        <select name="measure">
+          <option value="income">Money I take home in a month (₹)</option>
+          <option value="payments">Number of real payments from buyers</option>
+          <option value="result">An exam or admission result</option>
+          <option value="offer">A written internship or job offer</option>
+        </select>
+      </label>
+      <label><span>The number or result I will show (required)</span><input name="target" maxlength="120" required autocomplete="off" aria-describedby="fcd-target-help" /></label>
+      <p class="fcd-help" id="fcd-target-help">For money or payments, type digits only. For a result or offer, say exactly what it is.</p>
+      <label><span>Last date to show it (required)</span><input type="date" name="end" required /></label>
+      <label><span>Date we review it together, on or before that</span><input type="date" name="review" /></label>
+      <label><span>If I miss it, I will</span><input name="missed" maxlength="140" placeholder="For example: take a regular job and keep design as side work" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Money and time limits</legend>
+      <label><span>Most money this test may lose (₹, type 0 for none)</span><input name="limit" inputmode="numeric" autocomplete="off" /></label>
+      <label><span>Will any money for this be borrowed?</span>
+        <select name="borrowed">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label><span>Hours a week for this test</span><input name="hours" inputmode="numeric" autocomplete="off" /></label>
+      <details>
+        <summary>Add a course fee or study loan (optional)</summary>
+        <label><span>Total course fee (₹)</span><input name="fee" inputmode="numeric" autocomplete="off" /></label>
+        <label><span>Family's whole education budget (₹)</span><input name="budget" inputmode="numeric" autocomplete="off" /></label>
+        <label><span>Loan repayment in one year (₹)</span><input name="repay" inputmode="numeric" autocomplete="off" /></label>
+        <label><span>Checked median starting salary for that course, a year (₹)</span><input name="salary" inputmode="numeric" autocomplete="off" /></label>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. The agreed backup</legend>
+      <label><span>The task someone would pay me to do</span><input name="bTask" maxlength="120" placeholder="For example: make menu and poster designs for cafes" /></label>
+      <label><span>The skill I still need</span><input name="bSkill" maxlength="120" /></label>
+      <label><span>The proof I will make</span><input name="bProof" maxlength="120" /></label>
+      <label><span>The first buyer I will approach</span><input name="bBuyer" maxlength="120" /></label>
+      <label><span>Backup hours a week</span><input name="bHours" maxlength="40" /></label>
+      <label><span>Switch date or result: when the backup becomes my main road</span><input name="bSwitch" maxlength="120" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. What I ask from you</legend>
+      <label><span>The support I ask my parents for</span><input name="ask" maxlength="160" placeholder="For example: no daily questions until the review date" /></label>
+    </fieldset>
+
+    <div class="fcd-actions">
+      <button type="submit" class="fcd-primary">Build our deal</button>
+      <button type="button" data-fcd="example">Try a made-up example</button>
+      <button type="button" data-fcd="clear">Clear</button>
+    </div>
+    <p class="fcd-status" role="status"></p>
+  </form>
+
+  <div class="fcd-result" hidden></div>
+</section>
+
+<script>
+  import { esc, fmtDate, parseIso, isoDate, addDays, tidy, plainText, copyText, printSheet, checkRequired, clearInvalidOnInput, fillExample, showResult, type Sheet } from '../../scripts/counsellingToolKit';
+
+  // fcd-logic-start
+  type Deal = Record<string, string>;
+
+  const FEARS: Record<string, string> = { money: 'money', safety: 'safety', status: 'status and what others will say', wrong: 'being proved wrong', losing: 'losing me' };
+  const BACKUP: [string, string][] = [['bTask', 'the paid task'], ['bSkill', 'the missing skill'], ['bProof', 'the proof'], ['bBuyer', 'the first buyer'], ['bHours', 'the hours a week'], ['bSwitch', 'the switch date or result']];
+
+  function num(raw: string | undefined): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    if (s === '') return null;
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e11 ? Number(s) : NaN;
+  }
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function judge(d: Deal, today: string) {
+    const fix: string[] = [];
+    const note: string[] = [];
+    const minor = d.age === 'minor';
+
+    if (!d.worry) fix.push("Write your parents' worry in your own words.");
+    else if (!d.agreed) fix.push('Read your version of their worry to a parent and change it until they say yes, that is what we mean.');
+    if (!d.fear) fix.push('Name the fear that speaks most.');
+
+    let goal = tidy(d.target);
+    if (d.measure === 'income' || d.measure === 'payments') {
+      const t = num(d.target);
+      if (t === null || Number.isNaN(t) || t <= 0 || (d.measure === 'payments' && !Number.isInteger(t))) {
+        fix.push('Type the evidence number in digits, above zero.');
+        goal = '';
+      } else {
+        goal = d.measure === 'income' ? `a monthly take-home of at least ${rs(t)}` : `at least ${t} real payment${t === 1 ? '' : 's'} from buyers`;
+      }
+      note.push('Count only payments, deposits, signed agreements, repeat orders and referrals. Praise and likes do not count.');
+    }
+
+    if (d.end && d.end <= today) fix.push('Set the last date in the future.');
+    if (!d.review) fix.push('Add a review date.');
+    else if (d.review <= today) fix.push('Set the review date in the future.');
+    else if (d.end && d.review > d.end) fix.push('Move the review date to the last date or earlier.');
+    if (!d.missed) fix.push('Say what you will do if you miss the number. Without this it is a wish, not a deal.');
+
+    const limit = num(d.limit);
+    if (limit === null || Number.isNaN(limit)) fix.push('Write the most money you can lose, in digits. Type 0 for none.');
+    if (d.borrowed === 'yes') fix.push('Take borrowed money out of this test. Do not borrow for an idea that is not yet tested.');
+
+    const hours = num(d.hours);
+    if (hours === null || Number.isNaN(hours) || hours <= 0) fix.push('Write the hours a week you will give this test, in digits.');
+    else if (hours > 168) fix.push('A week has only 168 hours. Check your hours.');
+    else if (minor && hours > 10) fix.push('Cut the hours. Under 18, keep them few and protected, outside school and exam preparation.');
+
+    const missing = BACKUP.filter(([k]) => !d[k]).map(([, label]) => label);
+    if (missing.length) fix.push(`Complete the backup. Missing: ${missing.join(', ')}.`);
+
+    const fee = num(d.fee);
+    const budget = num(d.budget);
+    if (fee !== null || budget !== null) {
+      if (fee === null || budget === null || Number.isNaN(fee) || Number.isNaN(budget) || budget <= 0) {
+        fix.push('Fill in both the course fee and the education budget in digits, or leave both empty.');
+      } else if (fee / budget > 0.2) {
+        fix.push(`The fee is ${Math.round((fee / budget) * 100)}% of the education budget. Above a fifth, show evidence for this exact course before anyone pays.`);
+      } else if (fee / budget > 0.1) {
+        note.push(`The fee is ${Math.round((fee / budget) * 100)}% of the education budget. Our strongest suggestion is to stay near a tenth.`);
+      }
+    }
+
+    const repay = num(d.repay);
+    let loanLine = '';
+    if (repay !== null && repay !== 0) {
+      const salary = num(d.salary);
+      if (Number.isNaN(repay) || salary === null || Number.isNaN(salary)) {
+        fix.push('For a study loan, fill in the yearly repayment and the checked median starting salary in digits.');
+      } else if (salary < 5 * repay) {
+        fix.push(`The loan fails the five-times rule: the median salary should be at least ${rs(5 * repay)} a year.`);
+        loanLine = `Study loan: yearly repayment ${rs(repay)}, median starting salary ${rs(salary)}. It does not pass the five-times rule.`;
+      } else {
+        loanLine = `Study loan: yearly repayment ${rs(repay)}, median starting salary ${rs(salary)}. It passes the five-times rule.`;
+      }
+    }
+
+    return { fix, note, goal, loanLine, minor, limit: limit === null || Number.isNaN(limit) ? null : limit };
+  }
+
+  function buildSheet(d: Deal, today: string): Sheet {
+    const r = judge(d, today);
+    const gap = 'NOT AGREED YET';
+    const date = (v: string) => { const x = parseIso(v); return x ? fmtDate(x) : gap; };
+    const or = (v: string | undefined) => tidy(v || '') || gap;
+    const sections = [
+      { h: 'The two roads', ul: [`I want to work towards: ${or(d.want)}.`, `You want for me: ${or(d.safe)}.`, 'We both want me safe and able to support myself.'] },
+      { h: 'Your worry, as I understand it', p: [
+        d.worry ? d.worry.trim() : gap,
+        `The biggest fear here is ${FEARS[d.fear] || gap}.`,
+        d.agreed ? 'You heard this and agreed that it is what you mean.' : 'Please tell me if I have this wrong.',
+      ] },
+      { h: 'The deal', ul: [
+        `By ${date(d.end)} I will show: ${r.goal || gap}.`,
+        `We will look at the evidence together on ${date(d.review)}.`,
+        `If I miss it, I will: ${or(d.missed)}.`,
+        `The most this test may lose: ${r.limit === null ? gap : rs(r.limit)}. Borrowed money: ${d.borrowed === 'yes' ? 'yes, to be removed' : 'none'}.`,
+        `My time for it: ${d.hours ? `${d.hours.trim()} hours a week` : gap}.`,
+        ...(r.loanLine ? [r.loanLine] : []),
+      ] },
+      { h: 'The backup we agree on', ul: [
+        `Task someone would pay for: ${or(d.bTask)}`,
+        `Skill I still need: ${or(d.bSkill)}`,
+        `Proof I will make: ${or(d.bProof)}`,
+        `First buyer I will approach: ${or(d.bBuyer)}`,
+        `Hours a week: ${or(d.bHours)}`,
+        `Switch date or result: ${or(d.bSwitch)}`,
+      ] },
+      { h: 'What I ask from you', p: [d.ask ? d.ask.trim() : 'Time until the review date, and a fair look at what I show.'] },
+      { h: 'What I promise', ul: [
+        'I will show you what I am doing and how, including what does not work.',
+        'I will keep my side on studies and the limits above.',
+        ...(r.minor ? ['This is a proposal, not a demand. You will know about any paid work before it starts, and any buyer will be someone our family knows or approves.'] : ['I will not quietly change the number or the date.']),
+      ] },
+      { h: 'Questions I would like you to ask me', ul: ['What is your backup?', 'How will you test this plan?', 'What will you show us in one year?'] },
+      { h: 'Our agreement', p: ['Student: ______________   Date: ________', 'Parent: _______________   Date: ________'] },
+    ];
+    return { title: r.minor ? 'My career proposal to my parents' : 'Our family career deal', sub: 'Two roads, and one set of evidence to decide between them.', sections };
+  }
+  // fcd-logic-end
+
+  const root = document.querySelector<HTMLElement>('#family-deal');
+  const form = root?.querySelector<HTMLFormElement>('.fcd-form');
+  const out = root?.querySelector<HTMLDivElement>('.fcd-result');
+  const status = root?.querySelector<HTMLParagraphElement>('.fcd-status');
+
+  if (root && form && out && status) {
+    form.hidden = false;
+    const KEY = 'fcs-family-career-deal';
+    const URL_ = 'https://futurecareerschool.com/blog/parents/how-to-convince-parents-for-your-career-choice/';
+    let current: Sheet | null = null;
+    const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const read = (): Deal => {
+      const d: Deal = {};
+      new FormData(form).forEach((v, k) => (d[k] = String(v).trim()));
+      return d;
+    };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch {} };
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}') as Deal;
+      Object.entries(saved).forEach(([k, v]) => {
+        const f = el(k);
+        if (!f) return;
+        if (f.type === 'checkbox') f.checked = v === 'yes';
+        else f.value = v;
+      });
+    } catch {}
+    clearInvalidOnInput(form);
+
+    const show = () => {
+      if (!checkRequired(form, status)) { out.hidden = true; current = null; return; }
+      const d = read();
+      const today = isoDate(new Date());
+      const r = judge(d, today);
+      current = buildSheet(d, today);
+      const list = (items: string[]) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+      out.innerHTML =
+        `<h3>${r.fix.length ? `Draft: fix ${r.fix.length === 1 ? '1 thing' : `${r.fix.length} things`} before you show it` : 'Ready to show your parents'}</h3>` +
+        (r.fix.length ? `<div class="fcd-fix">${list(r.fix)}</div><p>Change the answers above and build again.</p>` : '<p class="fcd-ok">Next: pick a calm time, give them this page and let them change the number or date with you before anyone signs.</p>') +
+        (r.note.length ? list(r.note) : '') +
+        `<article class="fcd-doc" aria-label="Your family deal"><h4>${esc(current.title)}</h4><p>${esc(current.sub || '')}</p>` +
+        current.sections.map((s) => `<h5>${esc(s.h)}</h5>${(s.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${s.ul ? list(s.ul) : ''}`).join('') +
+        '</article><div class="fcd-actions"><button type="button" data-fcd="copy" class="fcd-primary">Copy result</button><button type="button" data-fcd="print">Print or save as PDF</button></div><p class="fcd-note" role="status"></p>';
+      status.textContent = '';
+      showResult(out);
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); save(); show(); });
+    form.addEventListener('input', () => { save(); out.hidden = true; current = null; });
+
+    root.addEventListener('click', async (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-fcd]');
+      if (!button) return;
+      const act = button.dataset.fcd;
+      if (act === 'example') {
+        const day = (n: number) => isoDate(addDays(n));
+        fillExample(form, { age: 'adult', want: 'Product design', safe: 'A government job exam', fear: 'money', worry: 'You are afraid design will not pay me a steady income and I will be stuck at thirty.', measure: 'income', target: '15000', end: day(365), review: day(90), missed: 'take a regular job and keep design as side work', limit: '5000', borrowed: 'no', hours: '10', bTask: 'Set up online order pages for small shops', bSkill: 'Basic web page setup', bProof: 'A practice order page, labelled as practice', bBuyer: 'A bakery our family knows', bHours: '5', bSwitch: `No paying customer by ${fmtDate(addDays(180))}`, ask: 'No daily arguments before the review date' });
+        el('agreed').checked = true;
+        save();
+        show();
+        return;
+      }
+      if (act === 'clear') {
+        form.reset();
+        try { localStorage.removeItem(KEY); } catch {}
+        out.hidden = true;
+        current = null;
+        status.textContent = 'Cleared.';
+        el('want').focus();
+        return;
+      }
+      if (!current) return;
+      const note = out.querySelector<HTMLParagraphElement>('.fcd-note')!;
+      if (act === 'print') { printSheet(current, URL_); note.textContent = 'Opening print. Choose Save as PDF to keep a copy.'; return; }
+      const text = plainText(current, URL_);
+      if (await copyText(text)) { note.textContent = 'Copied.'; return; }
+      const box = document.createElement('textarea');
+      box.value = text;
+      box.rows = 10;
+      box.setAttribute('aria-label', 'Your deal as text, ready to copy');
+      note.after(box);
+      box.select();
+      note.textContent = 'Copy did not work. The text below is selected, so copy it by hand.';
+    });
+  }
+</script>
+
+<style is:global>
+  #family-deal { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: anywhere; }
+  #family-deal h2 { margin-top: 1.2rem; }
+  #family-deal fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #family-deal legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #family-deal label { display: block; margin: .6rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #family-deal input:not([type="checkbox"]), #family-deal select, #family-deal textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; color-scheme: dark; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #family-deal .fcs-invalid { border-color: #fca5a5; }
+  #family-deal .fcd-tick { display: flex; gap: .65rem; align-items: center; min-height: 44px; }
+  #family-deal .fcd-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #family-deal summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+  #family-deal .fcd-help { margin: .3rem 0; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.68); }
+  #family-deal .fcd-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #family-deal button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #family-deal .fcd-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #family-deal :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #family-deal .fcd-result { margin-top: 1.2rem; scroll-margin-top: 92px; }
+  #family-deal .fcd-fix { padding: .2rem .9rem; border-left: 4px solid #e5b84a; border-radius: 10px; background: rgba(229,184,74,.1); }
+  #family-deal .fcd-ok { padding: .6rem .9rem; border-left: 4px solid #2dd4bf; border-radius: 10px; background: rgba(45,212,191,.1); }
+  #family-deal .fcd-doc { margin: 1rem 0; padding: .4rem 1rem 1rem; border-radius: 12px; background: #fff; color: #111; }
+  #family-deal .fcd-doc h4 { margin: .8rem 0 .2rem; font-size: 1.2rem; color: #0b766d; }
+  #family-deal .fcd-doc h5 { margin: 1rem 0 .3rem; font-size: 1rem; color: #111; border-bottom: 1px solid #ccc; }
+  #family-deal .fcd-doc p, #family-deal .fcd-doc li { margin: .3rem 0; font-size: 15px; line-height: 1.6; color: #111; }
+  #family-deal .fcd-doc ul { padding-left: 1.1rem; }
+  #family-deal [hidden] { display: none !important; }
+  @media (max-width: 420px) { #family-deal { padding-left: .7rem; padding-right: .7rem; } #family-deal fieldset { padding: .7rem; } }
+</style>

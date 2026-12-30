@@ -1,0 +1,120 @@
+---
+import GuidancePlansSection from './bofu/GuidancePlansSection.astro';
+import ScalabilityLens from './ScalabilityLens.astro';
+import { WHATSAPP_BOOKING_URL } from '../config/site';
+import { getBlogPlansAudience, resolveBlogSalesTarget } from '../config/blogSalesLinks';
+
+export interface Props {
+  sectionClass?: string;
+  category?: string;
+  // Optional per-post override of the service page the primary button points to.
+  salesHref?: string;
+  salesLabel?: string;
+  /** BlogPostLayout already renders the lens near the article opening. */
+  showScalabilityLens?: boolean;
+}
+
+const { sectionClass = '', category: categoryProp = '', salesHref, salesLabel, showScalabilityLens = true } = Astro.props;
+const pathMatch = Astro.url.pathname.match(/^\/blog\/([^/]+)\/([^/]+)\/?/);
+const category = categoryProp || (pathMatch?.[1] ?? '');
+const slug = pathMatch?.[2] ?? '';
+// A topic-matched service page when one exists; otherwise the pricing is shown right below.
+const salesTarget = resolveBlogSalesTarget(
+  category,
+  slug,
+  salesHref ? { href: salesHref, label: salesLabel ?? 'Get Career Guidance' } : undefined,
+);
+const showPlans = !salesTarget;
+const plansAudience = getBlogPlansAudience(category);
+const assessmentsUrl = 'https://futurecareerschool.com/services/assessments/';
+const guidanceUrl = 'https://futurecareerschool.com/services/career-counselling-and-career-guidance/';
+---
+
+{showScalabilityLens && <ScalabilityLens category={category} title="" slug={slug} />}
+
+<section class:list={['blog-bottom-cta', sectionClass]}>
+  <div class="card cta-card">
+    <div class="pill cta-pill"><span class="pill-dot"></span>Next move</div>
+    <h2>Do not choose your future on guesswork.</h2>
+    <p class="cta-line">Find the right fit.</p>
+    <p class="cta-line">Build the right skills.</p>
+    <p class="cta-line">Make a clearer next move through stronger skill choices.</p>
+    <p class="cta-line">A high-income skill portfolio and better decisions open the way to an earlier path to financial freedom.</p>
+    <div class="cta-pair">
+      <a class="btn-gold pulse" href={salesTarget ? salesTarget.href : '#blog-plans'}>{salesTarget ? salesTarget.label : 'See Career Guidance Pricing'}</a>
+      <a class="btn-outline cta-assessment-lite" href={assessmentsUrl}>Free career and skill assessments</a>
+      <a class="btn-outline" href={WHATSAPP_BOOKING_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+{showPlans && <GuidancePlansSection sectionId="blog-plans" audience={plansAudience} title="Career Guidance Pricing" />}
+
+<style>
+  .blog-bottom-cta {
+    padding: 62px 0 84px;
+  }
+  .cta-card {
+    text-align: center;
+    border-color: rgba(229,184,74,.18);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(229,184,74,.08), transparent 35%),
+      radial-gradient(circle at 80% 0%, rgba(45,212,191,.06), transparent 30%),
+      linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2.4rem 1.4rem 2.3rem;
+    box-shadow: 0 20px 80px rgba(0,0,0,.18);
+  }
+  .cta-pill {
+    color: rgba(255,255,255,.6);
+  }
+  .cta-card h2 {
+    font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+    line-height: 1.08;
+    margin-top: .7rem;
+  }
+  .cta-line {
+    font-size: 16px;
+    line-height: 1.84;
+    color: rgba(255,255,255,.64);
+    margin: .16rem auto;
+    max-width: 780px;
+  }
+  .cta-pair {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.55rem;
+  }
+  .cta-card .btn-gold {
+    min-width: 300px;
+    justify-content: center;
+    text-align: center;
+  }
+  .cta-card .cta-assessment-lite {
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  @media (max-width: 680px) {
+    .blog-bottom-cta {
+      padding: 46px 0 72px;
+    }
+    .cta-line {
+      font-size: 15px;
+    }
+    .cta-pair {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cta-card .btn-gold,
+    .cta-card .cta-assessment-lite {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

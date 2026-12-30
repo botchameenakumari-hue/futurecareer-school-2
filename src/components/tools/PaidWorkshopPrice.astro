@@ -1,0 +1,119 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="calculator" class="fx-tool" aria-labelledby="ws-title">
+  <h2 id="ws-title">Work out your seat price and break-even</h2>
+  <p>Enter one workshop. Use hours and costs you really expect, and the number of paid seats you can sell, not the size of the room. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> multiply all your hours by the least you can accept per hour, add fixed costs, and divide by paid seats. Add the cost per person, then divide by (1 minus the payment fee as a decimal).</p></noscript>
+  <form class="ws-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Hours to prepare<input name="prep" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours to find people and answer them<input name="sell" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours to teach and follow up<input name="teach" type="number" inputmode="decimal" min="0" /></label>
+      <label>Least you can accept per hour (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+      <label>Fixed costs: room, tools, ads (₹)<input name="fixed" type="number" inputmode="numeric" min="0" /></label>
+      <label>Cost for each person: handouts, food (₹)<input name="each" type="number" inputmode="numeric" min="0" /></label>
+      <label>Paid seats you expect, after refunds<input name="seats" type="number" inputmode="numeric" min="1" step="1" /></label>
+      <label>Payment fee (%)<input name="fee" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="2.6" /></label>
+      <label>Price you have in mind (₹, optional)<input name="price" type="number" inputmode="numeric" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Work out my price</button>
+      <button type="button" data-ws="example">Try a made-up example</button>
+      <button type="button" data-ws="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result ws-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#calculator');
+  const form = root?.querySelector('.ws-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.ws-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const names = ['prep', 'sell', 'teach', 'rate', 'fixed', 'each', 'seats', 'fee', 'price'];
+    const KEY = 'fcs-paid-workshop-price';
+    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); names.forEach((n) => { if (typeof s[n] === 'string') f(n).value = s[n]; }); } catch {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, f(n).value])))); } catch {} };
+    form.addEventListener('input', () => { out.hidden = true; save(); });
+
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const rs = (v) => `${v < 0 ? '-' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+    const up10 = (v) => Math.ceil(v / 10 - 1e-9) * 10;
+    const count = (n) => `${n} paid seat${n === 1 ? '' : 's'}`;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (n) => Math.max(0, Number(f(n).value) || 0);
+      const hours = num('prep') + num('sell') + num('teach');
+      const rate = num('rate');
+      const fixed = num('fixed');
+      const each = num('each');
+      const seats = Math.floor(num('seats'));
+      const fee = num('fee') / 100;
+      const price = num('price');
+      if (!hours || !rate || seats < 1 || fee > 0.5) {
+        err.textContent = 'Add your hours, your least hourly amount and at least one paid seat. Keep the payment fee at 50 or less.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const time = hours * rate;
+      const floorAt = (s) => up10(((time + fixed) / s + each) / (1 - fee));
+      const half = Math.max(1, Math.floor(seats / 2));
+      const lines = [
+        `Lowest seat price with ${count(seats)}: ${rs(floorAt(seats))}.`,
+      ];
+      if (half < seats) lines.push(`If only ${half} pay: ${rs(floorAt(half))} a seat.`);
+      lines.push(`Lowest flat fee for one group of ${seats}, paid by bank transfer: ${rs(up10(time + fixed + each * seats))}.`);
+      let head = 'Your lowest price';
+      let note = 'This is a floor, not your asking price. Check what people pay for similar help, and what the result is worth to them.';
+      if (price) {
+        const perSeat = price * (1 - fee) - each;
+        if (perSeat <= 0) {
+          head = 'This price loses money on every seat';
+          note = `At ${rs(price)}, the fee and the cost for each person take it all. Raise the price or cut that cost.`;
+        } else {
+          const cashSeats = Math.ceil(fixed / perSeat);
+          const timeSeats = Math.ceil((fixed + time) / perSeat - 1e-9);
+          const left = perSeat * seats - fixed;
+          const perHour = left / hours;
+          if (fixed) lines.push(`At ${rs(price)}, seats needed to cover your fixed costs: ${cashSeats}.`);
+          lines.push(`At ${rs(price)}, seats needed to cover costs and pay for your time: ${timeSeats}.`);
+          lines.push(`With ${count(seats)}, ${rs(left)} is left before tax, or ${rs(perHour)} for each hour.`);
+          if (left < 0) { head = 'You would lose cash at this price'; note = 'Raise the price, sell more seats or cut fixed costs before you book anything.'; }
+          else if (perHour < rate) { head = 'Below your hourly floor'; note = 'You get your cash back, but not the worth of your time. It can still be a first test if you set that limit on purpose.'; }
+          else { head = 'This price clears your floor'; note = 'Now prove the seat count. Take payments before you spend on a room.'; }
+        }
+      }
+      const card = ['My workshop price', ...lines, note].join('\n');
+      out.replaceChildren();
+      out.append(el('h3', head));
+      const ul = el('ul');
+      lines.forEach((l) => ul.append(el('li', l)));
+      out.append(ul, el('p', note));
+      const b = el('button', 'Copy result');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(b);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-ws="example"]').addEventListener('click', () => {
+      Object.entries({ prep: '12', sell: '10', teach: '6', rate: '900', fixed: '3000', each: '100', seats: '12', fee: '2.6', price: '3000' }).forEach(([k, v]) => (f(k).value = v));
+      save();
+      form.requestSubmit();
+    });
+    root.querySelector('[data-ws="clear"]').addEventListener('click', () => { form.reset(); try { localStorage.removeItem(KEY); } catch {} out.hidden = true; err.hidden = true; });
+  }
+</script>

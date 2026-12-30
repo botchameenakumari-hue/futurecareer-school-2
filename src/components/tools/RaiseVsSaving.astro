@@ -1,0 +1,66 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="raise" class="fx-tool" aria-labelledby="raise-title">
+  <h2 id="raise-title">Salary growth or saving more: which moves your date?</h2>
+  <p>Compare two plans side by side: cut your monthly spending, or raise your income and keep most of the raise. The figures are in today’s money.</p>
+  <noscript><p><strong>Without JavaScript:</strong> the target is 30 to 50 times yearly spending, at least ₹10 crore at 2026 prices. Divide what is left to save by what you save in a year, once for each plan.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Take-home a month (₹)<input name="income" type="number" inputmode="decimal" min="0" /></label>
+      <label>Spending a month (₹)<input name="spend" type="number" inputmode="decimal" min="0" /></label>
+      <label>Savings you can already use (₹)<input name="have" type="number" inputmode="decimal" min="0" /></label>
+      <label>Plan A: spend this much less a month (₹)<input name="cut" type="number" inputmode="decimal" min="0" /></label>
+      <label>Plan B: raise income by (%)<input name="raise" type="number" inputmode="decimal" min="0" /></label>
+      <label>Plan B: share of the raise you save (%)<input name="keep" type="number" inputmode="decimal" min="0" max="100" value="80" /></label>
+      <label>Return above price rise on savings (%)<input name="ret" type="number" inputmode="decimal" min="0" value="0" max="8" /></label>
+      <label>Target<select name="times"><option value="30">30 times spending</option><option value="50">50 times spending</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Compare the plans</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('raise', { income: '300000', spend: '120000', have: '2000000', cut: '10000', raise: '40', keep: '80', ret: '0', times: '30' }, (value, num) => {
+    if (!num('income') || !num('spend')) return 'Add your monthly take-home and spending.';
+    if (num('keep') > 100) return 'The share saved cannot be more than 100%.';
+    const times = num('times') || 30;
+    const r = Math.min(8, num('ret')) / 100;
+    const plan = (name, income, spend) => {
+      const target = Math.max(100000000, spend * 12 * times);
+      const save = (income - spend) * 12;
+      let total = num('have');
+      let years = 0;
+      while (total < target && years < 100) { total = total * (1 + r) + Math.max(0, save); years += 1; }
+      return { name, save, target, years: total >= target ? years : null };
+    };
+    const extra = num('income') * (num('raise') / 100);
+    const plans = [plan('Today', num('income'), num('spend')), plan('A: spend less', num('income'), Math.max(0, num('spend') - num('cut'))), plan('B: earn more', num('income') + extra, num('spend') + extra * (1 - num('keep') / 100)), plan('Both A and B', num('income') + extra, Math.max(0, num('spend') - num('cut') + extra * (1 - num('keep') / 100)))];
+    const say = (y) => (y === null ? 'over 100 years' : `${y} years`);
+    const [, a, b] = plans;
+    const score = (p) => (p.years === null ? 1000 : p.years);
+    const blocks = [
+      { h: score(b) < score(a) ? 'Earning more moves your date further' : score(a) < score(b) ? 'For these figures, spending less moves it further' : 'Both plans give about the same date' },
+      { table: { head: ['Plan', 'Saved a year', 'Target', 'Time to reach it'], rows: plans.map((p) => [p.name, rupees(p.save), rupees(p.target), say(p.years)]) } },
+    ];
+    const notes = [];
+    const both = plans[3];
+    if (both.years !== null && both.years < Math.min(score(a), score(b))) notes.push(`Doing both reaches the target in ${say(both.years)}, sooner than either alone.`);
+    if (plans[0].save <= 0) notes.push('You save nothing today, so the first job is to close that gap. Check expensive debt first.');
+    if (plans.some((p) => p.target === 100000000)) notes.push('Where 30 or 50 times spending is under ₹10 crore, the ₹10 crore floor is used.');
+    notes.push('Plan B is only real when you can name the skill, the buyer and the first step that would raise your income.');
+    notes.push('These are estimates in today’s money. Returns are not guaranteed, and pay does not rise in a straight line.');
+    blocks.push({ list: notes });
+    blocks.push({ p: 'You can do both: cut what you do not value, and protect most of every raise.' });
+    return blocks;
+  });
+</script>

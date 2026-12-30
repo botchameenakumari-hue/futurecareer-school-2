@@ -1,0 +1,437 @@
+---
+---
+
+<section class="psr" id="payslip-tool" aria-labelledby="psr-title">
+  <h2 id="psr-title">Build your salary slip request and proof list</h2>
+  <div class="psr-fallback" data-psr-fallback>
+    <p>By hand: email HR and payroll, name the months you need, say what the slips are for and give a reply date. Send it from your personal email too, or keep a copy there.</p>
+    <p>Meanwhile, collect genuine records: bank statement with salary credits, appointment or revision letter, Form 16 or tax statement, PF passbook and pay messages. Ask the person who wants the slips which of these they accept.</p>
+  </div>
+
+  <form class="psr-form" data-psr-form hidden autocomplete="off" novalidate>
+    <p class="psr-note">Your answers stay in this browser and are not sent anywhere.</p>
+
+    <div class="psr-grid">
+      <label>Why do you need the slips?
+        <select name="why">
+          <option value="">Choose one</option>
+          <option value="job">A new job</option>
+          <option value="loan">A loan or credit card</option>
+          <option value="other">Visa, rent or another check</option>
+          <option value="own">My own records</option>
+        </select>
+      </label>
+      <label>Date you need the proof by (optional)
+        <input type="date" name="deadline" />
+      </label>
+      <label>How was your pay received?
+        <select name="paid">
+          <option value="">Choose one</option>
+          <option value="bank">Bank transfer or UPI</option>
+          <option value="cheque">Cheque</option>
+          <option value="mixed">Part bank, part cash</option>
+          <option value="cash">All cash</option>
+        </select>
+      </label>
+      <label>How are you engaged?
+        <select name="role">
+          <option value="employee">Employee of a company, firm or shop</option>
+          <option value="small">Home or farm job, five or fewer such workers</option>
+          <option value="consultant">Consultant who sends invoices</option>
+          <option value="apprentice">Apprentice under the Apprentices Act</option>
+          <option value="unsure">I am not sure</option>
+        </select>
+      </label>
+      <label>Are you still working there?
+        <select name="working">
+          <option value="yes">Yes</option>
+          <option value="no">No, I have left</option>
+        </select>
+      </label>
+      <label>What has the company said?
+        <select name="reply">
+          <option value="none">Nothing, or I have not asked</option>
+          <option value="later">"Later" with no date</option>
+          <option value="date">They gave a date</option>
+          <option value="refused">They refuse</option>
+        </select>
+      </label>
+      <label>Date you first asked in writing (blank if never)
+        <input type="date" name="sent" />
+      </label>
+      <label>Date you followed up (blank if never)
+        <input type="date" name="followed" />
+      </label>
+      <label>Days you give them to reply (your choice)
+        <input type="number" name="wait" min="1" max="60" value="7" inputmode="numeric" />
+      </label>
+      <label>Months you need (for example, Sept to Nov 2026)
+        <input type="text" name="months" maxlength="80" />
+      </label>
+      <label>Company name (optional)
+        <input type="text" name="company" maxlength="80" />
+      </label>
+      <label>Your name and employee number (optional)
+        <input type="text" name="me" maxlength="80" />
+      </label>
+    </div>
+
+    <fieldset>
+      <legend>Genuine records you already have</legend>
+      <label class="psr-check"><input type="checkbox" name="r_bank" /> Bank statement or passbook showing the pay coming in</label>
+      <label class="psr-check"><input type="checkbox" name="r_letter" /> Offer, appointment or salary revision letter</label>
+      <label class="psr-check"><input type="checkbox" name="r_tax" /> Form 16, or a tax statement (AIS or 26AS) showing this employer</label>
+      <label class="psr-check"><input type="checkbox" name="r_pf" /> PF passbook showing this employer</label>
+      <label class="psr-check"><input type="checkbox" name="r_slips" /> Real slips for some other months</label>
+      <label class="psr-check"><input type="checkbox" name="r_msg" /> Emails or messages that state the pay or the payment</label>
+      <label class="psr-check"><input type="checkbox" name="r_cash" /> Cash voucher or receipt signed or stamped by the employer</label>
+    </fieldset>
+
+    <div class="psr-actions">
+      <button type="submit" class="psr-btn psr-btn--main">Show my request and proof list</button>
+      <button type="button" class="psr-btn" data-psr-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="psr-result" data-psr-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="psr-actions" data-psr-copyrow hidden>
+    <button type="button" class="psr-btn psr-btn--main" data-psr-copy>Copy result</button>
+    <button type="button" class="psr-btn" data-psr-copyletter>Copy only the HR message</button>
+    <span class="psr-status" data-psr-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  /* judge-start */
+  const DAY = 86400000;
+  const parse = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCMonth() === +m[2] - 1 && +m[1] > 1990 ? d : null;
+  };
+  const show = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const addDays = (d, n) => new Date(d.getTime() + n * DAY);
+
+  const RECORDS = {
+    r_bank: { name: 'Bank statement or passbook', shows: 'money actually received, month by month. Mark the salary entries.', get: 'Download it from your bank.' },
+    r_letter: { name: 'Offer, appointment or revision letter', shows: 'the job and the agreed pay, not that it was paid.', get: 'Search your email, or ask HR for a copy with your request.' },
+    r_tax: { name: 'Form 16 or tax statement', shows: 'pay or tax the employer reported, for a tax year. It may not cover recent months.', get: 'Log in to the income tax e-filing portal and open your AIS. Ask HR for your latest Form 16.' },
+    r_pf: { name: 'PF passbook', shows: 'PF credited under this employer, month by month. It is not your full pay.', get: 'Activate your UAN and open the EPF passbook, if PF applies to you.' },
+    r_slips: { name: 'Real slips for other months', shows: 'the usual pay structure, but not the missing months.', get: 'Check the payroll portal and old emails.' },
+    r_msg: { name: 'Pay emails or messages', shows: 'what was promised or paid. Keep the date and sender visible.', get: 'Save them without company secrets or client data.' },
+    r_cash: { name: 'Signed cash voucher or receipt', shows: 'cash paid, when the employer signed or stamped it.', get: 'Ask for a signed copy of the voucher for each month.' },
+  };
+
+  function judge(data, today) {
+    const why = data.why;
+    const paid = data.paid;
+    const missing = [];
+    if (!why) missing.push('why you need the slips');
+    if (!paid) missing.push('how your pay was received');
+    if (missing.length) return { error: 'Choose ' + missing.join(' and ') + '.' };
+
+    const sent = parse(data.sent);
+    const followed = parse(data.followed);
+    if ((sent && sent > today) || (followed && followed > today)) return { error: 'A request date is in the future. Correct it or leave it blank.' };
+    if (followed && !sent) return { error: 'Add the date you first asked, or clear the follow-up date.' };
+    if (sent && followed && followed < sent) return { error: 'The follow-up date is before the first request. Check both dates.' };
+
+    const raw = Number(data.wait);
+    const wait = Number.isFinite(raw) && raw >= 1 ? Math.min(60, Math.round(raw)) : 7;
+    const role = data.role || 'employee';
+    const covered = role === 'employee' || role === 'unsure';
+    const left = data.working === 'no';
+    const deadline = parse(data.deadline);
+
+    const keys = Object.keys(RECORDS);
+    const have = keys.filter((k) => data[k]);
+    const cashOnly = paid === 'cash';
+    const useful = (k) => {
+      if (k === 'r_cash') return paid === 'cash' || paid === 'mixed';
+      if (k === 'r_bank') return !cashOnly;
+      return k !== 'r_slips';
+    };
+    const need = keys.filter((k) => !data[k] && useful(k));
+
+    const gaps = [];
+    const moneyProof = data.r_bank || data.r_cash || data.r_tax;
+    if (!have.length) gaps.push('You have marked no record yet. Collect at least one that shows money paid before you rely on this list.');
+    else if (!moneyProof) gaps.push('Nothing you marked shows your pay being received or reported for tax. Letters, PF entries and messages help, but may not be enough alone.');
+    if (cashOnly) gaps.push('Cash leaves no bank entry. Ask for signed vouchers or a written salary certificate, and ask to be paid by bank from now.');
+    if (paid === 'mixed') gaps.push('A bank statement shows only the bank part. Get the cash part written and signed by the employer.');
+    if (cashOnly || paid === 'mixed') gaps.push('Do not deposit cash now and present it as past salary.');
+
+    let stage = 'request';
+    let stepDate = today;
+    let step;
+    if (!covered) {
+      stage = 'other';
+      step = {
+        small: 'The wage slip rule in the Code does not apply to a home or farm employer with five or fewer such workers. Ask for a signed salary certificate instead.',
+        consultant: 'A consultant who sends invoices is usually not on a wage slip. Use your invoices, contract, bank entries and tax records, and ask a lawyer if you work like an employee.',
+        apprentice: 'The Code leaves apprentices under the Apprentices Act out of its meaning of employee. Ask for a written stipend certificate instead.',
+      }[role];
+    } else if (data.reply === 'refused') {
+      stage = 'complain';
+      step = 'Put the request in writing today if you have not. Then take it to the labour department or Inspector-cum-Facilitator for your workplace.';
+    } else if (followed) {
+      const due = addDays(followed, wait);
+      stage = 'complain';
+      if (today > due) step = 'Your follow-up time has passed. Take your request and follow-up to the labour department or Inspector-cum-Facilitator.';
+      else {
+        stepDate = addDays(due, 1);
+        step = 'Wait until ' + show(due) + '. If nothing comes, go to the labour department or Inspector-cum-Facilitator on ' + show(stepDate) + '.';
+      }
+    } else if (sent) {
+      const due = addDays(sent, wait);
+      stage = 'follow';
+      if (today > due) step = 'Your reply time has passed. Send the follow-up below today to the head of HR or a director.';
+      else {
+        stepDate = addDays(due, 1);
+        step = 'Wait until ' + show(due) + '. If nothing comes, send the follow-up below on ' + show(stepDate) + '.';
+      }
+    } else {
+      step = 'Send the request below to HR and payroll today' + (left ? ', from your personal email.' : ', and keep a copy in your personal email.');
+    }
+    if (data.reply === 'date') step += ' Save the date they gave you in writing.';
+    if (data.reply === 'later') step += ' "Later" is not a date, so ask for one.';
+
+    const replyBy = addDays(stepDate, wait);
+    const asker = { job: 'the new employer', loan: 'the lender', other: 'the office asking for proof' }[why];
+    let warning = '';
+    if (deadline && why !== 'own') {
+      const days = Math.round((deadline - today) / DAY);
+      if (days < 0) warning = 'Your date has passed. Write to ' + asker + ' today and ask for a new date.';
+      else if (days === 0) warning = 'You need the proof today. Send ' + asker + ' the records you have now and say the slips are pending.';
+      else if (!covered) warning = days + (days === 1 ? ' day' : ' days') + ' left. Ask ' + asker + ' now which records they accept.';
+      else if (deadline <= replyBy) warning = days + (days === 1 ? ' day' : ' days') + ' left, and the company may not reply in time. Ask ' + asker + ' today to accept other records.';
+      else warning = days + ' days left. Tell ' + asker + ' early if the slips look doubtful.';
+    }
+
+    const company = (data.company || '').trim() || '[company name]';
+    const me = (data.me || '').trim() || '[your name, employee number]';
+    const months = (data.months || '').trim() || '[months you need]';
+    const purpose = { job: 'for a new employer\'s checks', loan: 'for a loan or credit application', other: 'as proof of income for a check', own: 'for my records' }[why];
+    const doc = role === 'consultant' ? 'payment statement' : role === 'apprentice' ? 'stipend certificate' : role === 'small' ? 'salary certificate' : 'wage slips';
+    const subject = { request: 'Request for my ' + doc + ': ', follow: 'Follow-up: my wage slips are pending for ', complain: sent ? 'Written reminder: wage slips not issued for ' : 'Request for my wage slips: ', other: 'Request for my ' + doc + ': ' }[stage] + months;
+    const lines = ['Date: ' + show(stepDate), 'To: ' + (stage === 'follow' || stage === 'complain' ? 'HR Head' : 'HR and Payroll') + ', ' + company, 'Subject: ' + subject, '', 'Dear Sir or Madam,', ''];
+    if (sent) lines.push('I asked for my pay documents on ' + show(sent) + (followed ? ' and followed up on ' + show(followed) : '') + '. I have not received them.', '');
+    lines.push('Please send me my ' + doc + ' for ' + months + '. I need ' + (role === 'consultant' || role === 'apprentice' || role === 'small' ? 'it' : 'them') + ' ' + purpose + '.');
+    if (covered) lines.push('Section 50(3) of the Code on Wages, 2019 requires an employer to issue wage slips to employees.');
+    lines.push('If anything cannot be issued, please say why in writing. Please also send a salary certificate on letterhead with my joining date, role and monthly pay, if you can.');
+    lines.push('Kindly reply by ' + show(replyBy) + '.', '', 'Regards,', me);
+    const letter = lines.join('\n');
+
+    let cover = '';
+    if (why !== 'own') {
+      const names = have.map((k) => RECORDS[k].name);
+      cover = [
+        'Subject: Proof of income while my ' + doc + (covered ? ' are' : ' is') + ' pending',
+        '',
+        'Hello,',
+        '',
+        'I do not yet have my ' + doc + ' from ' + company + ' for ' + months + '. ' + (sent ? 'I asked in writing on ' + show(sent) + '.' : 'I am asking in writing.'),
+        names.length ? 'I can share these genuine records: ' + names.join('; ') + '.' : 'I am collecting other records and will list them.',
+        'Will you accept these, and is there anything else you need? By what date?',
+        '',
+        'Regards,',
+        (data.me || '').trim() || '[your name]',
+      ].join('\n');
+    }
+
+    const headline = stage === 'other' ? 'Ask for the right document.'
+      : stepDate > today ? 'Next step on ' + show(stepDate) + '.'
+        : { request: 'Ask in writing today.', follow: 'Follow up today.', complain: 'Time to take it outside the company.' }[stage];
+
+    return {
+      headline, stage, step, warning, gaps, letter, cover,
+      have: have.map((k) => RECORDS[k].name + ': ' + RECORDS[k].shows),
+      need: need.map((k) => RECORDS[k].name + ': ' + RECORDS[k].get),
+    };
+  }
+
+  function report(r) {
+    return [
+      'My salary slip plan (general information, not legal advice)',
+      '',
+      r.headline,
+      r.step,
+      r.warning,
+      '',
+      r.have.length ? 'Records I have:' : 'Records I have: none marked yet.',
+      ...r.have.map((x) => '- ' + x),
+      ...(r.need.length ? ['', 'Records to look for:', ...r.need.map((x) => '- ' + x)] : []),
+      ...(r.gaps.length ? ['', 'Gaps to close:', ...r.gaps.map((x) => '- ' + x)] : []),
+      '',
+      'HR message',
+      r.letter,
+      ...(r.cover ? ['', 'Note to the person asking for proof', r.cover] : []),
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('payslip-tool');
+  const form = root && root.querySelector('[data-psr-form]');
+  if (form) {
+    const box = root.querySelector('[data-psr-result]');
+    const copyRow = root.querySelector('[data-psr-copyrow]');
+    const status = root.querySelector('[data-psr-status]');
+    let full = '';
+    let letter = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (items) => {
+      const ul = el('ul');
+      items.forEach((i) => ul.append(el('li', i)));
+      return ul;
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const now = new Date();
+      const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'psr-head'));
+      } else {
+        box.append(el('p', r.headline, 'psr-head'), el('p', r.step));
+        if (r.warning) box.append(el('p', r.warning, 'psr-warn'));
+        box.append(el('h3', 'Proof you can show now'));
+        box.append(r.have.length ? list(r.have) : el('p', 'None marked yet. Start with the list below.'));
+        if (r.need.length) box.append(el('h3', 'Look for these too'), list(r.need));
+        if (r.gaps.length) box.append(el('h3', 'Gaps to close'), list(r.gaps));
+        box.append(el('h3', 'Your request'), el('pre', r.letter));
+        if (r.cover) box.append(el('h3', 'Note to the person asking for proof'), el('pre', r.cover));
+        full = report(r);
+        letter = r.letter;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+
+    root.querySelector('[data-psr-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-psr-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-psr-copyletter]').addEventListener('click', () => copy(letter));
+
+    form.hidden = false;
+    root.querySelector('[data-psr-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .psr {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .psr h2 { margin-top: 0; }
+  .psr [hidden] { display: none !important; }
+  .psr-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .psr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .psr label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .psr fieldset { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; min-width: 0; }
+  .psr legend { padding: 0 0.4rem; font-weight: 700; }
+  .psr .psr-check { flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.6rem; min-height: 44px; }
+  .psr-check input { flex: none; width: 20px; height: 20px; accent-color: #2dd4bf; }
+  .psr select,
+  .psr input:not([type='checkbox']) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .psr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .psr-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .psr-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .psr input:focus-visible,
+  .psr select:focus-visible,
+  .psr-btn:focus-visible,
+  .psr-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .psr-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .psr-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .psr-warn { font-weight: 700; color: #e5b84a; }
+  .psr-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .psr { padding: 0.9rem; }
+    .psr-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

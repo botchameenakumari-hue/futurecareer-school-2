@@ -1,0 +1,425 @@
+---
+---
+
+<section id="hike-request-builder" class="hrb" aria-labelledby="hrb-title">
+  <h2 id="hrb-title">Salary hike request builder</h2>
+  <p>Fill in what you can prove. You get a gap check, a short note to copy and a plan if the answer is no. Your answers stay in this browser; on a shared or office computer, press Clear when you finish.</p>
+
+  <noscript>
+    <p><strong>The builder needs JavaScript. Write your note with these lines instead:</strong></p>
+    <ol>
+      <li>I would like to ask for a review of my pay.</li>
+      <li>Result: (what you measured) went from (before) to (after).</li>
+      <li>Work added to my role: (new duties).</li>
+      <li>I checked (at least three) current listings for similar work. They show Rs (low) to (high) lakh a year.</li>
+      <li>I am asking for Rs (figure) lakh fixed a year.</li>
+      <li>If this is not possible now, what result would justify it, who approves it, and can we review on (date)?</li>
+    </ol>
+  </noscript>
+
+  <form class="hrb-form" novalidate hidden>
+    <fieldset>
+      <legend>1. Your pay and your figure</legend>
+      <label for="hrb-role">Your role (optional)<input id="hrb-role" name="role" autocomplete="off" /></label>
+      <label for="hrb-manager">Manager's first name (optional)<input id="hrb-manager" name="manager" autocomplete="off" /></label>
+      <label for="hrb-current">Your fixed pay now (Rs lakh a year)<input id="hrb-current" name="current" inputmode="decimal" autocomplete="off" aria-describedby="hrb-lakh" /></label>
+      <label for="hrb-ask">Figure you will ask for (Rs lakh a year, fixed)<input id="hrb-ask" name="ask" inputmode="decimal" autocomplete="off" aria-describedby="hrb-lakh" /></label>
+      <p class="hrb-help" id="hrb-lakh">Type 6 for Rs 6,00,000. Leave out variable pay and one-time bonuses.</p>
+      <label for="hrb-band">Does your figure fit the pay range for your current role?
+        <select id="hrb-band" name="band">
+          <option value="unknown">I do not know the range</option>
+          <option value="inside">Yes, it is inside the range</option>
+          <option value="above">No, it is above the range</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Results with before and after numbers</legend>
+      {[1, 2].map((n) => (
+        <div class="hrb-row">
+          <p class="hrb-row__title">Result {n}{n === 2 ? ' (optional)' : ''}</p>
+          <label class="hrb-wide" for={`hrb-what${n}`}>What you measured<input id={`hrb-what${n}`} name={`what${n}`} autocomplete="off" placeholder={n === 1 ? 'Time to prepare the weekly report' : ''} /></label>
+          <label for={`hrb-before${n}`}>Before<input id={`hrb-before${n}`} name={`before${n}`} inputmode="decimal" autocomplete="off" /></label>
+          <label for={`hrb-after${n}`}>After<input id={`hrb-after${n}`} name={`after${n}`} inputmode="decimal" autocomplete="off" /></label>
+          <label for={`hrb-unit${n}`}>Unit<input id={`hrb-unit${n}`} name={`unit${n}`} autocomplete="off" placeholder={n === 1 ? 'hours a week' : ''} /></label>
+        </div>
+      ))}
+      <label for="hrb-extra">Extra responsibility you now carry (optional)<textarea id="hrb-extra" name="extra" rows="3" placeholder="I now train new joiners and handle two large clients"></textarea></label>
+      <label for="hrb-value">What your result is worth to the company a year, in Rs lakh (optional)<input id="hrb-value" name="value" inputmode="decimal" autocomplete="off" /></label>
+      <label class="hrb-tick"><input type="checkbox" name="showvalue" /> <span>I can show how I worked out that worth, so put it in my note</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Market listings you checked</legend>
+      <p class="hrb-help" id="hrb-list-help">Use current listings for the same work, city and experience. Enter fixed pay in Rs lakh a year. If a listing shows a range, enter its middle.</p>
+      {[1, 2, 3, 4].map((n) => (
+        <div class="hrb-row hrb-listing">
+          <label for={`hrb-src${n}`}>Listing {n}: where you saw it<input id={`hrb-src${n}`} name={`src${n}`} autocomplete="off" /></label>
+          <label for={`hrb-pay${n}`}>Pay (Rs lakh)<input id={`hrb-pay${n}`} name={`pay${n}`} inputmode="decimal" autocomplete="off" aria-describedby="hrb-list-help" /></label>
+        </div>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Review date and your plan for a no</legend>
+      <label for="hrb-date">Date by which you want an answer<input id="hrb-date" name="date" type="date" /></label>
+      <label for="hrb-no">If they refuse, what will you do first?
+        <select id="hrb-no" name="no">
+          <option value="targets">Agree written targets and a second review</option>
+          <option value="other">Ask for more scope or a different reward</option>
+          <option value="market">Test the job market</option>
+          <option value="skill">Build a skill or a small offer beside the job</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="hrb-actions">
+      <button type="submit" class="hrb-primary">Build my request</button>
+      <button type="button" data-hrb="example">Try a made-up example</button>
+      <button type="button" data-hrb="clear">Clear</button>
+    </div>
+    <p class="hrb-error" role="alert" hidden></p>
+  </form>
+
+  <div class="hrb-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // hrb-logic-start
+  type Result = { what: string; before: number | null; after: number | null; unit: string };
+  type Input = {
+    role: string; manager: string; current: number; ask: number; band: string;
+    results: Result[]; extra: string; value: number | null; showValue: boolean;
+    listings: number[]; date: string; no: string; today: string;
+  };
+
+  function parseNum(raw: string): number | null {
+    const s = String(raw).replace(/[₹,%\s]/g, '');
+    if (s === '') return null;
+    return /^-?(\d+(\.\d+)?|\.\d+)$/.test(s) ? Number(s) : NaN;
+  }
+
+  const lakh = (n: number) => 'Rs ' + Number(n.toFixed(2)).toLocaleString('en-IN') + ' lakh';
+
+  function longDate(iso: string) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return `${d} ${months[m - 1]} ${y}`;
+  }
+
+  function build(d: Input) {
+    const done = d.results.filter((r) => r.what && r.before !== null && r.after !== null && r.before !== r.after);
+    const half = d.results.filter((r) => (r.what || r.before !== null || r.after !== null) && !done.includes(r));
+    const pct = Math.round(((d.ask - d.current) / d.current) * 1000) / 10;
+    const sorted = [...d.listings].sort((a, b) => a - b);
+    const n = sorted.length;
+    const low = n ? sorted[0] : 0;
+    const high = n ? sorted[n - 1] : 0;
+    const mid = n ? (sorted[Math.floor((n - 1) / 2)] + sorted[Math.ceil((n - 1) / 2)]) / 2 : 0;
+    const enough = n >= 3;
+    const dateOk = d.date > d.today;
+
+    const checks = [
+      {
+        name: 'Result with before and after',
+        ok: done.length > 0,
+        text: done.length
+          ? `${done.length} complete.${half.length ? ' One more is incomplete or unchanged, so it is left out.' : ''} Keep the record that proves each number.`
+          : 'Pick one thing your work changed (time, errors, money, replies). Find the old number and the new one in a report, ticket or sheet.',
+      },
+      {
+        name: 'Extra responsibility',
+        ok: !!d.extra,
+        text: d.extra ? 'Included in your own words.' : 'List duties you did not have at your last pay review. If there are none, your result has to carry the request.',
+      },
+      {
+        name: 'Three or more market listings',
+        ok: enough,
+        text: enough
+          ? `${n} listings: ${lakh(low)} to ${lakh(high)}, middle ${lakh(mid)}.`
+          : `${n} entered. Add ${3 - n} more. Until then the note leaves market pay out.`,
+      },
+      {
+        name: 'Figure matches the listings',
+        ok: enough && d.ask <= high,
+        text: !enough
+          ? 'Cannot be checked without three listings.'
+          : d.current >= high
+            ? 'Your pay is already at or above every listing you entered. Ask on added scope or a bigger role, not on market pay.'
+            : d.ask > high
+              ? `Your figure is above your highest listing, ${lakh(high)}. Lower it, or find listings for the bigger role you are really doing.`
+              : d.ask > mid
+                ? 'Above the middle of your listings. Be ready to say why your work is above the middle.'
+                : 'At or below the middle of your listings.',
+      },
+      {
+        name: 'Review date',
+        ok: dateOk,
+        text: dateOk ? `Answer wanted by ${longDate(d.date)}.` : 'Pick a future date. Without one, "later" has no end.',
+      },
+    ];
+
+    const gaps = checks.filter((c) => !c.ok).length;
+    const hasCase = done.length > 0 || !!d.extra;
+    const title = !hasCase
+      ? 'Do not send it yet: nothing here shows your work has changed'
+      : gaps === 0
+        ? 'Your request has all five parts'
+        : `Draft ready, with ${gaps} ${gaps === 1 ? 'gap' : 'gaps'} to fix first`;
+
+    const notes: string[] = [];
+    notes.push(
+      `You are asking for ${pct}% more. Aon projected an average 9.1% raise in India for 2027. ` +
+        (pct > 9.1 ? 'You are above that average, so your proof has to carry the difference.' : 'You are at or below that average, so check that you are not asking for too little.'),
+    );
+    if (d.band === 'above') notes.push('Band ceiling: your figure is above the range for this role. A raise alone is unlikely to reach it, so ask about the next role too.');
+    if (d.band === 'unknown') notes.push('Ask HR or your manager for the pay range of your role before the meeting.');
+    if (d.value !== null && d.value > 0) {
+      notes.push(
+        `Value capture: the extra ${lakh(d.ask - d.current)} is ${Math.round(((d.ask - d.current) / d.value) * 100)}% of the ${lakh(d.value)} you estimate your result is worth. ` +
+          (d.ask - d.current >= d.value ? 'That is as much as the worth itself or more, so recheck both numbers.' : 'Employers keep much of what work brings in, so treat this as support, not as a share you are owed.'),
+      );
+    }
+    notes.push(`If you get it, decide now where it goes: at least half (about Rs ${Math.round(((d.ask - d.current) * 100000) / 24).toLocaleString('en-IN')} a month before tax) into skills, ownership or savings.`);
+
+    let note = '';
+    if (hasCase) {
+      const lines = ['Subject: Request for a pay review', '', d.manager ? `Hi ${d.manager},` : 'Hello,', '', `I would like to ask for a review of my pay${d.role ? ` in my role as ${d.role}` : ''}.`];
+      if (done.length) {
+        lines.push('', done.length > 1 ? 'Results from my work:' : 'A result from my work:');
+        done.forEach((r) => lines.push(`- ${r.what}: from ${r.before} to ${r.after}${r.unit ? ' ' + r.unit : ''}`));
+      }
+      if (d.showValue && d.value !== null && d.value > 0) lines.push(`I estimate this is worth about ${lakh(d.value)} a year, and I can show the working.`);
+      if (d.extra) lines.push('', `Added to my role: ${d.extra}`);
+      if (enough && d.ask <= high) lines.push('', `I checked ${n} current listings for similar work. They show ${lakh(low)} to ${lakh(high)} a year.`);
+      lines.push('', `I am asking to move my fixed pay from ${lakh(d.current)} to ${lakh(d.ask)} a year.`);
+      if (d.band === 'above') lines.push('If this is above the range for my role, I would like to know what it takes to move to the next one.');
+      lines.push('If this is not possible now, what result would justify it, and who needs to approve it?');
+      lines.push(dateOk ? `Could we settle this by ${longDate(d.date)}?` : 'When could we discuss this?');
+      lines.push('', 'Thank you');
+      note = lines.join('\n');
+    }
+
+    const plans: Record<string, string[]> = {
+      targets: [
+        `Ask: "What result would justify ${lakh(d.ask)}, by what date, and who approves it?"`,
+        'Send the answer back in writing the same day.',
+        'On that date, show the result against the target. If the target moves again, start testing the market.',
+      ],
+      other: [
+        'Ask for something that raises your future pay: decisions of your own, a customer or revenue role, paid training or a bonus tied to a result.',
+        'Get it in writing with a date.',
+        'Value any equity as if your salary had to stand alone, and ask what percentage it is and when it becomes yours.',
+      ],
+      market: [
+        'Keep doing good work and apply while you are still paid.',
+        'Never invent an offer or use a threat. Mention another offer only if you would accept it.',
+        'Do not resign before the new offer is in writing, and compare learning and decision scope along with pay. After moving, try to stay at least two years unless the job is really bad.',
+      ],
+      skill: [
+        'Pick one skill or small offer that someone outside your company would pay for.',
+        'Read your contract first. Use no employer time, equipment, information or clients.',
+        'Leave the job only when your own work has paid clearly more than it for six months in a row, you have at least six months of household costs saved (ideally two to three years), and you can see how it keeps growing.',
+      ],
+    };
+    const plan = plans[d.no] || plans.targets;
+
+    const next = !hasCase
+      ? 'Keep a dated record of your work. Come back when you can fill one before and after number or name one new duty.'
+      : gaps === 0
+        ? 'Ask for a short meeting, say the figure calmly and then wait. Send the note after you speak, or before it if your company prefers writing.'
+        : 'Close the gaps below, then build it again.';
+
+    return { title, checks, gaps, pct, low, high, mid, notes, note, plan, next };
+  }
+  // hrb-logic-end
+
+  const root = document.querySelector<HTMLElement>('#hike-request-builder');
+  const form = root?.querySelector<HTMLFormElement>('.hrb-form');
+  const out = root?.querySelector<HTMLDivElement>('.hrb-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.hrb-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-hike-request';
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const names = ['role', 'manager', 'current', 'ask', 'band', 'what1', 'before1', 'after1', 'unit1', 'what2', 'before2', 'after2', 'unit2', 'extra', 'value', 'src1', 'pay1', 'src2', 'pay2', 'src3', 'pay3', 'src4', 'pay4', 'date', 'no'];
+    const text = (n: string) => field(n).value.trim();
+
+    const save = () => {
+      try {
+        const data: Record<string, string | boolean> = { showvalue: field('showvalue').checked };
+        names.forEach((n) => (data[n] = field(n).value));
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch {}
+    };
+    const fill = (data: Record<string, unknown>) => {
+      names.forEach((n) => { if (typeof data[n] === 'string') field(n).value = data[n] as string; });
+      field('showvalue').checked = data.showvalue === true;
+    };
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+
+    const fail = (name: string, message: string) => {
+      out.hidden = true;
+      err.textContent = message;
+      err.hidden = false;
+      field(name).setAttribute('aria-invalid', 'true');
+      field(name).focus();
+      return null;
+    };
+
+    const read = (): Input | null => {
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+      const nums: Record<string, number | null> = {};
+      for (const name of ['current', 'ask', 'value', 'before1', 'after1', 'before2', 'after2', 'pay1', 'pay2', 'pay3', 'pay4']) {
+        const v = parseNum(field(name).value);
+        if (v !== null && Number.isNaN(v)) return fail(name, 'Type a plain number, such as 6 or 7.5.');
+        if (v !== null && /^(current|ask|pay\d)$/.test(name) && (v <= 0 || v > 1000)) return fail(name, 'Enter yearly pay in Rs lakh, above 0. Type 6 for Rs 6,00,000.');
+        if (name === 'value' && v !== null && v < 0) return fail(name, 'The worth of your result cannot be below zero.');
+        nums[name] = v;
+      }
+      if (nums.current === null) return fail('current', 'Enter your fixed pay now, in Rs lakh a year.');
+      if (nums.ask === null) return fail('ask', 'Enter the figure you will ask for. A request without a number is easy to postpone.');
+      if (nums.ask! <= nums.current!) return fail('ask', 'The figure you ask for must be higher than your pay now.');
+      const now = new Date();
+      const pad = (x: number) => String(x).padStart(2, '0');
+      return {
+        role: text('role'),
+        manager: text('manager'),
+        current: nums.current!,
+        ask: nums.ask!,
+        band: field('band').value,
+        results: [1, 2].map((i) => ({ what: text(`what${i}`), before: nums[`before${i}`], after: nums[`after${i}`], unit: text(`unit${i}`) })),
+        extra: text('extra'),
+        value: nums.value,
+        showValue: field('showvalue').checked,
+        listings: [1, 2, 3, 4].map((i) => nums[`pay${i}`]).filter((x): x is number => x !== null),
+        date: field('date').value,
+        no: field('no').value,
+        today: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+      };
+    };
+
+    const el = (tag: string, content: string, cls?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = content;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const copyButton = (label: string, content: string) => {
+      const wrap = el('div', '', 'hrb-copy');
+      const button = el('button', label) as HTMLButtonElement;
+      button.type = 'button';
+      const status = el('span', '', 'hrb-status');
+      status.setAttribute('role', 'status');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(content);
+          status.textContent = 'Copied.';
+        } catch {
+          let box = wrap.querySelector('textarea');
+          if (!box) {
+            box = document.createElement('textarea');
+            box.rows = 10;
+            box.readOnly = true;
+            box.setAttribute('aria-label', 'Text ready to copy');
+            wrap.append(box);
+          }
+          box.value = content;
+          box.select();
+          status.textContent = 'Copy the selected text below.';
+        }
+      });
+      wrap.append(button, status);
+      return wrap;
+    };
+
+    const show = (input: Input) => {
+      const r = build(input);
+      out.replaceChildren();
+      out.append(el('h3', r.title), el('p', `Do next: ${r.next}`, 'hrb-next'));
+      r.checks.forEach((c) => {
+        const box = el('div', '', c.ok ? 'hrb-check hrb-ok' : 'hrb-check hrb-no');
+        box.append(el('strong', `${c.ok ? 'Ready' : 'Gap'}: ${c.name}`), el('span', c.text));
+        out.append(box);
+      });
+      r.notes.forEach((line) => out.append(el('p', line)));
+      if (r.note) {
+        out.append(el('h3', 'Your note'), el('pre', r.note, 'hrb-note'), copyButton('Copy note', r.note));
+      }
+      out.append(el('h3', 'If the answer is no'));
+      const list = el('ul', '');
+      r.plan.forEach((step) => list.append(el('li', step)));
+      out.append(list);
+      const summary = [
+        `Salary hike check: ${r.title}`,
+        ...r.checks.map((c) => `${c.ok ? 'Ready' : 'Gap'}: ${c.name}. ${c.text}`),
+        ...r.notes,
+        ...(r.note ? ['', r.note] : []),
+        '', 'If the answer is no:', ...r.plan.map((s) => '- ' + s),
+        '', `Do next: ${r.next}`,
+      ].join('\n');
+      out.append(copyButton('Copy result', summary));
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = read();
+      if (input) { save(); show(input); }
+    });
+    form.addEventListener('input', () => { out.hidden = true; save(); });
+    form.querySelector('[data-hrb="example"]')?.addEventListener('click', () => {
+      form.reset();
+      const later = new Date(Date.now() + 45 * 86400000).toISOString().slice(0, 10);
+      fill({ role: 'support analyst', current: '6', ask: '7.2', band: 'unknown', what1: 'Time to close a customer ticket', before1: '30', after1: '18', unit1: 'hours', extra: 'I now train new joiners and handle two large accounts.', src1: 'Made-up listing A', pay1: '6.5', src2: 'Made-up listing B', pay2: '7.4', src3: 'Made-up listing C', pay3: '8', date: later, no: 'targets' });
+      form.requestSubmit();
+    });
+    form.querySelector('[data-hrb="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      out.replaceChildren();
+      out.hidden = true;
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+      field('role').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #hike-request-builder { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #hike-request-builder h2 { margin-top: 1.2rem; }
+  #hike-request-builder fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #hike-request-builder legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #hike-request-builder label { display: block; margin: .6rem 0; min-width: 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #hike-request-builder input:not([type="checkbox"]), #hike-request-builder select, #hike-request-builder textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #hike-request-builder [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  #hike-request-builder .hrb-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .7rem; align-items: end; }
+  #hike-request-builder .hrb-row__title, #hike-request-builder .hrb-wide { grid-column: 1 / -1; }
+  #hike-request-builder .hrb-row__title { margin: .6rem 0 0; font-weight: 700; }
+  #hike-request-builder .hrb-listing { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  #hike-request-builder .hrb-tick { display: flex; gap: .65rem; align-items: center; min-height: 44px; }
+  #hike-request-builder .hrb-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #hike-request-builder .hrb-help { margin: .4rem 0; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.68); }
+  #hike-request-builder .hrb-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #hike-request-builder button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #hike-request-builder .hrb-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #hike-request-builder :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #hike-request-builder .hrb-error { color: #fca5a5; }
+  #hike-request-builder .hrb-result { margin-top: 1.2rem; }
+  #hike-request-builder .hrb-check { margin: .7rem 0; padding: .8rem .9rem; border-radius: 10px; line-height: 1.65; font-size: 15px; }
+  #hike-request-builder .hrb-check strong, #hike-request-builder .hrb-check span { display: block; }
+  #hike-request-builder .hrb-ok { background: rgba(45,212,191,.1); border-left: 4px solid #2dd4bf; }
+  #hike-request-builder .hrb-no { background: rgba(229,184,74,.1); border-left: 4px solid #e5b84a; }
+  #hike-request-builder .hrb-next { font-weight: 700; }
+  #hike-request-builder .hrb-note { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.65; padding: .9rem; border-radius: 10px; background: #0a0f1e; color: #fff; border: 1px solid rgba(255,255,255,.18); }
+  #hike-request-builder .hrb-copy { margin: .7rem 0; }
+  #hike-request-builder .hrb-status { margin-left: .7rem; font-size: 14px; }
+  #hike-request-builder [hidden] { display: none !important; }
+  @media (max-width: 560px) { #hike-request-builder { padding-left: .8rem; padding-right: .8rem; } #hike-request-builder .hrb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } #hike-request-builder .hrb-listing { grid-template-columns: minmax(0, 1fr); } }
+</style>

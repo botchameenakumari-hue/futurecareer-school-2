@@ -1,0 +1,284 @@
+---
+const routes = [
+  { id: 'portal', label: 'Job portals', help: 'Applications through a job site or a company careers form.' },
+  { id: 'referral', label: 'Referral', help: 'Someone who knows you passed your name or profile on.' },
+  { id: 'direct', label: 'Direct message or email', help: 'You wrote to a named person yourself, with no introduction.' },
+];
+const stages = [
+  { id: 'sent', label: 'Applications sent' },
+  { id: 'replies', label: 'Replies from a person' },
+  { id: 'calls', label: 'Screening calls' },
+  { id: 'interviews', label: 'Interviews attended' },
+  { id: 'offers', label: 'Offers' },
+];
+---
+
+<section id="funnel-check" class="jsf" aria-labelledby="jsf-title">
+  <h3 id="jsf-title">Job search funnel check: where does it stop?</h3>
+  <p>Enter counts for one kind of role. You get the first stage that needs work and one test to run next week. Your numbers stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The check needs JavaScript. Do it on paper instead:</strong></p>
+    <ol>
+      <li>Count applications sent, replies from a person, screening calls, interviews and offers. Keep portals, referrals and direct messages in separate columns.</li>
+      <li>With fewer than 30 applications and very few replies, send up to 30 before you judge.</li>
+      <li>Go down the list and stop at the first large drop. Change only that step next week.</li>
+    </ol>
+  </noscript>
+
+  <form class="jsf-form" novalidate hidden>
+    <p class="jsf-help" id="jsf-rules">A reply means a person asked for something or suggested a next step. Do not count automatic emails or rejections. A screening call is a first talk with a recruiter or HR. Count each application at every stage it reached, so one that got a call also counts as a reply. If an employer skipped the screening call and went straight to an interview, count a call too. Leave unused boxes empty.</p>
+    {routes.map((route) => (
+      <fieldset>
+        <legend>{route.label}</legend>
+        <p class="jsf-help">{route.help}</p>
+        <div class="jsf-grid">
+          {stages.map((stage) => (
+            <label for={`jsf-${route.id}-${stage.id}`}>{stage.label}
+              <input id={`jsf-${route.id}-${stage.id}`} name={`${route.id}-${stage.id}`} inputmode="numeric" autocomplete="off" aria-describedby="jsf-rules" />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div class="jsf-actions">
+      <button type="submit" class="jsf-primary">Find the failing stage</button>
+      <button type="button" data-jsf="example">Try made-up numbers</button>
+      <button type="button" data-jsf="clear">Clear</button>
+    </div>
+    <p class="jsf-error" role="alert" hidden></p>
+  </form>
+
+  <div class="jsf-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // @ts-nocheck
+  // jsf-logic-start
+  const ROUTES = ['portal', 'referral', 'direct'];
+  const STAGES = ['sent', 'replies', 'calls', 'interviews', 'offers'];
+  const ROUTE_NAME = { portal: 'job portals', referral: 'referrals', direct: 'direct messages' };
+  const WORD = { sent: 'applications sent', replies: 'replies', calls: 'screening calls', interviews: 'interviews', offers: 'offers' };
+
+  const ONE = { sent: 'application sent', replies: 'reply', calls: 'screening call', interviews: 'interview', offers: 'offer' };
+  const count = (n, stage) => `${n} ${n === 1 ? ONE[stage] : WORD[stage]}`;
+
+  // Working rules only: a step is weak when fewer than 1 in `oneIn` move on,
+  // and it is judged weak only once `min` have reached it.
+  const STEPS = [
+    { from: 'sent', to: 'replies', oneIn: 10, min: 30, name: 'Applications are not getting replies' },
+    { from: 'replies', to: 'calls', oneIn: 2, min: 5, name: 'Replies are not turning into calls' },
+    { from: 'calls', to: 'interviews', oneIn: 2, min: 5, name: 'Screening calls are not turning into interviews' },
+    { from: 'interviews', to: 'offers', oneIn: 5, min: 5, name: 'Interviews are not turning into offers' },
+  ];
+
+  function parseCount(raw) {
+    const s = String(raw).replace(/[,\s]/g, '');
+    if (s === '') return 0;
+    return /^\d+$/.test(s) && Number(s) <= 100000 ? Number(s) : NaN;
+  }
+
+  // Returns { error, field } or { data }.
+  function readCounts(raw) {
+    const data = {};
+    for (const route of ROUTES) {
+      data[route] = {};
+      for (let i = 0; i < STAGES.length; i++) {
+        const stage = STAGES[i];
+        const field = route + '-' + stage;
+        const n = parseCount(raw[field] ?? '');
+        if (Number.isNaN(n)) return { error: `Type a whole number for ${WORD[stage]} under ${ROUTE_NAME[route]}, such as 12.`, field };
+        if (i > 0 && n > data[route][STAGES[i - 1]]) {
+          return { error: `Under ${ROUTE_NAME[route]}, ${WORD[stage]} (${n}) cannot be more than ${WORD[STAGES[i - 1]]} (${data[route][STAGES[i - 1]]}). Count each application at every stage it reached.`, field };
+        }
+        data[route][stage] = n;
+      }
+    }
+    return { data };
+  }
+
+  function replyTest(data) {
+    const used = ROUTES.filter((r) => data[r].sent > 0);
+    const fair = used.filter((r) => data[r].sent >= 10).sort((a, b) => data[b].replies / data[b].sent - data[a].replies / data[a].sent);
+    if (fair.length >= 2) {
+      const best = fair[0];
+      const worst = fair[fair.length - 1];
+      const a = data[best];
+      const b = data[worst];
+      if (a.replies > 0 && a.replies / a.sent >= 2 * (b.replies / b.sent)) {
+        return `Next week, move most of the time you spend on ${ROUTE_NAME[worst]} to ${ROUTE_NAME[best]}. So far ${ROUTE_NAME[best]} gave ${count(a.replies, 'replies')} from ${a.sent}, against ${b.replies} from ${b.sent}. Keep your resume the same and count again.`;
+      }
+    }
+    if (data.referral.sent === 0 && data.direct.sent === 0) {
+      return 'Next week, pick one job title and five companies that hire for it. For each, ask one person who works there a specific question, or send a named person one work sample. Count these apart from your portal applications.';
+    }
+    if (used.length === 1 && data.portal.sent === 0) {
+      return `So far you have used only ${ROUTE_NAME[used[0]]}. Next week, also apply to ten posted openings for one job title, with the same resume, and count them under job portals.`;
+    }
+    return `Next week, apply for one job title only. Rewrite the headline and first three lines of your resume with the words that title's ads use, where they are true for you, and link one work sample. Change nothing else, send 30 of these, then count again.`;
+  }
+
+  function diagnose(data) {
+    const total = {};
+    STAGES.forEach((s) => (total[s] = ROUTES.reduce((sum, r) => sum + data[r][s], 0)));
+    const routeLines = ROUTES.filter((r) => data[r].sent > 0).map((r) => {
+      const d = data[r];
+      return `${ROUTE_NAME[r][0].toUpperCase() + ROUTE_NAME[r].slice(1)}: ${d.sent} sent, ${count(d.replies, 'replies')}, ${count(d.calls, 'calls')}, ${count(d.interviews, 'interviews')}, ${count(d.offers, 'offers')}.`;
+    });
+    const result = (kind, title, why, test, stage) => ({ kind, title, why, test, stage: stage || null, total, routeLines });
+
+    if (total.sent === 0) {
+      return result('empty', 'Nothing to measure yet', 'No applications are entered.', 'Next week, make one small work sample for one job title, then send your first ten applications with it. Use at least two of the three routes and come back with the counts.');
+    }
+
+    let step = null;
+    for (const s of STEPS) {
+      if (total[s.to] * s.oneIn >= total[s.from]) continue;
+      step = s;
+      break;
+    }
+
+    if (!step) {
+      return result('ok', 'No stage is below the working lines', `${count(total.offers, 'offers')} from ${total.sent} ${total.sent === 1 ? 'application' : 'applications'}.`, 'Next week, compare any offer in writing on learning, closeness to revenue, scope of decisions, people, path upward and pay. If you still need more choice, repeat what brought the interviews.');
+    }
+
+    const entered = total[step.from];
+    const moved = total[step.to];
+    const counted = `${count(moved, step.to)} from ${count(entered, step.from)}.`;
+
+    if (entered < step.min) {
+      const gap = step.min - entered;
+      if (step.from === 'sent') {
+        return result('early', 'Too early to judge', `${counted} Fewer than 30 tells you very little.`, `Next week, send ${gap} more to roles you fit, using the same resume, until you reach 30. Split them across at least two routes so you can compare.`, step.to);
+      }
+      return result('early', `Watch this step: too few ${WORD[step.from]} to judge`, `${counted} Wait for at least ${step.min} before you call this step broken.`, 'Next week, keep applying the same way. After every contact at this step, write down what was asked and where you were unsure.', step.to);
+    }
+
+    const tests = {
+      replies: () => replyTest(data),
+      calls: () => 'Next week, answer every reply the same day with one short message: your notice period or joining date, location, pay expectation and two times you are free. Then count how many become calls.',
+      interviews: () => 'Next week, before each screening call, say aloud in one minute why you fit that role, with one piece of work. End the call by asking what the next step is and what could stop it.',
+      offers: () => 'Next week, take one real piece of your work and explain it aloud in two minutes to someone who knows the job: problem, what you made, one choice, what went wrong, result. Fix the weakest part before the next interview.',
+    };
+    return result('failing', step.name, counted, tests[step.to](), step.to);
+  }
+
+  function summaryText(r) {
+    return [`Job search funnel check: ${r.title}`, r.why, ...r.routeLines, `One test: ${r.test}`].join('\n');
+  }
+  // jsf-logic-end
+
+  const root = document.querySelector('#funnel-check');
+  const form = root?.querySelector('.jsf-form');
+  const out = root?.querySelector('.jsf-result');
+  const err = root?.querySelector('.jsf-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-job-funnel-check';
+    const inputs = Array.from(form.querySelectorAll('input'));
+    const values = () => Object.fromEntries(inputs.map((i) => [i.name, i.value]));
+    const fill = (data) => inputs.forEach((i) => (i.value = typeof data[i.name] === 'string' ? data[i.name] : ''));
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+
+    const reset = () => {
+      err.hidden = true;
+      inputs.forEach((i) => i.removeAttribute('aria-invalid'));
+    };
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const show = (r) => {
+      out.replaceChildren();
+      out.append(el('h4', r.title), el('p', r.why));
+      if (r.routeLines.length) {
+        const list = el('ul', '');
+        r.routeLines.forEach((line) => list.append(el('li', line)));
+        out.append(list);
+      }
+      out.append(el('p', `One test: ${r.test}`, 'jsf-next'));
+      out.append(el('p', 'The lines used here (1 in 10 for replies, 1 in 2 for calls and interviews, 1 in 5 for offers) are working rules to pick what to test first. They are not market averages.', 'jsf-help'));
+      const copy = el('button', 'Copy result');
+      copy.type = 'button';
+      const note = el('span', '', 'jsf-note');
+      note.setAttribute('role', 'status');
+      const text = summaryText(r);
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          note.textContent = 'Copied.';
+        } catch {
+          let box = out.querySelector('textarea');
+          if (!box) {
+            box = document.createElement('textarea');
+            box.rows = 8;
+            box.setAttribute('aria-label', 'Your result, ready to copy');
+            out.append(box);
+          }
+          box.value = text;
+          box.select();
+          note.textContent = 'Select the text below and copy it.';
+        }
+      });
+      out.append(copy, note);
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      reset();
+      const read = readCounts(values());
+      if (read.error) {
+        out.hidden = true;
+        err.textContent = read.error;
+        err.hidden = false;
+        const bad = form.elements.namedItem(read.field);
+        bad.setAttribute('aria-invalid', 'true');
+        bad.focus();
+        return;
+      }
+      try { localStorage.setItem(KEY, JSON.stringify(values())); } catch {}
+      show(diagnose(read.data));
+    });
+    form.addEventListener('input', () => { out.hidden = true; });
+    form.querySelector('[data-jsf="example"]')?.addEventListener('click', () => {
+      fill({ 'portal-sent': '60', 'portal-replies': '2', 'portal-calls': '1', 'referral-sent': '12', 'referral-replies': '4', 'referral-calls': '3', 'referral-interviews': '2' });
+      form.requestSubmit();
+    });
+    form.querySelector('[data-jsf="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      out.hidden = true;
+      reset();
+      inputs[0].focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #funnel-check { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #funnel-check h3 { margin-top: 1.2rem; }
+  #funnel-check fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #funnel-check legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #funnel-check label { display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.86); }
+  #funnel-check input, #funnel-check textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #funnel-check input[aria-invalid="true"] { border-color: #fca5a5; }
+  #funnel-check .jsf-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; }
+  #funnel-check .jsf-help { margin: .4rem 0 .7rem; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.7); }
+  #funnel-check .jsf-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #funnel-check button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #funnel-check .jsf-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #funnel-check :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #funnel-check .jsf-error { color: #fca5a5; }
+  #funnel-check .jsf-result { margin-top: 1.2rem; padding: .2rem .9rem .9rem; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.09); border-radius: 10px; }
+  #funnel-check .jsf-next { font-weight: 700; }
+  #funnel-check .jsf-note { margin-left: .7rem; font-size: 14px; }
+  #funnel-check [hidden] { display: none !important; }
+  @media (max-width: 700px) { #funnel-check .jsf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #funnel-check { padding-left: .8rem; padding-right: .8rem; } }
+</style>

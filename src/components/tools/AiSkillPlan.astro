@@ -1,0 +1,43 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="aiskill" class="fx-tool" aria-labelledby="aiskill-title">
+  <h2 id="aiskill-title">Keep your skill while using AI</h2>
+  <p>List your regular tasks and say what each is to you. You get a rule for every task. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> for a skill you want to grow, try first and compare afterwards. For work you only need done, use AI freely and check it. Keep some practice with no AI in the skill you sell.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Tasks in the skill you sell, separated by commas<input name="grow" autocomplete="off" placeholder="writing headlines, interviewing clients" /></label>
+      <label>Tasks you only need finished<input name="done" autocomplete="off" placeholder="formatting, meeting notes" /></label>
+      <label>Tasks where a mistake is costly<input name="high" autocomplete="off" placeholder="prices, legal wording" /></label>
+      <label>When will you practise with no AI?<input name="slot" autocomplete="off" placeholder="Saturday morning" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Make my rules</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('aiskill', { grow: 'writing headlines, interviewing clients', done: 'formatting, meeting notes', high: 'prices in proposals', slot: 'Saturday morning' }, (value) => {
+    const split = (k) => value(k).split(',').map((x) => x.trim()).filter(Boolean).slice(0, 8);
+    const grow = split('grow'), done = split('done'), high = split('high');
+    if (!grow.length) return 'Add at least one task in the skill you sell.';
+    const rows = [...grow.map((x) => [x, 'Try it yourself first, then compare with AI']), ...done.map((x) => [x, 'Use AI freely, give a quick check']), ...high.map((x) => [x, 'Verify against the source or a qualified person'])];
+    return [
+      { h: 'Your AI rules' },
+      { table: { head: ['Task', 'Rule'], rows } },
+      { p: `Unaided practice: ${value('slot') || 'choose a weekly time'}. Do one of these with no AI at all: ${grow[0]}.` },
+      { copy: rows.map(([a, b]) => `${a}: ${b}`).join('\n') + `\nUnaided practice: ${value('slot') || '____'}`, label: 'Copy my rules' },
+      { copy: `Unaided test: ${grow[0]}\nDate | Minutes | Errors | Where I got stuck | What to practise next\n`, label: 'Copy monthly record' },
+      { list: ['Monthly test: redo one task without help and compare with last month.', 'Do not paste private client or employer data you are not allowed to share.'] },
+    ];
+  });
+</script>

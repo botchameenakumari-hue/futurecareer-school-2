@@ -1,0 +1,369 @@
+---
+const reasons = [
+  { id: 'pay', label: 'Pay' },
+  { id: 'learning', label: 'I stopped learning' },
+  { id: 'growth', label: 'No path to a bigger role' },
+  { id: 'manager', label: 'My manager' },
+  { id: 'work', label: 'The daily work itself' },
+  { id: 'load', label: 'Hours or workload' },
+  { id: 'place', label: 'Office place, commute or remote days' },
+  { id: 'stability', label: 'The company or team looks shaky' },
+  { id: 'harm', label: 'Harassment, unsafe work, health damage or being asked to cheat' },
+];
+
+const checks = [
+  { id: 'learn', label: 'Where will you learn more in the next year?' },
+  { id: 'revenue', label: 'Which puts you closer to customers or revenue?' },
+  { id: 'scope', label: 'Which gives you more to decide?' },
+  { id: 'people', label: 'Which has better people to learn from?' },
+  { id: 'path', label: 'Which has the better path up?' },
+];
+---
+
+<section class="coc" id="counter-offer-check" aria-labelledby="coc-title">
+  <h2 id="coc-title">Counter offer check: does it fix why you wanted to leave?</h2>
+  <p class="coc-note">Your answers stay in this browser.</p>
+
+  <noscript>
+    <p>With JavaScript off, do it on paper. Write each reason you wanted to leave and mark it: changed in writing with a date, only promised in talk, or not changed.</p>
+    <p>Any "not changed" means the counter offer has not solved your problem. Any "only promised" means ask for it in writing before you answer. If work is harming you, plan your exit.</p>
+  </noscript>
+
+  <form class="coc-form" hidden>
+    <fieldset>
+      <legend>1. Why did you want to leave?</legend>
+      <div class="coc-grid">
+        {reasons.map((r) => (
+          <label>
+            <span>{r.label}</span>
+            <select name={`r_${r.id}`}>
+              <option value="">Not my reason</option>
+              <option value="none">My reason: nothing changes</option>
+              <option value="talk">My reason: only promised in talk</option>
+              <option value="written">My reason: changed in writing, with a date</option>
+            </select>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Learning and growth: staying or the other job?</legend>
+      <div class="coc-grid">
+        {checks.map((c) => (
+          <label>
+            <span>{c.label}</span>
+            <select name={`c_${c.id}`}>
+              <option value="unknown">I do not know yet</option>
+              <option value="stay">Staying, with the counter offer</option>
+              <option value="same">About the same</option>
+              <option value="other">The other job</option>
+            </select>
+          </label>
+        ))}
+        <label>
+          <span>In the last 6 to 12 months here, did you learn anything that matters?</span>
+          <select name="fresh">
+            <option value="yes">Yes</option>
+            <option value="no">Almost nothing</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. The terms</legend>
+      <div class="coc-grid">
+        <label>
+          <span>The other offer is</span>
+          <select name="offer">
+            <option value="written">In writing</option>
+            <option value="talk">Only spoken</option>
+            <option value="none">I have no other offer</option>
+          </select>
+        </label>
+        <label>
+          <span>Does the counter offer have a payback, bond or lock-in condition?</span>
+          <select name="payback">
+            <option value="unknown">I do not know</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+        <label><span>Take-home a month now (Rs, optional)</span><input name="now" type="number" min="0" inputmode="numeric" /></label>
+        <label><span>With the counter offer (Rs, optional)</span><input name="counter" type="number" min="0" inputmode="numeric" /></label>
+        <label><span>In the other job (Rs, optional)</span><input name="other" type="number" min="0" inputmode="numeric" /></label>
+      </div>
+    </fieldset>
+
+    <div class="coc-actions">
+      <button type="submit" class="coc-btn coc-btn--main">Show my verdict</button>
+      <button type="reset" class="coc-btn">Clear</button>
+    </div>
+  </form>
+
+  <div class="coc-result" tabindex="-1" hidden>
+    <p class="coc-verdict" role="status"></p>
+    <p class="coc-why"></p>
+    <div class="coc-more">
+      <ul class="coc-notes"></ul>
+      <p><strong>Get these in writing:</strong></p>
+      <ol class="coc-ask"></ol>
+      <p class="coc-next"></p>
+      <div class="coc-actions">
+        <button type="button" class="coc-btn coc-copy">Copy result</button>
+        <span class="coc-copied" role="status"></span>
+      </div>
+      <textarea class="coc-text" rows="8" readonly hidden aria-label="Result text to copy"></textarea>
+    </div>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  // coc-logic-start
+  const QUESTIONS = {
+    pay: 'What is my new fixed pay, from which date, and does it replace my next appraisal?',
+    learning: 'Which new skill or problem will I own, who will review my work, and from which date?',
+    growth: 'Which role or decisions move to me, on what date, and what result earns the next step?',
+    manager: 'Will I report to someone else? Name the person and the date.',
+    work: 'Which tasks stop, which tasks start, and from which date?',
+    load: 'What leaves my plate, who takes it, and from which date?',
+    place: 'What are my office place and office days, from which date?',
+    stability: 'What can you confirm about my role and team, and what happens to these terms if either is cut?',
+  };
+
+  function judge(a) {
+    const picked = Object.keys(a.reasons || {}).filter((k) => a.reasons[k]);
+    if (!picked.length) return { code: 'empty' };
+    const harm = picked.includes('harm');
+    const unchanged = picked.filter((k) => k !== 'harm' && a.reasons[k] === 'none');
+    const promised = picked.filter((k) => k !== 'harm' && a.reasons[k] === 'talk');
+    const vals = ['learn', 'revenue', 'scope', 'people', 'path'].map((k) => (a.checks || {})[k] || 'unknown');
+    const count = (v) => vals.filter((x) => x === v).length;
+    const stay = count('stay');
+    const other = count('other');
+    const unknown = count('unknown');
+    const written = a.offer === 'written';
+    const stale = a.fresh === 'no' && a.reasons.learning !== 'written';
+
+    let code;
+    if (harm) code = 'exit';
+    else if (unchanged.length) code = written && other >= stay && unknown < 3 ? 'decline' : 'unfixed';
+    else if (promised.length) code = 'writing';
+    else if (stale) code = 'stale';
+    else if (a.offer !== 'none' && other > stay) code = 'other';
+    else if (a.offer !== 'none' && unknown >= 3) code = 'findout';
+    else code = 'accept';
+
+    const TEXT = {
+      exit: ['Do not stay for this counter offer', 'Money or a promise is not a safe fix for harm. Put your safety first and plan your exit.'],
+      decline: ['Decline the counter offer unless they change more', 'At least one reason you wanted to leave is still there, and the other job is as strong or stronger on your growth answers.'],
+      unfixed: ['The counter offer has not solved your problem', written ? 'A reason is still there, and your growth answers do not yet show the other job is as good. Ask more before you settle for either.' : 'A reason is still there, and you have no written offer elsewhere. Keep your job and keep looking.'],
+      writing: ['Not yet: get the promises in writing', 'A reason is only promised in talk. Ask for the exact change and its date before you answer.'],
+      stale: ['Not yet: nothing written changes what you learn', 'You learned almost nothing in 6 to 12 months. Ask for a written change in your work, or move.'],
+      other: ['Your reasons are met, but the other job looks like the better school', 'It wins more of your growth answers. Choose it unless your company adds to what you learn and decide.'],
+      findout: ['Not yet: find out more first', 'You marked most growth questions as unknown. Ask both sides, then run this again.'],
+      accept: ['Accepting can make sense', 'Every reason you picked is changed in writing with a date, and your growth answers do not favour leaving.'],
+    };
+
+    const leaving = code === 'exit' || code === 'decline';
+    let ask;
+    if (leaving) {
+      ask = written
+        ? ['Check the other offer names your fixed pay, role, manager and joining date.', 'Ask what you would be doing in the first three months, and who checks your work.']
+        : a.offer === 'talk'
+          ? ['Ask the other employer for a written offer with fixed pay, role and joining date.']
+          : ['Start applying while you still earn. Keep your resume and proof of work ready.'];
+    } else {
+      ask = unchanged.concat(promised).map((k) => QUESTIONS[k]);
+      if (code === 'stale') ask.push(QUESTIONS.learning);
+      if ((code === 'other' || code === 'findout') && !ask.length) ask.push(QUESTIONS.learning, QUESTIONS.growth);
+      if (a.reasons.pay === 'written') ask.push('Is the new pay fixed, variable or a one-time bonus?');
+      if (a.payback !== 'no') ask.push('Is there a payback, bond or lock-in? How much, for how long, and what triggers it?');
+      ask.push('Please confirm that my resignation is withdrawn, if I had sent one, and that my service continues unchanged.');
+      ask.push('Please send all of this by official email, naming who approved it and when we review it.');
+    }
+
+    const notes = [];
+    if (a.offer === 'talk') notes.push('The other offer is only spoken. Do not turn down anything until it is in writing.');
+    if (a.offer === 'none') notes.push('With no other offer, do not use a resignation as a bluff.');
+    if (leaving && !written) notes.push('Keep your income while you plan, unless staying puts you at risk.');
+    if (!leaving && a.payback === 'yes') notes.push('Read the payback condition before you accept. It can make leaving later cost money.');
+    const rs = (n) => 'Rs ' + Math.round(n).toLocaleString('en-IN');
+    const raise = a.counter - a.now;
+    if (a.now > 0 && a.counter > 0 && raise > 0 && !leaving) notes.push('The counter offer adds ' + rs(raise) + ' a month. Put at least half of it (' + rs(raise / 2) + ') into skills, your own work or savings before your spending grows.');
+    if (a.counter > 0 && a.other > 0) {
+      const gap = a.other - a.counter;
+      notes.push(gap === 0 ? 'Both pay the same take-home.' : (gap > 0 ? 'The other job pays ' : 'The counter offer pays ') + rs(Math.abs(gap)) + ' more a month. Subtract extra rent and travel before you trust that gap.');
+    }
+
+    const NEXT = {
+      exit: 'Next: keep dated notes, tell someone you trust, and use your company complaint route if it is safe.',
+      decline: 'Next: thank your manager, say no in writing and agree a handover.',
+      unfixed: 'Next: tell your manager the one change that is missing and ask who can approve it.',
+      writing: 'Next: ask for the written terms and a reply date, and tell the other employer when you will answer.',
+      stale: 'Next: name one result you want to own and ask for it in writing.',
+      other: 'Next: speak to two people who work at the other company before you choose.',
+      findout: 'Next: ask the five growth questions to the hiring manager and your own manager.',
+      accept: 'Next: accept in writing, set a review date, and check then that each change happened.',
+    };
+
+    return { code, verdict: TEXT[code][0], why: TEXT[code][1], ask, notes, next: NEXT[code] };
+  }
+  // coc-logic-end
+
+  const root = document.querySelector('.coc');
+  if (root) {
+    const form = root.querySelector('form') as HTMLFormElement;
+    const box = root.querySelector('.coc-result') as HTMLElement;
+    const text = root.querySelector('.coc-text') as HTMLTextAreaElement;
+    const copied = root.querySelector('.coc-copied') as HTMLElement;
+    const KEY = 'fcs-counter-offer-check';
+    const fields = () => Array.from(form.elements).filter((el) => (el as HTMLInputElement).name) as HTMLInputElement[];
+    const put = (sel: string, value: string) => ((root.querySelector(sel) as HTMLElement).textContent = value);
+    const fill = (sel: string, items: string[]) => {
+      const list = root.querySelector(sel) as HTMLElement;
+      list.replaceChildren(...items.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      fields().forEach((el) => {
+        if (typeof saved[el.name] === 'string') el.value = saved[el.name];
+      });
+    } catch {}
+    form.hidden = false;
+
+    form.addEventListener('input', () => {
+      box.hidden = true;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(fields().map((el) => [el.name, el.value]))));
+      } catch {}
+    });
+    form.addEventListener('reset', () => {
+      box.hidden = true;
+      try {
+        localStorage.removeItem(KEY);
+      } catch {}
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) || '');
+      const group = (prefix: string) =>
+        Object.fromEntries(fields().filter((el) => el.name.startsWith(prefix)).map((el) => [el.name.slice(2), el.value]));
+      const r: any = judge({
+        reasons: group('r_'),
+        checks: group('c_'),
+        fresh: get('fresh'),
+        offer: get('offer'),
+        payback: get('payback'),
+        now: Number(get('now')),
+        counter: Number(get('counter')),
+        other: Number(get('other')),
+      });
+      const empty = r.code === 'empty';
+      put('.coc-verdict', empty ? 'Pick at least one reason first' : r.verdict);
+      put('.coc-why', empty ? 'In step 1, mark why you wanted to leave. Then press the button again.' : r.why);
+      put('.coc-next', empty ? '' : r.next);
+      fill('.coc-notes', empty ? [] : r.notes);
+      fill('.coc-ask', empty ? [] : r.ask);
+      (root.querySelector('.coc-more') as HTMLElement).hidden = empty;
+      text.value = empty
+        ? ''
+        : ['Counter offer check: ' + r.verdict, r.why, ...r.notes, 'Get these in writing:', ...r.ask.map((q: string, i: number) => i + 1 + '. ' + q), r.next].join('\n');
+      text.hidden = true;
+      copied.textContent = '';
+      box.hidden = false;
+      box.focus();
+    });
+
+    (root.querySelector('.coc-copy') as HTMLButtonElement).addEventListener('click', () => {
+      const manual = () => {
+        text.hidden = false;
+        text.select();
+        copied.textContent = 'Select and copy the text below.';
+      };
+      if (!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(text.value).then(() => (copied.textContent = 'Copied.'), manual);
+    });
+  }
+</script>
+
+<style is:global>
+  .coc {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .coc h2 { margin-top: 0; }
+  .coc [hidden] { display: none !important; }
+  .coc-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .coc fieldset {
+    min-width: 0;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .coc legend { margin-bottom: 0.6rem; font-weight: 700; color: #e5b84a; }
+  .coc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .coc label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .coc input,
+  .coc select,
+  .coc textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .coc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .coc-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .coc-btn--main { color: #0a0f1e; font-weight: 700; background: #2dd4bf; border-color: #2dd4bf; }
+  .coc-result {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    border: 1px solid rgba(229, 184, 74, 0.4);
+    border-radius: 14px;
+    background: rgba(229, 184, 74, 0.07);
+    overflow-wrap: anywhere;
+    scroll-margin-top: 90px;
+  }
+  .coc-verdict { margin-top: 0; font-size: 1.2rem; font-weight: 700; color: #e5b84a; }
+  @media (max-width: 600px) {
+    .coc { padding: 0.9rem; }
+    .coc-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

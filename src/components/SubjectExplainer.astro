@@ -1,0 +1,25 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  mobileWidth: number;
+  mobileHeight: number;
+}
+const { name, alt, caption, width, height, mobileWidth, mobileHeight } = Astro.props;
+const base = '/images/blog/subject-explainers/' + name;
+---
+<figure class="subject-explainer">
+  <picture>
+    <source media="(max-width: 640px)" srcset={base + '-mobile.webp'} width={mobileWidth} height={mobileHeight} />
+    <img src={base + '.webp'} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </picture>
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  .subject-explainer { margin: 1.5rem 0; max-width: 100%; }
+  .subject-explainer img { display: block; width: 100%; height: auto; border-radius: 0.65rem; }
+  .subject-explainer figcaption { margin-top: 0.5rem; line-height: 1.5; }
+</style>

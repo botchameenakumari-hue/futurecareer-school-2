@@ -1,0 +1,243 @@
+---
+// Six-question scalability check, salary ceilings, month-off test, engine and next step.
+const questions = [
+  'Can this work be sold to many customers who pay well, not just one employer?',
+  'Can it be packaged into a standard offer with a fixed scope and price?',
+  'Can other people be trained to deliver most of it to the same standard?',
+  'Can part of it become a product, content or software?',
+  'Can I legally and practically own a business built on it?',
+  'Can I test it with a first paying customer without spending much money?',
+];
+const scoreOptions = [
+  { value: '2', label: 'Yes (2)' },
+  { value: '1', label: 'Partly (1)' },
+  { value: '0', label: 'No (0)' },
+  { value: 'u', label: 'Unknown' },
+];
+const yesNo = [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }];
+const extras = [
+  { name: 'time', legend: 'Would earning much more mean working many more hours?', options: yesNo },
+  { name: 'band', legend: 'Is your pay held close to a fixed range for your role or grade?', options: yesNo },
+  { name: 'value', legend: 'Does your work bring in or save far more money than you are paid?', options: [...yesNo, { value: 'unknown', label: 'I do not know' }] },
+  { name: 'month', legend: 'Month-off test: could you take a month off and still get paid by something you own (not paid leave)?', options: [{ value: 'yes', label: 'Yes' }, { value: 'partly', label: 'Partly' }, { value: 'no', label: 'No' }] },
+  { name: 'paid', legend: 'Has anyone other than your employer paid you for this work?', options: yesNo },
+  {
+    name: 'pattern',
+    legend: 'Which is closest to true today?',
+    options: [
+      { value: 'repeat', label: 'People ask me for the same job again and again' },
+      { value: 'overflow', label: 'I have more paid work than I can do myself' },
+      { value: 'same', label: 'Many people need the same answer, file or item from me' },
+      { value: 'unseen', label: 'My work is good but few people know about it' },
+      { value: 'manual', label: 'I repeat the same manual steps, and they already work' },
+      { value: 'none', label: 'None of these yet' },
+    ],
+  },
+];
+---
+
+<div class="scx" id="scalability-check">
+  <noscript>
+    <p><strong>Score it on paper.</strong> Give each question 2 (yes), 1 (partly) or 0 (no), and add them up. 10 to 12 is highly scalable, 5 to 9 can scale with effort, and below 5 needs a plan to add scale, perhaps a second skill.</p>
+    <ol>{questions.map((q) => <li>{q}</li>)}</ol>
+  </noscript>
+
+  <form class="scx-form" novalidate hidden>
+    <p class="scx-title">Score your work as you do it today</p>
+    <label class="scx-label" for="scx-work">Work you are scoring (optional)</label>
+    <input id="scx-work" name="work" type="text" maxlength="80" placeholder="Example: accountant in one company" />
+
+    {questions.map((q, i) => (
+      <fieldset class="scx-q">
+        <legend>{i + 1}. {q}</legend>
+        <div class="scx-opts">
+          {scoreOptions.map((o) => (
+            <label><input type="radio" name={`q${i + 1}`} value={o.value} /> <span>{o.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+
+    <p class="scx-title">Your ceilings and your position</p>
+    {extras.map((e) => (
+      <fieldset class="scx-q">
+        <legend>{e.legend}</legend>
+        <div class={e.name === 'pattern' ? 'scx-opts scx-opts--col' : 'scx-opts'}>
+          {e.options.map((o) => (
+            <label><input type="radio" name={e.name} value={o.value} /> <span>{o.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+
+    <p class="scx-error" role="alert" hidden></p>
+    <div class="scx-actions">
+      <button type="submit" class="scx-btn">Show my result</button>
+      <button type="button" class="scx-btn scx-btn--quiet" data-scx-reset>Clear answers</button>
+    </div>
+    <p class="scx-note">Answers stay in this browser. Nothing is sent anywhere.</p>
+  </form>
+
+  <section class="scx-result" tabindex="-1" aria-live="polite" hidden>
+    <div data-scx-out></div>
+    <button type="button" class="scx-btn" data-scx-copy>Copy result</button>
+    <span data-scx-copied role="status"></span>
+    <textarea class="scx-fallback" aria-label="Result text to copy" rows="10" readonly hidden></textarea>
+  </section>
+</div>
+
+<script>
+  // @ts-nocheck
+  // scx-logic-start
+  const SCX_REQUIRED = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'time', 'band', 'value', 'month', 'paid', 'pattern'];
+  const SCX_TEST = 'Run a near-zero test: one skill, one customer type, one offer, one price and one channel. Before you start, write the most money and weekly hours you can lose and a stopping rule. List 30 to 50 possible buyers. Count only payments, deposits, signed agreements, repeat purchases and referrals.';
+  const SCX_ENGINES = {
+    repeat: { name: 'Packaging', step: 'Write the repeated job as one package: the result, what is included, what is not, and the price. Test it with two or three customers.' },
+    overflow: { name: 'People', step: 'Write down the steps of one part of the work, then hand that part to a helper only when revenue already pays for them.' },
+    same: { name: 'Products', step: 'Make a small first version (a template, checklist or short lesson) of the thing people keep needing, and take pre-orders or a few sales before building more.' },
+    unseen: { name: 'Media', step: 'Write up your three best pieces of work (problem, what you did, result) and send them to people who have that problem.' },
+    manual: { name: 'Code', step: 'Automate one step that already works by hand, using a no-code tool or a small script, and check the output yourself.' },
+    none: { name: 'No engine yet', step: 'Find your bottleneck first: if twice the work arrived tomorrow, what would stop you? Fix that one thing.' },
+  };
+
+  function scxEvaluate(a) {
+    const missing = SCX_REQUIRED.filter((k) => !a[k]);
+    if (missing.length) return { ok: false, missing };
+    const qs = [1, 2, 3, 4, 5, 6].map((i) => a['q' + i]);
+    const unknown = qs.filter((v) => v === 'u').length;
+    const total = qs.reduce((s, v) => s + (v === 'u' ? 0 : Number(v)), 0);
+    const bandFor = (n) => (n >= 10 ? 'Highly scalable' : n >= 5 ? 'Can scale with effort' : 'Needs a plan to add scale');
+    const band = bandFor(total);
+    const best = total + unknown * 2;
+    const ceilings = [];
+    if (a.time === 'yes') ceilings.push('Time ceiling: your income is tied to your hours.');
+    if (a.band === 'yes') ceilings.push('Band ceiling: your role has a range, however good you are.');
+    if (a.value === 'yes') ceilings.push('Value-capture ceiling: most of the value you create stays with the owner.');
+
+    const engine = a.paid === 'yes'
+      ? SCX_ENGINES[a.pattern]
+      : { name: 'Not yet: get one paid yes first', step: 'An engine multiplies work that someone already pays for.' };
+
+    let next;
+    if (a.q5 === '0') next = 'You answered that you cannot own a business on this work. Read your contract, licence or service rules. If that answer holds, choose a second skill you can own and build it beside this work.';
+    else if (total < 5 && unknown === 0) next = 'Below 5, you need a plan to add scale. Pick a second skill that can be sold to many customers, then score that skill here before spending money on it.';
+    else if (a.paid === 'no') next = SCX_TEST;
+    else next = engine.step;
+
+    const month = a.month === 'yes'
+      ? 'Passed. Something you own pays without your daily work. Check the profit left after paying someone to do your own share.'
+      : a.month === 'partly'
+        ? 'Partly. Find which income stops when you stop, and move that part to a package, a helper or a product.'
+        : 'Not passed. You own a job, not yet something that earns. That is the normal starting point.';
+
+    return { ok: true, total, unknown, best, band, bestBand: bandFor(best), ceilings, engine, next, month };
+  }
+
+  function scxText(r, work) {
+    const lines = ['My scalability check' + (work ? ': ' + work : '')];
+    lines.push('Score: ' + r.total + ' out of 12 (' + r.band + ')');
+    if (r.unknown) lines.push('Unknown answers: ' + r.unknown + '. If they turn out to be yes, the score could reach ' + r.best + ' (' + r.bestBand + ').');
+    lines.push('Salary ceilings: ' + (r.ceilings.length ? r.ceilings.join(' ') : 'none marked from your answers.'));
+    lines.push('Month-off test: ' + r.month);
+    lines.push('Engine that fits: ' + r.engine.name);
+    lines.push('One next step: ' + r.next);
+    lines.push('Keep your job while you test. A high score shows what is worth testing, not that it will sell.');
+    lines.push('https://futurecareerschool.com/blog/salary-growth/is-my-career-scalable/');
+    return lines;
+  }
+  // scx-logic-end
+
+  const root = document.getElementById('scalability-check');
+  if (root) {
+    const KEY = 'fcs-scalability-check';
+    const form = root.querySelector('form');
+    const result = root.querySelector('.scx-result');
+    const out = root.querySelector('[data-scx-out]');
+    const error = root.querySelector('.scx-error');
+    const copied = root.querySelector('[data-scx-copied]');
+    const fallback = root.querySelector('.scx-fallback');
+    let lastText = '';
+    form.hidden = false;
+
+    const answers = () => Object.fromEntries(new FormData(form).entries());
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch (e) { /* storage blocked */ } };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.entries(saved).forEach(([name, value]) => {
+        const field = form.elements.namedItem(name);
+        if (field) field.value = value;
+      });
+    } catch (e) { /* ignore bad saved data */ }
+
+    form.addEventListener('change', () => { save(); error.hidden = true; result.hidden = true; });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const a = answers();
+      const r = scxEvaluate(a);
+      if (!r.ok) {
+        error.textContent = r.missing.length + ' answer(s) still missing. Pick "Unknown" if you cannot tell.';
+        error.hidden = false;
+        const first = form.querySelector('input[name="' + r.missing[0] + '"]');
+        if (first) first.focus();
+        return;
+      }
+      save();
+      const lines = scxText(r, (a.work || '').trim());
+      lastText = lines.join('\n');
+      out.textContent = '';
+      lines.slice(0, -1).forEach((line, i) => {
+        const p = document.createElement('p');
+        if (i === 0) p.className = 'scx-title';
+        p.textContent = line;
+        out.appendChild(p);
+      });
+      copied.textContent = '';
+      fallback.hidden = true;
+      result.hidden = false;
+      result.focus();
+    });
+
+    root.querySelector('[data-scx-reset]').addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+      result.hidden = true;
+      error.hidden = true;
+    });
+
+    root.querySelector('[data-scx-copy]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastText);
+        copied.textContent = 'Copied.';
+      } catch (e) {
+        fallback.value = lastText;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .scx{margin:1.6rem 0;padding:1.1rem;border:1px solid rgba(45,212,191,.35);border-radius:16px;background:rgba(45,212,191,.05);max-width:100%;overflow-wrap:anywhere}
+  .scx [hidden]{display:none!important}
+  .scx-title{font-weight:800;font-size:1.05rem;margin:.4rem 0 .8rem!important;color:#fff}
+  .scx-label{display:block;font-size:.92rem;margin-bottom:.35rem}
+  .scx input[type=text],.scx textarea{width:100%;box-sizing:border-box;min-height:44px;padding:.6rem .75rem;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0f1629;color:#fff;font:inherit}
+  .scx-q{border:1px solid rgba(255,255,255,.1);border-radius:12px;margin:.8rem 0;padding:.6rem .75rem;min-width:0}
+  .scx-q legend{font-weight:600;font-size:.95rem;line-height:1.5;padding:0 .25rem}
+  .scx-opts{display:flex;flex-wrap:wrap;gap:.45rem}
+  .scx-opts--col{flex-direction:column}
+  .scx-opts label{display:flex;align-items:center;gap:.45rem;min-height:44px;padding:.25rem .7rem;border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer;font-size:.92rem}
+  .scx-opts label:focus-within{outline:2px solid #2dd4bf;outline-offset:2px}
+  .scx-opts input{accent-color:#2dd4bf;flex-shrink:0}
+  .scx-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+  .scx-btn{min-height:44px;padding:.6rem 1.1rem;border-radius:10px;border:1px solid #e5b84a;background:#e5b84a;color:#0a0f1e;font:inherit;font-weight:800;cursor:pointer}
+  .scx-btn--quiet{background:transparent;color:#e5b84a}
+  .scx-note{font-size:.82rem!important;color:rgba(255,255,255,.55)!important;margin:.7rem 0 0!important}
+  .scx-error{color:#f0a5a5!important;font-weight:700}
+  .scx-result{margin-top:1rem;padding:1rem;border-radius:12px;border:1px solid rgba(229,184,74,.4);background:rgba(229,184,74,.07)}
+  .scx-fallback{margin-top:.7rem}
+</style>

@@ -1,0 +1,455 @@
+---
+---
+
+<section class="rfu" id="resignation-tool" aria-labelledby="rfu-title">
+  <h2 id="rfu-title">Get your next step and the message to send</h2>
+  <div class="rfu-fallback" data-rfu-fallback>
+    <p>By hand: if nothing is in writing, email your resignation to your manager and HR today, with the date you told them.</p>
+    <p>If it is already in writing, reply on the same email, copy HR, and ask them to confirm the date they received it and your last working day.</p>
+  </div>
+
+  <form class="rfu-form" data-rfu-form hidden autocomplete="off" novalidate>
+    <p class="rfu-note">Keep your appointment letter open. Your answers stay in this browser and are not sent anywhere.</p>
+
+    <div class="rfu-grid">
+      <label>Where you work
+        <select name="employer">
+          <option value="private">Private company</option>
+          <option value="public">Government, public sector, public bank or university</option>
+        </select>
+      </label>
+      <label>Date you told your manager (optional)
+        <input type="date" name="told" />
+      </label>
+      <label>Date you sent it in writing (blank if not yet)
+        <input type="date" name="sent" />
+      </label>
+      <label>Who got the written resignation?
+        <select name="to">
+          <option value="">Choose if you sent it</option>
+          <option value="manager">My manager only</option>
+          <option value="hr">HR only</option>
+          <option value="both">Manager and HR</option>
+          <option value="portal">Filed on the HR portal</option>
+        </select>
+      </label>
+      <label>How does your letter or policy say to resign?
+        <select name="method">
+          <option value="unsure">I have not checked</option>
+          <option value="writing">In writing, no person or system named</option>
+          <option value="manager">To my manager</option>
+          <option value="hr">To HR</option>
+          <option value="portal">Through the HR portal</option>
+          <option value="silent">It says nothing about this</option>
+        </select>
+      </label>
+      <label>When does notice start, as your letter words it?
+        <select name="start">
+          <option value="unsure">I have not checked</option>
+          <option value="resign">From the date of resignation</option>
+          <option value="accept">From the date it is accepted</option>
+          <option value="silent">It does not say</option>
+        </select>
+      </label>
+      <label>Notice period (number)
+        <input type="number" name="notice" min="0" max="365" step="1" inputmode="numeric" />
+      </label>
+      <label>That number is in
+        <select name="unit">
+          <option value="days">Calendar days</option>
+          <option value="months">Months</option>
+        </select>
+      </label>
+      <label class="rfu-wide">What is your manager doing?
+        <select name="stance">
+          <option value="silent">Not replying, or "let us talk later"</option>
+          <option value="refuse">Says they will not accept it</option>
+          <option value="stay">Offers a raise or role to make me stay</option>
+          <option value="later">Wants a later last day, or a replacement first</option>
+          <option value="threat">Threatens pay, the relieving letter or legal action</option>
+          <option value="accepted">Has now accepted it in writing</option>
+        </select>
+      </label>
+      <label>Date of your written reminder (blank if none)
+        <input type="date" name="followed" />
+      </label>
+      <label>Days to wait for a reply (your choice)
+        <input type="number" name="wait" min="1" max="30" value="3" step="1" inputmode="numeric" />
+      </label>
+      <label>Your name (optional)
+        <input type="text" name="me" maxlength="80" />
+      </label>
+      <label>Manager's name (optional)
+        <input type="text" name="boss" maxlength="80" />
+      </label>
+    </div>
+
+    <div class="rfu-actions">
+      <button type="submit" class="rfu-btn rfu-btn--main">Show my next step</button>
+      <button type="button" class="rfu-btn" data-rfu-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="rfu-result" data-rfu-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="rfu-actions" data-rfu-copyrow hidden>
+    <button type="button" class="rfu-btn rfu-btn--main" data-rfu-copy>Copy result</button>
+    <button type="button" class="rfu-btn" data-rfu-copymsg>Copy only the message</button>
+    <span class="rfu-status" data-rfu-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  /* judge-start */
+  const DAY = 86400000;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const parse = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m || +m[1] < 2000 || +m[1] > 2100) return null;
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    const d = new Date(t);
+    return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? t : null;
+  };
+  const show = (t) => {
+    const d = new Date(t);
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  };
+
+  /* last day when notice starts the day after the given date */
+  function noticeEnd(from, n, unit) {
+    if (n === 0) return from;
+    if (unit !== 'months') return from + n * DAY;
+    const s = new Date(from + DAY);
+    const y = s.getUTCFullYear();
+    const m = s.getUTCMonth() + n;
+    const monthEnd = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    if (s.getUTCDate() > monthEnd) return Date.UTC(y, m, monthEnd);
+    return Date.UTC(y, m, s.getUTCDate()) - DAY;
+  }
+
+  function judge(data, today) {
+    const pick = (v, list, fallback) => (list.includes(v) ? v : fallback);
+    const employer = pick(data.employer, ['private', 'public'], 'private');
+    const method = pick(data.method, ['unsure', 'writing', 'manager', 'hr', 'portal', 'silent'], 'unsure');
+    const start = pick(data.start, ['unsure', 'resign', 'accept', 'silent'], 'unsure');
+    const stance = pick(data.stance, ['silent', 'refuse', 'stay', 'later', 'threat', 'accepted'], 'silent');
+    const unit = data.unit === 'months' ? 'months' : 'days';
+    const to = pick(data.to, ['manager', 'hr', 'both', 'portal'], '');
+
+    const told = data.told ? parse(data.told) : null;
+    const sent = data.sent ? parse(data.sent) : null;
+    const followed = data.followed ? parse(data.followed) : null;
+    if ((data.told && told === null) || (data.sent && sent === null) || (data.followed && followed === null)) return { error: 'One date is not valid. Pick it again or leave it blank.' };
+    if ([told, sent, followed].some((d) => d !== null && d > today)) return { error: 'A date is in the future. Use the date it actually happened, or leave it blank.' };
+    if (followed !== null && sent === null) return { error: 'Add the date you sent the resignation in writing, or clear the reminder date.' };
+    if (followed !== null && followed < sent) return { error: 'The reminder date is before the resignation date. Check both.' };
+    if (sent !== null && !to) return { error: 'Choose who got your written resignation.' };
+    if (stance === 'accepted' && sent === null) return { error: 'You chose "accepted in writing". Add the date you sent your written resignation.' };
+
+    const text = String(data.notice === undefined || data.notice === null ? '' : data.notice).trim();
+    const notice = text === '' ? null : Number(text);
+    const max = unit === 'months' ? 12 : 365;
+    if (notice !== null && !(Number.isInteger(notice) && notice >= 0 && notice <= max)) return { error: 'Enter the notice period in whole numbers, up to ' + max + ' ' + unit + ', or leave it blank.' };
+    const rawWait = Number(data.wait);
+    const wait = Number.isInteger(rawWait) && rawWait >= 1 ? Math.min(rawWait, 30) : 3;
+
+    const me = String(data.me || '').trim() || '[your name]';
+    const boss = String(data.boss || '').trim() || '[manager name]';
+    const noticeText = notice === null ? '[notice period]' : notice + ' ' + (notice === 1 ? unit.slice(0, -1) : unit);
+
+    /* was it sent the way the letter asks? */
+    let gap = '';
+    if (sent !== null) {
+      if (method === 'portal' && to !== 'portal') gap = 'portal';
+      else if (method === 'hr' && to === 'manager') gap = 'hr';
+      else if (method === 'manager' && to === 'hr') gap = 'manager';
+      else if (to === 'manager') gap = 'hr';
+    }
+
+    let stage;
+    if (stance === 'accepted') stage = 'accepted';
+    else if (sent === null) stage = 'send';
+    else if (gap) stage = 'resend';
+    else if (followed !== null) stage = 'escalate';
+    else stage = 'remind';
+
+    let stepDate = today;
+    let waiting = false;
+    const base = stage === 'remind' ? sent : stage === 'escalate' ? followed : null;
+    if (base !== null && base + wait * DAY >= today) {
+      waiting = true;
+      stepDate = base + (wait + 1) * DAY;
+    }
+
+    const steps = {
+      send: method === 'portal'
+        ? 'File your resignation on the HR portal today, then email the text below to your manager and HR.'
+        : 'Email the resignation below to your manager and HR today. Send it from your work email and save a copy you can open after you leave.',
+      resend: {
+        portal: 'Your letter asks for the HR portal. File it there today, then send the message below to your manager and HR.',
+        hr: 'Send the message below to HR today, copy your manager and attach your earlier email.',
+        manager: 'Your letter names your manager. Send the message below to your manager today, copy HR and attach your earlier email.',
+      }[gap],
+      remind: waiting ? 'Wait until ' + show(stepDate - DAY) + '. With no written reply, send the reminder below on ' + show(stepDate) + '.' : 'Reply on your resignation email today with the reminder below.',
+      escalate: waiting ? 'Wait until ' + show(stepDate - DAY) + '. With no written reply, send the message below to the head of HR on ' + show(stepDate) + '.' : 'Send the message below to the head of HR today. If that gets no answer, take your letter and emails to a labour lawyer.',
+      accepted: 'Get your last working day confirmed in writing and start the handover.',
+    };
+    const headlines = {
+      send: 'Put your resignation in writing today.',
+      resend: 'Send it through the right route today.',
+      remind: waiting ? 'Next step on ' + show(stepDate) + ': a written reminder.' : 'Send a written reminder today.',
+      escalate: waiting ? 'Next step on ' + show(stepDate) + ': escalate in writing.' : 'Escalate to the head of HR today.',
+      accepted: 'Accepted. Now confirm your last day.',
+    };
+
+    /* notice count */
+    const count = [];
+    let last = null;
+    const from = sent !== null ? sent : today;
+    if (employer === 'public') {
+      count.push('Your service rules decide when a resignation takes effect. Do not count notice from your email date alone, and do not stop attending.');
+    } else if (notice === null) {
+      count.push('Add your notice period to get a date. It is usually a clause in the appointment letter.');
+    } else if (notice === 0) {
+      count.push('You entered no notice. Get HR to confirm that in writing, with your last working day.');
+    } else if (start === 'accept' && stance !== 'accepted') {
+      count.push('Your letter starts notice on acceptance, so no last day can be fixed yet. Ask HR in writing for the acceptance date. If they will not give one, show the clause to a labour lawyer.');
+    } else if (start === 'accept') {
+      count.push('Your letter starts notice on acceptance. Enter the acceptance date in the last working day calculator.');
+    } else {
+      last = noticeEnd(from, notice, unit);
+      count.push((start === 'resign' ? 'Count' : 'Provisional count') + ': ' + noticeText + ' from ' + show(from) + (sent === null ? ' (if you send it today)' : '') + ', starting the next day, ends on ' + show(last) + '.');
+      count.push('If your company counts the resignation day as day 1, the date can be one day earlier.');
+      if (start !== 'resign') count.push('Check the clause on when notice starts, or ask HR to confirm it.');
+      if (told !== null && told < from) count.push('You told your manager on ' + show(told) + '. Do not count from that date unless HR agrees in writing.');
+    }
+
+    const checks = [];
+    const lawyer = [];
+    if (method === 'unsure' || start === 'unsure') checks.push('Read the resignation and notice clauses in your appointment letter and HR policy before you rely on this.');
+    if (stance === 'refuse') checks.push('Ask for the reason and the clause in writing. Do not argue it in a meeting.');
+    if (stance === 'stay') checks.push('Ask for the offer in writing and decide by a date you choose. Your resignation stays unless you withdraw it.');
+    if (stance === 'later') checks.push('Agree to a later day only if you want to, and only in writing. Offer a handover plan instead.');
+    if (stance === 'threat') lawyer.push('There is a threat about money, papers or legal action.');
+    if (stance === 'refuse' && stage === 'escalate') lawyer.push('The refusal continues after a written reminder.');
+    if (start === 'accept' && stance !== 'accepted') lawyer.push('Your letter ties notice to acceptance and you do not have it.');
+    checks.push('Keep attending and doing your work until the last day is settled.');
+
+    const toldLine = told !== null ? 'As I told ' + (stage === 'escalate' ? boss : 'you') + ' on ' + show(told) + ', I am resigning.' : '';
+    const dateLine = last !== null ? 'By my count, my last working day is ' + show(last) + '.' : '';
+    const ask = employer === 'public'
+      ? 'Please forward it to the competent authority and tell me in writing when it is accepted and when I will be relieved.'
+      : 'Please confirm in writing the date you received it and my last working day.';
+    const refusal = stance === 'refuse' ? 'If the company does not accept it, please state the reason and the clause or rule you rely on.' : '';
+    const keep = stance === 'stay' ? 'Thank you for the offer to stay. Please send it in writing. My resignation stands unless I withdraw it in writing.' : '';
+    const handover = stance === 'later' ? 'I will share a handover plan. I have not agreed to a later last working day.' : 'I will complete a proper handover.';
+
+    const bodies = {
+      send: ['Subject: Resignation - ' + me, '', 'Dear ' + boss + ' and HR team,', '',
+        toldLine || 'Please accept this as my resignation.', toldLine ? 'This email is my written resignation.' : '', notice === 0 ? '' : 'I will serve my notice of ' + noticeText + (employer === 'public' ? ' as the service rules require.' : ' as my appointment letter provides.'), dateLine, ask, refusal, keep, handover],
+      resend: ['Subject: My resignation dated ' + (sent !== null ? show(sent) : '') + ' - ' + me, '', gap === 'manager' ? 'Dear ' + boss + ',' : 'Dear HR team,', '',
+        'I sent my resignation in writing on ' + (sent !== null ? show(sent) : '') + (to === 'portal' ? ' on the HR portal.' : ' to ' + (to === 'hr' ? 'HR' : to === 'both' ? 'my manager and HR' : boss) + '.') + ' It is attached.', dateLine, ask, refusal, keep, handover],
+      remind: ['Subject: Reminder: my resignation dated ' + (sent !== null ? show(sent) : '') + ' - ' + me, '', 'Dear ' + boss + ' and HR team,', '',
+        'I resigned in writing on ' + (sent !== null ? show(sent) : '') + ' and have no written confirmation yet.', dateLine, ask, refusal, keep, handover, 'I would be grateful for a reply by [date].'],
+      escalate: ['Subject: Resignation not confirmed - ' + me, '', 'Dear [HR head name],', '',
+        'I resigned in writing on ' + (sent !== null ? show(sent) : '') + ' and sent a reminder on ' + (followed !== null ? show(followed) : '') + '. I have no written confirmation of my last working day.', toldLine, dateLine, ask, refusal, keep, handover, 'I would like to settle this with you directly. Please reply by [date].'],
+      accepted: ['Subject: Please confirm my last working day - ' + me, '', 'Dear HR team,', '',
+        'Thank you for accepting my resignation dated ' + (sent !== null ? show(sent) : '') + '.', dateLine, 'Please confirm my last working day, the handover you expect and when I will receive my relieving letter.'],
+    };
+    const lines = bodies[stage];
+    const replyBy = show(stepDate + wait * DAY);
+    const message = lines
+      .filter((line, i) => line !== '' || lines[i - 1] !== '')
+      .concat(['', 'Regards,', me])
+      .join('\n')
+      .replace('[date]', replyBy);
+
+    const headline = employer === 'public' && stage !== 'accepted' ? headlines[stage] + ' Use your proper channel too.' : headlines[stage];
+    let step = steps[stage];
+    if (employer === 'public') step += ' Also submit it the way your service rules require, usually to the appointing authority through your head of office.';
+
+    return { headline, step, stage, stepDate, waiting, last, count, checks, lawyer, message };
+  }
+
+  function report(r) {
+    return [
+      'My resignation plan (general information, not legal advice)',
+      '',
+      r.headline,
+      r.step,
+      '',
+      'Notice:',
+      ...r.count.map((c) => '- ' + c),
+      '',
+      'Also:',
+      ...r.checks.map((c) => '- ' + c),
+      ...(r.lawyer.length ? ['', 'See a labour lawyer because:', ...r.lawyer.map((l) => '- ' + l)] : []),
+      '',
+      'Message',
+      r.message,
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('resignation-tool');
+  const form = root && root.querySelector('[data-rfu-form]');
+  if (form) {
+    const box = root.querySelector('[data-rfu-result]');
+    const copyRow = root.querySelector('[data-rfu-copyrow]');
+    const status = root.querySelector('[data-rfu-status]');
+    let full = '';
+    let message = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (items) => {
+      const ul = el('ul');
+      items.forEach((i) => ul.append(el('li', i)));
+      return ul;
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = {};
+      Array.from(form.elements).forEach((f) => {
+        if (!f.name) return;
+        /* a half-typed number or date reads as empty, so flag it */
+        data[f.name] = f.validity && f.validity.badInput ? 'x' : f.value;
+      });
+      const now = new Date();
+      const r = judge(data, Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'rfu-head'));
+      } else {
+        box.append(el('p', r.headline, 'rfu-head'), el('p', r.step));
+        box.append(el('h3', 'How to count your notice'), list(r.count));
+        box.append(el('h3', 'Keep in mind'), list(r.checks));
+        if (r.lawyer.length) box.append(el('h3', 'See a labour lawyer because'), list(r.lawyer));
+        box.append(el('h3', 'Your message'), el('pre', r.message));
+        full = report(r);
+        message = r.message;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+    form.addEventListener('change', hide);
+
+    root.querySelector('[data-rfu-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (value) => {
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = value;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-rfu-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-rfu-copymsg]').addEventListener('click', () => copy(message));
+
+    form.hidden = false;
+    root.querySelector('[data-rfu-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .rfu {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .rfu h2 { margin-top: 0; }
+  .rfu [hidden] { display: none !important; }
+  .rfu-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .rfu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .rfu-wide { grid-column: 1 / -1; }
+  .rfu label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .rfu input,
+  .rfu select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .rfu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .rfu-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .rfu-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .rfu input:focus-visible,
+  .rfu select:focus-visible,
+  .rfu-btn:focus-visible,
+  .rfu-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .rfu-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .rfu-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .rfu-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .rfu { padding: 0.9rem; }
+    .rfu-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

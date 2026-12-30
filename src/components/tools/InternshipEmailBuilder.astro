@@ -1,0 +1,390 @@
+---
+// Builds a short internship email from the person's own observation, sample and ask,
+// flags generic lines, writes one follow-up and keeps a send log in this browser.
+---
+
+<section class="ieb" id="internship-email-tool" aria-labelledby="ieb-title">
+  <h2 id="ieb-title">Build your internship email from proof</h2>
+  <div data-ieb-fallback>
+    <p>Write these on paper, in this order. 1. One true thing you noticed about this organisation. 2. One small sample you made for it. 3. One clear question.</p>
+    <p>Keep it to a few short lines. Follow up once, then move on. Keep a list with the name, the date sent, the follow-up date and the reply.</p>
+  </div>
+
+  <form data-ieb-form hidden autocomplete="off">
+    <p class="ieb-hint">What you type stays in this browser. Do not enter passwords or ID numbers.</p>
+
+    <fieldset>
+      <legend>1. You and them</legend>
+      <div class="ieb-pair">
+        <label>Your name<input type="text" name="name" maxlength="60" /></label>
+        <label>Who you are, in a few words<input type="text" name="about" maxlength="100" placeholder="a second-year BCom student in Pune" /></label>
+        <label>Organisation<input type="text" name="org" maxlength="80" /></label>
+        <label>Person's name, if you know it<input type="text" name="person" maxlength="60" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. One thing you noticed</legend>
+      <label>One full sentence that is true of this organisation only
+        <textarea name="observation" rows="3" maxlength="300" placeholder="On your admissions page I could not find the timings for the evening batch."></textarea>
+      </label>
+      <p class="ieb-hint">Look at their website, product, shop, public posts or job notices. A new branch, new product or hiring notice is a good reason to write now.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. One small sample you already made</legend>
+      <label>What it is (finish the sentence "I made ...")
+        <input type="text" name="sample" maxlength="160" placeholder="a one-page batch timing table for your courses" />
+      </label>
+      <label>Link to it, if any (open to anyone, no login)<input type="url" name="link" maxlength="200" placeholder="https://" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. One ask</legend>
+      <label>What do you want them to do?
+        <select name="ask">
+          <option value="">Choose one</option>
+          <option value="look">Look at the sample and tell me one thing to change</option>
+          <option value="trial">Give me one small task with a clear end</option>
+          <option value="intern">Consider me for an internship</option>
+        </select>
+      </label>
+      <div class="ieb-pair">
+        <label>When you can start<input type="text" name="start" maxlength="40" placeholder="in May" /></label>
+        <label>For how long<input type="text" name="duration" maxlength="40" placeholder="two months" /></label>
+        <label>Hours a week, if you want to say<input type="text" name="hours" maxlength="20" inputmode="numeric" /></label>
+      </div>
+      <label class="ieb-check"><input type="checkbox" name="minor" /> <span>I am under 18</span></label>
+    </fieldset>
+
+    <div class="ieb-actions">
+      <button type="submit" class="ieb-btn ieb-btn--main">Build my email</button>
+      <button type="button" class="ieb-btn" data-ieb-clear>Clear the form</button>
+    </div>
+  </form>
+
+  <div class="ieb-result" data-ieb-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="ieb-actions" data-ieb-resultrow hidden>
+    <button type="button" class="ieb-btn ieb-btn--main" data-ieb-copy>Copy result</button>
+    <button type="button" class="ieb-btn" data-ieb-add>I sent it: add to my log</button>
+    <span class="ieb-status" data-ieb-status role="status"></span>
+  </div>
+
+  <div class="ieb-log" data-ieb-log hidden>
+    <h3>Your send log</h3>
+    <div data-ieb-summary></div>
+    <ul data-ieb-entries></ul>
+    <div class="ieb-actions">
+      <button type="button" class="ieb-btn" data-ieb-copylog>Copy log for a spreadsheet</button>
+      <span class="ieb-status" data-ieb-logstatus role="status"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  /* judge-start */
+  const GENERIC = [
+    [/\besteemed\b|\breputed\b|\brenowned\b|\bprestigious\b/i, 'Praise words such as "esteemed" or "reputed" fit any organisation.'],
+    [/(love|loved|admire|impressed by|inspired by|fan of) (your|the) (work|company|organi[sz]ation|brand|team|vision|journey)|great (work|company)|doing (great|amazing|well)/i, 'General praise shows nothing you saw. Name the thing itself.'],
+    [/\bpassionate\b|hard[- ]?working|quick learner|fast learner|team player|self[- ]motivated|dedicated and sincere/i, 'Words about your nature cannot be checked. Let the sample show it.'],
+    [/any (opportunity|role|position|work|department)|kindly (give|consider|provide)|give me (a|one) chance|golden opportunity/i, 'Asking for anything gives them a sorting job. Ask for one thing.'],
+    [/i am writing (this )?(to|in)|to whom it may concern|dear sir|respected (sir|madam)|hope (this|you are)/i, 'This opening is filler. Start with what you noticed.'],
+    [/grow with your|learn and grow|enhance my skills|gain (exposure|experience|knowledge)/i, 'This line is about your gain. Say what you made for them.'],
+  ];
+  const HARSH = /\b(bad|worst|terrible|useless|poor|pathetic|outdated|ugly|unprofessional)\b/i;
+  const PROMISE = /guarantee|double your|triple your|(increase|boost|grow) your (sales|revenue|profit|admissions|followers)/i;
+  const CONCRETE = /\d|["“”]|\b(page|post|website|site|app|form|menu|shop|store|branch|video|reel|review|listing|checkout|price|timing|timings|button|report|brochure|notice|product|catalogue|catalog|blog|newsletter|ad|ads|profile|opening|announcement|repo|issue|docs|documentation|counter|queue|visit|instagram|linkedin|youtube|whatsapp|map|label|bill|invoice|poster|packaging)\b/i;
+
+  const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+  const sentence = (v) => (/[.!?]$/.test(v) ? v : v + '.');
+  const countWords = (v) => (clean(v) ? clean(v).split(' ').length : 0);
+
+  function judge(data) {
+    const d = {};
+    ['name', 'about', 'org', 'person', 'observation', 'sample', 'link', 'ask', 'start', 'duration', 'hours'].forEach((k) => { d[k] = clean(data[k]); });
+    d.sample = d.sample.replace(/^i (have )?(made|built|created) /i, '').replace(/[.]+$/, '');
+
+    const missing = [];
+    if (!d.name) missing.push('Your name.');
+    if (!d.org) missing.push('The organisation. One email is for one organisation.');
+    if (!d.observation) missing.push('What you noticed. Spend a little while on their website or public posts and write one thing you saw.');
+    if (!d.sample) missing.push('A sample. If you have none, make a one-page one today from public information, then come back. Do not send before that.');
+    if (!['look', 'trial', 'intern'].includes(d.ask)) missing.push('One ask. If unsure, choose "tell me one thing to change".');
+    if (missing.length) return { status: 'missing', missing, flags: [], notes: [], subject: '', email: '', follow: '', words: 0 };
+
+    const flags = [];
+    const flag = (where, msg) => flags.push(where + ': ' + msg);
+    [['What you noticed', d.observation], ['Your sample', d.sample], ['Who you are', d.about]].forEach(([where, value]) => {
+      GENERIC.forEach(([re, msg]) => { if (re.test(value)) flag(where, msg); });
+      if (PROMISE.test(value)) flag(where, 'You cannot promise their results. Say what you made, not what it will earn.');
+    });
+    if (countWords(d.observation) < 8) flag('What you noticed', 'Too thin. Say where you looked and what you saw.');
+    else if (!CONCRETE.test(d.observation)) flag('What you noticed', 'Name the page, post, product or place, so they can check it.');
+    if (/^(i am|i'm|i want|i would|i have been looking|my name)\b/i.test(d.observation)) flag('What you noticed', 'This sentence starts with you. Start with them.');
+    if (HARSH.test(d.observation)) flag('What you noticed', 'This can read as an insult. State the fact, such as what is missing or hard to find.');
+    if (/^(i )?(will|can|could|plan to|would like to)\b|not (yet )?(made|ready)/i.test(d.sample)) flag('Your sample', 'This sounds like a plan. Make it first, then send.');
+    else if (countWords(d.sample) < 3) flag('Your sample', 'Say what it is and what it is for, such as "a one-page fee reminder sheet".');
+    if (/\b(sir|madam|hr|team|manager|concern)\b/i.test(d.person)) flag('Person\'s name', 'Use a real name, or leave the box empty.');
+
+    const notes = [];
+    if (!d.link) notes.push('No link given, so the email says the sample is attached. Attach it before you send.');
+    else if (!/^https?:\/\/\S+\.\S+/i.test(d.link)) flag('Link', 'This does not look like a full web address.');
+    else notes.push('Open your link in a private window. If it asks you to log in, they will not see it.');
+    if (d.ask === 'intern' && (!d.start || !d.duration)) flag('Your ask', 'Add when you can start and for how long, so they can say yes or no.');
+    if (data.minor) notes.push('You are under 18: show this to a parent before sending, write only to organisations your family knows or approves, and never meet a stranger alone.');
+
+    const dates = [d.start && 'start ' + d.start, d.duration && (d.start ? 'for ' : 'work for ') + d.duration].filter(Boolean).join(', ');
+    let free = dates ? 'I can ' + dates : '';
+    if (d.hours) free = free ? free + ', ' + d.hours + ' hours a week' : 'I can give ' + d.hours + ' hours a week';
+    free = free ? sentence(free) : '';
+
+    const asks = {
+      look: 'Could you tell me one thing you would change in it?',
+      trial: 'Is there one small task with a clear end that I could try for you?',
+      intern: 'Would you consider me for an internship where I do this kind of work?',
+    };
+    const hello = 'Hello ' + (d.person || d.org + ' team') + ',';
+    const intro = 'I am ' + d.name + (d.about ? ', ' + d.about.replace(/[.]+$/, '') : '') + '.';
+    const made = sentence('I made ' + d.sample) + (d.link ? ' You can see it here: ' + d.link : ' I have attached it.');
+    const lines = [hello, sentence(d.observation), intro + ' ' + made, [asks[d.ask], free].filter(Boolean).join(' ')];
+    if (data.minor) lines.push('I am under 18, and my parent knows that I am writing to you.');
+    lines.push('Thank you,\n' + d.name);
+    const email = lines.join('\n\n');
+
+    const shortSample = d.sample.split(' ').slice(0, 7).join(' ').replace(/([ ,;:]+(a|an|the|for|of|your|to|and|in|on|with))*[,;:]?$/i, '');
+    const subject = d.org + ': ' + shortSample;
+    const follow = [
+      hello,
+      'I wrote to you about ' + d.sample + ', made for ' + d.org + '. ' + asks[d.ask],
+      'If this is not useful, that is fine, and I will not write again.',
+      'Thank you,\n' + d.name,
+    ].join('\n\n');
+
+    const words = countWords(email);
+    if (words > 150) flag('Length', 'The email has ' + words + ' words. Cut it to 150 or fewer.');
+    return { status: flags.length ? 'fix' : 'ready', missing, flags, notes, subject, email, follow, words };
+  }
+
+  const REPLIED = ['replied', 'talk', 'offer', 'no'];
+
+  function summarise(entries, today) {
+    const sent = entries.length;
+    const replied = entries.filter((e) => REPLIED.includes(e.status)).length;
+    const talks = entries.filter((e) => e.status === 'talk' || e.status === 'offer').length;
+    const offers = entries.filter((e) => e.status === 'offer').length;
+    const due = entries.filter((e) => e.status === 'sent' && e.followOn && e.followOn <= today).map((e) => e.org);
+    let advice;
+    if (!sent) advice = 'Nothing sent yet.';
+    else if (offers) advice = 'You have an offer. Check the work, the pay, the end date and the terms in writing before you accept.';
+    else if (talks) advice = 'You are getting conversations. After each one, write down what they needed that you could not yet show, and make that your next sample.';
+    else if (sent < 30) advice = replied
+      ? 'Someone replied. Answer the same day, and keep sending: ' + sent + ' is still too few to judge.'
+      : 'Too early to judge. Reach at least 30 organisations before you decide cold email does not work.';
+    else if (!replied) advice = 'No replies from ' + sent + '. Change one thing (who you write to, the observation, the sample or the ask), then send the next batch to new names.';
+    else advice = 'Replies but no conversation yet. Change the ask to something smaller, or make the sample closer to their daily work.';
+    return { sent, replied, talks, offers, due, advice };
+  }
+  /* judge-end */
+
+  const root = document.getElementById('internship-email-tool');
+  const form = root && root.querySelector('[data-ieb-form]');
+  if (form) {
+    const KEY = 'fcs-internship-email-form';
+    const LOG = 'fcs-internship-email-log';
+    const STATES = [['sent', 'Sent'], ['followed', 'Followed up'], ['replied', 'Replied'], ['talk', 'We talked'], ['offer', 'Offer'], ['no', 'They said no'], ['closed', 'No reply, closed']];
+    const $ = (s) => root.querySelector(s);
+    const box = $('[data-ieb-result]');
+    const row = $('[data-ieb-resultrow]');
+    const status = $('[data-ieb-status]');
+    const logBox = $('[data-ieb-log]');
+    let result = null;
+    let current = null;
+    let log = [];
+
+    const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } };
+    const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
+    const read = () => {
+      const data = {};
+      Array.from(form.elements).forEach((el) => { if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
+      return data;
+    };
+    const today = () => {
+      const n = new Date();
+      return new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    };
+    const el = (parent, tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (cls) node.className = cls;
+      parent.appendChild(node);
+      return node;
+    };
+    const list = (title, items) => {
+      if (!items.length) return;
+      el(box, 'h3', title);
+      const ul = el(box, 'ul');
+      items.forEach((item) => el(ul, 'li', item));
+    };
+    const copy = (text, holder, note) => {
+      const fail = () => {
+        let area = holder.querySelector('textarea[readonly]');
+        if (!area) { area = el(holder, 'textarea'); area.rows = 8; area.readOnly = true; area.setAttribute('aria-label', 'Text to copy'); }
+        area.value = text;
+        area.focus();
+        area.select();
+        note.textContent = 'Copy the selected text.';
+      };
+      if (!navigator.clipboard) { fail(); return; }
+      navigator.clipboard.writeText(text).then(() => { note.textContent = 'Copied.'; }, fail);
+    };
+
+    const paintLog = () => {
+      logBox.hidden = !log.length;
+      const summary = $('[data-ieb-summary]');
+      const ul = $('[data-ieb-entries]');
+      summary.textContent = '';
+      ul.textContent = '';
+      const s = summarise(log, today());
+      el(summary, 'p', 'Sent ' + s.sent + ' · Replies ' + s.replied + ' · Conversations ' + s.talks + ' · Offers ' + s.offers);
+      el(summary, 'p', s.advice, 'ieb-advice');
+      if (s.due.length) el(summary, 'p', 'Follow up now: ' + s.due.join(', '), 'ieb-due');
+      log.forEach((entry, i) => {
+        const li = el(ul, 'li');
+        el(li, 'strong', entry.org + (entry.person ? ' (' + entry.person + ')' : ''));
+        el(li, 'span', 'Sent ' + entry.sentOn);
+        const dateLabel = el(li, 'label', 'Follow up on');
+        const date = el(dateLabel, 'input');
+        date.type = 'date';
+        date.value = entry.followOn || '';
+        date.addEventListener('change', () => { log[i].followOn = date.value; store(LOG, log); paintLog(); });
+        const label = el(li, 'label', 'Status');
+        const select = el(label, 'select');
+        STATES.forEach(([value, text]) => { const o = el(select, 'option', text); o.value = value; });
+        select.value = entry.status;
+        select.addEventListener('change', () => { log[i].status = select.value; store(LOG, log); paintLog(); });
+        const remove = el(li, 'button', 'Remove', 'ieb-btn');
+        remove.type = 'button';
+        remove.setAttribute('aria-label', 'Remove ' + entry.org + ' from the log');
+        remove.addEventListener('click', () => {
+          if (!window.confirm('Remove ' + entry.org + ' from your log?')) return;
+          log.splice(i, 1);
+          store(LOG, log);
+          paintLog();
+        });
+      });
+    };
+
+    const saved = load(KEY, {});
+    Object.keys(saved).forEach((name) => {
+      const field = form.elements.namedItem(name);
+      if (!field) return;
+      if (field.type === 'checkbox') field.checked = Boolean(saved[name]);
+      else field.value = saved[name];
+    });
+    const stored = load(LOG, []);
+    log = Array.isArray(stored) ? stored : [];
+    form.hidden = false;
+    $('[data-ieb-fallback]').hidden = true;
+    paintLog();
+
+    const hideResult = () => { box.hidden = true; row.hidden = true; result = null; };
+    form.addEventListener('input', () => { store(KEY, read()); hideResult(); });
+    form.addEventListener('change', () => { store(KEY, read()); hideResult(); });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      current = read();
+      result = judge(current);
+      box.textContent = '';
+      status.textContent = '';
+      if (result.status === 'missing') {
+        el(box, 'p', 'Not ready yet. Add these:', 'ieb-verdict');
+        const ul = el(box, 'ul');
+        result.missing.forEach((m) => el(ul, 'li', m));
+        row.hidden = true;
+      } else {
+        el(box, 'p', result.status === 'ready'
+          ? 'No generic lines found. Read it aloud once, check every fact, then send it to one person.'
+          : 'Fix ' + result.flags.length + (result.flags.length === 1 ? ' thing' : ' things') + ' before you send.', 'ieb-verdict');
+        list('Fix these, then build again', result.flags);
+        el(box, 'h3', 'Subject');
+        el(box, 'p', result.subject);
+        el(box, 'h3', 'Email (' + result.words + ' words)');
+        el(box, 'p', result.email, 'ieb-mail');
+        el(box, 'h3', 'One follow-up, if there is no reply');
+        el(box, 'p', result.follow, 'ieb-mail');
+        list('Before you send', result.notes.concat(['Ask yourself: could this observation be sent to another organisation unchanged? If yes, rewrite it.']));
+        row.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    $('[data-ieb-clear]').addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      hideResult();
+    });
+
+    $('[data-ieb-copy]').addEventListener('click', () => {
+      if (!result) return;
+      const fixes = result.flags.length ? 'Fix before sending:\n- ' + result.flags.join('\n- ') + '\n\n' : '';
+      copy(fixes + 'Subject: ' + result.subject + '\n\n' + result.email + '\n\nFollow-up (send once, only if no reply):\n\n' + result.follow, box, status);
+    });
+
+    $('[data-ieb-add]').addEventListener('click', () => {
+      if (!result || !current) return;
+      const org = clean(current.org);
+      if (log.some((e) => e.org.toLowerCase() === org.toLowerCase())) {
+        status.textContent = org + ' is already in your log. Send one follow-up at most.';
+        return;
+      }
+      log.push({ org, person: clean(current.person), sentOn: today(), followOn: '', status: 'sent' });
+      store(LOG, log);
+      paintLog();
+      status.textContent = 'Added. Set your follow-up date in the log below.';
+    });
+
+    $('[data-ieb-copylog]').addEventListener('click', () => {
+      const names = Object.fromEntries(STATES);
+      const rows = [['Organisation', 'Person', 'Sent on', 'Follow up on', 'Status']].concat(
+        log.map((e) => [e.org, e.person, e.sentOn, e.followOn, names[e.status] || e.status]));
+      copy(rows.map((r) => r.join('\t')).join('\n'), logBox, $('[data-ieb-logstatus]'));
+    });
+  }
+</script>
+
+<style is:global>
+  .ieb { margin: 2rem 0; padding: 1.25rem; border: 1px solid rgba(45,212,191,.3); border-radius: 18px; background: rgba(45,212,191,.04); scroll-margin-top: 92px; }
+  .post-body .ieb h2 { margin-top: 0; padding-top: 0; font-size: 1.45rem; }
+  .post-body .ieb h2::before { display: none; }
+  .post-body .ieb h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+  .post-body .ieb p { margin: .5rem 0; font-size: 15px; line-height: 1.65; }
+  .ieb [hidden] { display: none !important; }
+  .ieb fieldset { margin: 1rem 0; padding: .9rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; min-width: 0; }
+  .ieb legend { padding: 0 .4rem; font-weight: 700; color: #fff; }
+  .ieb label { display: block; margin: .5rem 0; font-size: 14px; color: rgba(255,255,255,.82); min-width: 0; }
+  .ieb input:not([type="checkbox"]), .ieb select, .ieb textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; min-height: 44px; padding: .5rem .6rem; color-scheme: dark; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: #111a2e; color: #fff; font: inherit; font-size: 16px; }
+  .ieb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .9rem; align-items: end; }
+  .post-body .ieb .ieb-hint { font-size: 13.5px; color: rgba(255,255,255,.65); }
+  .ieb .ieb-check { display: flex; gap: .6rem; align-items: center; min-height: 44px; }
+  .ieb .ieb-check input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; }
+  .ieb-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
+  .ieb-btn { min-height: 44px; padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .ieb-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; }
+  .ieb :focus-visible { outline: 3px solid #e5b84a; outline-offset: 2px; }
+  .ieb-result { margin-top: 1.1rem; padding: 1rem; border-radius: 14px; border-left: 4px solid #e5b84a; background: rgba(255,255,255,.05); overflow-wrap: anywhere; }
+  .post-body .ieb .ieb-verdict { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .post-body .ieb .ieb-mail { white-space: pre-wrap; background: #111a2e; border-radius: 10px; padding: .8rem; }
+  .post-body .ieb ul { margin: .3rem 0 .3rem 1.1rem; font-size: 14.5px; }
+  .post-body .ieb [data-ieb-entries] { list-style: none; margin: 0; padding: 0; }
+  .post-body .ieb [data-ieb-entries] li { display: grid; gap: .3rem; margin: .7rem 0; padding: .8rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; overflow-wrap: anywhere; }
+  .post-body .ieb .ieb-due { color: #e5b84a; font-weight: 700; }
+  .ieb-status { font-size: 14px; color: #2dd4bf; }
+  @media (max-width: 560px) {
+    .ieb { padding: .9rem; }
+    .ieb fieldset { padding: .7rem; }
+    .ieb-pair { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

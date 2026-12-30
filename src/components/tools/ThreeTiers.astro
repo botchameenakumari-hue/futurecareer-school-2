@@ -1,0 +1,55 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="tiers" class="fx-tool" aria-labelledby="tiers-title">
+  <h2 id="tiers-title">Three level price sheet builder</h2>
+  <p>Each level includes everything in the one before. Enter all hours, including talks and corrections. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> for each level write what it includes, your hours and price. Price ÷ hours must be at or above your floor.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Your hourly floor, ₹<input name="floor" type="number" min="0" inputmode="decimal" placeholder="800" /></label>
+      <label>Basic: name<input name="namea" autocomplete="off" placeholder="Basic" /></label>
+      <label>Basic: what is included<input name="inca" autocomplete="off" placeholder="one landing page" /></label>
+      <label>Basic: all your hours<input name="hrsa" type="number" min="0" inputmode="decimal" placeholder="10" /></label>
+      <label>Basic: price, ₹<input name="pricea" type="number" min="0" inputmode="decimal" placeholder="9000" /></label>
+      <label>Standard: name<input name="nameb" autocomplete="off" placeholder="Standard" /></label>
+      <label>Standard: what it adds<input name="incb" autocomplete="off" placeholder="booking form and follow up messages" /></label>
+      <label>Standard: all your hours<input name="hrsb" type="number" min="0" inputmode="decimal" placeholder="18" /></label>
+      <label>Standard: price, ₹<input name="priceb" type="number" min="0" inputmode="decimal" placeholder="18000" /></label>
+      <label>Full: name<input name="namec" autocomplete="off" placeholder="Full" /></label>
+      <label>Full: what it adds<input name="incc" autocomplete="off" placeholder="monthly updates for three months" /></label>
+      <label>Full: all your hours<input name="hrsc" type="number" min="0" inputmode="decimal" placeholder="30" /></label>
+      <label>Full: price, ₹<input name="pricec" type="number" min="0" inputmode="decimal" placeholder="32000" /></label>
+      <label>Not included at any level<input name="not" autocomplete="off" placeholder="ad spend and photography" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check my three levels</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('tiers', {"floor":"800","namea":"Basic","inca":"one landing page","hrsa":"10","pricea":"9000","nameb":"Standard","incb":"booking form and follow up messages","hrsb":"18","priceb":"18000","namec":"Full","incc":"monthly updates for three months","hrsc":"45","pricec":"30000","not":"ad spend and photography"}, (value, num) => {
+    const t = ['a', 'b', 'c'].map((n) => ({ name: value('name' + n), inc: value('inc' + n), hrs: num('hrs' + n), price: num('price' + n) }));
+    if (!num('floor') || t.some((x) => !x.name || !x.inc || !x.hrs || !x.price)) return 'Add your floor and the name, contents, hours and price of all three levels.';
+    const warn = [];
+    t.forEach((x) => { if (x.price / x.hrs < num('floor')) warn.push(`${x.name} earns ${rupees(x.price / x.hrs)} an hour, below your floor. Price it at ${rupees(Math.ceil(x.hrs * num('floor') / 500) * 500)} or cut hours.`); if (/unlimited|everything|anything/i.test(x.inc)) warn.push(`${x.name} promises something without a limit. Give it a number.`); });
+    if (!(t[0].price < t[1].price && t[1].price < t[2].price)) warn.push('Prices should rise from the first level to the third.');
+    else if (t[1].price > t[2].price * 0.85) warn.push('The second and third prices are close. Make the step clearer or drop one level.');
+    let inc = [];
+    const sheet = t.map((x) => { inc.push(x.inc); return `${x.name}: ${rupees(x.price)}\nIncludes: ${inc.join('; ')}.`; }).join('\n\n') + `\n\nNot included at any level: ${value('not') || '____'}.\nRevisions: ____ rounds. Payment: ____ before start.`;
+    return [
+      { table: { head: ['Level', 'Price', 'Per hour'], rows: t.map((x) => [x.name, rupees(x.price), rupees(x.price / x.hrs)]) } },
+      { h: warn.length ? 'Fix these first' : 'All three clear your floor' },
+      { list: warn.length ? warn : ['Show the sheet to three buyers and ask which they would pick and why.', 'If nobody picks a level after many offers, remove it.'] },
+      { h: 'Your price sheet' }, { copy: sheet, label: 'Copy price sheet' },
+    ];
+  });
+</script>

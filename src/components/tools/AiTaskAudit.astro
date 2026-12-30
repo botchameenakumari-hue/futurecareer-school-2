@@ -1,0 +1,322 @@
+---
+// Weekly task audit: hours, a real AI trial with an independent check, the ten-minute test and human needs.
+---
+
+<div class="ata" id="ai-task-audit">
+  <noscript>
+    <p><strong>Do it on paper.</strong> Write each task you do in a normal week and its hours. Try AI on each one, then check the result against something independent.</p>
+    <ol>
+      <li>Not tried yet: no verdict. Test it first.</li>
+      <li>AI failed the check: it stays yours for now.</li>
+      <li>AI passed with little fixing, a buyer could do it alone with AI in ten minutes, and it needs no judgement, trust, responsibility or person on the spot: at risk.</li>
+      <li>Everything else: shared. AI does the plain part and you own the result.</li>
+      <li>Add the hours in each group and divide by your total hours.</li>
+    </ol>
+  </noscript>
+
+  <form class="ata-form" novalidate hidden>
+    <p class="ata-title">List your normal week</p>
+    <p class="ata-help">One task per box, such as "reply to customer emails" or "prepare the monthly report". Do not type client or company names.</p>
+    <div data-ata-rows></div>
+    <button type="button" class="ata-btn ata-btn--quiet" data-ata-add>Add another task</button>
+    <p class="ata-error" role="alert" hidden></p>
+    <div class="ata-actions">
+      <button type="submit" class="ata-btn">Show my result</button>
+      <button type="button" class="ata-btn ata-btn--quiet" data-ata-reset>Clear answers</button>
+    </div>
+    <p class="ata-note">Answers stay in this browser. Nothing is sent anywhere.</p>
+  </form>
+
+  <template data-ata-template>
+    <fieldset class="ata-task">
+      <legend>Task <span data-ata-num></span></legend>
+      <div class="ata-two">
+        <label>What you do <input type="text" data-f="name" maxlength="80" /></label>
+        <label>Hours in a week <input type="number" data-f="hours" min="0" max="100" step="0.5" inputmode="decimal" /></label>
+      </div>
+      <label>When you tried AI on it and checked the result
+        <select data-f="tried">
+          <option value="">Choose one</option>
+          <option value="untried">I have not tried yet</option>
+          <option value="pass">Passed the check with little fixing</option>
+          <option value="fix">Usable only after real fixing</option>
+          <option value="fail">Failed the check or could not do it</option>
+        </select>
+      </label>
+      <label>Could a buyer or your boss get this done alone with AI in ten minutes?
+        <select data-f="ten">
+          <option value="">Choose one</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <div class="ata-needs" role="group" aria-label="What this task needs from you">
+        <p>This task needs (tick any that are true):</p>
+        <label><input type="checkbox" data-f="judge" /> <span>Judgement: choosing between good options</span></label>
+        <label><input type="checkbox" data-f="trust" /> <span>Trust: a person wants to deal with you</span></label>
+        <label><input type="checkbox" data-f="own" /> <span>Responsibility: you answer for a mistake</span></label>
+        <label><input type="checkbox" data-f="place" /> <span>Somebody at the place, or hands-on work</span></label>
+      </div>
+      <button type="button" class="ata-remove" data-ata-remove>Remove this task</button>
+    </fieldset>
+  </template>
+
+  <section class="ata-result" tabindex="-1" aria-live="polite" hidden>
+    <div data-ata-out></div>
+    <button type="button" class="ata-btn" data-ata-copy>Copy result</button>
+    <span data-ata-copied role="status"></span>
+    <textarea class="ata-fallback" aria-label="Result text to copy" rows="12" readonly hidden></textarea>
+  </section>
+</div>
+
+<script>
+  // @ts-nocheck
+  // ata-logic-start
+  const ATA_GROUPS = [
+    { key: 'risk', label: 'At risk', act: 'Use AI for this yourself and take the hours back.' },
+    { key: 'shared', label: 'Shared with AI', act: 'Let AI draft. You check it and answer for it.' },
+    { key: 'yours', label: 'Yours for now', act: 'Do more of this, and test again in a few months.' },
+    { key: 'untested', label: 'Not tested', act: 'Try AI on it before you judge it.' },
+  ];
+
+  function ataGroup(t) {
+    if (t.tried === 'untried') return 'untested';
+    if (t.tried === 'fail') return 'yours';
+    if (t.tried === 'pass' && t.ten === 'yes' && !(t.judge || t.trust || t.own || t.place)) return 'risk';
+    return 'shared';
+  }
+
+  function ataEvaluate(rows) {
+    const used = rows
+      .map((t, i) => ({ ...t, index: i, name: String(t.name || '').trim(), h: Number(t.hours) }))
+      .filter((t) => t.name || t.hours || t.tried || t.ten || t.judge || t.trust || t.own || t.place);
+    if (!used.length) return { ok: false, error: 'Add at least one task with its hours.', index: 0 };
+    for (const t of used) {
+      let problem = '';
+      if (!t.name) problem = 'write what you do';
+      else if (!(t.h > 0 && t.h <= 100)) problem = 'give hours above 0 and up to 100';
+      else if (!t.tried) problem = 'say what happened when you tried AI';
+      else if (!t.ten) problem = 'answer the ten-minute question';
+      if (problem) return { ok: false, error: 'Task ' + (t.index + 1) + ': ' + problem + '.', index: t.index };
+    }
+    const total = used.reduce((s, t) => s + t.h, 0);
+    if (total > 168) return { ok: false, error: 'Your hours add up to more than a week has. Check them.', index: used[0].index };
+
+    const tasks = used.map((t) => ({ ...t, group: ataGroup(t) }));
+    const groups = ATA_GROUPS.map((g) => {
+      const list = tasks.filter((t) => t.group === g.key).sort((a, b) => b.h - a.h);
+      const hours = list.reduce((s, t) => s + t.h, 0);
+      const pct = (hours / total) * 100;
+      const share = hours === total ? '100%' : pct < 5 ? 'under 5%' : pct > 95 ? 'over 95%' : 'about ' + Math.round(pct / 5) * 5 + '%';
+      return { ...g, list, hours, share };
+    });
+    const [risk, shared, yours, untested] = groups;
+    const tested = total - untested.hours;
+    const needsAny = tasks.some((t) => t.judge || t.trust || t.own || t.place);
+
+    let headline;
+    if (!tested) headline = 'No verdict yet: none of your hours are tested.';
+    else if (untested.hours > tested) headline = 'Too early to judge: most of your hours are not tested.';
+    else if (risk.hours > tested / 2) headline = 'Most of your tested hours are at risk. Start moving now, while you still have the job.';
+    else if (risk.hours) headline = 'Part of your week is at risk. Change the mix before someone else does.';
+    else if (shared.hours) headline = 'Nothing came out as at risk, but AI can share your work. Own the checking.';
+    else headline = 'AI failed your check on every tested task. That is today\'s answer, not a permanent one.';
+
+    const towards = [];
+    if (yours.list.length) towards.push('More hours on: ' + yours.list.slice(0, 3).map((t) => t.name).join('; ') + '.');
+    const owned = shared.list.filter((t) => t.judge || t.trust || t.own || t.place);
+    if (owned.length) towards.push('Take full ownership of: ' + owned.slice(0, 3).map((t) => t.name).join('; ') + '.');
+    towards.push(needsAny
+      ? 'The harder part of the same problem: understanding the customer, checking results and difficult cases.'
+      : 'You ticked no need for judgement, trust, responsibility or presence on any task. Ask for one piece of work that has them, or move closer to customers and revenue.');
+
+    const quick = tasks.filter((t) => t.ten === 'yes' && (t.group === 'risk' || t.group === 'shared')).sort((a, b) => b.h - a.h);
+    if (quick.length) towards.push('AI alone may be enough for a buyer of "' + quick[0].name + '". Offer a harder part of the same problem.');
+
+    const learn = [];
+    const clash = yours.list.find((t) => t.ten === 'yes');
+    if (clash) learn.push('You said AI could get "' + clash.name + '" done in ten minutes, yet it failed your check. Try a clearer brief and test again.');
+    if (untested.list.length) learn.push('Test first: "' + untested.list[0].name + '". Time it by hand and with AI, checking included.');
+    if (risk.list.length) learn.push('Automate or speed up "' + risk.list[0].name + '" yourself, with a check before anything reaches a customer.');
+    if (shared.list.length) learn.push('Checking: compare AI output with the source document, real data, a test or a person who knows.');
+    learn.push('One skill that sells your work: clear writing in English, selling or showing your results.');
+
+    return { ok: true, total, tested, groups, headline, towards, learn };
+  }
+
+  function ataText(r) {
+    const lines = ['My AI task check', r.headline, 'Hours listed in a week: ' + r.total];
+    r.groups.forEach((g) => {
+      if (!g.hours) return;
+      lines.push(g.label + ': ' + g.hours + ' hours (' + g.share + '). ' + g.act);
+      g.list.forEach((t) => lines.push('- ' + t.name + ' (' + t.h + ' h)'));
+    });
+    lines.push('Move towards:');
+    r.towards.forEach((x) => lines.push('- ' + x));
+    lines.push('Learn next:');
+    r.learn.forEach((x) => lines.push('- ' + x));
+    lines.push('First step: ask one customer or manager which part of your work they would never trust to a machine.');
+    lines.push('This describes your week against the tools you tried. It is not a forecast of layoffs.');
+    lines.push('https://futurecareerschool.com/blog/ai-future/will-ai-replace-my-job-check-your-tasks/');
+    return lines;
+  }
+  // ata-logic-end
+
+  const root = document.getElementById('ai-task-audit');
+  if (root) {
+    const KEY = 'fcs-ai-task-audit';
+    const MAX = 15;
+    const form = root.querySelector('form');
+    const holder = root.querySelector('[data-ata-rows]');
+    const template = root.querySelector('[data-ata-template]');
+    const addButton = root.querySelector('[data-ata-add]');
+    const result = root.querySelector('.ata-result');
+    const out = root.querySelector('[data-ata-out]');
+    const error = root.querySelector('.ata-error');
+    const copied = root.querySelector('[data-ata-copied]');
+    const fallback = root.querySelector('.ata-fallback');
+    let lastText = '';
+    form.hidden = false;
+
+    const rows = () => [...holder.querySelectorAll('.ata-task')];
+    const read = () => rows().map((row) => Object.fromEntries(
+      [...row.querySelectorAll('[data-f]')].map((el) => [el.dataset.f, el.type === 'checkbox' ? el.checked : el.value]),
+    ));
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) { /* storage blocked */ } };
+    const number = () => {
+      rows().forEach((row, i) => { row.querySelector('[data-ata-num]').textContent = String(i + 1); });
+      addButton.hidden = rows().length >= MAX;
+    };
+    const add = (data = {}) => {
+      const row = template.content.firstElementChild.cloneNode(true);
+      row.querySelectorAll('[data-f]').forEach((el) => {
+        const value = data[el.dataset.f];
+        if (el.type === 'checkbox') el.checked = value === true;
+        else if (value) el.value = value;
+      });
+      holder.appendChild(row);
+      number();
+      return row;
+    };
+    const stale = () => { error.hidden = true; result.hidden = true; };
+
+    let saved = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (Array.isArray(parsed)) saved = parsed.slice(0, MAX);
+    } catch (e) { /* ignore bad saved data */ }
+    saved.forEach((d) => add(d || {}));
+    while (rows().length < 3) add();
+
+    form.addEventListener('input', () => { save(); stale(); });
+    form.addEventListener('change', () => { save(); stale(); });
+    addButton.addEventListener('click', () => { add().querySelector('input').focus(); save(); stale(); });
+    holder.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-ata-remove]');
+      if (!button) return;
+      button.closest('.ata-task').remove();
+      if (!rows().length) add();
+      number();
+      save();
+      stale();
+      rows()[0].querySelector('input').focus();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const r = ataEvaluate(read());
+      if (!r.ok) {
+        result.hidden = true;
+        error.textContent = r.error;
+        error.hidden = false;
+        rows()[r.index]?.querySelector('input').focus();
+        return;
+      }
+      save();
+      error.hidden = true;
+      lastText = ataText(r).join('\n');
+
+      out.textContent = '';
+      const put = (tag, text, cls, parent = out) => {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      };
+      const list = (items) => {
+        const ul = put('ul', '');
+        items.forEach((x) => put('li', x, '', ul));
+      };
+      put('p', r.headline, 'ata-title');
+      put('p', r.total + ' hours listed, ' + r.tested + ' of them tested.');
+      r.groups.forEach((g) => {
+        if (!g.hours) return;
+        const box = put('div', '', 'ata-group ata-group--' + g.key);
+        put('p', g.label + ': ' + g.hours + ' h, ' + g.share + ' of your week', 'ata-group__head', box);
+        put('p', g.list.map((t) => t.name).join('; '), '', box);
+        put('p', g.act, '', box);
+      });
+      put('p', 'Move towards', 'ata-sub');
+      list(r.towards);
+      put('p', 'Learn next', 'ata-sub');
+      list(r.learn);
+      put('p', 'First step: ask one customer or manager which part of your work they would never trust to a machine.');
+      put('p', 'This describes your week against the tools you tried. It is not a forecast of layoffs.', 'ata-note');
+
+      copied.textContent = '';
+      fallback.hidden = true;
+      result.hidden = false;
+      result.focus();
+    });
+
+    root.querySelector('[data-ata-reset]').addEventListener('click', () => {
+      holder.textContent = '';
+      while (rows().length < 3) add();
+      try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+      stale();
+      rows()[0].querySelector('input').focus();
+    });
+
+    root.querySelector('[data-ata-copy]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastText);
+        copied.textContent = 'Copied.';
+      } catch (e) {
+        fallback.value = lastText;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .ata{margin:1.6rem 0;padding:1.1rem;border:1px solid rgba(45,212,191,.35);border-radius:16px;background:rgba(45,212,191,.05);max-width:100%;overflow-wrap:anywhere}
+  .ata [hidden]{display:none!important}
+  .ata-title{font-weight:800;font-size:1.05rem;margin:.4rem 0 .6rem!important;color:#fff}
+  .ata-help,.ata-needs p{font-size:.92rem!important;margin:.3rem 0 .6rem!important}
+  .ata-task{border:1px solid rgba(255,255,255,.12);border-radius:12px;margin:.8rem 0;padding:.6rem .75rem .75rem;min-width:0}
+  .ata-task legend{font-weight:800;color:#e5b84a;padding:0 .25rem}
+  .ata-task label{display:block;font-size:.92rem;line-height:1.5;margin:.45rem 0}
+  .ata-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 .75rem;align-items:end}
+  .ata input[type=text],.ata input[type=number],.ata select,.ata textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:.25rem;padding:.55rem .7rem;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0f1629;color:#fff;font:inherit}
+  .ata-needs label{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:0;cursor:pointer}
+  .ata-needs input{width:18px;height:18px;flex-shrink:0;accent-color:#2dd4bf}
+  .ata-remove{min-height:44px;background:none;border:0;padding:0;color:rgba(255,255,255,.65);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer}
+  .ata-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+  .ata-btn{min-height:44px;padding:.6rem 1.1rem;border-radius:10px;border:1px solid #e5b84a;background:#e5b84a;color:#0a0f1e;font:inherit;font-weight:800;cursor:pointer}
+  .ata-btn--quiet{background:transparent;color:#e5b84a}
+  .ata-note{font-size:.82rem!important;color:rgba(255,255,255,.6)!important;margin:.7rem 0!important}
+  .ata-error{color:#f0a5a5!important;font-weight:700}
+  .ata-result{margin-top:1rem;padding:1rem;border-radius:12px;border:1px solid rgba(229,184,74,.4);background:rgba(229,184,74,.07)}
+  .ata-group{border-left:4px solid #e5b84a;border-radius:0 10px 10px 0;background:rgba(255,255,255,.04);padding:.5rem .75rem;margin:.6rem 0}
+  .ata-group p{margin:.2rem 0!important;font-size:.93rem!important}
+  .ata-group--risk{border-left-color:#f0a5a5}
+  .ata-group--yours{border-left-color:#2dd4bf}
+  .ata-group--untested{border-left-color:#a78bfa}
+  .ata-group__head,.ata-sub{font-weight:800;color:#fff}
+  .ata-fallback{margin-top:.7rem}
+</style>

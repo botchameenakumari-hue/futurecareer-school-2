@@ -1,0 +1,92 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="builder" class="fx-tool" aria-labelledby="builder-title">
+  <h2 id="builder-title">Revision clause builder</h2>
+  <p>Fill in your job. You get a clause to copy, a short line for your quote and your pay per hour if every round is used. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> copy the wording further down this page and fill in the gaps.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>What the client is checking<input name="work" autocomplete="off" placeholder="the 3 page website" /></label>
+      <label>Rounds of changes included<input name="rounds" type="number" min="0" step="1" inputmode="numeric" /></label>
+      <label>Working days the client has to reply<input name="reply" type="number" min="1" step="1" inputmode="numeric" /></label>
+      <label>Price of one extra round (₹)<input name="extra" type="number" min="0" inputmode="numeric" /></label>
+      <label>If the client does not reply
+        <select name="silence">
+          <option value="pause">Remind, then pause the work</option>
+          <option value="accept">Remind, then treat the draft as accepted</option>
+        </select>
+      </label>
+      <label>Price of the whole job (₹, optional)<input name="price" type="number" min="0" inputmode="numeric" /></label>
+      <label>Hours for the job before any changes (optional)<input name="hours" type="number" min="0" step="0.5" inputmode="decimal" /></label>
+      <label>Hours one round usually takes (optional)<input name="roundHours" type="number" min="0" step="0.5" inputmode="decimal" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write my clause</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('builder', {
+    work: 'the 3 page website', rounds: '2', reply: '3', extra: '1500', silence: 'pause',
+    price: '12000', hours: '8', roundHours: '1.5',
+  }, (value) => {
+    const n = (k) => (value(k) === '' ? NaN : Number(value(k)));
+    const work = value('work').replace(/[.!?;,\s]+$/, '') || 'the work';
+    const rounds = n('rounds'), reply = n('reply'), extra = n('extra');
+    const price = n('price'), hours = n('hours'), per = n('roundHours');
+    if (!(Number.isInteger(rounds) && rounds >= 0)) return 'Enter the rounds of changes as a whole number. Enter 0 if none are included.';
+    if (!(Number.isInteger(reply) && reply >= 1)) return 'Enter the reply time as a whole number of days, at least 1.';
+    if (!(extra > 0)) return 'Enter a price for one extra round, more than zero.';
+    const days = `${reply} working ${reply === 1 ? 'day' : 'days'}`;
+    const count = `${rounds} ${rounds === 1 ? 'round' : 'rounds'} of changes`;
+    const accept = value('silence') === 'accept';
+    const text = [
+      'Revisions',
+      '',
+      rounds === 0
+        ? `1. The price does not include rounds of changes to ${work}.`
+        : `1. The price includes ${count} to ${work}.`,
+      `2. One round is one combined list of changes, sent in writing by one named person within ${days} of receiving a draft.`,
+      '3. A change adjusts work already agreed. A new item, a new direction after written approval or a change to the brief is new work and is priced separately.',
+      '4. Work that does not match the written brief is fixed without charge and does not use up a round.',
+      rounds === 0
+        ? `5. Each round of changes costs ${rupees(extra)}. Work on it starts after a written yes.`
+        : `5. Each further round costs ${rupees(extra)}. Work on it starts after a written yes.`,
+      accept
+        ? `6. If no reply arrives within ${days}, I will send a written reminder. If there is still no reply within ${days} of that reminder, the draft is treated as accepted.`
+        : `6. If no reply arrives within ${days}, I will send a written reminder. Work then pauses, and the delivery date moves by the length of the delay.`,
+    ].join('\n');
+    const quote = rounds === 0
+      ? `No rounds of changes included. Each round: ${rupees(extra)}. My own mistakes are fixed free.`
+      : `Includes ${count} (one combined list each, sent within ${days}). Further rounds: ${rupees(extra)} each. My own mistakes are fixed free.`;
+    const notes = [];
+    if (rounds === 0) notes.push('No included round can put a client off. One included round is often an easy way to start.');
+    if (rounds > 3) notes.push(`${rounds} rounds is a lot. Check the hours below before you promise them.`);
+    if (accept) notes.push('A "treated as accepted" line can be argued about. Ask a lawyer before you rely on it, and always send the reminder.');
+    const blocks = [
+      { h: 'Your revision clause' }, { copy: text, label: 'Copy clause' },
+      { h: 'Short line for your quote' }, { copy: quote, label: 'Copy short line' },
+    ];
+    if (price > 0 && hours > 0 && per >= 0 && value('roundHours') !== '') {
+      const rows = [];
+      const list = [0, 1, rounds].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
+      list.forEach((r) => rows.push([String(r), String(Math.round((hours + r * per) * 10) / 10), rupees(price / (hours + r * per))]));
+      blocks.push({ h: 'Your pay per hour' }, { table: { head: ['Rounds used', 'Total hours', 'Pay per hour'], rows } },
+        { p: 'This divides the price by the hours. It does not take off software, fees or the time spent finding the client.' });
+    } else {
+      blocks.push({ p: 'Add the price, the job hours and the hours per round to see your pay per hour.' });
+    }
+    if (notes.length) blocks.push({ h: 'Check before you send it' }, { list: notes });
+    blocks.push({ p: 'This is a starting draft in plain words, not legal advice.' });
+    return blocks;
+  });
+</script>

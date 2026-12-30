@@ -1,0 +1,47 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="firstlakh" class="fx-tool" aria-labelledby="firstlakh-title">
+  <h2 id="firstlakh-title">First ₹10 lakh planner</h2>
+  <p>Split your savings in a safe order, with a capped amount for testing your skill. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> pay costly debt, keep six to twelve months of essential costs, pay for health cover, set a capped test amount and hold the rest in simple assets you can explain.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Savings you have (₹)<input name="cash" type="number" min="0" inputmode="decimal" placeholder="1000000" /></label>
+      <label>Card and personal loan balance (₹)<input name="debt" type="number" min="0" inputmode="decimal" placeholder="80000" /></label>
+      <label>Essential costs a month, with EMIs (₹)<input name="need" type="number" min="0" inputmode="decimal" placeholder="40000" /></label>
+      <label>Months of buffer you want (6 to 12)<input name="months" type="number" min="0" inputmode="decimal" placeholder="9" /></label>
+      <label>Health and life cover premiums for a year (₹)<input name="health" type="number" min="0" inputmode="decimal" placeholder="30000" /></label>
+      <label>Most you would spend testing your skill (₹)<input name="test" type="number" min="0" inputmode="decimal" placeholder="50000" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Split my savings</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('firstlakh', { cash: '1000000', debt: '80000', need: '40000', months: '9', health: '30000', test: '50000' }, (value, num) => {
+    if (!num('cash') || !num('need')) return 'Add your savings and essential monthly costs.';
+    const months = Math.min(12, Math.max(6, num('months') || 6));
+    let left = num('cash');
+    const take = (label, want) => { const got = Math.min(left, want); left -= got; return [label, rupees(got), got < want ? `short by ${rupees(want - got)}` : 'covered']; };
+    const rows = [take('1. Clear costly debt', num('debt')), take(`2. Buffer for ${months} months`, num('need') * months), take('3. Insurance premiums', num('health')), take('4. Capped skill test', num('test'))];
+    const short = num('cash') < num('debt') + num('need') * months + num('health') + num('test');
+    rows.push(['5. Left for simple assets or later', rupees(left), left ? 'decide slowly' : 'nothing yet']);
+    return [
+      { h: short ? 'Finish the earlier steps first' : `${rupees(left)} is left after the safety steps` },
+      { table: { head: ['Order', 'Amount', 'Status'], rows } },
+      { list: ['Keep the buffer where you can reach it within days.', 'Spend the test money in small parts and stop when you reach your limit.', 'Do not borrow to test an idea, and do not lock money into anything you cannot explain in two sentences.'] },
+      ...(num('test') && !short ? [{ h: 'How to spend the test money' }, { table: { head: ['When', 'Spend', 'What must happen'], rows: [['First', rupees(num('test') * 0.3), 'One working sample'], ['Next', rupees(num('test') * 0.3), 'One buyer pays'], ['Then', rupees(num('test') * 0.4), 'Spend only if a buyer paid']] } }] : []),
+      ...(months !== num('months') && num('months') ? [{ p: 'The buffer is kept between six and twelve months.' }] : []),
+    ];
+  });
+</script>

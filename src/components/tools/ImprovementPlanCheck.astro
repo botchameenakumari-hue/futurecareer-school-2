@@ -1,0 +1,485 @@
+---
+const goalNumbers = [1, 2, 3, 4];
+const support = [
+  { value: 'training', label: 'Training or learning time' },
+  { value: 'meetings', label: 'Set one-to-one time with a manager or mentor' },
+  { value: 'tools', label: 'Tools, data or access I need' },
+  { value: 'load', label: 'Other work reduced or moved' },
+];
+---
+
+<section class="ipc" id="plan-check" aria-labelledby="ipc-title">
+  <h2 id="ipc-title">Check your plan: goals, dates, support and savings</h2>
+  <div class="ipc-fallback" data-ipc-fallback>
+    <p>By hand: beside each goal, write the result that counts as met, the date and who checks it. Every blank is a question to send your manager in writing.</p>
+    <p>Then keep one line a week for each goal: what you did, the result, where the proof is and what your manager said.</p>
+  </div>
+
+  <form class="ipc-form" data-ipc-form hidden autocomplete="off" novalidate>
+    <p class="ipc-note">Keep the plan open and use your own phone or computer, not a work one. Nothing you type is sent or saved. Leave out client names and company data.</p>
+
+    {goalNumbers.map((n) => (
+      <fieldset>
+        <legend>{`Goal ${n}${n === 1 ? '' : ' (optional)'}`}</legend>
+        <label class="ipc-wide">The goal, as the plan words it
+          <textarea name={`goal${n}`} rows="2" maxlength="300"></textarea>
+        </label>
+        <label>What result counts as met?
+          <select name={`result${n}`}>
+            <option value="none">Nothing you can count or tick</option>
+            <option value="number">A number or target is written</option>
+            <option value="yesno">A clear done or not done is written</option>
+          </select>
+        </label>
+        <label>Does it say who or what checks it?
+          <select name={`check${n}`}>
+            <option value="no">No, or I am not sure</option>
+            <option value="yes">Yes, a named person, report or record</option>
+          </select>
+        </label>
+        <label>Can you deliver it on your own?
+          <select name={`control${n}`}>
+            <option value="mine">Mostly yes</option>
+            <option value="others">No, it depends on other people, leads or systems</option>
+          </select>
+        </label>
+      </fieldset>
+    ))}
+
+    <fieldset>
+      <legend>Dates and support</legend>
+      <label>Date the plan starts
+        <input type="date" name="start" />
+      </label>
+      <label>Date the plan ends
+        <input type="date" name="end" />
+      </label>
+      <label>Review dates before the end
+        <select name="reviews">
+          <option value="none">None written</option>
+          <option value="vague">Says "regular" or "periodic", no dates</option>
+          <option value="fixed">Dates or a fixed day are written</option>
+        </select>
+      </label>
+      <label>First review date (if written)
+        <input type="date" name="review" />
+      </label>
+      <label>Is there time for your results to show before the end?
+        <select name="time">
+          <option value="unsure">I am not sure</option>
+          <option value="yes">Yes</option>
+          <option value="no">No, results take longer than the plan</option>
+        </select>
+      </label>
+      <label>Does it say what happens at the end?
+        <select name="outcome">
+          <option value="no">No</option>
+          <option value="yes">Yes, for met and not met</option>
+        </select>
+      </label>
+      <div class="ipc-wide ipc-checks" role="group" aria-labelledby="ipc-support">
+        <p id="ipc-support">Support written in the plan (tick all)</p>
+        {support.map((item) => (
+          <label class="ipc-tick"><input type="checkbox" name="support" value={item.value} /> <span>{item.label}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>You and your money</legend>
+      <label>Savings you can reach (Rs)
+        <input type="number" name="savings" min="0" step="1000" inputmode="numeric" />
+      </label>
+      <label>Money already promised from them (Rs)
+        <input type="number" name="promised" min="0" step="1000" inputmode="numeric" />
+      </label>
+      <label>Essential costs each month (Rs)
+        <input type="number" name="costs" min="0" step="1000" inputmode="numeric" />
+      </label>
+      <label>Do you want to stay in this job?
+        <select name="stay">
+          <option value="unsure">I am not sure</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </label>
+      <label class="ipc-wide">Has anyone asked you to resign?
+        <select name="asked">
+          <option value="no">No</option>
+          <option value="yes">Yes, said or hinted</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="ipc-actions">
+      <button type="submit" class="ipc-btn ipc-btn--main">Check my plan</button>
+      <button type="button" class="ipc-btn" data-ipc-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="ipc-result" data-ipc-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="ipc-actions" data-ipc-copyrow hidden>
+    <button type="button" class="ipc-btn ipc-btn--main" data-ipc-copy="full">Copy result</button>
+    <button type="button" class="ipc-btn" data-ipc-copy="reply">Copy only the reply</button>
+    <button type="button" class="ipc-btn" data-ipc-copy="log">Copy only the weekly log</button>
+    <span class="ipc-status" data-ipc-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  /* judge-start */
+  const DAY = 86400000;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const VAGUE = ['improve', 'improved', 'improvement', 'better', 'proactive', 'ownership', 'attitude', 'communication', 'consistently', 'effectively', 'quality', 'timely', 'visibility', 'engagement'];
+  const MAX_WEEKS = 26;
+
+  function num(value) {
+    if (value === undefined || value === null || String(value).trim() === '') return null;
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  }
+  function parseDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!m) return null;
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    return new Date(t).getUTCDate() === +m[3] ? t : null;
+  }
+  const show = (t) => {
+    const d = new Date(t);
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  };
+  const short = (s) => (s.length > 70 ? s.slice(0, 67).trim() + '...' : s);
+
+  function judgeGoal(data, n) {
+    const text = String(data['goal' + n] || '').replace(/\s+/g, ' ').trim();
+    if (!text) return null;
+    const result = ['number', 'yesno'].includes(data['result' + n]) ? data['result' + n] : 'none';
+    const checker = data['check' + n] === 'yes';
+    const others = data['control' + n] === 'others';
+    const words = text.toLowerCase().match(/[a-z]+/g) || [];
+    const vague = result !== 'none' && checker ? [] : VAGUE.filter((w) => words.includes(w));
+    const status = result !== 'none' && checker ? 'Measurable' : result !== 'none' || checker ? 'Half measurable' : 'Not measurable';
+    const notes = [];
+    if (result === 'none') notes.push('No result that counts as met.');
+    if (!checker) notes.push('No agreed way to check it.');
+    if (others) notes.push('It depends on others, so ask how delays outside your control will be treated.');
+    if (vague.length) notes.push('Words open to opinion: ' + vague.join(', ') + '. Ask what you would have to do for each to count.');
+    if (result === 'number' && !/\d|\bzero\b|\ball\b|\bnone\b|\bevery\b/i.test(text)) notes.push('You marked a number, but the goal as typed shows none. Check where it is written.');
+    return { n, text, result, checker, others, vague, status, notes };
+  }
+
+  function judge(data) {
+    const goals = [1, 2, 3, 4].map((n) => judgeGoal(data, n)).filter(Boolean);
+    if (!goals.length) return { error: 'Type at least one goal from your plan. Copy its wording, even if it is vague.' };
+    const start = parseDate(data.start);
+    const end = parseDate(data.end);
+    const review = parseDate(data.review);
+    if (start !== null && end !== null && end <= start) return { error: 'The end date is not after the start date. Check both dates.' };
+    if (review !== null && ((start !== null && review < start) || (end !== null && review > end))) return { error: 'The first review date falls outside the plan dates. Check the three dates.' };
+
+    const support = [].concat(data.support || []);
+    const reviewsFixed = data.reviews === 'fixed' || review !== null;
+    const asks = [];
+    const gaps = [];
+    goals.forEach((g) => {
+      const q = [];
+      if (g.result === 'none') q.push('what result, by what date, counts as met');
+      if (!g.checker) q.push('who checks it, and from which report or record');
+      if (g.vague.length) q.push('what "' + g.vague.join('", "') + '" means as work you can see');
+      if (g.others) q.push('how delays or decisions outside my control will be treated');
+      if (q.length) asks.push('For goal ' + g.n + ' ("' + short(g.text) + '"): ' + q.join('; ') + '.');
+    });
+    const weak = goals.filter((g) => g.status !== 'Measurable').length;
+    if (weak) gaps.push(weak + ' of ' + goals.length + (goals.length === 1 ? ' goal' : ' goals') + ' cannot yet be judged fairly from the wording.');
+    if (start === null || end === null) {
+      gaps.push('The start date or end date is missing.');
+      asks.push('The start date and end date of the plan.');
+    }
+    if (!reviewsFixed) {
+      gaps.push('No fixed review dates.');
+      asks.push('The review dates before the end date, and who will attend.');
+    }
+    if (!support.length) {
+      gaps.push('No support is written down.');
+      asks.push('What support I will get, such as training, one-to-one time, access or a changed workload.');
+    }
+    if (data.time === 'no') {
+      gaps.push('Your results may not show before the end date.');
+      asks.push('Which early signs will count, since some results take longer to show than the plan lasts.');
+    } else if (data.time !== 'yes') {
+      asks.push('Whether the end date leaves enough time for each result to show.');
+    }
+    if (data.outcome !== 'yes') {
+      gaps.push('It does not say what happens at the end.');
+      asks.push('What happens at the end if the goals are met, partly met or not met.');
+    }
+
+    const headline = gaps.length
+      ? gaps.length + (gaps.length === 1 ? ' gap' : ' gaps') + ' to close in writing'
+      : 'Your plan can be checked. Now meet it and keep the proof';
+    const days = start !== null && end !== null ? Math.round((end - start) / DAY) + 1 : null;
+    const length = days === null ? 'Plan length: not counted.' : 'Plan length: ' + days + ' calendar days, ' + show(start) + ' to ' + show(end) + '.';
+
+    const reply = [
+      'Subject: My performance improvement plan - points to confirm',
+      '',
+      'Dear [manager name],',
+      '',
+      'I have received the plan' + (start === null ? '' : ' that starts on ' + show(start)) + ', and I want to meet it.',
+      '',
+    ];
+    if (asks.length) {
+      reply.push('So that we both judge it the same way, please confirm these in writing:', '', ...asks.map((a, i) => i + 1 + '. ' + a));
+    } else {
+      reply.push('My understanding of the goals is below. Please correct anything I have read wrongly:', '', ...goals.map((g, i) => i + 1 + '. ' + g.text));
+    }
+    reply.push('', 'I am confirming that I received the plan. I may reply separately to the feedback in it.', '', 'Regards,', '[your name]');
+
+    const log = ['Weekly evidence log (my own notes)', ''];
+    const goalLines = goals.map((g) => 'Goal ' + g.n + ': ' + short(g.text) + '\n  Done:\n  Result or number:\n  Proof and where it is:\n  Manager said:');
+    let weekCount = 1;
+    if (days !== null) weekCount = Math.ceil(days / 7);
+    for (let i = 0; i < Math.min(weekCount, MAX_WEEKS); i += 1) {
+      log.push(days === null ? 'Week ending: ________' : 'Week ' + (i + 1) + ', ending ' + show(Math.min(start + (i * 7 + 6) * DAY, end)), ...goalLines, '');
+    }
+    if (days === null) log.push('Copy the block above for each week.');
+    if (weekCount > MAX_WEEKS) log.push('The log stops at ' + MAX_WEEKS + ' weeks. Copy a block for later weeks.');
+
+    const savings = num(data.savings);
+    const costs = num(data.costs);
+    const promised = num(data.promised) || 0;
+    const months = savings === null || !costs ? null : Math.max(0, savings - promised) / costs;
+    const monthsText = months === null
+      ? 'Months of money: not counted. Add savings (0 is an answer) and monthly costs above 0.'
+      : 'Months of money: ' + Math.floor(months * 10) / 10 + '.';
+
+    let search;
+    if (months !== null && months < 3) {
+      search = 'Start applying now. Your money covers under three months, so a reasonable offer is worth taking while you keep looking for a better one.';
+    } else if (data.stay === 'no') {
+      search = 'Make the search your main effort outside work hours, and keep doing the plan so you are paid while you look.';
+    } else if (data.stay === 'yes') {
+      search = 'Work the plan as your main effort and run a quiet search beside it. Wanting to stay does not decide how the review ends.';
+    } else {
+      search = 'Run the plan and a quiet search side by side, and decide with evidence on your switch date.';
+    }
+    if (months === null) search += ' Count your months of money first, because it sets how choosy you can be.';
+    else if (months >= 3 && months < 6) search += ' You have some room, but less than six months, so do not wait for the final review to apply.';
+    else if (months >= 6) search += ' Six months or more gives you room to choose well. It is not a reason to delay.';
+    search += ' Do not resign without a written offer unless you have a clear plan for your income.';
+
+    const switchDate = review !== null ? review : start !== null && end !== null ? start + Math.floor((end - start) / DAY / 2) * DAY : null;
+    const switchText = (switchDate === null ? 'Set a switch date before the plan ends.' : 'Switch date: ' + show(switchDate) + (review !== null ? ' (your first review).' : ' (halfway through the plan).')) +
+      ' On that day, set your log beside each goal. If you are behind, or the measures are still not in writing, give the search more of your free time.';
+
+    const warning = data.asked === 'yes'
+      ? 'You have been asked or nudged to resign. Do not sign or send anything on the spot. Ask for the request in writing, say you need time, and speak to a labour lawyer before you answer.'
+      : '';
+
+    return { headline, warning, length, goals, gaps, monthsText, search, switchText, reply: reply.join('\n'), log: log.join('\n').trim() };
+  }
+
+  function report(r) {
+    return [
+      r.headline,
+      ...(r.warning ? ['', r.warning] : []),
+      '',
+      r.length,
+      ...r.goals.map((g) => 'Goal ' + g.n + ' (' + g.status + '): ' + g.text + (g.notes.length ? ' ' + g.notes.join(' ') : '')),
+      ...r.gaps.map((g) => '- ' + g),
+      '',
+      'Job search: ' + r.search,
+      r.monthsText,
+      r.switchText,
+      '',
+      r.reply,
+      '',
+      r.log,
+      '',
+      'General information, not legal advice.',
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.querySelector('.ipc');
+  if (root) {
+    const form = root.querySelector('[data-ipc-form]');
+    const box = root.querySelector('[data-ipc-result]');
+    const copyRow = root.querySelector('[data-ipc-copyrow]');
+    const status = root.querySelector('[data-ipc-status]');
+    const texts = { full: '', reply: '', log: '' };
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (items) => {
+      const ul = el('ul');
+      items.forEach((i) => ul.append(el('li', i)));
+      return ul;
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      data.support = fd.getAll('support');
+      const r = judge(data);
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'ipc-head'));
+      } else {
+        box.append(el('p', r.headline, 'ipc-head'));
+        if (r.warning) box.append(el('p', r.warning, 'ipc-warn'));
+        box.append(el('p', r.length));
+        box.append(el('h3', 'Your goals as written'), list(r.goals.map((g) => 'Goal ' + g.n + ': ' + g.status + '. ' + (g.notes.join(' ') || 'Result and check are both written.'))));
+        if (r.gaps.length) box.append(el('h3', 'Gaps in the plan'), list(r.gaps));
+        box.append(el('h3', 'Your job search decision'), el('p', r.search), el('p', r.monthsText), el('p', r.switchText));
+        box.append(el('h3', 'Reply to send your manager'), el('pre', r.reply));
+        const details = el('details');
+        details.append(el('summary', 'Show your weekly evidence log'), el('pre', r.log));
+        box.append(details);
+        texts.full = report(r);
+        texts.reply = r.reply;
+        texts.log = r.log;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', hide);
+
+    root.querySelector('[data-ipc-clear]').addEventListener('click', () => {
+      form.reset();
+      hide();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelectorAll('[data-ipc-copy]').forEach((button) => {
+      button.addEventListener('click', () => copy(texts[button.dataset.ipcCopy]));
+    });
+
+    form.hidden = false;
+    root.querySelector('[data-ipc-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .ipc {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .ipc h2 { margin-top: 0; }
+  .ipc [hidden] { display: none !important; }
+  .ipc-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .ipc fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    min-width: 0;
+    margin: 1rem 0 0;
+    padding: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+  }
+  .ipc legend { padding: 0 0.4rem; font-weight: 700; color: #e5b84a; }
+  .ipc label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .ipc .ipc-wide { grid-column: 1 / -1; }
+  .ipc-checks p { margin: 0 0 0.3rem; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
+  .ipc .ipc-tick { flex-direction: row; justify-content: flex-start; align-items: center; min-height: 44px; gap: 0.6rem; }
+  .ipc .ipc-tick input { width: 20px; height: 20px; min-height: 0; flex: 0 0 auto; accent-color: #2dd4bf; }
+  .ipc input,
+  .ipc select,
+  .ipc textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .ipc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .ipc-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ipc-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .ipc input:focus-visible,
+  .ipc select:focus-visible,
+  .ipc textarea:focus-visible,
+  .ipc summary:focus-visible,
+  .ipc-btn:focus-visible,
+  .ipc-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .ipc-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .ipc-head { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .ipc-warn { padding: 0.7rem 0.9rem; border-left: 3px solid #f87171; background: rgba(248, 113, 113, 0.08); }
+  .ipc-result summary { min-height: 44px; cursor: pointer; font-weight: 600; }
+  .ipc-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .ipc { padding: 0.9rem; }
+    .ipc fieldset { grid-template-columns: 1fr; padding: 0.7rem; }
+  }
+</style>

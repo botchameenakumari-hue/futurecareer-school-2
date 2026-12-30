@@ -1,0 +1,14 @@
+---
+interface Props { cover: { key: string; alt: string } }
+const { cover } = Astro.props;
+---
+<figure class="directory-cover">
+  <img src={"/images/blog/individual-portraits/" + cover.key + ".webp"} alt={cover.alt} width="720" height="1080" decoding="async" fetchpriority="high" />
+</figure>
+<style>
+  .directory-cover { margin: 0; width: min(100%, 270px); justify-self: end; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; }
+  @media (max-width: 680px) {
+    .directory-cover { width: min(42%, 155px); justify-self: start; }
+  }
+</style>

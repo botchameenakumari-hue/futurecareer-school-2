@@ -1,0 +1,435 @@
+---
+---
+
+<section id="joining-date-request" class="jdr" aria-labelledby="jdr-title">
+  <h3 id="jdr-title">Joining date request builder</h3>
+  <p>Fill in your dates and your real reason. You get the email, the latest day to send it and your plan for a no. Your answers stay in this browser; on a shared computer, press Clear when you finish.</p>
+
+  <noscript>
+    <p><strong>The builder needs JavaScript. Write your email with these lines instead:</strong></p>
+    <ol>
+      <li>Subject: Request to change joining date: (your name), (role)</li>
+      <li>Thank you for the offer for (role). My joining date is (offered date).</li>
+      <li>(Your real reason, in one sentence.)</li>
+      <li>Could I join on (new date) instead? I can (what you will do in return).</li>
+      <li>Please confirm in writing. I understand the offered date stands until you do.</li>
+    </ol>
+    <p>Send it today. If there is no reply, call HR well before the offered date.</p>
+  </noscript>
+
+  <form class="jdr-form" novalidate hidden>
+    <div class="jdr-grid">
+      <label for="jdr-me">Your name<input id="jdr-me" name="me" autocomplete="off" /></label>
+      <label for="jdr-hr">HR contact's name (optional)<input id="jdr-hr" name="hr" autocomplete="off" /></label>
+      <label for="jdr-company">Company<input id="jdr-company" name="company" autocomplete="off" /></label>
+      <label for="jdr-role">Role in your offer<input id="jdr-role" name="role" autocomplete="off" /></label>
+      <label for="jdr-offered">Offered joining date<input id="jdr-offered" name="offered" type="date" /></label>
+      <label for="jdr-wanted">Date you want to join<input id="jdr-wanted" name="wanted" type="date" /></label>
+    </div>
+    <label for="jdr-middle">A date between the two that you could manage if they refuse (optional)<input id="jdr-middle" name="middle" type="date" /></label>
+    <label for="jdr-reason">Your real reason
+      <select id="jdr-reason" name="reason">
+        <option value="">Choose one</option>
+        <option value="notice">Notice period at my current job</option>
+        <option value="exam">College or university exam</option>
+        <option value="health">Health or family matter</option>
+        <option value="move">Moving city or waiting for documents</option>
+        <option value="wait">Waiting for another result or offer</option>
+        <option value="break">I want a break first</option>
+        <option value="other">Something else</option>
+      </select>
+    </label>
+    <label for="jdr-detail">Your reason in one true sentence (needed for the last three choices)<textarea id="jdr-detail" name="detail" rows="3" placeholder="My final semester exams run from 4 to 18 January."></textarea></label>
+    <div class="jdr-grid">
+      <label for="jdr-proof">Proof of the reason
+        <select id="jdr-proof" name="proof">
+          <option value="none">I have none</option>
+          <option value="have">I can attach it now</option>
+          <option value="later">I can get it soon</option>
+        </select>
+      </label>
+      <label for="jdr-accepted">Have you accepted the offer?
+        <select id="jdr-accepted" name="accepted">
+          <option value="">Choose one</option>
+          <option value="yes">Yes</option>
+          <option value="no">Not yet</option>
+        </select>
+      </label>
+    </div>
+    <label for="jdr-resigned" data-jdr-for="notice">Have you resigned from your current job?
+      <select id="jdr-resigned" name="resigned">
+        <option value="yes">Yes</option>
+        <option value="no">Not yet</option>
+      </select>
+    </label>
+    <fieldset>
+      <legend>What can you truly offer in return?</legend>
+      <label class="jdr-tick"><input type="checkbox" name="docs" /> <span>Send my documents and forms now</span></label>
+      <label class="jdr-tick"><input type="checkbox" name="training" /> <span>Do pre-joining reading or online training before I join</span></label>
+      <label class="jdr-tick" data-jdr-for="exam health move"><input type="checkbox" name="days" /> <span>If needed, join on the offered date and take only the days I need, without pay</span></label>
+      <label class="jdr-tick" data-jdr-for="notice"><input type="checkbox" name="buyout" /> <span>Ask my current employer for early release or a notice buyout</span></label>
+    </fieldset>
+    <div class="jdr-grid">
+      <label for="jdr-reply">Working days HR may take to answer<input id="jdr-reply" name="reply" type="number" min="1" max="20" value="3" inputmode="numeric" /></label>
+      <label for="jdr-act">Working days you would need if the answer is no<input id="jdr-act" name="act" type="number" min="0" max="60" value="5" inputmode="numeric" /></label>
+    </div>
+    <p class="jdr-hint">3 and 5 are starting guesses, not company rules. Change them to match your case.</p>
+    <div class="jdr-actions">
+      <button type="submit" class="jdr-primary">Build my email and plan</button>
+      <button type="button" data-jdr="example">Try a made-up example</button>
+      <button type="button" data-jdr="clear">Clear</button>
+    </div>
+    <p class="jdr-error" role="alert" hidden></p>
+  </form>
+
+  <div class="jdr-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // jdr-logic-start
+  type Input = {
+    me: string; hr: string; company: string; role: string; offered: string; wanted: string; middle: string;
+    reason: string; detail: string; proof: string; accepted: string; resigned: string;
+    docs: boolean; training: boolean; days: boolean; buyout: boolean;
+    reply: string; act: string; today: string;
+  };
+
+  const DAY = 86400000;
+  const toTime = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  const toIso = (t: number) => new Date(t).toISOString().slice(0, 10);
+  const isWeekend = (t: number) => [0, 6].includes(new Date(t).getUTCDay());
+
+  function longDate(iso: string) {
+    const t = new Date(toTime(iso));
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return `${days[t.getUTCDay()]}, ${t.getUTCDate()} ${months[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
+  }
+
+  // Monday to Friday only. Company holidays are not known here.
+  function minusWorkingDays(iso: string, n: number) {
+    let t = toTime(iso);
+    let left = n;
+    while (left > 0) {
+      t -= DAY;
+      if (!isWeekend(t)) left -= 1;
+    }
+    return toIso(t);
+  }
+
+  function sentence(s: string) {
+    const t = s.trim().replace(/\s+/g, ' ');
+    return !t || /[.!?]$/.test(t) ? t : t + '.';
+  }
+
+  function missing(d: Input): [string, string] | null {
+    if (!d.me.trim()) return ['me', 'Add your name.'];
+    if (!d.company.trim()) return ['company', 'Add the company name.'];
+    if (!d.role.trim()) return ['role', 'Add the role written in your offer.'];
+    if (!d.offered) return ['offered', 'Add the offered joining date.'];
+    if (!d.wanted) return ['wanted', 'Add the date you want to join. HR cannot approve an open-ended delay.'];
+    if (toTime(d.wanted) <= toTime(d.offered)) return ['wanted', 'The date you want must be after the offered date.'];
+    if (d.middle && (toTime(d.middle) <= toTime(d.offered) || toTime(d.middle) >= toTime(d.wanted))) return ['middle', 'The in-between date must fall after the offered date and before the date you want. Or leave it empty.'];
+    if (toTime(d.wanted) <= toTime(d.today)) return ['wanted', 'The date you want must be in the future.'];
+    if (!d.reason) return ['reason', 'Choose your real reason.'];
+    if (['wait', 'break', 'other'].includes(d.reason) && d.detail.trim().split(/\s+/).filter(Boolean).length < 4) return ['detail', 'Write your reason as one true sentence of at least four words.'];
+    if (!d.accepted) return ['accepted', 'Choose whether you have accepted the offer.'];
+    if (!/^\d+$/.test(d.reply) || Number(d.reply) < 1 || Number(d.reply) > 20) return ['reply', 'Enter 1 to 20 working days for the HR answer.'];
+    if (!/^\d+$/.test(d.act) || Number(d.act) > 60) return ['act', 'Enter 0 to 60 working days for your backup.'];
+    return null;
+  }
+
+  function build(d: Input) {
+    const me = d.me.trim();
+    const hi = d.hr.trim() ? `Dear ${d.hr.trim()},` : 'Dear HR Team,';
+    const role = d.role.trim();
+    const company = d.company.trim();
+    const offered = longDate(d.offered);
+    const wanted = longDate(d.wanted);
+    const gap = Math.round((toTime(d.wanted) - toTime(d.offered)) / DAY);
+    const latest = minusWorkingDays(d.offered, Number(d.reply) + Number(d.act));
+
+    let timing: string;
+    let sendBy: string;
+    if (toTime(d.offered) < toTime(d.today)) {
+      timing = 'passed';
+      sendBy = `The offered date has passed. Call HR now, then send the email as a written record.`;
+    } else if (d.offered === d.today) {
+      timing = 'today';
+      sendBy = `The offered date is today. Call HR before the reporting time, then send the email.`;
+    } else if (toTime(latest) <= toTime(d.today)) {
+      timing = 'late';
+      sendBy = `Send it today and call HR. By your own numbers there is no spare time left.`;
+    } else {
+      timing = 'ok';
+      sendBy = `Latest day to send: ${longDate(latest)}. Sending today is better, because it gives HR more time to say yes.`;
+    }
+
+    const warnings: string[] = [];
+    if (isWeekend(toTime(d.wanted))) warnings.push('The date you want is a Saturday or Sunday. Check that the company takes joiners that day.');
+    if (gap > 30) warnings.push(`You are asking for ${gap} extra days. A long delay is harder to approve, so name the earliest date you can truly keep.`);
+    if (d.proof === 'none') warnings.push('You have no proof to send. See if anything written can support your reason, such as a timetable or a relieving letter.');
+    if (d.reason === 'wait') warnings.push('You are asking them to wait while you may choose someone else. Expect a no, and never invent a different reason.');
+    if (d.reason === 'break') warnings.push('A break is a weak reason to the company. Only ask if you would accept losing this offer.');
+    if (d.reason === 'notice' && d.resigned === 'no') warnings.push('Do not resign until the new employer has confirmed your joining date in writing.');
+    if (d.accepted === 'no') warnings.push('You have not accepted yet. Settle the date first and ask for a revised offer letter that shows it.');
+
+    const reasons: Record<string, string> = {
+      notice: `My notice period at my current employer ${d.resigned === 'no' ? 'would' : 'does'} not end in time for that date.`,
+      exam: 'I have college exams that clash with that date.',
+      health: 'I have a health or family matter that needs my time before I can start.',
+      move: 'My move or my documents will not be ready by that date.',
+    };
+    const offers: string[] = [];
+    if (d.docs) offers.push('send my documents and joining forms now');
+    if (d.training) offers.push('complete any pre-joining reading or online training before I join');
+    if (d.buyout && d.reason === 'notice') offers.push('ask my current employer for early release or a notice buyout and share their answer');
+    const canTakeDays = d.days && ['exam', 'health', 'move'].includes(d.reason) && d.offered > d.today;
+
+    const lines = [
+      `Subject: Request to change joining date: ${me}, ${role}`,
+      '',
+      hi,
+      '',
+      d.accepted === 'yes'
+        ? `Thank you again for the offer for the ${role} role at ${company}. I have accepted it, and my joining date is ${offered}.`
+        : `Thank you for the offer for the ${role} role at ${company}. The joining date given is ${offered}. I am interested in the role and want to settle the date before I accept.`,
+      '',
+      sentence(d.detail) || reasons[d.reason],
+      `Could I join on ${wanted} instead?`,
+    ];
+    if (d.proof === 'have') lines.push('I have attached proof.');
+    if (d.proof === 'later') lines.push('I can send proof as soon as I receive it.');
+    if (offers.length) lines.push('', 'Meanwhile, I can ' + offers.join('; ') + '.');
+    if (d.middle) lines.push('', `If ${wanted} is not possible, I can join on ${longDate(d.middle)}.`);
+    if (canTakeDays) lines.push('', `If the date cannot move, I could join on ${offered} and take only the days I need, without pay, if your policy allows it.`);
+    lines.push(
+      '',
+      timing === 'passed'
+        ? 'Please let me know in writing whether this works.'
+        : d.accepted === 'yes'
+        ? 'Please confirm in writing whether this works. I understand that the offered date stands until you do.'
+        : 'Please let me know in writing whether this works. If it does, I request a revised offer letter with the new date.',
+      '',
+      'Thank you,',
+      me,
+    );
+    const email = lines.join('\n');
+
+    const steps: Record<string, string> = {
+      notice: 'Ask your current manager in writing for an earlier release, and check your appointment letter for the buyout term. Do not just stop going to work.',
+      exam: 'Ask for leave on the exam days only. Check whether your offer depends on passing this exam: if it does, tell HR that in writing.',
+      health: 'Ask for a shorter delay, a few days off after joining or remote first days. If your health cannot take the date, say so plainly and put health first.',
+      move: 'Ask to join on the offered date and submit the pending papers later, or to work remotely at first.',
+      wait: 'Choose now: join on the offered date, or decline politely. Do not accept and then fail to appear.',
+      break: 'Join on the offered date and plan leave later, unless you are ready to give up this offer.',
+      other: 'Ask what date or arrangement they can offer, then choose between that and declining.',
+    };
+    const refusal = [
+      ...(d.middle ? [`If their answer does not mention ${longDate(d.middle)}, ask about that date once.`] : []),
+      steps[d.reason],
+      'Answer within a day. An employer can withdraw an offer, and a missed joining date with no agreement puts yours at real risk.',
+    ];
+
+    const followUp = [
+      hi,
+      '',
+      `I am following up on my request to move my joining date for the ${role} role from ${offered} to ${wanted}. Could you let me know your answer today or tomorrow, so that I can plan?`,
+      '',
+      'Thank you,',
+      me,
+    ].join('\n');
+    const keep = [
+      hi,
+      '',
+      `Thank you for checking. I ${d.accepted === 'yes' ? 'will' : 'accept the offer and will'} join on ${offered} as planned.`,
+      '',
+      me,
+    ].join('\n');
+    const decline = [
+      hi,
+      '',
+      `Thank you for considering my request. I cannot join on ${offered}, so I have to ${d.accepted === 'yes' ? 'withdraw my acceptance of' : 'decline'} the ${role} offer. I am sorry for the trouble and wanted to tell you early.`,
+      '',
+      me,
+    ].join('\n');
+
+    const headline = timing === 'ok' ? 'Send your request now, with a firm new date' : timing === 'late' ? 'Send it today and follow it with a call' : 'Call HR first, then put it in writing';
+    return { timing, latest, gap, headline, sendBy, warnings, email, followUp, refusal, keep, decline };
+  }
+  // jdr-logic-end
+
+  const root = document.querySelector<HTMLElement>('#joining-date-request');
+  const form = root?.querySelector<HTMLFormElement>('.jdr-form');
+  const out = root?.querySelector<HTMLDivElement>('.jdr-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.jdr-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-joining-date';
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const names = ['me', 'hr', 'company', 'role', 'offered', 'wanted', 'middle', 'reason', 'detail', 'proof', 'accepted', 'resigned', 'reply', 'act'];
+    const ticks = ['docs', 'training', 'days', 'buyout'];
+
+    const read = () => {
+      const data: Record<string, string | boolean> = {};
+      names.forEach((n) => (data[n] = field(n).value));
+      ticks.forEach((n) => (data[n] = field(n).checked));
+      return data;
+    };
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(read())); } catch {}
+    };
+    const sync = () => {
+      const reason = field('reason').value;
+      form.querySelectorAll<HTMLElement>('[data-jdr-for]').forEach((node) => {
+        node.hidden = !(node.dataset.jdrFor || '').split(' ').includes(reason);
+      });
+    };
+    const fill = (data: Record<string, unknown>) => {
+      names.forEach((n) => { if (typeof data[n] === 'string') field(n).value = data[n] as string; });
+      ticks.forEach((n) => { field(n).checked = data[n] === true; });
+      sync();
+    };
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+    sync();
+
+    const reset = () => {
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+    };
+
+    const el = (tag: string, content: string, cls?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = content;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const copyButton = (label: string, content: string) => {
+      const wrap = el('div', '', 'jdr-copy');
+      const button = el('button', label) as HTMLButtonElement;
+      button.type = 'button';
+      const status = el('span', '', 'jdr-status');
+      status.setAttribute('role', 'status');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(content);
+          status.textContent = 'Copied.';
+        } catch {
+          let box = wrap.querySelector('textarea');
+          if (!box) {
+            box = document.createElement('textarea');
+            box.rows = 10;
+            box.readOnly = true;
+            box.setAttribute('aria-label', 'Text ready to copy');
+            wrap.append(box);
+          }
+          box.value = content;
+          box.select();
+          status.textContent = 'Copy the selected text below.';
+        }
+      });
+      wrap.append(button, status);
+      return wrap;
+    };
+
+    const list = (items: string[]) => {
+      const node = el('ul', '');
+      items.forEach((i) => node.append(el('li', i)));
+      return node;
+    };
+    const block = (title: string, text: string, label: string) => [el('h4', title), el('pre', text, 'jdr-note'), copyButton(label, text)];
+
+    const show = (input: Input) => {
+      const r = build(input);
+      out.replaceChildren();
+      out.append(el('h4', r.headline), el('p', r.sendBy, 'jdr-next'));
+      if (r.warnings.length) out.append(el('p', 'Fix or weigh these:'), list(r.warnings));
+      out.append(...block('Your email', r.email, 'Copy email'));
+      out.append(el('h4', 'If HR says no'), list(r.refusal));
+      out.append(...block('No reply yet? Send this and call', r.followUp, 'Copy follow-up'));
+      if (r.timing !== 'passed') out.append(...block('Reply if you will keep the offered date', r.keep, 'Copy this reply'));
+      out.append(...block('Reply if you cannot join', r.decline, 'Copy decline'));
+      const summary = [
+        r.headline, r.sendBy, ...r.warnings.map((w) => '- ' + w),
+        '', 'EMAIL', r.email,
+        '', 'IF HR SAYS NO', ...r.refusal.map((s) => '- ' + s),
+        '', 'NO REPLY', r.followUp,
+        ...(r.timing === 'passed' ? [] : ['', 'KEEPING THE DATE', r.keep]),
+        '', 'CANNOT JOIN', r.decline,
+      ].join('\n');
+      out.append(copyButton('Copy result', summary));
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      reset();
+      const now = new Date();
+      const pad = (x: number) => String(x).padStart(2, '0');
+      const input = { ...read(), today: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` } as unknown as Input;
+      const problem = missing(input);
+      if (problem) {
+        out.hidden = true;
+        err.textContent = problem[1];
+        err.hidden = false;
+        field(problem[0]).setAttribute('aria-invalid', 'true');
+        field(problem[0]).focus();
+        return;
+      }
+      save();
+      show(input);
+    });
+    form.addEventListener('input', () => { out.hidden = true; sync(); save(); });
+    form.querySelector('[data-jdr="example"]')?.addEventListener('click', () => {
+      form.reset();
+      const day = (n: number) => {
+        const t = new Date(Date.now() + n * 86400000);
+        while ([0, 6].includes(t.getDay())) t.setDate(t.getDate() + 1);
+        return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+      };
+      fill({ me: 'Arjun', hr: 'Priya', company: 'Example Retail Ltd', role: 'Data Analyst', offered: day(21), wanted: day(35), middle: day(28), reason: 'exam', detail: 'My final semester exams run past the offered date.', proof: 'have', accepted: 'yes', resigned: 'yes', reply: '3', act: '5', docs: true, training: true, days: true });
+      form.requestSubmit();
+    });
+    form.querySelector('[data-jdr="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      reset();
+      sync();
+      out.replaceChildren();
+      out.hidden = true;
+      field('me').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #joining-date-request { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #joining-date-request h3 { margin-top: 1.2rem; }
+  #joining-date-request label { display: block; margin: .8rem 0; min-width: 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #joining-date-request input:not([type="checkbox"]), #joining-date-request select, #joining-date-request textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #joining-date-request [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  #joining-date-request fieldset { margin: .8rem 0; padding: .2rem .8rem; min-width: 0; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; }
+  #joining-date-request legend { padding: 0 .3rem; font-size: 14.5px; font-weight: 700; color: #fff; }
+  #joining-date-request .jdr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .7rem; align-items: end; }
+  #joining-date-request .jdr-tick { display: flex; gap: .65rem; align-items: center; min-height: 44px; }
+  #joining-date-request .jdr-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #joining-date-request .jdr-hint { font-size: 13.5px; color: rgba(255,255,255,.65); }
+  #joining-date-request .jdr-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #joining-date-request button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #joining-date-request .jdr-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #joining-date-request :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #joining-date-request .jdr-error { color: #fca5a5; }
+  #joining-date-request .jdr-result { margin-top: 1.2rem; }
+  #joining-date-request .jdr-next { font-weight: 700; }
+  #joining-date-request .jdr-note { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.65; padding: .9rem; border-radius: 10px; background: #0a0f1e; color: #fff; border: 1px solid rgba(255,255,255,.18); }
+  #joining-date-request .jdr-copy { margin: .7rem 0; }
+  #joining-date-request .jdr-status { margin-left: .7rem; font-size: 14px; }
+  #joining-date-request [hidden] { display: none !important; }
+  @media (max-width: 560px) { #joining-date-request { padding-left: .8rem; padding-right: .8rem; } #joining-date-request .jdr-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

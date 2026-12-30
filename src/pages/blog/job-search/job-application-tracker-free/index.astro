@@ -1,0 +1,198 @@
+---
+import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+import JobApplicationTracker from '../../../../components/tools/JobApplicationTracker.astro';
+
+const title = 'Job Application Tracker: Free, Shows What to Do Today';
+const description = 'Free job application tracker for India: add company, role, route and dates, see what to do today and export CSV. No sign-up. Saved in your browser only.';
+const canonical =
+  'https://futurecareerschool.com/blog/job-search/job-application-tracker-free/';
+const publishedDateISO = '2026-12-27';
+const publishedDateLabel = '27 December 2026';
+const authorName = 'Allu Vagdevi';
+const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
+const authorRole = 'Career researcher and writer';
+
+const jumpLinks = [
+  { id: 'tracker', label: 'Tracker and today list' },
+  { id: 'status', label: 'What to do at each status' },
+  { id: 'follow-up', label: 'Follow up once' },
+  { id: 'numbers', label: 'Read your numbers' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const statusRows = [
+  { status: 'To apply', next: 'Match the notice to your experience and attach one work sample', date: 'The day you will send it' },
+  { status: 'Applied, no reply yet', next: 'One short follow-up to a named person', date: 'The date they gave. If none, one that gives them time to read it' },
+  { status: 'A person replied', next: 'Answer with joining date, location, pay expectation and free times', date: 'Today' },
+  { status: 'Screening call', next: 'Prepare a one-minute answer on why this role', date: 'The day of the call' },
+  { status: 'Interview', next: 'Practise one piece of work aloud, then thank them afterwards', date: 'Interview day, then the date they said they would answer' },
+  { status: 'Offer', next: 'Get it in writing, check it is real and compare it', date: 'The last day to answer' },
+  { status: 'Rejected or closed', next: 'Nothing to send. Write down what was asked and move on', date: 'None' },
+];
+
+const faqItems = [
+  {
+    q: 'Is this job application tracker free?',
+    a: 'Yes. There is no sign-up and no payment. Your entries are saved in the browser you use, and they are not sent to us.',
+  },
+  {
+    q: 'Will I lose my list if I close the tab?',
+    a: 'Your list stays in a normal browser window. Clearing browser data erases it, a private window does not keep it and another device will not show it. Browsers can also remove saved data, so export a CSV now and then.',
+  },
+  {
+    q: 'Can I open the file in Excel or Google Sheets?',
+    a: 'Yes. Export CSV, then open the file in Excel or import it into Google Sheets. The export is a copy, and the tracker does not read it back.',
+  },
+  {
+    q: 'What should I track for each job application?',
+    a: 'Company, role, route, date applied, status and the next action date are enough to start. The last one matters most, because it tells you what to do and when.',
+  },
+  {
+    q: 'When should I follow up on a job application?',
+    a: 'Follow any date or instruction in the notice first. If there is none, give them time to read your application, write once to a named person, and close the entry if nothing comes back.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BlogPostLayout
+  answerFirst
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="job-search"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  jsonLdExtras={[faqJsonLd]}
+>
+  <p class="lead-para">A job application tracker is one list of every job you applied to, with <strong>a next action and a date for each one</strong>. Use the free one below: add the job, then do what it shows for today.</p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>Track six things: company, role, route, date, status and next action date.</li>
+      <li>Aim for jobs that <strong>build your high-income skill portfolio</strong>. A long list alone is not progress. The aim is work that moves you towards early financial freedom.</li>
+      <li>Next step: add your open applications and clear today's list.</li>
+    </ul>
+  </div>
+
+  <p>See more <a href="/blog/job-search/">job search guides</a>, or get <a href="/services/career-counselling-and-career-guidance/career-coaching-for-freshers/">career coaching for freshers</a> if you are unsure which role to chase.</p>
+
+  <nav class="jump-nav" aria-label="Article sections">
+    <p class="jump-nav__label">Jump to section</p>
+    <ul>
+      {jumpLinks.map((item) => (<li><a href={`#${item.id}`}>{item.label}</a></li>))}
+    </ul>
+  </nav>
+
+  <h2 id="tracker">Job application tracker: add a job, then do today's list</h2>
+
+  <p>A screening call is a first talk with a recruiter or HR. If a job went to a call or interview and then ended, save that stage first and then mark it rejected, so your counts stay right.</p>
+
+  <JobApplicationTracker />
+
+  <figure class="step-visual">
+    <img src="/images/blog/job-search/job-application-tracker-free/what-each-tracker-status-asks-of-you.svg" alt="What each tracker status asks of you: Applied (Set the next action date); No reply (One follow-up, then close it); Call or test (Prepare one two-minute work story); Closed (Note the reason and the pattern)" width="360" height="324" loading="lazy" decoding="async" />
+    <figcaption>Read your counts before you send more. Many applications with no calls is a proof or targeting problem, not an effort problem.</figcaption>
+  </figure>
+
+  <h2 id="status">What to do at each status</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Your next action</th><th>Date to set</th></tr></thead>
+      <tbody>
+        {statusRows.map((row) => (
+          <tr>
+            <td data-label="Status"><strong>{row.status}</strong></td>
+            <td data-label="Your next action">{row.next}</td>
+            <td data-label="Date to set">{row.date}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p>For an offer, see <a href="/blog/job-search/how-to-check-job-offer-letter-real-or-fake/">how to check an offer letter</a> and <a href="/blog/job-search/how-to-compare-two-job-offers/">how to compare two offers</a>. Do not pay anyone to get an interview or an offer.</p>
+
+  <h2 id="follow-up">Follow up once, then close it</h2>
+
+  <p>A follow-up should give the person something new to check. Change the brackets and keep only what is true.</p>
+
+  <blockquote>Hello [name], I applied for the [role] opening on [date] because [one true thing about the team or role]. I have since finished [one piece of work] that shows [what it does]: [link]. Is the role still open?</blockquote>
+
+  <p>If nothing comes back, mark it closed. After an interview the timing is different, so use the <a href="/blog/interviews/follow-up-email-after-interview-no-response/">interview follow-up planner</a>.</p>
+
+  <h2 id="numbers">Read your numbers before you send more</h2>
+
+  <p>The tracker counts replies, calls, interviews and offers for each route. Automatic emails and rejections are not replies.</p>
+
+  <div class="rich-list">
+    <div class="rich-list-item"><p><strong>One route gets more replies:</strong> give it more of your time and count again. A few applications prove little.</p></div>
+    <div class="rich-list-item"><p><strong>Many sent, almost nothing back:</strong> stop sending the same thing. Run the <a href="/blog/job-search/not-getting-interview-calls-what-to-fix/">interview calls check</a> to find the stage that fails.</p></div>
+    <div class="rich-list-item"><p><strong>Referrals are at zero:</strong> many good jobs are filled that way before they are advertised. Learn <a href="/blog/job-search/how-to-ask-for-a-job-referral/">how to ask for a referral</a>.</p></div>
+  </div>
+
+  <div class="honest-take">
+    <p class="honest-take__label">Honest take</p>
+    <p><strong>Your skill portfolio grows from work you finish, not from forms you send.</strong> Keep time for one sample that the roles on your list would care about. AI can help draft a note, but do not let it mass-apply or claim work you cannot explain.</p>
+  </div>
+
+  <p>A first job can take longer than three months, even after you learn a skill well. If you need income now, a reasonable job buys you time, and you can keep applying for a better one.</p>
+
+  <h3>Related guides</h3>
+
+  <ul>
+    <li><a href="/blog/job-search/cold-email-for-internship-with-proof/">Cold email for internship</a>: openings for the direct route.</li>
+    <li><a href="/blog/job-search/how-to-get-a-job-without-experience-india/">Job without experience</a>: what to show when your history is empty.</li>
+    <li><a href="/blog/interviews/interview-preparation-for-freshers-india/">Interview preparation for freshers</a>: for the rows that reach an interview.</li>
+  </ul>
+
+  <p>Alongside private portals, you can register free on the government's <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">National Career Service</a> portal. Add it as one more route in your tracker and judge it by the replies it brings.</p>
+
+  <h2 id="faq">Job application tracker FAQs</h2>
+
+  <div class="faq-accordion">
+    {faqItems.map((item) => (
+      <details class="faq-item" open>
+        <summary>{item.q}</summary>
+        <div class="faq-a">{item.a}</div>
+      </details>
+    ))}
+  </div>
+
+  <style>
+    h2[id] { scroll-margin-top: 108px; }
+    .jump-nav, .honest-take { margin: 1.5rem 0; padding: 1.1rem 1.2rem; border-radius: 16px; }
+    .jump-nav { border: 1px solid rgba(45, 212, 191, 0.22); background: rgba(45, 212, 191, 0.05); }
+    .jump-nav__label, .honest-take__label { font-size: 11px !important; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #2dd4bf !important; margin: 0 0 0.6rem !important; }
+    .jump-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; list-style: none; margin: 0; padding: 0; }
+    .jump-nav li { margin: 0 !important; }
+    .honest-take { border-left: 3px solid #e5b84a; background: rgba(229, 184, 74, 0.05); }
+    .honest-take__label { color: #e5b84a !important; }
+    blockquote { margin: 1.3rem 0; padding: 1rem 1.2rem; border-left: 3px solid #2dd4bf; background: rgba(45, 212, 191, 0.06); border-radius: 0 12px 12px 0; overflow-wrap: anywhere; }
+    .rich-list { display: grid; gap: 0.9rem; margin: 1.3rem 0; }
+    .rich-list-item { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); }
+    .rich-list-item { transition: transform 0.18s ease; }
+    .rich-list-item:hover { transform: translateY(-2px); }
+    .rich-list-item p { margin: 0 !important; }
+    .rich-list-item:nth-child(1) { border-left: 3px solid #2dd4bf; }
+    .rich-list-item:nth-child(2) { border-left: 3px solid #e5b84a; }
+    .rich-list-item:nth-child(3) { border-left: 3px solid #a78bfa; }
+    @media (max-width: 700px) {
+      .jump-nav ul { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</BlogPostLayout>

@@ -1,0 +1,123 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="start-plan" class="fx-tool" aria-labelledby="nm-title">
+  <h2 id="nm-title">Build your no-money starter plan</h2>
+  <p>Put in one task you can finish for someone. You get a first offer message, your earning per hour, the gaps to close and a stop rule. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the list, the message and the hour sum in the sections below.</p></noscript>
+  <form class="nm-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>What you can finish (start with a verb)<input name="task" type="text" maxlength="90" placeholder="turn shop bills into a clean expense sheet" /></label>
+      <label>Who it is for<input name="who" type="text" maxlength="60" placeholder="small grocery shops" /></label>
+      <label>Price for one job (₹)<input name="price" type="number" min="0" inputmode="decimal" /></label>
+      <label>Your costs for one job (₹)<input name="cost" type="number" min="0" inputmode="decimal" /></label>
+      <label>All hours for one job, with finding, messages and changes<input name="hours" type="number" min="0" step="0.5" inputmode="decimal" /></label>
+      <label>Hours a week you can really give<input name="week" type="number" min="0" max="100" inputmode="decimal" /></label>
+      <label>Money you must spend before the first payment (₹)<input name="spend" type="number" min="0" inputmode="decimal" /></label>
+      <label>Most you could lose and still pay your bills (₹)<input name="loss" type="number" min="0" inputmode="decimal" /></label>
+    </div>
+    <fieldset class="fx-set nm-have">
+      <legend>What you already have</legend>
+      <label><input type="checkbox" name="h" value="a phone or computer that can do this task" /> A phone or computer that can do the task</label>
+      <label><input type="checkbox" name="h" value="a way to reach people and send the work" /> A way to reach people and send the work</label>
+      <label><input type="checkbox" name="h" value="one sample, marked as practice" /> One sample, marked as practice</label>
+      <label><input type="checkbox" name="h" value="one person who can check your work" /> One person who can check my work</label>
+      <label><input type="checkbox" name="h" value="a list of possible customers" /> A list of people who may need it</label>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Make my plan</button>
+      <button type="button" data-nm="example">Try a made-up example</button>
+      <button type="button" data-nm="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result nm-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+<style is:global>
+  .fx-tool .nm-have label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: .2rem 0; }
+  .fx-tool .nm-have input { flex: 0 0 22px; width: 22px; min-height: 22px; height: 22px; margin: 0; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#start-plan');
+  const form = root?.querySelector('.nm-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.nm-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const raw = (n) => f(n).value.trim();
+    const rs = (n) => (n < 0 ? '-₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const task = raw('task').replace(/[.!]+$/, '').replace(/^I can /i, '');
+      const who = raw('who').replace(/[.!]+$/, '');
+      const names = ['price', 'cost', 'hours', 'week', 'spend', 'loss'];
+      const v = {};
+      names.forEach((n) => (v[n] = raw(n) === '' ? 0 : Number(raw(n))));
+      if (!task || !who || !v.price || !v.hours || names.some((n) => !Number.isFinite(v[n]) || v[n] < 0)) {
+        err.textContent = 'Add the task, who it is for, a price above 0 and the hours for one job. Other numbers cannot be below 0.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const kept = v.price - v.cost;
+      const perHour = kept / v.hours;
+      const lines = [`You keep ${rs(kept)} from one job, or ${rs(perHour)} for each hour.`];
+      if (kept <= 0) lines.push('This price does not cover your costs. Change the price, the costs or the task before you offer it.');
+      if (v.week) {
+        const jobs = Math.floor((v.week * 4) / v.hours);
+        lines.push(jobs
+          ? `Your hours allow about ${jobs} job(s) in a month of four weeks. That is up to ${rs(jobs * kept)}, only if every job is sold.`
+          : 'One job needs more than a month of your hours. Make the first task smaller.');
+      }
+      if (v.spend === 0) lines.push('You named no money to spend before the first payment. Your time is still a real cost.');
+      else if (v.spend > v.loss) lines.push(`Stop here: you would spend ${rs(v.spend)} first, but can only lose ${rs(v.loss)}. Borrow or reuse something, ask for a deposit, or choose a smaller task.`);
+      else lines.push(`This is not a zero-money start. ${rs(v.spend)} is within your loss limit of ${rs(v.loss)}, so ask first whether you can do without it.`);
+
+      const boxes = [...form.querySelectorAll('input[name="h"]')];
+      const missing = boxes.filter((c) => !c.checked).map((c) => c.value);
+      const message = `Hello, I can ${task} for ${who}. I have a practice sample to show you. Would you like me to do one small job for ${rs(v.price)} as a paid trial?`;
+      const stop = `Stop this version and rethink it if you have asked 30 to 50 suitable people and nobody has paid. Stop spending at ${rs(v.loss)}.`;
+
+      out.replaceChildren();
+      out.append(el('h3', 'Your starter plan'));
+      lines.forEach((l) => out.append(el('p', l)));
+      if (missing.length) {
+        out.append(el('p', `Close these gaps before you send the message (${missing.length}):`));
+        const ul = el('ul');
+        missing.forEach((m) => ul.append(el('li', m.charAt(0).toUpperCase() + m.slice(1))));
+        out.append(ul);
+      }
+      out.append(el('p', 'Your first message. Add one thing you noticed about their work:'));
+      out.append(el('pre', message));
+      out.append(el('p', stop));
+      const actions = el('div');
+      actions.className = 'fx-actions';
+      const copy = el('button', 'Copy plan');
+      copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        const text = [...lines, ...(missing.length ? ['Gaps to close: ' + missing.join('; ')] : []), message, stop].join('\n');
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy is blocked in this browser'; }
+      });
+      actions.append(copy);
+      out.append(actions);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-nm="example"]').addEventListener('click', () => {
+      form.reset();
+      Object.entries({ task: 'turn a month of shop bills into a one-page expense report', who: 'your grocery shop', price: 2000, cost: 100, hours: 9, week: 10, spend: 0, loss: 500 }).forEach(([k, val]) => (f(k).value = val));
+      form.querySelectorAll('input[name="h"]').forEach((c, i) => (c.checked = i < 3));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-nm="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

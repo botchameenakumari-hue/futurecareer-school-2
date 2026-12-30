@@ -1,0 +1,50 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="progress" class="fx-tool" aria-labelledby="progress-title">
+  <h2 id="progress-title">Skill progress check</h2>
+  <p>Compare the same task then and now. You see what changed. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> repeat one task on new material each month and write time, errors, help needed and whether someone accepted it.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>The same kind of task<input name="task" autocomplete="off" placeholder="monthly expense summary" /></label>
+      <label>Minutes, first time<input name="t1" autocomplete="off" placeholder="90" /></label>
+      <label>Minutes, now<input name="t2" autocomplete="off" placeholder="50" /></label>
+      <label>Errors found, first time<input name="e1" autocomplete="off" placeholder="7" /></label>
+      <label>Errors found, now<input name="e2" autocomplete="off" placeholder="2" /></label>
+      <label>Help needed now<select name="help"><option value="">Choose one</option><option value="none">None</option><option value="some">A little</option><option value="much">A lot</option></select></label>
+      <label>Was this on new material?<select name="new"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No, the same as before</option></select></label>
+    </div>
+    <div class="fx-grid">
+      <label>Minutes a buyer or employer would expect, optional<input name="goal" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show my progress</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('progress', { task: 'monthly expense summary', t1: '90', t2: '50', e1: '7', e2: '2', help: 'some', new: 'yes', goal: '40' }, (value, num) => {
+    if (!value('task') || !num('t1') || !num('t2') || !value('e1') || !value('e2') || !value('help') || !value('new')) return 'Fill in every field. Use 0 if no errors were found.';
+    const faster = Math.round(((num('t1') - num('t2')) / num('t1')) * 100), fewer = num('e1') - num('e2');
+    let verdict = fewer > 0 && faster >= 0 ? 'Better on both speed and accuracy' : fewer > 0 ? 'More accurate, slower' : fewer < 0 ? 'Accuracy slipped: fix this before speed' : faster > 0 ? 'Faster, same errors' : 'No clear change yet';
+    if (value('new') === 'no') verdict = 'Not proven yet: try new material';
+    return [
+      { h: verdict },
+      { table: { head: ['Measure', 'First', 'Now'], rows: [['Minutes', String(num('t1')), String(num('t2'))], ['Errors', String(num('e1')), String(num('e2'))]] } },
+      { p: value('help') === 'none' ? 'You needed no help. Make the next test harder or show it to a buyer.' : value('help') === 'some' ? 'Note which step needed help and practise that one.' : 'Heavy help means the basics are not yet yours. Go back one step.' },
+      { copy: `${value('task')}: ${num('t1')} to ${num('t2')} minutes, ${num('e1')} to ${num('e2')} errors, checked on my own records.`, label: 'Copy the record' },
+      ...(num('goal') ? [{ p: num('t2') <= num('goal') ? `You are within the ${num('goal')} minutes expected. Keep the errors low and show this to a buyer.` : `The expected time is ${num('goal')} minutes and you take ${num('t2')}. Time each step and practise the slowest one.` }] : []),
+      { p: 'Test again after a stretch of practice, with a new example of the same kind.' },
+      { p: 'One pair of tries is a small sample. Look for the same direction over several months.' },
+    ];
+  });
+</script>

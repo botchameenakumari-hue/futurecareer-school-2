@@ -1,0 +1,361 @@
+---
+---
+
+<section class="stp" id="stipend-tool" aria-labelledby="stp-title">
+  <h2 id="stp-title">Get your written request and next steps</h2>
+  <div class="stp-fallback" data-stp-fallback>
+    <p>By hand: write down the amount promised, where it was promised, the months unpaid, the work you sent and whether the certificate has come.</p>
+    <p>Email the company with those facts, ask for a payment date and the certificate by a day you choose, and save a copy. Under 18, do this with a parent or guardian.</p>
+  </div>
+
+  <form class="stp-form" data-stp-form hidden novalidate autocomplete="off">
+    <p class="stp-note">Your answers stay in this browser and are not sent anywhere.</p>
+    <div class="stp-grid">
+      <label>Your age
+        <select name="age">
+          <option value="">Choose one</option>
+          <option value="adult">18 or older</option>
+          <option value="minor">Under 18</option>
+        </select>
+      </label>
+      <label>Where was the stipend promised?
+        <select name="promise">
+          <option value="">Choose one</option>
+          <option value="letter">Offer letter or agreement</option>
+          <option value="email">Email</option>
+          <option value="listing">Internship listing or portal</option>
+          <option value="chat">Chat message</option>
+          <option value="spoken">Only spoken</option>
+          <option value="none">No stipend was promised</option>
+        </select>
+      </label>
+      <label>Stipend per month in Rs (optional)
+        <input type="number" name="amount" min="0" step="500" inputmode="numeric" />
+      </label>
+      <label>Months of stipend unpaid
+        <input type="number" name="months" min="0" max="36" step="0.5" inputmode="decimal" />
+      </label>
+      <label>Work you were given
+        <select name="work">
+          <option value="">Choose one</option>
+          <option value="accepted">Sent, and they confirmed it</option>
+          <option value="sent">Sent, no confirmation</option>
+          <option value="partly">Some still pending with me</option>
+        </select>
+      </label>
+      <label>Is the internship over?
+        <select name="status">
+          <option value="">Choose one</option>
+          <option value="running">Still running</option>
+          <option value="completed">I completed it</option>
+          <option value="left">I left early</option>
+        </select>
+      </label>
+      <label>Completion certificate
+        <select name="cert">
+          <option value="">Choose one</option>
+          <option value="got">I have it</option>
+          <option value="waiting">Not given yet</option>
+          <option value="refused">They refused it</option>
+          <option value="na">None was promised or needed</option>
+        </select>
+      </label>
+      <label>How did you get the internship?
+        <select name="route">
+          <option value="">Choose one</option>
+          <option value="direct">I applied to the company myself</option>
+          <option value="college">Through my college</option>
+          <option value="internshala">Internshala</option>
+          <option value="platform">Another platform or government portal</option>
+          <option value="apprentice">Registered apprenticeship</option>
+        </select>
+      </label>
+      <label>Did you pay any fee for it?
+        <select name="fee">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label>Written reminders already sent
+        <select name="asked">
+          <option value="0">None</option>
+          <option value="1">One</option>
+          <option value="2">Two or more</option>
+        </select>
+      </label>
+      <label>Company name (optional)
+        <input type="text" name="company" maxlength="80" />
+      </label>
+      <label>Your role and dates (optional)
+        <input type="text" name="role" maxlength="100" placeholder="Design intern, June to August" />
+      </label>
+    </div>
+    <div class="stp-actions">
+      <button type="submit" class="stp-btn">Show my next steps</button>
+      <button type="reset" class="stp-btn stp-btn-quiet">Clear</button>
+    </div>
+    <p class="stp-error" data-stp-error role="alert" hidden></p>
+  </form>
+
+  <div class="stp-result" data-stp-result tabindex="-1" aria-live="polite" hidden>
+    <h3 data-stp-headline></h3>
+    <p data-stp-total hidden></p>
+    <h4>Do these in order</h4>
+    <ol data-stp-steps></ol>
+    <div data-stp-weak hidden>
+      <h4>Weak spots to fix</h4>
+      <ul data-stp-gaps></ul>
+    </div>
+    <div data-stp-msgbox hidden>
+      <label class="stp-msg">Your message (edit before sending)
+        <textarea data-stp-message rows="14"></textarea>
+      </label>
+    </div>
+    <div class="stp-actions">
+      <button type="button" class="stp-btn" data-stp-copy>Copy result</button>
+      <span data-stp-copied role="status"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  /* judge-start */
+  function judge(d) {
+    const missing = [];
+    if (!d.age) missing.push('your age');
+    if (!d.promise) missing.push('where the stipend was promised');
+    const unpaidType = d.promise === 'none';
+    const monthsText = String(d.months ?? '').trim();
+    if (!unpaidType && monthsText === '') missing.push('the months unpaid (0 if nothing is due)');
+    if (!d.work) missing.push('your work status');
+    if (!d.status) missing.push('whether the internship is over');
+    if (!d.cert) missing.push('your certificate status');
+    if (!d.route) missing.push('how you got the internship');
+    if (missing.length) return { error: 'Add ' + missing.join(', ') + '.' };
+
+    const months = unpaidType ? 0 : Number(monthsText);
+    const amount = Number(d.amount || 0);
+    if (!Number.isFinite(months) || months < 0 || months > 36) return { error: 'Months unpaid should be between 0 and 36.' };
+    if (!Number.isFinite(amount) || amount < 0) return { error: 'Enter the stipend as a number, or leave it blank.' };
+
+    const money = months > 0;
+    const early = d.cert === 'waiting' && d.status === 'running';
+    const cert = !early && (d.cert === 'waiting' || d.cert === 'refused');
+    const fee = d.fee === 'yes';
+    const asked = Number(d.asked || 0);
+    const total = money && amount ? amount * months : 0;
+    const rs = (n) => 'Rs ' + Math.round(n).toLocaleString('en-IN');
+    const span = months + (months === 1 ? ' month' : ' months');
+    const minor = d.age === 'minor';
+    const steps = [];
+    const gaps = [];
+
+    if (minor) steps.push('Show this to a parent or guardian now. They should read every message before it goes and be copied in.');
+    if (fee) steps.push('You paid a fee: save the receipt and the promise made for it, and do not pay anything more to release a stipend or certificate.');
+
+    if (early) gaps.push('A completion certificate usually follows completion, so it is left out of the message. Confirm in writing when it will be issued.');
+
+    if (!money && !cert) {
+      steps.push('Nothing looks overdue from your answers. Save your offer, work samples and any payment proof in your own storage.');
+      steps.push('If a payment date in your offer has not arrived yet, note it and check your bank account that day.');
+      return { headline: 'Nothing to chase yet', steps, gaps, message: '', total: 0, stage: 'clear' };
+    }
+
+    if (money && (d.promise === 'spoken' || d.promise === 'chat')) gaps.push('The stipend promise is thin. Ask them to confirm the amount and pay date by email, and keep any chat or witness.');
+    if (money && d.promise === 'listing') gaps.push('Save the listing as a PDF or screenshot today. Listings can be edited or removed.');
+    if (d.work === 'sent') gaps.push('Ask your guide or manager to confirm by email that they received your work.');
+    if (d.work === 'partly') gaps.push('Send the pending work, or list in writing what is left and by when. Unfinished work may be given as the reason.');
+    if (d.status === 'left') gaps.push('You left early. Read what your offer says about pay and certificate for part of the period before you claim the full amount.');
+    if (money && !amount) gaps.push('Add the monthly amount from your offer so your message states a clear figure.');
+
+    steps.push('Save the offer, listing or chats, attendance, work sent and bank statement in your own storage, before any company email or drive access is closed. Do not take company or client data you have no right to keep.');
+
+    const what = [money ? 'stipend' : '', cert ? 'certificate' : ''].filter(Boolean).join(' and ');
+    const refused = d.cert === 'refused';
+    let stage = asked >= 2 || refused ? 'escalate' : asked === 1 ? 'reminder' : 'first';
+    const days = d.route === 'internshala' ? 3 : 7;
+
+    if (stage === 'first') steps.push('Email the message below to your manager and HR today, and set a reminder for ' + days + ' days later.');
+    else if (stage === 'reminder') steps.push('Send the second reminder below in the same email thread, to HR and the founder or head of the team.');
+    else steps.push('Send the ' + (asked ? 'final note' : 'request') + ' below to the company, then start the next step the same week.');
+
+    if (d.route === 'internshala') steps.push((stage === 'escalate' ? 'Now file' : 'If there is no reply in 2 to 3 days, or they refuse, file') + ' a query in the Internshala Help Center with your offer letter and the messages.');
+    else if (d.route === 'college') steps.push((stage === 'escalate' ? 'Now write' : 'If the date passes, write') + ' to your placement cell or internship coordinator with the same proof, and ask them to take it up with the company.');
+    else if (d.route === 'platform') steps.push((stage === 'escalate' ? 'Now raise' : 'If the date passes, raise') + ' a ticket with the platform or portal help desk and attach your proof.');
+    else if (d.route === 'apprentice') steps.push('A registered apprenticeship has its own rules. Raise it on the portal you registered on and with your college or training officer.');
+    else steps.push((stage === 'escalate' ? 'Now post' : 'If the date passes, post') + ' the same facts by registered post to the company address on your offer letter, and keep the slip. If your college needs this internship, tell the coordinator too.');
+
+    if (d.route !== 'college' && d.route !== 'direct' && d.route !== 'apprentice') steps.push('If your college counts this internship, tell your coordinator early so your credits or deadline are not missed.');
+    if (d.status === 'running' && money && asked > 0) steps.push('Read the exit terms in your offer. Then decide whether to keep taking new work while old stipend is unpaid, and say so politely in writing.');
+    if (stage === 'escalate') steps.push('If there is still no result, show your file to a lawyer before spending more time. Ask what route fits you, what it costs and whether the sum is worth it.');
+    if (fee) steps.push('If the internship itself looks fake, stop paying and follow the fake job guide linked below the tool.');
+
+    const company = String(d.company || '').trim() || '[company name]';
+    const role = String(d.role || '').trim() || '[your role and dates]';
+    const where = { letter: 'my offer letter', email: 'your email', listing: 'the internship listing', chat: 'your chat message', spoken: 'our conversation' }[d.promise];
+    const lines = [];
+    lines.push('Subject: ' + (asked === 0 ? 'Pending ' : stage === 'reminder' ? 'Reminder: pending ' : 'Final note: pending ') + what + ', ' + role);
+    lines.push('', 'Hello,', '');
+    if (asked === 0) lines.push('I am writing about my internship at ' + company + ' (' + role + ').');
+    else lines.push('I wrote earlier about my internship at ' + company + ' (' + role + ') and it is still pending.');
+    if (money) {
+      lines.push('As per ' + where + ', my stipend' + (amount ? ' is ' + rs(amount) + ' a month' : ' was promised') + '. It is unpaid for ' + span + (total ? ', a total of ' + rs(total) : '') + '.');
+    }
+    if (cert) lines.push(refused ? 'I was told the completion certificate will not be issued. Please send me the reason in writing.' : 'My completion certificate has not been issued yet.');
+    if (d.work === 'accepted') lines.push('The work given to me was submitted and confirmed.');
+    else if (d.work === 'sent') lines.push('I have submitted the work given to me. Please confirm that you received it.');
+    else lines.push('Some work is still with me. Please confirm the list and the date you need it.');
+    const asks = [money ? 'the date on which the stipend will be paid' : '', cert && !refused ? 'the date on which I will get the certificate' : '', refused ? 'what I need to complete for it to be issued' : ''].filter(Boolean).join(', and ');
+    lines.push('', 'Please reply within ' + days + ' days with ' + asks + '.');
+    if (money && asked > 0) lines.push('If the full amount cannot be paid at once, please send dates for two part payments.');
+    if (stage === 'escalate') {
+      const next = { college: 'share this record with my college', internshala: 'take this up with Internshala', platform: 'take this up with the platform', apprentice: 'raise this on the apprenticeship portal', direct: 'take advice on formal steps' }[d.route];
+      lines.push('If I do not hear back by then, I will ' + next + '.');
+    }
+    lines.push('', 'I have attached my proof. Thank you.', '', '[Your name]', '[Phone]');
+    if (minor) lines.push('Copy to: [parent or guardian]');
+
+    const headline = stage === 'first' ? 'Start with a clear written request' : stage === 'reminder' ? 'Send a second reminder and line up the next step' : 'Time to take it beyond the inbox';
+    return { headline, steps, gaps, message: lines.join('\n'), total, stage };
+  }
+  /* judge-end */
+
+  const root = document.querySelector('#stipend-tool');
+  if (root) {
+    const q = (s) => root.querySelector(s);
+    const form = q('[data-stp-form]');
+    const result = q('[data-stp-result]');
+    const error = q('[data-stp-error]');
+    q('[data-stp-fallback]').hidden = true;
+    form.hidden = false;
+
+    const fill = (list, items) => {
+      list.textContent = '';
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        list.append(li);
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const bad = [...form.querySelectorAll('input[type=number]')].some((i) => i.validity.badInput);
+      const r = bad ? { error: 'Use numbers only for the stipend and months.' } : judge(data);
+      error.hidden = !r.error;
+      error.textContent = r.error || '';
+      result.hidden = !!r.error;
+      if (r.error) return;
+      q('[data-stp-headline]').textContent = r.headline;
+      const total = q('[data-stp-total]');
+      total.hidden = !r.total;
+      total.textContent = r.total ? 'Stipend pending on your figures: Rs ' + Math.round(r.total).toLocaleString('en-IN') : '';
+      fill(q('[data-stp-steps]'), r.steps);
+      fill(q('[data-stp-gaps]'), r.gaps);
+      q('[data-stp-weak]').hidden = !r.gaps.length;
+      q('[data-stp-msgbox]').hidden = !r.message;
+      q('[data-stp-message]').value = r.message;
+      q('[data-stp-copied]').textContent = '';
+      result.focus();
+    });
+
+    const clear = () => {
+      result.hidden = true;
+      error.hidden = true;
+    };
+    form.addEventListener('reset', clear);
+    form.addEventListener('input', clear);
+
+    q('[data-stp-copy]').addEventListener('click', async () => {
+      const list = (s) => [...root.querySelectorAll(s + ' li')].map((li, i) => i + 1 + '. ' + li.textContent);
+      const msg = q('[data-stp-message]').value;
+      const gaps = list('[data-stp-gaps]');
+      const text = [
+        q('[data-stp-headline]').textContent,
+        q('[data-stp-total]').textContent,
+        ...list('[data-stp-steps]'),
+        gaps.length ? '\nWeak spots to fix\n' + gaps.join('\n') : '',
+        msg ? '\n' + msg : '',
+      ].filter(Boolean).join('\n');
+      const status = q('[data-stp-copied]');
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const box = document.createElement('textarea');
+        box.value = text;
+        root.append(box);
+        box.select();
+        const ok = document.execCommand('copy');
+        box.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text and copy it by hand.';
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .stp {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .stp h2 { margin-top: 0; }
+  .stp [hidden] { display: none !important; }
+  .stp-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .stp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .stp label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .stp input,
+  .stp select,
+  .stp textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .stp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .stp-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    color: #0a0f1e;
+    background: #2dd4bf;
+    border: 1px solid #2dd4bf;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .stp-btn-quiet { color: #fff; background: transparent; border-color: rgba(255, 255, 255, 0.3); }
+  .stp-error { color: #ffb4a8; }
+  .stp-result {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 560px) {
+    .stp { padding: 0.9rem; }
+    .stp-grid { grid-template-columns: 1fr; }
+  }
+</style>

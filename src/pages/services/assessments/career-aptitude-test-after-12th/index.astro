@@ -1,0 +1,764 @@
+---
+import BookView from '../../../../components/BookView.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Nav from '../../../../components/Nav.astro';
+import Footer from '../../../../components/Footer.astro';
+import AssessmentReportTools from '../../../../components/AssessmentReportTools.astro';
+import AssessmentGuidanceCta from '../../../../components/bofu/AssessmentGuidanceCta.astro';
+import GuidancePlansSection from '../../../../components/bofu/GuidancePlansSection.astro';
+import LinkDirectorySection from '../../../../components/LinkDirectorySection.astro';
+import MainAssessmentFunnel from '../../../../components/bofu/MainAssessmentFunnel.astro';
+import MainAssessmentRibbon from '../../../../components/bofu/MainAssessmentRibbon.astro';
+import UpgradeAssessmentBanner from '../../../../components/bofu/UpgradeAssessmentBanner.astro';
+import { getAssessmentPlansConfig } from '../../../../config/assessmentPlans';
+
+const pageUrl = 'https://futurecareerschool.com/services/assessments/career-aptitude-test-after-12th/';
+const plansConfig = getAssessmentPlansConfig('after12th');
+const guidanceResultsHref = plansConfig.jumpHref;
+const guidanceResultsLabel = plansConfig.jumpLabel;
+const relatedTestNames = [
+  'career aptitude test after 12th',
+  'aptitude test for career after 12th',
+  'aptitude test after 12th',
+  'free aptitude test after 12th',
+];
+const relatedLinks = [
+  {
+    href: '/services/assessments/class-11-to-12/',
+    title: 'Full Class 11 and 12 Assessment',
+    description: 'Go deeper with the broader 11th and 12th assessment for psychometric input and stream-aware direction.',
+  },
+  {
+    href: '/services/assessments/stream-selector-test-after-12th/',
+    title: 'Career Test After 12th',
+    description: 'Take the career-direction quiz when you want broad path-fit clarity alongside aptitude-fit clarity.',
+  },
+  {
+    href: plansConfig.jumpHref,
+    title: 'Career Guidance After 12th',
+    description: 'Move to the guidance pricing section when you want help deciding degrees, courses, future-ready skills, and the bigger move after your result.',
+  },
+  {
+    href: '/services/assessments/',
+    title: 'All Free Career Assessments',
+    description: 'Browse every free student assessment, aptitude test, and career quiz from one place.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What is a career aptitude test after 12th?',
+    a: 'It is a short, free aptitude test after 12th that shows your strongest natural skill patterns, like number skill, word skill, thinking skill, hands-on skill, people skill, and creative skill. It helps you see which degree directions, courses, and career paths may fit you better after Class 12.',
+  },
+  {
+    q: 'Is this aptitude test for career after 12th free?',
+    a: 'Yes. It is fully free. There is no login, no payment, and no sign-up. You get your result at once.',
+  },
+  {
+    q: 'How is this different from a career test after 12th?',
+    a: 'A career test after 12th usually helps you choose between broad degree or career families. This aptitude test after 12th goes one layer deeper and shows the kind of skills you are naturally strong in. Together they help you avoid choosing a degree only because it sounds popular or safe.',
+  },
+  {
+    q: 'Can I take this before choosing a degree or course?',
+    a: 'Yes. That is exactly when it is most useful. A career aptitude test after 12th helps you see your natural strength pattern before you commit to a degree, course, or training path that may not suit the way you think and work.',
+  },
+  {
+    q: 'Does the test pass or fail me?',
+    a: 'No. There is no pass or fail and no marks. Every skill is good. The test only shows which skills are strongest in you right now.',
+  },
+  {
+    q: 'Should I pick a degree or career just from this result?',
+    a: 'No. Use it as a starting point, not the final answer. Before choosing a direction, also check whether there is real demand for that kind of work, whether you can realistically build the needed skills over time, and whether it fits your family and financial situation. A skill match with no real path forward is a weaker choice than a decent match you can actually work toward.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://futurecareerschool.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://futurecareerschool.com/services/' },
+      { '@type': 'ListItem', position: 3, name: 'Assessments', item: 'https://futurecareerschool.com/services/assessments/' },
+      { '@type': 'ListItem', position: 4, name: 'Career Aptitude Test After 12th', item: pageUrl },
+    ],
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'Career Aptitude Test After 12th',
+    description: 'A free 15-question aptitude test for career after Class 12. Find your strongest skills, number, word, thinking, hands-on, people, and creative, and the degree paths that fit. Simple words, instant result, no sign-up.',
+    url: pageUrl,
+    applicationCategory: 'EducationApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    provider: { '@type': ['Organization', 'ProfessionalService'], name: 'Future Career School', url: 'https://futurecareerschool.com' },
+    inLanguage: 'en-IN',
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+import { CAREER_SCALE_RULES, SCALE, SCALE_RULE } from '../../../../config/scalability.mjs';
+const scaleRules = CAREER_SCALE_RULES;
+const scaleLabels = { high: SCALE.high.label, mid: SCALE.mid.label, low: SCALE.low.label };
+const scaleRule = SCALE_RULE;
+---
+
+<BaseLayout
+  title="Career Aptitude Test After 12th | Free Aptitude Test for Career After 12th | Future Career School"
+  description="Free career aptitude test after 12th. Take this aptitude test for career after 12th, answer 15 simple questions, and find your strongest skill direction with instant results."
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <Nav activePage="services" />
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="/services/">Services</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="/services/assessments/">Assessments</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Career Aptitude Test After 12th</span>
+      </nav>
+
+      <div class="pill">
+        <span class="dot"></span>
+        Free &nbsp;&middot;&nbsp; 15 Questions &nbsp;&middot;&nbsp; Aptitude Quiz After 12th &nbsp;&middot;&nbsp; Instant Result
+      </div>
+
+      <h1>
+        Career Aptitude Test
+        <span class="gold-text">After 12th</span>
+      </h1>
+
+      <p class="hero-sub">
+        If you are looking for an aptitude test after 12th, this free quiz helps you see your strongest skill direction before choosing a degree or course.
+        Answer 15 short questions and find the kind of work, learning path, and future roles that match the way your mind naturally works.
+      </p>
+
+      <div class="meta-chips">
+        <span class="meta-chip">📘 15 questions</span>
+        <span class="meta-chip">⏱️ About 9 minutes</span>
+        <span class="meta-chip">🎯 Instant result</span>
+        <span class="meta-chip">✅ 100% free</span>
+        <span class="meta-chip">🆓 No sign-up</span>
+      </div>
+
+      <div class="meta-chips meta-chips-related">
+        {relatedTestNames.map((name) => <span class="meta-chip meta-chip-muted">{name}</span>)}
+      </div>
+
+      <div class="hero-actions">
+        <a href="#assessment" class="btn-gold pulse hero-cta">Start the Test</a>
+        <a href={plansConfig.jumpHref} class="btn-outline hero-cta">{plansConfig.jumpLabel}</a>
+      </div>
+      <MainAssessmentRibbon main="class1112" />
+    </div>
+  </section>
+
+  <UpgradeAssessmentBanner
+    href="/services/assessments/class-11-to-12/"
+    mainAssessmentName="Class 11 and 12 Assessment"
+    searchIntent="your aptitude test after 12th"
+    points={[
+      'Your full aptitude breakdown, logical, numerical, and verbal strength, scored and explained',
+      'Your full RIASEC career interest profile, not just your top skills',
+      'A college entrance strategy, with realistic college targets for your profile',
+      'Entrance exam readiness (JEE, NEET, CA, or CLAT, matched to your profile) and a prep timeline',
+      'High-income skills to build over the next 10 years, and an AI-readiness signal',
+      '34+ insight sections in one report, instead of one skill snapshot',
+    ]}
+  />
+
+  <div class="assessment-first-flow">
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title">How This Test Works</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">1</div>
+          <h3>Answer 15 questions</h3>
+          <p>Each question is short and uses easy words. Pick the answer that feels most true for you.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">2</div>
+          <h3>We map your strength pattern</h3>
+          <p>The test looks at six skill patterns, number, word, thinking, hands-on, people, and creative.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">3</div>
+          <h3>Get your top aptitude direction</h3>
+          <p>You see your two strongest skills, with the degree directions and jobs that match them best after 12th.</p>
+        </div>
+      </div>
+      <figure class="aptitude-skill-figure">
+        <img src="/images/assessments/career-aptitude-six-skill-areas.svg" alt="Six aptitude areas: working with numbers, using words, solving problems, learning by doing, helping people, and creating things. The test highlights the two that stand out most." width="900" height="940" loading="lazy" decoding="async" />
+        <figcaption>Your strongest patterns are a starting point for exploring a course, alongside its entry requirements, cost, and day-to-day work.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ASSESSMENT -->
+  <section id="assessment">
+    <div class="container">
+      <h2 class="section-title">Find Your Strongest Skills After 12th</h2>
+      <p class="section-sub">
+        There are no right or wrong answers, and no marks. Just pick what is true for you.
+      </p>
+
+      <div id="quiz-container" class="quiz-box">
+        <div class="quiz-progress">
+          <div class="progress-header">
+            <span id="q-counter" class="q-counter">Question 1 of 15</span>
+            <span id="q-pct" class="q-pct">0% done</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="q-display">
+          <p id="q-num" class="q-num">Question 1</p>
+          <p id="q-text" class="q-text" tabindex="-1">Loading...</p>
+          <div id="q-opts" class="q-opts"></div>
+        </div>
+
+        <div class="quiz-nav">
+          <button id="btn-back" class="btn-back" disabled onclick="prevQuestion()">Back</button>
+          <button id="btn-next" class="btn-next" disabled onclick="nextQuestion()">Next</button>
+        </div>
+      </div>
+
+      <div id="results-container" class="results-box" tabindex="-1" style="display:none" aria-live="polite"></div>
+    </div>
+  </section>
+  </div>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Common Questions</h2>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <LinkDirectorySection
+    sectionId="related-assessment-pages"
+    title="More Assessment and Guidance Options After 12th"
+    subtitle="Use these assessments together when you want both aptitude clarity and course-direction clarity after Class 12."
+    items={relatedLinks}
+    altBackground={true}
+  />
+
+  <AssessmentGuidanceCta mode="after12th" sectionId="guidance-bridge" />
+
+  <GuidancePlansSection
+    sectionId="plans"
+    audience={plansConfig.audience}
+    serviceLabel={plansConfig.serviceLabel}
+    title={plansConfig.sectionTitle}
+  />
+
+  <AssessmentReportTools
+    title="Career Aptitude Test After 12th Report"
+    fileName="career-aptitude-test-after-12th-report.pdf"
+    reportKicker="APTITUDE AND DEGREE DIRECTION REPORT"
+    guidanceLabel="Explore Guidance After Class 12"
+    guidanceUrl="https://futurecareerschool.com/services/career-counselling-and-career-guidance/career-guidance-after-12th/"
+  />
+
+  <MainAssessmentFunnel
+    containerId="results-container"
+    main="class1112"
+    narrowName="Career Aptitude Test After 12th"
+    narrowChecks={['Your natural strengths across a few aptitude areas', 'One focused read on skill fit before choosing a course', 'No college targets or entrance-exam readiness']}
+  />
+
+  <BookView />
+
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+.aptitude-skill-figure{max-width:760px;margin:2rem auto 0}.aptitude-skill-figure img{display:block;width:100%;height:auto;border-radius:1rem}.aptitude-skill-figure figcaption{margin:.75rem auto 0;max-width:66ch;color:#53616a;font-size:1rem;line-height:1.55;text-align:center}@media(max-width:480px){.aptitude-skill-figure{margin-top:1.5rem}.aptitude-skill-figure figcaption{font-size:.9375rem}}
+  #hero { padding: 130px 0 70px; position: relative; }
+  .hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; font-size: 13px; color: rgba(255,255,255,.45); margin-bottom: 1.5rem; }
+  .breadcrumb a:hover { color: var(--gold); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+  #hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; color: #fff; margin: 1.25rem 0; }
+  .hero-sub { font-size: clamp(15px, 1.9vw, 17px); line-height: 1.8; color: rgba(255,255,255,.6); max-width: 660px; margin-bottom: 1.75rem; }
+  .meta-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 2rem; }
+  .meta-chip { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.72); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: .4rem .85rem; }
+  .meta-chips-related { margin-top: -0.4rem; }
+  .meta-chip-muted { color: rgba(255,255,255,.58); }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; }
+  .hero-cta { font-size: 15px; padding: 15px 32px; }
+
+  section { padding: 4.5rem 0; }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; color: #fff; text-align: center; margin-bottom: .75rem; }
+  .section-sub { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.6); text-align: center; max-width: 600px; margin: 0 auto 2rem; }
+
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .how-card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 1.75rem 1.5rem; }
+  .how-num { width: 38px; height: 38px; border-radius: 50%; background: rgba(229,184,74,.14); border: 1px solid rgba(229,184,74,.35); color: var(--gold); font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .how-card h3 { font-size: 17px; color: #fff; margin-bottom: .5rem; }
+  .how-card p { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.62); }
+
+  #assessment { text-align: center; }
+  .quiz-box { max-width: 720px; margin: 0 auto; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 2rem 2.1rem; text-align: left; }
+  .quiz-progress { margin-bottom: 1.6rem; }
+  .progress-header { display: flex; justify-content: space-between; margin-bottom: .55rem; }
+  .q-counter { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .05em; }
+  .q-pct { font-size: 12px; font-weight: 600; color: var(--teal); }
+  .progress-bar-wrap { height: 7px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 999px; transition: width .4s ease; }
+  .q-num { font-size: 11.5px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .55rem; }
+  .q-text { font-size: clamp(17px, 2.4vw, 21px); font-weight: 700; color: #fff; line-height: 1.45; margin-bottom: 1.4rem; }
+  .q-opts { display: flex; flex-direction: column; gap: .65rem; }
+  .opt-btn { display: flex; align-items: flex-start; gap: .85rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 13px; padding: 1rem 1.15rem; text-align: left; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.55; font-family: inherit; cursor: pointer; transition: background .18s, transform .15s, border-color .18s; }
+  .opt-btn:hover { background: rgba(255,255,255,.08); color: #fff; box-shadow: 0 10px 22px rgba(0,0,0,.14); }
+  .opt-letter { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.08); font-size: 13px; font-weight: 800; color: rgba(255,255,255,.55); flex-shrink: 0; }
+  .opt-btn.selected { background: linear-gradient(135deg, rgba(229,184,74,.14), rgba(229,184,74,.05)); border-color: rgba(229,184,74,.4); color: #fff; }
+  .opt-btn.selected .opt-letter { background: var(--gold); color: #0a0f1e; }
+  .quiz-nav { display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.07); }
+  .btn-back, .btn-next { padding: .7rem 1.4rem; border-radius: 10px; font-family: "Sora", sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; transition: all .2s; }
+  .btn-back { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.7); }
+  .btn-back:hover:not(:disabled) { color: #fff; border-color: rgba(255,255,255,.25); }
+  .btn-next { background: linear-gradient(135deg, #e5b84a, #f5d98c, #c49a2a); border: none; color: #0a0f1e; }
+  .btn-next:disabled, .btn-back:disabled { opacity: .4; cursor: not-allowed; }
+
+  .results-box { max-width: 720px; margin: 2rem auto 0; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 2rem 2.1rem; text-align: left; }
+  .res-top { text-align: center; margin-bottom: 1.75rem; }
+  .res-emoji { font-size: 3rem; }
+  .res-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--teal); margin: .6rem 0 .25rem; }
+  .res-stream { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; color: #fff; }
+  .res-desc { font-size: 15px; line-height: 1.75; color: rgba(255,255,255,.7); margin: 1rem 0 1.5rem; }
+  .res-bars { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.75rem; }
+  .res-bar-row { display: flex; align-items: center; gap: .8rem; }
+  .res-bar-label { width: 140px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.78); }
+  .res-bar-track { flex: 1; height: 11px; background: rgba(255,255,255,.07); border-radius: 999px; overflow: hidden; }
+  .res-bar-fill { display: block; height: 100%; border-radius: 999px; min-width: 2px; }
+  .res-bar-val { width: 38px; text-align: right; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.6); }
+  .res-section { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 14px; padding: 1.2rem 1.3rem; margin-bottom: 1rem; }
+  .res-section h4 { font-size: 14px; color: var(--gold); margin-bottom: .55rem; }
+  .res-section p, .res-section li { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.72); }
+  .res-section ul { padding-left: 1.1rem; }
+  .res-section p + p { margin-top: .6rem; }
+  .res-section.res-highlight { border-color: rgba(229,184,74,.4); background: rgba(229,184,74,.07); }
+  .res-section.res-highlight h4 { color: var(--gold); }
+  .res-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.5rem; }
+  .res-retake { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.75); padding: 13px 26px; border-radius: 12px; font-family: "Sora", sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; }
+
+  .faq-list { max-width: 720px; margin: 2rem auto 0; display: flex; flex-direction: column; gap: .7rem; }
+  .faq-item { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 13px; padding: 1.1rem 1.3rem; }
+  .faq-item summary { font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--gold); font-weight: 700; }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.65); margin-top: .8rem; }
+
+  #cta { text-align: center; }
+  .cta-inner { max-width: 640px; margin: 0 auto; }
+  .cta-headline { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; color: #fff; margin-bottom: .75rem; }
+  .cta-sub { font-size: 15px; line-height: 1.75; color: rgba(255,255,255,.62); margin-bottom: 1.75rem; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+
+  @media (max-width: 760px) {
+    .how-grid { grid-template-columns: 1fr; }
+    .quiz-box, .results-box { padding: 1.5rem 1.2rem; }
+    .res-bar-label { width: 108px; font-size: 12px; }
+  }
+</style>
+
+<script is:inline define:vars={{ guidanceResultsHref, guidanceResultsLabel, scaleRules, scaleLabels, scaleRule }}>
+function scaleTag(c) { for (var i = 0; i < scaleRules.length; i++) { if (new RegExp(scaleRules[i][0], 'i').test(c)) return ' <em class="fcs-scale fcs-scale--' + scaleRules[i][1] + '">(' + scaleLabels[scaleRules[i][1]] + ')</em>'; } return ' <em class="fcs-scale fcs-scale--mid">(' + scaleLabels.mid + ')</em>'; }
+/* ── Aptitude Test for Career After 10th ── */
+var QUESTIONS = [
+  { q: "Which task is easy and fun for you?", opts: [
+    { t: "Doing maths sums quickly", s: "num" },
+    { t: "Reading a long story", s: "word" },
+    { t: "Solving a tricky puzzle", s: "logic" },
+    { t: "Fixing or building something", s: "hands" },
+    { t: "Helping a friend who is sad", s: "people" },
+    { t: "Drawing or designing something", s: "create" },
+  ]},
+  { q: "Pick the game you like best:", opts: [
+    { t: "A number or maths game", s: "num" },
+    { t: "A word or spelling game", s: "word" },
+    { t: "A brain teaser or strategy game", s: "logic" },
+    { t: "Building blocks or model kits", s: "hands" },
+    { t: "A team game with friends", s: "people" },
+    { t: "Drawing, painting, or craft", s: "create" },
+  ]},
+  { q: "In class, you are best at:", opts: [
+    { t: "Quick mental maths", s: "num" },
+    { t: "Reading and writing well", s: "word" },
+    { t: "Finding the smart answer", s: "logic" },
+    { t: "Lab work and making things", s: "hands" },
+    { t: "Group work and talking", s: "people" },
+    { t: "Art, music, or design", s: "create" },
+  ]},
+  { q: "What kind of problem do you enjoy?", opts: [
+    { t: "What is the total cost?", s: "num" },
+    { t: "What does this word mean?", s: "word" },
+    { t: "What comes next in this pattern?", s: "logic" },
+    { t: "How do I fix this?", s: "hands" },
+    { t: "How can I help this person?", s: "people" },
+    { t: "How can I make this look nice?", s: "create" },
+  ]},
+  { q: "Friends often ask you to:", opts: [
+    { t: "Check their maths", s: "num" },
+    { t: "Help with writing or spelling", s: "word" },
+    { t: "Solve a tricky question", s: "logic" },
+    { t: "Repair or build something", s: "hands" },
+    { t: "Listen to their problem", s: "people" },
+    { t: "Make something look good", s: "create" },
+  ]},
+  { q: "Which job sounds the most fun?", opts: [
+    { t: "Accountant or data expert", s: "num" },
+    { t: "Writer or news reader", s: "word" },
+    { t: "Scientist or planner", s: "logic" },
+    { t: "Engineer or mechanic", s: "hands" },
+    { t: "Teacher or counsellor", s: "people" },
+    { t: "Artist or designer", s: "create" },
+  ]},
+  { q: "You feel proud when you:", opts: [
+    { t: "Solve a hard maths sum", s: "num" },
+    { t: "Write a good essay or speech", s: "word" },
+    { t: "Crack a difficult puzzle", s: "logic" },
+    { t: "Build or fix something well", s: "hands" },
+    { t: "Make someone feel better", s: "people" },
+    { t: "Create something beautiful", s: "create" },
+  ]},
+  { q: "What do you like to do after classes or in your free time?", opts: [
+    { t: "Play number or money games", s: "num" },
+    { t: "Read books or write stories", s: "word" },
+    { t: "Play chess or strategy games", s: "logic" },
+    { t: "Make models or fix gadgets", s: "hands" },
+    { t: "Spend time and talk with friends", s: "people" },
+    { t: "Draw, sing, dance, or design", s: "create" },
+  ]},
+  { q: "Which subject area do you usually do best in?", opts: [
+    { t: "Maths", s: "num" },
+    { t: "English or languages", s: "word" },
+    { t: "Science or reasoning", s: "logic" },
+    { t: "Workshop, lab, or computer practicals", s: "hands" },
+    { t: "Group projects and speaking", s: "people" },
+    { t: "Art, craft, or music", s: "create" },
+  ]},
+  { q: "A new project starts. You want to:", opts: [
+    { t: "Handle the numbers and budget", s: "num" },
+    { t: "Write the report and notes", s: "word" },
+    { t: "Plan the steps and logic", s: "logic" },
+    { t: "Build the model or product", s: "hands" },
+    { t: "Lead the team and share work", s: "people" },
+    { t: "Design the look and posters", s: "create" },
+  ]},
+  { q: "Which puzzle would you pick?", opts: [
+    { t: "A number or Sudoku puzzle", s: "num" },
+    { t: "A crossword or word puzzle", s: "word" },
+    { t: "A riddle or logic puzzle", s: "logic" },
+    { t: "A build-it-yourself kit", s: "hands" },
+    { t: "A role-play or acting game", s: "people" },
+    { t: "A drawing or colouring page", s: "create" },
+  ]},
+  { q: "People say you are good at:", opts: [
+    { t: "Maths and counting", s: "num" },
+    { t: "Speaking and writing", s: "word" },
+    { t: "Thinking and planning", s: "logic" },
+    { t: "Making and fixing things", s: "hands" },
+    { t: "Caring and helping", s: "people" },
+    { t: "Imagining and creating", s: "create" },
+  ]},
+  { q: "What would you like to learn more about?", opts: [
+    { t: "How to work with numbers and money", s: "num" },
+    { t: "How to write and speak well", s: "word" },
+    { t: "How to solve hard problems", s: "logic" },
+    { t: "How to build and repair things", s: "hands" },
+    { t: "How to help and guide people", s: "people" },
+    { t: "How to make art and designs", s: "create" },
+  ]},
+  { q: "Pick the task you would finish first, happily:", opts: [
+    { t: "A page of maths sums", s: "num" },
+    { t: "A short story or letter", s: "word" },
+    { t: "A logic puzzle sheet", s: "logic" },
+    { t: "A model to build", s: "hands" },
+    { t: "Planning an event or group activity", s: "people" },
+    { t: "A poster to design", s: "create" },
+  ]},
+  { q: "Choose the sentence most like you:", opts: [
+    { t: "I am quick with numbers.", s: "num" },
+    { t: "I am good with words.", s: "word" },
+    { t: "I love to solve problems.", s: "logic" },
+    { t: "I love to build with my hands.", s: "hands" },
+    { t: "I love to help people.", s: "people" },
+    { t: "I love to create new things.", s: "create" },
+  ]},
+];
+
+var ORDER = ['num', 'word', 'logic', 'hands', 'people', 'create'];
+var META = {
+  num:    { label: 'Number Skill',  emoji: '🔢', color: '#6366f1' },
+  word:   { label: 'Word Skill',    emoji: '📝', color: '#8b5cf6' },
+  logic:  { label: 'Thinking Skill', emoji: '🧩', color: '#2dd4bf' },
+  hands:  { label: 'Hands-On Skill', emoji: '🛠️', color: '#10b981' },
+  people: { label: 'People Skill',  emoji: '🤝', color: '#f59e0b' },
+  create: { label: 'Creative Skill', emoji: '🎨', color: '#ec4899' },
+};
+var RESULTS = {
+  num: {
+    title: 'Number Skill',
+    desc: 'You think well with numbers and figures. Maths feels natural, and this is a real degree and career advantage now that you are choosing a college path.',
+    strengths: ['You do calculations quickly and correctly', 'You enjoy puzzles with numbers and patterns', 'You stay careful and exact with details'],
+    subjects: 'B.Com with finance or accounting, BBA, Economics, Statistics, Data Analytics, Actuarial paths',
+    careers: ['Accountant or Chartered Accountant (CA)', 'Banker or financial analyst', 'Data analyst', 'Quantitative research analyst', 'Economist or statistician', 'Actuary', 'Investment or insurance professional'],
+    bestStreams: 'Finance, analytics, commerce, quantitative business, and data-heavy degree paths often suit this skill best after 12th.',
+    growTips: ['Solve entrance-exam quant sections from previous years regularly', 'Learn the basics of a data or finance tool like Excel', 'Follow how banks, markets, or businesses use numbers in the news'],
+  },
+  word: {
+    title: 'Word Skill',
+    desc: 'You are strong with language. You read, write, and speak well, a real advantage for law, media, and communication-led degree paths.',
+    strengths: ['You explain your ideas clearly', 'You read and understand quickly', 'You enjoy writing and speaking'],
+    subjects: 'Law, Media and Communication, Literature, Languages, Psychology, Political Science',
+    careers: ['Writer, author, or journalist', 'Teacher or trainer', 'Lawyer', 'Editor or content strategist', 'Public relations and communication roles', 'Translator or localisation specialist', 'Civil services (UPSC) roles'],
+    bestStreams: 'Law, communication, teaching, humanities, and content-led paths often suit this skill best after 12th.',
+    growTips: ['Read editorial and opinion writing to build argument skills', 'Build a public writing sample, a blog, portfolio, or published piece', 'Practise structured writing for entrance essays or personal statements'],
+  },
+  logic: {
+    title: 'Thinking Skill',
+    desc: 'You enjoy solving problems. You like to find patterns, plan steps, and work things out carefully, a strength that maps directly onto engineering, research, and analytical degree paths.',
+    strengths: ['You break big problems into small steps', 'You spot patterns and reasons that others miss', 'You enjoy a good challenge'],
+    subjects: 'Engineering, Computer Science, Data Science, Economics, Research-led science degrees',
+    careers: ['Scientist or researcher', 'Software developer', 'Engineer', 'Research analyst', 'Doctor (diagnosis needs strong thinking)', 'Cybersecurity analyst', 'Data scientist'],
+    bestStreams: 'Engineering, coding, analytics, research, and structured problem-solving paths often suit this skill best after 12th.',
+    growTips: ['Take a beginner data structures or coding course', 'Practise case-study and logical-reasoning sets used in entrance exams', 'Read about how a real product or system you use was engineered'],
+  },
+  hands: {
+    title: 'Hands-On Skill',
+    desc: 'You learn best by doing. You like to build, fix, and work with real tools and machines, a strong fit for hands-on engineering, design, and applied-technology degrees.',
+    strengths: ['You are good with tools and your hands', 'You learn fast by trying, not just reading', 'You enjoy seeing a real result of your work'],
+    subjects: 'Engineering, Architecture, Industrial Design, Technical Diplomas, Applied Technology paths',
+    careers: ['Engineer or technician', 'Mechanic, electrician, or technical expert', 'Architect', 'Lab professional', 'Pilot or defence roles', 'Robotics or manufacturing technician', 'Interior or industrial designer'],
+    bestStreams: 'Applied technical degrees, engineering, architecture, product-building, and practical vocational routes often suit this skill best after 12th.',
+    growTips: ['Build one project, a circuit, model, app, or repair, start to finish', 'Visit an engineering, architecture, or vocational campus open day if you can', 'Learn one practical tool used in your target field, like CAD or basic lab software'],
+  },
+  people: {
+    title: 'People Skill',
+    desc: 'You understand and help people well. You enjoy work where you talk to, guide, and care for others, a real asset for psychology, healthcare, HR, and people-facing management paths.',
+    strengths: ['You listen well and understand feelings', 'People trust you and come to you for help', 'You work well in teams and groups'],
+    subjects: 'Psychology, Nursing, BBA, Social Work, Education, Human Resources, Business Studies',
+    careers: ['Teacher or counsellor', 'Doctor or nurse', 'Sales, HR, or marketing manager', 'Social worker', 'Lawyer or public servant', 'Human resources professional', 'Customer success or client relations manager'],
+    bestStreams: 'Psychology, healthcare support, management, education, counselling, and people-facing business paths often suit this skill best after 12th.',
+    growTips: ['Take on a mentoring, volunteering, or team-leading role', 'Ask a professional in your target field what a normal week actually looks like', 'Build one real example of resolving a group conflict or leading a project'],
+  },
+  create: {
+    title: 'Creative Skill',
+    desc: 'You have a strong imagination. You enjoy making new things and work that lets you design and express, and at this stage, a real portfolio starts to matter more than raw talent alone.',
+    strengths: ['You come up with fresh, original ideas', 'You enjoy art, design, music, or writing', 'You notice beauty and details that others miss'],
+    subjects: 'Design, Fine Arts, Animation, Media, Architecture, Content and Communication paths',
+    careers: ['Designer, graphic, fashion, product, or UX', 'Artist, animator, or film-maker', 'Architect', 'Content creator or digital storyteller', 'Advertising and media professional', 'UI/UX designer', 'Game designer or digital artist'],
+    bestStreams: 'Design, media, architecture, creative technology, and portfolio-based courses often suit this skill best after 12th.',
+    growTips: ['Build a portfolio of 4-5 finished pieces, not just sketches', 'Learn one professional design or creative tool, like Figma or an editing tool', 'Enter a competition, showcase, or open call to get outside feedback'],
+  },
+};
+
+var currentQ = 0;
+var answers = new Array(QUESTIONS.length).fill(null);
+
+document.addEventListener('DOMContentLoaded', function () {
+  renderQuestion(0);
+  updateProgress();
+});
+
+function renderQuestion(idx) {
+  var q = QUESTIONS[idx];
+  document.getElementById('q-num').textContent = 'Question ' + (idx + 1);
+  document.getElementById('q-text').textContent = q.q;
+  var box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach(function (opt, i) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn' + (answers[idx] === i ? ' selected' : '');
+    btn.innerHTML = '<span class="opt-letter">' + String.fromCharCode(65 + i) + '</span><span class="opt-text">' + opt.t + '</span>';
+    btn.setAttribute('aria-pressed', String(answers[idx] === i));
+    btn.onclick = function () { selectOption(idx, i); };
+    box.appendChild(btn);
+  });
+  document.getElementById('btn-back').disabled = idx === 0;
+  var nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = answers[idx] === null;
+  nextBtn.textContent = idx === QUESTIONS.length - 1 ? 'See My Result' : 'Next';
+}
+
+function selectOption(idx, optIdx) {
+  answers[idx] = optIdx;
+  document.querySelectorAll('#q-opts .opt-btn').forEach(function (button, i) {
+    button.classList.toggle('selected', i === optIdx);
+    button.setAttribute('aria-pressed', String(i === optIdx));
+  });
+  document.getElementById('btn-next').disabled = false;
+  updateProgress();
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ === QUESTIONS.length - 1) { showResults(); return; }
+  currentQ++;
+  renderQuestion(currentQ);
+  document.getElementById('q-text').focus({ preventScroll: true });
+  updateProgress();
+  document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function prevQuestion() {
+  if (currentQ === 0) return;
+  currentQ--;
+  renderQuestion(currentQ);
+  document.getElementById('q-text').focus({ preventScroll: true });
+  updateProgress();
+  document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateProgress() {
+  var answered = answers.filter(function (a) { return a !== null; }).length;
+  var pct = Math.round((answered / QUESTIONS.length) * 100);
+  document.getElementById('q-counter').textContent = 'Question ' + (currentQ + 1) + ' of ' + QUESTIONS.length;
+  document.getElementById('q-pct').textContent = pct + '% done';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function computeScores() {
+  var s = {};
+  ORDER.forEach(function (k) { s[k] = 0; });
+  answers.forEach(function (a, i) {
+    if (a !== null) {
+      var cat = QUESTIONS[i].opts[a].s;
+      if (s[cat] !== undefined) s[cat]++;
+    }
+  });
+  return s;
+}
+
+function resultDetails(key, tied) {
+  var r = RESULTS[key];
+  var html = tied ? '<div class="res-section"><h4>Explore ' + r.title + '</h4><p>' + r.desc + '</p></div>' : '';
+  html += '<div class="res-section"><h4>What you are naturally good at</h4><ul>';
+  r.strengths.forEach(function (s) { html += '<li>' + s + '</li>'; });
+  html += '</ul></div>';
+
+  html += '<div class="res-section"><h4>Degree directions that match this skill</h4><p>' + r.subjects + '</p></div>';
+
+  html += '<div class="res-section"><h4>Jobs this skill can lead to</h4><ul>';
+  r.careers.forEach(function (c) { html += '<li>' + c + scaleTag(c) + '</li>'; });
+  html += '</ul><p class="fcs-scale-rule">' + scaleRule + '</p></div>';
+
+  html += '<div class="res-section"><h4>Paths that suit this skill after 12th</h4><p>' + r.bestStreams + '</p></div>';
+
+  html += '<div class="res-section"><h4>How to grow this skill</h4><ul>';
+  r.growTips.forEach(function (s) { html += '<li>' + s + '</li>'; });
+  html += '</ul></div>';
+  return html;
+}
+
+function showResults() {
+  var scores = computeScores();
+  var ranked = ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; });
+  var total = QUESTIONS.length;
+  var highest = scores[ranked[0]];
+  var leaders = ranked.filter(function (key) { return scores[key] === highest; });
+  var secondHighest = scores[ranked[leaders.length]];
+  var alternatives = ranked.filter(function (key) { return scores[key] > 0 && scores[key] === secondHighest; });
+  var tied = leaders.length > 1;
+  var r = RESULTS[leaders[0]];
+
+  var html = '<div class="res-top">';
+  if (!tied) html += '<div class="res-emoji">' + META[leaders[0]].emoji + '</div>';
+  html += '<div class="res-label">' + (tied ? 'Skills Tied for First' : 'Your Strongest Skill') + '</div>';
+  html += '<h3 class="res-stream">' + leaders.map(function (key) { return RESULTS[key].title; }).join(' · ') + '</h3>';
+  html += '</div>';
+  html += '<p class="res-desc">' + (tied ? 'Each of these received ' + highest + ' of your ' + total + ' answers. Compare them before choosing what to explore first.' : r.desc) + '</p>';
+  html += '<p class="res-desc">The percentages show your share of answers in each area, rounded to the nearest whole percent.</p>';
+
+  html += '<div class="res-bars">';
+  ORDER.forEach(function (k) {
+    var pct = Math.round((scores[k] / total) * 100);
+    html += '<div class="res-bar-row" data-fcs-score-label="' + META[k].label + '" data-fcs-score-value="' + pct + '">';
+    html += '<span class="res-bar-label">' + META[k].emoji + ' ' + META[k].label + '</span>';
+    html += '<span class="res-bar-track"><span class="res-bar-fill" style="width:' + pct + '%;background:' + META[k].color + '"></span></span>';
+    html += '<span class="res-bar-val">' + pct + '%</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+
+  leaders.forEach(function (key) { html += resultDetails(key, tied); });
+  if (alternatives.length) {
+    html += '<div class="res-section"><h4>' + (alternatives.length === 1 ? 'Your second skill' : 'Other skills tied for second') + '</h4>';
+    alternatives.forEach(function (key) {
+      var alternative = RESULTS[key];
+      html += '<p><strong>' + alternative.title + '</strong> (' + scores[key] + ' of ' + total + ' answers). ' + alternative.desc + '</p>';
+    });
+    html += '</div>';
+  }
+
+  if (!tied && alternatives.length === 1) {
+    html += '<div class="res-section"><h4>How your top two skills work together</h4><p>Try a task that combines <strong>' + r.title + '</strong> and <strong>' + RESULTS[alternatives[0]].title + '</strong>. Look for courses or projects where you can use both.</p></div>';
+  }
+
+  html += '<div class="res-section res-highlight"><h4>★ One important point before choosing a degree after 12th</h4>'
+    + '<p>Do not choose a course only because it sounds safe, popular, or familiar. A degree creates your base, but the combination of degree direction and skill direction is what shapes your growth. Choose a degree that fits your real aptitude pattern and then build one practical skill stack on top of it.</p>'
+    + '<p>For example, a strong number or logic pattern can grow through finance, analytics, engineering, coding, or research. A strong people or word pattern can grow through management, psychology, education, law, or communication-heavy roles. The key is not just picking a course. It is picking a degree path that gives you enough room to build proof, skill, and income growth later.</p></div>';
+
+  html += '<div class="res-section"><h4>What to do after this result</h4>'
+    + '<p>Pick one small proof-building action that matches your top skill: a mini project, a short course, a portfolio sample, or a real-world task. That is often more useful than only reading course lists or watching random career videos.</p>'
+    + '<p>Also start paying attention to skill leverage. Whether you choose engineering, commerce, design, law, psychology, or another route, the students who build stronger practical proof early stand out much faster than the ones who rely only on the degree name.</p></div>';
+
+  html += '<div class="res-section"><h4>Remember</h4><p>This result shows your current aptitude pattern, not a final destiny. Skills grow with practice, and good choices get stronger when they are tested in the real world. Use this result as a starting point before deciding your degree, course, and next skill to build.</p></div>';
+
+  html += '<div class="res-actions">';
+  html += '<a href="' + guidanceResultsHref + '" class="btn-gold">' + guidanceResultsLabel + '</a>';
+  html += '<button class="res-retake" onclick="retakeQuiz()">Take Test Again</button>';
+  html += '</div>';
+
+  document.getElementById('quiz-container').style.display = 'none';
+  var rc = document.getElementById('results-container');
+  rc.innerHTML = html;
+  rc.style.display = 'block';
+  rc.focus({ preventScroll: true });
+  rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retakeQuiz() {
+  currentQ = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById('results-container').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+  renderQuestion(0);
+  document.getElementById('q-text').focus({ preventScroll: true });
+  updateProgress();
+  document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+globalThis.prevQuestion = prevQuestion;
+globalThis.nextQuestion = nextQuestion;
+globalThis.retakeQuiz = retakeQuiz;
+</script>

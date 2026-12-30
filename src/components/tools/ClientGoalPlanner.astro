@@ -1,0 +1,86 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="goal" class="fx-tool" aria-labelledby="goal-title">
+  <h2 id="goal-title">Monthly income goal to clients needed</h2>
+  <p>Start from what you want to take home. See how many monthly clients or one-off jobs it takes, how many you must replace as clients leave, and whether your hours can carry it.</p>
+  <noscript><p><strong>Without JavaScript:</strong> add your costs to the take-home you want after tax, subtract what monthly clients already leave you, then divide the gap by what one job leaves after costs. Round up.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Take home wanted each month (₹)<input name="take" type="number" inputmode="decimal" min="0" /></label>
+      <label>Business costs each month (₹)<input name="costs" type="number" inputmode="decimal" min="0" /></label>
+      <label>Set aside for tax (%)<input name="tax" type="number" inputmode="decimal" min="0" max="60" /></label>
+      <label>Extra for slow months (%)<input name="cushion" type="number" inputmode="decimal" min="0" max="100" /></label>
+      <label>Monthly clients you have now<input name="retainers" type="number" inputmode="decimal" min="0" /></label>
+      <label>What one monthly client leaves you after direct costs (₹)<input name="fee" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours a month for one monthly client<input name="rhours" type="number" inputmode="decimal" min="0" /></label>
+      <label>Months a monthly client usually stays<input name="stay" type="number" inputmode="decimal" min="0" /></label>
+      <label>What one one-off job leaves after direct costs (₹)<input name="job" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours for one one-off job<input name="jhours" type="number" inputmode="decimal" min="0" /></label>
+      <label>Selling hours to win one client or job<input name="sell" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours a month you can give<input name="hours" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-grid">
+      <label>New monthly clients you can realistically win in a month, optional<input name="win" type="number" inputmode="decimal" min="0" step="any" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Work out my plan</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('goal', { take: '100000', costs: '5000', tax: '10', cushion: '15', retainers: '3', fee: '18000', rhours: '14', stay: '9', job: '20000', jhours: '12', sell: '6', hours: '140', win: '1' }, (value, num) => {
+    if (!num('take') || (!num('fee') && !num('job'))) return 'Add the take-home you want and what one monthly client or one job leaves you.';
+    if (num('tax') >= 100) return 'The tax share must be below 100.';
+    const needed = (num('take') / (1 - num('tax') / 100) + num('costs')) * (1 + num('cushion') / 100);
+    const have = num('retainers') * num('fee');
+    const gap = Math.max(0, needed - have);
+    const blocks = [{ h: gap ? `You need ${rupees(gap)} more a month` : 'Your monthly clients already cover the goal' }, { p: `The business must bring in about ${rupees(needed)} a month after direct costs. Monthly clients now leave ${rupees(have)}.` }];
+    const churn = num('stay') > 0 ? num('retainers') / num('stay') : 0;
+    const plans = [];
+    if (gap && num('job')) {
+      const jobs = Math.ceil(gap / num('job'));
+      const hrs = num('retainers') * num('rhours') + jobs * (num('jhours') + num('sell')) + churn * num('sell');
+      plans.push(['Fill with one-off jobs', `${jobs} jobs every month`, hrs]);
+    }
+    if (gap && num('fee')) {
+      const more = Math.ceil(gap / num('fee'));
+      const all = num('retainers') + more;
+      const upkeep = num('stay') > 0 ? all / num('stay') : 0;
+      const hrs = all * num('rhours') + upkeep * num('sell');
+      plans.push(['Add monthly clients', `${more} more, ${all} in all`, hrs]);
+    }
+    if (plans.length) blocks.push({ table: { head: ['Route', 'What it takes', 'Hours a month'], rows: plans.map(([a, b, h]) => [a, b, String(Math.ceil(h))]) } });
+    const notes = [];
+    if (churn) notes.push(`If a client usually stays ${num('stay')} months, plan to replace about ${Math.max(1, Math.round(churn * 12))} of your current clients each year just to stand still.`);
+    const win = num('win');
+    if (gap && num('fee') && win) {
+      const target = num('retainers') + Math.ceil(gap / num('fee'));
+      let held = num('retainers');
+      let months = 0;
+      while (held < target - 0.001 && months < 60) { held += win - (num('stay') ? held / num('stay') : 0); months += 1; }
+      notes.push(held >= target - 0.001 ? `Winning about ${win} a month, you would hold ${target} monthly clients in about ${months} month${months === 1 ? '' : 's'}. Until then, one-off jobs or savings must cover the gap.` : `At ${win} new clients a month, staying ${num('stay')} months each, you would level off near ${Math.floor(win * num('stay'))} clients, below the ${target} you need. Keep clients longer, win more or charge more.`);
+    }
+    const have_h = num('hours');
+    if (have_h && plans.length) {
+      const fits = plans.filter((p) => p[2] <= have_h);
+      if (fits.length) notes.push(fits.length === plans.length && fits.length > 1 ? `Both routes fit inside ${have_h} hours.` : `The route that fits inside ${have_h} hours: ${fits.map((p) => p[0].toLowerCase()).join(', ')}.`);
+      else {
+        const best = plans.reduce((a, b) => (a[2] <= b[2] ? a : b));
+        notes.push(`Neither route fits ${have_h} hours. The lighter one needs about ${Math.ceil(best[2])}. Prices would have to rise by roughly ${Math.ceil((best[2] / have_h - 1) * 100)}%, or the hours per client must fall.`);
+      }
+    }
+    if (!num('sell')) notes.push('You left selling hours blank, so these hours are too low.');
+    notes.push('A monthly client is not guaranteed income. Keep a buffer of six months to a year of essential costs.');
+    blocks.push({ list: notes });
+    return blocks;
+  });
+</script>

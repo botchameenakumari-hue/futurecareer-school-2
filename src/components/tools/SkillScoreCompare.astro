@@ -1,0 +1,317 @@
+---
+// Compares up to three skills on the eight-question skill test from "Choose What Scales".
+// Answers stay in the browser (localStorage only). No network calls.
+const questions = [
+  'Do businesses or people pay for it directly?',
+  'Is it close to revenue, bringing in money or saving a lot of it?',
+  'Does it compound with experience?',
+  'Can you sell it on your own, without an employer’s permission or an expensive licence?',
+  'Does AI make it stronger, not useless?',
+  'Can you stand practising it for years?',
+  'Is good work in it scarce?',
+  'Is it portable, working for many employers, cities and countries?',
+];
+const slots = [1, 2, 3];
+---
+
+<div class="ssc" id="ssc">
+  <noscript>
+    <p>The calculator needs JavaScript. You can do the same test on paper.</p>
+    <p>For each of three skills, give 0 (no), 1 (partly) or 2 (yes) to each question. Write “unknown” when you cannot be sure, then add up out of 16.</p>
+    <ol>
+      {questions.map((q) => <li>{q}</li>)}
+    </ol>
+    <p>Circle the lowest answer for each skill and check that one first. Then ask: could a buyer do this work alone with AI in ten minutes? Do people pay for it now?</p>
+  </noscript>
+
+  <div class="ssc-app" hidden>
+    <p class="ssc-help">Name up to three skills you are thinking about. Answer 0, 1 or 2, and leave “Unknown” when you have no evidence. Your answers stay in this browser.</p>
+
+    <form class="ssc-form" autocomplete="off">
+      {slots.map((n) => (
+        <details class="ssc-skill" data-slot={n} open={n === 1}>
+          <summary><span class="ssc-skill-title">Skill {n}</span><span class="ssc-skill-score">0 / 16</span></summary>
+          <div class="ssc-body">
+            <label class="ssc-field" for={`ssc-${n}-name`}>Skill name
+              <input type="text" id={`ssc-${n}-name`} data-key="name" maxlength="60" placeholder={['for example, bookkeeping', 'for example, video editing', 'for example, sales'][n - 1]} />
+            </label>
+
+            {questions.map((q, i) => (
+              <label class="ssc-field ssc-q" for={`ssc-${n}-q${i}`}>
+                <span>{i + 1}. {q}</span>
+                <select id={`ssc-${n}-q${i}`} data-key={`q${i}`}>
+                  <option value="">Unknown</option>
+                  <option value="0">0, no</option>
+                  <option value="1">1, partly</option>
+                  <option value="2">2, yes</option>
+                </select>
+              </label>
+            ))}
+
+            <p class="ssc-sub">Two checks before you trust the score</p>
+            <label class="ssc-field ssc-q" for={`ssc-${n}-ai`}>
+              <span>Could a buyer do this work alone with AI in ten minutes?</span>
+              <select id={`ssc-${n}-ai`} data-key="ai">
+                <option value="">Not tested</option>
+                <option value="no">No, it needs my judgment or presence</option>
+                <option value="yes">Yes, mostly</option>
+              </select>
+            </label>
+            <label class="ssc-field ssc-q" for={`ssc-${n}-demand`}>
+              <span>What did your demand check find?</span>
+              <select id={`ssc-${n}-demand`} data-key="demand">
+                <option value="">Not checked yet</option>
+                <option value="yes">Many people pay and prices hold</option>
+                <option value="no">Almost nobody pays, or prices are falling fast</option>
+              </select>
+            </label>
+
+            <p class="ssc-sub">Buyer sentence: I help [buyer] solve [problem] by [what I do]</p>
+            <label class="ssc-field" for={`ssc-${n}-who`}>I help (type of buyer)
+              <input type="text" id={`ssc-${n}-who`} data-key="who" maxlength="80" placeholder="small coaching centres" />
+            </label>
+            <label class="ssc-field" for={`ssc-${n}-problem`}>solve (problem)
+              <input type="text" id={`ssc-${n}-problem`} data-key="problem" maxlength="100" placeholder="late fee payments" />
+            </label>
+            <label class="ssc-field" for={`ssc-${n}-how`}>by (what I do)
+              <input type="text" id={`ssc-${n}-how`} data-key="how" maxlength="100" placeholder="setting up automatic reminders" />
+            </label>
+          </div>
+        </details>
+      ))}
+
+      <div class="ssc-actions">
+        <button type="submit" class="ssc-btn ssc-btn--main">Compare my skills</button>
+        <button type="button" class="ssc-btn" data-action="reset">Clear all</button>
+      </div>
+    </form>
+
+    <div class="ssc-result" tabindex="-1" hidden>
+      <p class="ssc-verdict" role="status" aria-live="polite"></p>
+      <div class="ssc-cards"></div>
+      <div class="ssc-actions">
+        <button type="button" class="ssc-btn ssc-btn--main" data-action="copy">Copy result</button>
+        <span class="ssc-copied" role="status" aria-live="polite"></span>
+      </div>
+      <textarea class="ssc-copytext" rows="8" readonly aria-label="Your result as text" hidden></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+  // @ts-nocheck
+  /* LOGIC-START */
+  const SHORT = [
+    'paid for directly', 'close to revenue', 'compounds with experience', 'can be sold on your own',
+    'AI makes it stronger', 'you can practise it for years', 'good work is scarce', 'portable',
+  ];
+  const FIXES = [
+    'Search job and freelance sites for a week, then ask at least ten possible buyers: “Do you pay anyone for this, and what would make you switch?”',
+    'Move closer to the money. Pick a task in this skill that brings in sales or cuts a clear cost.',
+    'Look for the harder work that experienced people get. If there is none, treat this as a short step only.',
+    'Check what needs an employer or a licence. Get the licence by the proper route, or find a part you may sell on your own.',
+    'Move to a harder part of the same problem, where your judgment and responsibility still matter.',
+    'Do one small real task from start to finish and notice whether you would repeat it.',
+    'Narrow it to one type of customer or problem, or add a second skill that rarely comes with it.',
+    'Find a version of the work that other cities, employers or countries also buy.',
+  ];
+  function analyseSkill(s, i) {
+    const answers = s.answers;
+    const known = answers.filter((a) => a !== null);
+    const score = known.reduce((t, a) => t + a, 0);
+    const unknown = 8 - known.length;
+    const low = known.length ? Math.min(...known) : null;
+    let weakest = -1;
+    let weakestKind = 'none';
+    if (low !== null && low < 2) { weakest = answers.indexOf(low); weakestKind = 'low'; }
+    else if (unknown) { weakest = answers.indexOf(null); weakestKind = 'unknown'; }
+    const sentence = s.who && s.problem && s.how ? 'I help ' + s.who + ' solve ' + s.problem + ' by ' + s.how + '.' : '';
+    let test;
+    if (s.ai === 'yes') test = ['Move to a harder part', 'A buyer can do this alone with AI, so it will not stay paid for long. Keep what you know about these people and their problem, and choose work that needs your judgment.'];
+    else if (s.demand === 'no') test = ['Narrow the problem or change skill', 'Your demand check is weak. Try a narrower problem or another skill before you give it months.'];
+    else if (!known.length) test = ['Answer the eight questions', 'There is nothing to score yet. Answer the ones you have evidence for.'];
+    else if (s.demand !== 'yes') test = ['Demand check', 'Search job and freelance sites for a week. Count paid work, note prices and see which tasks repeat. Ask at least ten possible buyers if they pay anyone for this.'];
+    else if (!sentence) test = ['Write the buyer sentence', 'Fill in all three blanks. If you cannot, this is still a list of skills and not an offer.'];
+    else if (s.ai !== 'no') test = ['Ten-minute AI test', 'Take one real task of this kind. Try to get a usable result from AI alone in ten minutes, the way your buyer would, then check it.'];
+    else test = ['Paid test', 'Offer one fixed-price result to 30 to 50 possible buyers. Write your maximum loss and stopping rule first. Count only payments, deposits, signed agreements, repeat purchases and referrals.'];
+    return {
+      name: s.name || 'Skill ' + (i + 1), answers, score, unknown, best: score + 2 * unknown,
+      weakest, weakestKind, sentence, test, ai: s.ai, demand: s.demand,
+    };
+  }
+  function analyse(list) {
+    const active = list
+      .map((s, i) => ({ s, i }))
+      .filter(({ s }) => s.name || s.who || s.problem || s.how || s.ai || s.demand || s.answers.some((a) => a !== null))
+      .map(({ s, i }) => analyseSkill(s, i))
+      .sort((a, b) => b.score - a.score || a.unknown - b.unknown);
+    if (!active.length) return { skills: active, verdict: 'Nothing to compare yet. Name a skill in the first box and answer the questions you have evidence for.' };
+    const top = active[0];
+    const rest = active.slice(1);
+    let verdict;
+    if (active.every((k) => k.unknown === 8)) verdict = 'All answers are unknown, so no skill is ahead. Start with question 1: does anyone pay for it?';
+    else if (active.every((k) => k.score === 0 && k.unknown === 0)) verdict = 'None of these scores a point. Drop them for now. Pick one type of buyer, list the problems they pay to solve, and score the skills that solve those.';
+    else if (!rest.length) verdict = top.name + ' scores ' + top.score + ' of 16. One score has nothing to beat it. Add a second and third skill to compare.';
+    else if (top.score === rest[0].score) {
+      const level = active.filter((k) => k.score === top.score).map((k) => k.name);
+      verdict = level.join(' and ') + ' are level on ' + top.score + ' of 16. The score cannot separate them, so let demand checks and a small paid test decide.';
+    } else if (rest.every((k) => k.best < top.score)) verdict = top.name + ' is ahead with ' + top.score + ' of 16, and the unknown answers cannot change that. It is the one to test first.';
+    else verdict = top.name + ' is ahead with ' + top.score + ' of 16 on what you know. Unknown answers could still change the order, so check them before you choose.';
+    if (top.ai === 'yes') verdict += ' Warning: you marked that AI can do ' + top.name + ' for a buyer in ten minutes.';
+    if (top.demand === 'no') verdict += ' Warning: your demand check for ' + top.name + ' was weak.';
+    return { skills: active, verdict };
+  }
+  function weakestText(k) {
+    if (k.weakestKind === 'none') return 'None. All eight are at 2, so test it with real buyers.';
+    const q = 'Question ' + (k.weakest + 1) + ', ' + SHORT[k.weakest];
+    return q + (k.weakestKind === 'low' ? ' (scored ' + k.answers[k.weakest] + ')' : ' (unknown)');
+  }
+  function resultText(r) {
+    const lines = ['My skill comparison (8-question skill test)', r.verdict];
+    r.skills.forEach((k) => {
+      lines.push('', k.name + ': ' + k.score + '/16' + (k.unknown ? ', ' + k.unknown + ' unknown' : ''));
+      lines.push('Weakest: ' + weakestText(k));
+      if (k.weakest >= 0) lines.push('Fix: ' + FIXES[k.weakest]);
+      lines.push('Next test: ' + k.test[0] + '. ' + k.test[1]);
+      if (k.sentence) lines.push('Buyer sentence: ' + k.sentence);
+    });
+    lines.push('', 'A high score shows what is worth testing, not that it will work.');
+    return lines.join('\n');
+  }
+  /* LOGIC-END */
+
+  const root = document.getElementById('ssc');
+  if (root) {
+    const app = root.querySelector('.ssc-app');
+    const form = root.querySelector('.ssc-form');
+    const box = root.querySelector('.ssc-result');
+    const verdict = root.querySelector('.ssc-verdict');
+    const cards = root.querySelector('.ssc-cards');
+    const copied = root.querySelector('.ssc-copied');
+    const copyArea = root.querySelector('.ssc-copytext');
+    const skillEls = [...root.querySelectorAll('.ssc-skill')];
+    const KEY = 'fcs-skill-score-compare';
+    let latest = null;
+    app.hidden = false;
+
+    const read = () => skillEls.map((el) => {
+      const get = (k) => el.querySelector('[data-key="' + k + '"]').value.trim();
+      return {
+        name: get('name'), who: get('who'), problem: get('problem'), how: get('how'), ai: get('ai'), demand: get('demand'),
+        answers: SHORT.map((_, i) => (get('q' + i) === '' ? null : Number(get('q' + i)))),
+      };
+    });
+
+    const make = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const header = (list) => {
+      list.forEach((s, i) => {
+        const score = s.answers.reduce((t, a) => t + (a || 0), 0);
+        skillEls[i].querySelector('.ssc-skill-title').textContent = s.name || 'Skill ' + (i + 1);
+        skillEls[i].querySelector('.ssc-skill-score').textContent = score + ' / 16';
+      });
+    };
+
+    const render = () => {
+      latest = analyse(read());
+      verdict.textContent = latest.verdict;
+      cards.replaceChildren(...latest.skills.map((k) => {
+        const card = make('div', '', 'ssc-card');
+        card.append(make('h3', k.name + ': ' + k.score + ' / 16'));
+        if (k.unknown) card.append(make('p', k.unknown + ' unknown. It could reach ' + k.best + '.', 'ssc-note'));
+        const add = (label, text) => {
+          const p = make('p');
+          p.append(make('strong', label + ' '), document.createTextNode(text));
+          card.append(p);
+        };
+        add('Weakest:', weakestText(k));
+        if (k.weakest >= 0) add('Fix:', FIXES[k.weakest]);
+        add('Next test:', k.test[0] + '. ' + k.test[1]);
+        if (k.sentence) add('Buyer sentence:', k.sentence);
+        return card;
+      }));
+      box.hidden = false;
+      copied.textContent = '';
+      copyArea.hidden = true;
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (Array.isArray(saved)) {
+        skillEls.forEach((el, i) => {
+          el.querySelectorAll('[data-key]').forEach((field) => {
+            const v = saved[i] && saved[i][field.dataset.key];
+            if (typeof v === 'string') field.value = v;
+          });
+        });
+      }
+    } catch (e) { /* storage blocked or bad data: start empty */ }
+    header(read());
+
+    form.addEventListener('input', () => {
+      header(read());
+      if (!box.hidden) render();
+      try {
+        localStorage.setItem(KEY, JSON.stringify(skillEls.map((el) =>
+          Object.fromEntries([...el.querySelectorAll('[data-key]')].map((f) => [f.dataset.key, f.value])))));
+      } catch (e) { /* storage blocked: the tool still works */ }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      render();
+      box.focus();
+    });
+
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch (e) { /* nothing to remove */ }
+      header(read());
+      box.hidden = true;
+      skillEls.forEach((el, i) => { el.open = i === 0; });
+    });
+
+    root.querySelector('[data-action="copy"]').addEventListener('click', async () => {
+      const text = resultText(latest);
+      try {
+        await navigator.clipboard.writeText(text);
+        copied.textContent = 'Copied.';
+      } catch (e) {
+        copyArea.hidden = false;
+        copyArea.value = text;
+        copyArea.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .ssc { margin: 1.4rem 0; padding: 1.1rem; border: 1px solid rgba(45,212,191,.3); border-radius: 16px; background: rgba(45,212,191,.045); }
+  .ssc [hidden] { display: none !important; }
+  .ssc .ssc-help { margin-top: 0; }
+  .ssc-skill { margin: .7rem 0; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: rgba(255,255,255,.03); }
+  .ssc-skill summary { display: flex; justify-content: space-between; gap: .75rem; min-height: 48px; padding: .75rem .9rem; cursor: pointer; font-weight: 700; color: rgba(255,255,255,.94); overflow-wrap: anywhere; }
+  .ssc-skill-score { white-space: nowrap; color: #2dd4bf; }
+  .ssc-body { padding: 0 .9rem 1rem; }
+  .ssc-field { display: grid; gap: .35rem; margin: .8rem 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.84); }
+  .ssc input, .ssc select, .ssc textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0f162b; border: 1px solid rgba(255,255,255,.24); border-radius: 10px; }
+  .ssc .ssc-sub { margin: 1.3rem 0 .2rem; font-weight: 700; color: #e5b84a; font-size: 15px; }
+  .ssc-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
+  .ssc-btn { min-height: 44px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; color: rgba(255,255,255,.9); background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; }
+  .ssc-btn--main { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  .ssc :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  .ssc-result { margin-top: 1.2rem; }
+  .ssc .ssc-verdict { font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+  .ssc-card { margin: .8rem 0; padding: .9rem 1rem; border: 1px solid rgba(255,255,255,.12); border-left: 4px solid #2dd4bf; border-radius: 12px; background: rgba(255,255,255,.03); overflow-wrap: anywhere; }
+  .ssc-card:nth-child(2) { border-left-color: #e5b84a; }
+  .ssc-card:nth-child(3) { border-left-color: #a78bfa; }
+  .ssc .ssc-card h3 { margin: 0 0 .5rem; }
+  .ssc .ssc-card p { margin: .5rem 0; font-size: 15px; line-height: 1.65; }
+  @media (max-width: 420px) { .ssc { padding: .8rem; } .ssc-body { padding: 0 .7rem .8rem; } .ssc-btn { width: 100%; } }
+</style>

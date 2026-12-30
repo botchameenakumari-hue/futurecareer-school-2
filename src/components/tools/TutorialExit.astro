@@ -1,0 +1,42 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="tutorial" class="fx-tool" aria-labelledby="tutorial-title">
+  <h2 id="tutorial-title">Tutorial hell check</h2>
+  <p>Answer for this month. You get one exit task. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> stop starting new lessons until you have made one thing without instructions.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Courses started and not used<select name="a"><option value="">Choose one</option><option value="1">Two or more</option><option value="0">None or one</option></select></label>
+      <label>Can you do the task with the video closed?<select name="b"><option value="">Choose one</option><option value="1">No</option><option value="0">Yes</option></select></label>
+      <label>Finished piece anyone else has seen?<select name="c"><option value="">Choose one</option><option value="1">No</option><option value="0">Yes</option></select></label>
+      <label>When stuck, you first<select name="d"><option value="">Choose one</option><option value="1">Search for another tutorial</option><option value="0">Try, then look up one thing</option></select></label>
+      <label>One small thing you could make for a real person<input name="make" autocomplete="off" placeholder="a price list page for a tailor" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check and get my exit task</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('tutorial', { a: '1', b: '1', c: '1', d: '1', make: 'a price list page for a tailor' }, (value) => {
+    if (['a', 'b', 'c', 'd'].some((k) => !value(k)) || !value('make')) return 'Answer all four and name one small thing to make.';
+    const n = ['a', 'b', 'c', 'd'].reduce((x, k) => x + Number(value(k)), 0);
+    const head = n >= 3 ? 'You are collecting lessons' : n >= 1 ? 'Partly stuck' : 'You are already building';
+    return [
+      { h: `${head}: ${n} of 4 signs` },
+      { p: `Exit task: make ${value('make')}. No new course until it is finished.` },
+      { list: ['Write what “finished” looks like before you start.', 'Work 25 minutes before looking anything up.', 'When stuck, write the exact question and look up only that.', 'Show it to the person it is for as soon as it works.', 'Then change one requirement and do it again.'] },
+      { h: 'Tell the person today' }, { copy: `I am making ${value('make')} and would like your view. Can I show you as soon as it works? It may have faults, which is why I am asking.`, label: 'Copy message' },
+      { p: 'No coding is needed for this method. A menu, a report, a set of posts or a tidy sheet all count.' },
+    ];
+  });
+</script>

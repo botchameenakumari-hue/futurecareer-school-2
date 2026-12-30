@@ -1,0 +1,124 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+
+const skills = [
+  { k: 'a', title: 'Skill A', hint: 'reminder setups for repair shops' },
+  { k: 'b', title: 'Skill B, optional', hint: 'video editing for coaches' },
+];
+---
+<section id="returntime" class="fx-tool" aria-labelledby="returntime-title">
+  <h2 id="returntime-title">Skill return on time calculator: compare two skills</h2>
+  <p>Use rupees and honest guesses. Count every hour, not only the paid ones. Your entries stay in this browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> add the money the skill leaves after every cost. Divide it by all the hours you spent learning, finding work and doing it.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Hours a week you can truly give<input name="weekly" type="number" min="1" max="80" inputmode="decimal" placeholder="10" /></label>
+      <label>Count the return over how many months<input name="period" type="number" min="3" max="120" inputmode="numeric" value="24" /></label>
+      <label>What one hour earns you today, ₹, optional<input name="now" type="number" min="0" inputmode="decimal" placeholder="200" /></label>
+    </div>
+    {skills.map((s) => (
+      <fieldset class="fx-set">
+        <legend>{s.title}</legend>
+        <div class="fx-grid">
+          <label>Name of the skill<input name={`name${s.k}`} autocomplete="off" placeholder={s.hint} /></label>
+          <label>Hours to learn and practise before the first pay<input name={`learn${s.k}`} type="number" min="0" inputmode="decimal" placeholder="120" /></label>
+          <label>One-time cost: course, tools, data (₹)<input name={`cost${s.k}`} type="number" min="0" inputmode="decimal" placeholder="6000" /></label>
+          <label>Money received in a normal month (₹)<input name={`money${s.k}`} type="number" min="0" inputmode="decimal" placeholder="20000" /></label>
+          <label>Costs in a normal month (₹)<input name={`running${s.k}`} type="number" min="0" inputmode="decimal" placeholder="2000" /></label>
+          <label>Hours a month doing paid work<input name={`deliver${s.k}`} type="number" min="0" inputmode="decimal" placeholder="15" /></label>
+          <label>Hours a month finding work, fixing, admin and practice<input name={`other${s.k}`} type="number" min="0" inputmode="decimal" placeholder="15" /></label>
+        </div>
+      </fieldset>
+    ))}
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Work out my return</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  import { skillReturn, slowCase, WEEKS_PER_MONTH } from '../../scripts/skillReturnOnTimeMath.mjs';
+
+  const money = (v) => `${v < 0 ? '−' : ''}₹${Math.round(Math.abs(v)).toLocaleString('en-IN')}`;
+  const months = (m) => (m < 1 ? 'under a month' : `about ${m.toFixed(1)} months`);
+
+  setup('returntime', {
+    weekly: '10', period: '24', now: '200',
+    namea: 'Reminder setups', learna: '120', costa: '6000', moneya: '20000', runninga: '2000', delivera: '15', othera: '15',
+    nameb: 'Video editing', learnb: '60', costb: '3000', moneyb: '15000', runningb: '1000', deliverb: '30', otherb: '8',
+  }, (value, num) => {
+    const weekly = num('weekly');
+    const period = num('period');
+    const now = num('now');
+    if (weekly < 1 || weekly > 80) return 'Enter the hours a week you can give, from 1 to 80.';
+    if (period < 3 || period > 120) return 'Count the return over 3 to 120 months.';
+    const cap = weekly * WEEKS_PER_MONTH;
+
+    const skills = [];
+    for (const k of ['a', 'b']) {
+      const label = k === 'a' ? 'Skill A' : 'Skill B';
+      const fields = ['learn', 'cost', 'money', 'running', 'deliver', 'other'];
+      if (k === 'b' && fields.every((f) => value(f + k) === '')) continue;
+      const d = { weekly, period };
+      fields.forEach((f) => (d[f] = num(f + k)));
+      if (value('learn' + k) === '') return `${label}: add the hours to learn before the first pay. Enter 0 if you can already do it.`;
+      if (!(d.money > 0)) return `${label}: add the money received in a normal month. Use a low, careful figure.`;
+      if (!(d.deliver > 0)) return `${label}: add the hours a month spent doing paid work.`;
+      if (d.deliver + d.other > cap + 0.5) return `${label}: you entered ${Math.round(d.deliver + d.other)} hours a month, but ${weekly} hours a week is only about ${Math.round(cap)}.`;
+      skills.push({ name: value('name' + k) || label, d, r: skillReturn(d), slow: slowCase(d) });
+    }
+
+    const ranked = [...skills].sort((x, y) => y.r.perHour - x.r.perHour);
+    const best = ranked[0];
+    const blocks = [{ h: `${best.name}: ${money(best.r.perHour)} for each hour, over ${period} months` }];
+
+    for (const s of skills) {
+      const r = s.r;
+      const list = [
+        `Money left after all costs: ${money(r.net)}`,
+        `All hours given: ${Math.round(r.hours).toLocaleString('en-IN')}`,
+        `Return for each hour: ${money(r.perHour)}`,
+        `Counting paid-work hours only, it would look like ${money(r.paidOnly)}`,
+        r.startAfter >= period
+          ? `Learning takes longer than ${period} months, so there is no pay in this period.`
+          : `First pay after ${months(r.startAfter)} of learning`,
+        r.backAt === null
+          ? 'The monthly costs are as large as the money, so the skill never pays back.'
+          : r.backAt > period
+            ? s.d.cost ? `The one-time cost does not come back within ${period} months.` : 'No one-time cost to earn back'
+            : !s.d.cost
+              ? 'No one-time cost to earn back'
+              : `Your total stops being negative in month ${Math.max(1, Math.ceil(r.backAt))}`,
+        `If learning takes half as long again and pay is 30% lower: ${money(s.slow.perHour)} an hour`,
+      ];
+      blocks.push({ h: s.name }, { list });
+    }
+
+    const spans = [12, 24, 36];
+    blocks.push(
+      { h: 'Return for each hour, by how long you keep using the skill' },
+      { table: { head: ['Skill', '1 year', '2 years', '3 years'], rows: skills.map((s) => [s.name, ...spans.map((p) => money(skillReturn({ ...s.d, period: p }).perHour))]) } },
+    );
+
+    const winners = new Set(spans.map((p) => [...skills].sort((x, y) => skillReturn({ ...y.d, period: p }).perHour - skillReturn({ ...x.d, period: p }).perHour)[0]));
+    const slowBest = [...skills].sort((x, y) => y.slow.perHour - x.slow.perHour)[0];
+    let next;
+    if (best.r.perHour <= 0) next = 'On these figures the skill does not pay back in this period. Do not spend on a course yet. Try to sell one small job first.';
+    else if (best.slow.perHour <= 0) next = 'A slower start wipes out the return. Treat the figure as a guess until one buyer has paid you.';
+    else if (skills.length > 1 && (slowBest !== best || winners.size > 1)) next = 'The winner changes when the time or the guesses change. Give each skill one small paid test before you pick.';
+    else if (now && best.r.perHour < now) next = `This is below the ${money(now)} an hour you earn today. Keep your present income and grow this on the side, or raise the price and cut the unpaid hours.`;
+    else next = `${best.name} is worth a small paid test. Set the most money and hours you can lose, then ask real buyers.`;
+    blocks.push({ p: next });
+    if (now && best.r.perHour >= now && best.slow.perHour < now) blocks.push({ p: `In the slower case it falls below your present ${money(now)} an hour, so keep your current income while you test.` });
+
+    blocks.push({ p: 'These are estimates from your own guesses. They leave out tax, price rises, your living costs and money from selling something you own.' });
+    return blocks;
+  });
+</script>

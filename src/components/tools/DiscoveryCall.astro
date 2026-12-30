@@ -1,0 +1,41 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="discovery" class="fx-tool" aria-labelledby="discovery-title">
+  <h2 id="discovery-title">Discovery call script builder</h2>
+  <p>Name the buyer and the service. You get an order of questions and notes to fill during the call. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> ask what is happening, what it costs them, what they tried, what a good result looks like and who decides, then agree the next step.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Who you are calling<input name="buyer" autocomplete="off" placeholder="a clinic owner" /></label>
+      <label>Your service<input name="service" autocomplete="off" placeholder="appointment reminders" /></label>
+      <label>Time agreed<select name="len"><option value="">Choose one</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Build the script</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('discovery', { buyer: 'a clinic owner', service: 'appointment reminders', len: '15' }, (value) => {
+    if (!value('buyer') || !value('service') || !value('len')) return 'Name the buyer, the service and the time agreed.';
+    const long = value('len') === '30';
+    const rows = [['Open', `Thank them. “We have ${value('len')} minutes. May I ask about how things work now?”`, long ? '3 min' : '1 min'], ['Today', `“How do you handle this at present?” Ask about ${value('service')} without pitching.`, long ? '7 min' : '4 min'], ['Cost', '“What happens when it goes wrong? How often?”', long ? '6 min' : '3 min'], ['Tried', '“What have you tried? What did not work?”', long ? '4 min' : '2 min'], ['Good result', '“If this were fixed, what would be different?”', long ? '3 min' : '1 min'], ['Decision', '“Who else decides, and by when would you want this?”', long ? '2 min' : '1 min'], ['Next step', 'Repeat their problem back, then agree one dated step.', long ? '5 min' : '3 min']];
+    const notes = `Call with ${value('buyer')}\nToday:\nCost of the problem:\nTried:\nGood result:\nWho decides:\nNext step and date:`;
+    return [
+      { h: `${value('len')} minute call` },
+      { table: { head: ['Part', 'Say or ask', 'Time'], rows } },
+      { copy: notes, label: 'Copy note sheet' },
+      { h: 'Summary to send the same day' }, { copy: `Thank you for your time today. What I understood: ____ happens ____ often and costs you ____. You have tried ____. A good result would be ____. My suggested first step for ${value('service')}: ____, with fee and date. Please correct anything I got wrong.`, label: 'Copy summary' },
+      { p: 'Let them talk more than you. If you cannot help, say so and point them elsewhere.' },
+    ];
+  });
+</script>

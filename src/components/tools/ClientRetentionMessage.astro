@@ -1,0 +1,129 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="message-picker" class="fx-tool" aria-labelledby="message-picker-title">
+  <h2 id="message-picker-title">Message picker: get the note for your client</h2>
+  <p>Choose what is happening with one real client. You get a message to copy and what to do next. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> copy the closest template below and change the words in square brackets.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>What is happening?<select name="moment">
+        <option value="">Choose one</option>
+        <option value="check">I delivered about a week ago</option>
+        <option value="next">The job is nearly finished</option>
+        <option value="tip">Their busy season or a key date is coming</option>
+        <option value="quiet">We have not spoken for months</option>
+        <option value="thanks">I only want to thank them</option>
+        <option value="mistake">I made a mistake in their work</option>
+        <option value="late">I will miss a date</option>
+        <option value="renew">Our monthly agreement is ending</option>
+        <option value="leaving">They want to stop</option>
+        <option value="price">My price is changing</option>
+      </select></label>
+      <label>Did they ask you to stop messaging them?<select name="stop"><option value="">Choose one</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+      <label>Client's name<input name="client" autocomplete="off" /></label>
+      <label>Your name<input name="you" autocomplete="off" /></label>
+      <label>The work you did for them<input name="work" autocomplete="off" placeholder="the fee reminder setup" /></label>
+      <label><span data-detail-label>Extra detail</span><input name="detail" autocomplete="off" /></label>
+      <label>A date, if the message needs one<input name="date" autocomplete="off" placeholder="Friday 8 January" /></label>
+      <label>Where will you send it?<select name="channel"><option value="chat">Chat message</option><option value="email">Email</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show my message</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+
+  // What the two extra fields mean for each moment. detail or date set to true = required.
+  const MOMENTS = {
+    check: { label: 'Extra detail (not needed here)' },
+    next: { label: 'The next step you suggest', hint: 'check that the reminders still send', detail: true, date: true },
+    tip: { label: 'One thing they should do before then', hint: 'update the list of new students', detail: true, date: true },
+    quiet: { label: 'Something useful you noticed for them', hint: 'your sign-up form does not ask for a phone number', detail: true },
+    thanks: { label: 'One thing you are thankful for', hint: 'you sent every file on time', detail: true },
+    mistake: { label: 'What went wrong', hint: 'the March report had the wrong total', detail: true, date: true },
+    late: { label: 'What they will get on the old date', hint: 'the first four pages', detail: true, date: true },
+    renew: { label: 'One result from this period', hint: 'every reminder went out on time', detail: true, date: true },
+    leaving: { label: 'What you will hand over', hint: 'the files and the login list', detail: true },
+    price: { label: 'The new price and what it covers', hint: '₹3,500 a month for the same list of work', detail: true, date: true },
+  };
+
+  const form = document.querySelector('#message-picker form');
+  const field = (name) => form.elements.namedItem(name);
+  const relabel = () => {
+    const m = MOMENTS[field('moment').value];
+    form.querySelector('[data-detail-label]').textContent = m ? m.label : 'Extra detail';
+    field('detail').placeholder = (m && m.hint) || '';
+  };
+  form.addEventListener('change', relabel);
+  form.addEventListener('submit', relabel);
+  form.querySelector('[data-clear]').addEventListener('click', () => setTimeout(relabel, 0));
+
+  setup('message-picker', {
+    moment: 'next', stop: 'no', client: 'Meera', you: 'Arjun', work: 'the fee reminder setup',
+    detail: 'check that the reminders still send', date: 'Friday 8 January', channel: 'chat',
+  }, (value) => {
+    const bare = (n) => value(n).replace(/[.!?]+$/, '');
+    const moment = value('moment'), stop = value('stop');
+    if (!moment || !stop) return 'Choose what is happening, and whether they asked you to stop.';
+    if (stop === 'yes') {
+      return [
+        { h: 'Send no more follow-up messages' },
+        { list: [
+          'Respect the request and remove them from your message lists.',
+          'Finish anything you still owe them, such as files, logins or a refund.',
+          'If they write to you again, answer what they ask.',
+        ] },
+      ];
+    }
+    const client = bare('client'), you = bare('you'), work = bare('work'), detail = bare('detail'), date = bare('date');
+    if (!client || !work) return 'Add the client name and the work you did.';
+    const need = MOMENTS[moment];
+    if (need.detail && !detail) return `Fill in this box: ${need.label}.`;
+    if (need.date && !date) return 'Add the date for this message.';
+
+    const all = {
+      check: ['A quick check', `it has been about a week since I delivered ${work}. Is anything not working as you hoped? If something is off, tell me and I will look at it.`,
+        'About a week after delivery.', 'Fix your own mistakes without arguing. Price any new work first.'],
+      next: ['Our next step', `we are close to finishing ${work}. I suggest one next step: ${detail}. Shall I put ${date} in both our calendars?`,
+        'Before the job ends, while the work is fresh.', 'If they agree, write the date down and keep it.'],
+      tip: ['Before your busy time', `${date} is close. About ${work}: one thing to do before then is to ${detail.replace(/^to /i, '')}. Would you like my help, or will your team handle it?`,
+        'Early enough that they can still act.', 'If their team handles it, wish them well and leave it there.'],
+      quiet: ['Something I noticed', `I worked with you on ${work}. I noticed this and thought you should know: ${detail}. Would a short note on how to fix it help?`,
+        'Only when you have something useful to say.', 'If there is no reply, send one polite follow-up later, then stop.'],
+      thanks: ['Thank you', `thank you for trusting me with ${work}. One thing I valued: ${detail}. No reply needed.`,
+        'After a payment, a milestone or a festival.', 'Do not add an offer or a request to this one.'],
+      mistake: ['A mistake in your work', `I made a mistake in ${work}: ${detail}. I am sorry. I will correct it by ${date}, at no charge, and tell you when it is done.`,
+        'The same day you find it.', 'Correct it, check it twice and confirm in writing.'],
+      late: ['A change to the date', `I will not finish ${work} on time, and I am sorry. On the agreed date you will get ${detail}. The rest will reach you by ${date}. Does this cause a problem on your side?`,
+        'As soon as you know, not on the due date.', 'Keep the new date. Do not give a date you cannot meet.'],
+      renew: ['Our agreement', `our agreement for ${work} ends on ${date}. One result from this period: ${detail}. Would you like to continue, change the list or stop? Any of these is fine.`,
+        'A few weeks before the end date, or at least your notice period.', 'If they continue, confirm the work, fee and dates in writing.'],
+      leaving: ['Handover and one question', `understood, and thank you for the chance to work on ${work}. I will send you ${detail}. One question, so I can do better: what made you decide to stop?`,
+        'On the day they tell you.', 'Write the answer in their own words. Do not argue with it.'],
+      price: ['A price change from ' + date, `from ${date}, the new price for ${work} will be ${detail}. Work already agreed stays at the current price. Do you have any questions?`,
+        'With enough notice. Check your agreement for the notice period.', 'If it is too much for them, offer a smaller list, not the same list for less.'],
+    };
+
+    const [subject, body, when, after] = all[moment];
+    const greeting = value('channel') === 'email' ? `Subject: ${subject}\n\nHello ${client},\n\n` : `Hello ${client}, `;
+    const email = value('channel') === 'email';
+    const message = greeting + (email ? body.charAt(0).toUpperCase() + body.slice(1) : body);
+    const sign = you ? (email ? `\n\nRegards,\n${you}` : ` - ${you}`) : '';
+    return [
+      { h: 'Your message' },
+      { copy: message + sign, label: 'Copy message' },
+      { list: [`Send it: ${when}`, `Then: ${after}`, 'Read it once and change any words you would not say yourself.'] },
+    ];
+  });
+  relabel(); // saved answers are restored by setup
+</script>

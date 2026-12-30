@@ -1,0 +1,426 @@
+---
+---
+
+<section id="buyer-test-tracker" class="btt" aria-labelledby="btt-title">
+  <h2 id="btt-title">Buyer test tracker: will anyone pay for your idea?</h2>
+  <p>Write your limits, then log each buyer. The verdict updates as you type. Your entries stay in this browser, so use first names or codes, not phone numbers.</p>
+
+  <noscript>
+    <p><strong>The tracker needs JavaScript. Run the same test on paper:</strong></p>
+    <ol>
+      <li>Write one customer type, one offer, one price and one channel.</li>
+      <li>Write the most money and weekly hours you can lose. Then write your stopping rule: how many buyers must pay, place a deposit or sign, and by which date.</li>
+      <li>List 30 to 50 possible buyers. Beside each, write: not contacted, no reply, replied, talked, praise only, paid (someone you know), paid (stranger), deposit or signed. Mark repeat purchases and referrals.</li>
+      <li>Count only stranger payments, deposits, signed agreements, repeat purchases and referrals. Compare them with your rule.</li>
+    </ol>
+  </noscript>
+
+  <div class="btt-app" hidden>
+    <fieldset>
+      <legend>1. One test</legend>
+      <label for="btt-customer">One customer type<input id="btt-customer" data-f="customer" autocomplete="off" placeholder="e.g. coaching centre owners" /></label>
+      <label for="btt-offer">One offer<input id="btt-offer" data-f="offer" autocomplete="off" placeholder="e.g. fee reminders set up in one week" /></label>
+      <div class="btt-two">
+        <label for="btt-price">One price (₹)<input id="btt-price" data-f="price" inputmode="numeric" autocomplete="off" /></label>
+        <label for="btt-channel">One channel<input id="btt-channel" data-f="channel" autocomplete="off" placeholder="e.g. visits, WhatsApp" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Limits, written first</legend>
+      <div class="btt-two">
+        <label for="btt-maxloss">Most money you can lose (₹, 0 is allowed)<input id="btt-maxloss" data-f="maxLoss" inputmode="numeric" autocomplete="off" /></label>
+        <label for="btt-maxhours">Most hours a week you can give<input id="btt-maxhours" data-f="maxHours" inputmode="numeric" autocomplete="off" /></label>
+        <label for="btt-target">Stopping rule: buyers who must pay, deposit or sign<input id="btt-target" data-f="target" inputmode="numeric" autocomplete="off" /></label>
+        <label for="btt-deadline">By this date<input id="btt-deadline" data-f="deadline" type="date" /></label>
+        <label for="btt-spent">Money lost so far: spent minus received (₹)<input id="btt-spent" data-f="spent" inputmode="numeric" autocomplete="off" /></label>
+        <label for="btt-hours">Hours you gave this week<input id="btt-hours" data-f="hours" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+      <label for="btt-version">Which version of the idea is this?
+        <select id="btt-version" data-f="version">
+          <option value="1">First version</option>
+          <option value="2">Changed once</option>
+          <option value="3">Changed twice</option>
+          <option value="4">Changed three times or more</option>
+        </select>
+      </label>
+      <details>
+        <summary>Optional: check the price covers your needs</summary>
+        <div class="btt-two">
+          <label for="btt-cost">Direct cost of one sale (₹)<input id="btt-cost" data-f="cost" inputmode="numeric" autocomplete="off" /></label>
+          <label for="btt-need">Money you need from this each month (₹)<input id="btt-need" data-f="need" inputmode="numeric" autocomplete="off" /></label>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Buyer log (aim for 30 to 50)</legend>
+      <form class="btt-add" novalidate>
+        <label for="btt-name">Buyer name or code<input id="btt-name" autocomplete="off" /></label>
+        <label for="btt-outcome">What happened<select id="btt-outcome"></select></label>
+        <button type="submit" class="btt-primary">Add buyer</button>
+      </form>
+      <div class="btt-bulk">
+        <label for="btt-bulk">Contacted several with no reply? How many<input id="btt-bulk" inputmode="numeric" autocomplete="off" /></label>
+        <button type="button" data-btt="bulk">Add them</button>
+      </div>
+      <p class="btt-note" data-btt="msg" role="status"></p>
+      <details class="btt-log">
+        <summary>Show and edit the log (<span data-btt="count">0</span>)</summary>
+        <ol class="btt-rows"></ol>
+      </details>
+    </fieldset>
+
+    <div class="btt-result">
+      <h3 data-btt="title" role="status"></h3>
+      <dl data-btt="stats"></dl>
+      <ul data-btt="notes"></ul>
+      <p class="btt-next" data-btt="next"></p>
+    </div>
+
+    <div class="btt-actions">
+      <button type="button" data-btt="copy" class="btt-primary">Copy result</button>
+      <button type="button" data-btt="example">Try made-up numbers</button>
+      <button type="button" data-btt="clear">Clear everything</button>
+    </div>
+    <p class="btt-note" data-btt="copied" role="status"></p>
+    <textarea data-btt="fallback" rows="10" aria-label="Your result, ready to copy" hidden></textarea>
+  </div>
+</section>
+
+<script>
+  // btt-logic-start
+  type Buyer = { n: string; o: string; r: boolean; f: boolean };
+  type Setup = Record<string, string>;
+
+  const OUTCOMES: [string, string][] = [
+    ['listed', 'Listed, not contacted yet'],
+    ['noreply', 'Contacted, no reply'],
+    ['replied', 'Replied, no real talk'],
+    ['talked', 'Talked, no sale'],
+    ['nice', 'Praised it or said "I would buy"'],
+    ['known', 'Paid: friend or family'],
+    ['stranger', 'Paid: did not know me before'],
+    ['deposit', 'Paid a deposit'],
+    ['signed', 'Signed an agreement'],
+  ];
+  const PROOF = ['stranger', 'deposit', 'signed'];
+  const BOUGHT = [...PROOF, 'known'];
+  const TALKED = [...BOUGHT, 'talked', 'nice'];
+
+  function num(raw: string | undefined): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e11 ? Number(s) : null;
+  }
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function judge(s: Setup, buyers: Buyer[], today: string) {
+    const contacted = buyers.filter((b) => b.o !== 'listed');
+    const replied = contacted.filter((b) => b.o !== 'noreply').length;
+    const talked = contacted.filter((b) => TALKED.includes(b.o)).length;
+    const paying = contacted.filter((b) => PROOF.includes(b.o)).length;
+    const known = contacted.filter((b) => b.o === 'known').length;
+    const nice = contacted.filter((b) => b.o === 'nice').length;
+    const repeats = contacted.filter((b) => b.r && BOUGHT.includes(b.o)).length;
+    const referrals = contacted.filter((b) => b.f).length;
+    const evidence = paying + repeats + referrals;
+    const price = num(s.price);
+    const maxLoss = num(s.maxLoss);
+    const maxHours = num(s.maxHours);
+    const target = num(s.target);
+    const spent = num(s.spent) ?? 0;
+    const version = Number(s.version) || 1;
+
+    const missing: string[] = [];
+    if (!(s.customer || '').trim()) missing.push('customer type');
+    if (!(s.offer || '').trim()) missing.push('offer');
+    if (!price) missing.push('price above zero');
+    if (!(s.channel || '').trim()) missing.push('channel');
+    if (maxLoss === null) missing.push('maximum loss');
+    if (!maxHours) missing.push('weekly hours limit');
+    if (!target || !Number.isInteger(target)) missing.push('stopping rule number (a whole number, 1 or more)');
+    if (!s.deadline) missing.push('stopping rule date');
+
+    const short = Math.max(0, 30 - contacted.length);
+    const change =
+      version >= 4
+        ? 'You have changed it three times or more. A decision to drop the whole idea usually needs at least six months, so set that date and keep your loss limit.'
+        : 'Change one thing (buyer, offer or price), write a new date and test 30 new people. Try at least three changes before you give up on the idea.';
+    let fix = '';
+    if (!replied) fix = 'Nobody replied, so the message is weak or it reaches the wrong people. Begin with their problem, not with you.';
+    else if (!talked) fix = 'People reply but do not talk. You may be asking too much too soon, so ask one easy question or show a free sample.';
+    else if (!known) fix = 'People talk but do not pay. Ask each one who said no what would have made it a yes, then repair the offer, price or proof.';
+    else fix = 'Only friends or family have paid. That does not show a stranger will, so take the same offer to people who do not know you.';
+
+    let code = '';
+    let title = '';
+    let next = '';
+    if (missing.length) {
+      code = 'limits';
+      title = 'No verdict yet: write your limits first';
+      next = `Fill in: ${missing.join(', ')}. Do this before you look at results, so excitement cannot move the line.`;
+    } else if (spent > 0 && spent >= (maxLoss as number)) {
+      code = 'loss';
+      title = 'Stop: you have reached your maximum loss';
+      next = 'Do not add money to rescue this version. Write what each buyer said. Test again only with a change that costs nothing, or with a sum you can also afford to lose.';
+    } else if (paying >= (target as number)) {
+      code = 'met';
+      title = 'Stopping rule met: this version can continue';
+      next = repeats + referrals === 0
+        ? 'Deliver by hand, note every hour, then ask each buyer for a next order and one named introduction.'
+        : 'Raise the price a little for new buyers and see whether they still buy. Then find the one channel that brings customers reliably.';
+      next += ' A few sales do not show that this can replace a salary, so keep your job or studies.';
+    } else if (today > s.deadline) {
+      if (short) {
+        code = 'unclear';
+        title = 'Date passed, but this was not yet a fair test';
+        next = `With ${contacted.length} contacted, the result is unclear, not a "no". Pause, then write a new date before contacting ${short} more. Keep the same money limit.`;
+      } else {
+        code = 'stop';
+        title = 'Stopping rule hit: stop this version';
+        next = `${evidence ? 'You have some evidence, but less than you asked for. ' : fix + ' '}${change}`;
+      }
+    } else if (short) {
+      code = 'early';
+      title = `Keep going: ${short} more contacts before you judge`;
+      next = contacted.length < 10
+        ? 'With your first ten or so, do not pitch. Ask when the problem last happened and what it cost them.'
+        : 'Make the offer at your one price and ask for payment or a deposit.';
+    } else if (!evidence) {
+      code = 'none';
+      title = 'Enough people reached, no buyer evidence yet';
+      next = `${fix} ${change}`;
+    } else {
+      code = 'progress';
+      title = 'Early evidence: your rule is not met yet';
+      next = `You need ${(target as number) - paying} more buyers who pay, deposit or sign by ${s.deadline}. Go back to people who talked and ask for a decision.`;
+    }
+
+    const notes: string[] = [];
+    if (nice) notes.push(`${nice} praised the idea without paying. Praise is not counted.`);
+    if (known) notes.push(`${known} friend or family payment(s) are not counted as payment from a stranger.`);
+    if (code === 'met' && short) notes.push(`You met your rule early. Still contact ${short} more so that you have a fair sample.`);
+    const hours = num(s.hours);
+    if (hours !== null && maxHours && hours > maxHours) notes.push(`You gave ${hours} hours, above your limit of ${maxHours}. Cut back before it hurts work, study or health.`);
+    const cost = num(s.cost) ?? 0;
+    const need = num(s.need);
+    if (price && need) {
+      if (price <= cost) notes.push('Your price does not cover the direct cost of one sale. Fix the price or cost first.');
+      else {
+        const jobs = Math.ceil(need / (price - cost));
+        notes.push(`Each sale leaves ${rs(price - cost)}, so ${rs(need)} a month needs ${jobs} sale(s), before fixed costs and tax. If that looks impossible, change the price, cost or offer.`);
+      }
+    }
+
+    const stats: [string, string][] = [
+      ['Contacted', `${contacted.length} (listed: ${buyers.length})`],
+      ['Replied', String(replied)],
+      ['Real talks', String(talked)],
+      ['Paid, deposit or signed', `${paying}${target ? ' of ' + target + ' needed' : ''}`],
+      ['Repeat purchases', String(repeats)],
+      ['Referrals', String(referrals)],
+      ['Lost of maximum loss', maxLoss === null ? rs(spent) : `${rs(spent)} of ${rs(maxLoss)}`],
+    ];
+    return { code, title, next, notes, stats, contacted: contacted.length, paying, evidence };
+  }
+  // btt-logic-end
+
+  const root = document.querySelector<HTMLElement>('#buyer-test-tracker');
+  const app = root?.querySelector<HTMLDivElement>('.btt-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-buyer-test-tracker';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const rows = $<HTMLOListElement>('.btt-rows');
+    const nameBox = $<HTMLInputElement>('#btt-name');
+    const outcomeBox = $<HTMLSelectElement>('#btt-outcome');
+    const msg = $<HTMLElement>('[data-btt="msg"]');
+    const copied = $<HTMLElement>('[data-btt="copied"]');
+    const fallback = $<HTMLTextAreaElement>('[data-btt="fallback"]');
+    let buyers: Buyer[] = [];
+    let summary = '';
+
+    const setup = (): Setup => Object.fromEntries(fields.map((f) => [f.dataset.f as string, f.value]));
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify({ setup: setup(), buyers })); } catch {}
+    };
+    const fill = (data: Setup) => fields.forEach((f) => {
+      f.value = data[f.dataset.f as string] ?? (f.dataset.f === 'version' ? '1' : '');
+    });
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+    const options = (select: HTMLSelectElement) =>
+      OUTCOMES.forEach(([value, label]) => {
+        const o = el('option', label);
+        o.value = value;
+        select.append(o);
+      });
+
+    const update = () => {
+      const d = new Date();
+      const today = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const s = setup();
+      const r = judge(s, buyers, today);
+      const title = $<HTMLElement>('[data-btt="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.btt-result').dataset.code = r.code;
+      $<HTMLElement>('[data-btt="stats"]').replaceChildren(...r.stats.map(([k, v]) => {
+        const box = el('div');
+        box.append(el('dt', k), el('dd', v));
+        return box;
+      }));
+      $<HTMLElement>('[data-btt="notes"]').replaceChildren(...r.notes.map((n) => el('li', n)));
+      $<HTMLElement>('[data-btt="next"]').textContent = 'Do next: ' + r.next;
+      $<HTMLElement>('[data-btt="count"]').textContent = String(buyers.length);
+      summary = [
+        `Buyer test (${today}): ${r.title}`,
+        `${s.customer || '?'} | ${s.offer || '?'} | price ${s.price || '?'} | ${s.channel || '?'}`,
+        `Stopping rule: ${s.target || '?'} paying buyers by ${s.deadline || '?'}`,
+        ...r.stats.map(([k, v]) => `${k}: ${v}`),
+        ...r.notes,
+        `Do next: ${r.next}`,
+      ].join('\n');
+      copied.textContent = '';
+      fallback.hidden = true;
+    };
+
+    const draw = () => {
+      rows.replaceChildren(...buyers.map((b, i) => {
+        const li = el('li');
+        const name = el('input');
+        name.value = b.n;
+        name.setAttribute('aria-label', `Name of buyer ${i + 1}`);
+        name.addEventListener('input', () => { b.n = name.value; save(); });
+        const what = el('select');
+        options(what);
+        what.value = b.o;
+        what.setAttribute('aria-label', `What happened with buyer ${i + 1}`);
+        what.addEventListener('change', () => { b.o = what.value; save(); update(); });
+        const tick = (key: 'r' | 'f', text: string) => {
+          const label = el('label');
+          label.className = 'btt-tick';
+          const box = el('input');
+          box.type = 'checkbox';
+          box.checked = b[key];
+          box.addEventListener('change', () => { b[key] = box.checked; save(); update(); });
+          label.append(box, el('span', text));
+          return label;
+        };
+        const del = el('button', 'Remove');
+        del.type = 'button';
+        del.setAttribute('aria-label', `Remove buyer ${i + 1}`);
+        del.addEventListener('click', () => { buyers.splice(i, 1); save(); draw(); update(); $<HTMLElement>('.btt-log summary').focus(); });
+        li.append(name, what, tick('r', 'Bought again'), tick('f', 'Sent a referral'), del);
+        return li;
+      }));
+    };
+
+    options(outcomeBox);
+    outcomeBox.value = 'noreply';
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      fill(data.setup || {});
+      if (Array.isArray(data.buyers)) buyers = data.buyers.filter((b: Buyer) => b && OUTCOMES.some(([v]) => v === b.o));
+    } catch {}
+
+    const changed = () => { save(); draw(); update(); };
+    fields.forEach((f) => {
+      f.addEventListener('input', () => { save(); update(); });
+      f.addEventListener('change', () => { save(); update(); });
+    });
+    $<HTMLFormElement>('.btt-add').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (buyers.length >= 500) { msg.textContent = 'The log holds 500 buyers.'; return; }
+      const n = nameBox.value.trim() || `Buyer ${buyers.length + 1}`;
+      buyers.push({ n, o: outcomeBox.value, r: false, f: false });
+      nameBox.value = '';
+      changed();
+      msg.textContent = `Added ${n}. Total: ${buyers.length}.`;
+      nameBox.focus();
+    });
+    $<HTMLButtonElement>('[data-btt="bulk"]').addEventListener('click', () => {
+      const box = $<HTMLInputElement>('#btt-bulk');
+      const count = num(box.value);
+      if (!count || !Number.isInteger(count) || count > 100 || buyers.length + count > 500) {
+        msg.textContent = 'Type a whole number from 1 to 100. The log holds 500 buyers.';
+        return;
+      }
+      for (let i = 0; i < count; i++) buyers.push({ n: `Buyer ${buyers.length + 1}`, o: 'noreply', r: false, f: false });
+      box.value = '';
+      changed();
+      msg.textContent = `Added ${count}. Total: ${buyers.length}. Edit any row in the log.`;
+    });
+    $<HTMLButtonElement>('[data-btt="copy"]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        copied.textContent = 'Copied.';
+      } catch {
+        fallback.value = summary;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+    $<HTMLButtonElement>('[data-btt="example"]').addEventListener('click', () => {
+      if (buyers.length && !window.confirm('Replace your entries with made-up numbers?')) return;
+      const later = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 10);
+      fill({ customer: 'Bike service centres', offer: 'Service reminders set up in one week', price: '20000', channel: 'Visits and phone calls', maxLoss: '3000', maxHours: '6', target: '3', deadline: later, spent: '0', hours: '6', version: '1', cost: '1000', need: '' });
+      const mix = ['stranger', 'stranger', 'talked', 'talked', 'talked', 'nice', 'nice', 'talked', 'replied', 'replied', 'replied', 'replied', 'replied'];
+      buyers = Array.from({ length: 60 }, (_, i) => ({ n: `Centre ${i + 1}`, o: mix[i] ?? 'noreply', r: false, f: false }));
+      changed();
+      msg.textContent = 'Made-up example loaded: 60 centres.';
+    });
+    $<HTMLButtonElement>('[data-btt="clear"]').addEventListener('click', () => {
+      if (!window.confirm('Delete your test details and buyer log from this browser?')) return;
+      fill({});
+      buyers = [];
+      try { localStorage.removeItem(KEY); } catch {}
+      draw();
+      update();
+      msg.textContent = 'Cleared.';
+      fields[0].focus();
+    });
+
+    draw();
+    update();
+  }
+</script>
+
+<style is:global>
+  #buyer-test-tracker { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #buyer-test-tracker h2 { margin-top: 1.2rem; }
+  #buyer-test-tracker fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #buyer-test-tracker legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #buyer-test-tracker label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #buyer-test-tracker input:not([type="checkbox"]), #buyer-test-tracker select, #buyer-test-tracker textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #buyer-test-tracker .btt-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; align-items: end; }
+  #buyer-test-tracker summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  #buyer-test-tracker button { min-height: 44px; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #buyer-test-tracker .btt-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #buyer-test-tracker :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #buyer-test-tracker .btt-bulk { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; margin-top: .6rem; }
+  #buyer-test-tracker .btt-bulk button { margin-bottom: .5rem; }
+  #buyer-test-tracker .btt-note { font-size: 14px; margin: .4rem 0; }
+  #buyer-test-tracker .btt-rows { list-style: none; margin: 0; padding: 0; }
+  #buyer-test-tracker .btt-rows li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .7rem; margin: .6rem 0; padding: .7rem; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; }
+  #buyer-test-tracker .btt-rows input, #buyer-test-tracker .btt-rows select { margin-top: 0; }
+  #buyer-test-tracker .btt-tick { display: flex; gap: .5rem; align-items: center; min-height: 44px; margin: 0; }
+  #buyer-test-tracker .btt-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #buyer-test-tracker .btt-rows button { grid-column: 1 / -1; justify-self: start; font-size: 13.5px; }
+  #buyer-test-tracker .btt-result { padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.1); }
+  #buyer-test-tracker .btt-result[data-code="met"] { border-left-color: #2dd4bf; background: rgba(45,212,191,.12); }
+  #buyer-test-tracker .btt-result[data-code="loss"], #buyer-test-tracker .btt-result[data-code="stop"] { border-left-color: #fca5a5; background: rgba(252,165,165,.1); }
+  #buyer-test-tracker dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0; }
+  #buyer-test-tracker dt { font-size: 13px; color: rgba(255,255,255,.68); }
+  #buyer-test-tracker dd { margin: 0; font-weight: 700; }
+  #buyer-test-tracker .btt-next { font-weight: 700; }
+  #buyer-test-tracker .btt-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  #buyer-test-tracker [hidden] { display: none !important; }
+  @media (max-width: 560px) { #buyer-test-tracker { padding-left: .7rem; padding-right: .7rem; } #buyer-test-tracker .btt-two, #buyer-test-tracker .btt-rows li { grid-template-columns: minmax(0, 1fr); } }
+</style>

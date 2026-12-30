@@ -1,0 +1,58 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="rate" class="fx-tool" aria-labelledby="rate-title">
+  <h2 id="rate-title">Freelance hourly rate calculator</h2>
+  <p>Work out your floor: the hourly figure below which work is not worth doing. Then test a real package price against it. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> add monthly living costs, business costs and tax money. Divide by the hours you can actually sell in a month, then add 20% for mistakes and slow months.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Living costs you must pay yourself a month (₹)<input name="living" type="number" inputmode="decimal" min="0" /></label>
+      <label>Business costs a month: software, internet, travel (₹)<input name="tools" type="number" inputmode="decimal" min="0" /></label>
+      <label>Money to set aside for tax a month (₹)<input name="tax" type="number" inputmode="decimal" min="0" /></label>
+      <label>Savings you want a month (₹)<input name="save" type="number" inputmode="decimal" min="0" /></label>
+      <label>Working days a month<input name="days" type="number" inputmode="decimal" min="0" value="22" /></label>
+      <label>Working hours a day<input name="hours" type="number" inputmode="decimal" min="0" value="7" /></label>
+      <label>Share of hours clients pay for (%)<input name="billable" type="number" inputmode="decimal" min="0" value="55" /></label>
+      <label>Buffer for slow months and mistakes (%)<input name="buffer" type="number" inputmode="decimal" min="0" value="20" /></label>
+      <label>Optional: a package price to test (₹)<input name="price" type="number" inputmode="decimal" min="0" /></label>
+      <label>Optional: all hours that package takes (hours)<input name="phours" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-grid">
+      <label>What you charge an hour today (₹), optional<input name="now" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Calculate my floor</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('rate', { living: '45000', tools: '6000', tax: '4000', save: '10000', days: '22', hours: '7', billable: '55', buffer: '20', price: '20000', phours: '15', now: '700' }, (value, num) => {
+    const need = num('living') + num('tools') + num('tax') + num('save');
+    const sell = num('days') * num('hours') * Math.min(100, num('billable')) / 100;
+    if (!num('living')) return 'Add the living costs you must pay each month.';
+    if (!sell) return 'Add your working days, hours and the share clients pay for.';
+    const bare = need / sell, floor = bare * (1 + num('buffer') / 100);
+    const blocks = [
+      { h: `Your floor is about ${rupees(floor)} an hour` },
+      { table: { head: ['Measure', 'Figure'], rows: [['Needed a month', rupees(need)], ['Hours you can sell a month', `${Math.round(sell)}`], ['Floor without buffer', `${rupees(bare)} an hour`], ['Floor with buffer', `${rupees(floor)} an hour`], ['A day of sold work must bring', rupees(floor * num('hours') * num('billable') / 100)]] } },
+    ];
+    if (num('price') && num('phours')) {
+      const real = num('price') / num('phours');
+      blocks.push({ p: real >= floor ? `Your package earns about ${rupees(real)} an hour and clears the floor.` : `Your package earns about ${rupees(real)} an hour, below your floor. At the same hours it would need to be about ${rupees(floor * num('phours'))}, or take no more than ${Math.floor(num('price') / floor)} hours.` });
+    }
+    const now = num('now');
+    if (now && now < floor) blocks.push({ h: 'Your present rate is below the floor' }, { p: `You charge ${rupees(now)}, which is ${rupees(floor - now)} an hour short. Over the hours you can sell, that is about ${rupees((floor - now) * sell)} a month.` }, { copy: `For new work from ____, my hourly fee will be ${rupees(Math.ceil(floor / 50) * 50)}. Work we have already agreed stays at the old rate. Thank you for working with me.`, label: 'Copy notice for clients' });
+    else if (now) blocks.push({ p: `You charge ${rupees(now)}, which clears the floor. If three new clients in a row accept without hesitation, ask the next one for more.` });
+    blocks.push({ list: ['Use the floor to check a price, not to set it. Price by the result and by what similar work sells for.', 'Never go below the floor to win work. Make the job smaller instead.', 'Recheck after a few months with the hours you really sold.'] });
+    return blocks;
+  });
+</script>

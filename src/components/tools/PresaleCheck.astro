@@ -1,0 +1,143 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="presale-check" class="fx-tool" aria-labelledby="ps-title">
+  <h2 id="ps-title">Pre-sale check: should you build this digital product?</h2>
+  <p>Enter your price, your costs and what your test showed. You get the number of sales that pays back the build, and your next step. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> take the price minus fees, support and the cost of finding one buyer. Divide your total build cost, including your hours, by that amount. That is the number of sales needed to break even.</p></noscript>
+  <form class="ps-form" novalidate hidden>
+    <fieldset class="fx-set">
+      <legend>One sale</legend>
+      <div class="fx-grid">
+        <label>Price (₹)<input name="price" type="number" inputmode="numeric" min="0" /></label>
+        <label>Fees, support and refunds per sale (₹)<input name="fees" type="number" inputmode="numeric" min="0" /></label>
+        <label>Cost to find one buyer (₹)<input name="find" type="number" inputmode="numeric" min="0" /></label>
+      </div>
+    </fieldset>
+    <fieldset class="fx-set">
+      <legend>Building it</legend>
+      <div class="fx-grid">
+        <label>Cash to build (₹)<input name="cash" type="number" inputmode="numeric" min="0" /></label>
+        <label>Your hours to build<input name="hours" type="number" inputmode="decimal" min="0" /></label>
+        <label>What one of your hours is worth (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+      </div>
+    </fieldset>
+    <fieldset class="fx-set">
+      <legend>Your test so far</legend>
+      <div class="fx-grid">
+        <label>People who got your offer<input name="reached" type="number" inputmode="numeric" min="0" /></label>
+        <label>Strangers who paid or left a deposit<input name="strangers" type="number" inputmode="numeric" min="0" /></label>
+        <label>Friends or family who paid<input name="friends" type="number" inputmode="numeric" min="0" /></label>
+        <label>Buyers you can reach in a year<input name="year" type="number" inputmode="numeric" min="0" /></label>
+      </div>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check my product</button>
+      <button type="button" data-ps="example">Try a made-up example</button>
+      <button type="button" data-ps="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#presale-check');
+  const form = root?.querySelector('.ps-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.fx-result');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const rs = (v) => `${v < 0 ? '-' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+    const count = (v) => v.toLocaleString('en-IN');
+    const names = [...form.querySelectorAll('input')].map((i) => i.name);
+    const KEY = 'fcs-presale-check';
+    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); names.forEach((n) => { if (typeof s[n] === 'string') f(n).value = s[n]; }); } catch {}
+    form.addEventListener('input', () => {
+      out.hidden = true;
+      try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, f(n).value])))); } catch {}
+    });
+    const fail = (message) => {
+      err.textContent = message;
+      err.hidden = false;
+      out.hidden = true;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (n) => Math.max(0, Number(f(n).value) || 0);
+      const price = num('price');
+      if (!price) return fail('Add the price of one sale.');
+      const reached = num('reached');
+      const strangers = num('strangers');
+      const friends = num('friends');
+      if (strangers + friends > reached) return fail('More people paid than got your offer. Check those three numbers.');
+      const left = price - num('fees') - num('find');
+      const build = num('cash') + num('hours') * num('rate');
+      const year = num('year');
+      const need = left > 0 && build > 0 ? Math.ceil(build / left) : 0;
+      const peopleNeeded = need && strangers ? Math.ceil((need * reached) / strangers) : 0;
+
+      let head;
+      let next;
+      if (left <= 0) {
+        head = 'Do not build yet. Each sale leaves nothing.';
+        next = 'Raise the price, cut the support needed, or find a cheaper way to reach buyers.';
+      } else if (reached < 30 && strangers < 2) {
+        head = 'Not tested yet.';
+        next = `Offer it to ${30 - reached} more ${reached === 29 ? 'person' : 'people'} before you judge it. If you sell a costly product to a few companies, fewer careful talks can be enough.`;
+      } else if (strangers === 0) {
+        head = 'No proof yet.';
+        next = 'Change one thing: the buyer, the offer, the price or how you reach them. Then test again.';
+      } else if (strangers === 1) {
+        head = 'One stranger paid. Get one or two more.';
+        next = 'Find out what made that person pay, and offer it to more buyers like them.';
+      } else if (peopleNeeded && year && peopleNeeded > year) {
+        head = 'People paid, but the maths does not fit yet.';
+        next = 'Raise the price or build a much smaller version, so fewer buyers can pay it back.';
+      } else {
+        head = 'Build the smallest version people paid for.';
+        next = 'Give it to those buyers by the date you promised, watch them use it and fix what confuses them.';
+      }
+
+      const lines = [];
+      if (left > 0) lines.push(`One sale leaves ${rs(left)} after fees, support and finding the buyer.`);
+      else lines.push(`One sale leaves ${rs(left)}.`);
+      if (build > 0) lines.push(`Building it costs about ${rs(build)}, with your hours counted.`);
+      else lines.push('Add your build cash, hours and hourly worth to see how many sales pay it back.');
+      if (need) lines.push(`You need ${count(need)} sales to earn that back. Profit starts after that.`);
+      if (peopleNeeded) lines.push(`If buyers keep paying at your test rate, that means reaching about ${count(peopleNeeded)} people. A small test gives only a rough guess.`);
+      if (need && year) lines.push(`You expect to reach ${count(year)} buyers in a year.`);
+      if (friends > 0) lines.push('Payments from friends or family are kind, but they are not counted as proof here.');
+      if (!num('find')) lines.push('You put zero for finding a buyer. Your messages and posts take time, so check that number.');
+      if (num('hours') && !num('rate')) lines.push('Your hours are not free. Add what one hour is worth.');
+
+      const card = ['My pre-sale check', head, `Next: ${next}`, ...lines].join('\n');
+      out.replaceChildren();
+      const h = document.createElement('h3');
+      h.textContent = head;
+      const p = document.createElement('p');
+      p.textContent = next;
+      const ul = document.createElement('ul');
+      lines.forEach((l) => { const li = document.createElement('li'); li.textContent = l; ul.append(li); });
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Copy result';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(h, p, ul, b);
+      out.hidden = false;
+      out.focus();
+    });
+    root.querySelector('[data-ps="example"]').addEventListener('click', () => {
+      Object.entries({ price: '2000', fees: '500', find: '500', cash: '30000', hours: '80', rate: '750', reached: '40', strangers: '3', friends: '1', year: '2000' }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-ps="clear"]').addEventListener('click', () => { form.reset(); try { localStorage.removeItem(KEY); } catch {} out.hidden = true; err.hidden = true; });
+  }
+</script>

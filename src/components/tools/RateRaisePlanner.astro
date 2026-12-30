@@ -1,0 +1,372 @@
+---
+---
+
+<section id="rate-raise-planner" class="rrp" aria-labelledby="rrp-title">
+  <h2 id="rrp-title">Rate raise planner: should you raise now?</h2>
+  <p>Enter your price, your proof and what each client pays you. You get a decision, what happens to your income if a client leaves, and a notice to copy. Your entries stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The planner needs JavaScript. Do it on paper:</strong></p>
+    <ol>
+      <li>Raise for new clients if three in a row accepted your price without hesitation, or you now give more for it.</li>
+      <li>Write each client's monthly payment and divide it by your total. Above about one third is a serious risk, so find more clients before raising that one.</li>
+      <li>For each client, write total minus their payment. That is your income if they leave.</li>
+      <li>Move existing clients one at a time, with a start date and one sentence of reason.</li>
+    </ol>
+  </noscript>
+
+  <div class="rrp-app" hidden>
+    <fieldset>
+      <legend>1. Your price</legend>
+      <div class="rrp-two">
+        <label for="rrp-old">Price now (₹)<input id="rrp-old" data-f="old" inputmode="numeric" autocomplete="off" /></label>
+        <label for="rrp-new">New price (₹)<input id="rrp-new" data-f="nw" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+      <label for="rrp-unit">The price is for one<input id="rrp-unit" data-f="unit" autocomplete="off" placeholder="e.g. video, month, website" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Your proof and demand</legend>
+      <label for="rrp-yes">New clients in a row who accepted your price now without any hesitation<input id="rrp-yes" data-f="yes" inputmode="numeric" autocomplete="off" /></label>
+      <label for="rrp-paid">New clients who have already paid or put a deposit at the new price<input id="rrp-paid" data-f="paid" inputmode="numeric" autocomplete="off" /></label>
+      <label class="rrp-tick"><input type="checkbox" data-f="more" /><span>I now give more: a better result, more scope or faster delivery</span></label>
+      <label class="rrp-tick"><input type="checkbox" data-f="full" /><span>I am turning work away or have a waiting list</span></label>
+      <label for="rrp-reason">One sentence of reason, true and easy to check<input id="rrp-reason" data-f="reason" autocomplete="off" placeholder="e.g. Each video now includes captions and two thumbnail options." /></label>
+      <label for="rrp-contract">What your agreement says about price<select id="rrp-contract" data-f="contract"><option value="">I have not checked</option><option value="notice">It can change with notice</option><option value="fixed">It is fixed until a date or project end</option><option value="none">Nothing is written</option></select></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. What each client pays you in a normal month</legend>
+      <p class="rrp-note">Use an average of recent months. List every client.</p>
+      <div class="rrp-rows"></div>
+      <button type="button" data-rrp="add">Add a client</button>
+      <label for="rrp-need">Your monthly needs: home, tools and tax (₹, optional)<input id="rrp-need" data-f="need" inputmode="numeric" autocomplete="off" /></label>
+      <label for="rrp-save">Savings you can use (₹, optional)<input id="rrp-save" data-f="savings" inputmode="numeric" autocomplete="off" /></label>
+    </fieldset>
+
+    <div class="rrp-result">
+      <h3 data-rrp="title" role="status"></h3>
+      <p class="rrp-next" data-rrp="next"></p>
+      <ul data-rrp="others"></ul>
+      <dl data-rrp="stats"></dl>
+      <div class="rrp-clients" data-rrp="table"></div>
+    </div>
+
+    <fieldset>
+      <legend>Your notice message</legend>
+      <div class="rrp-two">
+        <label for="rrp-client">Client's name<input id="rrp-client" data-f="to" autocomplete="off" /></label>
+        <label for="rrp-start">New price starts on<input id="rrp-start" data-f="start" type="date" /></label>
+      </div>
+      <p class="rrp-note" data-rrp="state"></p>
+      <label for="rrp-msg">Edit before you send<textarea id="rrp-msg" data-rrp="message" rows="11"></textarea></label>
+      <button type="button" data-rrp="copymsg" class="rrp-primary">Copy message</button>
+    </fieldset>
+
+    <div class="rrp-actions">
+      <button type="button" data-rrp="copy" class="rrp-primary">Copy result</button>
+      <button type="button" data-rrp="example">Try a made-up example</button>
+      <button type="button" data-rrp="clear">Clear everything</button>
+    </div>
+    <p class="rrp-note" data-rrp="copied" role="status"></p>
+    <textarea data-rrp="fallback" rows="10" aria-label="Text ready to copy" hidden></textarea>
+  </div>
+</section>
+
+<script>
+  // rrp-logic-start
+  type Client = { n: string; a: string };
+  type Setup = Record<string, string>;
+
+  function num(raw: string | undefined): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e10 ? Number(s) : null;
+  }
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const pct = (x: number) => (Math.round(x * 1000) / 10).toLocaleString('en-IN') + '%';
+
+  function plan(s: Setup, clients: Client[]) {
+    const old = num(s.old);
+    const nw = num(s.nw);
+    const list = clients
+      .map((c, i) => ({ n: c.n.trim() || `Client ${i + 1}`, a: num(c.a) ?? 0 }))
+      .filter((c) => c.a > 0);
+    const empty = { stats: [] as [string, string][], rows: [] as string[][], others: [] as string[] };
+
+    const missing: string[] = [];
+    if (!old) missing.push('price now');
+    if (!nw) missing.push('new price');
+    if (!list.length) missing.push("at least one client's monthly payment");
+    if (missing.length) return { code: 'input', title: 'Add your numbers', next: `Fill in: ${missing.join(', ')}.`, ...empty };
+    if ((nw as number) <= (old as number)) {
+      return { code: 'lower', title: 'The new price is not higher', next: 'Enter a new price above the price now.', ...empty };
+    }
+
+    const up = (nw as number) / (old as number) - 1;
+    const total = list.reduce((sum, c) => sum + c.a, 0);
+    const share = (c: { a: number }) => c.a / total;
+    const big = list.reduce((m, c) => (c.a > m.a ? c : m), list[0]);
+    const heavy = list.filter((c) => share(c) > 1 / 3 + 1e-9);
+    const light = list.filter((c) => !heavy.includes(c)).sort((a, b) => a.a - b.a);
+    const yes = Math.floor(num(s.yes) ?? 0);
+    const paid = Math.floor(num(s.paid) ?? 0);
+    const more = s.more === '1';
+    const full = s.full === '1';
+    const need = num(s.need);
+    const savings = num(s.savings);
+
+    const others: string[] = [];
+    let code = '';
+    let title = '';
+    let next = '';
+
+    if (!paid && yes < 3 && !more) {
+      code = 'evidence';
+      title = 'Not yet for current clients: collect proof first';
+      next = full
+        ? 'You are turning work away, so quote the new price to your next new enquiry. A payment or deposit is your proof.'
+        : 'Keep your price for now and note how the next new clients react to it. Three easy yeses in a row, or a real addition to your work, is your signal.';
+    } else if (!paid) {
+      code = 'newfirst';
+      title = 'Raise for new clients first';
+      next = `Quote ${rs(nw as number)} to your next new enquiry. Once one pays or puts a deposit, move current clients one at a time.`;
+    } else if (heavy.length && !light.length) {
+      code = 'hold';
+      title = 'Raise for new clients, but hold your current ones for now';
+      next = 'Every client you listed brings more than about a third of your income. Keep serving them well and find more clients before you send a notice.';
+    } else if (heavy.length) {
+      code = 'small';
+      title = `Raise, but leave ${heavy.map((c) => c.n).join(' and ')} for later`;
+      next = `Send the first notice to ${light[0].n} (${pct(share(light[0]))} of your income). Move the others one at a time, never all on the same day.`;
+    } else {
+      code = 'ready';
+      title = 'Raise now, one client at a time';
+      next = `Send the first notice to ${light[0].n} (${pct(share(light[0]))} of your income). Move the next after you have their answer, never all on the same day.`;
+    }
+
+    if (heavy.length) {
+      others.push(`${heavy.map((c) => `${c.n} is ${pct(share(c))}`).join(', ')}. Give two fixed hours every working day to finding others, save more than usual and ask for one introduction to a similar business.`);
+      others.push('Do not tell a client how much you depend on them.');
+    }
+    const hasReason = !!(s.reason || '').trim();
+    if (!hasReason) others.push('Write your one-sentence reason before you send anything.');
+    if (s.contract === 'fixed') others.push('Your agreement fixes the price. Start the new price only after that date or project ends.');
+    if (s.contract === '' || s.contract === undefined) others.push('Read your agreement or emails for a price or notice clause.');
+    if (s.contract === 'none') others.push('Nothing is written, so send the change in writing and ask for a written yes.');
+
+    const bigLeft = total - big.a;
+    const afterBig = bigLeft * (1 + up);
+    const stats: [string, string][] = [
+      ['Your raise', pct(up)],
+      ['Monthly income now', rs(total)],
+      ['If all move and all stay', rs(total * (1 + up))],
+      [`If all move and ${big.n} leaves`, rs(afterBig)],
+      ['Income you can lose and still break even', `${pct(up / (1 + up))} of current work`],
+      ['Your largest client', `${big.n}: ${pct(share(big))}`],
+    ];
+    if (need) {
+      stats.push(['If your largest client leaves', afterBig >= need ? `${rs(afterBig)} covers your needs` : `${rs(need - afterBig)} a month short`]);
+      if (afterBig < need && savings !== null) {
+        stats.push(['Savings would fill that gap for', `${(Math.floor((savings / (need - afterBig)) * 10) / 10).toLocaleString('en-IN')} months`]);
+      }
+    }
+    const rows = list.map((c) => [c.n, pct(share(c)), rs(total + c.a * up), rs(total - c.a)]);
+    return { code, title, next, others, stats, rows };
+  }
+
+  function notice(s: Setup, dateLabel: string) {
+    const old = num(s.old);
+    const nw = num(s.nw);
+    const unit = (s.unit || '').trim() || '[job or month]';
+    return [
+      `Hello ${(s.to || '').trim() || '[name]'},`,
+      '',
+      `Thank you for the work so far. From ${dateLabel || '[start date]'}, my price will be ${nw ? rs(nw) : '₹[new price]'} per ${unit} (now ${old ? rs(old) : '₹[price now]'}).`,
+      (s.reason || '').trim() || '[One true sentence of reason.]',
+      '',
+      'Work we have already agreed stays at the current price. If the new price does not fit your budget, tell me and we can look at a smaller scope.',
+      '',
+      'Please reply to confirm.',
+      'Thank you,',
+      '[your name]',
+    ].join('\n');
+  }
+  // rrp-logic-end
+
+  const root = document.querySelector<HTMLElement>('#rate-raise-planner');
+  const app = root?.querySelector<HTMLDivElement>('.rrp-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-rate-raise-planner';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const rowsBox = $<HTMLDivElement>('.rrp-rows');
+    const message = $<HTMLTextAreaElement>('[data-rrp="message"]');
+    const copied = $<HTMLElement>('[data-rrp="copied"]');
+    const fallback = $<HTMLTextAreaElement>('[data-rrp="fallback"]');
+    const blank = (): Client[] => [{ n: '', a: '' }, { n: '', a: '' }, { n: '', a: '' }];
+    let clients: Client[] = blank();
+    let summary = '';
+    let draft = '';
+
+    const setup = (): Setup => Object.fromEntries(fields.map((f) => [f.dataset.f as string, f.type === 'checkbox' ? (f.checked ? '1' : '') : f.value]));
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify({ setup: setup(), clients })); } catch {}
+    };
+    const fill = (data: Setup) => fields.forEach((f) => {
+      const v = data[f.dataset.f as string] ?? '';
+      if (f.type === 'checkbox') f.checked = v === '1';
+      else f.value = v;
+    });
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+
+    const update = () => {
+      const s = setup();
+      const r = plan(s, clients);
+      const title = $<HTMLElement>('[data-rrp="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.rrp-result').dataset.code = r.code;
+      $<HTMLElement>('[data-rrp="next"]').textContent = 'Do next: ' + r.next;
+      $<HTMLElement>('[data-rrp="others"]').replaceChildren(...r.others.map((t) => el('li', t)));
+      $<HTMLElement>('[data-rrp="stats"]').replaceChildren(...r.stats.map(([k, v]) => {
+        const box = el('div');
+        box.append(el('dt', k), el('dd', v));
+        return box;
+      }));
+      const heads = ['Client', 'Share', 'Raise only them, they stay', 'They leave'];
+      $<HTMLElement>('[data-rrp="table"]').replaceChildren(...r.rows.map((row) => {
+        const card = el('dl');
+        row.forEach((v, i) => {
+          const box = el('div');
+          box.append(el('dt', heads[i]), el('dd', v));
+          card.append(box);
+        });
+        return card;
+      }));
+
+      const date = s.start ? new Date(s.start + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      const fresh = notice(s, date);
+      // Keep the person's own edits until a field that builds the message changes.
+      if (fresh !== draft) {
+        draft = fresh;
+        message.value = fresh;
+      }
+      $<HTMLElement>('[data-rrp="state"]').textContent =
+        r.code === 'ready' || r.code === 'small'
+          ? 'Send it one client at a time.'
+          : r.code === 'newfirst' && s.more === '1'
+            ? 'Send this now only to a client who is getting the added work. Hold the others until a new client pays the new price.'
+            : 'Draft only. Do not send it to a current client yet: see the result above.';
+
+      summary = [
+        `Rate raise check: ${r.title}`,
+        `Do next: ${r.next}`,
+        ...r.others.map((t) => '- ' + t),
+        ...r.stats.map(([k, v]) => `${k}: ${v}`),
+        ...r.rows.map((row) => `${row[0]}: ${row[1]} of income; raise only them ${row[2]}; they leave ${row[3]}`),
+      ].join('\n');
+      copied.textContent = '';
+      fallback.hidden = true;
+    };
+
+    const draw = () => {
+      rowsBox.replaceChildren(...clients.map((c, i) => {
+        const row = el('div');
+        row.className = 'rrp-row';
+        const field = (text: string, key: 'n' | 'a') => {
+          const l = el('label', text);
+          const input = el('input');
+          input.value = c[key];
+          input.autocomplete = 'off';
+          if (key === 'a') input.inputMode = 'numeric';
+          input.addEventListener('input', () => { c[key] = input.value; save(); update(); });
+          l.append(input);
+          return l;
+        };
+        row.append(field(`Client ${i + 1} name`, 'n'), field(`Client ${i + 1} pays a month (₹)`, 'a'));
+        return row;
+      }));
+      $<HTMLButtonElement>('[data-rrp="add"]').disabled = clients.length >= 30;
+    };
+
+    const copy = async (text: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        fallback.hidden = true;
+        copied.textContent = 'Copied.';
+      } catch {
+        fallback.value = text;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    };
+
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      fill(data.setup || {});
+      if (Array.isArray(data.clients) && data.clients.length) {
+        clients = data.clients.slice(0, 30).map((c: Client) => ({ n: String(c?.n ?? ''), a: String(c?.a ?? '') }));
+      }
+    } catch {}
+
+    fields.forEach((f) => f.addEventListener('input', () => { save(); update(); }));
+    $<HTMLButtonElement>('[data-rrp="add"]').addEventListener('click', () => {
+      clients.push({ n: '', a: '' });
+      draw(); save(); update();
+      rowsBox.querySelectorAll<HTMLInputElement>('input')[(clients.length - 1) * 2].focus();
+    });
+    $<HTMLButtonElement>('[data-rrp="copy"]').addEventListener('click', () => copy(summary));
+    $<HTMLButtonElement>('[data-rrp="copymsg"]').addEventListener('click', () => copy(message.value));
+    $<HTMLButtonElement>('[data-rrp="example"]').addEventListener('click', () => {
+      if (clients.some((c) => c.a) && !window.confirm('Replace your entries with a made-up example?')) return;
+      fill({ old: '2000', nw: '2500', unit: 'video', yes: '3', paid: '1', more: '1', reason: 'Each video now includes captions and two thumbnail options.', contract: 'notice', need: '35000', savings: '60000', to: 'Asha' });
+      clients = [{ n: 'Coaching centre', a: '24000' }, { n: 'Clinic', a: '10000' }, { n: 'Gym', a: '8000' }, { n: 'Bakery', a: '6000' }];
+      draw(); save(); update();
+      copied.textContent = 'Made-up example loaded.';
+    });
+    $<HTMLButtonElement>('[data-rrp="clear"]').addEventListener('click', () => {
+      if (!window.confirm('Delete your entries from this browser?')) return;
+      fill({});
+      clients = blank();
+      try { localStorage.removeItem(KEY); } catch {}
+      draw(); update();
+      copied.textContent = 'Cleared.';
+      fields[0].focus();
+    });
+
+    draw();
+    update();
+  }
+</script>
+
+<style is:global>
+  #rate-raise-planner { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #rate-raise-planner h2 { margin-top: 1.2rem; }
+  #rate-raise-planner fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #rate-raise-planner legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #rate-raise-planner label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #rate-raise-planner input:not([type="checkbox"]), #rate-raise-planner select, #rate-raise-planner textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #rate-raise-planner .rrp-two, #rate-raise-planner .rrp-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; align-items: end; }
+  #rate-raise-planner .rrp-tick { display: flex; gap: .6rem; align-items: center; min-height: 44px; }
+  #rate-raise-planner .rrp-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #rate-raise-planner button { min-height: 44px; margin: .3rem 0; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #rate-raise-planner .rrp-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #rate-raise-planner :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #rate-raise-planner .rrp-note { font-size: 14px; margin: .4rem 0; }
+  #rate-raise-planner .rrp-result { margin-bottom: 1rem; padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.1); }
+  #rate-raise-planner .rrp-result[data-code="ready"], #rate-raise-planner .rrp-result[data-code="small"] { border-left-color: #2dd4bf; background: rgba(45,212,191,.12); }
+  #rate-raise-planner .rrp-next { font-weight: 700; }
+  #rate-raise-planner dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0; }
+  #rate-raise-planner .rrp-clients dl { padding-top: .5rem; border-top: 1px solid rgba(255,255,255,.14); }
+  #rate-raise-planner dt { font-size: 13px; color: rgba(255,255,255,.68); }
+  #rate-raise-planner dd { margin: 0; font-weight: 700; }
+  #rate-raise-planner .rrp-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #rate-raise-planner [hidden] { display: none !important; }
+  @media (max-width: 560px) { #rate-raise-planner { padding-left: .7rem; padding-right: .7rem; } #rate-raise-planner fieldset { padding: .7rem; } #rate-raise-planner .rrp-two, #rate-raise-planner .rrp-row { grid-template-columns: minmax(0, 1fr); } }
+</style>

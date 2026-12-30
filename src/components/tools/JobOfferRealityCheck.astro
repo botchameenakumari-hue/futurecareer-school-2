@@ -1,0 +1,401 @@
+---
+// Offer check from the person's own answers. It judges the offer and the sender,
+// never a named company, and nothing typed here is stored or sent anywhere.
+const asks = [
+  { id: 'otp', label: 'An OTP, password or UPI PIN', gave: 'I shared it' },
+  { id: 'account', label: 'My bank account, bank card or SIM, or to receive and forward money', gave: 'I did this' },
+  { id: 'app', label: 'To install an app or share my screen', gave: 'I did this' },
+  { id: 'docs', label: 'Aadhaar, PAN, bank details, face or fingerprint checks', gave: 'I sent or did this' },
+];
+---
+
+<section class="jrc" id="offer-check" aria-labelledby="jrc-title">
+  <h2 id="jrc-title">Check your job offer</h2>
+  <div class="jrc-fallback" data-jrc-fallback>
+    <p><strong>Check by hand:</strong> if anyone asks for money, an OTP, your bank account or your SIM, stop. If you already gave any of these, call your bank, dial 1930 for money lost and file at cybercrime.gov.in.</p>
+    <p>If not, find the company's official website yourself and ask a contact listed there whether the offer is theirs. Accept nothing until they confirm it.</p>
+  </div>
+
+  <form class="jrc-form" data-jrc-form hidden autocomplete="off">
+    <p class="jrc-note">Answer what you know. What you type stays on this screen: it is not saved or sent. Never type an OTP, password or account number here.</p>
+
+    <fieldset>
+      <legend>1. Money and requests</legend>
+      <label>Money for the job (fee, deposit, training, laptop, verification)
+        <select name="money">
+          <option value="">Choose one</option>
+          <option value="no">Nobody has asked</option>
+          <option value="asked">Asked, I have not paid</option>
+          <option value="gave">I have paid something</option>
+        </select>
+      </label>
+      {asks.map((item) => (
+        <label>{item.label}
+          <select name={item.id}>
+            <option value="">Choose one</option>
+            <option value="no">Nobody has asked</option>
+            <option value="asked">Asked, I have not done it</option>
+            <option value="gave">{item.gave}</option>
+          </select>
+        </label>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Who sent it</legend>
+      <label>How did the offer reach you?
+        <select name="channel">
+          <option value="">Choose one</option>
+          <option value="email">By email</option>
+          <option value="chat">Only WhatsApp, Telegram, SMS or a phone call</option>
+          <option value="portal">Inside a job site or the employer's own portal</option>
+        </select>
+      </label>
+      <label>Sender's email address (optional)
+        <input type="text" name="sender" maxlength="120" inputmode="email" spellcheck="false" autocapitalize="off" placeholder="name@company.com" />
+      </label>
+      <label>Company website you found yourself, not from the letter (optional)
+        <input type="text" name="website" maxlength="120" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="company.com" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. How you were hired</legend>
+      <label>Interview
+        <select name="interview">
+          <option value="">Choose one</option>
+          <option value="real">A real interview with questions about my work or studies</option>
+          <option value="thin">Only a chat or a very short call</option>
+          <option value="none">No interview</option>
+        </select>
+      </label>
+      <label>Salary against similar job listings for your level and city
+        <select name="salary">
+          <option value="">I have not compared</option>
+          <option value="normal">About the same</option>
+          <option value="high">Far above them</option>
+        </select>
+      </label>
+      <label class="jrc-tick"><input type="checkbox" name="urgent" /> <span>I am being pushed to pay, reply or send something right away</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. What you have checked</legend>
+      <label>Company on the official MCA (Ministry of Corporate Affairs) records
+        <select name="mca">
+          <option value="">Not checked yet</option>
+          <option value="found">I found it</option>
+          <option value="notfound">I could not find it</option>
+        </select>
+      </label>
+      <label>Did the company confirm this offer, through a contact you found yourself?
+        <select name="confirm">
+          <option value="">I have not asked</option>
+          <option value="yes">Yes, they confirmed it</option>
+          <option value="denied">No, they say it is not theirs</option>
+          <option value="waiting">I asked and am waiting</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <label class="jrc-tick"><input type="checkbox" name="abroad" /> <span>This job is outside India</span></label>
+
+    <div class="jrc-two">
+      <label>Company name for your email (optional)
+        <input type="text" name="company" maxlength="60" />
+      </label>
+      <label>Job title in the letter (optional)
+        <input type="text" name="role" maxlength="60" />
+      </label>
+    </div>
+
+    <div class="jrc-actions">
+      <button type="submit" class="jrc-btn jrc-btn--main">Check this offer</button>
+      <button type="button" class="jrc-btn" data-jrc-clear>Clear</button>
+    </div>
+  </form>
+
+  <div class="jrc-result" data-jrc-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="jrc-actions" data-jrc-copyrow hidden>
+    <button type="button" class="jrc-btn" data-jrc-copy>Copy result</button>
+    <span class="jrc-status" data-jrc-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  /* judge-start */
+  const FREE_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.co.in', 'yahoo.in', 'outlook.com', 'hotmail.com', 'live.com', 'rediffmail.com', 'proton.me', 'protonmail.com', 'icloud.com', 'aol.com', 'zoho.com', 'zohomail.in', 'mail.com', 'yandex.com'];
+
+  function host(value) {
+    const h = String(value || '').trim().toLowerCase()
+      .replace(/^[a-z]+:\/\//, '')
+      .split(/[\/?#\s>]/)[0]
+      .replace(/^www\./, '')
+      .replace(/[.:]+$/, '');
+    return /^[^.@]+(\.[^.@]+)+$/.test(h) ? h : '';
+  }
+
+  function domainCheck(sender, website) {
+    const text = String(sender || '').trim();
+    if (!text.includes('@')) return text ? 'unreadable' : 'unknown';
+    const from = host(text.split('@').pop());
+    if (!from) return 'unreadable';
+    if (FREE_MAIL.includes(from)) return 'free';
+    const site = host(website);
+    if (!site) return 'nosite';
+    return from === site || from.endsWith('.' + site) || site.endsWith('.' + from) ? 'match' : 'mismatch';
+  }
+
+  function judge(d) {
+    const gave = ['money', 'otp', 'account', 'app'].filter((k) => d[k] === 'gave');
+    const asked = ['money', 'otp', 'account', 'app'].filter((k) => d[k] === 'asked');
+    const domain = domainCheck(d.sender, d.website);
+    const confirmed = d.confirm === 'yes';
+
+    const reasons = [];
+    const askText = {
+      money: 'Money is asked for to get the job. The Home Ministry lists this as a sign of a fake offer.',
+      otp: 'An OTP, password or PIN is asked for. No job needs it.',
+      account: 'Your account, card, SIM or a money transfer is asked for. Fraud groups use these to move stolen money.',
+      app: 'You are asked to install an app or share your screen. That can open your phone to a stranger.',
+    };
+    ['money', 'otp', 'account', 'app'].forEach((k) => { if (d[k] === 'asked' || d[k] === 'gave') reasons.push(askText[k]); });
+    if (d.confirm === 'denied') reasons.push('The company says this offer is not theirs.');
+
+    const soft = [];
+    let strong = false;
+    if (d.channel === 'chat') { soft.push('It came only by chat, SMS or phone.'); strong = true; }
+    if (domain === 'free') { soft.push('The sender uses a free email service, not a company domain.'); strong = true; }
+    if (domain === 'mismatch') { soft.push('The sender domain differs from the website you found. Look for swapped or extra letters.'); strong = true; }
+    if (d.interview === 'none') soft.push('You got an offer with no interview.');
+    if (d.interview === 'thin') soft.push('The offer followed only a chat or a very short call.');
+    if (d.salary === 'high') soft.push('The pay is far above similar listings.');
+    if (d.urgent) soft.push('You are being rushed.');
+    if (d.mca === 'notfound') soft.push('You did not find the company in MCA records. Check the exact legal name: proprietorships and partnership firms are not listed there.');
+    if (!confirmed && (d.docs === 'asked' || d.docs === 'gave')) soft.push('ID, bank or biometric details are wanted before the offer is confirmed.');
+
+    const missing = [];
+    if (!d.money || !d.otp || !d.account || !d.app) missing.push('answer all the money and request questions');
+    if (!confirmed && d.confirm !== 'denied') missing.push('get the company to confirm the offer');
+    if (domain === 'unknown') missing.push('compare the sender domain with the official website');
+    if (domain === 'nosite') missing.push('type the website you found yourself');
+    if (domain === 'unreadable') missing.push('type the sender\'s full email address');
+    if (!d.mca) missing.push('look the company up on MCA');
+
+    const answered = ['money', 'otp', 'account', 'app', 'docs', 'channel', 'interview', 'salary', 'mca', 'confirm'].some((k) => d[k]) || d.urgent || domain !== 'unknown';
+
+    let level;
+    if (gave.length) level = 'act';
+    else if (asked.length || d.confirm === 'denied') level = 'stop';
+    else if (!answered) level = 'empty';
+    else if (confirmed) level = soft.length || missing.includes('answer all the money and request questions') ? 'check' : 'clear';
+    else level = strong || soft.length >= 2 ? 'risk' : 'unproven';
+
+    if (d.abroad && (d.money === 'asked' || d.money === 'gave')) {
+      reasons.unshift('For work abroad, a registered recruiting agent may charge up to Rs 30,000 plus GST, with a receipt. Anyone else asking is a serious warning.');
+    }
+
+    const verdicts = {
+      act: 'Act now. You may already be exposed.',
+      stop: 'Stop. Treat this offer as fake.',
+      risk: 'High risk. Do not go further until the company confirms it.',
+      unproven: 'Not verified yet. Do not pay, resign or send documents on this letter alone.',
+      check: 'Confirmed by the company, but close the gaps below first.',
+      clear: 'No warning sign in your answers.',
+      empty: 'Nothing to check yet.',
+    };
+
+    const steps = [];
+    if (level === 'act') {
+      steps.push('Stop all payments and replies. Do not pay a "refund fee" or any second amount.');
+      if (d.money === 'gave') steps.push('Call 1930 and your bank now. Give the transaction ID and ask the bank to block or dispute the payment.');
+      if (d.otp === 'gave') steps.push('Change the password or PIN, sign out other devices and call your bank about any linked account.');
+      if (d.account === 'gave') steps.push('Ask your bank to freeze the account or card, block the SIM with your operator and report what you handed over.');
+      if (d.app === 'gave') steps.push('Turn off mobile data and Wi-Fi, remove the app, then change bank and email passwords from another device.');
+      if (d.docs === 'gave') steps.push('List which ID details you sent. Watch for accounts, loans or SIMs you did not open.');
+      steps.push('Save the letter, emails, chats, numbers, UPI IDs and receipts. File a complaint at cybercrime.gov.in.');
+    } else if (level === 'stop') {
+      steps.push('Send no money, code, account or document. Do not install anything.');
+      steps.push('Save the letter, emails, chats and numbers, then report them at cybercrime.gov.in/cyber_suspect.');
+      steps.push('Tell the company the offer is said to be from, using a contact on its official website.');
+    } else if (level === 'risk' || level === 'unproven') {
+      steps.push('Send the email below to a contact you found on the official website. Ignore numbers and links in the letter.');
+      steps.push('Search the sender\'s phone, email, UPI ID or link on cybercrime.gov.in/suspect-search. No match does not mean safe.');
+      steps.push('Wait for the company\'s answer. Do not resign or drop other applications yet.');
+    } else if (level === 'check') {
+      steps.push('Settle every warning sign or open check with that same official contact, in writing.');
+      steps.push('Pay nothing and share no code, whatever the letter says.');
+    } else if (level === 'clear') {
+      steps.push('Keep the written confirmation. If a payment or code request appears later, stop and check again.');
+      steps.push('Now judge the job itself before you accept it.');
+    } else {
+      steps.push('Choose an answer to at least one question. Start with whether anyone asked for money.');
+    }
+
+    if (level === 'stop' && d.abroad && d.money === 'asked') {
+      steps.unshift('Working with an agent? Check the licence on emigrate.gov.in under the list of active recruiting agents before any payment.');
+      steps.push('Only if the agent is listed and the employer confirms: pay no more than Rs 30,000 plus GST, against a receipt.');
+    }
+    if (d.docs === 'gave' && !confirmed && level !== 'act') {
+      steps.push('You already sent ID details. List them and watch for accounts, loans or SIMs you did not open.');
+    }
+
+    let email = '';
+    if (level === 'risk' || level === 'unproven') {
+      const company = String(d.company || '').trim() || '[company name]';
+      const role = String(d.role || '').trim() || '[job title]';
+      email = 'Subject: Please confirm a job offer in your name\n\nHello,\nI received an offer for the role of ' + role + ' at ' + company + '. I found this contact on your official website.\nPlease confirm whether your company issued this offer, and whether the sender address is yours. I can share the letter.\n\nThank you,\n[your name]';
+    }
+
+    const verdict = level === 'stop' && d.abroad && d.money === 'asked' && asked.length === 1 && d.confirm !== 'denied'
+      ? 'Stop. Pay nothing until the agent and the offer are both checked.'
+      : verdicts[level];
+
+    return { level, verdict, reasons: reasons.concat(soft), missing: level === 'empty' || level === 'act' || level === 'stop' ? [] : missing, steps, email, domain };
+  }
+
+  function report(r) {
+    const lines = ['Job offer check', r.verdict, ''];
+    if (r.reasons.length) lines.push('Warning signs:', ...r.reasons.map((x) => '- ' + x), '');
+    lines.push('Do next:', ...r.steps.map((x, i) => (i + 1) + '. ' + x));
+    if (r.missing.length) lines.push('', 'Still to do: ' + r.missing.join('; ') + '.');
+    if (r.email) lines.push('', 'Email to send:', r.email);
+    lines.push('', 'Official routes: 1930 for money lost to cyber fraud, https://cybercrime.gov.in/');
+    lines.push('This rests only on the answers given. It does not prove that an offer is genuine or judge any company.');
+    return lines.join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('offer-check');
+  const form = root && root.querySelector('[data-jrc-form]');
+  if (form) {
+    const box = root.querySelector('[data-jrc-result]');
+    const copyRow = root.querySelector('[data-jrc-copyrow]');
+    const status = root.querySelector('[data-jrc-status]');
+    let text = '';
+
+    form.hidden = false;
+    root.querySelector('[data-jrc-fallback]').hidden = true;
+
+    const add = (tag, content, cls) => {
+      const el = document.createElement(tag);
+      el.textContent = content;
+      if (cls) el.className = cls;
+      box.appendChild(el);
+      return el;
+    };
+    const addList = (title, list, tag) => {
+      if (!list.length) return;
+      add('h3', title);
+      const ul = add(tag || 'ul', '');
+      list.forEach((entry) => {
+        const li = document.createElement('li');
+        entry.split(/(cybercrime\.gov\.in(?:\/[a-z_-]+)?|emigrate\.gov\.in)/).forEach((part, i) => {
+          if (i % 2 === 0) { li.append(part); return; }
+          const a = document.createElement('a');
+          a.href = 'https://' + (part.startsWith('emigrate') ? 'www.' : '') + part;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = part;
+          li.appendChild(a);
+        });
+        ul.appendChild(li);
+      });
+    };
+    const hide = () => { box.hidden = true; copyRow.hidden = true; status.textContent = ''; };
+    form.addEventListener('input', hide);
+    form.addEventListener('change', hide);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = {};
+      Array.from(form.elements).forEach((el) => {
+        if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      const r = judge(data);
+      box.textContent = '';
+      box.dataset.level = r.level;
+      add('p', r.verdict, 'jrc-verdict');
+      addList('Warning signs in your answers', r.reasons);
+      addList('Do this next', r.steps, 'ol');
+      if (r.missing.length) add('p', 'Still to do: ' + r.missing.join('; ') + '.');
+      if (r.email) {
+        add('h3', 'Email to send the company');
+        add('pre', r.email);
+      }
+      if (r.level !== 'empty') {
+        add('p', 'This rests only on your answers. It does not prove an offer is genuine or judge any company.', 'jrc-note');
+        const links = add('p', 'Official routes: dial 1930 for money lost to cyber fraud, or ');
+        const a = document.createElement('a');
+        a.href = 'https://cybercrime.gov.in/';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'file a complaint on the national cybercrime portal';
+        links.appendChild(a);
+      }
+      text = report(r);
+      box.hidden = false;
+      copyRow.hidden = r.level === 'empty';
+      box.focus();
+    });
+
+    root.querySelector('[data-jrc-clear]').addEventListener('click', () => {
+      form.reset();
+      text = '';
+      hide();
+    });
+
+    root.querySelector('[data-jrc-copy]').addEventListener('click', () => {
+      const fail = () => {
+        let area = box.querySelector('textarea');
+        if (!area) {
+          area = add('textarea', '');
+          area.rows = 10;
+          area.readOnly = true;
+          area.setAttribute('aria-label', 'Your result as text');
+        }
+        area.value = text;
+        area.focus();
+        area.select();
+        status.textContent = 'Copy the selected text.';
+      };
+      if (!navigator.clipboard) { fail(); return; }
+      navigator.clipboard.writeText(text).then(() => { status.textContent = 'Copied.'; }, fail);
+    });
+  }
+</script>
+
+<style is:global>
+  .jrc { margin: 2rem 0; padding: 1.25rem; border: 1px solid rgba(45,212,191,.3); border-radius: 18px; background: rgba(45,212,191,.04); scroll-margin-top: 92px; }
+  .post-body .jrc h2 { margin-top: 0; padding-top: 0; font-size: 1.45rem; }
+  .post-body .jrc h2::before { display: none; }
+  .post-body .jrc p { margin: .5rem 0; font-size: 15px; line-height: 1.65; }
+  .jrc [hidden] { display: none !important; }
+  .jrc fieldset { margin: 1rem 0; padding: .9rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; min-width: 0; }
+  .jrc legend { padding: 0 .4rem; font-weight: 700; color: #fff; }
+  .jrc label { display: block; margin: .6rem 0; font-size: 14px; color: rgba(255,255,255,.82); min-width: 0; }
+  .jrc input[type="text"], .jrc select, .jrc textarea { display: block; width: 100%; max-width: 100%; box-sizing: border-box; margin-top: .3rem; min-height: 44px; padding: .5rem .6rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: #111a2e; color: #fff; font: inherit; font-size: 16px; }
+  .jrc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .9rem; }
+  .jrc .jrc-tick { display: flex; gap: .6rem; align-items: flex-start; }
+  .jrc .jrc-tick input { flex: 0 0 auto; width: 20px; height: 20px; margin: .1rem 0 0; }
+  .post-body .jrc .jrc-note { font-size: 13.5px; color: rgba(255,255,255,.65); }
+  .jrc-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
+  .jrc-btn { min-height: 44px; padding: .6rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .jrc-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; }
+  .jrc :focus-visible { outline: 3px solid #e5b84a; outline-offset: 2px; }
+  .jrc-result { margin-top: 1.1rem; padding: 1rem; border-radius: 14px; border-left: 4px solid #e5b84a; background: rgba(255,255,255,.05); overflow-wrap: anywhere; }
+  .jrc-result[data-level="act"], .jrc-result[data-level="stop"] { border-left-color: #f87171; }
+  .jrc-result[data-level="clear"] { border-left-color: #2dd4bf; }
+  .post-body .jrc .jrc-verdict { font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .post-body .jrc-result h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+  .post-body .jrc-result ul, .post-body .jrc-result ol { margin: .3rem 0 .3rem 1.1rem; font-size: 14.5px; }
+  .post-body .jrc-result a { color: #2dd4bf; text-decoration: underline; }
+  .jrc-result pre { white-space: pre-wrap; font: inherit; font-size: 14px; padding: .8rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: #111a2e; }
+  .jrc-status { font-size: 14px; color: #2dd4bf; }
+  @media (max-width: 560px) {
+    .jrc { padding: .9rem; }
+    .jrc fieldset { padding: .7rem; }
+    .jrc-two { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="coast" class="fx-tool" aria-labelledby="coast-title">
+  <h2 id="coast-title">Coast FIRE and Barista FIRE calculator</h2>
+  <p>Coast FIRE: you stop adding and let savings grow. Barista FIRE: lighter work covers part of your costs. Compare both with full freedom, in today’s money.</p>
+  <noscript><p><strong>Without JavaScript:</strong> full target is 30 to 50 times yearly spending, at least ₹10 crore. Coast amount is that target divided by growth over the years left. Barista target is 30 to 50 times the spending that lighter work does not cover.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Your age now<input name="age" type="number" inputmode="decimal" min="0" /></label>
+      <label>Age you want full freedom<input name="stop" type="number" inputmode="decimal" min="0" /></label>
+      <label>Monthly spending you want (₹)<input name="spend" type="number" inputmode="decimal" min="0" /></label>
+      <label>Invested savings now (₹)<input name="have" type="number" inputmode="decimal" min="0" /></label>
+      <label>Monthly take-home from lighter work (₹)<input name="part" type="number" inputmode="decimal" min="0" /></label>
+      <label>Return above price rise you assume (%)<input name="ret" type="number" inputmode="decimal" min="0" value="3" /></label>
+      <label>Times yearly spending (30 to 50)<input name="times" type="number" inputmode="decimal" min="0" value="30" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Compare</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('coast', { age: '30', stop: '55', spend: '200000', have: '8000000', part: '80000', ret: '3', times: '30' }, (value, num) => {
+    const age = num('age'), stop = num('stop'), spend = num('spend'), times = Math.min(50, Math.max(30, num('times') || 30));
+    if (!age || !stop || !spend) return 'Add your age, target age and monthly spending.';
+    if (stop <= age) return 'The target age must be above your age now.';
+    const years = stop - age, r = Math.min(8, num('ret')) / 100;
+    const full = Math.max(100000000, spend * 12 * times);
+    const coast = (rate) => full / Math.pow(1 + rate, years);
+    const gapSpend = Math.max(0, spend - num('part'));
+    const barista = gapSpend * 12 * times;
+    const have = num('have');
+    const blocks = [
+      { h: have >= coast(r) ? 'On these assumptions you have reached Coast FIRE' : `Coast FIRE needs about ${rupees(coast(r))} invested now` },
+      { table: { head: ['Path', 'Amount needed', 'Where you stand'], rows: [['Full freedom', rupees(full), `${Math.round((have / full) * 100)}% of it`], ['Coast (no more saving)', rupees(coast(r)), have >= coast(r) ? 'Reached' : `Short by ${rupees(coast(r) - have)}`], ['Barista (lighter work)', rupees(barista), have >= barista ? 'Reached' : `Short by ${rupees(barista - have)}`]] } },
+      { table: { head: ['Return above price rise', 'Coast amount now'], rows: [0, 2, 3, 4].map((p) => [`${p}%`, rupees(coast(p / 100))]) } },
+    ];
+    const notes = ['Coast FIRE depends heavily on the return you assume, and no return is promised. Look at the 0% row before you stop saving.'];
+    if (num('part')) notes.push(`The Barista figure holds only while you can earn ${rupees(num('part'))} a month. Health, age and demand can change that.`);
+    if (num('part') && have) notes.push(`If the lighter income stopped, your invested money would pay full spending for about ${(have / spend / 12).toFixed(1)} years, before any return or price rise. Decide now what you would do in the first six months of that.`);
+    notes.push('Barista uses only the spending your lighter work does not cover, so it has no ₹10 crore floor. Keep a buffer and health cover on any path.');
+    blocks.push({ list: notes });
+    return blocks;
+  });
+</script>

@@ -1,0 +1,398 @@
+---
+---
+
+<section id="agreement-builder" class="frab" aria-labelledby="frab-title">
+  <h2 id="frab-title">Freelance agreement builder</h2>
+  <p>Fill what you know and build the draft. It lists what is still missing, so you can start with gaps. Your answers stay in this browser; on a shared device, press Clear when you finish.</p>
+  <p><strong>This is a starting draft, not legal advice.</strong> Have a lawyer read it for a large, long or risky job.</p>
+
+  <noscript>
+    <p><strong>The builder needs JavaScript. Write these on one page instead, and both sides sign it:</strong></p>
+    <ol>
+      <li>Names and addresses of you and the client, and the date.</li>
+      <li>What is included, what is not, and what you will hand over.</li>
+      <li>What the client must give you, the start date and the delivery date.</li>
+      <li>Price, deposit and each payment date.</li>
+      <li>Number of revision rounds, the price of extra changes and how the work counts as finished.</li>
+      <li>Who owns the work: which work, which rights, for how long, in which places, and that they pass on full payment.</li>
+      <li>How client data is kept and deleted, and how either side can end the work.</li>
+    </ol>
+  </noscript>
+
+  <form class="frab-form" novalidate hidden>
+    <fieldset>
+      <legend>1. Who and what</legend>
+      <label for="frab-me">Your full name (or business name)<input id="frab-me" name="me" autocomplete="name" /></label>
+      <label for="frab-meAddr">Your address<input id="frab-meAddr" name="meAddr" autocomplete="street-address" /></label>
+      <label for="frab-client">Client's full name or company name<input id="frab-client" name="client" autocomplete="off" /></label>
+      <label for="frab-clientAddr">Client's address<input id="frab-clientAddr" name="clientAddr" autocomplete="off" /></label>
+      <label for="frab-signed">Agreement date<input id="frab-signed" name="signed" type="date" /></label>
+      <label for="frab-kind">Type of work
+        <select id="frab-kind" name="kind">
+          <option value="general">Writing, design, code, marketing or other</option>
+          <option value="visual">Photos, video, film, painting or drawn portrait</option>
+        </select>
+      </label>
+      <label for="frab-result">The result in one sentence<input id="frab-result" name="result" placeholder="A five-page website that takes admission enquiries" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Scope (one item on each line)</legend>
+      <label for="frab-scope">What is included<textarea id="frab-scope" name="scope" rows="4"></textarea></label>
+      <label for="frab-excluded">What is not included<textarea id="frab-excluded" name="excluded" rows="3" placeholder="Hosting fees&#10;Writing the page text"></textarea></label>
+      <label for="frab-deliver">Deliverables: what you hand over, in what format<textarea id="frab-deliver" name="deliver" rows="3"></textarea></label>
+      <label for="frab-inputs">What the client must give you<textarea id="frab-inputs" name="inputs" rows="3" placeholder="Logo, photos and login access"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Dates</legend>
+      <label for="frab-start">Start date<input id="frab-start" name="start" type="date" /></label>
+      <label for="frab-due">Delivery date<input id="frab-due" name="due" type="date" /></label>
+      <label for="frab-review">Days the client has to check the work<input id="frab-review" name="review" inputmode="numeric" autocomplete="off" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Money</legend>
+      <label for="frab-price">Total price (₹)<input id="frab-price" name="price" inputmode="numeric" autocomplete="off" /></label>
+      <label for="frab-deposit">Deposit before work starts (₹)<input id="frab-deposit" name="deposit" inputmode="numeric" autocomplete="off" /></label>
+      <label for="frab-depositDate">Deposit payment date<input id="frab-depositDate" name="depositDate" type="date" /></label>
+      <label for="frab-balanceDate">Balance payment date<input id="frab-balanceDate" name="balanceDate" type="date" /></label>
+      <label class="frab-tick"><input type="checkbox" name="gst" /> <span>I am GST registered (GST is added on top)</span></label>
+      <label class="frab-tick"><input type="checkbox" name="udyam" /> <span>I have Udyam registration for a service business</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Changes, ownership, data and ending</legend>
+      <label for="frab-revisions">Revision rounds included<input id="frab-revisions" name="revisions" inputmode="numeric" autocomplete="off" /></label>
+      <label for="frab-extra">Price of one extra revision round (₹, optional)<input id="frab-extra" name="extra" inputmode="numeric" autocomplete="off" /></label>
+      <label for="frab-area">Where the client gets the rights
+        <select id="frab-area" name="area">
+          <option value="worldwide">Worldwide</option>
+          <option value="in India">India only</option>
+        </select>
+      </label>
+      <label class="frab-tick"><input type="checkbox" name="portfolio" /> <span>I may show the finished work in my portfolio</span></label>
+      <label for="frab-data">Client data you will handle<input id="frab-data" name="data" placeholder="Login details, customer phone numbers, or none" /></label>
+      <label for="frab-deleteDays">Days after the job ends to delete that data<input id="frab-deleteDays" name="deleteDays" inputmode="numeric" autocomplete="off" /></label>
+      <label for="frab-notice">Days of written notice to end the work<input id="frab-notice" name="notice" inputmode="numeric" autocomplete="off" /></label>
+      <label for="frab-city">City whose courts handle a dispute<input id="frab-city" name="city" autocomplete="off" /></label>
+      <label class="frab-tick"><input type="checkbox" name="minor" /> <span>I am under 18</span></label>
+    </fieldset>
+
+    <div class="frab-actions">
+      <button type="submit" class="frab-primary">Build my agreement</button>
+      <button type="button" data-frab="example">Try a made-up example</button>
+      <button type="button" data-frab="clear">Clear</button>
+    </div>
+    <p class="frab-error" role="alert" hidden></p>
+  </form>
+
+  <div class="frab-result" tabindex="-1" hidden>
+    <h3 class="frab-verdict"></h3>
+    <ul class="frab-list"></ul>
+    <p class="frab-next"></p>
+    <label for="frab-draft">Your draft (you can edit it here before copying)</label>
+    <textarea id="frab-draft" rows="22"></textarea>
+    <div class="frab-actions">
+      <button type="button" class="frab-primary" data-frab="copy">Copy result</button>
+      <button type="button" data-frab="print">Print or save as PDF</button>
+    </div>
+    <p class="frab-note" role="status"></p>
+  </div>
+</section>
+
+<script>
+  // frab-logic-start
+  type Data = Record<string, string | boolean>;
+
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function parseNum(raw: string): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    if (s === '') return null;
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e11 ? Number(s) : NaN;
+  }
+
+  function buildAgreement(d: Data) {
+    const text = (k: string) => String(d[k] ?? '').trim();
+    const gaps: string[] = [];
+    const warnings: string[] = [];
+    const need = (k: string, label: string) => {
+      const v = text(k);
+      if (v) return v;
+      gaps.push(label);
+      return `[${label.toUpperCase()}]`;
+    };
+
+    const nums: Record<string, number | null> = {};
+    const labels: [string, string][] = [
+      ['price', 'Total price'], ['deposit', 'Deposit'], ['extra', 'Extra revision price'], ['revisions', 'Revision rounds'],
+      ['review', 'Checking days'], ['deleteDays', 'Data deletion days'], ['notice', 'Notice days'],
+    ];
+    for (const [k, label] of labels) {
+      nums[k] = parseNum(text(k));
+      if (Number.isNaN(nums[k])) return { error: `${label}: type a plain number of zero or more, such as 5000.`, field: k };
+    }
+    for (const k of ['revisions', 'review', 'deleteDays', 'notice']) {
+      const v = nums[k];
+      if (v !== null && !Number.isInteger(v)) return { error: `${labels.find((l) => l[0] === k)![1]}: use a whole number.`, field: k };
+    }
+    const { price, deposit, extra, revisions, review, deleteDays, notice } = nums;
+    if (price !== null && deposit !== null && deposit > price) return { error: 'The deposit cannot be more than the total price.', field: 'deposit' };
+    if (text('start') && text('due') && text('due') < text('start')) return { error: 'The delivery date is before the start date.', field: 'due' };
+
+    const rs = (n: number) => '₹' + n.toLocaleString('en-IN');
+    const day = (k: string, label: string) => {
+      const m = text(k).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+      gaps.push(label);
+      return `[${label.toUpperCase()}]`;
+    };
+    const num = (v: number | null, label: string, show: (n: number) => string = String) => {
+      if (v !== null) return show(v);
+      gaps.push(label);
+      return `[${label.toUpperCase()}]`;
+    };
+    const list = (k: string, label: string) => {
+      const lines = text(k).split('\n').map((x) => x.replace(/^[\s\-•*]+/, '').trim()).filter(Boolean);
+      if (lines.length) return lines.map((x) => `   - ${x}`).join('\n');
+      gaps.push(label);
+      return `   - [${label.toUpperCase()}]`;
+    };
+
+    const me = need('me', 'your name');
+    const meAddr = need('meAddr', 'your address');
+    const client = need('client', 'client name');
+    const clientAddr = need('clientAddr', 'client address');
+    const signed = day('signed', 'agreement date');
+    const result = need('result', 'result in one sentence');
+    const scope = list('scope', 'what is included');
+    const excluded = list('excluded', 'what is not included');
+    const deliver = list('deliver', 'deliverables');
+    const inputs = list('inputs', 'what the client must give');
+    const start = day('start', 'start date');
+    const due = day('due', 'delivery date');
+    const reviewDays = num(review, 'checking days');
+    const total = num(price, 'total price', rs);
+    const dep = num(deposit, 'deposit', rs);
+    const depDate = deposit === 0 ? '' : day('depositDate', 'deposit payment date');
+    const balance = price !== null && deposit !== null ? rs(price - deposit) : '[BALANCE]';
+    const paidUpFront = price !== null && deposit !== null && price > 0 && deposit === price;
+    const balDate = paidUpFront ? '' : day('balanceDate', 'balance payment date');
+    const rounds = num(revisions, 'revision rounds');
+    const area = text('area') || 'worldwide';
+    const data = need('data', 'client data handled (or none)');
+    const noData = /^(none|no|nil|n\/a|na|no data)\.?$/i.test(data);
+    const delDays = noData ? '' : num(deleteDays, 'data deletion days');
+    const noticeDays = num(notice, 'notice days');
+    const city = need('city', 'city for disputes');
+
+    if (price === 0) warnings.push('The price is zero. If this is free practice work, say so and still agree the scope and ownership.');
+    if (deposit === 0 && price !== 0) warnings.push('No deposit. Ask for one, or split the job and get paid for a small first step.');
+    if (revisions === 0) warnings.push('No revision rounds. Check the client knows every change will be charged.');
+    if (revisions !== null && revisions > 5) warnings.push('That is many revision rounds. Count those hours before you agree the price.');
+    if (review === 0) warnings.push('Zero checking days gives the client no time to report a problem.');
+    if (/unlimited/i.test(text('scope') + text('deliver'))) warnings.push('"Unlimited" has no edge. Replace it with a number.');
+    if (d.udyam && text('balanceDate') && text('due') && review !== null) {
+      const gap = (Date.parse(text('balanceDate')) - Date.parse(text('due'))) / 86400000 - review;
+      if (gap > 45) warnings.push('The balance date is more than 45 days after the work would be accepted. The MSMED Act does not allow a longer agreed period for a registered micro or small supplier.');
+    }
+    if (text('start') && text('depositDate') && deposit !== 0 && text('depositDate') > text('start')) warnings.push('The deposit is due after the start date. Move it to the start date or earlier.');
+    if (d.minor) warnings.push('You are under 18: a parent or guardian must see and agree this and every payment, and should be the one who contracts with the client. Ask a lawyer how to word it.');
+
+    const visual = text('kind') === 'visual';
+    const sections: [string, string[]][] = [
+      ['Parties', [
+        `This agreement is dated ${signed}. It is between ${me}, of ${meAddr} ("Freelancer"), and ${client}, of ${clientAddr} ("Client").`,
+        'The Freelancer works as an independent service provider, not as an employee of the Client.',
+      ]],
+      ['The work', [`Result: ${result}`, `Included:\n${scope}`, `Not included:\n${excluded}`, `Deliverables:\n${deliver}`]],
+      ['What the Client provides', [
+        inputs,
+        'The Client gives these by the start date and confirms it has the right to share them. If they are late, the delivery date moves by the same number of days.',
+      ]],
+      ['Dates and acceptance', [
+        `Work starts on ${start}. Delivery is due on ${due}.`,
+        `The Client has ${reviewDays} days after delivery to list, in writing, where the work does not match this agreement. The Freelancer fixes those points without charge. The work is accepted when the Client confirms it, or when that time ends with no such list.`,
+      ]],
+      ['Price and payment', [
+        `Total price: ${total}${d.gst ? ', plus GST at the rate that applies' : ''}.`,
+        deposit === 0 ? `No deposit. The full price of ${total} is due on ${balDate}.`
+          : paidUpFront ? `The full price is due on ${depDate}, before work starts.`
+            : `Deposit: ${dep}, due on ${depDate}. Work starts after it is received. Balance: ${balance}, due on ${balDate}.`,
+        'If the law requires the Client to deduct tax from a payment, the Client deducts it, pays it to the government and gives the Freelancer the proof.',
+        'If a payment is late, the Freelancer may pause work until it is paid, and the delivery date moves by the same time.' +
+          (d.udyam ? ' The delayed payment provisions of the Micro, Small and Medium Enterprises Development Act, 2006 apply where the Freelancer qualifies under them.' : ''),
+      ]],
+      ['Revisions and changes', [
+        `The price includes ${rounds} revision round(s). One round is one combined list of changes within the included work.`,
+        `More rounds ${extra !== null ? `cost ${rs(extra)} each` : 'are priced in writing before they start'}. New work outside this agreement needs its own written price and date before it starts.`,
+      ]],
+      ['Ownership of the work', [
+        (visual ? 'As an agreement to the contrary under section 17 of the Copyright Act, 1957, the Freelancer is the first owner of the copyright in the photographs, films, paintings or portraits made under this agreement. ' : '') +
+          'The Freelancer keeps the copyright in the deliverables until the Client has paid the full price.',
+        `On full payment, the Freelancer assigns to the Client all copyright in the final deliverables listed above, for the whole term of copyright, ${area}. The price above is the full payment for this assignment, with no further royalty except any the law does not allow to be given up. The assignment does not lapse if the Client does not use a right within one year.`,
+        'The Freelancer keeps unused drafts and the tools, templates, code libraries and methods used across jobs. Where any of these are part of a deliverable, the Client may use them as part of that deliverable. Items owned by others, such as stock images, fonts and open-source code, stay under their own licences.',
+        d.portfolio ? 'The Freelancer may show the finished work in a portfolio after the Client has published or used it, leaving out confidential information.' : 'The Freelancer will not show the work publicly without the Client\'s written permission.',
+      ]],
+      ['Client data and confidentiality', [
+        noData
+          ? 'The Freelancer expects to handle no personal or login data of the Client. If that changes, both sides agree in writing first how it is protected.'
+          : `Data the Freelancer will handle: ${data}. The Freelancer uses it only for this work, shares it with no one without written permission, does not put it into public AI tools, tells the Client promptly if it is lost or exposed, and returns or deletes it within ${delDays} days after the work ends, unless a law requires keeping it.`,
+        'Each side keeps the other side\'s private business information confidential.',
+      ]],
+      ['Ending the work', [
+        `Either side may end this agreement with ${noticeDays} days of written notice.`,
+        'The Client pays for the work done up to the end date, as a fair share of the price. Any deposit above that amount is returned, and any shortfall is paid within 7 days of the invoice.',
+        'The Freelancer then hands over the work that has been paid for. Copyright in that handed over work passes to the Client on that payment, on the terms in the ownership section.',
+        'Terms on payment, ownership, data and confidentiality continue after the agreement ends.',
+      ]],
+      ['Changes to this agreement and disputes', [
+        'Any change must be in writing and accepted by both sides. Both sides first try to settle a dispute by talking, within 15 days of a written complaint.',
+        `Indian law applies. Courts at ${city} have jurisdiction, subject to law.`,
+      ]],
+    ];
+
+    const draft = 'FREELANCE SERVICE AGREEMENT\n\n' +
+      sections.map(([h, ps], i) => `${i + 1}. ${h.toUpperCase()}\n${ps.join('\n\n')}`).join('\n\n') +
+      `\n\nSIGNED\n\nFreelancer: ${me}\nSignature: ______________   Date: ________\n\nClient: ${client}\nName and role of signer: ______________\nSignature: ______________   Date: ________\n` +
+      (d.minor ? '\nParent or guardian of the Freelancer: ______________\nSignature: ______________   Date: ________\n' : '');
+
+    return { draft, gaps, warnings };
+  }
+  // frab-logic-end
+
+  const root = document.querySelector<HTMLElement>('#agreement-builder');
+  const form = root?.querySelector<HTMLFormElement>('.frab-form');
+  const out = root?.querySelector<HTMLDivElement>('.frab-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.frab-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-freelance-agreement';
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input, select, textarea'));
+    const draftBox = out.querySelector<HTMLTextAreaElement>('#frab-draft')!;
+    const note = out.querySelector<HTMLParagraphElement>('.frab-note')!;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+
+    const read = (): Data => Object.fromEntries(fields.map((f) => [f.name, f.type === 'checkbox' ? f.checked : f.value]));
+    const fill = (data: Data) => fields.forEach((f) => {
+      const v = data[f.name];
+      if (f.type === 'checkbox') f.checked = v === true;
+      else if (typeof v === 'string') f.value = v;
+    });
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch {} };
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+
+    const show = () => {
+      err.hidden = true;
+      fields.forEach((f) => f.removeAttribute('aria-invalid'));
+      const r = buildAgreement(read());
+      if ('error' in r) {
+        out.hidden = true;
+        err.textContent = r.error!;
+        err.hidden = false;
+        field(r.field!).setAttribute('aria-invalid', 'true');
+        field(r.field!).focus();
+        return;
+      }
+      const count = r.gaps.length;
+      out.querySelector('.frab-verdict')!.textContent = count
+        ? `Draft built. ${count} ${count === 1 ? 'blank' : 'blanks'} to fill before you send it`
+        : r.warnings.length ? 'No blanks left. Read the points below' : 'No blanks left. Now read it line by line';
+      const items = [...(count ? [`Still missing: ${r.gaps.join(', ')}.`] : []), ...r.warnings];
+      out.querySelector('.frab-list')!.replaceChildren(...items.map((t) => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        return li;
+      }));
+      out.querySelector('.frab-next')!.textContent = count
+        ? 'Do next: fill the blanks above, or ask the client for the answers, then build again.'
+        : 'Do next: send it to the client, settle changes in writing, get both signatures, and start when the first payment arrives.';
+      draftBox.value = r.draft;
+      note.textContent = '';
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); save(); show(); });
+    form.addEventListener('input', () => { save(); out.hidden = true; });
+
+    form.querySelector('[data-frab="example"]')?.addEventListener('click', () => {
+      if (fields.some((f) => f.type !== 'checkbox' && f.tagName !== 'SELECT' && f.value) && !window.confirm('Replace what you typed with the made-up example?')) return;
+      form.reset();
+      fill({
+        me: 'Asha Example', meAddr: '12 Sample Road, Pune', client: 'Example Coaching Centre', clientAddr: '4 Demo Street, Pune',
+        signed: '2027-01-04', kind: 'general', result: 'A five-page website that takes admission enquiries',
+        scope: 'Home, courses, fees, about and contact pages\nOne enquiry form', excluded: 'Hosting and domain fees\nWriting the page text\nRunning ads',
+        deliver: 'Live website\nSource files and logins', inputs: 'Text, photos, logo and hosting access',
+        start: '2027-01-11', due: '2027-01-29', review: '5', price: '30000', deposit: '12000', depositDate: '2027-01-08', balanceDate: '2027-02-05',
+        revisions: '2', extra: '2000', area: 'worldwide', portfolio: true, data: 'Website logins and enquiry form entries', deleteDays: '30', notice: '7', city: 'Pune',
+      });
+      save();
+      show();
+    });
+    form.querySelector('[data-frab="clear"]')?.addEventListener('click', () => {
+      if (!window.confirm('Clear every answer on this device?')) return;
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      out.hidden = true;
+      draftBox.value = '';
+      err.hidden = true;
+      fields.forEach((f) => f.removeAttribute('aria-invalid'));
+      field('me').focus();
+    });
+
+    out.querySelector('[data-frab="copy"]')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(draftBox.value);
+        note.textContent = 'Copied. Paste it into a document or email.';
+      } catch {
+        draftBox.focus();
+        draftBox.select();
+        note.textContent = 'The draft is selected. Copy it with your keyboard or the menu.';
+      }
+    });
+
+    out.querySelector('[data-frab="print"]')?.addEventListener('click', () => {
+      document.querySelector('#frab-print')?.remove();
+      const sheet = document.createElement('div');
+      sheet.id = 'frab-print';
+      sheet.textContent = draftBox.value;
+      document.body.append(sheet);
+      document.body.classList.add('frab-printing');
+      const done = () => {
+        document.body.classList.remove('frab-printing');
+        sheet.remove();
+      };
+      window.addEventListener('afterprint', done, { once: true });
+      window.print();
+    });
+  }
+</script>
+
+<style is:global>
+  #agreement-builder { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #agreement-builder h2 { margin-top: 1.2rem; }
+  #agreement-builder fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #agreement-builder legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #agreement-builder label { display: block; margin: .6rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #agreement-builder input:not([type="checkbox"]), #agreement-builder select, #agreement-builder textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #agreement-builder [aria-invalid="true"] { border-color: #fca5a5 !important; }
+  #agreement-builder .frab-tick { display: flex; gap: .65rem; align-items: center; min-height: 44px; }
+  #agreement-builder .frab-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #agreement-builder .frab-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+  #agreement-builder button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #agreement-builder .frab-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #agreement-builder :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #agreement-builder .frab-error { color: #fca5a5; }
+  #agreement-builder .frab-result { margin-top: 1.2rem; }
+  #agreement-builder #frab-draft { line-height: 1.6; font-size: 14.5px; resize: vertical; }
+  #agreement-builder [hidden] { display: none !important; }
+  #frab-print { display: none; }
+  @media print {
+    body.frab-printing { background: #fff !important; }
+    body.frab-printing > *:not(#frab-print) { display: none !important; }
+    body.frab-printing #frab-print { display: block; padding: 0; white-space: pre-wrap; overflow-wrap: break-word; font: 11.5pt/1.5 Georgia, serif; color: #000; }
+  }
+</style>

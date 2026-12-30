@@ -1,0 +1,383 @@
+---
+---
+
+<section id="first-client-tracker" class="fct" aria-labelledby="fct-title">
+  <h2 id="fct-title">First client tracker: who do you message today?</h2>
+  <p>Add the people who could pay you and mark what happened. The tracker picks your next action. Entries stay in this browser, so use first names or business names, not phone numbers.</p>
+
+  <noscript>
+    <p><strong>The tracker needs JavaScript. Use a sheet of paper instead:</strong></p>
+    <ol>
+      <li>Write one type of client, one offer and one price.</li>
+      <li>Write 30 names in rows. Add columns for status, follow-up date, money received and notes.</li>
+      <li>Each day, act in this order: collect a deposit from anyone who agreed, answer replies, send follow-ups that are due, then message new names.</li>
+      <li>Send one polite follow-up to a silent name, then move on.</li>
+      <li>Write the date by which you need your first paying stranger. On that date, change one thing if you have contacted 30 or more.</li>
+    </ol>
+  </noscript>
+
+  <div class="fct-app" hidden>
+    <fieldset>
+      <legend>1. One client, one offer</legend>
+      <label for="fct-type">One type of client<input id="fct-type" data-f="type" autocomplete="off" placeholder="e.g. coaching centre owners" /></label>
+      <label for="fct-offer">One offer<input id="fct-offer" data-f="offer" autocomplete="off" placeholder="e.g. fee reminders set up in one week" /></label>
+      <div class="fct-two">
+        <label for="fct-price">One price (₹)<input id="fct-price" data-f="price" inputmode="numeric" autocomplete="off" /></label>
+        <label for="fct-gap">Follow up after how many days? (optional)<input id="fct-gap" data-f="gap" inputmode="numeric" autocomplete="off" placeholder="e.g. 4" /></label>
+        <label for="fct-target">Stopping rule: strangers who must pay<input id="fct-target" data-f="target" inputmode="numeric" autocomplete="off" /></label>
+        <label for="fct-review">By this date<input id="fct-review" data-f="review" type="date" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Your contacts (start with 30)</legend>
+      <label for="fct-names">Names to add, one per line<textarea id="fct-names" rows="3"></textarea></label>
+      <button type="button" data-fct="add" class="fct-primary">Add to list</button>
+      <p class="fct-note" data-fct="msg" role="status"></p>
+      <details class="fct-log" open>
+        <summary>Contacts (<span data-fct="count">0</span>): open a name to update it</summary>
+        <div class="fct-rows"></div>
+      </details>
+    </fieldset>
+
+    <div class="fct-result">
+      <h3 data-fct="title" role="status"></h3>
+      <p class="fct-next" data-fct="next"></p>
+      <ul data-fct="today"></ul>
+      <dl data-fct="stats"></dl>
+    </div>
+
+    <div class="fct-actions">
+      <button type="button" data-fct="copy" class="fct-primary">Copy result</button>
+      <button type="button" data-fct="example">Try made-up names</button>
+      <button type="button" data-fct="clear">Clear everything</button>
+    </div>
+    <p class="fct-note" data-fct="copied" role="status"></p>
+    <textarea data-fct="fallback" rows="10" aria-label="Your result, ready to copy" hidden></textarea>
+  </div>
+</section>
+
+<script>
+  // fct-logic-start
+  type Contact = { n: string; s: string; d: string; p: string; k: boolean; note: string };
+  type Setup = Record<string, string>;
+
+  const STATUS: [string, string][] = [
+    ['listed', 'Not messaged yet'],
+    ['sent', 'Messaged, no reply'],
+    ['followed', 'Followed up, still silent'],
+    ['replied', 'Replied, my turn'],
+    ['talking', 'Talked about the problem'],
+    ['offered', 'Offer made with price'],
+    ['won', 'Agreed to go ahead'],
+    ['no', 'Talked, said no or not now'],
+  ];
+
+  function num(raw: string | undefined): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e10 ? Number(s) : null;
+  }
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const names = (list: Contact[], max = 5) =>
+    list.slice(0, max).map((c) => c.n || 'Unnamed').join(', ') + (list.length > max ? ` and ${list.length - max} more` : '');
+
+  function plan(s: Setup, list: Contact[], today: string) {
+    const paidOf = (c: Contact) => num(c.p) ?? 0;
+    const due = (c: Contact) => !!c.d && c.d <= today;
+    const messaged = list.filter((c) => c.s !== 'listed' || paidOf(c) > 0);
+    const replied = messaged.filter((c) => ['replied', 'talking', 'offered', 'won', 'no'].includes(c.s) || paidOf(c) > 0);
+    const talked = messaged.filter((c) => ['talking', 'offered', 'won', 'no'].includes(c.s) || paidOf(c) > 0);
+    const clients = list.filter((c) => paidOf(c) > 0);
+    const strangers = clients.filter((c) => !c.k);
+    const money = clients.reduce((sum, c) => sum + paidOf(c), 0);
+    const price = num(s.price);
+    const target = num(s.target);
+
+    // Every job that is waiting for action, most urgent first.
+    const unpaid = list.filter((c) => c.s === 'won' && paidOf(c) === 0);
+    const waiting = list.filter((c) => c.s === 'replied' && paidOf(c) === 0 && (!c.d || due(c)));
+    const offers = list.filter((c) => c.s === 'offered' && paidOf(c) === 0 && due(c));
+    const talks = list.filter((c) => c.s === 'talking' && paidOf(c) === 0 && (!c.d || due(c)));
+    const chase = list.filter((c) => c.s === 'sent' && paidOf(c) === 0 && due(c));
+    const later = list.filter((c) => c.s === 'no' && paidOf(c) === 0 && due(c));
+    const care = clients.filter((c) => due(c));
+    const fresh = list.filter((c) => c.s === 'listed' && paidOf(c) === 0);
+    const undated = list.filter((c) => !c.d && (paidOf(c) > 0 || ['sent', 'offered'].includes(c.s)));
+
+    const tasks: string[] = [];
+    if (unpaid.length) tasks.push(`Get the scope and price in writing and collect a deposit: ${names(unpaid)}.`);
+    if (waiting.length) tasks.push(`Reply today and ask about the problem: ${names(waiting)}.`);
+    if (offers.length) tasks.push(`Ask for a decision, such as "Shall we start next week?": ${names(offers)}.`);
+    if (talks.length) tasks.push(`Send one clear offer with result, time and price: ${names(talks)}.`);
+    if (chase.length) tasks.push(`Send one polite follow-up, then mark it: ${names(chase)}.`);
+    if (later.length) tasks.push(`Come back on the date you noted: ${names(later)}.`);
+    if (care.length) tasks.push(`Check the work, then ask for a review and one introduction: ${names(care)}.`);
+    if (fresh.length) tasks.push(`Send a first message to: ${names(fresh, 10)}.`);
+    if (list.length < 30) tasks.push(`Add ${30 - list.length} more names, so that you have at least 30.`);
+    if (undated.length) tasks.push(`Give a follow-up date to: ${names(undated)}.`);
+
+    const missing: string[] = [];
+    if (!(s.type || '').trim()) missing.push('type of client');
+    if (!(s.offer || '').trim()) missing.push('offer');
+    if (!price) missing.push('price above zero');
+
+    const ruleSet = !!target && Number.isInteger(target) && !!s.review;
+    const lateRule = ruleSet && today > s.review && strangers.length < (target as number);
+
+    // Where the search is stuck, using the first weak step.
+    let fix = '';
+    if (!replied.length) fix = 'Nobody has replied, so the message is weak or it reaches the wrong people. Open with their problem, not with you.';
+    else if (!talked.length) fix = 'People reply but do not talk. Ask one easy question or show a small sample.';
+    else if (!clients.length) fix = 'People talk but do not pay. Ask each one who said no what would have made it a yes, and repair the reason you hear most.';
+    else if (!strangers.length) fix = 'Only people who knew you have paid. Take the same offer to people who do not.';
+    else fix = 'A stranger has paid. Ask what made them say yes and find more people like them.';
+
+    let code = '';
+    let title = '';
+    let next = '';
+    if (missing.length) {
+      code = 'setup';
+      title = 'Start with one client, one offer, one price';
+      next = `Fill in: ${missing.join(', ')}.`;
+    } else if (lateRule) {
+      code = 'review';
+      title = messaged.length < 30 ? 'Review date passed: not a fair test yet' : 'Review date passed: change one thing';
+      next = messaged.length < 30
+        ? `You have contacted ${messaged.length}. The result is unclear, not a "no". Set a new date and reach ${30 - messaged.length} more.`
+        : `${fix} Change the client, the offer or the price, set a new date and test 30 new people.`;
+    } else if (clients.length) {
+      code = 'client';
+      title = `You have ${clients.length} paying ${clients.length === 1 ? 'client' : 'clients'}: ${rs(money)} received`;
+      next = tasks[0] || `${fix} Deliver well, then ask each client for a next order and one introduction.`;
+    } else if (messaged.length >= 30 && !unpaid.length && !waiting.length && !offers.length && !talks.length && !list.some((c) => ['sent', 'offered', 'talking'].includes(c.s) && c.d > today)) {
+      code = 'stuck';
+      title = `${messaged.length} contacted, no payment yet`;
+      next = `${fix} Then test the change on 30 new people.`;
+    } else {
+      code = 'working';
+      title = `${messaged.length} of 30 contacted`;
+      next = tasks[0] || 'Nothing is due today. Add new names and send first messages.';
+    }
+    const others = tasks.filter((t) => t !== next);
+    if (!ruleSet) others.push('Write your stopping rule: how many strangers must pay (a whole number) and by which date.');
+
+    const stats: [string, string][] = [
+      ['Contacted', `${messaged.length} of ${list.length} listed`],
+      ['Replied', String(replied.length)],
+      ['Real talks', String(talked.length)],
+      ['Paying clients', `${clients.length} (${strangers.length} strangers)`],
+      ['Money received', rs(money)],
+      ['Stopping rule', ruleSet ? `${strangers.length} of ${target} strangers by ${s.review}` : 'Not written'],
+    ];
+    return { code, title, next, others, stats };
+  }
+  // fct-logic-end
+
+  const root = document.querySelector<HTMLElement>('#first-client-tracker');
+  const app = root?.querySelector<HTMLDivElement>('.fct-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-first-client-tracker';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const rows = $<HTMLDivElement>('.fct-rows');
+    const namesBox = $<HTMLTextAreaElement>('#fct-names');
+    const msg = $<HTMLElement>('[data-fct="msg"]');
+    const copied = $<HTMLElement>('[data-fct="copied"]');
+    const fallback = $<HTMLTextAreaElement>('[data-fct="fallback"]');
+    let list: Contact[] = [];
+    let summary = '';
+
+    const day = (plus = 0) => {
+      const d = new Date();
+      d.setDate(d.getDate() + plus);
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    };
+    const setup = (): Setup => Object.fromEntries(fields.map((f) => [f.dataset.f as string, f.value]));
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify({ setup: setup(), list })); } catch {}
+    };
+    const fill = (data: Setup) => fields.forEach((f) => { f.value = data[f.dataset.f as string] ?? ''; });
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+
+    const update = () => {
+      const s = setup();
+      const r = plan(s, list, day());
+      const title = $<HTMLElement>('[data-fct="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.fct-result').dataset.code = r.code;
+      $<HTMLElement>('[data-fct="next"]').textContent = 'Do next: ' + r.next;
+      $<HTMLElement>('[data-fct="today"]').replaceChildren(...r.others.map((t) => el('li', t)));
+      $<HTMLElement>('[data-fct="stats"]').replaceChildren(...r.stats.map(([k, v]) => {
+        const box = el('div');
+        box.append(el('dt', k), el('dd', v));
+        return box;
+      }));
+      $<HTMLElement>('[data-fct="count"]').textContent = String(list.length);
+      summary = [
+        `First client tracker (${day()}): ${r.title}`,
+        `${s.type || '?'} | ${s.offer || '?'} | price ${s.price || '?'}`,
+        `Do next: ${r.next}`,
+        ...r.others.map((t) => '- ' + t),
+        ...r.stats.map(([k, v]) => `${k}: ${v}`),
+      ].join('\n');
+      copied.textContent = '';
+      fallback.hidden = true;
+    };
+
+    const draw = (openIndex = -1) => {
+      rows.replaceChildren(...list.map((c, i) => {
+        const item = el('details');
+        item.open = i === openIndex;
+        const head = el('summary');
+        const label = () => {
+          const status = STATUS.find(([v]) => v === c.s)?.[1] ?? '';
+          head.textContent = `${c.n || 'Unnamed'}: ${status}${c.d ? ', follow up ' + c.d : ''}${num(c.p) ? ', paid ' + rs(num(c.p) as number) : ''}`;
+        };
+        const changed = () => { label(); save(); update(); };
+        const field = (text: string, input: HTMLInputElement | HTMLSelectElement) => {
+          const l = el('label', text);
+          l.append(input);
+          return l;
+        };
+        const text = (key: 'n' | 'd' | 'p' | 'note', type = 'text') => {
+          const input = el('input');
+          input.type = type;
+          input.value = c[key];
+          input.autocomplete = 'off';
+          input.addEventListener('input', () => { c[key] = input.value; changed(); });
+          return input;
+        };
+        const status = el('select');
+        STATUS.forEach(([v, t]) => {
+          const o = el('option', t);
+          o.value = v;
+          status.append(o);
+        });
+        status.value = c.s;
+        const date = text('d', 'date');
+        status.addEventListener('change', () => {
+          c.s = status.value;
+          const gap = num(setup().gap);
+          if (c.s !== 'listed') c.d = ['sent', 'offered'].includes(c.s) && gap && gap <= 365 ? day(Math.round(gap)) : '';
+          date.value = c.d;
+          changed();
+        });
+        const paid = text('p');
+        paid.inputMode = 'numeric';
+        const tick = el('label');
+        tick.className = 'fct-tick';
+        const box = el('input');
+        box.type = 'checkbox';
+        box.checked = c.k;
+        box.addEventListener('change', () => { c.k = box.checked; changed(); });
+        tick.append(box, el('span', 'Knew me before'));
+        const del = el('button', 'Remove');
+        del.type = 'button';
+        del.setAttribute('aria-label', `Remove contact ${i + 1}`);
+        del.addEventListener('click', () => {
+          list.splice(i, 1);
+          save(); draw(); update();
+          $<HTMLElement>('.fct-log > summary').focus();
+        });
+        const grid = el('div');
+        grid.className = 'fct-two';
+        grid.append(field('Name', text('n')), field('Status', status), field('Follow-up date', date), field('Money received (₹)', paid), field('Note or reason for no', text('note')), tick);
+        label();
+        item.append(head, grid, del);
+        return item;
+      }));
+    };
+
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      fill(data.setup || {});
+      if (Array.isArray(data.list)) {
+        list = data.list
+          .filter((c: Contact) => c && STATUS.some(([v]) => v === c.s))
+          .map((c: Contact) => ({ n: String(c.n ?? ''), s: c.s, d: String(c.d ?? ''), p: String(c.p ?? ''), k: !!c.k, note: String(c.note ?? '') }));
+      }
+    } catch {}
+
+    fields.forEach((f) => f.addEventListener('input', () => { save(); update(); }));
+    $<HTMLButtonElement>('[data-fct="add"]').addEventListener('click', () => {
+      const added = namesBox.value.split('\n').map((n) => n.trim()).filter(Boolean);
+      if (!added.length) {
+        msg.textContent = 'Type at least one name, one per line.';
+        namesBox.focus();
+        return;
+      }
+      const room = Math.max(0, 200 - list.length);
+      added.slice(0, room).forEach((n) => list.push({ n, s: 'listed', d: '', p: '', k: false, note: '' }));
+      namesBox.value = added.slice(room).join('\n');
+      save(); draw(); update();
+      msg.textContent = added.length > room ? 'The list holds 200 names. The rest are still in the box.' : `Added ${added.length}. Total: ${list.length}.`;
+    });
+    $<HTMLButtonElement>('[data-fct="copy"]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        copied.textContent = 'Copied.';
+      } catch {
+        fallback.value = summary;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+    $<HTMLButtonElement>('[data-fct="example"]').addEventListener('click', () => {
+      if (list.length && !window.confirm('Replace your entries with made-up names?')) return;
+      fill({ type: 'Coaching centre owners', offer: 'Fee reminders set up in one week', price: '8000', gap: '4', target: '2', review: day(30) });
+      const mix: [string, string][] = [['offered', day()], ['replied', ''], ['sent', day()], ['sent', day(3)], ['talking', '']];
+      list = Array.from({ length: 30 }, (_, i) => ({ n: `Centre ${i + 1}`, s: mix[i]?.[0] ?? 'listed', d: mix[i]?.[1] ?? '', p: '', k: false, note: '' }));
+      save(); draw(); update();
+      msg.textContent = 'Made-up example loaded: 30 centres.';
+    });
+    $<HTMLButtonElement>('[data-fct="clear"]').addEventListener('click', () => {
+      if (!window.confirm('Delete your offer and contacts from this browser?')) return;
+      fill({});
+      list = [];
+      try { localStorage.removeItem(KEY); } catch {}
+      draw();
+      update();
+      msg.textContent = 'Cleared.';
+      fields[0].focus();
+    });
+
+    draw();
+    update();
+  }
+</script>
+
+<style is:global>
+  #first-client-tracker { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #first-client-tracker h2 { margin-top: 1.2rem; }
+  #first-client-tracker fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #first-client-tracker legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #first-client-tracker label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #first-client-tracker input:not([type="checkbox"]), #first-client-tracker select, #first-client-tracker textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #first-client-tracker .fct-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; align-items: end; }
+  #first-client-tracker summary { min-height: 44px; padding: .6rem 0; box-sizing: border-box; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  #first-client-tracker .fct-rows { max-height: 28rem; overflow-y: auto; }
+  #first-client-tracker .fct-rows details { margin: .4rem 0; padding: 0 .7rem; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; }
+  #first-client-tracker .fct-rows summary { font-weight: 500; }
+  #first-client-tracker button { min-height: 44px; margin: .3rem 0; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #first-client-tracker .fct-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #first-client-tracker :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #first-client-tracker .fct-tick { display: flex; gap: .5rem; align-items: center; min-height: 44px; }
+  #first-client-tracker .fct-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #first-client-tracker .fct-note { font-size: 14px; margin: .4rem 0; }
+  #first-client-tracker .fct-result { padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #e5b84a; background: rgba(229,184,74,.1); }
+  #first-client-tracker .fct-result[data-code="client"] { border-left-color: #2dd4bf; background: rgba(45,212,191,.12); }
+  #first-client-tracker .fct-next { font-weight: 700; }
+  #first-client-tracker dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0; }
+  #first-client-tracker dt { font-size: 13px; color: rgba(255,255,255,.68); }
+  #first-client-tracker dd { margin: 0; font-weight: 700; }
+  #first-client-tracker .fct-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  #first-client-tracker [hidden] { display: none !important; }
+  @media (max-width: 560px) { #first-client-tracker { padding-left: .7rem; padding-right: .7rem; } #first-client-tracker fieldset { padding: .7rem; } #first-client-tracker .fct-two { grid-template-columns: minmax(0, 1fr); } }
+</style>

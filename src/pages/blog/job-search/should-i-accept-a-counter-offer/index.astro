@@ -1,0 +1,294 @@
+---
+import CounterOfferCheck from '../../../../components/tools/CounterOfferCheck.astro';
+import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+
+const title = 'Should I accept a counter offer? Check your reasons first';
+const description =
+  'Should I accept a counter offer? Only if it fixes why you wanted to leave, in writing. Free check: a verdict and the questions to put to HR.';
+const canonical = 'https://futurecareerschool.com/blog/job-search/should-i-accept-a-counter-offer/';
+const publishedDateISO = '2026-12-27';
+const publishedDateLabel = '27 December 2026';
+const authorName = 'Shivanshi Sehgal';
+const authorUrl = 'https://futurecareerschool.com/about/shivanshi-sehgal/';
+const authorRole = 'Career researcher and writer';
+const salesHref = '/services/career-counselling-and-career-guidance/career-counselling-for-working-professionals/';
+const salesLabel = 'Get Career Counselling for Working Professionals';
+
+const jumpLinks = [
+  { id: 'counter-offer-check', label: 'Run the check' },
+  { id: 'real-fix', label: 'What a real fix looks like' },
+  { id: 'say-no', label: 'When to say no' },
+  { id: 'words', label: 'What to say' },
+  { id: 'stay', label: 'If you stay' },
+  { id: 'check', label: 'Check before you commit' },
+  { id: 'pays', label: 'Who pays you' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const fixRows = [
+  { reason: 'Pay', real: 'New fixed pay with a start date', weak: '"We will take care of you at appraisal"' },
+  { reason: 'Stopped learning', real: 'A named project or problem you now own, and who reviews it', weak: 'A course link' },
+  { reason: 'No path up', real: 'New decisions or a new role, with a date and the result expected', weak: 'A grander title with the same work' },
+  { reason: 'Manager', real: 'A new reporting line with a name and date', weak: '"We have spoken to them"' },
+  { reason: 'Workload', real: 'Named tasks removed and who takes them', weak: '"Hiring is in progress"' },
+  { reason: 'Remote or location', real: 'Office days and place in writing', weak: '"We are flexible"' },
+];
+
+const faqItems = [
+  {
+    q: 'Is it a bad idea to accept a counter offer?',
+    a: 'Not always. It can be a fair choice when every reason you wanted to leave is changed in writing and the job still teaches you. It is a poor one when only the number changes and your reason was something else.',
+  },
+  {
+    q: 'Should I accept a counter offer if pay was my only reason?',
+    a: 'It can be, if the new fixed pay has a start date and you have read any payback condition. Still compare what each job will teach you, because that shapes later pay more than one raise.',
+  },
+  {
+    q: 'Will my employer trust me less if I stay?',
+    a: 'Some managers may, and no one can know that in advance. Watch what you are given after you stay: new work and decisions, or less.',
+  },
+  {
+    q: 'Can I withdraw my resignation after a counter offer?',
+    a: 'Do not assume it. Check your company policy and get written confirmation that the resignation is withdrawn and your service continues.',
+  },
+  {
+    q: 'Can I decline a signed offer and stay?',
+    a: 'Read the signed letter first, because it may carry conditions such as repaying a joining payment. Tell the new employer quickly and in writing, and take legal advice if money or a bond is involved.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BlogPostLayout
+  answerFirst
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="job-search"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  jsonLdExtras={[faqJsonLd]}
+  salesHref={salesHref}
+  salesLabel={salesLabel}
+>
+  <p class="lead-para">
+    <strong>Should you accept a counter offer? Only if it changes every reason you wanted to leave, in writing and with a date, and the job will still teach you something.</strong>
+    A bigger salary does not fix a bad manager or a role that stopped growing.
+  </p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>List why you wanted to leave. A spoken promise does not count yet.</li>
+      <li>Compare learning and growth before pay. <strong>Your skills shape your later income and your path to financial freedom.</strong></li>
+      <li>Do not turn down either side until the terms you rely on are written.</li>
+    </ul>
+  </div>
+
+  <p>
+    Stuck between two real options? <a href="/services/career-counselling-and-career-guidance/career-counselling-for-working-professionals/">Career counselling for working professionals</a> can help you test the choice, and <a href="/blog/job-search/">Job Search</a> has more on offers and exits.
+  </p>
+
+  <CounterOfferCheck />
+
+
+  <nav class="co-jump" aria-label="Jump to section">
+    <p><strong>Jump to section</strong></p>
+    <ul>
+      {jumpLinks.map((item) => (
+        <li><a href={`#${item.id}`}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <h2 id="real-fix">What a real fix looks like, reason by reason</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Your reason</th><th>Counts as a fix</th><th>Does not count</th></tr>
+      </thead>
+      <tbody>
+        {fixRows.map((row) => (
+          <tr>
+            <td data-label="Your reason"><strong>{row.reason}</strong></td>
+            <td data-label="Counts as a fix">{row.real}</td>
+            <td data-label="Does not count">{row.weak}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>An illustration with invented facts.</strong> Ravi resigns because he has written the same report for a year. His company offers 25% more pay for the same report, while the other offer pays less than that but puts him with customers.
+  </p>
+
+  <p>
+    His reason has not changed, so the raise is the price of one more year of the same work. The other job is the stronger choice, after checking that its offer is written and its pay covers his costs.
+  </p>
+
+  <figure class="step-visual">
+    <img src="/images/blog/job-search/should-i-accept-a-counter-offer/counter-offer-does-it-fix-the-reason.svg" alt="Counter offer: does it fix the reason?: Money (Written figure and effective date); Role (Written change and start date); Manager or culture (A promise rarely fixes it); Learning (What will be new in a year?)" width="360" height="344" loading="lazy" decoding="async" />
+    <figcaption>Skill sets your pay for years; a counter offer sets it for one. Do not close the other door until the terms are written.</figcaption>
+  </figure>
+
+  <h2 id="say-no">When to say no to a counter offer, whatever the number</h2>
+
+  <ul class="co-stop">
+    <li><strong>The job is harming you.</strong> Harassment, unsafe work or pressure to cheat need an exit plan, not a raise.</li>
+    <li><strong>Your reason stays as it is.</strong> You are likely to be looking again.</li>
+    <li><strong>They will not write it down.</strong> Ask once, politely, with a reply date.</li>
+    <li><strong>You have learned almost nothing in 6 to 12 months and nothing will change.</strong> Change the role or move.</li>
+  </ul>
+
+  <p>
+    Saying no to the counter offer does not mean saying yes to the other job. Put it through the <a href="/blog/job-search/how-to-compare-two-job-offers/">two job offers check</a> and <a href="/blog/job-search/how-to-check-job-offer-letter-real-or-fake/">check that the offer letter is real</a>. Changing jobs often has a cost too, so try to stay in the next one at least two years unless it is really bad.
+  </p>
+
+  <h2 id="words">What to say while you decide</h2>
+
+  <div class="co-say">
+    <p><strong>To ask for time</strong></p>
+    <p>"Thank you. Please send the pay, role changes and dates in writing, and I will reply by [date]."</p>
+  </div>
+  <div class="co-say">
+    <p><strong>To decline</strong></p>
+    <p>"Thank you for the offer. I have decided to move on, and I will hand over my work properly by [date]."</p>
+  </div>
+  <div class="co-say">
+    <p><strong>To stay</strong></p>
+    <p>"I accept the terms in your email of [date]. Please confirm my resignation is withdrawn, and let us review the changes on [date]."</p>
+  </div>
+
+  <p>
+    Planning to leave anyway? Work out your <a href="/blog/job-search/notice-period-buyout-calculator-india/">notice period buyout</a> and read any <a href="/blog/job-search/can-i-leave-job-with-employment-bond-india/">employment bond</a> before you give a joining date.
+  </p>
+
+  <h2 id="stay">If you stay, make the counter offer pay off</h2>
+
+  <p>
+    Decide what happens to the raise before it arrives: put at least half into skills, your own work or savings. If your spending rises as fast as your pay, financial freedom gets no closer.
+  </p>
+
+  <p>
+    A raise also does not lift the limits on a salary: your hours, the pay band (the range for your role) and the owner keeping most of the value you create. So ask for work that puts you nearer to customers, decisions or a share of results, and keep building one skill that you could also sell outside this job, within your contract.
+  </p>
+
+  <p>
+    Check the work itself for AI too. If tools can already do most of your routine tasks, ask for the part that needs judgment or customer trust, and learn to use those tools and check their output.
+  </p>
+
+  <h2 id="check">Check before you commit</h2>
+  <p>Before you answer either side, ask the four questions, then look for the three proofs.</p>
+  <div class="bk-stack">
+    <div><h3>Your fit</h3><p>Would you still enjoy this work next year, with the same manager, team and office hours?</p></div>
+    <div><h3>Your situation</h3><p>Do a loan, a family move or care duties make one start date or city much safer?</p></div>
+    <div><h3>Job market</h3><p>Is the other offer written, and are more employers hiring for your skill?</p></div>
+    <div><h3>AI-proof</h3><p>Which of your tasks could a tool do, and does either role move you toward judgment and customers?</p></div>
+  </div>
+  <ul class="bk-gates">
+    <li><strong>Show it:</strong> one result you delivered that both sides can see.</li>
+    <li><strong>Say it:</strong> explain in two minutes why you wanted to leave and what has now changed.</li>
+    <li><strong>Get it checked:</strong> ask someone senior outside both firms to read the two written offers.</li>
+  </ul>
+  <p>Family may push you toward the known employer because it feels safe. Show them both written offers, your monthly costs and your review date.</p>
+
+  <h2 id="pays">Who pays you, and how each side judges you</h2>
+
+  <p>
+    Your current employer is paying to keep work it already knows you can do. The new employer is paying for what your resume and interviews made them believe you will do.
+  </p>
+
+  <p>
+    Both judge results, so the first skill to build is stating yours plainly: what you own, what changed because of you and what you want next. Keep a record through the year, and ask for pay with that evidence, not only when another offer arrives.
+  </p>
+
+  <p>
+    Moving inside IT? <a href="/blog/career-change/career-switch-tips-for-it-professionals-india/">Career switch tips for IT professionals</a> covers notice, bonds and interviews.
+  </p>
+
+  <p>This is general information, not legal advice.</p>
+
+  <p>If the counter offer is mostly stock options, check <a href="/blog/salary-growth/esop-vs-higher-salary-how-to-decide-india/">ESOP vs higher salary</a> first.</p>
+
+  <p>Look past this one raise with the <a href="/blog/salary-growth/how-to-know-if-your-skill-has-a-salary-ceiling/">salary ceiling check</a>.</p>
+
+  <h2 id="faq">FAQs</h2>
+
+  {faqItems.map((item) => (
+    <details class="faq-item" open>
+      <summary>{item.q}</summary>
+      <p>{item.a}</p>
+    </details>
+  ))}
+</BlogPostLayout>
+
+<style>
+  .co-jump,
+  .co-say {
+    margin: 1.2rem 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(229, 184, 74, 0.28);
+    border-radius: 16px;
+    background: rgba(229, 184, 74, 0.05);
+  }
+  .co-say {
+    border-color: rgba(45, 212, 191, 0.34);
+    border-left-width: 4px;
+    background: rgba(45, 212, 191, 0.05);
+  }
+  .co-say p { margin: 0.25rem 0; }
+  .co-jump p { margin: 0 0 0.4rem; }
+  .co-jump ul { columns: 2; margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14.5px;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  td { color: rgba(255, 255, 255, 0.74); }
+
+  .co-stop {
+    list-style: none;
+    padding: 0;
+  }
+  .co-stop li {
+    margin: 0.7rem 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(229, 184, 74, 0.3);
+    border-left: 4px solid #e5b84a;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .faq-item {
+    margin: 0.7rem 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .faq-item summary { font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+  .faq-item p { margin: 0.5rem 0 0; }
+
+  @media (max-width: 560px) {
+    .co-jump ul { columns: 1; }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import BookView from '../../components/BookView.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import CareerRouteFinder from '../../components/CareerRouteFinder.astro';
+import BusinessPerspectiveNote from '../../components/BusinessPerspectiveNote.astro';
+import ToolNextStep from '../../components/ToolNextStep.astro';
+import { CAREER_CATALOGUE_META, CAREER_ROUTE_RECORDS } from '../../config/careerRouteDataset';
+
+const title = 'Career Route Finder | Search Career Paths by Work and Skills';
+const description = 'Search an editorial catalogue of career routes by work, skills, stage and entry route. Compare starting points without a generic career ranking.';
+const canonical = 'https://futurecareerschool.com/tools/career-route-finder/';
+---
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <Nav />
+  <BusinessPerspectiveNote />
+  <main class="crf-page"><div class="crf-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://futurecareerschool.com/">Home</a><span aria-hidden="true">›</span><a href="https://futurecareerschool.com/career-skills-compass/">Career &amp; Skills Compass</a><span aria-hidden="true">›</span><span aria-current="page">Career route finder</span></nav>
+    <div class="crf-hero-head">
+      <div class="crf-hero-heading">
+        <p class="eyebrow">{CAREER_ROUTE_RECORDS.length} editorial route records · no sign-up</p>
+        <h1>Find career routes worth investigating</h1>
+      </div>
+      <figure class="crf-cover">
+        <img src="/images/tools/career-route-finder-cover.svg" alt="Folded map with three destination markers, a compass and a pencil." width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async" />
+        <figcaption>Explore options before choosing a direction.</figcaption>
+      </figure>
+    </div>
+    <p class="lead"><strong>Our position:</strong> The goal is not another label but work that can grow past your own hours and that you can one day own. Search for the kind of work you want to test, then compare a few possible routes. This is a starting-point finder, not a “best career” verdict and not a live job or salary database.</p>
+    <CareerRouteFinder routes={CAREER_ROUTE_RECORDS} />
+    <figure class="tool-visual"><picture><source media="(max-width: 900px)" type="image/svg+xml" srcset="/images/tools/career-route-comparison-mobile.svg" width="720" height="1080" /><img src="/images/tools/career-route-comparison.svg" width="1080" height="520" loading="lazy" alt="Three checks for comparing each route: its daily work, current official entry requirements and a small task to try." /></picture><figcaption>The shortlist is a starting point; verify current eligibility with the official notice.</figcaption></figure>
+    <section class="notes"><h2>How to use the shortlist</h2><ol><li>Pick two or three routes that describe the work, not just an attractive title, and tap Compare on each.</li><li>Read the entry routes and the regulation note before paying for a course. Check fees and rules on the official website.</li><li>Run the suggested first test, then write what you enjoyed, avoided and could improve. Copy your shortlist and share it with a parent, teacher or counsellor.</li></ol><p><a href="https://futurecareerschool.com/career-skills-compass/transition/">Use the broader career-transition route</a> · <a href="https://futurecareerschool.com/datasets/career-route-catalogue-2026/">Inspect the catalogue and provenance</a> · <a href="https://futurecareerschool.com/data-policy/">Read the data policy</a></p><p class="source-note">{CAREER_CATALOGUE_META.provenance} {CAREER_CATALOGUE_META.disclaimer}</p></section>
+  </div>  <ToolNextStep toolName="Career Route Finder" audience="student" />
+  </main>
+  <BookView />
+
+  <Footer />
+</BaseLayout>
+<style>
+  .crf-page{min-height:70vh;padding:4rem 1.2rem;background:radial-gradient(circle at 20% 0%,rgba(18,154,141,.12),transparent 35%),#080c18}.crf-shell{max-width:1240px;margin:0 auto}.breadcrumb{display:flex;gap:.55rem;flex-wrap:wrap;color:rgba(255,255,255,.55);font-size:.85rem;margin-bottom:2.5rem}.breadcrumb a,.notes a{color:#8de4d8;text-decoration:underline;text-underline-offset:2px}.eyebrow{color:#e5b84a;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.crf-page h1{max-width:850px;font-size:clamp(2rem,5vw,4rem);margin:.65rem 0 1rem;color:#fff;line-height:1.05}.lead{max-width:850px;font-size:1.15rem;line-height:1.7;color:rgba(255,255,255,.76)}.notes{margin-top:2rem;padding:1.2rem;border:1px solid rgba(255,255,255,.15);border-radius:16px;color:rgba(255,255,255,.75);line-height:1.7}.notes h2{color:#fff}.notes li+li{margin-top:.45rem}.source-note{font-size:.82rem;color:rgba(255,255,255,.52)}
+
+  .tool-visual{max-width:900px;margin:1.75rem 0 2rem}.tool-visual picture{display:block}.tool-visual img{display:block;width:100%;height:auto;border-radius:14px}.tool-visual figcaption{margin-top:.65rem;font-size:.92rem;line-height:1.5;color:var(--muted,#b9c2c1)}
+.crf-hero-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,240px);gap:2rem;align-items:center}.crf-hero-heading{min-width:0}.crf-cover{width:100%;max-width:240px;margin:0;justify-self:end}.crf-cover img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:16px;box-shadow:0 14px 35px rgba(0,0,0,.2)}.crf-cover figcaption{margin-top:.5rem;font-size:.9rem;line-height:1.5;max-width:30ch}@media(max-width:600px){.crf-hero-head{grid-template-columns:minmax(0,1fr) 150px;gap:1rem}.crf-hero-heading h1{font-size:1.65rem;line-height:1.18;margin:.5rem 0 .75rem}.crf-cover{width:150px}.crf-cover figcaption{text-align:center}}
+</style>

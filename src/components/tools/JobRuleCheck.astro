@@ -1,0 +1,319 @@
+---
+---
+
+<section id="job-rule-check" class="jrc" aria-labelledby="jrc-title">
+  <h2 id="jrc-title">Job rule check: can you leave yet?</h2>
+  <p>Enter your own figures. You get a verdict on each of the three conditions and the gap left to close. Your answers stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The check needs JavaScript. Do it on paper instead:</strong></p>
+    <ol>
+      <li>Write your job's monthly pay after tax. Under it, write what your own work actually paid you in each of the last six months. All six must be clearly higher.</li>
+      <li>Take the savings you can reach, subtract money already promised, and divide by your monthly household costs. You need 6 or more, ideally 24 to 36.</li>
+      <li>Tick all three: customers come back, demand is more than you can serve, and you can serve more people without working more hours.</li>
+    </ol>
+  </noscript>
+
+  <form class="jrc-form" novalidate hidden>
+    <fieldset>
+      <legend>1. Pay: your job against your own work</legend>
+      <label for="jrc-job">Job take-home pay after tax (₹ a month)
+        <input id="jrc-job" name="job" inputmode="numeric" autocomplete="off" />
+      </label>
+      <p class="jrc-help" id="jrc-own-help">Own work: the money you actually took home each month after costs, taxes and what the business must keep. Type 0 for a month with nothing and a minus sign for a loss.</p>
+      <div class="jrc-months">
+        <label for="jrc-m1">6 months ago<input id="jrc-m1" name="m1" autocomplete="off" aria-describedby="jrc-own-help" /></label>
+        <label for="jrc-m2">5 months ago<input id="jrc-m2" name="m2" autocomplete="off" aria-describedby="jrc-own-help" /></label>
+        <label for="jrc-m3">4 months ago<input id="jrc-m3" name="m3" autocomplete="off" aria-describedby="jrc-own-help" /></label>
+        <label for="jrc-m4">3 months ago<input id="jrc-m4" name="m4" autocomplete="off" aria-describedby="jrc-own-help" /></label>
+        <label for="jrc-m5">2 months ago<input id="jrc-m5" name="m5" autocomplete="off" aria-describedby="jrc-own-help" /></label>
+        <label for="jrc-m6">Last month<input id="jrc-m6" name="m6" autocomplete="off" aria-describedby="jrc-own-help" /></label>
+      </div>
+      <label for="jrc-margin">How far above your pay must a month be to count as clearly more? (₹, optional)
+        <input id="jrc-margin" name="margin" inputmode="numeric" autocomplete="off" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Savings for the household</legend>
+      <label for="jrc-savings">Savings you can actually reach (₹)
+        <input id="jrc-savings" name="savings" inputmode="numeric" autocomplete="off" />
+      </label>
+      <label for="jrc-promised">Out of that, money already promised (₹, optional)
+        <input id="jrc-promised" name="promised" inputmode="numeric" autocomplete="off" />
+      </label>
+      <label for="jrc-costs">Essential household costs (₹ a month)
+        <input id="jrc-costs" name="costs" inputmode="numeric" autocomplete="off" aria-describedby="jrc-costs-help" />
+      </label>
+      <p class="jrc-help" id="jrc-costs-help">Include rent, food, EMIs, school fees, family support and the health insurance you would have to buy yourself.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. A real way to grow</legend>
+      <label class="jrc-tick"><input type="checkbox" name="back" /> <span>Customers come back and pay again</span></label>
+      <label class="jrc-tick"><input type="checkbox" name="demand" /> <span>More people want it than I can serve today</span></label>
+      <label for="jrc-way">How you can serve more people without working more hours
+        <select id="jrc-way" name="way">
+          <option value="none">I do not have a way yet</option>
+          <option value="package">A fixed package</option>
+          <option value="helper">A helper</option>
+          <option value="product">A product</option>
+          <option value="software">Software or automation</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="jrc-actions">
+      <button type="submit" class="jrc-primary">Check the job rule</button>
+      <button type="button" data-jrc="example">Try made-up numbers</button>
+      <button type="button" data-jrc="clear">Clear</button>
+    </div>
+    <p class="jrc-error" role="alert" hidden></p>
+  </form>
+
+  <div class="jrc-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // jrc-logic-start
+  type Input = { job: number; months: number[]; margin: number; savings: number; promised: number; costs: number; back: boolean; demand: boolean; way: string };
+
+  function parseMoney(raw: string): number | null {
+    const s = String(raw).replace(/[₹,\s]/g, '');
+    if (s === '') return null;
+    return /^-?\d+(\.\d+)?$/.test(s) && Math.abs(Number(s)) <= 1e11 ? Number(s) : NaN;
+  }
+
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const monthsText = (n: number) => (n > 600 ? 'more than 600' : String(Math.floor(n * 10) / 10));
+
+  function judge(d: Input) {
+    const passes = d.months.map((m) => m > d.job && m - d.job >= d.margin);
+    let streak = 0;
+    for (let i = passes.length - 1; i >= 0 && passes[i]; i--) streak++;
+    const payOk = streak >= 6;
+    const smallest = payOk ? Math.min(...d.months) - d.job : 0;
+    const latest = d.months[d.months.length - 1];
+    const neverPaid = d.months.every((m) => m <= 0);
+    const reach = Math.max(0, d.savings - d.promised);
+    const saved = reach / d.costs;
+    const saveOk = saved >= 6;
+    const missing: string[] = [];
+    if (!d.back) missing.push('customers who come back');
+    if (!d.demand) missing.push('more demand than you can serve');
+    if (d.way === 'none') missing.push('a way to serve more people without more hours');
+    const growOk = missing.length === 0;
+    const count = [payOk, saveOk, growOk].filter(Boolean).length;
+
+    const payText = payOk
+      ? `Met. All six months were higher than your pay. The smallest gap was ${rs(smallest)}. If one slow week could erase that, do not call it clearly more.`
+      : `Not met. ${streak} of 6 months in a row, counting back from last month. You need ${6 - streak} more.` +
+        (passes[5] ? '' : ` Last month was ${rs(d.job + Math.max(d.margin, 1) - latest)} short of the line.`);
+    const saveText = `${saveOk ? 'Met' : 'Not met'}. You have ${monthsText(saved)} months of household costs.` +
+      (saveOk ? '' : ` Save ${rs(6 * d.costs - reach)} more for the 6-month minimum.`) +
+      (saved < 24 ? ` The ideal is 2 to 3 years: ${rs(24 * d.costs - reach)} more reaches 2 years, ${rs(36 * d.costs - reach)} more reaches 3.`
+        : saved < 36 ? ' You are inside the ideal range of 2 to 3 years.' : ' You have 3 years or more.');
+    const growText = growOk
+      ? 'Met on your answers. Check them against records: repeat payments, and requests you had to turn down.'
+      : `Not met. Still missing: ${missing.join('; ')}.`;
+
+    let title: string;
+    let next: string;
+    if (count === 3) {
+      title = saved >= 24 ? 'Your figures pass the job rule, with the ideal buffer' : 'Your figures pass the job rule minimum';
+      next = 'Read your work contract and notice terms, arrange your own health cover and ask what would make this fail. Then leave in stages: reduce the job if you can before you resign.';
+      if (saved < 24) next += ' The buffer is below the ideal two years, so waiting and saving longer is the safer choice.';
+    } else {
+      title = `Keep the job for now: ${count} of 3 conditions met`;
+      if (!payOk && neverPaid) next = 'Your own work has not paid you yet. Pick one buyer type and one offer, set a maximum loss and a stopping rule, and get one stranger to pay or place a deposit.';
+      else if (!payOk) next = 'Keep the job and grow your own-work take-home: raise the price on evidence, sell to past customers again and ask for referrals. Run the check after each month ends.';
+      else if (!saveOk) next = 'Your pay condition holds. Stay longer and move the extra income into savings until you have at least six months.';
+      else next = 'Keep testing. Turn the work you repeat most into a fixed package and see whether past customers buy it again.';
+    }
+
+    return {
+      title,
+      pass: count === 3,
+      count,
+      streak,
+      saved,
+      rows: [
+        { name: 'Pay: six months in a row', ok: payOk, text: payText },
+        { name: 'Savings: six months or more', ok: saveOk, text: saveText },
+        { name: 'Growth: a real way to serve more', ok: growOk, text: growText },
+      ],
+      cover: `If your own work earned nothing from the day you left, your reachable savings would last ${monthsText(saved)} months.`,
+      next,
+    };
+  }
+  // jrc-logic-end
+
+  const root = document.querySelector<HTMLElement>('#job-rule-check');
+  const form = root?.querySelector<HTMLFormElement>('.jrc-form');
+  const out = root?.querySelector<HTMLDivElement>('.jrc-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.jrc-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-job-rule-check';
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const names = ['job', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'margin', 'savings', 'promised', 'costs', 'way'];
+    const ticks = ['back', 'demand'];
+
+    const save = () => {
+      try {
+        const data: Record<string, string | boolean> = {};
+        names.forEach((n) => (data[n] = field(n).value));
+        ticks.forEach((n) => (data[n] = field(n).checked));
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch {}
+    };
+    const fill = (data: Record<string, unknown>) => {
+      names.forEach((n) => { if (typeof data[n] === 'string') field(n).value = data[n] as string; });
+      ticks.forEach((n) => (field(n).checked = data[n] === true));
+    };
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+
+    const fail = (name: string, message: string) => {
+      out.hidden = true;
+      err.textContent = message;
+      err.hidden = false;
+      field(name).setAttribute('aria-invalid', 'true');
+      field(name).focus();
+      return null;
+    };
+
+    const read = (): Input | null => {
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+      const value: Record<string, number> = {};
+      const rules: [string, string, boolean][] = [
+        ['job', 'your job take-home pay', true],
+        ['m1', 'own-work take-home 6 months ago', true], ['m2', 'own-work take-home 5 months ago', true],
+        ['m3', 'own-work take-home 4 months ago', true], ['m4', 'own-work take-home 3 months ago', true],
+        ['m5', 'own-work take-home 2 months ago', true], ['m6', 'own-work take-home last month', true],
+        ['margin', 'the clearly-more amount', false],
+        ['savings', 'your savings', true], ['promised', 'money already promised', false],
+        ['costs', 'monthly household costs', true],
+      ];
+      for (const [name, label, required] of rules) {
+        const v = parseMoney(field(name).value);
+        if (v === null) {
+          if (required) return fail(name, `Please fill in ${label}. Type 0 if it is zero.`);
+          value[name] = 0;
+          continue;
+        }
+        if (Number.isNaN(v)) return fail(name, `Please type ${label} as a plain number, such as 45000.`);
+        if (v < 0 && !/^m\d$/.test(name)) return fail(name, `${label} cannot be below zero.`);
+        value[name] = v;
+      }
+      if (value.job <= 0) return fail('job', 'Enter your job take-home pay. With no job to compare against, use the runway calculator linked below.');
+      if (value.costs <= 0) return fail('costs', 'Household costs must be above zero. Enter what the home really spends each month.');
+      return {
+        job: value.job,
+        months: [value.m1, value.m2, value.m3, value.m4, value.m5, value.m6],
+        margin: value.margin,
+        savings: value.savings,
+        promised: value.promised,
+        costs: value.costs,
+        back: field('back').checked,
+        demand: field('demand').checked,
+        way: field('way').value,
+      };
+    };
+
+    const el = (tag: string, text: string, cls?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const show = (input: Input) => {
+      const r = judge(input);
+      out.replaceChildren();
+      out.append(el('h3', r.title));
+      r.rows.forEach((row) => {
+        const box = el('div', '', row.ok ? 'jrc-row jrc-ok' : 'jrc-row jrc-no');
+        box.append(el('strong', `${row.ok ? 'Met' : 'Gap'}: ${row.name}`), el('span', row.text));
+        out.append(box);
+      });
+      out.append(el('p', r.cover));
+      out.append(el('p', `Do next: ${r.next}`, 'jrc-next'));
+      const link = el('p', 'Need the month your savings would run out? Use the ');
+      const a = el('a', 'career change runway calculator') as HTMLAnchorElement;
+      a.href = '/tools/career-change-runway-calculator/';
+      link.append(a, '.');
+      out.append(link);
+      const copy = el('button', 'Copy result') as HTMLButtonElement;
+      copy.type = 'button';
+      const note = el('span', '', 'jrc-note');
+      note.setAttribute('role', 'status');
+      const summary = [`Job rule check: ${r.title}`, ...r.rows.map((x) => `${x.name} - ${x.text}`), r.cover, `Do next: ${r.next}`].join('\n');
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(summary);
+          note.textContent = 'Copied.';
+        } catch {
+          const box = document.createElement('textarea');
+          box.value = summary;
+          box.rows = 8;
+          box.setAttribute('aria-label', 'Your result, ready to copy');
+          out.append(box);
+          box.select();
+          note.textContent = 'Select the text below and copy it.';
+        }
+      });
+      out.append(copy, note);
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = read();
+      if (input) { save(); show(input); }
+    });
+    form.addEventListener('input', () => { out.hidden = true; });
+    form.querySelector('[data-jrc="example"]')?.addEventListener('click', () => {
+      fill({ job: '50000', m1: '30000', m2: '48000', m3: '62000', m4: '66000', m5: '58000', m6: '71000', margin: '5000', savings: '240000', promised: '40000', costs: '40000', way: 'package', back: true, demand: false });
+      form.requestSubmit();
+    });
+    form.querySelector('[data-jrc="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      out.hidden = true;
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+      field('job').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #job-rule-check { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #job-rule-check h2 { margin-top: 1.2rem; }
+  #job-rule-check fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #job-rule-check legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #job-rule-check label { display: block; margin: .6rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #job-rule-check input:not([type="checkbox"]), #job-rule-check select, #job-rule-check textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #job-rule-check input[aria-invalid="true"] { border-color: #fca5a5; }
+  #job-rule-check .jrc-tick { display: flex; gap: .65rem; align-items: center; min-height: 44px; }
+  #job-rule-check .jrc-tick input { width: 22px; height: 22px; flex: 0 0 auto; }
+  #job-rule-check .jrc-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .7rem; }
+  #job-rule-check .jrc-help { margin: .4rem 0; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.68); }
+  #job-rule-check .jrc-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #job-rule-check button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #job-rule-check .jrc-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #job-rule-check :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #job-rule-check .jrc-error { color: #fca5a5; }
+  #job-rule-check .jrc-result { margin-top: 1.2rem; }
+  #job-rule-check .jrc-row { margin: .7rem 0; padding: .8rem .9rem; border-radius: 10px; line-height: 1.65; font-size: 15px; }
+  #job-rule-check .jrc-row strong, #job-rule-check .jrc-row span { display: block; }
+  #job-rule-check .jrc-ok { background: rgba(45,212,191,.1); border-left: 4px solid #2dd4bf; }
+  #job-rule-check .jrc-no { background: rgba(229,184,74,.1); border-left: 4px solid #e5b84a; }
+  #job-rule-check .jrc-next { font-weight: 700; }
+  #job-rule-check .jrc-note { margin-left: .7rem; font-size: 14px; }
+  #job-rule-check [hidden] { display: none !important; }
+  @media (max-width: 560px) { #job-rule-check .jrc-months { grid-template-columns: repeat(2, minmax(0, 1fr)); } #job-rule-check { padding-left: .8rem; padding-right: .8rem; } }
+</style>

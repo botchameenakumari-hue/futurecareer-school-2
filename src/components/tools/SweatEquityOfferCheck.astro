@@ -1,0 +1,157 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="offer-check" class="fx-tool" aria-labelledby="se-title">
+  <h2 id="se-title">Check your equity offer</h2>
+  <p>Put in the two pay figures and the share terms. You see the price you are paying for the shares, how long your savings last and what to ask for. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the three tests and the sum below.</p></noscript>
+  <form class="se-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Monthly pay you could get elsewhere (₹)<input name="market" type="number" min="0" inputmode="decimal" /></label>
+      <label>Monthly cash pay in this offer (₹)<input name="pay" type="number" min="0" inputmode="decimal" /></label>
+      <label>Months you expect the lower pay to last<input name="months" type="number" min="1" max="120" inputmode="numeric" /></label>
+      <label>Money your home needs each month (₹)<input name="need" type="number" min="0" inputmode="decimal" /></label>
+      <label>Savings you can spend and still feel safe (₹)<input name="savings" type="number" min="0" inputmode="decimal" /></label>
+      <label>Your share of the company (%)<input name="pct" type="number" min="0" max="100" step="0.01" inputmode="decimal" /></label>
+      <label>Years until all of it is yours (0 if at once)<input name="years" type="number" min="0" max="10" step="0.5" inputmode="decimal" /></label>
+      <label>Months before any of it is yours<input name="cliff" type="number" min="0" max="60" inputmode="numeric" /></label>
+      <label>What you have today<select name="promise"><option value="chat">A spoken or chat promise</option><option value="paper">A signed paper, shares to come later</option><option value="shares">Shares already issued in my name</option></select></label>
+      <label>If the shares end at zero, would you still take this work at this pay?<select name="zero"><option value="no">No</option><option value="yes">Yes</option></select></label>
+    </div>
+    <fieldset class="fx-set se-terms">
+      <legend>Tick only what is written down</legend>
+      <label><input type="checkbox" name="t" value="pct" /> My percentage, and how new investors can reduce it</label>
+      <label><input type="checkbox" name="t" value="vest" /> When each part becomes mine</label>
+      <label><input type="checkbox" name="t" value="exit" /> What happens if I leave or am asked to leave</label>
+      <label><input type="checkbox" name="t" value="role" /> My role, hours and the date pay is reviewed</label>
+      <label><input type="checkbox" name="t" value="sell" /> How and when shares could turn into cash</label>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check the offer</button>
+      <button type="button" data-se="example">Try a made-up example</button>
+      <button type="button" data-se="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result se-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+<style is:global>
+  .fx-tool .se-terms label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: .2rem 0; }
+  .fx-tool .se-terms input { flex: 0 0 22px; width: 22px; min-height: 22px; height: 22px; margin: 0; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#offer-check');
+  const form = root?.querySelector('.se-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.se-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const raw = (n) => f(n).value.trim();
+    const num = (n) => Number(raw(n));
+    const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const big = (n) => n >= 1e7 ? '₹' + (n / 1e7).toFixed(1).replace(/\.0$/, '') + ' crore' : n >= 1e5 ? '₹' + (n / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh' : rs(n);
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const asks = {
+      pct: 'What percentage of the whole company is mine, and what happens to it when new investors come in?',
+      vest: 'On which dates does each part become mine?',
+      exit: 'What do I keep if I leave, or if you ask me to leave?',
+      role: 'What are my role and hours, and on what date do we review my pay?',
+      sell: 'How and when could my shares turn into cash?',
+    };
+    const reset = () => { out.hidden = true; err.hidden = true; };
+    form.addEventListener('input', reset);
+    form.addEventListener('change', reset);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      out.hidden = true;
+      const needed = ['market', 'pay', 'months', 'need', 'savings', 'pct', 'years', 'cliff'];
+      const bad = needed.some((n) => raw(n) === '' || !(num(n) >= 0)) || num('months') < 1 || num('pct') <= 0 || num('pct') > 100;
+      if (bad) {
+        err.textContent = 'Fill in every box with a number of zero or more. Months must be at least 1, and your share above 0 and up to 100.';
+        err.hidden = false;
+        return;
+      }
+      const months = num('months');
+      const given = Math.max(0, num('market') - num('pay')) * months;
+      const gap = Math.max(0, num('need') - num('pay'));
+      const lasts = gap ? Math.floor(num('savings') / gap) : null;
+      const runsOut = gap > 0 && num('savings') < gap * months;
+      const total = num('years') * 12;
+      const vested = months < num('cliff') ? 0 : total === 0 ? 1 : Math.min(1, months / total);
+      const owned = num('pct') * vested;
+      const ticked = [...form.querySelectorAll('input[name="t"]:checked')].map((b) => b.value);
+      const missing = Object.keys(asks).filter((k) => !ticked.includes(k));
+      const promise = raw('promise');
+
+      let head;
+      let next;
+      if (runsOut) {
+        head = 'Do not take this cash pay as it stands.';
+        next = 'Your savings cover about ' + lasts + ' full months of the shortfall, and you expect ' + months + '. Ask for at least ' + rs(num('need')) + ' a month, or keep your job.';
+      } else if (!given) {
+        head = 'Your pay is not lower, so treat the shares as a bonus.';
+        next = 'Still get the share terms in writing, so the bonus is real.';
+      } else if (raw('zero') === 'no') {
+        head = 'Ask for more salary, or say no.';
+        next = 'The offer only works for you if the company wins. Negotiate until the work is worth doing with the shares at zero.';
+      } else if (promise === 'chat' || missing.length) {
+        head = 'Not yet. Get the terms in writing first.';
+        next = 'Send the questions below, then have a lawyer read the answers before you cut your pay or resign.';
+      } else {
+        head = 'This is reasonable to consider.';
+        next = 'Your home is covered and the work stands on its own. Get an independent lawyer and a chartered accountant to check the papers.';
+      }
+
+      out.textContent = '';
+      out.appendChild(el('h3', head));
+      out.appendChild(el('p', next));
+      const list = el('ul');
+      list.appendChild(el('li', given ? 'Pay you give up over ' + months + ' months: ' + big(given) + ' before tax. Treat this as the price of your shares.' : 'You give up no pay, so count the shares as a bonus.'));
+      list.appendChild(el('li', gap ? 'Monthly shortfall at home: ' + rs(gap) + '. Your savings cover ' + lasts + ' full months of it.' : 'The cash pay covers your monthly needs.'));
+      list.appendChild(el('li', 'Share that would be yours after ' + months + ' months, assuming even monthly steps after the waiting period: ' + Number(owned.toFixed(3)) + '%.'));
+      if (given) {
+        list.appendChild(el('li', owned > 0 ? 'The company must be worth about ' + big(given / (owned / 100)) + ' for that share to equal the pay you gave up. New investors, tax and time push the real figure higher.' : 'You would own nothing yet, so no company value repays the pay you gave up.'));
+      }
+      list.appendChild(el('li', promise === 'shares' ? 'Shares issued: check the certificate and the company records match your percentage.' : promise === 'paper' ? 'Signed paper, no shares yet: ask on what date and on what condition they are issued.' : 'A spoken or chat promise is not shares. Do not give up pay for it.'));
+      out.appendChild(list);
+
+      if (missing.length || promise === 'chat') {
+        const q = (missing.length ? missing.map((k) => asks[k]) : ['Can we put the terms we discussed into a signed agreement?']);
+        const msg = 'Before I decide, please answer these in writing:\n' + q.map((t, i) => (i + 1) + '. ' + t).join('\n');
+        const box = el('textarea');
+        box.readOnly = true;
+        box.rows = Math.min(12, q.length * 2 + 2);
+        box.value = msg;
+        box.setAttribute('aria-label', 'Questions to send');
+        box.style.width = '100%';
+        out.appendChild(box);
+        const copy = el('button', 'Copy the questions');
+        copy.type = 'button';
+        copy.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(msg); copy.textContent = 'Copied'; }
+          catch { box.select(); copy.textContent = 'Press Ctrl+C or hold to copy'; }
+        });
+        const wrap = el('div');
+        wrap.className = 'fx-actions';
+        wrap.appendChild(copy);
+        out.appendChild(wrap);
+      }
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-se="example"]').addEventListener('click', () => {
+      const v = { market: 90000, pay: 50000, months: 24, need: 45000, savings: 200000, pct: 1, years: 4, cliff: 12, promise: 'paper', zero: 'yes' };
+      Object.entries(v).forEach(([k, x]) => { f(k).value = String(x); });
+      form.querySelectorAll('input[name="t"]').forEach((b) => { b.checked = b.value === 'pct' || b.value === 'vest'; });
+      form.requestSubmit();
+    });
+    root.querySelector('[data-se="clear"]').addEventListener('click', () => { form.reset(); reset(); });
+  }
+</script>

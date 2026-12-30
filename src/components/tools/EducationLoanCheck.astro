@@ -1,0 +1,447 @@
+---
+---
+
+<section id="education-loan-check" class="elc" aria-labelledby="elc-title">
+  <h2 id="elc-title">Is it worth taking your education loan? Check your numbers</h2>
+  <p>Use your lender's quote and pay figures you collected yourself. Amounts are in full rupees, such as 800000 for 8 lakh. Your answers stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The calculator needs JavaScript. You can still check by hand:</strong></p>
+    <ol>
+      <li>Full cost: fees, plus extra living costs, plus the pay you give up while studying, plus loan interest.</li>
+      <li>Ask the lender for the monthly EMI (your instalment), including interest that builds up during the course, and multiply it by 12.</li>
+      <li>Find the middle yearly pay of people who recently finished the same course at the same place.</li>
+      <li>If that pay is less than five times the yearly repayment, the loan is too big.</li>
+      <li>Never put the family's only home behind the loan.</li>
+    </ol>
+  </noscript>
+
+  <form class="elc-form" novalidate hidden>
+    <fieldset>
+      <legend>1. The loan</legend>
+      <div class="elc-two">
+        <label for="elc-loan">Loan you would take (₹)<input id="elc-loan" name="loan" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-rate">Interest rate quoted (% a year)<input id="elc-rate" name="rate" inputmode="decimal" autocomplete="off" /></label>
+        <label for="elc-years">Course length (years)<input id="elc-years" name="years" inputmode="decimal" autocomplete="off" /></label>
+        <label for="elc-mor">Months after the course before EMIs start<input id="elc-mor" name="mor" inputmode="numeric" autocomplete="off" value="12" /></label>
+        <label for="elc-repay">Years to repay<input id="elc-repay" name="repay" inputmode="decimal" autocomplete="off" value="7" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. What the course really costs</legend>
+      <div class="elc-two">
+        <label for="elc-fees">All course fees (₹)<input id="elc-fees" name="fees" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-living">Extra living costs for the whole course (₹)<input id="elc-living" name="living" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-alt">Yearly pay you give up by studying (₹)<input id="elc-alt" name="alt" inputmode="numeric" autocomplete="off" aria-describedby="elc-alt-help" /></label>
+      </div>
+      <p class="elc-help" id="elc-alt-help">What you earn now, or could earn without this course. Type 0 only if you truly would not work.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Your evidence for likely pay</legend>
+      <p class="elc-help">Ask people who recently finished the same course at the same college or institute what they were paid in their first year. Three or four answers are far better than one. Yearly pay, in rupees.</p>
+      <div class="elc-two">
+        <label for="elc-g1">Graduate 1 yearly pay (₹)<input id="elc-g1" name="g1" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-g2">Graduate 2 yearly pay (₹)<input id="elc-g2" name="g2" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-g3">Graduate 3 yearly pay (₹)<input id="elc-g3" name="g3" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-g4">Graduate 4 yearly pay (₹)<input id="elc-g4" name="g4" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-median">Published median yearly pay, if any (₹)<input id="elc-median" name="median" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-joined">Students who joined that batch (optional)<input id="elc-joined" name="joined" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-placed">Of them, got paid jobs (optional)<input id="elc-placed" name="placed" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. The risk</legend>
+      <label for="elc-home">Would the family's only home be security for this loan?
+        <select id="elc-home" name="home">
+          <option value="">Not sure yet</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label for="elc-abroad">Where is the course?
+        <select id="elc-abroad" name="abroad">
+          <option value="">In India</option>
+          <option value="yes">Abroad</option>
+        </select>
+      </label>
+      <label for="elc-india">If abroad: ordinary yearly salary you could get back in India (₹)<input id="elc-india" name="india" inputmode="numeric" autocomplete="off" /></label>
+    </fieldset>
+
+    <details class="elc-alt-route">
+      <summary>5. Compare a cheaper route (optional)</summary>
+      <div class="elc-two">
+        <label for="elc-name2">Name of the cheaper route<input id="elc-name2" name="name2" autocomplete="off" maxlength="60" /></label>
+        <label for="elc-cost2">Its fees plus extra living costs (₹)<input id="elc-cost2" name="cost2" inputmode="numeric" autocomplete="off" /></label>
+        <label for="elc-years2">Its length (years)<input id="elc-years2" name="years2" inputmode="decimal" autocomplete="off" /></label>
+        <label for="elc-pay2">Likely yearly pay after it (₹)<input id="elc-pay2" name="pay2" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+      <p class="elc-help">We assume the family puts in the same own money as above and borrows only the rest, at the same rate and repayment period.</p>
+    </details>
+
+    <div class="elc-actions">
+      <button type="submit" class="elc-primary">Check my loan</button>
+      <button type="button" data-elc="example">Try made-up numbers</button>
+      <button type="button" data-elc="clear">Clear</button>
+    </div>
+    <p class="elc-error" role="alert" hidden></p>
+  </form>
+
+  <div class="elc-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // elc-logic-start
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function parseNum(raw: unknown): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    if (s === '') return null;
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e10 ? Number(s) : NaN;
+  }
+
+  // Loan paid out in equal parts at the start of each study year, simple interest until EMIs start.
+  function repayment(loan: number, rate: number, years: number, mor: number, repay: number) {
+    const i = rate / 1200;
+    const parts = Math.max(1, Math.ceil(years));
+    const startOfEmi = years * 12 + mor;
+    let built = 0;
+    for (let k = 0; k < parts; k++) built += (loan / parts) * i * Math.max(0, startOfEmi - 12 * k);
+    const balance = loan + built;
+    const n = Math.max(1, Math.round(repay * 12));
+    const f = Math.pow(1 + i, n);
+    const emi = loan === 0 ? 0 : i === 0 ? balance / n : (balance * i * f) / (f - 1);
+    return { built, balance, emi, yearly: emi * 12, interest: emi * n - loan };
+  }
+
+  function median(list: number[]) {
+    const s = [...list].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  const LABELS: Record<string, string> = {
+    loan: 'the loan amount', rate: 'the interest rate', years: 'the course length', mor: 'months before EMIs start',
+    repay: 'years to repay', fees: 'course fees', living: 'living costs', alt: 'pay you give up', g1: 'graduate 1 pay',
+    g2: 'graduate 2 pay', g3: 'graduate 3 pay', g4: 'graduate 4 pay', median: 'the published median pay',
+    joined: 'students who joined', placed: 'students with paid jobs', india: 'the India salary', cost2: 'the cheaper route cost',
+    years2: 'the cheaper route length', pay2: 'pay after the cheaper route',
+  };
+  const PAY_FIELDS = ['alt', 'g1', 'g2', 'g3', 'g4', 'median', 'india', 'pay2'];
+
+  function problem(raw: Record<string, string>): [string, string] | null {
+    const d: Record<string, number | null> = {};
+    for (const k of Object.keys(LABELS)) {
+      d[k] = parseNum(raw[k]);
+      if (Number.isNaN(d[k])) return [k, `Type ${LABELS[k]} as a plain number, or leave it empty.`];
+    }
+    for (const k of ['loan', 'years', 'fees']) if (d[k] === null) return [k, `Fill in ${LABELS[k]}.`];
+    if ((d.loan as number) > 0 && d.rate === null) return ['rate', 'Fill in the interest rate from your lender quote.'];
+    if (d.alt === null) return ['alt', 'Fill in the yearly pay you give up. Type 0 if you would not work.'];
+    if ((d.years as number) < 0.25 || (d.years as number) > 8) return ['years', 'Course length must be between 0.25 and 8 years.'];
+    if (d.rate !== null && d.rate > 40) return ['rate', 'Check the rate. It should be a yearly percentage of 40 or less.'];
+    if (d.mor !== null && d.mor > 36) return ['mor', 'Months before EMIs start must be 36 or less.'];
+    if (d.repay !== null && (d.repay < 1 || d.repay > 20)) return ['repay', 'Years to repay must be between 1 and 20.'];
+    for (const k of PAY_FIELDS) if ((d[k] as number) > 0 && (d[k] as number) < 10000) return [k, `Type ${LABELS[k]} as yearly full rupees. For 4 lakh, type 400000.`];
+    if (d.joined !== null && d.placed !== null && d.placed > d.joined) return ['placed', 'Students with paid jobs cannot be more than students who joined.'];
+    if (d.cost2 !== null && (d.years2 === null || d.years2 < 0.25 || d.years2 > 8)) return ['years2', 'For the cheaper route, fill in a length between 0.25 and 8 years.'];
+    return null;
+  }
+
+  function assess(raw: Record<string, string>) {
+    const num = (k: string) => parseNum(raw[k]);
+    const loan = num('loan') as number;
+    const rate = num('rate') ?? 0;
+    const years = num('years') as number;
+    const mor = num('mor') ?? 12;
+    const repay = num('repay') ?? 7;
+    const fees = num('fees') as number;
+    const living = num('living') ?? 0;
+    const alt = num('alt') as number;
+    const abroad = raw.abroad === 'yes';
+    const india = num('india');
+
+    const grads = ['g1', 'g2', 'g3', 'g4'].map(num).filter((v): v is number => v !== null && v > 0);
+    const published = num('median');
+    const figures: number[] = [];
+    if (grads.length) figures.push(median(grads));
+    if (published) figures.push(published);
+    const likely = figures.length ? Math.min(...figures) : null;
+
+    const r = repayment(loan, rate, years, mor, repay);
+    const seven = repayment(loan, rate, years, mor, 7);
+    const lost = alt * years;
+    const full = fees + living + lost + r.interest;
+    const need = r.yearly * 5;
+    const passes = likely !== null && likely >= need;
+    const passesSeven = likely !== null && likely >= seven.yearly * 5;
+    const maxLoan = likely !== null && r.yearly > 0 ? (loan * likely) / need : null;
+    const passesIndia = abroad && india !== null && india >= need;
+    const share = likely ? (r.emi / (likely / 12)) * 100 : null;
+    const gain = likely !== null ? likely - alt : null;
+    const payYears = gain !== null && gain > 0 ? full / gain : null;
+
+    let route: null | { name: string; cost: number; loan: number; emi: number; lost: number; full: number; pay: number | null; passes: boolean | null } = null;
+    const cost2 = num('cost2');
+    if (cost2 !== null) {
+      const years2 = num('years2') as number;
+      const own = Math.max(0, fees + living - loan);
+      const loan2 = Math.max(0, cost2 - own);
+      const r2 = repayment(loan2, rate, years2, mor, repay);
+      const pay2 = num('pay2');
+      route = {
+        name: (raw.name2 || '').trim() || 'Cheaper route', cost: cost2, loan: loan2, emi: r2.emi, lost: alt * years2,
+        full: cost2 + alt * years2 + r2.interest, pay: pay2,
+        passes: loan2 === 0 ? true : pay2 === null ? null : pay2 >= r2.yearly * 5,
+      };
+    }
+
+    let code: string, title: string, next: string;
+    if (loan === 0) {
+      code = 'noloan';
+      title = 'No loan here. Now judge the full cost';
+      next = 'Compare this course with what you would do with the same years and money, including work plus a low-cost course.';
+    } else if (raw.home === 'yes') {
+      code = 'home';
+      title = 'Do not sign: the only home is at risk';
+      next = 'Do not put the only home behind a study loan. Look for a smaller loan without it, a scholarship or a cheaper course.';
+    } else if (likely === null) {
+      code = 'noevidence';
+      title = 'Cannot tell yet: you have no pay evidence';
+      next = 'Do not sign yet. Ask the college or institute for the median pay of this exact course and ask three or four recent graduates, then run this again.';
+    } else if (!passes) {
+      code = 'fail';
+      title = 'No: this loan is too big for the likely pay';
+      next = `On this pay, keep the loan near ${rs(maxLoan as number)} or less, or choose a cheaper route.`;
+    } else if (abroad && india === null) {
+      code = 'needindia';
+      title = 'Not finished: test it against an India salary';
+      next = 'Add the ordinary yearly salary you could get in India if you could not stay abroad, then check again.';
+    } else if (abroad && !passesIndia) {
+      code = 'failabroad';
+      title = 'No: it only works if you can stay abroad';
+      next = `An India salary would carry a loan of about ${rs((loan * (india as number)) / need)}. Look for a scholarship, a cheaper country or a smaller loan.`;
+    } else if (!passesSeven) {
+      code = 'stretch';
+      title = 'Not safely: it passes only by repaying for longer';
+      next = 'Cut the loan until it also passes over seven years. A longer loan lowers the EMI but costs more interest and ties you down for longer.';
+    } else if (grads.length < 3) {
+      code = 'thin';
+      title = 'Passes on paper, but the evidence is thin';
+      next = 'Ask more recent graduates before you sign. You need at least three answers from this course at this place.';
+    } else if (gain !== null && gain <= 0) {
+      code = 'nogain';
+      title = 'You could repay it, but the course adds no pay';
+      next = 'The likely pay is no higher than what you give up. Borrow only if the work legally requires this course, or you have another clear reason.';
+    } else {
+      code = 'pass';
+      title = 'It passes the money test. Now test the rest';
+      next = 'Passing is not a promise. Read the loan terms, check that you want the daily work and keep a second route ready.';
+    }
+
+    const flags: string[] = [];
+    if (raw.home !== 'yes' && raw.home !== 'no' && loan > 0) flags.push('Ask the lender exactly what is pledged. If it is the only home, do not sign.');
+    if (loan > fees + living) flags.push('The loan is larger than fees plus living costs. Borrow only the gap you have.');
+    const joined = num('joined');
+    const placed = num('placed');
+    if (joined && placed !== null) {
+      flags.push(`${placed} of ${joined} who joined got paid jobs (${Math.round((placed / joined) * 100)}%). A median covers only those counted, so ask about the rest.`);
+    } else if (published) flags.push('You have a median but not the count. Ask how many joined and how many of them got paid jobs.');
+    if (published && grads.length && median(grads) < published) flags.push('The graduates you asked report less than the published median. We used the lower figure.');
+
+    return {
+      code, title, next, flags, loan, likely, grads: grads.length, emi: r.emi, yearly: r.yearly, built: r.built,
+      interest: r.interest, lost, full, need, share, payYears, gain, maxLoan, repay, route, fees, living,
+    };
+  }
+
+  type Result = ReturnType<typeof assess>;
+
+  function rows(a: Result): [string, string][] {
+    const list: [string, string][] = [
+      ['Full cost: fees, living, pay given up and interest', rs(a.full)],
+      ['Of which pay given up while studying', rs(a.lost)],
+      ['Of which loan interest', rs(a.interest)],
+    ];
+    if (a.loan > 0) {
+      list.push(['Monthly EMI (your instalment)', rs(a.emi)]);
+      list.push(['Yearly repayment', rs(a.yearly)]);
+      list.push(['Yearly pay needed (five times repayment)', rs(a.need)]);
+    }
+    list.push(['Likely yearly pay, from your evidence', a.likely === null ? 'No evidence yet' : rs(a.likely)]);
+    if (a.loan > 0) list.push(['EMI as a share of that monthly pay', a.share === null ? 'Unknown' : `${Math.round(a.share)}% (the limit is 20%)`]);
+    if (a.maxLoan !== null && a.loan > 0) list.push(['Largest loan that pay can carry', rs(a.maxLoan)]);
+    if (a.gain !== null) list.push(['Years of extra pay needed to cover the full cost', a.payYears === null ? 'Never, on these figures' : a.payYears.toFixed(1)]);
+    return list;
+  }
+
+  function summaryText(a: Result): string {
+    const lines = [`Education loan check: ${a.title}`, ...rows(a).map(([k, v]) => `${k}: ${v}`)];
+    if (a.route) {
+      const x = a.route;
+      lines.push(`${x.name}: loan ${rs(x.loan)}, EMI ${rs(x.emi)}, full cost ${rs(x.full)}${x.passes === null ? ', pay not given' : x.passes ? ', passes five-times' : ', fails five-times'}`);
+    }
+    if (a.flags.length) lines.push(...a.flags.map((f) => `- ${f}`));
+    lines.push(`Do next: ${a.next}`, 'An estimate from my own inputs, not financial advice.');
+    return lines.join('\n');
+  }
+  // elc-logic-end
+
+  const root = document.querySelector<HTMLElement>('#education-loan-check');
+  const form = root?.querySelector<HTMLFormElement>('.elc-form');
+  const out = root?.querySelector<HTMLDivElement>('.elc-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.elc-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-education-loan-check';
+    const names = [...Object.keys(LABELS), 'home', 'abroad', 'name2'];
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const read = () => Object.fromEntries(names.map((n) => [n, field(n).value])) as Record<string, string>;
+    const fill = (data: Record<string, unknown>) => names.forEach((n) => { if (typeof data[n] === 'string') field(n).value = data[n] as string; });
+    try {
+      fill(JSON.parse(localStorage.getItem(KEY) || '{}'));
+    } catch {}
+    const route = form.querySelector('details') as HTMLDetailsElement;
+    if (field('cost2').value) route.open = true;
+
+    const clearErrors = () => {
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+    };
+    const el = (tag: string, text: string, cls?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const table = (caption: string, list: [string, string][]) => {
+      const t = el('table', '');
+      t.append(el('caption', caption));
+      list.forEach(([k, v]) => {
+        const tr = el('tr', '');
+        const th = el('th', k);
+        th.setAttribute('scope', 'row');
+        tr.append(th, el('td', v));
+        t.append(tr);
+      });
+      return t;
+    };
+
+    const show = (a: Result) => {
+      out.replaceChildren();
+      out.append(el('h3', a.title), el('p', `Do next: ${a.next}`, 'elc-next'), table('Your numbers', rows(a)));
+      if (a.route) {
+        const x = a.route;
+        out.append(table(`${x.name}, for comparison`, [
+          ['Fees plus living', rs(x.cost)],
+          ['Loan needed', rs(x.loan)],
+          ['Monthly EMI', rs(x.emi)],
+          ['Full cost with pay given up and interest', rs(x.full)],
+          ['Difference in full cost from your first course', `${x.full <= a.full ? rs(a.full - x.full) + ' less' : rs(x.full - a.full) + ' more'}`],
+          ['Five-times rule', x.passes === null ? 'Add its likely pay to test it' : x.passes ? 'Passes' : 'Fails'],
+        ]));
+      }
+      if (a.flags.length) {
+        const ul = el('ul', '');
+        a.flags.forEach((f) => ul.append(el('li', f)));
+        out.append(ul);
+      }
+      const copy = el('button', 'Copy result') as HTMLButtonElement;
+      copy.type = 'button';
+      const note = el('span', '', 'elc-note');
+      note.setAttribute('role', 'status');
+      copy.addEventListener('click', async () => {
+        const summary = summaryText(a);
+        try {
+          await navigator.clipboard.writeText(summary);
+          note.textContent = 'Copied.';
+        } catch {
+          const box = document.createElement('textarea');
+          box.value = summary;
+          box.rows = 10;
+          box.setAttribute('aria-label', 'Your result, ready to copy');
+          out.append(box);
+          box.select();
+          note.textContent = 'Select the text below and copy it.';
+        }
+      });
+      out.append(copy, note);
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+      const raw = read();
+      const bad = problem(raw);
+      if (bad) {
+        out.hidden = true;
+        err.textContent = bad[1];
+        err.hidden = false;
+        const f = field(bad[0]);
+        if (f.closest('details')) route.open = true;
+        f.setAttribute('aria-invalid', 'true');
+        f.focus();
+        return;
+      }
+      try {
+        localStorage.setItem(KEY, JSON.stringify(raw));
+      } catch {}
+      show(assess(raw));
+    });
+    // A changed answer makes the old result wrong, so hide it.
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    root.querySelector('[data-elc="example"]')?.addEventListener('click', () => {
+      form.reset();
+      fill({ loan: '800000', rate: '10', years: '4', mor: '12', repay: '7', fees: '1000000', living: '200000', alt: '180000', g1: '360000', g2: '420000', g3: '480000', median: '500000', home: 'no', abroad: '', name2: 'Cheaper course plus a paid skill', cost2: '300000', years2: '3', pay2: '360000' });
+      route.open = true;
+      form.requestSubmit();
+    });
+    root.querySelector('[data-elc="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      clearErrors();
+      out.hidden = true;
+      route.open = false;
+      try {
+        localStorage.removeItem(KEY);
+      } catch {}
+      field('loan').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  .elc { scroll-margin-top: 108px; margin: 2rem 0; padding: 1.25rem; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 18px; background: rgba(45, 212, 191, 0.05); }
+  .elc h2 { margin-top: 0; }
+  .elc-form { display: grid; gap: 1rem; }
+  .elc-form[hidden], .elc-result[hidden], .elc-error[hidden] { display: none; }
+  .elc fieldset, .elc-alt-route { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 0.9rem; margin: 0; min-width: 0; }
+  .elc legend, .elc-alt-route summary { font-weight: 800; color: #fff; padding: 0 0.3rem; cursor: default; }
+  .elc-alt-route summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .elc-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0.8rem; align-items: end; }
+  .elc label { display: grid; gap: 0.3rem; font-size: 0.92rem; font-weight: 600; min-width: 0; }
+  .elc fieldset > label { margin-top: 0.7rem; }
+  .elc input, .elc select, .elc textarea { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.28); background: #121a2e; color: #fff; font: inherit; font-size: 1rem; }
+  .elc [aria-invalid='true'] { border-color: #fca5a5; }
+  .elc-help { font-size: 0.85rem !important; color: rgba(255, 255, 255, 0.68) !important; margin: 0.5rem 0 !important; }
+  .elc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .elc button { min-height: 44px; padding: 0.55rem 1rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+  .elc button.elc-primary { background: #e5b84a; border-color: #e5b84a; color: #17130a; }
+  .elc input:focus-visible, .elc select:focus-visible, .elc button:focus-visible, .elc summary:focus-visible { outline: 3px solid #e5b84a; outline-offset: 2px; }
+  .elc-error { color: #fecaca !important; font-weight: 700; margin: 0 !important; }
+  .elc-result { margin-top: 1.1rem; padding: 1rem; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.14); overflow-wrap: anywhere; }
+  .elc-result h3 { margin-top: 0; color: #fff; }
+  .elc-next { padding: 0.7rem 0.85rem; border-left: 3px solid #e5b84a; background: rgba(229, 184, 74, 0.08); }
+  .elc-result table { width: 100%; border-collapse: collapse; margin: 0.9rem 0; font-size: 0.93rem; }
+  .elc-result caption { text-align: left; font-weight: 800; color: #2dd4bf; margin-bottom: 0.3rem; }
+  .elc-result th, .elc-result td { padding: 0.45rem 0.3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-align: left; vertical-align: top; }
+  .elc-result th { font-weight: 500; color: rgba(255, 255, 255, 0.76); }
+  .elc-result td { font-weight: 800; color: #fff; text-align: right; width: 42%; }
+  .elc-note { margin-left: 0.6rem; }
+  @media (max-width: 420px) { .elc { padding: 0.9rem; } .elc fieldset, .elc-alt-route { padding: 0.7rem; } }
+</style>

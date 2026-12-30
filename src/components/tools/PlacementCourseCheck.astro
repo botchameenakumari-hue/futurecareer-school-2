@@ -1,0 +1,383 @@
+---
+---
+
+<section id="placement-course-check" class="pcc" aria-labelledby="pcc-title">
+  <h2 id="pcc-title">Guaranteed placement course check: run your offer</h2>
+  <p>Answer from the papers you have, not from the sales call. Skip what you do not know, and it will show up as a question to send. Your answers stay in this browser.</p>
+
+  <noscript>
+    <p><strong>The check needs JavaScript. Ask the provider these in writing instead:</strong></p>
+    <ol>
+      <li>What exactly is guaranteed: a paid job offer, interviews or a refund?</li>
+      <li>Which conditions cancel the guarantee?</li>
+      <li>How much is refunded, when, and after what deductions?</li>
+      <li>In the last finished batch, how many joined, how many got paid full-time jobs, and what was the median yearly pay?</li>
+      <li>Which job role and pay range do you promise?</li>
+      <li>Can I join without a loan, and read all terms for a few days before paying?</li>
+    </ol>
+  </noscript>
+
+  <form class="pcc-form" novalidate hidden>
+    <fieldset>
+      <legend>1. The promise</legend>
+      <label for="pcc-written">What is guaranteed in writing?
+        <select id="pcc-written" name="written">
+          <option value="">I do not know yet</option>
+          <option value="nothing">Nothing in writing, only ads or calls</option>
+          <option value="help">"Placement assistance" or interviews only</option>
+          <option value="refund">Fee refund if I am not placed</option>
+          <option value="job">A paid job offer</option>
+        </select>
+      </label>
+      <label for="pcc-conditions">Conditions that can cancel the guarantee
+        <select id="pcc-conditions" name="conditions">
+          <option value="">I have not seen them</option>
+          <option value="clear">Written, and I can meet all of them</option>
+          <option value="hard">Written, but some are hard or vague</option>
+        </select>
+      </label>
+      <label for="pcc-refund">Refund terms
+        <select id="pcc-refund" name="refund">
+          <option value="">I do not know yet</option>
+          <option value="clear">Amount, trigger and last date are in writing</option>
+          <option value="vague">Written but vague, or large deductions</option>
+          <option value="none">No refund</option>
+        </select>
+      </label>
+      <label for="pcc-role">Job role promised
+        <select id="pcc-role" name="role">
+          <option value="">I do not know yet</option>
+          <option value="written">A named role, in writing</option>
+          <option value="loose">Only "a job" or "a career in the field"</option>
+        </select>
+      </label>
+      <label for="pcc-pay">Pay promised
+        <select id="pcc-pay" name="pay">
+          <option value="">I do not know yet</option>
+          <option value="range">A yearly pay range, in writing</option>
+          <option value="top">Only "up to" or highest package</option>
+          <option value="none">No pay figure</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Last finished batch</legend>
+      <div class="pcc-two">
+        <label for="pcc-batch">Students who joined<input id="pcc-batch" name="batch" inputmode="numeric" autocomplete="off" /></label>
+        <label for="pcc-placed">Got paid full-time jobs<input id="pcc-placed" name="placed" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+      <label for="pcc-median">Median yearly pay of those placed (₹)
+        <input id="pcc-median" name="median" inputmode="numeric" autocomplete="off" aria-describedby="pcc-median-help" />
+      </label>
+      <p class="pcc-help" id="pcc-median-help">The middle salary, not the highest. Type full rupees, such as 300000.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. The money and the push</legend>
+      <label for="pcc-loan">Loan or EMI
+        <select id="pcc-loan" name="loan">
+          <option value="">I do not know yet</option>
+          <option value="no">I can pay without one</option>
+          <option value="offered">Offered, and I am thinking of it</option>
+          <option value="pushed">Pushed on me, or "pay after placement" terms</option>
+        </select>
+      </label>
+      <label for="pcc-emi">Yearly loan repayment, if any (₹)
+        <input id="pcc-emi" name="emi" inputmode="numeric" autocomplete="off" aria-describedby="pcc-emi-help" />
+      </label>
+      <p class="pcc-help" id="pcc-emi-help">Monthly EMI multiplied by 12.</p>
+      <label for="pcc-pressure">Pressure to pay quickly
+        <select id="pcc-pressure" name="pressure">
+          <option value="">I have not spoken to them yet</option>
+          <option value="no">No, I can take my time</option>
+          <option value="yes">Yes: today only, last seats or price rises tonight</option>
+        </select>
+      </label>
+      <div class="pcc-two">
+        <label for="pcc-fee">Total fee (₹, optional)<input id="pcc-fee" name="fee" inputmode="numeric" autocomplete="off" /></label>
+        <label for="pcc-budget">Family education budget (₹, optional)<input id="pcc-budget" name="budget" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+
+    <div class="pcc-actions">
+      <button type="submit" class="pcc-primary">Check this offer</button>
+      <button type="button" data-pcc="example">Try a made-up offer</button>
+      <button type="button" data-pcc="clear">Clear</button>
+    </div>
+    <p class="pcc-error" role="alert" hidden></p>
+  </form>
+
+  <div class="pcc-result" tabindex="-1" hidden></div>
+</section>
+
+<script>
+  // pcc-logic-start
+  type Offer = {
+    written: string; conditions: string; refund: string; role: string; pay: string; loan: string; pressure: string;
+    batch: number | null; placed: number | null; median: number | null; emi: number | null; fee: number | null; budget: number | null;
+  };
+
+  function parseNum(raw: string): number | null {
+    const s = String(raw).replace(/[₹,\s]/g, '');
+    if (s === '') return null;
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e11 ? Number(s) : NaN;
+  }
+
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function problem(d: Offer): [string, string] | null {
+    const nums: [keyof Offer, string][] = [['batch', 'students who joined'], ['placed', 'students placed'], ['median', 'median pay'], ['emi', 'yearly repayment'], ['fee', 'total fee'], ['budget', 'education budget']];
+    for (const [k, label] of nums) {
+      if (Number.isNaN(d[k] as number)) return [k, `Type ${label} as a plain number with no words, such as 300000, or leave it empty.`];
+    }
+    if (d.batch !== null && (!Number.isInteger(d.batch) || d.batch < 1)) return ['batch', 'Students who joined must be a whole number above zero, or empty.'];
+    if (d.placed !== null && !Number.isInteger(d.placed)) return ['placed', 'Students placed must be a whole number.'];
+    if (d.batch !== null && d.placed !== null && d.placed > d.batch) return ['placed', 'Placed cannot be more than joined. Check which count the provider gave you.'];
+    if (d.median !== null && d.median > 0 && d.median < 10000) return ['median', 'Type the yearly median in full rupees. For 3 lakh, type 300000.'];
+    if (d.budget !== null && d.budget === 0) return ['budget', 'Leave the budget empty if you do not want the fee check.'];
+    return null;
+  }
+
+  function judge(d: Offer) {
+    const red: string[] = [];
+    const gaps: string[] = [];
+    const notes: string[] = [];
+    const ask: string[] = [];
+
+    if (d.written === 'nothing') red.push('Nothing is in writing, so there is no guarantee you can hold anyone to.');
+    else if (d.written === 'help') red.push('"Placement assistance" or interviews is help, not a guaranteed job.');
+    else if (d.written === 'refund') notes.push('A refund promise gives back money at best. It does not give back your time.');
+    else if (d.written === '') gaps.push('You do not yet know what is guaranteed.');
+    if (d.written !== 'job') ask.push('State in writing exactly what is guaranteed: a paid job offer, interviews or a refund.');
+
+    if (d.conditions === 'hard') red.push('Hard or vague conditions can cancel the guarantee.');
+    else if (d.conditions === '') gaps.push('You have not seen the conditions.');
+    if (d.conditions !== 'clear') ask.push('List every condition that cancels the guarantee: attendance, test scores, location, pay, shifts, number of interviews I may refuse.');
+
+    if (d.refund === 'none') red.push('There is no refund.');
+    else if (d.refund === 'vague') red.push('The refund terms are vague or take a large cut.');
+    else if (d.refund === '') gaps.push('Refund terms are unknown.');
+    if (d.refund !== 'clear') ask.push('State the refund amount, what triggers it, all deductions and the last date you will pay it.');
+
+    if (d.role === 'loose') red.push('No job role is named, so almost any work could count as placement.');
+    else if (d.role === '') gaps.push('The job role is unknown.');
+    if (d.role !== 'written') ask.push('Name the job role, and say whether internships, unpaid work, commission-only work or jobs at your own firm count as placed.');
+
+    if (d.pay === 'top') red.push('"Up to" and highest package show the best case, not the usual one.');
+    else if (d.pay === 'none') red.push('No pay figure is promised.');
+    else if (d.pay === '') gaps.push('The promised pay is unknown.');
+    if (d.pay !== 'range') ask.push('Give the yearly fixed pay range you promise, without bonus or incentives.');
+
+    const haveCount = d.batch !== null && d.placed !== null;
+    if (haveCount) {
+      const share = Math.round(((d.placed as number) / (d.batch as number)) * 100);
+      const line = `${d.placed} of ${d.batch} who joined got paid full-time jobs (${share}%).`;
+      if ((d.placed as number) * 2 < (d.batch as number)) red.push(`${line} Fewer than half got there.`);
+      else if (d.placed !== d.batch) notes.push(`${line} Ask what happened to the other ${(d.batch as number) - (d.placed as number)}.`);
+      else notes.push(`${line} Ask to speak to three or four of them.`);
+    } else gaps.push('You do not have both counts: how many joined and how many were placed.');
+    if (d.median === null) gaps.push('You do not have the median pay.');
+    else if (d.median === 0) red.push('The median pay is zero.');
+    if (!haveCount || d.median === null) ask.push('For the last finished batch of this course: how many joined, how many got paid full-time jobs, and what was the median yearly pay?');
+    ask.push('Connect me with three or four recent students of this course whom I can ask directly.');
+
+    const hasLoan = d.loan === 'offered' || d.loan === 'pushed' || (d.emi !== null && d.emi > 0);
+    if (d.loan === 'pushed') red.push('A loan or "pay after placement" scheme is being pushed. Read who you must repay even if you get no job.');
+    else if (d.loan === '' && !hasLoan) gaps.push('You do not know yet whether a loan is involved.');
+    let loanFails = false;
+    if (hasLoan) {
+      if (d.emi !== null && d.emi > 0 && d.median !== null) {
+        const need = d.emi * 5;
+        if (d.median < need) {
+          loanFails = true;
+          red.push(`Five-times rule fails: median pay of ${rs(d.median)} is below ${rs(need)}, five times your yearly repayment.`);
+        } else notes.push(`Five-times rule passes on these figures: ${rs(d.median)} covers ${rs(need)}. It only holds if the median is verified.`);
+      } else gaps.push('The five-times loan rule cannot be checked without both the median pay and the yearly repayment.');
+      ask.push('Give me the lender name, total repayment, all charges, and what I owe if I leave the course or get no job.');
+    }
+
+    if (d.pressure === 'yes') {
+      red.push('You are being pushed to pay quickly. A good offer survives a night of thinking.');
+      ask.push('I will decide after reading the terms. Confirm in writing that the fee stays the same for seven days.');
+    } else if (d.pressure === '') gaps.push('You have not yet seen how they act when you ask for time.');
+
+    if (d.fee !== null && d.budget !== null) {
+      const share = (d.fee / d.budget) * 100;
+      if (share > 20) red.push(`The fee is ${Math.round(share)}% of the family education budget, above our caution line of a fifth.`);
+      else if (share > 10) notes.push(`The fee is ${Math.round(share)}% of the education budget. Our strongest suggestion is near 10%.`);
+      else notes.push(`The fee is within a tenth of the education budget.`);
+    }
+
+    const answered = [d.written, d.conditions, d.refund, d.role, d.pay, d.loan, d.pressure].some((v) => v !== '') ||
+      [d.batch, d.placed, d.median, d.emi, d.fee].some((v) => v !== null);
+
+    let title: string;
+    let next: string;
+    if (!answered) {
+      title = 'Nothing checked yet: send these questions first';
+      next = 'Pay nothing. Send the questions, then fill the form from the written reply.';
+    } else if (d.written === 'nothing' || d.pressure === 'yes' || loanFails) {
+      title = `Do not pay: ${red.length} red flag${red.length === 1 ? '' : 's'}`;
+      next = loanFails ? 'Do not sign this loan. Look for a free or far cheaper way to learn the same work.'
+        : 'Keep your money. Send the questions, and walk away if the written answers do not arrive.';
+    } else if (red.length) {
+      title = `Do not pay yet: ${red.length} red flag${red.length === 1 ? '' : 's'}`;
+      next = 'Send the questions. Meanwhile sample the same skill free, and pay only if the written answers remove every red flag.';
+    } else if (gaps.length) {
+      title = `Not proven yet: ${gaps.length} answer${gaps.length === 1 ? '' : 's'} missing`;
+      next = 'A missing answer is not a yes. Get each one in writing and run the check again.';
+    } else {
+      title = 'No red flag in your answers. Now verify them';
+      next = 'This does not prove the offer is real. Read the full agreement, speak to recent students and compare a cheaper course before paying.';
+    }
+
+    return { title, next, red, gaps, notes, ask };
+  }
+  // pcc-logic-end
+
+  const root = document.querySelector<HTMLElement>('#placement-course-check');
+  const form = root?.querySelector<HTMLFormElement>('.pcc-form');
+  const out = root?.querySelector<HTMLDivElement>('.pcc-result');
+  const err = root?.querySelector<HTMLParagraphElement>('.pcc-error');
+
+  if (root && form && out && err) {
+    form.hidden = false;
+    const KEY = 'fcs-placement-course-check';
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const choices = ['written', 'conditions', 'refund', 'role', 'pay', 'loan', 'pressure'];
+    const numbers = ['batch', 'placed', 'median', 'emi', 'fee', 'budget'];
+    const names = [...choices, ...numbers];
+
+    const save = () => {
+      try {
+        const data: Record<string, string> = {};
+        names.forEach((n) => (data[n] = field(n).value));
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch {}
+    };
+    const fill = (data: Record<string, unknown>) => {
+      names.forEach((n) => { if (typeof data[n] === 'string') field(n).value = data[n] as string; });
+    };
+    try { fill(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+
+    const clearErrors = () => {
+      err.hidden = true;
+      names.forEach((n) => field(n).removeAttribute('aria-invalid'));
+    };
+
+    const el = (tag: string, text: string, cls?: string) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+
+    const list = (heading: string, items: string[], cls: string, tag = 'ul') => {
+      if (!items.length) return;
+      const box = el('div', '', `pcc-row ${cls}`);
+      const l = el(tag, '');
+      items.forEach((t) => l.append(el('li', t)));
+      box.append(el('strong', heading), l);
+      out.append(box);
+    };
+
+    const show = (offer: Offer) => {
+      const r = judge(offer);
+      out.replaceChildren();
+      out.append(el('h3', r.title));
+      list('Red flags', r.red, 'pcc-no');
+      list('Still missing', r.gaps, 'pcc-gap');
+      list('Also note', r.notes, 'pcc-ok');
+      list('Send these to the provider, and ask for written answers', r.ask, 'pcc-ask', 'ol');
+      out.append(el('p', `Do next: ${r.next}`, 'pcc-next'));
+      const copy = el('button', 'Copy result') as HTMLButtonElement;
+      copy.type = 'button';
+      const note = el('span', '', 'pcc-note');
+      note.setAttribute('role', 'status');
+      const part = (h: string, items: string[]) => (items.length ? [`${h}:`, ...items.map((x) => `- ${x}`)] : []);
+      const summary = [
+        `Course offer check: ${r.title}`,
+        ...part('Red flags', r.red), ...part('Still missing', r.gaps), ...part('Also note', r.notes),
+        'Questions to send (please answer in writing before I pay):', ...r.ask.map((x, i) => `${i + 1}. ${x}`),
+        `Do next: ${r.next}`,
+      ].join('\n');
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(summary);
+          note.textContent = 'Copied.';
+        } catch {
+          const box = document.createElement('textarea');
+          box.value = summary;
+          box.rows = 10;
+          box.setAttribute('aria-label', 'Your result, ready to copy');
+          out.append(box);
+          box.select();
+          note.textContent = 'Select the text below and copy it.';
+        }
+      });
+      out.append(copy, note);
+      out.hidden = false;
+      out.focus();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+      const offer = {} as Record<string, string | number | null>;
+      choices.forEach((n) => (offer[n] = field(n).value));
+      numbers.forEach((n) => (offer[n] = parseNum(field(n).value)));
+      const bad = problem(offer as Offer);
+      if (bad) {
+        out.hidden = true;
+        err.textContent = bad[1];
+        err.hidden = false;
+        field(bad[0]).setAttribute('aria-invalid', 'true');
+        field(bad[0]).focus();
+        return;
+      }
+      save();
+      show(offer as Offer);
+    });
+    form.addEventListener('input', () => { out.hidden = true; });
+    form.querySelector('[data-pcc="example"]')?.addEventListener('click', () => {
+      form.reset();
+      fill({ written: 'refund', conditions: 'hard', refund: 'vague', role: 'loose', pay: 'top', loan: 'offered', pressure: 'yes', batch: '120', placed: '45', median: '240000', emi: '60000', fee: '150000', budget: '600000' });
+      form.requestSubmit();
+    });
+    form.querySelector('[data-pcc="clear"]')?.addEventListener('click', () => {
+      form.reset();
+      try { localStorage.removeItem(KEY); } catch {}
+      out.hidden = true;
+      clearErrors();
+      field('written').focus();
+    });
+  }
+</script>
+
+<style is:global>
+  #placement-course-check { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #placement-course-check h2 { margin-top: 1.2rem; }
+  #placement-course-check fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #placement-course-check legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #placement-course-check label { display: block; margin: .6rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #placement-course-check input, #placement-course-check select, #placement-course-check textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; }
+  #placement-course-check [aria-invalid="true"] { border-color: #fca5a5; }
+  #placement-course-check .pcc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .7rem; align-items: end; }
+  #placement-course-check .pcc-help { margin: .4rem 0; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.68); }
+  #placement-course-check .pcc-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #placement-course-check button { min-height: 44px; padding: .55rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #placement-course-check .pcc-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #placement-course-check :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #placement-course-check .pcc-error { color: #fca5a5; }
+  #placement-course-check .pcc-result { margin-top: 1.2rem; }
+  #placement-course-check .pcc-row { margin: .7rem 0; padding: .8rem .9rem; border-radius: 10px; line-height: 1.65; font-size: 15px; }
+  #placement-course-check .pcc-row ul, #placement-course-check .pcc-row ol { margin: .4rem 0 0; padding-left: 1.2rem; }
+  #placement-course-check .pcc-no { background: rgba(248,113,113,.1); border-left: 4px solid #f87171; }
+  #placement-course-check .pcc-gap { background: rgba(229,184,74,.1); border-left: 4px solid #e5b84a; }
+  #placement-course-check .pcc-ok, #placement-course-check .pcc-ask { background: rgba(45,212,191,.1); border-left: 4px solid #2dd4bf; }
+  #placement-course-check .pcc-next { font-weight: 700; }
+  #placement-course-check .pcc-note { margin-left: .7rem; font-size: 14px; }
+  #placement-course-check [hidden] { display: none !important; }
+  @media (max-width: 480px) { #placement-course-check { padding-left: .8rem; padding-right: .8rem; } #placement-course-check .pcc-two { grid-template-columns: 1fr; } }
+</style>

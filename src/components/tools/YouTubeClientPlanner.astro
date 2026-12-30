@@ -1,0 +1,129 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="planner" class="fx-tool" aria-labelledby="yt-title">
+  <h2 id="yt-title">Your video plan and client maths</h2>
+  <p>Name who you help and get six video titles from their problem. Add your numbers to see whether the videos could pay for your time. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> views a month, divided by 1,000, times enquiries per 1,000 views, gives your enquiries. Multiply by the share that talk and the share that pay. Compare what those clients leave you with your hours and costs.</p></noscript>
+  <form class="yt-form" novalidate hidden>
+    <fieldset class="fx-set">
+      <legend>Who you help</legend>
+      <div class="fx-grid">
+        <label>Who is the client?<input name="who" type="text" maxlength="60" placeholder="dental clinics" /></label>
+        <label>What goes wrong for them?<input name="problem" type="text" maxlength="60" placeholder="missed appointments" /></label>
+        <label>What can you do about it?<input name="service" type="text" maxlength="60" placeholder="set up booking reminders" /></label>
+      </div>
+    </fieldset>
+    <fieldset class="fx-set">
+      <legend>Client maths (optional until you have posted)</legend>
+      <div class="fx-grid">
+        <label>Views a month on all your videos<input name="views" type="number" inputmode="numeric" min="0" /></label>
+        <label>Enquiries per 1,000 views<input name="enq" type="number" inputmode="decimal" min="0" max="1000" /></label>
+        <label>Enquiries that become a talk (%)<input name="talk" type="number" inputmode="decimal" min="0" max="100" /></label>
+        <label>Talks that become paid work (%)<input name="win" type="number" inputmode="decimal" min="0" max="100" /></label>
+        <label>What one client leaves you after delivery costs (₹)<input name="value" type="number" inputmode="numeric" min="0" /></label>
+        <label>Videos you make a month<input name="videos" type="number" inputmode="numeric" min="0" /></label>
+        <label>Hours for one video<input name="hours" type="number" inputmode="decimal" min="0" /></label>
+        <label>What one of your hours is worth (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+        <label>Money spent on videos a month (₹)<input name="spend" type="number" inputmode="numeric" min="0" /></label>
+      </div>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Make my plan</button>
+      <button type="button" data-yt="example">Try a made-up example</button>
+      <button type="button" data-yt="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result" tabindex="-1" aria-live="polite" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#planner');
+  const form = root?.querySelector('.yt-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.fx-result');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const names = [...form.querySelectorAll('input')].map((i) => i.name);
+    const KEY = 'fcs-youtube-client-plan';
+    const rs = (v) => `${v < 0 ? '-' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+    const fmt = (v) => (Math.round(v * 10) / 10).toLocaleString('en-IN');
+    try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); names.forEach((n) => { if (typeof s[n] === 'string') f(n).value = s[n]; }); } catch {}
+    form.addEventListener('input', () => {
+      out.hidden = true;
+      try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(names.map((n) => [n, f(n).value])))); } catch {}
+    });
+    const fail = (message) => { err.textContent = message; err.hidden = false; out.hidden = true; };
+    const list = (tag, items) => {
+      const el = document.createElement(tag);
+      items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; el.append(li); });
+      return el;
+    };
+    const el = (tag, text) => { const n = document.createElement(tag); n.textContent = text; return n; };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const who = f('who').value.trim();
+      const problem = f('problem').value.trim();
+      const service = f('service').value.trim();
+      if (!who || !problem || !service) return fail('Fill in who the client is, what goes wrong and what you can do about it.');
+      const titles = [
+        `The real cause of ${problem} at ${who}`,
+        `How to work out the cost of ${problem}`,
+        `${problem}: three fixes to try before you pay anyone`,
+        `A mistake ${who} make with ${problem}`,
+        `What happens when we ${service}: step by step`,
+        `Should you ${service} yourself or get help?`,
+      ].map((t) => t.charAt(0).toUpperCase() + t.slice(1));
+      const line = `I help ${who} with ${problem}. If this is your case, send me a message with what you see now, and I will tell you the first thing to check.`;
+
+      const keys = ['views', 'enq', 'talk', 'win', 'value', 'videos', 'hours', 'rate', 'spend'];
+      const filled = keys.filter((k) => f(k).value !== '');
+      let head = 'Record the first video, then collect your own numbers.';
+      const maths = [];
+      if (filled.length) {
+        const need = ['views', 'enq', 'talk', 'win', 'value', 'videos', 'hours', 'rate'];
+        if (need.some((k) => f(k).value === '')) return fail('For the client maths, fill in every number box. Money spent can stay empty. Or empty all of them to get only the titles.');
+        const n = Object.fromEntries(keys.map((k) => [k, Number(f(k).value) || 0]));
+        if (keys.some((k) => n[k] < 0) || n.talk > 100 || n.win > 100 || n.enq > 1000) return fail('Check your numbers. A percentage cannot be more than 100, and nothing can be below zero.');
+        const clients = (n.views / 1000) * n.enq * (n.talk / 100) * (n.win / 100);
+        const perThousand = n.enq * (n.talk / 100) * (n.win / 100);
+        const cost = n.videos * n.hours * n.rate + n.spend;
+        const left = clients * n.value - cost;
+        maths.push(`Paid clients a month from these numbers: about ${fmt(clients)}. A part of a client means some months bring none.`);
+        if (perThousand > 0) maths.push(`Views needed for one paid client: about ${Math.ceil(1000 / perThousand).toLocaleString('en-IN')}.`);
+        maths.push(`Your videos cost about ${rs(cost)} a month, counting your own hours.`);
+        if (clients > 0) maths.push(`Cost to win one client: about ${rs(cost / clients)}, against ${rs(n.value)} that the client leaves you.`);
+        maths.push(`Left each month after that cost: about ${rs(left)}.`);
+        if (clients === 0) head = 'No client comes out of these numbers yet. Fix the step that shows zero.';
+        else if (left <= 0) head = 'These videos would cost more than they bring in. Change the offer, the topic or the time per video.';
+        else if (cost && left < cost * 0.5) head = 'It pays, but only just. One weak month would wipe it out.';
+        else head = 'The maths works on paper. Now prove each number with real enquiries.';
+      }
+
+      out.replaceChildren();
+      out.append(el('h3', head));
+      if (maths.length) out.append(list('ul', maths));
+      out.append(el('p', 'Your six video titles:'), list('ol', titles), el('p', `Line for your video description: ${line}`));
+      const card = ['My YouTube client plan', head, ...maths, 'Video titles:', ...titles.map((t, i) => `${i + 1}. ${t}`), `Description line: ${line}`].join('\n');
+      const b = el('button', 'Copy my plan');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(b);
+      out.hidden = false;
+      out.focus();
+    });
+    root.querySelector('[data-yt="example"]').addEventListener('click', () => {
+      Object.entries({ who: 'dental clinics', problem: 'missed appointments', service: 'set up booking reminders', views: '2000', enq: '3', talk: '50', win: '25', value: '25000', videos: '6', hours: '3', rate: '800', spend: '1500' }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-yt="clear"]').addEventListener('click', () => { form.reset(); try { localStorage.removeItem(KEY); } catch {} out.hidden = true; err.hidden = true; });
+  }
+</script>

@@ -1,0 +1,84 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="paycompare" class="fx-tool" aria-labelledby="paycompare-title">
+  <h2 id="paycompare-title">Compare what reaches your bank by two payment routes</h2>
+  <p>Copy the fees and rates from each provider's own page or quote. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> for each route, take the fees and any tax on them away from the dollar amount, multiply by the rupee rate offered, then subtract your bank's charge.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>One payment from the client (US$)<input name="amt" type="number" min="1" step="any" inputmode="decimal" /></label>
+      <label>Payments like this in a month<input name="per" type="number" min="1" inputmode="numeric" /></label>
+      <label>Today's mid-market rate, ₹ for $1 (optional)<input name="ref" type="number" min="1" step="any" inputmode="decimal" /></label>
+    </div>
+    {['a', 'b'].map((k) => (
+      <fieldset>
+        <legend>{k === 'a' ? 'Route A' : 'Route B'}</legend>
+        <div class="fx-grid">
+          <label>Name of the route<input name={`${k}name`} autocomplete="off" placeholder={k === 'a' ? 'My bank' : 'Online service'} /></label>
+          <label>Fee as a percent (0 if none)<input name={`${k}pct`} type="number" min="0" max="99" step="any" inputmode="decimal" /></label>
+          <label>Flat fee (US$, 0 if none)<input name={`${k}flat`} type="number" min="0" step="any" inputmode="decimal" /></label>
+          <label>Tax on the fee, percent (0 if none)<input name={`${k}tax`} type="number" min="0" max="100" step="any" inputmode="decimal" /></label>
+          <label>Rupees they give for $1<input name={`${k}rate`} type="number" min="1" step="any" inputmode="decimal" /></label>
+          <label>Other bank charge (₹, 0 if none)<input name={`${k}inr`} type="number" min="0" step="any" inputmode="decimal" /></label>
+        </div>
+      </fieldset>
+    ))}
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Compare the two</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<style>
+  #paycompare fieldset { border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 12px; padding: 0.75rem; margin: 0.75rem 0 0; min-width: 0; }
+  #paycompare legend { font-weight: 700; padding: 0 0.35rem; }
+</style>
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('paycompare', { amt: '800', per: '2', ref: '95', aname: 'Bank wire', apct: '0', aflat: '25', atax: '0', arate: '93.5', ainr: '500', bname: 'Online service', bpct: '2', bflat: '0', btax: '18', brate: '95', binr: '0' }, (value) => {
+    const n = (k) => (value(k) === '' ? NaN : Number(value(k)));
+    const amt = n('amt'), per = n('per'), ref = n('ref');
+    if (!(amt > 0)) return 'Enter the payment amount in US dollars.';
+    if (!(per >= 1)) return 'Enter how many such payments you get in a month.';
+    if (value('ref') !== '' && !(ref > 0)) return 'Check the mid-market rate, or leave that box empty.';
+    const routes = [];
+    for (const k of ['a', 'b']) {
+      const label = `Route ${k.toUpperCase()}`;
+      const pct = n(`${k}pct`), flat = n(`${k}flat`), tax = n(`${k}tax`), rate = n(`${k}rate`), inr = n(`${k}inr`);
+      if (!(pct >= 0 && pct < 100) || !(flat >= 0) || !(tax >= 0 && tax <= 100) || !(inr >= 0)) return `${label}: fill each fee box. Use 0 only if you have checked there is no such charge.`;
+      if (!(rate > 0)) return `${label}: enter the rupees they give for one dollar.`;
+      const fee = (amt * pct) / 100 + flat;
+      const net = (amt - fee * (1 + tax / 100)) * rate - inr;
+      if (!(net > 0)) return `${label}: the charges are as large as the payment. Check the figures.`;
+      routes.push({ name: value(`${k}name`) || label, net, rate });
+    }
+    const [a, b] = routes;
+    const best = a.net >= b.net ? a : b;
+    const diff = Math.abs(a.net - b.net);
+    const head = ['Item', a.name, b.name];
+    const rows = [
+      ['Reaches your bank', rupees(a.net), rupees(b.net)],
+      ['If the rupee value of a dollar is 5% lower', rupees(a.net * 0.95), rupees(b.net * 0.95)],
+    ];
+    if (ref > 0) {
+      const lost = (r) => { const gap = amt * ref - r.net; return `${rupees(gap)} (${((gap / (amt * ref)) * 100).toFixed(1)}%)`; };
+      rows.push(['Total cost against the mid-market rate', lost(a), lost(b)]);
+    }
+    const notes = ['This is before income tax and your own work costs.', 'Confirm the fees and rate on the day you are paid. They change.'];
+    if (amt * Math.max(a.rate, b.rate) > 2500000) notes.push('This payment is above ₹25 lakh. RBI caps one transaction through a cross-border payment aggregator at that sum, so ask your bank how to receive it.');
+    return [
+      { h: diff < 1 ? 'Both routes give about the same' : `${best.name} leaves ${rupees(diff)} more on each payment` },
+      { p: diff < 1 ? 'Choose by speed, proof of payment and support.' : `At ${per} payments a month, that is about ${rupees(diff * per * 12)} in a year.` },
+      { table: { head, rows } },
+      { list: notes },
+    ];
+  });
+</script>

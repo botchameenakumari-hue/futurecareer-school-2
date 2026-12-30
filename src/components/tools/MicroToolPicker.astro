@@ -1,0 +1,141 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="picker" class="fx-tool" aria-labelledby="mp-title">
+  <h2 id="mp-title">Micro product picker: which small tool should you build?</h2>
+  <p>Describe one task that someone repeats. You will get the simplest way to build it and what to fix first. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> write what goes in, the rule and what comes out. A number needs a spreadsheet calculator, a document needs a form with a template, a date needs a reminder sheet and a search needs a filtered list.</p></noscript>
+  <form class="mp-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>The task, in a few words<input name="task" type="text" maxlength="80" /></label>
+      <label>Who does it<input name="who" type="text" maxlength="60" /></label>
+      <label>What should come out?
+        <select name="out">
+          <option value="">Choose one</option>
+          <option value="number">A number or result from a sum</option>
+          <option value="document">A filled document</option>
+          <option value="reminder">A reminder on the right date</option>
+          <option value="list">A list you can search or filter</option>
+          <option value="draft">A written draft that needs judgement</option>
+        </select>
+      </label>
+      <label>Is the rule the same every time?
+        <select name="rule">
+          <option value="">Choose one</option>
+          <option value="yes">Yes, I can write it down</option>
+          <option value="mostly">Mostly, with some exceptions</option>
+          <option value="no">No, it depends on the case</option>
+        </select>
+      </label>
+      <label>If the answer is wrong, what happens?
+        <select name="harm">
+          <option value="">Choose one</option>
+          <option value="low">A small fix</option>
+          <option value="some">Lost money or an upset customer</option>
+          <option value="high">Harm to health, law, safety or large money</option>
+        </select>
+      </label>
+      <label>Does it store names, phones or private files?
+        <select name="data">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+      <label>Times one person does it in a month<input name="times" type="number" inputmode="numeric" min="0" /></label>
+      <label>Minutes your tool saves each time<input name="mins" type="number" inputmode="numeric" min="0" /></label>
+      <label>What one hour of theirs is worth (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+      <label>Have you done this task by hand for someone else?
+        <select name="hand">
+          <option value="no">Not yet</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Pick my build</button>
+      <button type="button" data-mp="example">Try a made-up example</button>
+      <button type="button" data-mp="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result mp-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#picker');
+  const form = root?.querySelector('.mp-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.mp-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    const BUILDS = {
+      number: ['A spreadsheet calculator', 'Put inputs in one place and lock the formula cells. Test it with a zero, a blank and a very large number.'],
+      document: ['A form that fills a document', 'Make the finished page first, then ask only for the details that change. Check names, dates and totals on every copy.'],
+      reminder: ['A reminder sheet with one automation', 'Start with a sheet and send messages by hand. Automate the sending only after the dates have been right for real cases.'],
+      list: ['A searchable directory or tracker', 'Start as a filtered sheet. Decide who keeps it up to date, because an old list loses trust fast.'],
+      draft: ['An AI-assisted helper with your review', 'Write clear instructions and examples, and keep a person checking each draft. If anyone can get the same from a chat tool, pick another task.'],
+    };
+
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const rs = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const task = f('task').value.trim();
+      const who = f('who').value.trim();
+      const kind = f('out').value;
+      const rule = f('rule').value;
+      const harm = f('harm').value;
+      const times = Math.max(0, Number(f('times').value) || 0);
+      const mins = Math.max(0, Number(f('mins').value) || 0);
+      const rate = Math.max(0, Number(f('rate').value) || 0);
+      if (!task || !who || !kind || !rule || !harm || !times || !mins) {
+        err.textContent = 'Add the task, who does it, what comes out, the rule, the risk, times a month and minutes saved.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const hours = times * mins / 60;
+      const worth = hours * rate;
+      const [build, first] = BUILDS[kind];
+      let head = `Build first: ${build[0].toLowerCase()}${build.slice(1)}`;
+      const fixes = [];
+      if (harm === 'high') { head = 'Do not sell this as a self-serve tool'; fixes.push('A wrong answer can do real harm. Sell it as a service that a qualified person checks, or pick a safer task.'); }
+      else if (rule === 'no') { head = 'Not ready to be a tool'; fixes.push('The answer depends on the case. Keep it as a service until you can write the rule, or cut out one fixed part.'); }
+      if (f('hand').value === 'no') fixes.push('Do it by hand for one real person first, and note where they get stuck.');
+      if (rule === 'mostly') fixes.push('List the exceptions, and make the tool stop and say so when it meets one.');
+      if (harm === 'some') fixes.push('Show the inputs and the working next to the answer, so the person can check it.');
+      if (f('data').value === 'yes') fixes.push('Collect the fewest details you can, get consent, limit who can see them and offer deletion.');
+      if (hours < 1) fixes.push('It saves under an hour a month, so few people will pay monthly. Try a small one-time price or find a costlier task.');
+      const lines = [`Time saved for one person: about ${Math.round(hours * 10) / 10} hours a month.`];
+      if (worth) lines.push(`That time is worth about ${rs(worth)} a month to them. Your price has to be clearly lower.`);
+      lines.push(`Who to ask: ${who}. Task: ${task}.`);
+      lines.push(`First version: ${first}`);
+      const offer = `I made a small tool for ${who} that helps with ${task}. Can I show you one example and hear where it fails?`;
+      const card = [head, ...lines, ...fixes, offer].join('\n');
+      out.replaceChildren();
+      const ul = el('ul');
+      lines.concat(fixes).forEach((l) => ul.append(el('li', l)));
+      const b = el('button', 'Copy my plan');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(el('h3', head), ul, el('p', `Message to try: "${offer}"`), b);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-mp="example"]').addEventListener('click', () => {
+      Object.entries({ task: 'quotes for painting jobs', who: 'painting contractors', out: 'document', rule: 'mostly', harm: 'some', data: 'yes', times: '20', mins: '25', rate: '300', hand: 'no' }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-mp="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

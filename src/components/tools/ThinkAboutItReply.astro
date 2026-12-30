@@ -1,0 +1,42 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="think" class="fx-tool" aria-labelledby="think-title">
+  <h2 id="think-title">Reply to "I will think about it"</h2>
+  <p>Say what you know about the doubt and get a reply that helps them decide, without pushing. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> say "Of course. Which part would you like to think about?" Answer that one worry and agree a day to talk again.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Their name<input name="name" autocomplete="off" placeholder="Meena" /></label>
+      <label>What you offered<input name="job" autocomplete="off" placeholder="the three session starter" /></label>
+      <label>A day you could talk again<input name="day" autocomplete="off" placeholder="Friday" /></label>
+      <label>A result or sample you can show<input name="proof" autocomplete="off" placeholder="last month’s report for a similar shop" /></label>
+      <label>What is the doubt, if you know?<select name="doubt"><option value="">Choose one</option><option value="unknown">I do not know</option><option value="work">Not sure it will work</option><option value="money">The money</option><option value="boss">Someone else must agree</option><option value="time">Bad timing</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Write my message</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('think', { name: 'Meena', job: 'the three session starter', day: 'Friday', proof: 'a sample plan I made for a similar shop', doubt: 'work' }, (value) => {
+    if (!value('job') || !value('doubt')) return 'Add what you offered and choose the doubt.';
+    const name = value('name') ? `, ${value('name')}` : '', job = value('job'), day = value('day') || '____', proof = value('proof');
+    const out = {
+      unknown: ['Find the one worry', `Of course${name}. Which part would you like to think about? If I can answer it now, you can decide with everything in front of you.`, 'Answer only the worry they name. Then agree a day.'],
+      work: ['Make the first step small', `Of course${name}. ${proof ? `It may help to see ${proof}. ` : ''}Shall we start with one small paid piece of ${job}, so you can judge it before doing more? Can we speak on ${day}?`, 'Set a clear end for the small piece and what a good result looks like.'],
+      money: ['Talk about scope, not a discount', `Of course${name}. Is it the total, or the timing of the payment? We can look at a smaller scope or two payments. Shall we speak on ${day}?`, 'Offer a change in scope or timing. Keep the same price for the same work.'],
+      boss: ['Help them explain it', `Of course${name}. Shall I write a short note about ${job} that you can show them? I can send it today, and we can speak on ${day}.`, 'The note: their problem, what you will do, what they get, the fee and the start date.'],
+      time: ['Set a date', `That is fine${name}. When would be a better time to start ${job}? I will note it and come back on that day.`, 'Keep the date. Returning when promised is part of the proof that you deliver.'],
+    }[value('doubt')];
+    return [{ h: out[0] }, { copy: out[1], label: 'Copy reply' }, { p: out[2] }, ...(value('doubt') === 'boss' ? [{ h: 'The note they can forward' }, { copy: `Proposal: ${job}\nThe problem today: ____\nWhat will be done: ____\nWhat you will have at the end: ____\nFee and payment dates: ____\nStart date: ____\nQuestions: ____ (your name and number)`, label: 'Copy note' }] : []), { list: ['A clear no is a fine answer. Thank them.', 'Never invent a last date or a limit.'] }];
+  });
+</script>

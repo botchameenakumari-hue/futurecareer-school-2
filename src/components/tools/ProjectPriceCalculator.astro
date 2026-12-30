@@ -1,0 +1,58 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="project" class="fx-tool" aria-labelledby="project-title">
+  <h2 id="project-title">Project price calculator</h2>
+  <p>Count every hour the job will take, add your costs, then check the price against what the result is worth to the buyer. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> add hours for talking, doing, revisions and follow-up, multiply by your floor per hour, add direct costs and a margin for surprises. Then compare with the value of the result.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Hours to talk, quote and follow up<input name="talk" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours to do the work<input name="do" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours for revisions<input name="rev" type="number" inputmode="decimal" min="0" /></label>
+      <label>Direct costs: tools, helpers, travel, fees (₹)<input name="costs" type="number" inputmode="decimal" min="0" /></label>
+      <label>Your floor per hour (₹)<input name="floor" type="number" inputmode="decimal" min="0" /></label>
+      <label>Extra for surprises (%)<input name="risk" type="number" inputmode="decimal" min="0" value="20" /></label>
+      <label>Optional: what the problem costs the buyer a month (₹)<input name="gain" type="number" inputmode="decimal" min="0" /></label>
+      <label>Optional: what another good option would cost them (₹)<input name="alt" type="number" inputmode="decimal" min="0" /></label>
+      <label>Advance you will ask for (%)<input name="deposit" type="number" inputmode="decimal" min="0" value="40" /></label>
+      <label>Revision rounds included<input name="revisions" type="number" inputmode="decimal" min="0" value="2" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Price the project</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('project', { talk: '4', do: '18', rev: '4', costs: '2500', floor: '800', risk: '20', gain: '30000', alt: '45000', deposit: '40', revisions: '2' }, (value, num) => {
+    const hours = num('talk') + num('do') + num('rev');
+    if (!num('do') || !num('floor')) return 'Add the hours to do the work and your floor per hour. The hourly rate calculator gives you the floor.';
+    const round = (v) => Math.ceil(v / 500) * 500;
+    const floorPrice = round((hours * num('floor') + num('costs')) * (1 + num('risk') / 100));
+    const yearly = num('gain') * 12;
+    const blocks = [
+      { h: `Do not quote below ${rupees(floorPrice)}` },
+      { p: `${hours} hours at ${rupees(num('floor'))}, plus ${rupees(num('costs'))} of costs and ${num('risk')}% for surprises.` },
+      { table: { head: ['Level', 'What it includes', 'Price'], rows: [['Basic', 'The core result only, one revision', rupees(floorPrice)], ['Standard', `The full result, ${num('revisions')} revisions`, rupees(round(floorPrice * 1.4))], ['Plus', 'Full result and a month of follow-up', rupees(round(floorPrice * 2))]] } },
+    ];
+    const notes = [];
+    if (yearly) {
+      notes.push(floorPrice < yearly * 0.34 ? `The problem costs the buyer about ${rupees(yearly)} a year, so even your higher levels may leave them a clear gain. Base this only on what the buyer told you.` : `The problem costs the buyer about ${rupees(yearly)} a year. Your floor price takes a large part of that, so they may not see a clear gain. Make the job smaller or find a buyer for whom it is worth more.`);
+    }
+    if (num('alt')) notes.push(floorPrice > num('alt') ? `Another option costs them about ${rupees(num('alt'))}, less than your floor. Show what yours does that the other does not.` : `Another option costs them about ${rupees(num('alt'))}. You do not need to be cheaper, but say why yours is better on one thing they care about.`);
+    notes.push(`Ask for ${num('deposit')}% in advance. For the standard level that is ${rupees(round(floorPrice * 1.4) * num('deposit') / 100)}.`, 'The level prices are a starting shape. Change them to match what each level really costs you.');
+    const adv = round(floorPrice * 1.4) * num('deposit') / 100;
+    if (num('costs') && adv < num('costs')) notes.push(`Your advance does not cover your ${rupees(num('costs'))} of direct costs, so you would fund part of the client’s job. Ask for more in advance.`);
+    blocks.push({ list: notes });
+    blocks.push({ copy: `My fee for this is ${rupees(round(floorPrice * 1.4))}. It includes ____, with ${num('revisions')} rounds of revisions, delivered by ____. ${num('deposit')}% is paid in advance and the rest on delivery. Anything outside this list is quoted separately.`, label: 'Copy quote wording' });
+    return blocks;
+  });
+</script>

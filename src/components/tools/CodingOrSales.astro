@@ -1,0 +1,42 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="codesales" class="fx-tool" aria-labelledby="codesales-title">
+  <h2 id="codesales-title">Coding or sales: a fit check</h2>
+  <p>Answer four questions honestly. You get a leaning and a short test for each. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> try a small build and ten real conversations, then keep the one you will still practise and that buyers responded to.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>When something does not work for an hour, you<select name="stuck"><option value="">Choose one</option><option value="code">Keep digging, I like it</option><option value="both">Carry on if it matters</option><option value="sales">Want to ask someone and move on</option></select></label>
+      <label>When a stranger says no, you<select name="no"><option value="">Choose one</option><option value="code">Want to avoid asking again</option><option value="both">Feel it, then continue</option><option value="sales">Get curious about why</option></select></label>
+      <label>A good day looks like<select name="day"><option value="">Choose one</option><option value="code">Long quiet building</option><option value="both">A mix</option><option value="sales">Talking with several people</option></select></label>
+      <label>What do you already have?<select name="now"><option value="">Choose one</option><option value="code">Some building practice</option><option value="both">Neither yet, or both a little</option><option value="sales">Some selling or customer work</option></select></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check my leaning</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  setup('codesales', { stuck: 'both', no: 'sales', day: 'both', now: 'sales' }, (value) => {
+    const k = ['stuck', 'no', 'day', 'now'];
+    if (k.some((x) => !value(x))) return 'Answer all four questions.';
+    const c = k.filter((x) => value(x) === 'code').length, sl = k.filter((x) => value(x) === 'sales').length;
+    const head = c - sl >= 2 ? 'Start with building' : sl - c >= 2 ? 'Start with selling' : 'No clear leaning: run both tests';
+    return [
+      { h: head },
+      { table: { head: ['Short test', 'What to do', 'Count as a good sign'], rows: [['Building', 'Make one small tool for a real person, with AI help', 'You fixed it yourself and they used it'], ['Selling', 'Offer one small service or product to ten people', 'A payment or a booked next step']] } },
+      { h: 'How to run it' }, { table: { head: ['Step', 'Do'], rows: [['1', 'Choose one real person and the problem you will work on'], ['2', 'Run the test for your leaning in regular slots you can keep'], ['3', 'Show the tool or make the offers again'], ['4', 'Write what you enjoyed, what people did and whether to repeat']] } },
+      { p: 'Whichever you start, learn a little of the other. A builder who cannot sell waits to be chosen; a seller who understands the build promises what can be delivered.' },
+      { p: 'This is four questions, not a measure of talent. The short test is the better evidence.' },
+    ];
+  });
+</script>

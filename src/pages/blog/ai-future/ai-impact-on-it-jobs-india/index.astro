@@ -1,0 +1,1025 @@
+---
+import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+
+const title = 'AI impact on IT jobs in India: hiring signals and career decisions';
+const description = 'AI task exposure is not the same as job loss. Read current India hiring signals with care and check the skills and proof your IT role now needs.';
+const canonical = 'https://futurecareerschool.com/blog/ai-future/ai-impact-on-it-jobs-india/';
+const publishedDateISO = '2026-07-20';
+const publishedDateLabel = '20 July 2026';
+const authorName = 'Shivanshi Sehgal';
+const authorUrl = 'https://futurecareerschool.com/about/shivanshi-sehgal/';
+const authorRole = 'Career researcher and writer';
+
+const jumpLinks = [
+  { id: 'reality', label: 'What the evidence can tell us' },
+  { id: 'pyramid', label: 'How task automation could change delivery teams' },
+  { id: 'shrinking', label: 'Tasks with higher automation exposure' },
+  { id: 'growing', label: 'Work that still needs human judgment' },
+  { id: 'restructuring', label: 'How to read hiring and headcount signals' },
+  { id: 'numbers', label: 'Recent India hiring indicators' },
+  { id: 'in-it', label: 'If you are already working in IT' },
+  { id: 'entering-it', label: 'If you are entering IT now' },
+  { id: 'gates', label: 'The three proofs before you bet on a lane' },
+  { id: 'describe-and-judge', label: 'Describe and judge' },
+  { id: 'mistakes', label: 'Mistakes to avoid' },
+  { id: 'next-step', label: 'What to do next' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const shrinkingCards = [
+  {
+    label: 'Test execution',
+    title: 'AI can draft tests; people still define the risk boundary',
+    body:
+      'A tool can help draft test cases, automate repeatable checks, and summarize failures. A tester still needs to choose boundary conditions, inspect false positives, and decide whether the test covers the actual user and system risks.',
+    caution:
+      'This describes task exposure, not proof that QA employment is falling across India. Check the tools and responsibilities in current vacancies for your target employer.',
+  },
+  {
+    label: 'Routine support',
+    title: 'Known fixes are easier to route than ambiguous incidents',
+    body:
+      'A knowledge assistant can suggest a documented fix or route a familiar ticket. Diagnosis becomes less routine when symptoms cross systems, the record is incomplete, or an incorrect fix could affect access, data, or service availability.',
+    caution:
+      'A job title alone does not show how much of a role is scripted. Compare the actual ticket types, escalation authority, and service responsibilities.',
+  },
+  {
+    label: 'Routine code changes',
+    title: 'Generated code still needs a clear specification and review',
+    body:
+      'A coding assistant can propose boilerplate, tests, or a small implementation from a prompt. The developer still has to understand existing systems, check security and failure cases, and confirm that the change meets the requirement.',
+    caution:
+      'A generated answer that compiles is not evidence that it is correct, maintainable, secure, or suitable for the user’s problem.',
+  },
+  {
+    label: 'Routine data and documentation work',
+    title: 'Drafting can speed up; reconciliation remains a separate task',
+    body:
+      'Tools can assist with transforming records, drafting standard reports, and preparing documentation. People still need to check source fields, exceptions, permissions, and whether totals reconcile across systems.',
+    caution:
+      'Treat automation potential as a reason to inspect the work and its checks, not as a forecast that a particular occupation or entry route is disappearing.',
+  },
+];
+
+const growingCards = [
+  {
+    label: 'Validation and accountability',
+    title: 'Check outputs against the real requirements and failure cases',
+    body:
+      'In workflows that use generated code, tests, or support replies, a person must check the output against requirements, security rules, edge cases, and the consequences of an error. This is a responsibility to build into a role, not a guaranteed new job title.',
+    fit:
+      'Useful proof: a test plan, a defect you caught, and the change made after review.',
+  },
+  {
+    label: 'Systems and solution design',
+    title: 'Make constraints visible before choosing an implementation',
+    body:
+      'A useful design decision connects the user need to existing systems, data boundaries, reliability requirements, and trade-offs. A generated component does not make those constraints disappear.',
+    fit:
+      'Useful proof: a small system diagram with an alternative considered and the reason it was rejected.',
+  },
+  {
+    label: 'Workflow implementation',
+    title: 'Fit a tool to a bounded process, with checks and a fallback',
+    body:
+      'An implementation needs a defined input, an output the user can verify, access controls, and a fallback when the tool is uncertain or unavailable. The process should be tested before it handles consequential work.',
+    fit:
+      'Useful proof: a bounded workflow demo with test cases, failure handling, and a note on what remains manual.',
+  },
+  {
+    label: 'Security and governance',
+    title: 'Review access, data handling, and misuse paths',
+    body:
+      'When an AI tool touches company data or production systems, someone must examine access, retention, unsafe outputs, and abuse paths. The exact duties depend on the system and its regulatory and contractual setting.',
+    fit:
+      'Useful proof: a threat model or data-flow review tied to a specific system and its controls.',
+  },
+  {
+    label: 'Problem framing and delivery',
+    title: 'Translate an unclear need into testable requirements',
+    body:
+      'A person can clarify the user, constraints, success measure, and exception cases before a team builds. That work reduces ambiguity; it does not guarantee a particular title or hiring trend.',
+    fit:
+      'Useful proof: a short requirements brief that includes acceptance tests and unresolved questions.',
+  },
+];
+
+const restructuringCards = [
+  {
+    label: 'A posting index is not a headcount',
+    body:
+      'A hiring index tracks advertised openings in its own dataset. It is useful for direction and comparison over time, but it does not count every vacancy, offer, hire, or worker.',
+  },
+  {
+    label: 'A company total is a net number',
+    body:
+      'Headcount combines hiring, exits, acquisitions, and reporting scope. A change in the total does not say which roles changed or why, and it cannot by itself establish an AI effect.',
+  },
+  {
+    label: 'A role title hides its task mix',
+    body:
+      'Two people with the same title may do different work. To assess exposure, list recurring tasks, exceptions, decisions, and the consequences of getting them wrong.',
+  },
+  {
+    label: 'A forecast is not an India vacancy count',
+    body:
+      'Employer expectations and global occupation projections can suggest questions to investigate. They do not guarantee local demand, pay, or an individual outcome.',
+  },
+];
+
+const inItActionCards = [
+  {
+    label: 'If you are in testing or QA',
+    body:
+      'Map one repetitive test cycle. Then practise selecting risk-based cases, checking generated tests for missing edge cases, and documenting why a result passes or fails.',
+  },
+  {
+    label: 'If you are in support or service desk work',
+    body:
+      'Take a resolved ticket and trace symptoms, affected systems, evidence, and the reason for escalation. Practise writing a root-cause note that another team can verify.',
+  },
+  {
+    label: 'If you are a junior developer',
+    body:
+      'Use a small change to show the requirement, tests, review comments, and a rejected alternative. Explain how you checked security, failure cases, and compatibility.',
+  },
+  {
+    label: 'If you are mid-career in a service company',
+    body:
+      'Choose one nearby responsibility that uses your domain knowledge. Ask what evidence the team expects for that work, then build a small example and request specific feedback.',
+  },
+];
+
+const enteringItCards = [
+  {
+    label: 'Pick a core-plus-multiplier stack, not just a language',
+    body:
+      'Start with a domain or system you can explain, then add the tools and methods needed to solve a defined problem in it. Avoid choosing a stack solely because it is trending.',
+  },
+  {
+    label: 'Treat AI-tool fluency as a baseline, not a bonus',
+    body:
+      'Practise checking tool output against tests, source data, privacy rules, and the task requirement. Keep a record of what you changed and why.',
+  },
+  {
+    label: 'Build proof that survives an AI-skeptical interviewer',
+    body:
+      'Show the brief, your own decisions, test results, limitations, and revisions. Label any generated code or content and be ready to explain every part you submit.',
+  },
+  {
+    label: 'Do not rule out non-coding technical roles',
+    body:
+      'Compare actual entry-level postings for analysis, QA, support, implementation, and development. Check their required skills and credentials in your location before choosing a course.',
+  },
+];
+
+const gateItems = [
+  {
+    title: '1. Show a decision you made',
+    body:
+      'Show one example where you caught something an AI tool got wrong, whether a bad test case, a security gap, or a flawed design choice, and explain how you fixed it.',
+  },
+  {
+    title: '2. Explain the trade-off',
+    body:
+      'Explain, in plain language, why your architecture or design decision beats an obvious alternative. If you cannot explain it simply, the depth is probably missing.',
+  },
+  {
+    title: '3. Show the checked result',
+    body:
+      'Show a bounded implementation using approved or synthetic data, with stated constraints and checks. Be ready to explain what you reviewed and what remains unverified.',
+  },
+];
+
+const mistakeItems = [
+  {
+    num: '01',
+    title: 'Treating "AI will take IT jobs" as one flat statement',
+    body:
+      'Task exposure, job postings, employer expectations, and employment totals are different kinds of evidence. Do not turn one into a claim about the whole sector.',
+  },
+  {
+    num: '02',
+    title: 'Assuming a CS degree alone still guarantees an IT job',
+    body:
+      'A qualification may be required for some roles and insufficient for others. Check the stated criteria in current vacancies and be prepared to show relevant work.',
+  },
+  {
+    num: '03',
+    title: 'Waiting passively for your company to reskill you',
+    body:
+      'Ask your manager what work and assessment a transition requires. Build a small, reviewable sample alongside formal training where your employer permits it.',
+  },
+  {
+    num: '04',
+    title: 'Panicking out of IT entirely without checking your actual lane',
+    body:
+      'Compare the recurring tasks, decisions, and error costs in your own role. Broad job-category labels are a weak basis for an irreversible career move.',
+  },
+  {
+    num: '05',
+    title: 'Ignoring non-IT-services parts of the tech ecosystem',
+    body:
+      'Compare employers and sectors separately. A posting trend for one company type or platform does not describe every technology employer in India.',
+  },
+];
+
+const faqItems = [
+  {
+    q: 'Is AI reducing IT jobs in India right now?',
+    a: 'The public indicators cited here do not isolate AI as the cause of job gains or losses across Indian IT. Naukri JobSpeak reported year-on-year growth in its October 2026 posting index for both IT/Software Services and AI/ML roles. That is a snapshot of advertised hiring activity, not a count of jobs or evidence that AI caused the change.',
+  },
+  {
+    q: 'Which IT jobs are most at risk from AI in India?',
+    a: 'It is more useful to assess tasks than rank entire jobs. Repetitive test execution, known-answer support, boilerplate code, and templated reporting can be easier to assist or automate. The amount of each task in a role, the checks around it, and local employer practice vary.',
+  },
+  {
+    q: 'Which IT work still needs human judgment?',
+    a: 'People remain responsible for defining requirements, checking outputs, handling exceptions, protecting data, and deciding whether a system is fit for use. These are useful capabilities to practise; they do not guarantee that a particular job title or salary will grow.',
+  },
+  {
+    q: 'Are Indian IT services companies like TCS, Infosys, and Wipro cutting jobs because of AI?',
+    a: 'The figures do not support one uniform story. TCS reported a lower global employee headcount in FY2026 than FY2025, while Infosys reported a higher total. Company-wide totals include many causes and do not establish that AI caused a change or identify which roles changed.',
+  },
+  {
+    q: 'Should I still study computer science or pursue an IT career in India?',
+    a: 'Only if you treat it as a base. Salaried technical work has one buyer and routine code is losing value to AI. Build tools real users need, learn to direct and check AI and plan something you could own.',
+  },
+  {
+    q: 'How can someone already in IT respond to AI tools?',
+    a: 'Map the tasks in your current role, identify where a tool could assist, and practise the checks and decisions that remain yours. Use a small work sample to demonstrate the change, then compare it with the responsibilities in real internal or external vacancies.',
+  },
+  {
+    q: 'Is it too late to enter IT because of AI?',
+    a: 'There is no single answer for every learner or hiring market. Check current entry requirements where you plan to work, compare the training cost and time, and test your interest through a small project before making a large commitment.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="ai-future"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  ogImage="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-social.webp"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  jsonLdExtras={[faqJsonLd]}
+>
+  <p class="lead-para"><strong>Our position:</strong> Routine IT work is losing value; move close to real business problems and learn to direct and check AI. 
+    <strong>AI can change the task mix inside an IT job without proving that the job itself is disappearing.</strong></p>
+  <p>Public hiring indexes, employer headcounts, and global forecasts measure different things; none
+    of them alone tells an Indian student or worker what will happen to a particular role. This guide
+    separates those signals from task-level changes and shows how to check a career move against
+    actual vacancies, requirements, cost, and work you can demonstrate.</p>
+
+  <figure class="article-visual article-cover-visual" data-visual-set="authored">
+    <img src="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-hero.webp" alt="Indian IT worker checks tool-assisted test cases and catches an edge case before recording the result" title="AI can draft the work; a person still checks the result" width="800" height="1200" loading="eager" fetchpriority="high" decoding="async" />
+    <figcaption>An AI-drafted test is still a draft; the reviewer must check edge cases and record the result.</figcaption>
+  </figure>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>Automation exposure is about tasks that are repeatable and easy to specify; it is not proof that a whole occupation is shrinking in India.</li>
+      <li>Naukri JobSpeak reported year-on-year growth in its October 2026 IT/Software Services and AI/ML hiring measures; the categories and measures are distinct.</li>
+      <li>TCS and Infosys reported different FY2026 global headcount movements. Company totals do not identify the cause or the roles affected.</li>
+      <li>For an individual career choice, inspect local vacancies, role requirements, qualification gates, total training cost, and a work sample you can explain.</li>
+    </ul>
+  </div>
+
+  <p>
+    If you want the wider picture of how AI is reshaping work in general before narrowing down to IT
+    specifically, start with <a href="/blog/ai-future/">AI and the Future of Work</a>.
+  </p>
+
+  <p>
+    If this shift is creating real decision pressure about your next move, whether to reskill in
+    place, switch tracks inside IT, or leave IT services altogether, structured
+    <a href="/services/career-counselling-and-career-guidance/">career counselling and career
+    guidance</a> can help you map your specific situation instead of guessing from headlines.
+  </p>
+
+  <nav class="jump-nav" aria-label="Article sections">
+    <p class="jump-nav__label">Jump to section</p>
+    <ul class="jump-nav__list">
+      {jumpLinks.map((item) => (
+        <li><a href={`#${item.id}`}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <h2 id="reality">What the evidence can tell us</h2>
+
+  <p>
+    Claims about AI and jobs often move faster than the evidence. To assess what is happening in
+    India, keep task exposure, job postings, company headcount, and forecasts in separate columns.
+  </p>
+
+  <p>
+    A useful way to see the difference is to follow one quality-assurance task from brief to a
+    checked release. The example below is illustrative; it is not a claim about a particular
+    employer's tools or staffing.
+  </p>
+
+  <div class="callout callout--amber">
+    <p class="callout__eyebrow">A checkout-test example</p>
+    <ul class="callout__list">
+      <li><strong>Set the brief:</strong> define valid discount codes, expiry behavior, reuse rules, and expected errors.</li>
+      <li><strong>Use assistance carefully:</strong> ask a tool to draft cases from the written rules, then add paths it missed, such as repeat submission or network interruption.</li>
+      <li><strong>Check and record:</strong> run the cases, investigate failures, and save the expected result, actual result, limits, and reviewer decision.</li>
+    </ul>
+    <p class="callout__footer">
+      A careful career decision starts with your actual tasks and current local vacancies, not a
+      universal ranking of jobs as safe or doomed.
+    </p>
+  </div>
+
+  <figure class="article-visual">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-qa-proof-mobile.svg" type="image/svg+xml" width="1080" height="3100" />
+      <img src="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-qa-proof.webp" alt="Five steps for checking a discount-code change: define rules, draft tests, add edge cases, inspect results, and save evidence." width="1600" height="1100" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>Illustrative example: let another reviewer see the requirement, the tool’s draft, your added cases, the result, and your decision.</figcaption>
+  </figure>
+
+  <h2 id="pyramid">How task automation could change delivery teams</h2>
+
+  <p>
+    Many large delivery projects divide work among people who execute defined tasks, people who
+    coordinate delivery, and specialists who make system and client decisions. The balance varies
+    by employer and project; the familiar "pyramid" is a model, not a count of every Indian IT team.
+  </p>
+
+  <p>
+    Where contracts, processes, and data make tasks predictable, software can help draft or check
+    parts of the work. Whether a company changes staffing, delivery prices, or team shape depends
+    on its customers, contracts, quality controls, and ability to integrate the tools.
+  </p>
+
+  <p>For a specific workflow, compare the task before and after assistance: what was drafted or
+    automated, what a person still had to verify, and what changed in quality or turnaround. Do not
+    infer staffing reductions from a faster task alone.</p>
+
+  <div class="highlight-box highlight-box--teal">
+    <p>
+      <strong>The practical question is task-level:</strong> if a tool takes on a repeatable step,
+      who defines the requirement, checks exceptions, and owns the result? A team’s answer is
+      specific to its work and cannot be inferred from a job title alone.
+    </p>
+  </div>
+
+  <h2 id="shrinking">Tasks with higher automation exposure</h2>
+
+  <p>
+    These examples describe tasks a tool may assist with when the inputs are clear and repeatable.
+    They are not a measured ranking of Indian job losses; each role also contains exceptions,
+    communication, and accountability that the examples below make visible.
+  </p>
+
+  <div class="career-grid">
+    {shrinkingCards.map((item) => (
+      <article class="career-card">
+        <span class="career-card__label">{item.label}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+        <p class="career-card__caution">{item.caution}</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="section-note">
+    A task being automatable does not show that the occupation is shrinking, that an employer has
+    adopted the tool, or that a particular worker is replaceable. Validate those questions using
+    current employer and location-specific evidence.
+  </p>
+
+  <h2 id="growing">Work that still needs human judgment</h2>
+
+  <p>
+    These responsibilities can sit inside many different jobs. Global employer surveys project
+    demand for some technology occupations, but that does not establish growth for each role in
+    India. The examples here are capabilities to investigate, not a promise of vacancies or pay.
+  </p>
+
+  <div class="driver-grid">
+    {growingCards.map((item) => (
+      <article class="driver-card">
+        <span class="driver-card__label">{item.label}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+        <p class="career-card__fit"><strong>Useful evidence:</strong> {item.fit}</p>
+      </article>
+    ))}
+  </div>
+
+  <figure class="article-visual">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-task-shifts-mobile.svg" type="image/svg+xml" width="1080" height="3200" />
+      <img src="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-task-shifts.webp" alt="QA, support, development, and reporting examples show where tools assist, what people check, and what evidence verifies the result." width="1600" height="1100" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>For each example, compare the assistible task with the decision a person must own and the evidence that makes the check inspectable.</figcaption>
+  </figure>
+
+  <div class="highlight-box highlight-box--violet">
+    <p>
+      The common thread is ownership: a person must understand the requirement, evaluate the
+      output, and explain the decision. Build a work sample that demonstrates those steps; do not
+      treat this capability as a guarantee of a job, salary, or protection from change.
+    </p>
+  </div>
+
+  <h2 id="restructuring">How to read hiring and headcount signals</h2>
+
+  <p>
+    No single public measure isolates the effect of AI on Indian IT employment. These distinctions
+    help prevent a hiring headline or company total from being treated as a complete explanation.
+  </p>
+
+  <div class="non-coding-grid">
+    {restructuringCards.map((item) => (
+      <article class="non-coding-card">
+        <span class="non-coding-card__label">{item.label}</span>
+        <p>{item.body}</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="section-note">
+    Use each measure for the question it can answer. For a personal decision, add a check of current
+    job descriptions, required credentials, location, and the tasks the employer expects you to do.
+  </p>
+
+  <h2 id="numbers">Recent India hiring indicators</h2>
+
+  <p>
+    These current indicators point in different directions because they measure different things.
+    They are useful context, not proof that AI caused a job gain or loss.
+  </p>
+
+  <figure class="article-visual">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-market-signals-mobile.svg" type="image/svg+xml" width="1080" height="3500" />
+      <img src="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-market-signals.webp" alt="October hiring-index changes and TCS and Infosys global employee totals are shown as separate measures." width="1600" height="1380" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>Naukri reports year-on-year hiring-index movement and says October 2025's soft festive-season base lifted the headline; company figures are global employee headcounts. Neither measure identifies AI as the cause. Sources: <a href="https://www.naukri.com/blog/naukri-jobspeak-white-collar-hiring-grows-14-in-october-manufacturing-roles-lead/">Naukri JobSpeak, October 2026</a>, <a href="https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2025-26/ar/annual-report-2025-2026.pdf">TCS Annual Report 2025–26</a>, and <a href="https://www.infosys.com/investors/reports-filings/financials/employee-data.html">Infosys employee data</a>.</figcaption>
+  </figure>
+
+  <p class="note-line">The World Economic Forum’s 2025 report is a global employer survey of expectations through 2030, not a count of Indian vacancies. It lists AI and machine-learning specialists among expected fast-growing roles; that forecast is not a promise of local demand or an individual outcome. <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/2-jobs-outlook">Read the WEF scope and findings.</a></p>
+
+  <h2 id="in-it">If you are already working in IT</h2>
+
+  <p>
+    The practical move is the same across almost every role: shift from pure execution toward the
+    judgment layer sitting just above it, inside the same broad area you already know.
+  </p>
+
+  <div class="skills-grid">
+    {inItActionCards.map((item) => (
+      <article class="skill-card">
+        <span class="skill-card__label">{item.label}</span>
+        <p>{item.body}</p>
+      </article>
+    ))}
+  </div>
+
+  <figure class="article-visual">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-role-paths-mobile.svg" type="image/svg+xml" width="1080" height="3200" />
+      <img src="/images/blog/ai-future/ai-impact-on-it-jobs-india/ai-impact-on-it-jobs-india-role-paths.webp" alt="Four examples turn familiar QA, support, development, and reporting tasks into next responsibilities and work evidence." width="1600" height="1100" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>Use these examples to explore adjacent responsibilities, then confirm that employers in your location actually ask for them before investing in training.</figcaption>
+  </figure>
+
+  <h2 id="entering-it">If you are entering IT now</h2>
+
+  <p>
+    Students and freshers face a different entry path than the one that existed even a few years
+    ago, but a real path still exists.
+  </p>
+
+  <div class="skills-grid">
+    {enteringItCards.map((item) => (
+      <article class="skill-card">
+        <span class="skill-card__label">{item.label}</span>
+        <p>{item.body}</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="section-note">
+    If you are still deciding whether software engineering itself is the right entry point, or
+    which broader career direction fits you, use the
+    <a href="/career-skills-compass/">Career & Skills Compass</a> to check fit before committing
+    years to one lane.
+  </p>
+
+  <h2 id="gates">The three proofs before you bet on a lane inside IT</h2>
+
+  <p>
+    Whether you are protecting an existing role or choosing an entry point, test yourself against
+    these three proofs before treating any single IT lane as safe.
+  </p>
+
+  <div class="gates-block">
+    {gateItems.map((item) => (
+      <div class="gate">
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+
+
+  <h2 id="who-pays">What a reviewer should be able to verify</h2>
+  <p>
+  A portfolio item is useful when another person can see what problem you addressed, what you built or checked, what failed, and how you handled it. Remove client data, credentials, and proprietary code before sharing any example.
+  </p>
+  <p>
+  For the checkout example above, that might mean a short brief, a clearly labeled draft of suggested tests, the additional edge cases you wrote, and a concise review of the results. A generated artifact by itself does not show your judgment.
+  </p>
+
+  <h2 id="describe-and-judge">Practise the two skills that AI leaves with you</h2>
+  <p>As AI writes more of the output, two abilities matter more: describing a task exactly and judging the result.</p>
+  <ol>
+    <li>Write the goal, the users, the rules and the exceptions for one real task.</li>
+    <li>Write two or three checks the result must pass before you generate anything.</li>
+    <li>Test the output against those checks, not by asking the same tool again.</li>
+    <li>Note one mistake it made and how you caught it.</li>
+  </ol>
+  <p>Keep some practice without AI in your core skill. Never paste employer code or data into a tool you are not allowed to use.</p>
+
+  <h2 id="mistakes">Mistakes to avoid</h2>
+
+  <div class="mistake-list">
+    {mistakeItems.map((item) => (
+      <article class="mistake-item">
+        <div class="mistake-item__num">{item.num}</div>
+        <div class="mistake-item__content">
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2 id="next-step">What to do next</h2>
+
+  <p>
+    Do not treat this as a one-time decision you make and forget. Treat it as a lane you keep
+    adjusting as the market keeps moving.
+  </p>
+
+  <div class="next-step">
+    <p class="next-step__title">Better next moves</p>
+    <ul class="next-step__list">
+      <li>
+        Read <a href="/blog/career-options/is-software-engineering-a-good-career-in-india/">Is
+        software engineering a good career in India?</a> if your specific question is about
+        entering software engineering as a career choice, not the broader IT industry shift.
+      </li>
+      <li>
+        Read <a href="/blog/ai-future/top-careers-for-the-future/">Top careers for the future</a>
+        if you want to compare IT against other rising fields before committing.
+      </li>
+      <li>
+        Use the <a href="/career-skills-compass/">Career & Skills Compass</a> if you want a
+        clearer read on your natural strengths before choosing a lane inside or outside IT.
+      </li>
+      <li>
+        If you want guided help mapping your specific situation, current role, skills, and
+        timeline toward earlier financial freedom, use
+        <a href="/services/career-counselling-and-career-guidance/">career counselling and career
+        guidance</a>, instead of guessing which lane to bet on alone.
+      </li>
+    </ul>
+  </div>
+
+  <p>
+    Is IT still a good career? Read <a href="/blog/career-options/is-it-a-good-career-in-india/">is IT a good career in India</a>.
+  </p>
+
+  <p>
+    See <a href="/blog/career-options/is-bpo-a-good-career-in-india/">AI and chatbots in BPO jobs</a>.
+  </p>
+
+  <h2 id="faq">FAQs</h2>
+
+  <div class="faq-accordion">
+    {faqItems.map((item, i) => (
+      <details open={i === 0}>
+        <summary>{item.q}</summary>
+        <div class="faq-a">{item.a}</div>
+      </details>
+    ))}
+  </div>
+
+  <style>
+    .lead-para strong {
+      color: rgba(255, 255, 255, 0.98);
+    }
+
+    .jump-nav {
+      margin: 1.45rem 0 1.8rem;
+      padding: 1.05rem 1.1rem 1.15rem;
+      border-radius: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.08), rgba(255, 255, 255, 0.025));
+    }
+    .jump-nav__label {
+      margin: 0 0 0.75rem !important;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: rgba(125, 211, 252, 0.92) !important;
+    }
+    .jump-nav__list {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .jump-nav__list li {
+      margin: 0 !important;
+    }
+    .jump-nav__list a {
+      display: block;
+      padding: 0.58rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+    .jump-nav__list a:hover {
+      border-color: rgba(125, 211, 252, 0.36);
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .callout {
+      margin: 1.35rem 0;
+      padding: 1.15rem 1.2rem 1.2rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .callout--amber {
+      background: linear-gradient(180deg, rgba(229, 184, 74, 0.08), rgba(255, 255, 255, 0.025));
+      border-color: rgba(229, 184, 74, 0.2);
+    }
+    .callout__eyebrow {
+      margin: 0 0 0.75rem !important;
+      font-size: 11px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: rgba(229, 184, 74, 0.96) !important;
+    }
+    .callout__list {
+      margin: 0 !important;
+      padding-left: 1.05rem !important;
+    }
+    .callout__list li {
+      color: rgba(255, 255, 255, 0.72) !important;
+      line-height: 1.72 !important;
+      margin: 0 0 0.45rem !important;
+    }
+    .callout__footer {
+      margin: 0.75rem 0 0 !important;
+      color: rgba(255, 255, 255, 0.72) !important;
+      line-height: 1.75 !important;
+    }
+
+    .driver-grid,
+    .career-grid,
+    .non-coding-grid,
+    .skills-grid,
+    .parent-grid {
+      display: grid;
+      gap: 0.95rem;
+      margin: 1.4rem 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .driver-card,
+    .career-card,
+    .non-coding-card,
+    .skill-card {
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.45);
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025));
+      padding: 1.15rem 1.15rem 1.12rem;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .driver-card::before,
+    .career-card::before,
+    .non-coding-card::before,
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+    }
+    .driver-card:hover,
+    .career-card:hover,
+    .non-coding-card:hover,
+    .skill-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-soft);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
+    }
+    .driver-grid > :nth-child(4n + 1),
+    .career-grid > :nth-child(4n + 1),
+    .non-coding-grid > :nth-child(4n + 1),
+    .skills-grid > :nth-child(4n + 1) {
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.45);
+    }
+    .driver-grid > :nth-child(4n + 2),
+    .career-grid > :nth-child(4n + 2),
+    .non-coding-grid > :nth-child(4n + 2),
+    .skills-grid > :nth-child(4n + 2) {
+      --accent: #e5b84a;
+      --accent-soft: rgba(229, 184, 74, 0.45);
+    }
+    .driver-grid > :nth-child(4n + 3),
+    .career-grid > :nth-child(4n + 3),
+    .non-coding-grid > :nth-child(4n + 3),
+    .skills-grid > :nth-child(4n + 3) {
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.45);
+    }
+    .driver-grid > :nth-child(4n + 4),
+    .career-grid > :nth-child(4n + 4),
+    .non-coding-grid > :nth-child(4n + 4),
+    .skills-grid > :nth-child(4n + 4) {
+      --accent: #7dd3fc;
+      --accent-soft: rgba(125, 211, 252, 0.45);
+    }
+
+    .driver-card__label,
+    .career-card__label,
+    .non-coding-card__label,
+    .skill-card__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.52rem;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--accent);
+    }
+    .driver-card__label::before,
+    .career-card__label::before,
+    .non-coding-card__label::before,
+    .skill-card__label::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .driver-card h3,
+    .career-card h3,
+    .gate h3,
+    .mistake-item__content h3 {
+      margin: 0 0 0.42rem !important;
+      font-family: "Sora", sans-serif;
+      font-size: 1rem !important;
+      line-height: 1.34 !important;
+      color: rgba(255, 255, 255, 0.93) !important;
+    }
+
+    .driver-card p,
+    .career-card p,
+    .non-coding-card p,
+    .skill-card p,
+    .gate p,
+    .mistake-item__content p {
+      margin: 0 !important;
+      font-size: 14px !important;
+      line-height: 1.74 !important;
+      color: rgba(255, 255, 255, 0.68) !important;
+    }
+
+    .career-card__fit,
+    .career-card__caution {
+      margin-top: 0.65rem !important;
+      padding: 0.5rem 0.65rem !important;
+      border-radius: 10px;
+      font-size: 13.5px !important;
+      line-height: 1.62 !important;
+    }
+    .career-card__caution {
+      color: rgba(255, 255, 255, 0.8) !important;
+      background: rgba(229, 184, 74, 0.09);
+      border: 1px solid rgba(229, 184, 74, 0.22);
+    }
+    .career-card__fit {
+      color: rgba(255, 255, 255, 0.8) !important;
+      background: rgba(45, 212, 191, 0.09);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+    }
+    .career-card__fit strong {
+      color: rgba(45, 212, 191, 0.98) !important;
+    }
+
+    .section-note {
+      margin: 0.85rem 0 0 !important;
+      color: rgba(255, 255, 255, 0.62) !important;
+      font-size: 14px !important;
+      line-height: 1.72 !important;
+    }
+
+    .highlight-box {
+      border-radius: 18px;
+      padding: 1.08rem 1.15rem;
+      margin: 1.35rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .highlight-box--teal {
+      background: rgba(45, 212, 191, 0.05);
+      border-color: rgba(45, 212, 191, 0.22);
+    }
+    .highlight-box--violet {
+      background: rgba(139, 92, 246, 0.06);
+      border-color: rgba(139, 92, 246, 0.2);
+    }
+    .highlight-box p {
+      margin: 0 !important;
+      font-size: 14.5px !important;
+      line-height: 1.76 !important;
+      color: rgba(255, 255, 255, 0.76) !important;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.4rem 0;
+    }
+    .grid-two .card {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1.15rem 1.15rem 1.1rem;
+    }
+    .grid-two .card h3 {
+      margin: 0 0 0.6rem !important;
+      font-size: 1rem !important;
+      color: rgba(255, 255, 255, 0.93) !important;
+    }
+    .grid-two .card ul {
+      margin: 0 !important;
+      padding-left: 1.05rem !important;
+    }
+    .grid-two .card li {
+      color: rgba(255, 255, 255, 0.7) !important;
+      line-height: 1.7 !important;
+      margin: 0 0 0.5rem !important;
+      font-size: 14px !important;
+    }
+    .note-line {
+      margin: 0.9rem 0 0 !important;
+      color: rgba(255, 255, 255, 0.62) !important;
+      font-size: 14px !important;
+      line-height: 1.74 !important;
+    }
+
+    .gates-block {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.4rem 0;
+    }
+    .gate {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+      padding: 1.1rem 1.1rem 1.05rem;
+    }
+
+    .mistake-list {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.4rem 0;
+    }
+    .mistake-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1.12rem 1.15rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+    }
+    .mistake-item__num {
+      width: 52px;
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 1.9rem;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: rgba(229, 184, 74, 0.2);
+      padding-top: 0.05rem;
+    }
+
+    .next-step {
+      margin: 1.4rem 0;
+      padding: 1.15rem 1.15rem 1.1rem;
+      border-radius: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.08), rgba(255, 255, 255, 0.025));
+    }
+    .next-step__title {
+      margin: 0 0 0.8rem !important;
+      font-size: 12px !important;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: rgba(125, 211, 252, 0.94) !important;
+    }
+    .next-step__list {
+      margin: 0 !important;
+      padding-left: 1rem !important;
+    }
+    .next-step__list li {
+      margin: 0 0 0.55rem !important;
+      color: rgba(255, 255, 255, 0.74) !important;
+      line-height: 1.76 !important;
+    }
+
+    @media (max-width: 860px) {
+      .driver-grid,
+      .career-grid,
+      .non-coding-grid,
+      .skills-grid,
+      .grid-two,
+      .gates-block {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .mistake-item {
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .mistake-item__num {
+        width: auto;
+        text-align: left;
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .jump-nav,
+      .callout,
+      .driver-card,
+      .career-card,
+      .non-coding-card,
+      .skill-card,
+      .gate,
+      .grid-two .card,
+      .mistake-item,
+      .next-step {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .jump-nav__list a {
+        width: 100%;
+      }
+    }
+  </style>
+</BlogPostLayout>

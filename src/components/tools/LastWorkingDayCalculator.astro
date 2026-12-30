@@ -1,0 +1,426 @@
+---
+---
+
+<section class="lwd" id="lwd-calculator" aria-labelledby="lwd-title">
+  <h2 id="lwd-title">Last working day calculator</h2>
+  <div class="lwd-fallback" data-lwd-fallback>
+    <p>By hand, for notice in days: if the day you resign does not count, add the notice days to your resignation date. If it does count, add one day fewer.</p>
+    <p>For notice in months: take the first day of notice, move forward that many months and step back one day. Then email HR your date and ask them to confirm it.</p>
+  </div>
+
+  <form class="lwd-form" data-lwd-form hidden autocomplete="off" novalidate>
+    <p class="lwd-note">Keep your appointment letter open. Your answers stay in this browser and are not sent anywhere.</p>
+
+    <div class="lwd-grid">
+      <label>Date you resign (or resigned)
+        <input type="date" name="sent" />
+      </label>
+      <label>Notice period (number)
+        <input type="number" name="notice" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label>That number is in
+        <select name="unit">
+          <option value="days">Calendar days</option>
+          <option value="months">Months</option>
+        </select>
+      </label>
+      <label>Does the day you resign count as day 1?
+        <select name="count">
+          <option value="unsure">I am not sure</option>
+          <option value="no">No, notice starts the next day</option>
+          <option value="yes">Yes, it is day 1</option>
+        </select>
+      </label>
+      <label>Leave during notice
+        <select name="leaveMode">
+          <option value="none">No leave to account for</option>
+          <option value="adjust">Leave balance set off to leave earlier</option>
+          <option value="extend">Leave taken pushes my last day later</option>
+          <option value="inside">Leave taken still counts as notice</option>
+        </select>
+      </label>
+      <label data-lwd-leave hidden>Number of leave days
+        <input type="number" name="leave" min="0" step="1" inputmode="numeric" />
+      </label>
+      <label data-lwd-rule hidden>Is this leave rule written or approved?
+        <select name="rule">
+          <option value="unsure">Not yet, or I am not sure</option>
+          <option value="yes">Yes, in the letter, policy or an email</option>
+        </select>
+      </label>
+      <label>Your weekly days off
+        <select name="week">
+          <option value="five">Saturday and Sunday</option>
+          <option value="six">Sunday only</option>
+          <option value="other">Other or rotating</option>
+        </select>
+      </label>
+      <label>New joining date (optional)
+        <input type="date" name="join" />
+      </label>
+      <label>Your name (optional)
+        <input type="text" name="name" maxlength="80" />
+      </label>
+    </div>
+
+    <div class="lwd-actions">
+      <button type="submit" class="lwd-btn lwd-btn--main">Show my last working day</button>
+      <button type="button" class="lwd-btn" data-lwd-clear>Clear my answers</button>
+    </div>
+  </form>
+
+  <div class="lwd-result" data-lwd-result tabindex="-1" aria-live="polite" hidden></div>
+  <div class="lwd-actions" data-lwd-copyrow hidden>
+    <button type="button" class="lwd-btn lwd-btn--main" data-lwd-copy>Copy result</button>
+    <button type="button" class="lwd-btn" data-lwd-copymsg>Copy only the HR email</button>
+    <span class="lwd-status" data-lwd-status role="status"></span>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  /* judge-start */
+  const DAY = 86400000;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function parseDate(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!m || +m[1] < 2000 || +m[1] > 2100) return null;
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    const d = new Date(t);
+    return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? t : null;
+  }
+  function whole(value) {
+    const text = String(value === undefined || value === null ? '' : value).trim();
+    if (text === '') return null;
+    const n = Number(text);
+    return Number.isInteger(n) && n >= 0 ? n : NaN;
+  }
+  const show = (t) => {
+    const d = new Date(t);
+    return WEEKDAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  };
+  const days = (n) => n + (n === 1 ? ' day' : ' days');
+
+  /* Last day of notice that starts on the day after sending, or on the day of sending */
+  function noticeEnd(sent, n, unit, countsSentDay) {
+    if (n === 0) return sent;
+    const start = countsSentDay ? sent : sent + DAY;
+    if (unit !== 'months') return start + (n - 1) * DAY;
+    const s = new Date(start);
+    const y = s.getUTCFullYear();
+    const m = s.getUTCMonth() + n;
+    const monthEnd = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    /* the target month is too short for the same date, so notice ends on its last day */
+    if (s.getUTCDate() > monthEnd) return Date.UTC(y, m, monthEnd);
+    return Date.UTC(y, m, s.getUTCDate()) - DAY;
+  }
+
+  const isOff = (t, week) => {
+    const wd = new Date(t).getUTCDay();
+    return week !== 'other' && (wd === 0 || (week === 'five' && wd === 6));
+  };
+
+  function judge(data) {
+    const sent = parseDate(data.sent);
+    const unit = data.unit === 'months' ? 'months' : 'days';
+    const notice = whole(data.notice);
+    const mode = ['adjust', 'extend', 'inside'].includes(data.leaveMode) ? data.leaveMode : 'none';
+    const leave = mode === 'none' ? 0 : whole(data.leave);
+    const missing = [];
+    if (sent === null) missing.push('the date you resign');
+    if (notice === null) missing.push('your notice period (look in the appointment letter; enter 0 only if it says there is none)');
+    else if (Number.isNaN(notice) || notice > (unit === 'months' ? 12 : 365)) missing.push('a notice period in whole numbers, up to ' + (unit === 'months' ? '12 months' : '365 days'));
+    if (mode !== 'none' && !(leave !== null && leave >= 0 && leave <= 365)) missing.push('the number of leave days, in whole days from 0 to 365');
+    const join = data.join ? parseDate(data.join) : null;
+    if (data.join && join === null) missing.push('a valid joining date, or leave it blank');
+    if (missing.length) return { error: 'Add ' + missing.join(', ') + '.' };
+
+    const count = data.count === 'yes' || data.count === 'no' ? data.count : 'unsure';
+    const approved = data.rule === 'yes';
+    const week = data.week === 'six' || data.week === 'other' ? data.week : 'five';
+    const unitWord = unit === 'months' ? (notice === 1 ? ' month' : ' months') : (notice === 1 ? ' day' : ' days');
+    const noticeText = notice + unitWord;
+
+    const withLeave = (end) => {
+      if (mode === 'adjust') return Math.max(sent, end - leave * DAY);
+      if (mode === 'extend') return end + leave * DAY;
+      return end;
+    };
+    const changes = (mode === 'adjust' || mode === 'extend') && leave > 0 && notice > 0;
+    /* an unapproved set-off is never used for the main date */
+    const applied = changes && (mode === 'extend' || approved);
+
+    const options = (count === 'unsure' && notice > 0 ? [false, true] : [count === 'yes']).map((counts) => {
+      const base = noticeEnd(sent, notice, unit, counts);
+      return { counts, base, last: applied ? withLeave(base) : base };
+    });
+    /* leave can push both counts to the same date */
+    if (options.length === 2 && options[0].last === options[1].last) options.pop();
+    const main = options[0];
+    const last = main.last;
+
+    const headline = options.length === 2
+      ? 'Your last working day: ' + show(last) + ', or ' + show(options[1].last) + ' if the day you resign counts'
+      : 'Your last working day: ' + show(last);
+
+    const assumptions = [
+      'Resignation date: ' + show(sent) + '. Notice: ' + noticeText + '.',
+    ];
+    if (notice === 0) assumptions.push('You entered no notice, so the date is the day you resign.');
+    else {
+      if (count === 'unsure') assumptions.push('The first date assumes notice starts the next day. The second assumes the day you resign is day 1.');
+      else assumptions.push(count === 'yes' ? 'The day you resign counts as day 1.' : 'Notice starts the day after you resign.');
+      assumptions.push(unit === 'months'
+        ? 'Months are counted by calendar date: notice ends the day before the same date, or on the last day of a shorter month. Some companies count a month as 30 days.'
+        : 'Every calendar day counts, including weekends and holidays.');
+    }
+    if (mode === 'adjust' && leave > 0 && notice > 0) {
+      const full = noticeEnd(sent, notice, unit, main.counts);
+      if (approved) assumptions.push(days(leave) + ' of leave set off, one leave day for one notice day. Without it the date would be ' + show(full) + '.');
+      else assumptions.push('Leave is not deducted because the set-off is not approved. If it is approved in writing, the date could move to ' + show(withLeave(full)) + '.');
+      if (withLeave(full) === sent && full - leave * DAY < sent) assumptions.push('Your leave is more than the notice left, so the date stops at the day you resign. Ask what happens to the rest.');
+    }
+    if (mode === 'extend' && leave > 0 && notice > 0) assumptions.push(days(leave) + ' added at the end, one day for each leave day' + (approved ? '.' : '. Ask HR to show where this rule is written.'));
+    if (mode === 'inside' && leave > 0) assumptions.push('Your leave does not move the date.' + (approved ? '' : ' Get the leave approved in writing.'));
+
+    const checks = [];
+    options.forEach((o) => {
+      if (!isOff(o.last, week)) return;
+      let back = o.last;
+      while (isOff(back, week)) back -= DAY;
+      checks.push(show(o.last) + ' is a weekly day off. Ask HR whether your last day in office is ' + show(back) + ' and whether your pay runs to the later date.');
+    });
+    checks.push('Look at your company holiday list. If the date is a holiday, ask HR which day you hand over.');
+    checks.push('Find the clause in your appointment letter. It decides how notice is counted, and a different rule there beats this count.');
+    if (week === 'other') checks.push('With rotating days off, check your roster for the last week.');
+
+    let joinNote = '';
+    let next;
+    if (join !== null) {
+      const latest = options[0].last;
+      if (join > latest) joinNote = 'Your joining date of ' + show(join) + ' is after your last working day.';
+      else {
+        const short = Math.round((latest - join) / DAY) + 1;
+        joinNote = 'Your joining date of ' + show(join) + ' clashes with your notice by up to ' + days(short) + '.';
+      }
+      assumptions.push(joinNote);
+    }
+    if (join !== null && join <= options[0].last) next = 'Do not promise both dates. Ask your new employer for a later joining date, or ask your current one for early release or a buyout, and get the answer in writing.';
+    else if (join !== null) next = 'Get the date confirmed by email, plan your handover and ask when the relieving letter will be issued.';
+    else next = 'No next job date entered. If you have not resigned yet, first get the next step in writing or check your savings: resigning takes a day, and finding a similar job can take months.';
+
+    const name = String(data.name || '').trim() || '[Your name]';
+    const message = [
+      'Subject: Please confirm my last working day - ' + name,
+      '',
+      'Dear [HR name],',
+      '',
+      'This is about my resignation dated ' + show(sent) + '. My notice period is ' + noticeText + ' under clause [number] of my appointment letter.',
+      '',
+      options.length === 2
+        ? 'My count gives ' + show(last) + ', or ' + show(options[1].last) + ' if the resignation date is counted as day 1.'
+        : 'My count gives ' + show(last) + ' as my last working day.',
+    ];
+    if (changes && mode === 'adjust') message.push('', approved ? 'This includes a set-off of ' + days(leave) + ' of leave.' : 'I also request a set-off of ' + days(leave) + ' of leave against my notice. Please tell me whether this is approved.');
+    if (changes && mode === 'extend') message.push('', 'This adds ' + days(leave) + ' for leave taken during notice. Please show me the policy for this.');
+    message.push('', 'Please reply with the confirmed date and how you counted it.', '', 'Regards,', name);
+
+    return { headline, assumptions, checks, next, options, last, message: message.join('\n') };
+  }
+
+  function report(r) {
+    return [
+      r.headline,
+      '',
+      'Assumptions:',
+      ...r.assumptions.map((a) => '- ' + a),
+      '',
+      'Check:',
+      ...r.checks.map((c) => '- ' + c),
+      '',
+      'What to do next: ' + r.next,
+      '',
+      r.message,
+    ].join('\n');
+  }
+  /* judge-end */
+
+  const root = document.getElementById('lwd-calculator');
+  const form = root && root.querySelector('[data-lwd-form]');
+  if (form) {
+    const box = root.querySelector('[data-lwd-result]');
+    const copyRow = root.querySelector('[data-lwd-copyrow]');
+    const status = root.querySelector('[data-lwd-status]');
+    let full = '';
+    let message = '';
+
+    const el = (tag, text, cls) => {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    };
+    const list = (items) => {
+      const ul = el('ul');
+      items.forEach((i) => ul.append(el('li', i)));
+      return ul;
+    };
+    const showFields = () => {
+      const off = form.elements.leaveMode.value === 'none';
+      root.querySelector('[data-lwd-leave]').hidden = off;
+      root.querySelector('[data-lwd-rule]').hidden = off;
+    };
+    const hide = () => {
+      box.hidden = true;
+      copyRow.hidden = true;
+      status.textContent = '';
+    };
+    const setToday = () => {
+      const now = new Date();
+      form.elements.sent.value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = {};
+      Array.from(form.elements).forEach((f) => {
+        if (!f.name) return;
+        /* a half-typed number reads as an empty string, so flag it */
+        data[f.name] = f.validity && f.validity.badInput ? 'x' : f.value;
+      });
+      const r = judge(data);
+      hide();
+      box.replaceChildren();
+      if (r.error) {
+        box.append(el('p', r.error, 'lwd-head'));
+      } else {
+        box.append(el('p', r.headline, 'lwd-head'));
+        box.append(el('h3', 'Assumptions used'), list(r.assumptions));
+        box.append(el('h3', 'Check before you rely on it'), list(r.checks));
+        box.append(el('h3', 'What to do next'), el('p', r.next));
+        box.append(el('h3', 'Email to HR'), el('pre', r.message));
+        full = report(r);
+        message = r.message;
+        copyRow.hidden = false;
+      }
+      box.hidden = false;
+      box.focus();
+    });
+
+    form.addEventListener('input', () => { hide(); showFields(); });
+    form.addEventListener('change', showFields);
+
+    root.querySelector('[data-lwd-clear]').addEventListener('click', () => {
+      form.reset();
+      setToday();
+      hide();
+      showFields();
+    });
+
+    const copy = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        status.textContent = ok ? 'Copied.' : 'Copy did not work. Select the text above and copy it.';
+      }
+    };
+    root.querySelector('[data-lwd-copy]').addEventListener('click', () => copy(full));
+    root.querySelector('[data-lwd-copymsg]').addEventListener('click', () => copy(message));
+
+    setToday();
+    showFields();
+    form.hidden = false;
+    root.querySelector('[data-lwd-fallback]').hidden = true;
+  }
+</script>
+
+<style is:global>
+  .lwd {
+    margin: 1.8rem 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-radius: 18px;
+    background: rgba(45, 212, 191, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .lwd h2 { margin-top: 0; }
+  .lwd [hidden] { display: none !important; }
+  .lwd-note { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+  .lwd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .lwd label {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    min-width: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .lwd input,
+  .lwd select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    color-scheme: dark;
+    background: #101830;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+  }
+  .lwd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+  .lwd-btn {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lwd-btn--main { background: #e5b84a; border-color: #e5b84a; color: #0a0f1e; font-weight: 700; }
+  .lwd input:focus-visible,
+  .lwd select:focus-visible,
+  .lwd-btn:focus-visible,
+  .lwd-result:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .lwd-result {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 184, 74, 0.36);
+    background: rgba(229, 184, 74, 0.06);
+    overflow-wrap: anywhere;
+  }
+  .lwd-head { font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .lwd-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  @media (max-width: 560px) {
+    .lwd { padding: 0.9rem; }
+    .lwd-grid { grid-template-columns: 1fr; }
+  }
+</style>

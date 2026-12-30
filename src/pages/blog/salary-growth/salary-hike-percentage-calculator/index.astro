@@ -1,0 +1,222 @@
+---
+import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+import SalaryHikeCalculator from '../../../../components/tools/SalaryHikeCalculator.astro';
+
+const title = 'Salary Hike Percentage Calculator: Headline vs Fixed Pay';
+const description =
+  'Use this salary hike percentage calculator to see your headline hike, fixed-pay hike, monthly fixed difference before tax and the CTC to ask for.';
+const canonical = 'https://futurecareerschool.com/blog/salary-growth/salary-hike-percentage-calculator/';
+const publishedDateISO = '2026-12-27';
+const publishedDateLabel = '27 December 2026';
+const authorName = 'Allu Vagdevi';
+const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
+const authorRole = 'Career researcher and writer';
+const serviceHref = '/services/career-counselling-and-career-guidance/working-professional-career-guidance/';
+
+const jumpLinks = [
+  { id: 'calculator', label: 'Calculate your hike' },
+  { id: 'formula', label: 'Formula and example' },
+  { id: 'parts', label: 'What counts as a raise' },
+  { id: 'good', label: 'Is it a good hike?' },
+  { id: 'after', label: 'Use the raise well' },
+  { id: 'who-pays', label: 'Who pays for your raise' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const example = [
+  { part: 'Fixed cash pay', now: '8', next: '9.2' },
+  { part: 'Variable pay at target', now: '1', next: '2' },
+  { part: 'Joining bonus', now: '0', next: '1' },
+  { part: 'Employer PF and other items', now: '0.6', next: '0.8' },
+  { part: 'Whole figure', now: '9.6', next: '13' },
+];
+
+const payParts = [
+  { part: 'Fixed cash pay', counts: 'Yes. Budget on this.', ask: 'What is the monthly gross, and which allowances need bills?', cls: 'sh-good' },
+  { part: 'Variable pay', counts: 'Only what is paid out.', ask: 'What share was paid in this team last year, and on which targets?', cls: 'sh-warn' },
+  { part: 'Joining or retention bonus', counts: 'Once.', ask: 'Do I repay it if I leave, and until what date?', cls: 'sh-warn' },
+  { part: 'PF, gratuity, insurance', counts: 'Real benefit, but not monthly cash.', ask: 'When do I become eligible for each?', cls: 'sh-warn' },
+];
+
+const faqItems = [
+  { q: 'How do I calculate my salary hike percentage?', a: 'Subtract the old salary from the new one, divide by the old salary and multiply by 100. Do it once on the whole CTC and once on fixed pay alone.' },
+  { q: 'How do I find my new salary from a hike percentage?', a: 'Multiply the old salary by (1 + hike / 100). A 15% hike on Rs 8 lakh of fixed pay gives Rs 9.2 lakh.' },
+  { q: 'Can I use monthly salary figures?', a: 'Yes, the percentage is the same if both figures are monthly. In the calculator, multiply monthly pay by 12 and type it in lakh, so that the monthly difference comes out right.' },
+  { q: 'Is salary hike calculated on CTC or on fixed pay?', a: 'Employers differ. Some quote the hike on total CTC and some on fixed pay, so ask which one, and get the new breakup in writing.' },
+  { q: 'Does a 30% hike in CTC mean 30% more in hand?', a: 'No. Variable pay, one-time money, PF and income tax all change what reaches your bank. Run both figures through a CTC to in-hand calculator.' },
+  { q: 'How much hike should I ask for when switching jobs?', a: 'No single percentage fits everyone. Check current listings for the same role, city and experience, then set the lowest fixed pay you will accept and type the matching percentage above.' },
+  { q: 'Should a joining bonus be part of the hike?', a: 'Treat it separately. It can be worth having, but it does not repeat next year and may have to be repaid if you leave early.' },
+];
+
+const jsonLdExtras = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<BlogPostLayout
+  answerFirst
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="salary-growth"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  jsonLdExtras={jsonLdExtras}
+  salesHref={serviceHref}
+  salesLabel="Get Career Guidance for Working Professionals"
+>
+  <p class="lead-para">
+    <strong>A salary hike percentage is (new pay minus old pay) divided by old pay, times 100.</strong> This salary hike percentage calculator runs it twice, on the whole CTC and on fixed pay, because the second number is the raise you can count on.
+  </p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>The headline hike can look large because of variable pay or a joining bonus.</li>
+      <li><strong>Decide on the fixed-pay hike</strong>, then check take-home pay and what the job will teach you.</li>
+      <li><strong>Earlier financial freedom:</strong> set aside at least half of every raise for skills and savings.</li>
+    </ul>
+  </div>
+
+  <p>
+    If the numbers are clear but the move is not, see our <a href={serviceHref}>career guidance for working professionals</a>. More on raising income sits in our <a href="/blog/salary-growth/">salary growth guides</a>.
+  </p>
+
+  <h2 id="calculator">Salary hike percentage calculator for old and new CTC</h2>
+  <p>Copy the parts from your salary breakup or offer letter. No offer yet? Fill in only your pay now and a target, and you get the figure to ask for.</p>
+
+  <SalaryHikeCalculator />
+
+  <p>
+    All results are before tax. For take-home pay, run each figure through the <a href="/tools/ctc-to-in-hand-salary-calculator/">CTC to in-hand salary calculator</a>.
+  </p>
+
+  <nav class="jump-nav" aria-label="Article sections">
+    <p class="jump-nav__label">Jump to section</p>
+    <ul>
+      {jumpLinks.map((l) => <li><a href={`#${l.id}`}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <figure class="step-visual">
+    <img src="/images/blog/salary-growth/salary-hike-percentage-calculator/read-a-hike-in-three-passes.svg" alt="Read a hike in three passes: Fixed pay (The only part you can count on); Money left (After tax, rent and travel in that city); Learning (What the job teaches in two years); The raise (Decide its use before it arrives)" width="360" height="324" loading="lazy" decoding="async" />
+    <figcaption>If spending rises as fast as pay, your freedom number rises with it and your date hardly moves.</figcaption>
+  </figure>
+
+  <h2 id="formula">Hike percentage formula, with one worked example</h2>
+  <p>These are made-up figures in Rs lakh a year, chosen to show the gap.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Part</th><th>Now</th><th>New offer</th></tr></thead>
+      <tbody>
+        {example.map((r) => (
+          <tr>
+            <td data-label="Part"><strong>{r.part}</strong></td>
+            <td data-label="Now">{r.now}</td>
+            <td data-label="New offer">{r.next}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>Headline hike:</strong> (13 - 9.6) / 9.6 = 35.4%.</li>
+    <li><strong>Fixed-pay hike:</strong> (9.2 - 8) / 8 = 15%.</li>
+    <li><strong>Monthly fixed difference:</strong> Rs 1.2 lakh / 12 = Rs 10,000 before tax.</li>
+    <li><strong>Without the joining bonus:</strong> (12 - 9.6) / 9.6 = 25%.</li>
+  </ul>
+  <p>The same offer is 35%, 25% or 15%, depending on what you count.</p>
+
+  <h2 id="parts">Which parts of a new CTC are a real raise?</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Part</th><th>Count it?</th><th>Ask before you accept</th></tr></thead>
+      <tbody>
+        {payParts.map((p) => (
+          <tr>
+            <td data-label="Part"><strong>{p.part}</strong></td>
+            <td data-label="Count it?"><span class={p.cls}>{p.counts}</span></td>
+            <td data-label="Ask before you accept">{p.ask}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Weighing two employers? Pay is only one line. <a href="/blog/job-search/how-to-compare-two-job-offers/">Compare the two job offers</a> on learning, closeness to customers and revenue, decisions, people and path as well.
+  </p>
+  <p>
+    If your current employer raised pay after you resigned, run the <a href="/blog/job-search/should-i-accept-a-counter-offer/">counter offer check</a>.
+  </p>
+
+  <h2 id="good">Is your hike a good one?</h2>
+  <p>
+    For staying in the same job, <a href="https://www.deloitte.com/in/en/about/press-room/average-increment-in-india-is-expected-to-be-9-1-percent-in-2026.html" target="_blank" rel="noopener noreferrer">Deloitte's India Talent Outlook</a> projected an average 9.1% increment for 2026 (checked 28 December 2026). It also reported that 14% of employees were promoted in 2025. Pay rises vary by sector, employer, city and skill.
+  </p>
+  <p>That is not a benchmark for switching jobs. Compare your new fixed pay with current listings for the same role, city and experience.</p>
+  <div class="honest-take">
+    <p class="honest-take__label">Honest take</p>
+    <p>A raise can still be a cut. If your own costs rise 10% and your pay rises 6%, you can buy less than before.</p>
+    <p>And a bigger figure does not fix a job that has stopped teaching you. Early in a career, a role that builds a scarce skill can beat one that pays a little more on day one.</p>
+  </div>
+
+  <h2 id="after">Use the raise before your spending does</h2>
+  <div class="highlight-box">
+    <p><strong>Make the rule before the money arrives:</strong> at least half of every raise goes into skills, your own business or other ownership, including savings.</p>
+  </div>
+  <p>Spending a raise also moves your goal away. Your freedom number, the sum that lets you stop depending on a salary, is 30 to 50 times yearly spending and never below Rs 10 crore at 2026 prices. Above that floor, an extra Rs 10,000 a month of spending adds Rs 36 lakh to Rs 60 lakh to it.</p>
+  <ul>
+    <li>Never take on a larger loan or rent because of a bonus or one good year.</li>
+    <li>Put part of the money into a skill that lets more than one employer want you, such as using data and AI well in your own line of work. That is how earlier financial freedom gets closer.</li>
+    <li>Note the salary ceiling ahead: your hours, your role's pay band, and how little of the value you create comes back to you. The <a href="/blog/salary-growth/is-my-career-scalable/">career scalability check</a> scores it.</li>
+  </ul>
+
+  <h2 id="who-pays">Who pays for your raise, and how they judge you</h2>
+  <p>Your employer, or the next one, pays. They weigh your results, the pay band for the role and what it would cost to replace you; your own expenses do not set the figure.</p>
+  <p>The first skill to build is showing one result with a before and after number, then asking with that evidence. Do not bluff about another offer. If a raise talk is coming, use these <a href="/career-resources/how-to-ask-for-a-salary-raise-with-scripts/">salary raise request scripts</a>.</p>
+
+  <p>Offer includes equity? Run the <a href="/blog/salary-growth/esop-vs-higher-salary-how-to-decide-india/">ESOP vs higher salary check</a>. To see what a raise changes over time, check <a href="/blog/salary-growth/how-many-years-to-financial-freedom-calculator-india/">your years to financial freedom</a>.</p>
+
+  <p>Pay is only part of an offer. See the rest with the <a href="/blog/salary-growth/hidden-salary-value-of-job-benefits-calculator/">job benefits value calculator</a>.</p>
+
+  <p>To see what that hike does to your freedom date, use the <a href="/blog/salary-growth/salary-growth-vs-saving-more-calculator/">salary growth vs saving calculator</a>.</p>
+
+  <p>One hike tells little. See the trend with the <a href="/blog/salary-growth/how-to-know-if-your-skill-has-a-salary-ceiling/">salary ceiling check</a>.</p>
+
+  <p>Compare your raise with rising costs using the <a href="/blog/salary-growth/inflation-adjusted-retirement-calculator-india/">inflation adjusted retirement calculator</a>.</p>
+
+  <p>Before you spend it, run the <a href="/blog/salary-growth/lifestyle-inflation-calculator-salary-hike/">lifestyle inflation calculator</a>.</p>
+
+  <h2 id="faq">Salary hike FAQs</h2>
+  <div class="faq-accordion">
+    {faqItems.map((f) => (
+      <details class="faq-item" open>
+        <summary>{f.q}</summary>
+        <div class="faq-a">{f.a}</div>
+      </details>
+    ))}
+  </div>
+
+  <p><strong>Next step:</strong> write down the lowest fixed pay you will accept, before the salary talk starts.</p>
+
+  <style>
+    h2[id]{scroll-margin-top:108px}
+    .jump-nav{border:1px solid rgba(45,212,191,.2);border-radius:14px;padding:1rem 1.1rem;margin:1.6rem 0;background:rgba(45,212,191,.05)}
+    .jump-nav__label{font-size:11px!important;text-transform:uppercase;letter-spacing:.11em;color:#2dd4bf!important;font-weight:800;margin:0 0 .6rem!important}
+    .jump-nav ul{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.2rem .8rem}
+    .jump-nav li{margin:0!important}
+    .jump-nav a{display:flex;align-items:center;min-height:44px}
+    .honest-take,.highlight-box{border-left:3px solid #e5b84a;border-radius:0 14px 14px 0;padding:.9rem 1.1rem;background:rgba(229,184,74,.06);margin:1.2rem 0}
+    .highlight-box{border-left-color:#2dd4bf;background:rgba(45,212,191,.06)}
+    .honest-take__label{font-size:11px!important;text-transform:uppercase;letter-spacing:.12em;color:#e5b84a!important;font-weight:800}
+    .sh-good,.sh-warn{font-weight:700}
+    .sh-good{color:#2dd4bf}.sh-warn{color:#e5b84a}
+  </style>
+</BlogPostLayout>

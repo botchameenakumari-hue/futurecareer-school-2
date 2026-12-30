@@ -1,0 +1,97 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+
+<FreedomToolStyles />
+
+<section id="log-entry" class="fx-tool" aria-labelledby="ll-title">
+  <h2 id="ll-title">Learning log entry builder</h2>
+  <p>Fill in what really happened. You get a ready entry, a privacy check and your next step. Your answers stay in this browser.</p>
+  <noscript>
+    <p><strong>Write it yourself:</strong> I wanted to (goal). What happened: (error or result). Why I think so: (reason). What I changed: (fix). Result: (worked or not yet). Next: (one step).</p>
+  </noscript>
+  <form hidden novalidate>
+    <label>Skill<input name="skill" autocomplete="off" placeholder="spreadsheets" /></label>
+    <label>What you wanted to get done<input name="goal" autocomplete="off" placeholder="total one month of shop bills on one page" /></label>
+    <label>What happened<input name="happened" autocomplete="off" placeholder="the total missed two bills" /></label>
+    <label>Why, as far as you know<input name="why" autocomplete="off" placeholder="two dates were typed as text" /></label>
+    <label>What you changed<input name="changed" autocomplete="off" placeholder="fixed the date format and added a count check" /></label>
+    <label>Did it work?
+      <select name="worked">
+        <option value="yes">Yes, I checked it</option>
+        <option value="partly">Partly</option>
+        <option value="no">Not yet</option>
+      </select>
+    </label>
+    <label>Proof you can show<input name="proof" autocomplete="off" placeholder="picture of the sheet with made-up bills" /></label>
+    <label>What you will try next<input name="next" autocomplete="off" placeholder="try it on a file with blank rows" /></label>
+    <label>Does it include job, client or other people's details?
+      <select name="private">
+        <option value="no">No, it is my own or made-up work</option>
+        <option value="yes">Yes, or I am not sure</option>
+      </select>
+    </label>
+    <label>Your age
+      <select name="age">
+        <option value="adult">18 or older</option>
+        <option value="minor">Under 18</option>
+      </select>
+    </label>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Build my entry</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result" tabindex="-1" aria-live="polite" hidden></div>
+</section>
+
+<script>
+  import { setup } from './toolKit';
+  const trim = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '');
+
+  setup(
+    'log-entry',
+    {
+      skill: 'spreadsheets', goal: 'total one month of made-up shop bills on one page', happened: 'the total missed two bills',
+      why: 'two dates were typed as text', changed: 'I fixed the date format and added a check on the number of bills', worked: 'yes',
+      proof: 'a picture of the sheet with made-up bills', next: 'try the same sheet on a file with blank rows', private: 'no', age: 'adult',
+    },
+    (v) => {
+      const [skill, goal, happened, why, changed, proof, next] = ['skill', 'goal', 'happened', 'why', 'changed', 'proof', 'next'].map((n) => trim(v(n)));
+      if (!skill || !goal) return 'Add the skill and what you wanted to get done.';
+      if (!happened) return 'Say what happened. An error or a surprise makes the best entry.';
+      if (!changed) return 'Say what you changed or tried. An entry needs more than watching a lesson.';
+      if (!next) return 'Add the one thing you will try next.';
+      const worked = v('worked');
+      const result: Record<string, string> = { yes: 'It worked, and I checked it.', partly: 'It partly worked.', no: 'It is not working yet.' };
+      const lines = [
+        `Learning log: ${skill}`,
+        `Goal: ${goal}.`,
+        `What happened: ${happened}.`,
+        why ? `My best explanation: ${why}.` : 'I do not know the reason yet.',
+        `What I changed: ${changed}.`,
+        `Result: ${result[worked]}`,
+        ...(proof ? [`Proof: ${proof}.`] : []),
+        `Next: ${next}.`,
+      ];
+      const fix: string[] = [];
+      if (/\S+@\S+\.\S+|\d[\d\s-]{8,}\d|password|api[\s_-]?key/i.test(lines.join(' '))) {
+        fix.push('This looks like it may hold an email, phone number, password or key. Remove it before you post.');
+      }
+      if (v('private') === 'yes') fix.push('Do not post this yet. Get written permission, or rebuild the example with made-up names and numbers.');
+      if (v('age') === 'minor') fix.push('Show a parent or guardian the entry and the platform before you post.');
+      if (!proof) fix.push('Add a picture, link or short clip so a stranger can check the work.');
+      if (worked !== 'no' && !why) fix.push('Find out why the change helped. Try undoing it and see whether the problem returns.');
+      if (!fix.length) fix.push('Read it aloud once. Would someone outside your class or office understand it?');
+      return [
+        { h: 'Your entry' },
+        { copy: lines.join('\n'), label: 'Copy entry' },
+        { h: 'Before you post' },
+        { list: fix },
+        { p: worked === 'no' ? 'An unsolved entry is fine to share: ask one person who knows the work where to look.' : `After this: ${next}. Then log what changed.` },
+      ];
+    },
+  );
+</script>

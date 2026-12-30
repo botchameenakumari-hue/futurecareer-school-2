@@ -1,0 +1,145 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+const checks = [
+  ['paid', 'At least two people who are not family have paid or given a deposit', 'Get two or three people to pay or put down a deposit before you build or buy more.'],
+  ['loss', 'I wrote the most money and weekly hours I can lose, and when I will stop', 'Write your maximum loss, weekly hours and stopping rule on one page.'],
+  ['safe', 'No fee money, emergency money or untested-idea loan is in the business', 'Take protected money out of the plan and shrink the business to what you can lose.'],
+  ['separate', 'Business money is kept apart from household money', 'Use a separate account and move your own pay out on a fixed date.'],
+  ['record', 'Every rupee in and out is written down, with receipts', 'Start a simple money sheet today: date, who, what, in, out.'],
+  ['written', 'Work, price and payment dates are agreed in writing before I start', 'Send a short written agreement or message before the next job and get a yes.'],
+  ['advance', 'I ask for part of the money in advance where I can', 'Ask for an advance on the next order, enough to cover what you must buy.'],
+  ['costs', 'I add a fixed cost only when the money for it is already coming in', 'Pause or cancel any monthly cost that sales are not paying for.'],
+  ['reserve', 'I keep part of each month\'s profit before any new spending', 'Move a fixed part of this month\'s profit to a reserve before you spend.'],
+  ['spread', 'No single customer brings more than about a third of my sales', 'Contact new customers this week so one person cannot stop your income.'],
+  ['papers', 'I checked which registration, tax and licence rules apply to my work', 'List your registration, tax and licence questions and ask an accountant.'],
+];
+---
+<section id="checklist" class="fx-tool" aria-labelledby="bc-title">
+  <h2 id="bc-title">Run your bootstrapping checklist</h2>
+  <p>Enter one month's numbers and tick only what is true today. You get what each sale leaves, how long your cash lasts and what to fix first. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the stage-by-stage list and the cash sums below.</p></noscript>
+  <form class="bc-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Price of one sale (₹)<input name="price" type="number" min="0" inputmode="decimal" /></label>
+      <label>Direct cost of one sale (₹)<input name="direct" type="number" min="0" inputmode="decimal" /></label>
+      <label>Paid sales last month<input name="sales" type="number" min="0" step="1" inputmode="numeric" /></label>
+      <label>Fixed business costs a month (₹)<input name="fixed" type="number" min="0" inputmode="decimal" /></label>
+      <label>Cash in the business today (₹)<input name="cash" type="number" min="0" inputmode="decimal" /></label>
+      <label>Bills already due (₹)<input name="due" type="number" min="0" inputmode="decimal" /></label>
+      <label>Household costs a month (₹)<input name="home" type="number" min="0" inputmode="decimal" /></label>
+      <label>Household savings you can reach (₹)<input name="savings" type="number" min="0" inputmode="decimal" /></label>
+    </div>
+    <fieldset class="fx-set bc-checks">
+      <legend>True today</legend>
+      {checks.map(([id, label, fix]) => (
+        <label><input type="checkbox" name="c" value={id} data-label={label} data-fix={fix} /> <span>{label}</span></label>
+      ))}
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check my business</button>
+      <button type="button" data-bc="example">Try a made-up example</button>
+      <button type="button" data-bc="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result bc-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+<style is:global>
+  .fx-tool .bc-checks label { display: flex; align-items: flex-start; gap: .65rem; min-height: 44px; margin: .35rem 0; padding: .35rem 0; }
+  .fx-tool .bc-checks input { flex: 0 0 22px; width: 22px; min-height: 22px; height: 22px; margin: 0; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#checklist');
+  const form = root?.querySelector('.bc-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.bc-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const raw = (n) => f(n).value.trim();
+    const rs = (n) => (n < 0 ? '-₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
+    const months = (n) => (n > 24 ? 'more than 24' : String(Math.floor(n * 10) / 10));
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const boxes = [...form.querySelectorAll('input[name="c"]')];
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const names = ['price', 'direct', 'sales', 'fixed', 'cash', 'due', 'home', 'savings'];
+      const v = {};
+      names.forEach((n) => (v[n] = raw(n) === '' ? 0 : Number(raw(n))));
+      const bad = names.some((n) => !Number.isFinite(v[n]) || v[n] < 0 || f(n).validity.badInput);
+      if (bad || !v.price || !v.home || !Number.isInteger(v.sales)) {
+        err.textContent = 'Add a price above 0 and your household costs. Sales must be a whole number, and nothing can be below 0.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const each = v.price - v.direct;
+      const month = each * v.sales - v.fixed;
+      const free = v.cash - v.due;
+      const homeMonths = v.savings / v.home;
+      const lines = [`One sale leaves ${rs(each)} after its direct cost.`];
+      lines.push(`Last month, sales minus direct and fixed costs gave ${rs(month)}, before your own pay and tax.`);
+      if (free < 0) lines.push(`Bills due are ${rs(-free)} more than your cash. Sort this before any new spending.`);
+      else if (!v.fixed) lines.push(`You have ${rs(free)} after due bills and named no fixed monthly cost. Keep it that way while you can.`);
+      else lines.push(`With no new money coming in, cash after due bills covers ${months(free / v.fixed)} month(s) of fixed costs.`);
+      if (each > 0) lines.push(`To cover fixed costs and household costs, you need ${Math.ceil((v.fixed + v.home) / each)} paid sale(s) a month, before tax. Check that you can deliver that many.`);
+      lines.push(`Household savings cover ${months(homeMonths)} month(s) at home.`);
+
+      const missing = boxes.filter((c) => !c.checked);
+      const has = (id) => !missing.some((c) => c.value === id);
+      let first;
+      if (!has('safe')) first = missing.find((c) => c.value === 'safe').dataset.fix;
+      else if (each <= 0) first = 'Each sale loses money or earns nothing. Raise the price, cut the direct cost or change the offer before you sell more.';
+      else if (free < 0) first = 'Collect money owed to you, ask for advances and stop new spending until due bills are covered.';
+      else if (!has('paid')) first = missing.find((c) => c.value === 'paid').dataset.fix;
+      else if (month < 0) first = 'Last month lost money. Cut a fixed cost or win more paid sales before you add anything.';
+      else if (missing.length) first = missing[0].dataset.fix;
+      else first = 'Every check is ticked. Recheck next month, and grow one small step at a time.';
+
+      const leave = homeMonths < 6
+        ? 'Keep your job or other income for now. You have less than six months of household costs saved.'
+        : 'Six months of household costs are saved. That alone is not enough to leave a job: the business should also pay clearly more than the job for six months in a row, and have a way to grow.';
+
+      out.replaceChildren();
+      out.append(el('h3', 'Your result'));
+      lines.forEach((l) => out.append(el('p', l)));
+      out.append(el('p', `Checks ticked: ${boxes.length - missing.length} of ${boxes.length}.`));
+      out.append(el('h3', 'Fix this first'));
+      out.append(el('p', first));
+      out.append(el('p', leave));
+      const rest = missing.filter((c) => c.dataset.fix !== first);
+      if (rest.length) {
+        out.append(el('p', 'Then work through these:'));
+        const ul = el('ul');
+        rest.forEach((c) => ul.append(el('li', c.dataset.fix)));
+        out.append(ul);
+      }
+      const actions = el('div');
+      actions.className = 'fx-actions';
+      const copy = el('button', 'Copy result');
+      copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        const text = [...lines, 'Fix first: ' + first, leave, ...rest.map((c) => 'Then: ' + c.dataset.fix)].join('\n');
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy is blocked in this browser'; }
+      });
+      actions.append(copy);
+      out.append(actions);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-bc="example"]').addEventListener('click', () => {
+      form.reset();
+      Object.entries({ price: 3000, direct: 600, sales: 6, fixed: 2500, cash: 18000, due: 4000, home: 30000, savings: 90000 }).forEach(([k, val]) => (f(k).value = val));
+      boxes.forEach((c, i) => (c.checked = i < 5));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-bc="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

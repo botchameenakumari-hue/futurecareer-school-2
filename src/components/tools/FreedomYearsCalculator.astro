@@ -1,0 +1,112 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="freedom-years" class="fx-tool" aria-labelledby="fy-title">
+  <h2 id="fy-title">Years to financial freedom calculator</h2>
+  <p>Use monthly figures in rupees at today’s prices. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> target = yearly spending you want × 30 (use ₹10 crore if that is lower). Divide what is left to save by what you save in a year for a rough count.</p></noscript>
+  <form class="fy-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Take-home income a month (₹)<input name="income" type="number" inputmode="numeric" min="0" /></label>
+      <label>What you spend a month now (₹)<input name="spend" type="number" inputmode="numeric" min="0" /></label>
+      <label>Monthly spending you want when free (₹)<input name="want" type="number" inputmode="numeric" min="0" /></label>
+      <label>Savings you can already use (₹)<input name="have" type="number" inputmode="numeric" min="0" /></label>
+      <label>Times yearly spending you want saved
+        <select name="times"><option value="30">30 times (minimum)</option><option value="40">40 times</option><option value="50">50 times (safer)</option></select>
+      </label>
+      <label>Yearly income growth above price rise (%)<input name="growth" type="number" inputmode="decimal" min="-5" max="30" value="0" /></label>
+      <label>Yearly return on savings above price rise (%)<input name="ret" type="number" inputmode="decimal" min="-5" max="8" value="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show my years</button>
+      <button type="button" data-fy="example">Try a made-up example</button>
+      <button type="button" data-fy="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#freedom-years');
+  const form = root?.querySelector('.fy-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.fx-result');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const rupees = (v) => (v >= 1e7 ? `₹${(v / 1e7).toFixed(2)} crore` : `₹${Math.round(v).toLocaleString('en-IN')}`);
+
+    // Yearly steps, all in today's money. Returns null if the target is not reached in 100 years.
+    const years = (d) => {
+      let corpus = d.have;
+      let income = d.income * 12;
+      for (let y = 0; y <= 100; y++) {
+        if (corpus >= d.target) return y;
+        corpus = Math.max(0, corpus * (1 + d.ret / 100) + income - d.spend * 12);
+        income *= 1 + d.growth / 100;
+      }
+      return null;
+    };
+    const say = (y) => (y === null ? 'more than 100 years' : y === 0 ? 'already there' : `${y} year${y === 1 ? '' : 's'}`);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const d = {};
+      ['income', 'spend', 'want', 'have', 'times', 'growth', 'ret'].forEach((n) => (d[n] = Number(f(n).value || 0)));
+      if (!(d.income > 0 && d.spend > 0)) {
+        err.textContent = 'Add your monthly take-home income and what you spend now.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      if (!d.want) d.want = d.spend;
+      const byTimes = d.want * 12 * d.times;
+      d.target = Math.max(1e8, byTimes);
+      const base = years(d);
+      const levers = [
+        ['Earn 25% more, spend the same', years({ ...d, income: d.income * 1.25 })],
+        ['Earn twice as much, spend the same', years({ ...d, income: d.income * 2 })],
+        ['Spend 10% less now', years({ ...d, spend: d.spend * 0.9 })],
+        ['Raise income 5% a year more', years({ ...d, growth: d.growth + 5 })],
+      ];
+      const save = (d.income - d.spend) * 12;
+      const lines = [
+        `Target: ${rupees(d.target)}${byTimes < 1e8 ? ' (the ₹10 crore floor applies)' : ''}`,
+        `Saved now in a year: ${save > 0 ? rupees(save) : 'nothing'}`,
+        `Years at today’s pace: ${say(base)}`,
+        ...levers.map(([k, v]) => `${k}: ${say(v)}`),
+      ];
+      const next = base === null || base > 25
+        ? 'Saving harder will not close this. Work on earning power: a skill buyers pay more for, then work you can own.'
+        : base > 12
+          ? 'You have a base. A higher-paid skill or an income you own would move the date most.'
+          : 'Protect this pace: keep spending flat when income rises.';
+      out.replaceChildren();
+      const h = document.createElement('h3');
+      h.textContent = `At today’s pace: ${say(base)}`;
+      const ul = document.createElement('ul');
+      lines.forEach((l) => { const li = document.createElement('li'); li.textContent = l; ul.append(li); });
+      const p = document.createElement('p');
+      p.textContent = next;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Copy result';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText([...lines, next].join('\n')); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text above to copy'; }
+      });
+      out.append(h, ul, p, b);
+      out.hidden = false;
+      out.focus();
+    });
+    form.addEventListener('input', () => { out.hidden = true; });
+    root.querySelector('[data-fy="example"]').addEventListener('click', () => {
+      Object.entries({ income: 150000, spend: 70000, want: 200000, have: 500000, times: 30, growth: 3, ret: 0 }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-fy="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

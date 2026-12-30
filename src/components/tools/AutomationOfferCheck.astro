@@ -1,0 +1,142 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="offer-check" class="fx-tool" aria-labelledby="ao-title">
+  <h2 id="ao-title">Automation offer check: does it pay the owner and you?</h2>
+  <p>Put in one business and one task. You get the owner's side, your side and a short offer to test. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> take your monthly fee, then subtract tool costs and your support hours priced at your hourly figure. If nothing is left, change the price or the offer.</p></noscript>
+  <form class="ao-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Type of business<input name="biz" type="text" maxlength="60" /></label>
+      <label>The job you would automate
+        <select name="job">
+          <option value="">Choose one</option>
+          <option value="reply">Replies and follow-up for new enquiries</option>
+          <option value="remind">Booking and service reminders</option>
+          <option value="fees">Payment and fee reminders</option>
+          <option value="quote">Quotes and quote follow-up</option>
+          <option value="stock">Stock reorder alerts</option>
+          <option value="review">Review and repeat-visit requests</option>
+          <option value="report">A weekly summary for the owner</option>
+        </select>
+      </label>
+      <label>How do they do it today?
+        <select name="now">
+          <option value="manual">By hand or not at all</option>
+          <option value="free">Free app features already</option>
+          <option value="paid">A paid tool already</option>
+        </select>
+      </label>
+      <label>Times the job happens in a month<input name="times" type="number" inputmode="numeric" min="0" /></label>
+      <label>Minutes of their time each time<input name="mins" type="number" inputmode="numeric" min="0" /></label>
+      <label>What one hour of their time costs (₹)<input name="ownerRate" type="number" inputmode="numeric" min="0" /></label>
+      <label>Your setup fee (₹)<input name="setup" type="number" inputmode="numeric" min="0" /></label>
+      <label>Your setup hours, including visits<input name="setupHrs" type="number" inputmode="numeric" min="0" /></label>
+      <label>Your monthly fee (₹)<input name="fee" type="number" inputmode="numeric" min="0" /></label>
+      <label>Tool and message costs you pay each month (₹)<input name="tools" type="number" inputmode="numeric" min="0" /></label>
+      <label>Support hours for this client each month<input name="support" type="number" inputmode="decimal" min="0" step="0.5" /></label>
+      <label>What your own hour must earn (₹)<input name="myRate" type="number" inputmode="numeric" min="0" /></label>
+      <label>WhatsApp Business Platform replies a month (0 if none)<input name="msgs" type="number" inputmode="numeric" min="0" /></label>
+      <label>Monthly amount you want left over (₹, optional)<input name="target" type="number" inputmode="numeric" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check my offer</button>
+      <button type="button" data-ao="example">Try a made-up example</button>
+      <button type="button" data-ao="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result ao-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#offer-check');
+  const form = root?.querySelector('.ao-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.ao-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    const JOBS = {
+      reply: ['reply to new enquiries and follow up', 'enquiries answered, and how many visit or buy', 'price exceptions, complaints and anything the reply is unsure about', 'When did an enquiry last get no answer, and what happened next?'],
+      remind: ['send booking and service reminders', 'missed appointments or late services', 'changes, cancellations and special cases', 'How many people forgot to come last month?'],
+      fees: ['send polite payment reminders', 'money received on or before the due date', 'disputes, waivers and hardship cases', 'Who chases late payments now, and how long does it take?'],
+      quote: ['make quotes quickly and follow them up', 'quotes sent the same day, and how many are accepted', 'the final price and site conditions', 'How long does a quote take to reach the customer?'],
+      stock: ['flag items to reorder', 'times an item ran out', 'the actual order and supplier choice', 'What ran out last, and what did it cost you?'],
+      review: ['ask happy customers for a review or next visit', 'reviews and repeat visits', 'answering unhappy customers', 'How do you bring a past customer back today?'],
+      report: ['send a one-page weekly summary', 'decisions the owner takes from it', 'checking figures against the records', 'Which number do you wish you saw every week?'],
+    };
+
+    const rs = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const num = (n) => Math.max(0, Number(f(n).value) || 0);
+      const biz = f('biz').value.trim();
+      const job = f('job').value;
+      const now = f('now').value;
+      const times = num('times'), mins = num('mins'), ownerRate = num('ownerRate');
+      const setup = num('setup'), setupHrs = num('setupHrs'), fee = num('fee');
+      const tools = num('tools'), support = num('support'), myRate = num('myRate');
+      const msgs = num('msgs'), target = num('target');
+      if (!biz || !job || !times || !mins || !ownerRate || !fee || !support || !myRate || !setupHrs) {
+        err.textContent = 'Add the business, the job, times, minutes, both hourly figures, your monthly fee, setup hours and support hours.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const [action, watch, human, ask] = JOBS[job];
+      const hours = times * mins / 60;
+      const worth = hours * ownerRate;
+      const left = fee - tools - support * myRate;
+      const setupHour = setup / setupHrs;
+
+      let head = 'Worth testing with a paid trial';
+      if (left <= 0) head = 'This price loses money';
+      else if (now === 'free') head = 'Sell only what their free tools cannot do';
+      else if (fee >= worth) head = 'Time saved alone will not sell this';
+
+      const lines = [
+        `Owner's side: this job takes about ${Math.round(hours * 10) / 10} hours a month, worth about ${rs(worth)}. You ask ${rs(fee)} a month.`,
+        left > 0
+          ? `Your side: about ${rs(left)} left from this client each month, after tools and support at your hourly figure.`
+          : `Your side: you fall short by ${rs(-left)} each month. Raise the fee, cut support or narrow the job.`,
+        `Setup pays ${rs(setupHour)} an hour, against your figure of ${rs(myRate)}.`,
+      ];
+      if (setupHour < myRate) lines.push('Your setup fee is too low for the hours. Charge more or cut the scope.');
+      if (fee >= worth) lines.push('The fee is not below the value of the time saved. Test whether it brings back lost sales or payments, and count them.');
+      else lines.push(`If the automation does the whole job, the owner keeps about ${rs(worth - fee)} of time value a month. Checking time will reduce this.`);
+      if (now === 'free') lines.push('Name one thing the free features miss, such as a follow-up list, a sheet update or a check on wrong replies.');
+      if (now === 'paid') lines.push('Ask what they would change in the present tool. Offer one small paid job beside it.');
+      if (msgs > 1000) lines.push(`${msgs.toLocaleString('en-IN')} replies is above the 1,000 free service messages per number. Add the current Meta rate to your costs.`);
+      if (target && left > 0) lines.push(`To have ${rs(target)} left each month you need ${Math.ceil(target / left)} clients paying at the same time, before tax.`);
+
+      const offer = `For ${biz}: I will set up a system to ${action}. Setup ${rs(setup)}, then ${rs(fee)} a month. We both watch: ${watch}. A person still handles ${human}.`;
+      const card = [head, ...lines, offer, `First question: ${ask}`].join('\n');
+
+      out.replaceChildren();
+      const ul = el('ul');
+      lines.forEach((l) => ul.append(el('li', l)));
+      const b = el('button', 'Copy my offer');
+      b.type = 'button';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(card); b.textContent = 'Copied'; } catch { b.textContent = 'Copy is blocked in this browser'; }
+      });
+      out.append(el('h3', head), ul, el('pre', offer), el('p', `Ask before you pitch: "${ask}"`), b);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-ao="example"]').addEventListener('click', () => {
+      Object.entries({ biz: 'a tuition centre', job: 'fees', now: 'manual', times: '180', mins: '6', ownerRate: '250', setup: '12000', setupHrs: '14', fee: '3000', tools: '500', support: '2', myRate: '600', msgs: '0', target: '30000' }).forEach(([k, v]) => (f(k).value = v));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-ao="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

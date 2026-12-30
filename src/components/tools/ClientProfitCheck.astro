@@ -1,0 +1,63 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="profit" class="fx-tool" aria-labelledby="profit-title">
+  <h2 id="profit-title">Client profitability calculator</h2>
+  <p>Compare clients by what each one pays for every hour they take, not by the size of the invoice. Count calls, revisions, selling and chasing payment. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> for each client, take money received minus direct costs, then divide by all hours, including calls, revisions, selling and chasing payment.</p></noscript>
+  <form novalidate hidden>
+    <label>One client per line: name, money received, direct costs, hours doing the work, other hours<textarea name="clients" rows="6" placeholder="Website job, 48000, 4000, 16, 6&#10;Landing page, 32000, 3200, 7, 3"></textarea></label>
+    <p>Other hours means calls, messages, unpaid revisions, finding the client and chasing payment. Use the same period for every client.</p>
+    <div class="fx-grid">
+      <label>Monthly need: living, tools and tax (₹), optional<input name="need" type="number" inputmode="decimal" min="0" /></label>
+      <label>Hours a month you can sell, optional<input name="sellable" type="number" inputmode="decimal" min="0" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Rank my clients</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('profit', { clients: 'Website job, 48000, 4000, 16, 6\nLanding page, 32000, 3200, 7, 3\nMonthly posts, 15000, 1000, 18, 12', need: '60000', sellable: '80' }, (value, num) => {
+    const rows = value('clients').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+      const p = l.split(',').map((x) => x.trim());
+      const [paid, cost, work, other] = p.slice(1).map((x) => Number(x.replace(/[₹\s]/g, '')));
+      return { ok: p.length === 5 && paid >= 0 && cost >= 0 && work > 0 && other >= 0, name: p[0], paid, cost, work, other };
+    });
+    if (!rows.length || rows.some((r) => !r.ok)) return 'Each line needs five parts split by commas: name, received, costs, work hours, other hours. Write amounts without commas, such as 48000.';
+    const floor = num('need') > 0 && num('sellable') > 0 ? (num('need') / num('sellable')) * 1.2 : 0;
+    rows.forEach((r) => { r.hours = r.work + r.other; r.rate = (r.paid - r.cost) / r.hours; });
+    rows.sort((a, b) => b.rate - a.rate);
+    const verdict = (r) => {
+      if (r.rate <= 0) return 'Loses money. Stop or rebuild the deal.';
+      if (floor && r.rate < floor) return r.other > r.work / 2 ? 'Below your floor. Fix the extra hours first, then the price.' : 'Below your floor. Change price or scope.';
+      if (r.other > r.work / 2) return 'Pays, but extra hours are heavy. Tighten the process.';
+      return r === rows[0] ? 'Your best. Find more like this.' : 'Healthy. Keep.';
+    };
+    const hours = rows.reduce((s, r) => s + r.hours, 0);
+    const money = rows.reduce((s, r) => s + r.paid - r.cost, 0);
+    const blocks = [
+      { h: `${rows[0].name} pays best: ${rupees(rows[0].rate)} an hour` },
+      { table: { head: ['Client', 'Per hour', 'All hours', 'What to do'], rows: rows.map((r) => [r.name, rupees(r.rate), String(r.hours), verdict(r)]) } },
+      { p: `Across all clients you earned about ${rupees(money / hours)} an hour before tax.${floor ? ` Your floor with a 20% buffer is about ${rupees(floor)}.` : ''}` },
+    ];
+    const big = rows.reduce((a, b) => (b.paid > a.paid ? b : a));
+    if (big !== rows[0]) blocks.push({ p: `${big.name} sends the biggest amount but is not your best work per hour. Do not grow that kind of job until the hourly figure improves.` });
+    const low = rows[rows.length - 1];
+    const gain = rows[0].rate * low.hours - (low.paid - low.cost);
+    if (rows.length > 1 && rows[0].rate > 0 && gain > 0) blocks.push({ p: `If the ${low.hours} hours that went to ${low.name} were sold at your best rate, they could bring about ${rupees(gain)} more over the same period. That is real only if buyers are waiting, so find them before you drop anyone.` });
+    if (rows.length > 1 && (low.rate <= 0 || (floor && low.rate < floor))) {
+      const fair = floor || rows[0].rate / 2;
+      blocks.push({ h: 'Message for the weakest client' }, { copy: `Hello, I looked at what our work together now includes, including changes and calls. To keep doing it well, from the next cycle the fee would be ${rupees(Math.ceil((fair * low.hours + low.cost) / 500) * 500)}, or we can keep the current fee with a smaller scope. Which would you prefer?`, label: 'Copy message' });
+    }
+    return blocks;
+  });
+</script>

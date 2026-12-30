@@ -1,0 +1,899 @@
+---
+import BookTool from '../../../../components/BookTool.astro';
+import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+
+const title = "AI and Human Skills Needed in India: What's Rising and What's Falling";
+const description = "AI and human skills needed in India, based on WEF and India labour data: which skills are rising fastest, which are declining.";
+const canonical = 'https://futurecareerschool.com/blog/ai-future/ai-and-human-skills-needed-india/';
+const publishedDateISO = '2026-07-20';
+const publishedDateLabel = '20 July 2026';
+const authorName = 'Allu Vagdevi';
+const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
+const authorRole = 'Career researcher and writer';
+const coverImage = '/images/blog/ai-future/ai-and-human-skills-needed-india/navigating-india-skill-shifts-editorial-cover-v2.webp';
+const ogImage = '/images/blog/ai-future/ai-and-human-skills-needed-india/navigating-india-skill-shifts-social-preview.webp';
+
+const jumpLinks = [
+  { id: 'why', label: 'Why this data matters now' },
+  { id: 'snapshot', label: 'The Skills-Demand Shift Snapshot' },
+  { id: 'rising-global', label: "What's rising globally" },
+  { id: 'declining-global', label: "What's declining globally" },
+  { id: 'india-data', label: 'India-specific demand signals' },
+  { id: 'compare', label: 'India vs the global trend' },
+  { id: 'why-now', label: 'Why the shift is happening' },
+  { id: 'durable', label: 'Skills holding steady' },
+  { id: 'your-week', label: 'Sort your own week' },
+  { id: 'mistakes', label: 'Common misreadings of this data' },
+  { id: 'next-move', label: 'What this means for your next move' },
+  { id: 'source-check', label: 'Source check' },
+  { id: 'next-step', label: 'Related reading' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const risingCards = [
+  { label: 'Technical', title: 'AI and big data', body: 'WEF identifies this as the fastest-rising technical skill area in its 2025 employer survey. The India profile also places it first among skills respondents expect to use more by 2030.' },
+  { label: 'Technical', title: 'Networks and cybersecurity', body: 'These skills rank among the fastest-rising globally. In the India profile, 68% of surveyed employers expect their use to increase by 2030.' },
+  { label: 'Technical', title: 'Technological literacy', body: 'WEF places technological literacy among the fastest-rising technical skills. In India, 74% of surveyed employers expect its use to increase by 2030.' },
+  { label: 'Cognitive', title: 'Analytical thinking', body: 'WEF identifies analytical thinking as the most commonly required core skill in the 2025 survey. That is a current core-skill measure, separate from the forecast of which skills will increase most.' },
+  { label: 'Cognitive', title: 'Creative thinking', body: 'Creative thinking appears among the global skills expected to increase in use. The India profile reports 71% of surveyed employers expect an increase by 2030.' },
+  { label: 'Self-management', title: 'Resilience, flexibility and agility', body: 'This is both a prominent current core skill and one employers expect to use more. In the India profile, 69% expect its use to increase by 2030.' },
+  { label: 'Self-management', title: 'Curiosity and lifelong learning', body: 'WEF includes curiosity and lifelong learning among the skills expected to increase in use. The report describes employer expectations, not a guarantee of hiring demand.' },
+];
+
+const decliningRows = [
+  {
+    skill: 'Manual dexterity, endurance and precision',
+    signal: '24% of respondents foresee a decrease in importance',
+    reason: 'This is a survey forecast, not a claim that manual skill is unnecessary. In Mining and Metals and Advanced Manufacturing, roughly 25% of respondents still identify it as a core skill.',
+  },
+  {
+    skill: 'Reading, writing and mathematics',
+    signal: 'Among the most stable skills, with a small net decline',
+    reason: 'WEF describes these as broadly stable, with a small expected net decline. They remain baseline skills; the report does not call them optional.',
+  },
+  {
+    skill: 'Dependability, attention to detail and quality control',
+    signal: 'Rated lower in importance than in 2023',
+    reason: 'WEF reports a decrease in employer ratings versus 2023. That change does not mean careful checking is unnecessary.',
+  },
+];
+
+const mistakeItems = [
+  {
+    num: '01',
+    title: 'Treating "AI skills" as one line on a resume',
+    body:
+      'AI literacy is closer to a process than a single skill: giving a tool clear context, checking its output, and knowing when not to use it at all. A single course or certificate does not cover that.',
+  },
+  {
+    num: '02',
+    title: 'Assuming a declining skill is now worthless',
+    body:
+      'Reading, writing, and basic maths are still expected everywhere. They have declined as differentiators, not as requirements. You still need them; they just no longer set you apart on their own.',
+  },
+  {
+    num: '03',
+    title: 'Treating global and India lists as one ranking',
+    body:
+      'WEF employer expectations and LinkedIn profile or hiring trends use different methods. Read each list in its own context, then check current postings for the role you are considering.',
+  },
+  {
+    num: '04',
+    title: 'Treating a market signal as a personal outcome',
+    body:
+      'Employer forecasts, posting counts, and assessment scores describe different groups and time periods. None tells you whether you meet a specific role’s requirements or will be hired.',
+  },
+  {
+    num: '05',
+    title: 'Waiting for the "final" skill list before starting',
+    body:
+      "WEF's own projection is that the skill list keeps changing through 2030. There is no stable endpoint to wait for. Building the habit of tracking and adjusting matters more than picking one fixed target.",
+  },
+];
+
+const sourceCards = [
+  {
+    label: 'World Economic Forum',
+    title: 'Future of Jobs Report 2025',
+    body: 'The global skills outlook reports employer expectations for skill use through 2030. Its India economy profile lists the share of organizations expecting increased use for five skills.',
+    href: 'https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook/',
+    linkLabel: 'Read the skills outlook',
+  },
+  {
+    label: 'LinkedIn News India',
+    title: 'Skills on the Rise 2026',
+    body: 'LinkedIn compares skills added to member profiles and skills held by members hired during 1 December 2024–30 November 2025 with the prior year. It is a skills-growth signal, not a vacancy count.',
+    href: 'https://www.linkedin.com/pulse/linkedin-skills-rise-2026-fastest-growing-india-linkedin-news-india-n08sf',
+    linkLabel: 'Read LinkedIn’s India list',
+  },
+  {
+    label: 'Foundit Insights Tracker',
+    title: 'Annual Hiring Trends in India 2025',
+    body: 'The tracker reports 2.90 lakh active AI-related job postings in India in 2025. A posting count is not a verified count of unique hires or an individual hiring probability.',
+    href: 'https://www.foundit.in/career-advice/foundit-insights-tracker-dec-2025/',
+    linkLabel: 'Read the tracker summary',
+  },
+  {
+    label: 'Wheebox / ETS Assessment Services',
+    title: 'India Skills Report 2026',
+    body: 'The report defines 56.35% as the share of Global Employability Test candidates who scored above 60%. Its acknowledgements say the report draws on over 1 lakh GET candidates. This is test performance, not the share employed.',
+    href: 'https://wheebox.com/assets/pdf/ISR_Report_2026.pdf',
+    linkLabel: 'Read the 2026 report',
+  },
+];
+
+const faqItems = [
+  {
+    q: 'What are the AI and human skills needed in India right now?',
+    a: 'WEF identifies AI and big data, networks and cybersecurity, and technological literacy among the fastest-rising technical skill groups globally, alongside creative thinking and adaptability. Its India profile reports that 94% of surveyed employers expect increased use of AI and big data by 2030. LinkedIn’s 2026 India list separately tracks skills added to profiles and skills held by members hired during the prior year.',
+  },
+  {
+    q: 'Which skills are declining in demand?',
+    a: 'WEF reports that 24% of respondents foresee a decrease in the importance of manual dexterity, endurance and precision. Reading, writing and mathematics are among its most stable skills, with a small expected net decline. These are employer expectations, not a finding that the skills are unnecessary in every role.',
+  },
+  {
+    q: 'Is this the same as saying AI is replacing jobs in India?',
+    a: 'No. The WEF skill outlook describes expected changes in skill use, not a list of jobs disappearing. LinkedIn profile trends, job postings, and employability test results measure different things and should not be read as a single job-loss or hiring forecast.',
+  },
+  {
+    q: 'How is India different from the global skills trend?',
+    a: 'WEF’s India profile and global outlook use the same employer survey framework, but the India profile shows local expected-use shares. LinkedIn’s India 2026 list uses a separate measure based on profile additions and skills among recently hired members. The figures are useful context but are not directly interchangeable.',
+  },
+  {
+    q: 'Does a rising skill on this list guarantee a job?',
+    a: 'No. Employer expectations, job-posting counts, and test scores are group-level signals. They do not establish that a particular person is qualified or will be hired. Check the requirements of real roles and build evidence that demonstrates the work you can do.',
+  },
+  {
+    q: 'How often does this kind of data change?',
+    a: 'WEF and LinkedIn use separate publication cycles and methods. The WEF 2025 report expects 39% of workers’ core skills to change by 2030. Treat every release as a dated snapshot and check that its measure matches the question you are asking.',
+  },
+  {
+    q: 'Should students and working professionals read this data differently?',
+    a: 'The same market signals can inform both, but the next step differs. Students can test a skill through coursework or a small project; working professionals can compare their current task list with real role requirements and choose one specific gap to close.',
+  },
+  {
+    q: 'Where can I get help applying this to my own situation?',
+    a: 'A market-wide skills report cannot account for your background, constraints, or goals. Career counselling and career guidance can help turn those signals into a plan for your situation.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="ai-future"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  ogImage={ogImage}
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  jsonLdExtras={[faqJsonLd]}
+>
+  <figure class="article-cover article-cover-visual" data-visual-set="authored">
+    <img src={coverImage} alt="A telescope and compass point along a marked route toward a code symbol, framing the choice of which Indian skill trend to test through real work." title="A route from India’s skill signals to proof" width="1080" height="1620" loading="eager" decoding="async" fetchpriority="high" />
+    <figcaption>Use the trend as a map, then choose a direction you can test with real work.</figcaption>
+  </figure>
+
+  <p class="lead-para"><strong>Our position:</strong> AI skill alone is not enough; pair it with a problem someone pays to solve and take responsibility for the result. 
+    <strong>Different skills reports measure different things.</strong>
+    The World Economic Forum surveys employer expectations, LinkedIn tracks skills added to profiles and held by
+    recently hired members, job trackers count postings, and employability assessments report test results.</p>
+  <p>Read together, these sources can help you choose what to investigate and practice; none predicts whether one
+    person will be hired. A high-value skill portfolio needs both a relevant skill and evidence of work that others
+    can inspect.</p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>In WEF’s India profile, 94% of surveyed employers expect increased use of AI and big data by 2030; the same measure is 74% for technological literacy and 71% for creative thinking.</li>
+      <li>LinkedIn’s 2026 India list groups skills by year-over-year profile additions and skills held by recent hires; it does not count vacancies.</li>
+      <li>Foundit recorded 2.90 lakh active AI-related postings in India during 2025. A posting count is not the number of people hired.</li>
+      <li>The India Skills Report 2026 says 56.35% of Global Employability Test candidates scored above 60. That is an assessment result, not an employment rate.</li>
+      <li>Use market signals to pick a skill to test, then make your ability visible through a small, reviewable project.</li>
+    </ul>
+  </div>
+
+  <p>
+    If you want the broader parent topic first, start with <a href="/blog/ai-future/">AI and the Future of Work</a>.
+  </p>
+
+  <p>
+    If this shift is already showing up as real pressure at work or in a course decision, not just something to
+    read about, <a href="/services/career-counselling-and-career-guidance/">career counselling and career guidance</a>
+    can help you turn this snapshot into a plan built around your own background and constraints.
+  </p>
+
+  <nav class="jump-nav" aria-label="Article sections">
+    <p class="jump-nav__label">Jump to section</p>
+    <ul class="jump-nav__list">
+      {jumpLinks.map((item) => (
+        <li><a href={`#${item.id}`}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <h2 id="why">Why this data matters now, not as background reading</h2>
+
+  <p>
+    Most career advice about AI stays vague: "AI is changing everything, so keep learning." That is true and
+    also not very useful on its own.
+  </p>
+
+  <p>What is useful is the actual research employers are basing hiring and training decisions on right now. The
+    World Economic Forum surveys hundreds of large employers across dozens of economies every couple of years
+    and asks a direct question: which skills do you expect to need more of, and which do you expect to need
+    less of, over the next five years?</p>
+<p>LinkedIn asks a related question of its own hiring and skills data every
+    year. India's own labour-market bodies track a version of the same question locally.</p>
+
+  <p>
+    Read together, these three data sets are not opinion pieces. They are the closest thing career planning has
+    to a live readout of what is actually changing in hiring, not what sounds dramatic in a headline.
+  </p>
+
+  <h2 id="snapshot">The Skills-Demand Shift Snapshot</h2>
+
+  <p>
+    Keep the evidence types separate: employer expectations describe a forecast; profile and hiring data describe
+    skills gaining traction; posting trackers describe advertised activity; and assessments describe how a tested
+    group performed. None is a direct measure of your personal odds.
+  </p>
+
+  <div class="checkpoint-list">
+    <article class="checkpoint">
+      <div class="checkpoint__num">01</div>
+      <div class="checkpoint__content">
+        <h3>What's rising</h3>
+        <p>Skills employers report needing more of over the next five years, across both technical and human categories.</p>
+      </div>
+    </article>
+    <article class="checkpoint">
+      <div class="checkpoint__num">02</div>
+      <div class="checkpoint__content">
+        <h3>What's declining</h3>
+        <p>Skills employers report needing less of as a differentiator, even where the skill is still a baseline requirement.</p>
+      </div>
+    </article>
+    <article class="checkpoint">
+      <div class="checkpoint__num">03</div>
+      <div class="checkpoint__content">
+        <h3>Where India sits</h3>
+        <p>How the Indian labour market's own data lines up with, or diverges from, the global picture.</p>
+      </div>
+    </article>
+  </div>
+
+  <p class="section-note">
+    A rising or declining skill only tells you half the story without the third signal: how large the gap
+    already is between what is in demand and how many people can actually prove it. That gap is where the
+    real opportunity, and the real competition, sits.
+  </p>
+
+  
+
+  <h2 id="rising-global">What's rising globally, according to WEF and LinkedIn</h2>
+
+  <p>
+    The World Economic Forum's Future of Jobs Report 2025 surveyed employers representing more than 14 million
+    workers worldwide. AI and big data top the list of fastest-growing technical skills. Beyond the obvious
+    technical category, several human skills rise alongside it.
+  </p>
+
+  <div class="career-grid">
+    {risingCards.map((item) => (
+      <article class="career-card">
+        <span class="career-card__label">{item.label}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="section-note">
+    Also on WEF's top-10 rising list: leadership and social influence, talent management, and environmental
+    stewardship. The pattern across all ten is consistent: the skills rising fastest are the ones that decide
+    how AI output gets used, not the ones that compete with AI at producing it.
+  </p>
+
+  
+
+  <h2 id="declining-global">What's declining, and what that actually means</h2>
+
+  <p>
+    "Declining" here means the WEF survey shows a lower expectation for future use. It does not make a skill unnecessary
+    in every role.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Skill</th>
+          <th>Signal</th>
+          <th>How to read the signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {decliningRows.map((row) => (
+          <tr>
+            <td data-label="Skill">{row.skill}</td>
+            <td data-label="Signal">{row.signal}</td>
+            <td data-label="How to read the signal">{row.reason}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--amber">
+    <p class="callout__eyebrow">Read this carefully</p>
+    <p class="callout__footer">A net decline describes employer expectations about change in use. It does not make a skill optional or irrelevant in every role.</p>
+  </div>
+
+  <figure class="article-visual">
+    <img
+      src="/images/blog/ai-future/ai-and-human-skills-needed-india/when-routine-skills-stop-standing-out.svg"
+      alt="As AI automates routine work, foundational skills remain necessary and applied judgment becomes more important."
+      width="1080"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>A skill can stay essential after its routine version becomes common; judgment, context, and demonstrated work can set candidates apart.</figcaption>
+  </figure>
+
+  
+
+  <h2 id="india-data">India-specific demand signals</h2>
+
+  <p>
+    India data adds detail, but the measures answer different questions. This chart keeps employer forecasts,
+    posting activity, and test performance separate so one cannot be mistaken for another.
+  </p>
+
+  <figure class="article-visual">
+    <picture>
+      <source media="(max-width: 600px)" srcset="/images/blog/ai-future/ai-and-human-skills-needed-india/india-workforce-signals-mobile.svg" type="image/svg+xml" width="1080" height="3420" />
+      <img src="/images/blog/ai-future/ai-and-human-skills-needed-india/india-workforce-signals-distinct-measures-2025-2026.webp" alt="Three separate India measures: WEF’s 2030 skill-use forecast, Foundit’s 2025 AI-related posting count, and 2026 employability test scores." width="788" height="1996" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>WEF forecasts expected skill use, Foundit counts AI-related postings, and the Global Employability Test records assessment scores. Their percentages and counts are not interchangeable.</figcaption>
+  </figure>
+
+<h2 id="compare">How India's shift compares to the global trend</h2>
+
+  <p>
+    WEF’s global skills outlook and India economy profile use the same employer survey framework, while LinkedIn’s
+    India list measures skills added to profiles and held by recently hired members over a separate year-on-year
+    window. Both show direction, but their ranks and figures should not be treated as one combined score.
+  </p>
+
+  <div class="grid-two">
+    <div class="card judgment-card judgment-card--ai">
+      <h3>WEF: employer expectations</h3>
+      <ul>
+        <li>Globally, AI and big data lead the fastest-rising technical skill groups.</li>
+        <li>Networks and cybersecurity and technological literacy also rank among the fastest-rising.</li>
+        <li>In India, 94% expect increased use of AI and big data by 2030.</li>
+        <li>The India profile also lists technological literacy, creative thinking, resilience, and networks and cybersecurity.</li>
+      </ul>
+    </div>
+    <div class="card judgment-card judgment-card--human">
+      <h3>LinkedIn: India profile and hiring trends</h3>
+      <ul>
+        <li>The 2026 India list groups fast-growing skills into AI and automation, data, cloud and IT resilience, business growth, and collaboration.</li>
+        <li>Its comparison window is 1 December 2024 to 30 November 2025 against the previous year.</li>
+        <li>It reflects skills added to profiles and skills held by members hired during the period.</li>
+        <li>It is not a vacancy count or a direct measure of job growth.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-note">
+    Use the global forecast to understand employer expectations; use the India list for local skill trends. Check
+    current postings and build evidence before turning either list into a career decision.
+  </p>
+
+<h2 id="why-now">Why this shift is happening now</h2>
+
+  <p>
+    The evidence points to changes worth tracking, without treating these measures as proof that one technology
+    caused every shift.
+  </p>
+
+  <ul>
+    <li>WEF respondents expect greater use of AI and data skills through 2030; the same report also identifies analytical thinking, creativity, and adaptability among important workplace skills.</li>
+    <li>LinkedIn’s India 2026 list shows fast-growing skills across technical, business, and collaboration areas rather than a single AI-only track.</li>
+    <li>Job postings and test scores describe different parts of the market; their figures do not reveal how many candidates are ready for a specific role.</li>
+  </ul>
+
+  <h2 id="durable">Skills that remain useful</h2>
+
+  <div class="highlight-box highlight-box--teal">
+    <p><strong>A lower ranking is not a reason to drop a foundation skill.</strong> Reading, writing, and
+      mathematics remain useful even when an employer survey forecasts less growth in their use. Interpret a trend
+      as a change in emphasis, then check the actual tasks and standards of the role you are considering.</p>
+  </div>
+
+<h2 id="mistakes">Common misreadings of this data</h2>
+
+  <div class="mistake-list">
+    {mistakeItems.map((item) => (
+      <article class="mistake-item">
+        <div class="mistake-item__num">{item.num}</div>
+        <div class="mistake-item__content">
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2 id="next-move">What this means for your next move</h2>
+
+  <p>
+    This snapshot is meant to be checked against, not memorised. Three practical uses of it:
+  </p>
+
+  <ul>
+    <li>If you are choosing what to study or add to a course plan, weight analytical thinking and AI literacy higher than a single tool or software name, since the tools change faster than the underlying skill does.</li>
+    <li>If you are already working, compare your role's actual task list against the rising and declining columns above. The gap between the two is usually a better guide than a generic "future skills" list.</li>
+    <li>If you are choosing between two paths with similar pay, check which one has a larger current gap between demand and proven skill, then build deep skill and visible proof there, because a gap can close quickly.</li>
+  </ul>
+
+  <figure class="article-visual">
+    <picture>
+      <source
+        media="(max-width: 600px)"
+        srcset="/images/blog/ai-future/ai-and-human-skills-needed-india/skill-signal-decision-guide-mobile.svg"
+        type="image/svg+xml"
+        width="1080"
+        height="3240"
+      />
+      <img
+        src="/images/blog/ai-future/ai-and-human-skills-needed-india/skill-signal-decision-guide-desktop.webp"
+        width="1600"
+        height="1000"
+        alt="Three practical ways to use skill trends: choose foundational skills while studying, compare skills with work tasks, or check demand when choosing a career path."
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+    <figcaption>Choose the path that matches your situation, then test it with current role requirements and a small reviewable project.</figcaption>
+  </figure>
+
+  <h3>Turn a current skill signal into proof</h3>
+
+  <p>
+    LinkedIn's 2026 India list groups fast-growing skills across AI and automation, data, cloud and IT resilience,
+    business growth, and collaboration. A small, reviewable project can make related abilities easier to assess.
+    The portfolio artifacts below are editorial examples, not LinkedIn findings or hiring guarantees.
+  </p>
+
+  <figure class="article-visual">
+    <picture>
+      <source media="(max-width: 600px)" srcset="/images/blog/ai-future/ai-and-human-skills-needed-india/linkedin-india-skills-to-portfolio-proof-mobile.svg" type="image/svg+xml" width="1080" height="4900" />
+      <img src="/images/blog/ai-future/ai-and-human-skills-needed-india/linkedin-india-skills-to-portfolio-proof-2026.webp" alt="Five skill groups paired with practical portfolio examples, with LinkedIn’s measure and reporting period stated separately." width="780" height="3010" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>LinkedIn supplies the skill groups; the sample artifacts and steps show one way to make skills visible.</figcaption>
+  </figure>
+
+  <p>
+    For a deeper, step-by-step approach to building AI-era skills personally, not just reading about the trend,
+    see <a href="/blog/ai-future/skills-to-work-with-ai-instead-of-being-replaced/">Skills to work with AI instead of being replaced by it</a>.
+  </p>
+
+  <h2 id="source-check">Source check</h2>
+
+  <p>
+    The source, period, unit, and definition matter for every figure below. Employer-survey percentages,
+    job-posting counts, and test scores describe different signals; none is a personal hiring probability.
+  </p>
+
+  <div class="source-grid">
+    {sourceCards.map((item) => (
+      <article class="source-card">
+        <span class="source-card__label">{item.label}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+        <a href={item.href} rel="noreferrer" target="_blank">{item.linkLabel}</a>
+      </article>
+    ))}
+  </div>
+
+  <BookTool kind="skill">The pay moves to choosing the problem, selling and taking responsibility for the result.</BookTool>
+
+  <h2 id="next-step">Related reading</h2>
+
+  <div class="next-step">
+    <p class="next-step__title">Better next moves</p>
+    <ul class="next-step__list">
+      <li>
+        Read <a href="/blog/ai-future/skills-to-work-with-ai-instead-of-being-replaced/">Skills to work with AI instead of being replaced by it</a>
+        for the 4-layer approach to actually building these skills, not just tracking them.
+      </li>
+      <li>
+        Read <a href="/blog/ai-future/top-careers-for-the-future/">Top careers for the future</a> if you want
+        to see which career clusters carry the strongest demand behind this skills data.
+      </li>
+      <li>
+        Read <a href="/blog/ai-future/jobs-ai-cannot-replace-india/">Jobs AI cannot replace in India</a> for
+        role-by-role evidence, not just skill-category trends.
+      </li>
+      <li>
+        Use the <a href="/career-skills-compass/">Career & Skills Compass</a> to see which of the rising skills
+        above already fits your natural strengths.
+      </li>
+      <li>
+        If you want this snapshot turned into a plan for your own background and goals, use
+        <a href="/services/career-counselling-and-career-guidance/">career counselling and career guidance</a>.
+      </li>
+    </ul>
+  </div>
+
+  <h2 id="your-week">Sort your own week before you read any forecast</h2>
+  <p>Write the tasks you do in a normal week. Mark each as routine or heavy on judgment.</p>
+  <ul>
+    <li><strong>Routine:</strong> AI can do it well enough for most buyers. Learn to use AI for it.</li>
+    <li><strong>Judgment:</strong> you must understand the customer or solve a hard case. Move more hours here.</li>
+    <li><strong>Responsibility:</strong> someone must check the result and answer for it. Practise doing that well.</li>
+  </ul>
+  <p>That list says more about your future than a headline. Ask one manager or customer which part they would never trust to a machine.</p>
+
+  <h2 id="who-pays">Who pays for human skills in an AI workplace, and how they judge you</h2>
+  <p>
+  Employers pay for people who check, explain and decide on top of AI output, and clients pay for judgment they cannot get from a tool. They judge you by whether your work is correct, clear and trusted by the people who use it.
+  </p>
+  <p>
+  The first basic skill is a short proof note: one task you did with AI, what you checked, what you changed and the result.
+  </p>
+
+  <p>For daily rules, see <a href="/blog/ai-future/how-to-use-ai-without-losing-your-skill/">how to use AI without losing your skill</a>.</p>
+
+  <h2 id="faq">FAQs</h2>
+
+  <div class="faq-accordion">
+    {faqItems.map((item, i) => (
+      <details open={i === 0}>
+        <summary>{item.q}</summary>
+        <div class="faq-a">{item.a}</div>
+      </details>
+    ))}
+  </div>
+
+  <style>
+    .article-cover {
+      margin: 1.65rem auto 2.2rem;
+      max-width: 860px;
+    }
+    .article-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .article-cover figcaption {
+      margin-top: 0.6rem;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .lead-para strong {
+      color: rgba(255, 255, 255, 0.98);
+    }
+
+    .jump-nav {
+      margin: 1.45rem 0 1.8rem;
+      padding: 1.05rem 1.1rem 1.15rem;
+      border-radius: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.08), rgba(255, 255, 255, 0.025));
+    }
+    .jump-nav__label {
+      margin: 0 0 0.75rem !important;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: rgba(125, 211, 252, 0.92) !important;
+    }
+    .jump-nav__list {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .jump-nav__list li {
+      margin: 0 !important;
+    }
+    .jump-nav__list a {
+      display: block;
+      padding: 0.58rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+    .jump-nav__list a:hover {
+      border-color: rgba(125, 211, 252, 0.36);
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .callout {
+      margin: 1.35rem 0;
+      padding: 1.15rem 1.2rem 1.2rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .callout--amber {
+      background: linear-gradient(180deg, rgba(229, 184, 74, 0.08), rgba(255, 255, 255, 0.025));
+      border-color: rgba(229, 184, 74, 0.2);
+    }
+    .callout__eyebrow {
+      margin: 0 0 0.75rem !important;
+      font-size: 11px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: rgba(229, 184, 74, 0.96) !important;
+    }
+    .callout__footer {
+      margin: 0 !important;
+      color: rgba(255, 255, 255, 0.72) !important;
+      line-height: 1.75 !important;
+    }
+
+    .career-grid,
+    .source-grid {
+      display: grid;
+      gap: 0.95rem;
+      margin: 1.4rem 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .career-card,
+    .source-card {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025));
+      padding: 1.15rem 1.15rem 1.12rem;
+    }
+
+    .career-card__label,
+    .source-card__label {
+      display: inline-block;
+      margin-bottom: 0.52rem;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: rgba(45, 212, 191, 0.92);
+    }
+
+    .career-card h3,
+    .source-card h3,
+    .checkpoint h3,
+    .mistake-item__content h3,
+    .judgment-card h3,
+    .card h3 {
+      margin: 0 0 0.42rem !important;
+      font-family: "Sora", sans-serif;
+      font-size: 1rem !important;
+      line-height: 1.34 !important;
+      color: rgba(255, 255, 255, 0.93) !important;
+    }
+
+    .career-card p,
+    .source-card p,
+    .checkpoint p,
+    .mistake-item__content p {
+      margin: 0 !important;
+      font-size: 14px !important;
+      line-height: 1.74 !important;
+      color: rgba(255, 255, 255, 0.68) !important;
+    }
+
+    .section-note {
+      margin: 0.85rem 0 0 !important;
+      color: rgba(255, 255, 255, 0.62) !important;
+      font-size: 14px !important;
+      line-height: 1.72 !important;
+    }
+
+    .note-line {
+      margin: 0.9rem 0 0 !important;
+      color: rgba(255, 255, 255, 0.66) !important;
+      font-size: 14.5px !important;
+      line-height: 1.76 !important;
+    }
+
+    .highlight-box {
+      border-radius: 18px;
+      padding: 1.08rem 1.15rem;
+      margin: 1.35rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .highlight-box--teal {
+      background: rgba(45, 212, 191, 0.05);
+      border-color: rgba(45, 212, 191, 0.22);
+    }
+    .highlight-box p {
+      margin: 0 !important;
+      font-size: 14.5px !important;
+      line-height: 1.76 !important;
+      color: rgba(255, 255, 255, 0.76) !important;
+    }
+
+    .checkpoint-list,
+    .mistake-list {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.4rem 0;
+    }
+
+    .checkpoint {
+      display: flex;
+      gap: 1rem;
+      padding: 1.1rem 1.15rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+    }
+    .checkpoint__num {
+      width: 54px;
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 1.95rem;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: rgba(45, 212, 191, 0.24);
+      padding-top: 0.05rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin: 1.4rem 0;
+    }
+    .card {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025));
+      padding: 1.15rem 1.15rem 1.12rem;
+    }
+    .card ul {
+      margin: 0 !important;
+      padding-left: 1.05rem !important;
+    }
+    .card ul li {
+      color: rgba(255, 255, 255, 0.7) !important;
+      font-size: 14px !important;
+      line-height: 1.72 !important;
+      margin: 0 0 0.4rem !important;
+    }
+    .judgment-card--ai {
+      border-color: rgba(229, 184, 74, 0.22);
+    }
+    .judgment-card--human {
+      border-color: rgba(45, 212, 191, 0.24);
+    }
+
+    .source-card a {
+      display: inline-flex;
+      margin-top: 0.75rem;
+      color: rgba(125, 211, 252, 0.94);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .source-card a:hover {
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .mistake-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1.12rem 1.15rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+    }
+    .mistake-item__num {
+      width: 52px;
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 1.9rem;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: rgba(229, 184, 74, 0.2);
+      padding-top: 0.05rem;
+    }
+
+    .next-step {
+      margin: 1.4rem 0;
+      padding: 1.15rem 1.15rem 1.1rem;
+      border-radius: 18px;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.08), rgba(255, 255, 255, 0.025));
+    }
+    .next-step__title {
+      margin: 0 0 0.8rem !important;
+      font-size: 12px !important;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: rgba(125, 211, 252, 0.94) !important;
+    }
+    .next-step__list {
+      margin: 0 !important;
+      padding-left: 1rem !important;
+    }
+    .next-step__list li {
+      margin: 0 0 0.55rem !important;
+      color: rgba(255, 255, 255, 0.74) !important;
+      line-height: 1.76 !important;
+    }
+
+    @media (max-width: 860px) {
+      .career-grid,
+      .source-grid,
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .checkpoint,
+      .mistake-item {
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .checkpoint__num,
+      .mistake-item__num {
+        width: auto;
+        text-align: left;
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .jump-nav,
+      .callout,
+      .career-card,
+      .checkpoint,
+      .card,
+      .source-card,
+      .mistake-item,
+      .next-step {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .jump-nav__list a {
+        width: 100%;
+      }
+    }
+  </style>
+</BlogPostLayout>

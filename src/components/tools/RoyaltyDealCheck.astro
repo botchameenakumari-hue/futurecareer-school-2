@@ -1,0 +1,122 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="deal-check" class="fx-tool" aria-labelledby="rd-title">
+  <h2 id="rd-title">Check a royalty offer with your own numbers</h2>
+  <p>Put in the offer and your own honest sales guess. Tick only the terms that are written in the draft. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the sum in the money section below and the terms table above it.</p></noscript>
+  <form class="rd-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Amount the royalty is worked on, per sale (₹)<input name="base" type="number" min="0" inputmode="decimal" /></label>
+      <label>Your royalty share (%)<input name="rate" type="number" min="0" max="100" step="0.1" inputmode="decimal" /></label>
+      <label>Sales you can honestly expect in a year<input name="sales" type="number" min="0" inputmode="numeric" /></label>
+      <label>Years the licence runs<input name="years" type="number" min="1" max="60" inputmode="numeric" /></label>
+      <label>Advance counted against royalty (₹, optional)<input name="advance" type="number" min="0" inputmode="decimal" /></label>
+      <label>One-time price offered for all rights (₹, optional)<input name="buyout" type="number" min="0" inputmode="decimal" /></label>
+      <label>Hours to make the work (optional)<input name="hours" type="number" min="0" inputmode="numeric" /></label>
+    </div>
+    <fieldset class="fx-set rd-terms">
+      <legend>Written in the draft</legend>
+      <label><input type="checkbox" name="t" value="The exact work" /> The exact work is named</label>
+      <label><input type="checkbox" name="t" value="The rights given" /> What they may do with it</label>
+      <label><input type="checkbox" name="t" value="How long" /> How long it lasts</label>
+      <label><input type="checkbox" name="t" value="Which countries or areas" /> Which countries or areas</label>
+      <label><input type="checkbox" name="t" value="The royalty, what it is worked on and payment dates" /> The royalty, what it is worked on and when it is paid</label>
+      <label><input type="checkbox" name="t" value="Sales reports and your right to check them" /> Sales reports and your right to check them</label>
+      <label><input type="checkbox" name="t" value="How it ends and what happens after" /> How it ends and what happens after</label>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check the offer</button>
+      <button type="button" data-rd="example">Try a made-up example</button>
+      <button type="button" data-rd="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result rd-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+<style is:global>
+  .fx-tool .rd-terms label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: .2rem 0; }
+  .fx-tool .rd-terms input { flex: 0 0 22px; width: 22px; min-height: 22px; height: 22px; margin: 0; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#deal-check');
+  const form = root?.querySelector('.rd-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.rd-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const num = (n) => (f(n).value.trim() === '' ? 0 : Number(f(n).value));
+    const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    form.addEventListener('input', () => { out.hidden = true; });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const base = num('base'), rate = num('rate'), sales = num('sales'), years = num('years');
+      const advance = num('advance'), buyout = num('buyout'), hours = num('hours');
+      const all = [base, rate, sales, years, advance, buyout, hours];
+      if (all.some((v) => !Number.isFinite(v) || v < 0) || !base || !rate || rate > 100 || !years || f('sales').value.trim() === '') {
+        err.textContent = 'Add the amount per sale, a share from 0.1 to 100, your yearly sales guess (0 is allowed) and the number of years.';
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
+      const per = base * rate / 100;
+      const royalty = per * sales * years;
+      const total = Math.max(royalty, advance);
+      const half = Math.max(per * Math.floor(sales / 2) * years, advance);
+      const lines = [
+        `One sale earns you ${rs(per)}.`,
+        `At your guess, the licence brings ${rs(total)} over ${years} year(s), before tax.`,
+        `If sales are only half your guess, it brings ${rs(half)}. With no sales it brings ${rs(advance)}.`,
+      ];
+      if (advance) lines.push(`Royalty above the advance starts after ${Math.ceil(advance / per).toLocaleString('en-IN')} sales. This assumes the advance is yours to keep, so check that the draft says so.`);
+      if (hours) lines.push(`That is ${rs(total / hours)} for each hour you spend making it, and ${rs(half / hours)} if sales halve.`);
+      if (buyout) {
+        const need = Math.ceil(buyout / (per * years));
+        lines.push(`To match the one-time offer of ${rs(buyout)}, you need about ${need.toLocaleString('en-IN')} sales a year for ${years} year(s).`);
+        lines.push(total > buyout
+          ? 'At your guess the royalty pays more, but the one-time money is certain and early. Trust your guess only after real sales.'
+          : 'At your guess the one-time offer pays at least as much. Before you take it, read which rights you lose and for how long.');
+      }
+
+      const missing = [...form.querySelectorAll('input[name="t"]')].filter((c) => !c.checked).map((c) => c.value);
+      out.replaceChildren();
+      out.append(el('h3', 'Your result'));
+      lines.forEach((l) => out.append(el('p', l)));
+      if (missing.length) {
+        out.append(el('p', `Ask for these in writing before you sign (${missing.length}):`));
+        const ul = el('ul');
+        missing.forEach((m) => ul.append(el('li', m)));
+        out.append(ul);
+      } else {
+        out.append(el('p', 'All seven points are written. Now have a lawyer read the wording, above all if you cannot afford to lose this work.'));
+      }
+      const actions = el('div');
+      actions.className = 'fx-actions';
+      const copy = el('button', 'Copy result');
+      copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        const text = [...lines, ...(missing.length ? ['Still to get in writing: ' + missing.join('; ')] : [])].join('\n');
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy is blocked in this browser'; }
+      });
+      actions.append(copy);
+      out.append(actions);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-rd="example"]').addEventListener('click', () => {
+      form.reset();
+      Object.entries({ base: 300, rate: 20, sales: 400, years: 3, advance: 15000, buyout: 60000, hours: 120 }).forEach(([k, v]) => (f(k).value = v));
+      form.querySelectorAll('input[name="t"]').forEach((c, i) => (c.checked = i < 3));
+      form.requestSubmit();
+    });
+    root.querySelector('[data-rd="clear"]').addEventListener('click', () => { form.reset(); out.hidden = true; err.hidden = true; });
+  }
+</script>

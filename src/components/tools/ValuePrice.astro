@@ -1,0 +1,51 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="valueprice" class="fx-tool" aria-labelledby="valueprice-title">
+  <h2 id="valueprice-title">Value based price range calculator</h2>
+  <p>Use the client’s own figure for the problem. If you do not have one, ask before you price. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> value = monthly cost of the problem × share you can fix × months counted. Floor = your hours × hourly floor + costs. Charge above the floor and well below the value.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>What the problem costs the client a month, ₹<input name="cost" type="number" min="0" inputmode="decimal" placeholder="40000" /></label>
+      <label>Share your work can fix, %<input name="fix" type="number" min="0" inputmode="decimal" placeholder="50" /></label>
+      <label>Months of benefit to count<input name="months" type="number" min="0" inputmode="decimal" placeholder="6" /></label>
+      <label>All your hours, including talks and fixes<input name="hours" type="number" min="0" inputmode="decimal" placeholder="30" /></label>
+      <label>Your hourly floor, ₹<input name="floor" type="number" min="0" inputmode="decimal" placeholder="600" /></label>
+      <label>Tools and other direct costs, ₹<input name="direct" type="number" min="0" inputmode="decimal" placeholder="2000" /></label>
+      <label>What another good option would cost them, ₹, optional<input name="alt" type="number" min="0" inputmode="decimal" placeholder="45000" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Work out the range</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup, rupees } from './toolKit';
+  setup('valueprice', {"cost":"40000","fix":"50","months":"6","hours":"30","floor":"600","direct":"2000","alt":"45000"}, (value, num) => {
+    if (!num('cost') || !num('fix') || !num('months') || !num('hours') || !num('floor')) return 'Add the problem cost, the share you can fix, the months, your hours and your floor.';
+    if (num('fix') > 100) return 'The share you can fix cannot be more than 100 per cent.';
+    const worth = num('cost') * num('fix') / 100 * num('months');
+    const floor = num('hours') * num('floor') + num('direct');
+    const low = Math.max(floor, worth * 0.1);
+    let high = worth * 0.3;
+    if (num('alt') && num('alt') < high) high = num('alt');
+    const blocks = [{ table: { head: ['Figure', 'Amount'], rows: [['Value to the client', rupees(worth)], ['Your floor for this job', rupees(floor)], ...(num('alt') ? [['Another good option', rupees(num('alt'))]] : [])] } }];
+    if (floor > high) return [...blocks, { h: 'The numbers do not work yet' }, { p: `Your floor of ${rupees(floor)} is above what the client should sensibly pay.` }, { list: ['Cut the hours: narrow the job or use a written process.', 'Find a client for whom the same problem costs more.', 'Do not sell it below your floor to win the job.'] }];
+    return [
+      ...blocks,
+      { h: `Price between ${rupees(low)} and ${rupees(high)}` },
+      { p: `At ${rupees(high)} the client keeps ${rupees(worth - high)} of the value. The 10 and 30 per cent marks are starting points chosen here, not a market rule.` },
+      { p: `That is ${rupees((low - num('direct')) / num('hours'))} to ${rupees((high - num('direct')) / num('hours'))} an hour after direct costs.` },
+      { copy: `You told me this costs about ${rupees(num('cost'))} a month. If my work fixes around ${num('fix')}% of it, that is ${rupees(worth)} over ${num('months')} months. My fee is ₹____. It covers ____ and does not cover ____.`, label: 'Copy price explanation' },
+      { list: ['Show the client’s figure and ask whether it is right before you quote.', 'Do not promise the saving. Promise the work you control.', 'Agree what you deliver, how it counts as finished, revisions and payment dates.'] },
+    ];
+  });
+</script>

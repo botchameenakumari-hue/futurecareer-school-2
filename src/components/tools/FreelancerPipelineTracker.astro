@@ -1,0 +1,395 @@
+---
+---
+
+<section id="freelancer-pipeline-tracker" class="fpt" aria-labelledby="fpt-title">
+  <h2 id="fpt-title">Your pipeline tracker: what money is coming, and when?</h2>
+  <p>Add each job that could pay you, from first enquiry to money in the bank. Your entries are saved only in this browser on this device and are not sent to us. Clearing your browser data deletes them, so download a copy now and then.</p>
+
+  <noscript>
+    <p><strong>The tracker needs JavaScript. A sheet of paper works too:</strong></p>
+    <ol>
+      <li>One row per job: client, stage, price, money already received, date you expect the rest, next step and its date.</li>
+      <li>Stages: enquiry, scope discussed, quote sent, agreed, working, invoiced, paid, lost after quote, dropped before quote.</li>
+      <li>Add up what agreed, working and invoiced jobs still owe you in the next 30 days. Keep quotes in a separate total.</li>
+      <li>Once 10 quotes have had a yes or no, divide the yes answers by all answers. That is your own win rate.</li>
+    </ol>
+  </noscript>
+
+  <div class="fpt-app" hidden>
+    <fieldset>
+      <legend>1. Your month (lower the figure as money arrives)</legend>
+      <div class="fpt-two">
+        <label for="fpt-need">Money you still need to come in over 30 days (₹)<input id="fpt-need" data-f="need" inputmode="numeric" autocomplete="off" /></label>
+        <label for="fpt-hours">Work hours you can deliver in 30 days (optional)<input id="fpt-hours" data-f="hours" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Add a job</legend>
+      <form class="fpt-add" novalidate>
+        <label for="fpt-client">Client (first name or business name)<input id="fpt-client" autocomplete="off" /></label>
+        <label for="fpt-value">Job price (₹)<input id="fpt-value" inputmode="numeric" autocomplete="off" /></label>
+        <button type="submit" class="fpt-primary">Add job</button>
+      </form>
+      <p class="fpt-note" data-fpt="msg" role="status"></p>
+      <details class="fpt-log" open>
+        <summary>Jobs (<span data-fpt="count">0</span>): open one to update it</summary>
+        <div class="fpt-rows"></div>
+      </details>
+    </fieldset>
+
+    <div class="fpt-result">
+      <h3 data-fpt="title" role="status"></h3>
+      <dl data-fpt="stats"></dl>
+      <p class="fpt-next">Do these, in order:</p>
+      <ol data-fpt="tasks"></ol>
+    </div>
+
+    <div class="fpt-actions">
+      <button type="button" data-fpt="copy" class="fpt-primary">Copy summary</button>
+      <button type="button" data-fpt="csv">Download my jobs (CSV)</button>
+      <button type="button" data-fpt="example">Try made-up jobs</button>
+      <button type="button" data-fpt="clear">Clear everything</button>
+    </div>
+    <p class="fpt-note" data-fpt="copied" role="status"></p>
+    <textarea data-fpt="fallback" rows="10" aria-label="Your summary, ready to copy" hidden></textarea>
+  </div>
+</section>
+
+<script>
+  // fpt-logic-start
+  type Deal = { n: string; s: string; v: string; r: string; h: string; d: string; a: string; src: string; why: string };
+
+  const STAGES: [string, string][] = [
+    ['enquiry', 'Enquiry'],
+    ['scope', 'Scope discussed'],
+    ['quoted', 'Quote sent'],
+    ['agreed', 'Agreed, not started'],
+    ['working', 'Working on it'],
+    ['invoiced', 'Invoiced, waiting'],
+    ['paid', 'Paid in full'],
+    ['lost', 'Lost after quote'],
+    ['dropped', 'Dropped before quote'],
+  ];
+  const SOURCES = ['Not noted', 'Repeat client', 'Referral', 'My outreach', 'They found me', 'Platform'];
+  const WON = ['agreed', 'working', 'invoiced', 'paid'];
+
+  function num(raw: string | undefined): number | null {
+    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e10 ? Number(s) : null;
+  }
+  const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+  const shift = (iso: string, days: number) => new Date(Date.parse(iso + 'T00:00:00Z') + days * 86400000).toISOString().slice(0, 10);
+  const names = (list: Deal[]) =>
+    list.slice(0, 5).map((d) => d.n || 'Unnamed').join(', ') + (list.length > 5 ? ` and ${list.length - 5} more` : '');
+
+  function summarise(deals: Deal[], needRaw: string, hoursRaw: string, today: string) {
+    const value = (d: Deal) => num(d.v) ?? 0;
+    const got = (d: Deal) => (d.s === 'paid' ? value(d) : Math.min(num(d.r) ?? 0, value(d)));
+    const owed = (d: Deal) => value(d) - got(d);
+    const sum = (list: Deal[], f: (d: Deal) => number) => list.reduce((t, d) => t + f(d), 0);
+    const at = (...s: string[]) => deals.filter((d) => s.includes(d.s));
+    const end = shift(today, 30);
+
+    const booked = at('agreed', 'working', 'invoiced').filter((d) => owed(d) > 0);
+    const overdue = booked.filter((d) => d.s === 'invoiced' && d.d && d.d < today);
+    const coming = booked.filter((d) => d.d && d.d >= today && d.d <= end);
+    const undated = booked.filter((d) => !d.d);
+    const open = at('quoted');
+    const won = at(...WON).length;
+    const lost = at('lost').length;
+    const decided = won + lost;
+    const rate = decided >= 10 ? won / decided : null;
+    const need = num(needRaw);
+    const gap = need ? Math.max(0, need - sum(coming, owed)) : null;
+
+    const priced = at('quoted', 'lost', ...WON).filter((d) => value(d) > 0);
+    const average = priced.length ? sum(priced, value) / priced.length : 0;
+    const quotes = gap && rate && average ? Math.ceil(gap / (average * rate)) : null;
+
+    const hours = num(hoursRaw);
+    const load = sum(at('agreed', 'working'), (d) => num(d.h) ?? 0);
+
+    // Largest client share of money received or booked.
+    const byClient = new Map<string, number>();
+    at(...WON).forEach((d) => {
+      const key = d.n.trim().toLowerCase();
+      if (key) byClient.set(key, (byClient.get(key) ?? 0) + value(d));
+    });
+    const total = [...byClient.values()].reduce((a, b) => a + b, 0);
+    const top = total ? Math.max(...byClient.values()) / total : 0;
+
+    const tasks: string[] = [];
+    if (overdue.length) tasks.push(`Send a payment reminder today: ${names(overdue)}.`);
+    const toBill = booked.filter((d) => d.s !== 'invoiced' && got(d) === 0);
+    if (toBill.length) tasks.push(`Ask for a deposit before doing more work: ${names(toBill)}.`);
+    const active = at('enquiry', 'scope', 'quoted', 'agreed', 'working');
+    const late = active.filter((d) => d.a && d.a <= today);
+    if (late.length) tasks.push(`Do the next step that is due: ${names(late)}.`);
+    const noStep = active.filter((d) => !d.a);
+    if (noStep.length) tasks.push(`Give a next-step date to: ${names(noStep)}.`);
+    if (undated.length) tasks.push(`Write when you expect the money from: ${names(undated)}.`);
+    if (hours && load > hours) tasks.push(`You have ${load} hours booked against ${hours} you can give. Move a date or say no before you take more.`);
+    if (gap) tasks.push(quotes
+      ? `Plan about ${quotes} more ${quotes === 1 ? 'quote' : 'quotes'} at your own win rate, on top of the ${open.length} waiting.`
+      : 'Start new talks this week: past clients first, then referrals, then new names.');
+    if (total && top > 1 / 3 && byClient.size > 1) tasks.push('One client brings more than a third of your money. Give fixed time each week to finding others.');
+    if (!deals.length) tasks.push('Add every job you are talking about, even the unsure ones.');
+    if (!tasks.length) tasks.push('Nothing is late today. Start one new talk so next month is not empty.');
+
+    let code = 'ok';
+    let title = 'Your booked money covers the next 30 days';
+    if (!deals.length) { code = 'empty'; title = 'Add your first job'; }
+    else if (!need) { code = 'setup'; title = 'Add the money you still need to see your gap'; }
+    else if (gap) { code = 'gap'; title = `Gap in the next 30 days: ${rs(gap)}`; }
+
+    const stats: [string, string][] = [
+      ['Booked, due in 30 days', rs(sum(coming, owed))],
+      ['Overdue', rs(sum(overdue, owed))],
+      ['Booked, later or no date', rs(sum(booked.filter((d) => !coming.includes(d) && !overdue.includes(d)), owed))],
+      ['Received on listed jobs', rs(sum(deals.filter((d) => !['lost', 'dropped'].includes(d.s)), got))],
+      ['Quotes waiting (not booked)', `${open.length}, worth ${rs(sum(open, value))}`],
+      ['Your win rate', rate === null ? `Too early: ${decided} of 10 answers` : `${won} of ${decided} (${Math.round(rate * 100)}%)`],
+      ['Likely value of open quotes', rate === null ? 'Not shown yet' : rs(sum(open, value) * rate)],
+      ['Largest client', total ? `${Math.round(top * 100)}% of received and booked` : 'No won job yet'],
+    ];
+    return { code, title, tasks, stats, gap, quotes, rate };
+  }
+  // fpt-logic-end
+
+  const root = document.querySelector<HTMLElement>('#freelancer-pipeline-tracker');
+  const app = root?.querySelector<HTMLDivElement>('.fpt-app');
+
+  if (root && app) {
+    app.hidden = false;
+    const KEY = 'fcs-freelancer-pipeline';
+    const $ = <T extends Element>(sel: string) => root.querySelector(sel) as T;
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-f]'));
+    const rows = $<HTMLDivElement>('.fpt-rows');
+    const msg = $<HTMLElement>('[data-fpt="msg"]');
+    const copied = $<HTMLElement>('[data-fpt="copied"]');
+    const fallback = $<HTMLTextAreaElement>('[data-fpt="fallback"]');
+    const client = $<HTMLInputElement>('#fpt-client');
+    const price = $<HTMLInputElement>('#fpt-value');
+    let deals: Deal[] = [];
+    let summary = '';
+
+    const day = (plus = 0) => {
+      const d = new Date();
+      return shift(new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10), plus);
+    };
+    const blank = (): Deal => ({ n: '', s: 'enquiry', v: '', r: '', h: '', d: '', a: '', src: SOURCES[0], why: '' });
+    const save = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ setup: Object.fromEntries(fields.map((f) => [f.dataset.f, f.value])), deals }));
+      } catch {
+        msg.textContent = 'This browser is not saving entries. Download a copy before you close the page.';
+      }
+    };
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    };
+
+    const update = () => {
+      const r = summarise(deals, fields[0].value, fields[1].value, day());
+      const title = $<HTMLElement>('[data-fpt="title"]');
+      if (title.textContent !== r.title) title.textContent = r.title;
+      $<HTMLElement>('.fpt-result').dataset.code = r.code;
+      $<HTMLElement>('[data-fpt="tasks"]').replaceChildren(...r.tasks.map((t) => el('li', t)));
+      $<HTMLElement>('[data-fpt="stats"]').replaceChildren(...r.stats.map(([k, v]) => {
+        const box = el('div');
+        box.append(el('dt', k), el('dd', v));
+        return box;
+      }));
+      $<HTMLElement>('[data-fpt="count"]').textContent = String(deals.length);
+      summary = [`Pipeline (${day()}): ${r.title}`, ...r.stats.map(([k, v]) => `${k}: ${v}`), ...r.tasks.map((t) => '- ' + t)].join('\n');
+      copied.textContent = '';
+      fallback.hidden = true;
+    };
+
+    const draw = () => {
+      rows.replaceChildren(...deals.map((c, i) => {
+        const item = el('details');
+        const head = el('summary');
+        const label = () => {
+          const stage = STAGES.find(([v]) => v === c.s)?.[1] ?? '';
+          head.textContent = `${c.n || 'Unnamed'}: ${stage}${num(c.v) ? ', ' + rs(num(c.v) as number) : ''}`;
+        };
+        const field = (text: string, input: HTMLInputElement | HTMLSelectElement) => {
+          const l = el('label', text);
+          l.append(input);
+          return l;
+        };
+        const bind = (input: HTMLInputElement | HTMLSelectElement, key: keyof Deal) => {
+          input.value = c[key];
+          input.addEventListener(input instanceof HTMLSelectElement ? 'change' : 'input', () => {
+            c[key] = input.value;
+            label(); save(); update();
+          });
+          return input;
+        };
+        const text = (key: keyof Deal, type = 'text', numeric = false) => {
+          const input = el('input');
+          input.type = type;
+          input.autocomplete = 'off';
+          if (numeric) input.inputMode = 'numeric';
+          return bind(input, key);
+        };
+        const select = (key: keyof Deal, options: [string, string][]) => {
+          const s = el('select');
+          options.forEach(([v, t]) => {
+            const o = el('option', t);
+            o.value = v;
+            s.append(o);
+          });
+          return bind(s, key);
+        };
+        const del = el('button', 'Remove job');
+        del.type = 'button';
+        del.setAttribute('aria-label', `Remove job ${i + 1}`);
+        del.addEventListener('click', () => {
+          if (!window.confirm('Remove this job?')) return;
+          deals.splice(i, 1);
+          save(); draw(); update();
+          $<HTMLElement>('.fpt-log > summary').focus();
+        });
+        const grid = el('div');
+        grid.className = 'fpt-two';
+        grid.append(
+          field('Client', text('n')),
+          field('Stage', select('s', STAGES)),
+          field('Job price (₹)', text('v', 'text', true)),
+          field('Received so far (₹)', text('r', 'text', true)),
+          field('Rest of money expected on', text('d', 'date')),
+          field('Next step date', text('a', 'date')),
+          field('Work hours (optional)', text('h', 'text', true)),
+          field('Where it came from', select('src', SOURCES.map((s) => [s, s]))),
+          field('Next step, or why it was lost', text('why')),
+        );
+        label();
+        item.append(head, grid, del);
+        return item;
+      }));
+    };
+
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      fields.forEach((f) => { f.value = data.setup?.[f.dataset.f as string] ?? ''; });
+      if (Array.isArray(data.deals)) {
+        deals = data.deals
+          .filter((d: Deal) => d && STAGES.some(([v]) => v === d.s))
+          .map((d: Deal) => {
+            const clean = blank();
+            (Object.keys(clean) as (keyof Deal)[]).forEach((k) => { if (d[k] != null) clean[k] = String(d[k]); });
+            return clean;
+          });
+      }
+    } catch {}
+
+    fields.forEach((f) => f.addEventListener('input', () => { save(); update(); }));
+    $<HTMLFormElement>('.fpt-add').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!client.value.trim()) {
+        msg.textContent = 'Type the client name first.';
+        client.focus();
+        return;
+      }
+      if (deals.length >= 200) {
+        msg.textContent = 'The list holds 200 jobs. Download a copy, then remove old ones.';
+        return;
+      }
+      deals.push({ ...blank(), n: client.value.trim(), v: price.value.trim() });
+      msg.textContent = `Added ${client.value.trim()}. Open it to set the stage and dates.`;
+      client.value = '';
+      price.value = '';
+      save(); draw(); update();
+      client.focus();
+    });
+    $<HTMLButtonElement>('[data-fpt="copy"]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        copied.textContent = 'Copied.';
+      } catch {
+        fallback.value = summary;
+        fallback.hidden = false;
+        fallback.select();
+        copied.textContent = 'Select the text below and copy it.';
+      }
+    });
+    $<HTMLButtonElement>('[data-fpt="csv"]').addEventListener('click', () => {
+      if (!deals.length) {
+        copied.textContent = 'Add a job first.';
+        return;
+      }
+      // A leading =, +, - or @ can run as a formula in a spreadsheet.
+      const cell = (v: string) => `"${(/^[=+\-@\t\r]/.test(v) ? "'" + v : v).replace(/"/g, '""')}"`;
+      const head = ['Client', 'Stage', 'Price', 'Received', 'Money expected', 'Next step date', 'Hours', 'Source', 'Note'];
+      const lines = deals.map((d) => [d.n, STAGES.find(([v]) => v === d.s)?.[1] ?? d.s, d.v, d.r, d.d, d.a, d.h, d.src, d.why]);
+      const blob = new Blob(['\ufeff' + [head, ...lines].map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const link = el('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `freelance-pipeline-${day()}.csv`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      copied.textContent = 'Downloaded.';
+    });
+    $<HTMLButtonElement>('[data-fpt="example"]').addEventListener('click', () => {
+      if (deals.length && !window.confirm('Replace your jobs with made-up ones?')) return;
+      fields[0].value = '60000';
+      fields[1].value = '80';
+      const job = (n: string, s: string, v: string, more: Partial<Deal> = {}): Deal => ({ ...blank(), n, s, v, ...more });
+      deals = [
+        job('Sample Bakery', 'invoiced', '18000', { d: day(-5), src: 'Referral' }),
+        job('Sample Clinic', 'working', '30000', { r: '10000', d: day(20), a: day(3), h: '35', src: 'Repeat client' }),
+        job('Sample Coaching', 'agreed', '12000', { d: day(45), a: day(), h: '15', src: 'My outreach' }),
+        job('Sample Store', 'quoted', '25000', { a: day(2), src: 'They found me' }),
+        job('Sample Gym', 'scope', '15000', { src: 'Referral' }),
+      ];
+      save(); draw(); update();
+      msg.textContent = 'Made-up jobs loaded.';
+    });
+    $<HTMLButtonElement>('[data-fpt="clear"]').addEventListener('click', () => {
+      if (!window.confirm('Delete all jobs and numbers from this browser?')) return;
+      deals = [];
+      fields.forEach((f) => { f.value = ''; });
+      try { localStorage.removeItem(KEY); } catch {}
+      draw();
+      update();
+      msg.textContent = 'Cleared.';
+      client.focus();
+    });
+
+    draw();
+    update();
+  }
+</script>
+
+<style is:global>
+  #freelancer-pipeline-tracker { margin: 2rem 0; padding: 0 1.1rem 1.2rem; border: 1px solid rgba(45,212,191,.35); border-radius: 16px; background: rgba(45,212,191,.05); scroll-margin-top: 92px; overflow-wrap: break-word; }
+  #freelancer-pipeline-tracker h2 { margin-top: 1.2rem; }
+  #freelancer-pipeline-tracker fieldset { border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .9rem; margin: 0 0 1rem; min-width: 0; }
+  #freelancer-pipeline-tracker legend { padding: 0 .35rem; font-weight: 700; color: #e5b84a; }
+  #freelancer-pipeline-tracker label { display: block; margin: .5rem 0; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.86); }
+  #freelancer-pipeline-tracker input, #freelancer-pipeline-tracker select, #freelancer-pipeline-tracker textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: .3rem; padding: .5rem .65rem; font: inherit; font-size: 16px; color: #fff; background: #0a0f1e; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; color-scheme: dark; }
+  #freelancer-pipeline-tracker .fpt-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; align-items: end; }
+  #freelancer-pipeline-tracker summary { min-height: 44px; padding: .6rem 0; box-sizing: border-box; cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  #freelancer-pipeline-tracker .fpt-rows { max-height: 30rem; overflow-y: auto; }
+  #freelancer-pipeline-tracker .fpt-rows details { margin: .4rem 0; padding: 0 .7rem; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; }
+  #freelancer-pipeline-tracker .fpt-rows summary { font-weight: 500; }
+  #freelancer-pipeline-tracker button { min-height: 44px; margin: .3rem 0; padding: .5rem 1rem; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; cursor: pointer; }
+  #freelancer-pipeline-tracker .fpt-primary { color: #0a0f1e; background: #e5b84a; border-color: #e5b84a; }
+  #freelancer-pipeline-tracker :focus-visible { outline: 3px solid #2dd4bf; outline-offset: 2px; }
+  #freelancer-pipeline-tracker .fpt-note { font-size: 14px; margin: .4rem 0; }
+  #freelancer-pipeline-tracker .fpt-result { padding: .2rem 1rem .8rem; border-radius: 12px; border-left: 4px solid #2dd4bf; background: rgba(45,212,191,.12); }
+  #freelancer-pipeline-tracker .fpt-result[data-code="gap"] { border-left-color: #e5b84a; background: rgba(229,184,74,.1); }
+  #freelancer-pipeline-tracker .fpt-next { font-weight: 700; margin-bottom: .3rem; }
+  #freelancer-pipeline-tracker .fpt-result ol { padding-left: 1.5rem; }
+  #freelancer-pipeline-tracker dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .6rem 0; }
+  #freelancer-pipeline-tracker dt { font-size: 13px; color: rgba(255,255,255,.68); }
+  #freelancer-pipeline-tracker dd { margin: 0; font-weight: 700; }
+  #freelancer-pipeline-tracker .fpt-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  #freelancer-pipeline-tracker [hidden] { display: none !important; }
+  @media (max-width: 560px) { #freelancer-pipeline-tracker { padding-left: .7rem; padding-right: .7rem; } #freelancer-pipeline-tracker fieldset { padding: .7rem; } #freelancer-pipeline-tracker .fpt-two, #freelancer-pipeline-tracker dl { grid-template-columns: minmax(0, 1fr); } }
+</style>

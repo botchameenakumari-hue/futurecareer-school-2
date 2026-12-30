@@ -1,0 +1,49 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="harder" class="fx-tool" aria-labelledby="harder-title">
+  <h2 id="harder-title">What to sell when AI makes a task cheaper</h2>
+  <p>Choose the work you sell now. You see the harder part of the same problem and a question to test it. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> name the task AI now helps with, then find what the buyer still needs around it: the decision, the setup, the checking, the follow-through or the result.</p></noscript>
+  <form novalidate hidden>
+    <div class="fx-grid">
+      <label>Work you sell now<select name="work"><option value="">Choose one</option><option value="writing">Writing and content</option><option value="design">Simple design</option><option value="translate">Translation and transcription</option><option value="data">Data entry and reports</option><option value="code">Simple websites and code</option><option value="support">Customer replies and admin</option><option value="video">Basic video editing</option></select></label>
+      <label>Who buys it<input name="buyer" autocomplete="off" placeholder="small clinics" /></label>
+    </div>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Show the harder part</button>
+      <button type="button" data-example>Try a made-up example</button>
+      <button type="button" data-clear>Clear</button>
+    </div>
+  </form>
+  <p class="fx-error" role="alert" hidden></p>
+  <div class="fx-result" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+
+<script>
+  // @ts-nocheck
+  import { setup } from './toolKit';
+  const M = {
+    writing: ['Drafts of standard text', ['Interview the owner and write what only they know', 'Plan which pages bring enquiries and report on them', 'Check facts and claims in regulated fields']],
+    design: ['Single posters and banners', ['A consistent look with templates the team can use', 'Designs tested against enquiries or sales', 'Print and site work that needs someone to manage it']],
+    translate: ['First-pass translation and transcripts', ['Review by a specialist in law, health or a trade', 'Adapting sales material for one local audience', 'Live interpreting and follow-up']],
+    data: ['Typing and routine summaries', ['Cleaning the process that creates bad data', 'A weekly report with one clear action', 'Reconciling records and finding leaks']],
+    code: ['Basic pages and small scripts', ['A booking or order system that fits how they work', 'Upkeep, backups and fixes on a monthly plan', 'Automation with a human check, set up for one kind of business']],
+    support: ['Routine replies and scheduling', ['Setting up and keeping an assistant accurate', 'Handling upset customers and exceptions', 'Finding why the same question keeps coming']],
+    video: ['Trimming and captions', ['Planning and scripting around one buyer question', 'Filming on site', 'A monthly set with results reviewed']],
+  };
+  setup('harder', { work: 'writing', buyer: 'small clinics' }, (value) => {
+    if (!value('work') || !value('buyer')) return 'Choose your work and name the buyer.';
+    const [cheap, next] = M[value('work')], who = value('buyer');
+    return [
+      { h: 'Move towards what the buyer still has to manage' },
+      { p: `Likely to get cheaper: ${cheap.toLowerCase()}. Test it yourself before you believe it.` },
+      { list: next },
+      { p: `First small test: offer one of these to ${who} once, paid, with a clear end.` },
+      { copy: `Since AI arrived, which part of ${cheap.toLowerCase()} do you now do yourself, and what still goes wrong?`, label: 'Copy question for buyers' },
+      { h: 'Test it in four steps' }, { table: { head: ['Step', 'Do'], rows: [['1', `Send the question above to three past buyers, such as ${who}`], ['2', 'Choose the problem named most, and write what you will deliver and leave out'], ['3', 'Sell it once, small and paid'], ['4', 'Count your hours, ask what was useful and set the package price']] } },
+      { list: ['You keep what you know about the buyer, so you are not starting from zero.', 'Count payment or a deposit as proof, not interest.'] },
+    ];
+  });
+</script>

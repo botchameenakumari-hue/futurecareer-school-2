@@ -1,0 +1,823 @@
+---
+import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+import ProofProjectPlanner from '../../../../components/tools/ProofProjectPlanner.astro';
+
+const title = 'How to Get a Job Without Experience in India: Breaking the Catch-22';
+const description = 'How to get a job with no experience in India: make one small proof piece for one role, get it checked and send it to real employers. Free planner.';
+const canonical =
+  'https://futurecareerschool.com/blog/job-search/how-to-get-a-job-without-experience-india/';
+const ogImage = '/images/blog/job-search/how-to-get-a-job-without-experience-india/how-to-get-a-job-without-experience-india-cover.webp';
+const publishedDateISO = '2026-07-20';
+const publishedDateLabel = '20 July 2026';
+const modifiedDateISO = '2026-12-27';
+const authorName = 'Shivanshi Sehgal';
+const authorUrl = 'https://futurecareerschool.com/about/shivanshi-sehgal/';
+const authorRole = 'Career researcher and writer';
+
+const jumpLinks = [
+  { id: 'short-answer', label: 'Short answer and planner' },
+  { id: 'proof', label: 'What to build' },
+  { id: 'framing-gap', label: 'Write around the gap' },
+  { id: 'target', label: 'Where to apply' },
+  { id: 'schemes', label: 'Official routes' },
+  { id: 'send', label: 'Send it and ask' },
+  { id: 'interview-answers', label: 'The interview question' },
+  { id: 'career-changer', label: 'Switching fields' },
+  { id: 'check', label: 'Check before you commit' },
+  { id: 'who-pays', label: 'Who pays and how they judge' },
+  { id: 'no-replies', label: 'If nobody replies' },
+  { id: 'after-hired', label: 'After you are hired' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const experienceTypes = [
+  { label: 'Coursework', body: 'A project or thesis with a clear problem, your own part in it and a result you can describe.' },
+  { label: 'Your own project', body: 'A small app, a newsletter or a spreadsheet for a family business. It must be finished and you must be able to explain your choices.' },
+  { label: 'Volunteering', body: 'Running an event, a budget or a page for a group. Name what you were responsible for and who can confirm it.' },
+  { label: 'Freelance or tutoring', body: 'One real client, one deliverable and, if possible, one line of feedback.' },
+  { label: 'Internships', body: 'Even a short one counts. Name the task you owned, not only the company.' },
+];
+
+const gapFramingRows = [
+  { weak: '"No prior work experience", or a blank section', strong: '"Built [sample] as a practice project, using [tool], to solve [problem]"' },
+  { weak: 'Only degree, college name and CGPA', strong: 'Two or three project or volunteer entries, written like jobs: role, what you did, what happened' },
+  { weak: '"Seeking an opportunity to grow and learn"', strong: '"Made three data-cleaning sheets in Excel during coursework; applying for junior analyst work"' },
+  { weak: '"I know I lack experience, but..."', strong: '"Handling complaints in a shop taught me to calm a customer and pass on the hard cases"' },
+];
+
+const targetingCards = [
+  { badge: 'Learns the most', title: 'Sales and customer-facing work', body: 'You learn what people want, how to answer doubts and how to get someone to pay. Check that the product works, the training is real and honesty is expected.' },
+  { badge: 'Flexible hiring', title: 'Small firms and startups', body: 'A small team often needs someone useful now and may look at a sample or a referral. Ask who will check your work and what you will learn.' },
+  { badge: 'Built for freshers', title: 'Graduate and management trainee roles', body: 'Campus and off-campus trainee programmes expect to train you. They still compare applicants, so bring proof.' },
+  { badge: 'Side door', title: 'Small paid freelance work', body: 'One or two finished paid jobs give you work history. Platforms charge fees and push prices down, so build direct contacts too.' },
+];
+
+const schemeItems = [
+  { badge: 'Apprenticeship', title: 'Paid training on the job', body: 'You learn inside a real workplace for a stipend. Search openings on the official portal and read the terms before you accept.', href: 'https://www.apprenticeshipindia.gov.in/', link: 'Apprenticeship India portal' },
+  { badge: 'Internship', title: 'PM Internship Scheme and company internships', body: 'Rounds open and close, and rules change. Read the current official notice for dates, eligibility and stipend before you apply.', href: '', link: '' },
+  { badge: 'Skilling', title: 'Government-listed courses', body: 'A certificate alone says you attended. Finish one practical sample with the course so there is something to show.', href: 'https://www.skillindiadigital.gov.in/', link: 'Skill India Digital Hub' },
+];
+
+const sendSteps = [
+  { step: 'Make your profile show the proof', body: 'State your target role in the LinkedIn headline and put the sample in the Featured section.' },
+  { step: 'Ask people a step or two ahead of you', body: 'Someone who joined recently remembers what got them hired. Ask one specific question about their work, not "any tips for freshers?"' },
+  { step: 'Attach the sample, then ask', body: 'Name one thing you noticed about their work, then say: "I made this practice piece for a problem like that. Could you tell me one thing to change?" Ask for a referral after they have seen it.' },
+];
+
+const interviewAnswerFramework = [
+  { num: '01', title: 'Say it plainly', body: '"I have not held this job yet. Here is something I made that is close to the work."' },
+  { num: '02', title: 'Tell one story', body: 'In about a minute: the problem, what you did, what the checker said and what you changed.' },
+  { num: '03', title: 'Link it to their role', body: 'Name the task in their job post that your sample practises.' },
+  { num: '04', title: 'Show how you learn', body: 'Give one real example of something you could not do before and can do now. It beats "I am a fast learner".' },
+];
+
+const careerChangerSteps = [
+  { num: '01', title: 'Pick one role', body: '"Business analyst at a mid-size company" is a target. "Something in tech" is not.' },
+  { num: '02', title: 'Translate old work', body: 'Do not hide it. A teacher moving to corporate training has lesson design; an operations executive moving to project work has vendor follow-up and deadlines.' },
+  { num: '03', title: 'Build proof in the new field', body: 'Two or three finished pieces answer more doubts than a long cover letter about your story.' },
+  { num: '04', title: 'Use the people you know', body: 'Ask old contacts for an introduction into the new field. Many good jobs are filled through referrals before they are advertised.' },
+];
+
+const fourQuestions = [
+  { title: 'Your fit', body: 'Would you do this task most days? Making the sample is a cheap way to find out.' },
+  { title: 'Your situation', body: 'Can your hours and money carry the search? If you need income now, take a reasonable job first and build proof beside it.' },
+  { title: 'Job market', body: 'Are many employers hiring for this role? Count the listings, not the excitement.' },
+  { title: 'AI-proof', body: 'Which part can a tool draft, and which part needs your checking and judgment? Build your sample around the second.' },
+];
+
+const threeProofs = [
+  { title: 'Show it', body: 'One finished sample, labelled as practice if it is.' },
+  { title: 'Say it', body: 'Explain it in 30 seconds to 2 minutes without notes.' },
+  { title: 'Get it checked', body: 'A few people who do, hire for or would use this work say it is useful.' },
+];
+
+const after = [
+  'Learn how the company makes money: who the customers are, why they buy and what goes wrong.',
+  'Ask your manager what success looks like in the next six months.',
+  'Own one result, not only a task, and keep a record of it. That record supports your next pay conversation.',
+  'If the job stops teaching you, change something: ask for new work, learn outside or plan the next move.',
+];
+
+const faqItems = [
+  {
+    q: 'How do I get a job in India with absolutely no experience?',
+    a: 'Pick one role, make one small sample of its work, ask someone who does that work to check it, and send it to a list of real employers. Apply to roles that train beginners while you do this.',
+  },
+  {
+    q: 'Does volunteer work count as experience on a resume?',
+    a: 'It can, when you had a real responsibility and a result someone can confirm. Write it like a job entry: what you did, what tool or method you used and what happened.',
+  },
+  {
+    q: 'Should I do unpaid work to get experience?',
+    a: 'A small practice sample is reasonable. Open-ended unpaid work is not. If a business will use your work, agree in writing what you will do, whether it is paid, when it ends and whether you may show it.',
+  },
+  {
+    q: 'What jobs in India hire people with no experience?',
+    a: 'Sales, customer support, operations, junior marketing and graduate trainee roles often train beginners. Choose the one that will teach you the most, not only the one that replies first.',
+  },
+  {
+    q: 'How long does a job search take without experience?',
+    a: 'It varies by role, city and how targeted you are, and it can take months. Start applying while you are still learning, and keep a backup income plan.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="job-search"
+  publishedAt={publishedDateISO}
+  modifiedAt={modifiedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  ogImage={ogImage}
+  ogImageWidth={1600}
+  ogImageHeight={900}
+  jsonLdExtras={[faqJsonLd]}
+>
+  <figure class="article-cover">
+    <img src={ogImage} alt="Editorial illustration showing a graduate turning projects and proof of work into a job opportunity" width="1600" height="900" loading="eager" decoding="async" />
+    <figcaption>Projects, useful work and clear proof can turn an experience gap into an opportunity.</figcaption>
+  </figure>
+
+  <p class="lead-para">To get a job without experience in India, pick one role, <strong>make one small piece of its work</strong>, get it checked by someone who does that work, and send it to real employers. A listing that asks for experience is often asking for a reason to believe you can do the job.</p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>One role and one finished sample beat a blank resume sent everywhere.</li>
+      <li>Treat your first job as a paid school. <strong>Choose the one that teaches you a high-income skill</strong>, because what you learn shapes what you can earn later.</li>
+      <li>Next step: fill in the planner below and set a send date.</li>
+    </ul>
+  </div>
+
+  <p>More guides are in <a href="/blog/job-search/">job search</a>. If you want help choosing the role, see <a href="/services/career-counselling-and-career-guidance/career-coaching-for-freshers/">career coaching for freshers</a>.</p>
+
+  <nav class="jump-nav" aria-label="Article sections">
+    <p class="jump-nav__label">Jump to section</p>
+    <ul class="jump-nav__list">
+      {jumpLinks.map((item) => (<li><a href={`#${item.id}`}>{item.label}</a></li>))}
+    </ul>
+  </nav>
+
+  <h2 id="short-answer">The short answer: how to get a job with no experience</h2>
+
+  <p>You cannot add years of work before someone hires you. You can show one piece of the work, and aim it at employers who are willing to train a beginner.</p>
+
+  <ProofProjectPlanner />
+
+  <h2 id="proof">What to build, and what already counts</h2>
+
+  <p>Read about 20 listings for your role and write down the tasks that repeat. Pick one a beginner can attempt, and define a finished result someone can check.</p>
+  <p>"Learn Excel" cannot be checked. "Turn a month of messy shop records into a one-page expense report with totals that add up" can.</p>
+
+  <div class="rich-list">
+    {experienceTypes.map((item) => (
+      <div class="rich-list-item">
+        <div class="rich-list-item__num">{item.label}</div>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <p>Try the task yourself first, then ask an AI tool to criticise it. Check every fact and number yourself, keep private data out of it, and be ready to explain each choice without the tool.</p>
+
+  <p>Keep up to three strong pieces rather than twenty weak ones. Under each, write the problem, your own part and the result, and never inflate it.</p>
+  <p>A free folder or a simple profile page is enough to host them. Check your pieces with the <a href="/tools/portfolio-quality-checker/">portfolio quality checker</a>, or see <a href="/blog/portfolio-proof-of-work/portfolio-building-for-freshers-india/">portfolio building for freshers</a>.</p>
+
+  <div class="callout callout--amber">
+    <p class="callout__eyebrow">Where unpaid work goes wrong</p>
+    <ul class="callout__list">
+      <li>A practice sample is small and yours. Label it as practice, and do not use anyone's private data.</li>
+      <li>If a business will use the work, agree in writing what you will do, whether it is paid, when it ends and whether you may show it. Offer a small paid trial, not endless free test projects.</li>
+      <li>Do not pay anyone a fee to give you a job or an internship.</li>
+    </ul>
+  </div>
+
+  <figure class="article-visual">
+    <img src="/images/blog/job-search/how-to-get-a-job-without-experience-india/what-counts-as-experience.webp" alt="Five forms of experience that can strengthen a job application without a formal job history" width="1122" height="1402" loading="lazy" decoding="async" />
+    <figcaption>Coursework, projects, volunteering, freelance work, and internships can all become credible proof.</figcaption>
+  </figure>
+
+  <h2 id="framing-gap">How to write around the experience gap</h2>
+
+  <p>Write projects and volunteering in the same shape as a job: what you did, which tool or method, and what came of it.</p>
+
+  <div class="table-wrap">
+    <table class="paths-table">
+      <thead><tr><th>Weak</th><th>Stronger</th></tr></thead>
+      <tbody>
+        {gapFramingRows.map((item) => (
+          <tr>
+            <td data-label="Weak">{item.weak}</td>
+            <td data-label="Stronger"><strong>{item.strong}</strong></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p>Turn each line into a bullet with the <a href="/tools/resume-skills-evidence-builder/">resume skills evidence builder</a>.</p>
+
+  <figure class="article-visual">
+    <img src="/images/blog/job-search/how-to-get-a-job-without-experience-india/rewrite-experience-gap.webp" alt="Weak-to-strong framing framework for describing non-traditional experience in applications" width="1122" height="1402" loading="lazy" decoding="async" />
+    <figcaption>Rewrite the gap with one repeatable structure: action, tool or process, and outcome.</figcaption>
+  </figure>
+
+  <figure class="article-visual">
+    <img src="/images/blog/job-search/how-to-get-a-job-without-experience-india/portfolio-that-proves-experience.webp" alt="Six-part portfolio checklist for proving skills when you lack formal experience" width="1122" height="1402" loading="lazy" decoding="async" />
+    <figcaption>A useful portfolio compounds through the right skill mix, proof, communication, positioning, fit, and sustainable effort.</figcaption>
+  </figure>
+
+  <h2 id="target">Where to apply first</h2>
+
+  <div class="track-cards">
+    {targetingCards.map((item) => (
+      <div class="track-card">
+        <div class="track-card__badge">{item.badge}</div>
+        <div class="track-card__title">{item.title}</div>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="honest-take">
+    <p class="honest-take__label">Honest take</p>
+    <p>Routine data entry and copy-paste work is easy to get into and easy to automate. Take it if you need money now, but keep building a second skill beside it.</p>
+    <p>When you can choose, compare offers on learning, closeness to revenue, decisions you get to make, the people around you, the path upward and pay.</p>
+    <p>Before you accept, ask what problem this hire should solve, what a good first three months looks like and who will check your work.</p>
+  </div>
+
+  <figure class="article-visual">
+    <img src="/images/blog/job-search/how-to-get-a-job-without-experience-india/where-to-aim-first-no-experience.webp" alt="Entry-level-friendly job categories and employers to target without prior experience" width="1122" height="1402" loading="lazy" decoding="async" />
+    <figcaption>Target entry-level-friendly teams, smaller employers, and completed gigs where proof can travel with you.</figcaption>
+  </figure>
+
+  <h2 id="schemes">Official routes that give you work history</h2>
+
+  <div class="track-cards">
+    {schemeItems.map((item) => (
+      <div class="track-card">
+        <div class="track-card__badge">{item.badge}</div>
+        <div class="track-card__title">{item.title}</div>
+        <p>{item.body}</p>
+        {item.href && <p><a href={item.href} target="_blank" rel="noopener noreferrer">{item.link}</a></p>}
+      </div>
+    ))}
+  </div>
+
+  <figure class="article-visual">
+    <img src="/images/blog/job-search/how-to-get-a-job-without-experience-india/formal-routes-to-real-experience.webp" alt="Comparison of apprenticeship internship and skilling routes to documented work experience" width="1122" height="1402" loading="lazy" decoding="async" />
+    <figcaption>Apprenticeships, internships, and applied skilling are formal routes to checkable experience.</figcaption>
+  </figure>
+
+  <h2 id="send">Send the sample and ask for something small</h2>
+
+  <div class="rich-list">
+    {sendSteps.map((item) => (
+      <div class="rich-list-item">
+        <div class="rich-list-item__num">{item.step}</div>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <figure class="article-visual">
+    <img src="/images/blog/job-search/how-to-get-a-job-without-experience-india/be-useful-first-job-search.webp" alt="Bounded proof-of-work process for getting useful before asking for a job" width="1122" height="1402" loading="lazy" decoding="async" />
+    <figcaption>Offer a small, useful, time-bounded proof piece-not open-ended unpaid labour.</figcaption>
+  </figure>
+
+  <h2 id="interview-answers">Answering "why should we hire you with no experience?"</h2>
+
+  <div class="protocol-stack">
+    {interviewAnswerFramework.map((item) => (
+      <div class="checkpoint">
+        <div class="checkpoint__num">{item.num}</div>
+        <div class="checkpoint__body">
+          <div class="checkpoint__title">{item.title}</div>
+          <p>{item.body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="career-changer">If you are switching fields</h2>
+
+  <p>You are not starting from zero. You are pointing old skills and contacts at a new target.</p>
+
+  <div class="mistakes-list">
+    {careerChangerSteps.map((item) => (
+      <div class="mistake-item">
+        <div class="mistake-item__num">{item.num}</div>
+        <div class="mistake-item__content">
+          <div class="mistake-item__title">{item.title}</div>
+          <p>{item.body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p>If you are unsure which direction fits, try the <a href="/career-skills-compass/">Career and Skills Compass</a>.</p>
+
+  <h2 id="check">Check before you commit</h2>
+
+  <p>Answer the four questions before you spend weeks on a role, then pass the three proofs with your sample.</p>
+
+  <div class="track-cards">
+    {fourQuestions.map((item) => (
+      <div class="track-card">
+        <div class="track-card__title">{item.title}</div>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="rich-list">
+    {threeProofs.map((item) => (
+      <div class="rich-list-item">
+        <div class="rich-list-item__num">{item.title}</div>
+        <p>{item.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2 id="who-pays">Who pays a fresher with no experience, and how they judge you</h2>
+
+  <p>Your employer pays, or a client if you freelance. Before paying, they check whether you meet the basic requirement, whether your sample looks like their work, how you explain it and whether someone they trust will vouch for you.</p>
+  <p>The first skill to build is making that easy to see: say in two sentences what you can do and for whom, show the sample, and follow up once politely. This is basic selling, and it carries into every later job and into building a <strong>high-income skill portfolio</strong>.</p>
+
+  <h2 id="no-replies">If nobody replies</h2>
+
+  <div class="mistakes-list">
+    <div class="mistake-item">
+      <div class="mistake-item__num">01</div>
+      <div class="mistake-item__content">
+        <div class="mistake-item__title">No replies at all</div>
+        <p>Check who you are writing to and how the message starts. Begin with their problem, not your need.</p>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-item__num">02</div>
+      <div class="mistake-item__content">
+        <div class="mistake-item__title">Replies, but no interview</div>
+        <p>Ask one person what was missing, fix that one thing and send to new names.</p>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-item__num">03</div>
+      <div class="mistake-item__content">
+        <div class="mistake-item__title">One resume for every post</div>
+        <p>Move the most relevant proof to the top for each role.</p>
+      </div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-item__num">04</div>
+      <div class="mistake-item__content">
+        <div class="mistake-item__title">Polishing and never sending</div>
+        <p>A small finished sample that someone has seen is worth more than a big one still on your laptop.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="after-hired">After you are hired: keep building</h2>
+
+  <ul>
+    {after.map((item) => (<li>{item}</li>))}
+  </ul>
+
+  <p>Related: <a href="/blog/career-options/business-associate-and-business-executive-job-titles-explained-india/">business associate and business executive job titles</a> and <a href="/blog/career-options/career-options-after-graduation-with-low-marks-or-below-50-percent-india/">career options after graduation with low marks</a>.</p>
+
+  <h2 id="faq">FAQs on how to get a job without experience in India</h2>
+
+  <div class="faq-accordion">
+    {faqItems.map((item) => (
+      <details class="faq-item" open>
+        <summary>{item.q}</summary>
+        <div class="faq-a">{item.a}</div>
+      </details>
+    ))}
+  </div>
+
+  <style>
+    .lead-para {
+      font-size: clamp(1.08rem, 1.65vw, 1.2rem);
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.82) !important;
+      margin-top: 0 !important;
+    }
+    .lead-para strong {
+      color: #fff;
+    }
+
+    .jump-nav {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 1.2rem 1.25rem;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.05), rgba(255, 255, 255, 0.02));
+      margin: 1.6rem 0 2rem;
+    }
+    .jump-nav__label {
+      font-size: 11px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: rgba(45, 212, 191, 0.96) !important;
+      font-weight: 800;
+      margin: 0 0 0.85rem !important;
+    }
+    .jump-nav__list {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1rem;
+    }
+    .jump-nav__list li {
+      margin: 0 !important;
+    }
+    .jump-nav__list a {
+      display: block;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.55;
+      text-decoration: none;
+    }
+    .jump-nav__list a:hover {
+      color: #fff;
+    }
+    .article-cover {
+      margin: 1.5rem auto 2rem;
+    }
+    .article-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+    }
+    .article-cover figcaption {
+      margin-top: 0.65rem;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    h2[id] {
+      scroll-margin-top: 108px;
+    }
+    h2[id]:target {
+      color: #fff6d7;
+    }
+
+    .key-takeaways {
+      margin: 1.5rem 0;
+      padding: 1.2rem 1.35rem 1.25rem;
+      border-radius: 16px;
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(45, 212, 191, 0.1), transparent 60%),
+        rgba(255, 255, 255, 0.03);
+    }
+    .key-takeaways__label {
+      margin: 0 0 0.7rem !important;
+      font-size: 11px !important;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(45, 212, 191, 0.95) !important;
+    }
+    .key-takeaways ul {
+      margin: 0 !important;
+      padding-left: 1.15rem !important;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .key-takeaways li {
+      margin: 0 !important;
+      color: rgba(255, 255, 255, 0.82) !important;
+      line-height: 1.7 !important;
+      font-size: 15.5px;
+    }
+
+    .honest-take {
+      border-left: 3px solid #e5b84a;
+      border-radius: 0 14px 14px 0;
+      padding: 1rem 1.15rem;
+      background: rgba(229, 184, 74, 0.05);
+      margin: 1.2rem 0;
+    }
+    .honest-take__label {
+      font-size: 10px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5b84a !important;
+      font-weight: 800;
+      margin: 0 0 0.5rem !important;
+    }
+    .honest-take p {
+      font-size: 14px !important;
+      line-height: 1.75 !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+      margin: 0.4rem 0 !important;
+    }
+
+    .rich-list {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.3rem 0;
+    }
+    .rich-list-item {
+      position: relative;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left-width: 3px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .rich-list-item:nth-child(6n+1) { border-left-color: rgba(45, 212, 191, 0.55); }
+    .rich-list-item:nth-child(6n+2) { border-left-color: rgba(229, 184, 74, 0.55); }
+    .rich-list-item:nth-child(6n+3) { border-left-color: rgba(167, 139, 250, 0.55); }
+    .rich-list-item:nth-child(6n+4) { border-left-color: rgba(125, 211, 252, 0.55); }
+    .rich-list-item:nth-child(6n+5) { border-left-color: rgba(248, 113, 113, 0.5); }
+    .rich-list-item:nth-child(6n+6) { border-left-color: rgba(52, 211, 153, 0.5); }
+    .rich-list-item__num {
+      font-size: 15px;
+      font-weight: 800;
+      color: #e5b84a;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+      font-family: "Sora", sans-serif;
+    }
+    .rich-list-item p {
+      margin: 0 !important;
+      font-size: 15px !important;
+      line-height: 1.72 !important;
+      color: rgba(255, 255, 255, 0.72) !important;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.4rem 0 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .paths-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .paths-table th {
+      padding: 0.95rem 1rem;
+      text-align: left;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: rgba(255, 255, 255, 0.46);
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+    .paths-table td {
+      padding: 0.95rem 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.66;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+    }
+    .paths-table tr:last-child td {
+      border-bottom: none;
+    }
+    .paths-table strong {
+      color: rgba(255, 255, 255, 0.93);
+    }
+
+    .track-cards {
+      display: grid;
+      gap: 1rem;
+      margin: 1.4rem 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .track-card {
+      border-radius: 16px;
+      padding: 1.2rem 1.2rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .track-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .track-card:nth-child(4n+1) { border-color: rgba(45, 212, 191, 0.32); }
+    .track-card:nth-child(4n+2) { border-color: rgba(229, 184, 74, 0.32); }
+    .track-card:nth-child(4n+3) { border-color: rgba(167, 139, 250, 0.32); }
+    .track-card:nth-child(4n+4) { border-color: rgba(125, 211, 252, 0.32); }
+    .track-card__badge {
+      display: inline-block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 800;
+      padding: 0.32rem 0.7rem;
+      margin-bottom: 0.7rem;
+      border-radius: 999px;
+      color: rgba(45, 212, 191, 0.92);
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+    }
+    .track-card:nth-child(4n+2) .track-card__badge {
+      color: rgba(229, 184, 74, 0.95);
+      background: rgba(229, 184, 74, 0.1);
+      border-color: rgba(229, 184, 74, 0.24);
+    }
+    .track-card:nth-child(4n+3) .track-card__badge {
+      color: rgba(167, 139, 250, 0.95);
+      background: rgba(167, 139, 250, 0.1);
+      border-color: rgba(167, 139, 250, 0.24);
+    }
+    .track-card:nth-child(4n+4) .track-card__badge {
+      color: rgba(125, 211, 252, 0.95);
+      background: rgba(125, 211, 252, 0.1);
+      border-color: rgba(125, 211, 252, 0.24);
+    }
+    .track-card__title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 0.45rem;
+      font-family: "Sora", sans-serif;
+      line-height: 1.32;
+    }
+    .track-card p {
+      margin: 0 !important;
+      font-size: 14px !important;
+      line-height: 1.72 !important;
+      color: rgba(255, 255, 255, 0.68) !important;
+    }
+
+
+    .protocol-stack,
+    .mistakes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin: 1.35rem 0;
+    }
+    .checkpoint,
+    .mistake-item {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+    }
+    .checkpoint {
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+      padding: 1.25rem 1.2rem;
+    }
+    .checkpoint__num {
+      width: 50px;
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      color: rgba(45, 212, 191, 0.22);
+      padding-top: 0.05rem;
+    }
+    .checkpoint__title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 0.35rem;
+      font-family: "Sora", sans-serif;
+    }
+    .checkpoint__body p {
+      margin: 0 !important;
+      font-size: 14px !important;
+      line-height: 1.74 !important;
+      color: rgba(255, 255, 255, 0.68) !important;
+    }
+
+    .mistake-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1.15rem 1.2rem;
+    }
+    .mistake-item__num {
+      width: 52px;
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      color: rgba(229, 184, 74, 0.2);
+      line-height: 1;
+      padding-top: 0.05rem;
+    }
+    .mistake-item__title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 0.3rem;
+      font-family: "Sora", sans-serif;
+      line-height: 1.3;
+    }
+    .mistake-item__content p {
+      margin: 0 !important;
+      font-size: 14px !important;
+      line-height: 1.72 !important;
+      color: rgba(255, 255, 255, 0.66) !important;
+    }
+
+    .callout {
+      border-radius: 16px;
+      padding: 1.2rem 1.25rem;
+      margin: 1.35rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .callout--amber {
+      border-color: rgba(229, 184, 74, 0.24);
+      background: rgba(229, 184, 74, 0.06);
+    }
+    .callout__eyebrow {
+      font-size: 10px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5b84a !important;
+      font-weight: 800;
+      margin: 0 0 0.7rem !important;
+    }
+    .callout__list {
+      margin: 0 0 0.2rem 1.1rem !important;
+      padding: 0 !important;
+    }
+    .callout__list li {
+      font-size: 14px !important;
+      color: rgba(255, 255, 255, 0.72) !important;
+      line-height: 1.7 !important;
+      margin: 0.32rem 0 !important;
+    }
+
+
+    @media (max-width: 820px) {
+      .track-cards,
+      .jump-nav__list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .checkpoint,
+      .mistake-item {
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .checkpoint__num,
+      .mistake-item__num {
+        width: auto;
+        text-align: left;
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .jump-nav,
+      .callout,
+      .track-card,
+      .checkpoint,
+      .mistake-item,
+      .rich-list-item {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .paths-table {
+        min-width: 560px;
+      }
+      .paths-table th,
+      .paths-table td {
+        padding: 0.78rem 0.8rem;
+      }
+    }
+    .article-visual { margin: 1.5rem auto 2rem; max-width: 720px; }
+  .article-visual img { display: block; width: 100%; height: auto; border-radius: 18px; }
+</style>
+</BlogPostLayout>
