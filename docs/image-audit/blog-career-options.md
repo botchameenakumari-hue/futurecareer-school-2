@@ -458,83 +458,20 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/career-in-psychology-india-salary-scope/
 
 **H1:** Career in psychology India salary scope: 6 real tracks, RCI rules, and honest pay data  
-**Category:** career-options · **Words:** 5512 · **H2 sections:** 18 · **Search priority:** P1 (3 clicks, 532 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — ARTICLE-SPECIFIC VISUAL SET REVIEWED; RESPONSIVE AND PAY-SOURCE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in psychology India salary scope: 6 real tracks, RCI…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-psychology-india-salary-scope*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The real degree path…”, “The 6 real psychology…”, “Track 1: Clinical…”, “Track 2: Counselling…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- The route source contains one distinct editorial cover, six supporting desktop visuals with mobile variants, and an article-specific social-preview image. I reviewed all seven desktop images.
+- The cover’s illustrated corridor connects counselling, research, and product-work settings through a shared psychology journal. The support visuals explain six work tracks, how to read salary figures, which training rules differ by role, how pay units differ, the dated public-need signal, and assumptions to check.
+- The salary-unit graphic’s example is arithmetically correct: ₹20,000 per month × 12 paid months = ₹2.4 lakh before deductions. The NIMHANS visual identifies its roughly 150 million estimate as historical public-health need from the 2015–16 survey and explicitly says it does not measure hiring or salary; that distinction matches the [NIMHANS survey report](https://indianmhs.nimhans.ac.in/phase1/Docs/Report2.pdf#page=170).
+- The old generic-fallback and generated-card findings are stale for this route.
 
-**Current images**
+**Open checks**
+1. Inspect all six mobile variants and the social-preview crop.
+2. Render and inspect at 360, 390, 768, and 1366 px, including text size, image placement, and captions.
+3. Verify the article’s salary figures against their cited sources and confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-psychology-india-salary-scope.webp`, `career-in-psychology-india-salary-scope-detail.webp`, `career-in-psychology-india-salary-scope-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-psychology-india-salary-scope-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-psychology-india-salary-scope-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Career in psychology India salary scope: 6 real tracks, RCI rules, and honest…”: sketchbook, case notes, a camera or design samples. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in psychology India salary scope: 6 real tracks, RCI rules…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-psychology-india-salary-scope-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career in psychology India salary scope spans six tracks - clinical, counselling, HR, research, UX, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "career in psychology" is really six different jobs / The RCI rule that decides what you can legally call yourself / The real degree path from BA to registration / The 3 Regulation Zones test before you pick a track / The 6 real psychology career tracks in India
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in psychology India salary scope: 6 real tracks, RCI rules…”
-- Title attribute: At a glance: Career in psychology India salary scope: 6 real tracks…
-- Caption (also keep the key point in the HTML text): Career in psychology India salary scope spans six tracks - clinical, counselling, HR, research, UX, and analytics.
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Why "career in psychology" is really six different jobs” #myth)
-- File: `career-in-psychology-india-salary-scope-asymmetrical-career-psychology-really-six.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Search "career in psychology India salary" and most results give you one number, as if every psychology…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It usually quotes clinical or counselling salary data and applies it to the whole field… / It rarely explains that RCI registration applies to only one of the six tracks, leaving… / It skips the non-clinical tracks almost entirely, even though HR, analytics, and UX… / It treats "scope" as a single yes-or-no question, instead of six separate answers that…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): It rarely explains that RCI registration applies to only one of the six tracks, leaving people to assume the whole field needs a 7-8 year licensing process.
-- Alt: Asymmetrical pros-and-cons comparison for “Why "career in psychology" is really six different jobs”: It usually quotes clinical or…; It rarely explains that RCI……
-- Title attribute: Why "career in psychology" is really six different jobs
-- Caption (also keep the key point in the HTML text): Search "career in psychology India salary" and most results give you one number, as if every psychology graduate ends up in the same chair doing the…
-**V3 — Comparison table** (place after the H2 “The real degree path from BA to registration” #degree)
-- File: `career-in-psychology-india-salary-scope-comparison-real-degree-path-registration.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before comparing tracks, it helps to see the actual sequence of degrees and where each track branches off.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | What it actually… / Row: BA Psychology (3 or 4… | Foundation stage. A… / Row: MA/MSc Psychology (2… | This is where you pick a… / Row: RCI-regulated MA Clinical… | Only needed for the… / Row: RCI registration | The final legal step for… / Row: PhD / UGC-NET / JRF | The academia and research…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage What it actually involves BA Psychology (3 or 4 years) Foundation stage. | A UGC-recognised 4-year BA with 55% marks (50% for SC/ST/OBC) is the RCI-preferred entry route; a 3-year BA can use a bridge course to catch up. | MA/MSc Psychology (2 years) This is where you pick a specialisation - clinical, counselling, industrial-organizational, or general/applied psychology.
-- Alt: Comparison table for “The real degree path from BA to registration”: Stage | What it actually…; BA Psychology (3 or 4… | Foundation…; MA/MSc Psychology (2… | This…
-- Title attribute: The real degree path from BA to registration
-- Caption (also keep the key point in the HTML text): Before comparing tracks, it helps to see the actual sequence of degrees and where each track branches off.
-**V4 — Comparison table** (place after the H2 “Salary by track and experience, side by side” #salary-table)
-- File: `career-in-psychology-india-salary-scope-comparison-salary-track-experience-side.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Bringing all six tracks into one table makes the real spread easier to compare - and shows why "career in…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track | Entry level | Mid-career | Senior level / Row: Organizational psychology… | Rs 4-7 lakh/year (HR… | Rs 8-14 lakh/year (HRBP… | Rs 18-40 lakh/year (large… / Row: UX research | Rs 9.5-13.9 lakh/year… | Close to Rs 13.2… | Rs 20-22 lakh/year (8+… / Row: People analytics | Rs 4.8-8 lakh/year on… | Rs 10-15 lakh/year moving… | Rs 25 lakh/year and above… / Row: Counselling psychology | Rs 20,000-35,000/month… | Rs 6-10 lakh/year with a… | Varies widely by… / Row: Clinical psychology | Rs 15,000-25,000/month… | Rs 40,000-80,000/month… | Rs 80,000-95,000/month…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track Entry level Mid-career Senior level Organizational psychology / HR Rs 4-7 lakh/year (HR analyst, talent acquisition) Rs 8-14 lakh/year (HRBP, people analytics) Rs 18-40 lakh/year (large MNCs, consulting) UX research Rs 9.5-13.9 lakh/year (1-4 yrs experie
-- Alt: Comparison table for “Salary by track and experience, side by side”: Track | Entry level | Mid-career |…; Organizational psychology… | Rs 4-7…; UX research | Rs…
-- Title attribute: Salary by track and experience, side by side
-- Caption (also keep the key point in the HTML text): Bringing all six tracks into one table makes the real spread easier to compare - and shows why "career in psychology India salary scope" cannot be…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Why demand for psychology skills keeps climbing” #demand)
-- File: `career-in-psychology-india-salary-scope-stat-demand-psychology-skills-keeps.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: None of this is a soft, feel-good claim about psychology being "important." It shows up as hard shortage data…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): None of this is a soft, feel-good claim about psychology being "important." It… / What the raw shortage numbers say India has roughly 0.47 registered clinical… / The Indian Council of Medical Research has cited a ratio as thin as one…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The Indian Council of Medical Research has cited a ratio as thin as one psychologist for every 1.3 million people in some readings. | NIMHANS's 2015-16 National Mental Health Survey estimated close to 150 million Indians need active mental health intervention, with 70-92% not receiving proper treatment, depending on the disorder and region. | What the industry growth numbers say Industry estimates put India's mental health sector growth near 16% a year as awareness rises, and one widely cited industry projection set a target of 3 lakh mental health professionals needed by 2025 - a marker already be
-- Alt: Stat panel or bar chart (only the numbers listed) for “Why demand for psychology skills keeps climbing”: None of this is a soft, feel-good…; What the raw shortage…
-- Title attribute: Why demand for psychology skills keeps climbing
-- Caption (also keep the key point in the HTML text): None of this is a soft, feel-good claim about psychology being "important." It shows up as hard shortage data on the clinical side and real hiring…
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes people make picking a psychology track” #mistakes)
-- File: `career-in-psychology-india-salary-scope-mistakes-mistakes-people-make-picking.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the confusion around this degree does not come from psychology being a weak field.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Assuming every psychology job needs RCI registration. RCI registration is a legal… / Committing to the 7-8 year clinical track without checking the current transition rules.… / Picking "clinical" because it sounds most serious, without testing the daily reality.… / Ignoring the non-clinical tracks because "psychology" sounds like only a therapy word.… / Treating one salary number as the whole picture. Salary trackers for the same psychology…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Committing to the 7-8 year clinical track without checking the current transition rules. | The long-standing M.Phil in Clinical Psychology is being replaced by a 2-year RCI-regulated MA, tentatively rolling out from 2026, with limited seats - most universities currently offer around 10 seats per batch. | Organizational psychology inside HR is arguably the highest-paying non-clinical track covered here, with senior professionals at large companies and consulting firms reporting Rs 18-40 lakh a year.
-- Alt: Mistakes versus smarter move panel for “Mistakes people make picking a psychology track”: Assuming every psychology job needs…; Committing to the 7-8 year…
-- Title attribute: Mistakes people make picking a psychology track
-- Caption (also keep the key point in the HTML text): Most of the confusion around this degree does not come from psychology being a weak field.
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-objective-for-computer-science-fresher/
 
