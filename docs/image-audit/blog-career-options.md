@@ -690,82 +690,28 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Is Pilot a Good Career in India? What DGCA's Own Numbers Show  
 **Category:** career-options · **Words:** 6431 · **H2 sections:** 20 · **Search priority:** P1 (0 clicks, 375 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image uses the article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Pilot a Good Career in India? What DGCA's Own Numbers…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-pilot-a-good-career-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What DGCA\”, “The real cost of…”, “FTO vs airline cadet…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed**
+- The route has an illustrated flight-training cover, a route-specific social image, and six authored explainers distributed through the article.
+- Reviewed all six desktop support images and all six mobile variants. The visuals cover pre-training checks, cost, FTO versus airline cadet routes, the fresher hiring queue, the licensing sequence and dated pay examples.
+- Cost and route panels distinguish a CPL from a separate type rating and state that priority placement is not a guaranteed job. The hiring sequence separates long-term fleet demand from an individual’s first-job timing.
+- The pay panel is labelled as an August 2026 Air India snapshot and says it is not a national scale; rank, flying hours, allowances and contracts affect pay.
+- Source markup supplies descriptive alt text and captions. All six support figures have responsive mobile variants; the cover is portrait and is used as the article cover.
 
-**Current images**
+**Open checks**
+1. Render the page at 390 px and 1280 px and check placement, sizing, legibility and layout.
+2. Verify current DGCA licensing and Class 1 medical requirements against official guidance.
+3. Verify the IGRUA fee notice, airline cadet programme fee and terms, training-duration claims, hiring context and Air India pay report against current source material.
+4. Confirm route-specific social metadata and that no generic fallback or page-card imagery is rendered.
+5. Check the latest `Verify site` workflow after the audit update.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 93%, 93%… of the page, i.e. after the article).
+**Current image set**
+- 1 route-specific illustrated portrait cover and 1 social JPG.
+- 6 authored support explainers; all 6 mobile variants were visually reviewed with their desktop counterparts.
+- No visual replacement is indicated by this review. Rendered-page and source checks remain open.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-pilot-a-good-career-in-india.webp`, `is-pilot-a-good-career-in-india-detail.webp`, `is-pilot-a-good-career-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-pilot-a-good-career-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-pilot-a-good-career-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “Is Pilot a Good Career in India? What DGCA's Own Numbers Show”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Pilot a Good Career in India? What DGCA's Own Numbers Show
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-pilot-a-good-career-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is pilot a good career in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is pilot a good career" / What DGCA's own numbers show / The real cost of becoming a pilot in India / "Becoming a pilot" is two very different training routes / Why the "shortage" still leaves freshers waiting
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Pilot a Good Career in India? What DGCA's Own Numbers Show”
-- Title attribute: At a glance: Is Pilot a Good Career in India? What DGCA's Own Numbers…
-- Caption (also keep the key point in the HTML text): Is pilot a good career in India?
-**V2 — Comparison table** (place after the H2 “The real cost of becoming a pilot in India” #the-real-cost)
-- File: `is-pilot-a-good-career-in-india-comparison-real-cost-becoming-pilot.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Almost no flying-school advertisement leads with the full number.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Cost item | Realistic figure | What it actually… / Row: DGCA CPL through a… | Roughly Rs 45-70 lakh | Ground school, 200 hours… / Row: Type rating… | Roughly Rs 15-25 lakh | A CPL alone does not let… / Row: Airline cadet programme… | Roughly Rs 85 lakh to Rs… | Bundles ground school… / Row: What almost nobody… | Months to a few years of… | Between finishing…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Cost item Realistic figure What it actually covers DGCA CPL through a domestic Flying Training Organisation (FTO) Roughly Rs 45-70 lakh Ground school, 200 hours of required flying, exams, and the licence itself. | Type rating (aircraft-specific certification, separate from the CPL) Roughly Rs 15-25 lakh A CPL alone does not let you fly a specific commercial aircraft. | Airline cadet programme (IndiGo, Air India, and similar) Roughly Rs 85 lakh to Rs 1.3 crore Bundles ground school, licence, and type rating into one path with priority placement as a Junior First Officer, not a guaranteed job.
-- Alt: Comparison table for “The real cost of becoming a pilot in India”: Cost item | Realistic figure | What…; DGCA CPL through a… | Roughly Rs…; Type rating… | Roughly…
-- Title attribute: The real cost of becoming a pilot in India
-- Caption (also keep the key point in the HTML text): Almost no flying-school advertisement leads with the full number.
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “"Becoming a pilot" is two very different training routes” #two-routes)
-- File: `is-pilot-a-good-career-in-india-asymmetrical-becoming-pilot-two-very.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Like a few other capital-intensive career paths, the training route matters as much as the destination.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Cheaper on paper (Rs 45-70 lakh for the CPL alone), but you find your own type rating… / Training quality varies enormously. Some FTOs run 3-4 ageing aircraft (many still use the… / No placement pipeline. A CPL from an FTO gets you eligible to apply, not hired. You… / A real, if slower, route for families who cannot fund Rs 1 crore upfront, provided the… / More expensive (Rs 85 lakh to Rs 1.3 crore), but it bundles ground school, CPL, and type…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Independent FTO route Cheaper on paper (Rs 45-70 lakh for the CPL alone), but you find your own type rating, your own first job, and your own way through a crowded, inconsistent training market afterward. | Some FTOs run 3-4 ageing aircraft (many still use the decades-old Cessna 152) for well over a hundred students, which stretches a 12-month flying plan into 2-4 years. | A real, if slower, route for families who cannot fund Rs 1 crore upfront, provided the FTO is vetted hard before a rupee changes hands.
-- Alt: Asymmetrical pros-and-cons comparison for “"Becoming a pilot" is two very different training…”: Cheaper on paper (Rs 45-70 lakh for…; Training quality varies…
-- Title attribute: "Becoming a pilot" is two very different training routes
-- Caption (also keep the key point in the HTML text): Like a few other capital-intensive career paths, the training route matters as much as the destination.
-**V4 — Chronological timeline** (place after the H2 “Why the "shortage" still leaves freshers waiting” #why-the-gap)
-- File: `is-pilot-a-good-career-in-india-chronological-shortage-still-leaves-freshers.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: It is tempting to read "India needs 10,900 more pilots by 2030" as "any fresh CPL holder will get hired…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Airlines hire for immediate operational needs first. A type-rated first officer or an… / Two airline collapses in recent years flooded the market with experienced pilots. Jet… / Fleet-delivery delays slow hiring even when demand is real. Aircraft order books look… / Some airlines have hired foreign captains ahead of Indian freshers when domestic…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “Why the "shortage" still leaves freshers waiting”: Airlines hire for immediate…; Two airline collapses in recent years…; Fleet-delivery…
-- Title attribute: Why the "shortage" still leaves freshers waiting
-- Caption (also keep the key point in the HTML text): It is tempting to read "India needs 10,900 more pilots by 2030" as "any fresh CPL holder will get hired quickly." Reporting through 2024-2025 says…
-**V5 — Linear process chain or roadmap** (place after the H2 “The realistic path from ground school to a first flying job” #the-path)
-- File: `is-pilot-a-good-career-in-india-linear-realistic-path-ground-school.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A more honest version of the timeline looks like this: DGCA ground-school exams across five subjects plus…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A more honest version of the timeline looks like this: DGCA ground-school exams… / A type rating and, often, a genuine waiting period for a first airline seat… / Honest take Flying-school marketing often quotes "12 months" for the full CPL.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Honest take Flying-school marketing often quotes "12 months" for the full CPL. | Reporting on India's actual training industry describes 2-4 years as common once real bottlenecks, aircraft availability, weather days, and Covid-era backlogs that some students are still working through, are factored in.
-- Alt: Linear process chain or roadmap for “The realistic path from ground school to a first…”: A more honest version of the timeline…; A type rating and, often, a…
-- Title attribute: The realistic path from ground school to a first flying job
-- Caption (also keep the key point in the HTML text): A more honest version of the timeline looks like this: DGCA ground-school exams across five subjects plus RTR(A), a Student Pilot Licence, roughly…
-**V6 — Comparison table** (place after the H2 “Real pay, and how the ceiling actually rises” #pay-and-ceiling)
-- File: `is-pilot-a-good-career-in-india-comparison-real-pay-ceiling-actually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The pay story most aspirants hear stops at "first officers earn well." The real ceiling, and the real growth…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Realistic pay | What actually moves… / Row: Junior First Officer… | Roughly Rs 1.5-2.8 lakh a… | This is the pay a… / Row: Senior First Officer /… | Roughly Rs 5-8.5 lakh a… | The real ceiling rise… / Row: Training captain / check… | Above standard captain… | This is the real leverage… / Row: Gulf and international… | Often meaningfully higher… | A genuine option for…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Realistic pay What actually moves you here Junior First Officer (fresh, type-rated, entry-level) Roughly Rs 1.5-2.8 lakh a month (about Rs 18-33 lakh a year) at major domestic carriers This is the pay a completed cadet or FTO graduate actually starts at  | Senior First Officer / Captain (P1-rated, several years in) Roughly Rs 5-8.5 lakh a month (about Rs 60 lakh to over Rs 1 crore a year) The real ceiling rise happens here: command upgrade, seniority, and aircraft type all move pay significantly, but this level 
-- Alt: Comparison table for “Real pay, and how the ceiling actually rises”: Stage | Realistic pay | What actually…; Junior First Officer… | Roughly Rs…; Senior First…
-- Title attribute: Real pay, and how the ceiling actually rises
-- Caption (also keep the key point in the HTML text): The pay story most aspirants hear stops at "first officers earn well." The real ceiling, and the real growth path, lives a few steps further along…
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
+**Done when:** the rendered page and social metadata match this inventory, image text agrees with verified article claims, and all open checks are resolved.
 
 ### /blog/career-options/is-sales-a-good-career/
 
