@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^how-to-price-work-done-with-ai$/, "Billing by the hour turns faster work into lower income, and a draft anyone can make will not hold its price.", "Price the finished result, check it against all your hours and change the offer if the client can do it alone.", ["Time one whole job with checking.","Keep the price above your floor.","Trade something for any discount."]),
+  R(/^ai-automation-services-to-sell-to-small-businesses$/, "Selling a chatbot is weak when the owner can get the same from a free app, and support hours can eat the fee.", "Sell one counted result to one type of business, with a setup fee and a monthly fee.", ["Ask ten owners what last went wrong.","Do the job by hand once, then automate a step.","Count only payments or signed agreements."]),
+  R(/^skills-ai-cannot-check-for-you$/, "Do not pay to produce work you cannot judge.", "Pick a skill where you can check the result against something separate and answer for it.", ["Write what would prove one task right.","Check it outside the chat.","Record the mistake you caught."]),
   R(/^buying-a-small-business-in-india-checklist$/, "A business for sale can be a job with a price tag, especially if customers leave with the owner.", "Pay only for profit you can prove after someone is paid to do the seller’s work.", ["Match sales to bank and tax records.","Ask whether it runs while the owner is away.","Imagine it failed and fix the likely reasons."]),
   R(/^profit-share-offer-at-work-what-to-ask$/, "A percentage is worth nothing to plan on until profit is defined in writing.", "Keep the salary you need and treat the share as extra until past figures show what it pays.", ["Get the profit definition and last year’s figures.","Work out a normal, weak and loss year.","Ask if you would take the role with no payout."]),
   R(/^should-i-join-an-early-startup-for-ownership$/, "Most startups fail, so shares are a chance, not a plan.", "Join only if the job is worth it with the shares at zero.", ["Name what the role will teach you.","Check who pays the company and how long money lasts.","Get share and vesting terms in writing."]),
@@ -214,6 +217,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "how-to-price-work-done-with-ai": "Pricing AI-assisted work",
+  "ai-automation-services-to-sell-to-small-businesses": "Selling AI automation",
+  "skills-ai-cannot-check-for-you": "Skills AI cannot check",
   "buying-a-small-business-in-india-checklist": "Buying a business",
   "profit-share-offer-at-work-what-to-ask": "Profit share offers",
   "should-i-join-an-early-startup-for-ownership": "Joining an early startup",

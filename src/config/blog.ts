@@ -9818,6 +9818,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
+    categorySlug: 'freelancing-business',
+    slug: 'how-to-price-work-done-with-ai',
+    title: "How to Price Work Done With AI: Keep Your Fee Fair",
+    description:
+      "How to price work done with AI: charge for the result, count checking time and stay above your floor. A free calculator shows what a job pays now.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'ai-automation-services-to-sell-to-small-businesses',
+    title: "AI Automation Services to Sell to Small Businesses: 7 Offers",
+    description:
+      "AI automation services to sell to small businesses: enquiry replies, fee reminders, quote follow-up and more. Check your price and running costs free.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 9,
+  },
+  {
+    categorySlug: 'ai-future',
+    slug: 'skills-ai-cannot-check-for-you',
+    title: "Skills AI Cannot Check for You: 7 Kinds Worth Building",
+    description:
+      "Skills AI cannot check for you are proved at a place, with a person, in records or by payment. Test one task, then see 7 kinds and what to practise.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
