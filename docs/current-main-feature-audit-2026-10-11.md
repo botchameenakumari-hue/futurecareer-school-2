@@ -118,3 +118,14 @@ The operating defaults for the still-open research, database and school-product 
 ## Explicit non-claims
 
 This audit does not claim that all 118 proposed new tools exist. It does not claim that the 20 research reports or 15 first-party datasets exist. It does not claim cross-device tracker persistence, external evidence verification, validated career-fit scores, real-student testing, or a comprehensive career database. Those are separate requirements and remain open until the necessary product scope, data and validation evidence exist. The user-validation execution protocol is documented at `docs/assessment-user-validation-protocol.md`, but no participant results have been collected or published.
+
+
+## Current count refresh — 30 December 2026
+
+The GitHub Verify site run for commit e18b4da completed the production build and image scan before stopping at this document's stale count check. Its output recorded 1,801 HTML files, 1,464 sitemap locations, and 1,460 source page entry files (including 52 assessment entries and 36 tool-page entries). The rendered scan covered 1,494 pages.
+
+- Internal URL check across 1,800 pages.
+- Page-media check across 1,494 pages.
+- Strict image audit across 1,494 pages with zero issues, including all 1,096 rendered blog articles.
+
+The full Verify site gate should be rerun after this count refresh; the figures above are build output, not a claim that the entire gate passed.

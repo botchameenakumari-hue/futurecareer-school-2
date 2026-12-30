@@ -1291,82 +1291,25 @@ The hero matches the research theme through field notes, a city map, interview m
 
 **H1:** Career in social media management India: 3 real lanes, real pay, and what AI changed  
 **Category:** career-options · **Words:** 4615 · **H2 sections:** 15 · **Search priority:** P2 (0 clicks, 70 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT; RESPONSIVE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in social media management India: 3 real lanes, real…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-social-media-management-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Lane 1: Agency social…”, “Lane 3: Freelance or…”, “The skill stack that…”, “How AI is actually…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The source already contained an article-specific hero and five section visuals. I kept those files and added portrait mobile SVG versions for the five explainers. The source selects each mobile version at widths up to 640 px. This route has six authored visuals total; the social preview remains route-specific.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+- **Three lanes:** the summary maps agency, in-house, and freelance work to their entry and stability trade-offs.
+- **Daily pressure:** a separate comparison shows multi-client deadlines, single-brand reputation ownership, and freelance client-finding responsibilities.
+- **Freelance pricing:** four scope levels keep management fees distinct from client ad spend and show hourly/project work separately.
+- **Demand:** the panel repeats the article's FY 2024–25 and 2026 digital-ad-spend figures and labels them as market estimates.
+- **Portfolio proof:** a four-step sequence moves from a documented account to a case study, portfolio, and visible revision process.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-social-media-management-india.webp`, `career-in-social-media-management-india-detail.webp`, `career-in-social-media-management-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-social-media-management-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-social-media-management-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Career in social media management India: 3 real lanes, real pay, and what AI…”: sketchbook, case notes, a camera or design samples. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in social media management India: 3 real lanes, real pay, and…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-social-media-management-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career in social media management India spans agency, in-house, and freelance lanes with different pay and AI…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "social media manager" is really three different jobs / The 3 Lanes test: agency vs in-house vs freelance / Lane 1: Agency social media manager / Lane 2: In-house or brand-side manager / Lane 3: Freelance or solo social media manager
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in social media management India: 3 real lanes, real pay, and…”
-- Title attribute: At a glance: Career in social media management India: 3 real lanes…
-- Caption (also keep the key point in the HTML text): Career in social media management India spans agency, in-house, and freelance lanes with different pay and AI risk.
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Why "social media manager" is really three different jobs” #myth)
-- File: `career-in-social-media-management-india-asymmetrical-social-media-manager-really.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Search "career in social media management India" and most results give you one job title, one salary figure…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It quotes one blended salary number that mixes agency stipends, in-house corporate pay… / It treats "posting content" as the whole job, when paid-ads strategy and analytics are… / It rarely explains that agencies hire freshers far more readily than in-house brand teams… / It skips how differently AI is reshaping each lane - a generalist agency coordinator…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Search "career in social media management India" and most results give you one job title, one salary figure, and a list of soft skills like "creativity" and "communication." That description could apply to a fresher posting Instagram Reels for a local bakery, 
-- Alt: Asymmetrical pros-and-cons comparison for “Why "social media manager" is really three different…”: It quotes one blended salary number…; It treats "posting content"…
-- Title attribute: Why "social media manager" is really three different jobs
-- Caption (also keep the key point in the HTML text): Search "career in social media management India" and most results give you one job title, one salary figure, and a list of soft skills like…
-**V3 — Comparison table** (place after the H2 “Salary by lane and experience, side by side” #salary-table)
-- File: `career-in-social-media-management-india-comparison-salary-lane-experience-side.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Bringing all three lanes into one table makes the real spread easier to compare - and shows why one blended…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Lane | Entry level (0-2 yrs) | Mid-career (3-5 yrs) | Senior level (5-8+… / Row: Agency social media… | Rs 15,000-35,000/month… | Rs 45,000-85,000/month… | Rs 85,000-1,50,000/month… / Row: In-house or brand-side… | Rs 20,000-35,000/month… | Rs 50,000-90,000/month… | Rs 90,000-1,60,000+/month… / Row: Freelance or solo operator | Rs 10,000-35,000/month… | Rs 15,000-50,000/month… | Rs 30,000-2,50,000/month…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Bringing all three lanes into one table makes the real spread easier to compare - and shows why one blended salary figure cannot answer "what does a career in social media management pay in India." Lane Entry level (0-2 yrs) Mid-career (3-5 yrs) Senior level (
-- Alt: Comparison table for “Salary by lane and experience, side by side”: Lane | Entry level (0-2 yrs) |…; Agency social media… | Rs…; In-house or brand-side… | Rs…
-- Title attribute: Salary by lane and experience, side by side
-- Caption (also keep the key point in the HTML text): Bringing all three lanes into one table makes the real spread easier to compare - and shows why one blended salary figure cannot answer "what does a…
-**V4 — Comparison table** (place after the H2 “What freelance social media management actually pays per client” #freelance-pricing)
-- File: `career-in-social-media-management-india-comparison-freelance-social-media-management.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Freelance pricing in India is genuinely wide, mostly because "social media management" can mean anything from…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Service level | What it typically… / Row: Organic-only management… | Rs 10,000-35,000 a month… / Row: Organic plus paid ad… | Rs 15,000-1,50,000 a… / Row: Comprehensive management… | Rs 30,000-2,50,000 a… / Row: Hourly or project-based… | Rs 1,150-2,900 an hour…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Service level What it typically costs a client Organic-only management, small business Rs 10,000-35,000 a month per client - content calendar, posting, and basic community replies, no paid ads. | Organic plus paid ad strategy Rs 15,000-1,50,000 a month in management fees, separate from the actual ad-spend budget the client pays to Meta or Google directly. | Comprehensive management, larger accounts Rs 30,000-2,50,000 a month for full-funnel work - strategy, content, paid campaigns, and reporting for one client.
-- Alt: Comparison table for “What freelance social media management actually pays…”: Service level | What it typically…; Organic-only management… | Rs…; Organic plus paid…
-- Title attribute: What freelance social media management actually pays per client
-- Caption (also keep the key point in the HTML text): Freelance pricing in India is genuinely wide, mostly because "social media management" can mean anything from a light organic-only package to a full…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Why demand keeps climbing in India” #demand)
-- File: `career-in-social-media-management-india-stat-demand-keeps-climbing-india.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is not a soft, feel-good claim about "social media being important." It shows up as hard ad-spend data…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is not a soft, feel-good claim about "social media being important." It… / What the ad-spend numbers say India's digital advertising spend crossed roughly… / Digital ad spend is forecast to keep climbing toward Rs 69,000+ crore by 2026…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What the ad-spend numbers say India's digital advertising spend crossed roughly Rs 40,800 crore in FY 2024-25, up close to 29% year-on-year, and social media plus online video together already account for well over half of that digital spend. | Digital ad spend is forecast to keep climbing toward Rs 69,000+ crore by 2026, and social advertising is on track to overtake television as India's single largest ad format within the next few years.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Why demand keeps climbing in India”: This is not a soft, feel-good claim…; What the ad-spend numbers say…
-- Title attribute: Why demand keeps climbing in India
-- Caption (also keep the key point in the HTML text): This is not a soft, feel-good claim about "social media being important." It shows up as hard ad-spend data and a clear, documented shift in hiring…
-**V6 — Linear process chain or roadmap** (place after the H2 “How to build proof of work with zero experience” #portfolio)
-- File: `career-in-social-media-management-india-linear-build-proof-work-zero.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once you know your target lane, the degree stops mattering and what you can actually show starts mattering…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Grow one real account, even a small one. Pick your own niche or a hypothetical brand and… / Turn free or discounted work into a case study, not just a testimonial. A testimonial… / Build a simple portfolio site or one strong document. A basic personal site, a Notion… / Show your process, not just your output. Anyone can post a pretty final graphic. Show the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “How to build proof of work with zero experience”: Grow one real account, even a small…; Turn free or discounted work into a……
-- Title attribute: How to build proof of work with zero experience
-- Caption (also keep the key point in the HTML text): Once you know your target lane, the degree stops mattering and what you can actually show starts mattering completely.
+**Still open**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+1. Review the desktop and mobile artwork directly and check the rendered article at 360, 390, 768, and 1366 px for readability, image placement, scaling, and caption wrapping.
+2. Verify the digital-ad-spend figures, forecast, and salary ranges against the article's cited primary sources before treating them as current.
 
----
+**Decision:** retain the current desktop artwork and route-specific social preview. The new mobile versions preserve the article's content while giving each dense explainer a portrait layout. No new desktop hero is proposed.
+
 
 ### /blog/career-options/career-options-after-12th-commerce/
 
