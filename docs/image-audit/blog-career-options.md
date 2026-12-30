@@ -545,75 +545,20 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/how-to-become-a-teacher-trainer-india/
 
 **H1:** How to Become a Teacher Trainer in India: A Real Career Path Guide  
-**Category:** career-options · **Words:** 3658 · **H2 sections:** 11 · **Search priority:** P1 (8 clicks, 334 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTWORK REVIEWED; SOURCE AND RESPONSIVE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “How to Become a Teacher Trainer in India: A Real Career…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/how-to-become-a-teacher-trainer-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What a teacher trainer…”, “Where teacher trainer…”, “The 4-step…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- Current source contains one article-specific editorial cover, four supporting visuals with mobile sources, and its own social-preview image. I reviewed all five desktop images.
+- The cover depicts teacher-educator peer learning. Supporting visuals cover the entry decisions, the full session-to-classroom work cycle, employer-specific pay lanes, and skills paired with reviewable evidence.
+- The salary panel separates government, higher-education and private-school pay structures from the corporate-trainer proxy. Its image labels the proxy role, profile count, data date, and distinct base-pay, percentile, and total-compensation measures; it does not promise teacher-trainer pay.
+- The old generic-fallback and generated-card findings are stale for this route.
 
-**Current images**
+**Open checks**
+1. Inspect the four mobile variants, including the pay-panel PNG, and the social-preview crop.
+2. Render and inspect at 360, 390, 768, and 1366 px, including all figures and captions.
+3. Verify the PayScale proxy values and qualification guidance against their cited primary/current sources; confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 89%, 90%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `how-to-become-a-teacher-trainer-india.webp`, `how-to-become-a-teacher-trainer-india-detail.webp`, `how-to-become-a-teacher-trainer-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `how-to-become-a-teacher-trainer-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `how-to-become-a-teacher-trainer-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “How to Become a Teacher Trainer in India: A Real Career Path Guide”: a laptop with a live project, job description printouts, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: How to Become a Teacher Trainer in India: A Real Career Path Guide
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `how-to-become-a-teacher-trainer-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: How to become a teacher trainer in India: the classroom experience you need first, the B.Ed/M.Ed and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to how to become a teacher trainer in India / What a teacher trainer actually does, day to day / Where teacher trainer roles actually exist / The 4-step qualification path most teacher trainers actually follow / Realistic pay by employer type
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “How to Become a Teacher Trainer in India: A Real Career Path Guide”
-- Title attribute: At a glance: How to Become a Teacher Trainer in India: A Real Career…
-- Caption (also keep the key point in the HTML text): How to become a teacher trainer in India: the classroom experience you need first, the B.Ed/M.Ed and certification route, where these roles actually…
-**V2 — Chronological timeline** (place after the H2 “What a teacher trainer actually does, day to day” #what-it-is)
-- File: `how-to-become-a-teacher-trainer-india-chronological-teacher-trainer-actually-day.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Strip away the title and the real work usually falls into a few repeating buckets, whichever employer you…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Running workshops or induction sessions that introduce new teachers, or all teachers, to… / Observing live classes and giving specific, actionable feedback, not generic praise or… / Designing training content: session plans, practice activities, and assessment tools that… / Supporting teachers one-on-one after a training session, since a single workshop rarely… / Reporting on training outcomes, whether that is a government CPD completion record, a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “What a teacher trainer actually does, day to day”: Running workshops or induction…; Observing live classes and giving…; Designing…
-- Title attribute: What a teacher trainer actually does, day to day
-- Caption (also keep the key point in the HTML text): Strip away the title and the real work usually falls into a few repeating buckets, whichever employer you work for: Running workshops or induction…
-**V3 — Linear process chain or roadmap** (place after the H2 “The 4-step qualification path most teacher trainers actually follow” #protocol)
-- File: `how-to-become-a-teacher-trainer-india-linear-step-qualification-path-most.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The exact certificates differ by lane, but the sequence itself is consistent across almost every real route…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The exact certificates differ by lane, but the sequence itself is consistent… / 01 Teach in a real classroom first, usually 3-5+ years Almost every… / Government teacher-educator posts, school-chain trainer roles, and most ed-tech…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): NCTE qualification norms (postgraduate degree and M.Ed, both with minimum 55% marks, for Assistant Professor level in teacher-education institutions, with a Ph.D and 8-10 years of experience required for Associate Professor and Professor levels) apply specific | A second, later stage follows: permanent DIET/SCERT teacher-educator posts are filled through competitive State PSC recruitment against a limited number of sanctioned posts, and moving from Assistant Professor to Associate Professor or Professor in a B.Ed/M.Ed
-- Alt: Linear process chain or roadmap for “The 4-step qualification path most teacher trainers…”: The exact certificates differ by…; 01 Teach in a real classroom first……
-- Title attribute: The 4-step qualification path most teacher trainers actually follow
-- Caption (also keep the key point in the HTML text): The exact certificates differ by lane, but the sequence itself is consistent across almost every real route into this work.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Realistic pay by employer type” #pay)
-- File: `how-to-become-a-teacher-trainer-india-stat-realistic-pay-employer-type.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: There is no single "teacher trainer salary" in India, because the four lanes sit on entirely different pay…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): There is no single "teacher trainer salary" in India, because the four lanes… / Here is the honest range by employer type. / Government (DIET/SCERT/BRC/CRC) Recruitment usually runs through the state…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): B.Ed/M.Ed college faculty NCTE norms set Assistant Professor at a relevant master's degree plus M.Ed, both with minimum 55% marks; Associate Professor and Professor levels add a Ph.D in education and 8-10 years of teaching experience. | Directionally, Payscale India data for training-instructor roles shows an average around Rs 4.4 lakh a year, with early-career pay near Rs 2.4 lakh, and experienced trainers reaching Rs 7-9.7 lakh depending on company, seniority, and whether the role includes 
-- Alt: Stat panel or bar chart (only the numbers listed) for “Realistic pay by employer type”: There is no single "teacher trainer…; Here is the honest range by employer……
-- Title attribute: Realistic pay by employer type
-- Caption (also keep the key point in the HTML text): There is no single "teacher trainer salary" in India, because the four lanes sit on entirely different pay structures.
-**V5 — Skill map** (place after the H2 “The skills and proof that make you a stronger candidate, beyond the…” #skills)
-- File: `how-to-become-a-teacher-trainer-india-skill-skills-proof-make-stronger.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Meeting the qualification bar in the 4-step path above gets your application read.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Facilitation skill, not just subject knowledge: the ability to hold a room of… / Proof of work over credentials alone: a documented before/after from one workshop you… / Communication and written content design: most trainer roles eventually require you to… / Digital comfort: ed-tech and many private-school programmes now run training partly… / Market positioning: a trainer known for one specific, defensible strength, say…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Skill map for “The skills and proof that make you a stronger…”: Facilitation skill, not just subject…; Proof of work over credentials alone…; Communication and…
-- Title attribute: The skills and proof that make you a stronger candidate, beyond the…
-- Caption (also keep the key point in the HTML text): Meeting the qualification bar in the 4-step path above gets your application read.
-
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/is-bams-a-good-career-option/
 
