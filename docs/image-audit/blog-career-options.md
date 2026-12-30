@@ -1501,83 +1501,27 @@ The hero and diagrams match the branch-focused article. The PSU and salary compa
 ### /blog/career-options/career-options-for-pcb-with-psychology/
 
 **H1:** Career options for PCB with psychology: psychiatrist or psychologist, mapped honestly  
-**Category:** career-options · **Words:** 5170 · **H2 sections:** 16 · **Search priority:** P2 (1 clicks, 117 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 5170 · **H2 sections:** 18 · **Search priority:** P2 (1 click, 117 impressions)  
+**Status: AMBER — AUTHORED VISUALS PRESENT; RESPONSIVE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options for PCB with psychology: psychiatrist or…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-for-pcb-with-psychology*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why PCB with psychology…”, “Taking Psychology…”, “The real fork…”, “Where your Biology pays…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The page source already contained an article-specific hero and six route-specific explainers. I retained the existing artwork and added mobile layouts for all six support figures, selected at widths up to 640 px. The article now points readers to RCI's current course nomenclature and recognition lists. The mobile route diagram uses the current title “Master in Clinical Psychology” (M.Clin.Psy) and keeps cohort-specific course checks visible.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
+- **Two-route overview:** separates psychiatry's medical route from psychology study and regulated clinical training.
+- **Decision fork:** compares the kind of daily work, training runway, and registration checks.
+- **Psychiatry sequence:** PCB and NEET-UG, MBBS, NEET-PG, specialty training, and registration.
+- **Clinical psychology sequence:** undergraduate psychology, postgraduate study, the RCI course, and CRR/practice-scope checks.
+- **Mistake check:** separates status and fallback assumptions from course recognition, intake, and role evidence.
+- **Cost panel:** compares total fees, training time, seat competition, and time before income without adding a new cost estimate.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-for-pcb-with-psychology.webp`, `career-options-for-pcb-with-psychology-detail.webp`, `career-options-for-pcb-with-psychology-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-for-pcb-with-psychology-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-for-pcb-with-psychology-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a Class 12 or first-year medical aspirant, a quiet public library table. Props that belong to “Career options for PCB with psychology: psychiatrist or psychologist, mapped…”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options for PCB with psychology: psychiatrist or psychologist…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-for-pcb-with-psychology-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options for PCB with psychology split into two real routes - psychiatry (MBBS/NEET) and psychology…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why PCB with psychology is its own question / Taking Psychology alongside PCB in 11th and 12th / The real fork: psychiatrist or psychologist / BA Psychology vs BSc Psychology for a PCB background / Where your Biology pays off: neuropsychology and neuroscience
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options for PCB with psychology: psychiatrist or psychologist…”
-- Title attribute: At a glance: Career options for PCB with psychology: psychiatrist or…
-- Caption (also keep the key point in the HTML text): Career options for PCB with psychology split into two real routes - psychiatry (MBBS/NEET) and psychology (BA/BSc/RCI).
-**V2 — Self-assessment checklist** (place after the H2 “The real fork: psychiatrist or psychologist” #the-fork)
-- File: `career-options-for-pcb-with-psychology-self-real-fork-psychiatrist-psychologist.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the decision that most PCB-and-psychology content skips entirely, and it is the one that actually…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You stay on the medical route: 12th PCB with Biology, NEET-UG, MBBS, then NEET-PG into MD… / You become a doctor first. Psychiatry is a specialisation you choose after MBBS, the same… / You can prescribe medication, order and read brain scans, and admit patients - a… / The runway is long and the seats are genuinely scarce at the postgraduate stage, not just… / You leave the medical/NEET route: BA or BSc Psychology, then MA/MSc, with a further…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “The real fork: psychiatrist or psychologist”: You stay on the medical route: 12th…; You become a doctor first. Psychiatry…; You can…
-- Title attribute: The real fork: psychiatrist or psychologist
-- Caption (also keep the key point in the HTML text): This is the decision that most PCB-and-psychology content skips entirely, and it is the one that actually matters most.
-**V3 — Comparison table** (place after the H2 “The psychiatry route in full” #psychiatry-track)
-- File: `career-options-for-pcb-with-psychology-comparison-psychiatry-route-full.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If you are leaning toward staying on the medical route, here is the complete stage-by-stage runway, not just…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | What it actually… / Row: 12th PCB with Biology… | The same entry gate as… / Row: MBBS (5.5 years including… | A general medical degree.… / Row: NEET-PG | A second, separately… / Row: MD Psychiatry (3 years)… | Roughly 900 MD Psychiatry… / Row: Registration and practice | Registration with the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The math behind the 9-12 year range: MBBS runs about 5.5 years including internship, and MD Psychiatry adds 3 more - roughly 8.5 years if you clear NEET-PG on your first attempt. | Most aspirants need one or more extra years of NEET-PG preparation given the competition for a psychiatry seat, which is what stretches the realistic range closer to 10-12 years for many students. | MBBS (5.5 years including internship) A general medical degree.
-- Alt: Comparison table for “The psychiatry route in full”: Stage | What it actually…; 12th PCB with Biology… | The same…; MBBS (5.5 years including… | A…
-- Title attribute: The psychiatry route in full
-- Caption (also keep the key point in the HTML text): If you are leaning toward staying on the medical route, here is the complete stage-by-stage runway, not just the headline "become a doctor" version.
-**V4 — Comparison table** (place after the H2 “The clinical psychology route in full” #clinical-track)
-- File: `career-options-for-pcb-with-psychology-comparison-clinical-psychology-route-full.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If you are leaning toward the psychology side instead, here is the complete stage-by-stage runway to RCI…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | What it actually… / Row: BA or BSc Psychology (3-4… | Your foundation stage. A… / Row: MA or MSc Psychology (2… | This is where you choose… / Row: RCI-regulated MA Clinical… | This programme replaced… / Row: RCI registration | Registration on the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage What it actually involves BA or BSc Psychology (3-4 years) Your foundation stage. | A 4-year UGC-recognised BA/BSc with roughly 50% marks is the RCI-preferred entry point; a 3-year degree can usually bridge in with an additional course. | MA or MSc Psychology (2 years) This is where you choose a specialisation - clinical, counselling, or general/applied psychology.
-- Alt: Comparison table for “The clinical psychology route in full”: Stage | What it actually…; BA or BSc Psychology (3-4… | Your…; MA or MSc Psychology (2… | This is…
-- Title attribute: The clinical psychology route in full
-- Caption (also keep the key point in the HTML text): If you are leaning toward the psychology side instead, here is the complete stage-by-stage runway to RCI registration.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes PCB students make with this decision” #mistakes)
-- File: `career-options-for-pcb-with-psychology-mistakes-mistakes-pcb-students-make.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the confusion around this choice does not come from either field being weak.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Choosing MBBS-psychiatry only because "doctor" sounds safer to the family. Psychiatry is… / Picking Clinical Psychology as a "softer" fallback from a failed NEET attempt. The… / Assuming every psychology-adjacent career needs RCI registration. RCI registration is a… / Ignoring the BSc Psychology route because "Psychology sounds like an Arts subject". BSc… / Comparing psychiatry and psychology pay using one number from either side. A…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Psychiatry is one of the least crowded MD specialisations to enter once you clear NEET-PG, but it still sits behind two national exams and roughly 900 seats nationwide. | The RCI-regulated MA Clinical Psychology route has its own real bottleneck - roughly 10 seats per batch at most universities.
-- Alt: Mistakes versus smarter move panel for “Mistakes PCB students make with this decision”: Choosing MBBS-psychiatry only because…; Picking Clinical Psychology as a……
-- Title attribute: Mistakes PCB students make with this decision
-- Caption (also keep the key point in the HTML text): Most of the confusion around this choice does not come from either field being weak.
-**V6 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “What each route actually costs” #budget)
-- File: `career-options-for-pcb-with-psychology-stat-each-route-actually-costs.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Cost is one of the sharpest, most concrete differences between the two sides of this fork - worth seeing in…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Government MBBS seats are relatively low-cost but extremely competitive through NEET-UG… / NEET-PG competition adds years of preparation time and cost before the MD Psychiatry… / The total runway - roughly 9-12 years - means income starts far later than almost any… / BA/BSc Psychology fees at most government and mid-tier private colleges typically run far… / The RCI-regulated MA Clinical Psychology stage has limited seats, which is a competition…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The MBBS-psychiatry cost reality Government MBBS seats are relatively low-cost but extremely competitive through NEET-UG; private and deemed MBBS seats commonly run from roughly Rs 50 lakh to well over Rs 1 crore for the full course. | The total runway - roughly 9-12 years - means income starts far later than almost any other path on this page. | The psychology-route cost reality BA/BSc Psychology fees at most government and mid-tier private colleges typically run far below medical college fees - often in the range of Rs 15,000 to Rs 1.5 lakh a year depending on the institution.
-- Alt: Stat panel or bar chart (only the numbers listed) for “What each route actually costs”: Government MBBS seats are relatively…; NEET-PG competition adds years of……
-- Title attribute: What each route actually costs
-- Caption (also keep the key point in the HTML text): Cost is one of the sharpest, most concrete differences between the two sides of this fork - worth seeing in full before you commit.
+**Still open**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+1. Inspect the desktop and mobile artwork directly and check the rendered page at 360, 390, 768, and 1366 px for legibility, layout, scaling, overflow, and caption wrapping.
+2. Verify the full route sequence, course intake and recognition, seat data, and compensation figures against current official RCI/NMC notices and live sources. RCI's May 3, 2026 nomenclature memorandum is now linked in the article; course names apply by intake as stated by RCI.
 
----
+**Decision:** keep the existing hero and desktop explainers. The mobile variants preserve the route distinctions while using RCI's current course name and cohort-specific verification prompt.
+
 
 ### /blog/career-options/career-options-for-people-good-at-communication-india/
 
