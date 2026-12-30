@@ -771,84 +771,32 @@ I inspected the cover, social crop, all six desktop explainers and all six mobil
 ### /blog/career-options/pcb-career-options-without-maths/
 
 **H1:** Career options with PCB without Maths: what's blocked and what's wide open  
-**Category:** career-options · **Words:** 5380 · **H2 sections:** 18 · **Search priority:** P1 (3 clicks, 622 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1 (3 clicks, 622 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options with PCB without Maths: what's blocked and…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/pcb-career-options-without-maths*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Which situation is…”, “What”, “Hard-blocked without…”, “Open on paper…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The old RED findings are stale. The article source uses an illustrated PCB and biology cover, a matching route-specific social crop, six authored explainers with mobile versions, and two additional route-specific SVG diagrams. It no longer references the listed category fallback or page-card visuals.
 
-**Current images**
+- **Cover and social crop:** a biology notebook, stethoscope, microscope details and plant specimen connect health and science routes; the landscape crop preserves the subject.
+- **At-a-glance map:** separates hard-blocked, quant-heavy, open and bridge options. Desktop and mobile retain the four groups and the qualification caveats.
+- **Situation flow:** distinguishes formal eligibility, exam quantitative skills and data-bridge routes. Both versions preserve the “check the current rule” caveat.
+- **Eligibility and exam skills:** the SVG states that course admission rules and exam skills are different checks.
+- **Bridge fit check:** the SVG separates prerequisites, maths practice and testing personal fit.
+- **Data-bridge comparison:** compares IIT Madras BS Data Science and university-specific BCA routes, including entry filters and work to build. Its caption links to the official IIT Madras admissions page.
+- **Full route map:** compares ten route buckets by Maths status and reality check, including a separate JSO caveat for SSC.
+- **Parent fact-check:** lays out five checks before committing money: marksheet, gate, fit, bridge effort and proof of work.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+I inspected the cover, social crop, all six authored desktop visuals and their six mobile versions, plus the two SVG diagrams. The copy is readable and the mobile artwork retains its full decision steps. The two SVG diagrams are portrait formats and used directly without separate source-set variants.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `pcb-career-options-without-maths.webp`, `pcb-career-options-without-maths-detail.webp`, `pcb-career-options-without-maths-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `pcb-career-options-without-maths-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `pcb-career-options-without-maths-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a Class 12 or first-year medical aspirant, a classroom desk after hours. Props that belong to “Career options with PCB without Maths: what's blocked and what's wide open”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options with PCB without Maths: what's blocked and what's wide…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `pcb-career-options-without-maths-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options with PCB without Maths: which exams and degrees are blocked, which stay open, and the honest…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Which situation is actually yours / What "no Maths" really changes / Hard-blocked without Maths / Open on paper, quant-heavy in practice / Fully open without Maths
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options with PCB without Maths: what's blocked and what's wide…”
-- Title attribute: At a glance: Career options with PCB without Maths: what's blocked…
-- Caption (also keep the key point in the HTML text): Career options with PCB without Maths: which exams and degrees are blocked, which stay open, and the honest bridge routes into data-adjacent work.
-**V2 — Decision tree by situation** (place after the H2 “Which situation is actually yours” #situation)
-- File: `pcb-career-options-without-maths-decision-situation-actually-yours.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "What can I actually do with PCB and no Maths?" usually turns out to be three different questions bundled…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): "What can I actually do with PCB and no Maths?" usually turns out to be three… / One version is: which exams and degrees are simply closed to me. / Another is: which of the "hard" exams are secretly fine, just uncomfortable.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “Which situation is actually yours”: "What can I actually do with PCB and…; One version is: which exams and…; Another is: which of…
-- Title attribute: Which situation is actually yours
-- Caption (also keep the key point in the HTML text): "What can I actually do with PCB and no Maths?" usually turns out to be three different questions bundled into one worry.
-**V3 — Framework cards** (place after the H2 “What "no Maths" really changes” #what-changes)
-- File: `pcb-career-options-without-maths-framework-maths-really-changes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the fact that resolves most of the anxiety in this decision.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): "Without Maths, half your career options are gone" — vague, and mostly wrong once you… / "CAT and banking exams need Maths, so forget them" — they need a quantitative-aptitude… / "Data careers are only for Maths-stream students" — true for the JEE-linked engineering… / "Law, humanities, and government jobs are only for students who couldn't do Maths" — a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): A missing Mathematics subject on your Class 12 marksheet blocks a short, specific list of eligibility rules — not your career in general.
-- Alt: Framework cards for “What "no Maths" really changes”: "Without Maths, half your career…; "CAT and banking exams need Maths, so…; "Data careers are only for…
-- Title attribute: What "no Maths" really changes
-- Caption (also keep the key point in the HTML text): Here is the fact that resolves most of the anxiety in this decision.
-**V4 — Linear process chain or roadmap** (place after the H2 “The honest middle ground: bridge and foundation-Maths routes” #bridge-routes)
-- File: `pcb-career-options-without-maths-linear-honest-middle-ground-bridge.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Between "hard-blocked" and "fully open" sits a real, honest third category — data-adjacent work that does not…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): IIT Madras' BS in Data Science and Applications accepts anyone who has passed Class 12 in… / The catch is a genuine filter, not a formality: after a one-month foundation-level… / Foundation and bridge Mathematics courses — from structured online platforms to a target… / BCA is the other well-known no-Maths tech route, accepted without Mathematics at most…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “The honest middle ground: bridge and foundation-Maths…”: IIT Madras' BS in Data Science and…; The catch is a genuine filter…
-- Title attribute: The honest middle ground: bridge and foundation-Maths routes
-- Caption (also keep the key point in the HTML text): Between "hard-blocked" and "fully open" sits a real, honest third category — data-adjacent work that does not need JEE-level Maths, but is not free…
-**V5 — Comparison table** (place after the H2 “The full path map, compared” #full-map)
-- File: `pcb-career-options-without-maths-comparison-full-path-map-compared.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Ten buckets, one table, so you can see the whole landscape at once instead of reading ten separate verdicts.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Maths status | Reality check / Row: JEE Main B.E./B.Tech… | Hard-blocked | Mathematics is compulsory… / Row: JEE Main B.Arch… | Hard-blocked | All three name… / Row: BA/BSc Economics (Hons)… | Mostly blocked | Delhi University and… / Row: NEET-UG, MBBS, BDS… | Fully open | Eligibility runs only on… / Row: CLAT and law | Fully open | No stream restriction at…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The full path map, compared”: Path bucket | Maths status | Reality…; JEE Main B.E./B.Tech… | Hard-blocked…; JEE Main B.Arch… | Hard-blocked |…
-- Title attribute: The full path map, compared
-- Caption (also keep the key point in the HTML text): Ten buckets, one table, so you can see the whole landscape at once instead of reading ten separate verdicts.
-**V6 — Linear process chain or roadmap** (place after the H2 “What parents should evaluate before spending heavily on any of these routes” #parents)
-- File: `pcb-career-options-without-maths-linear-parents-should-evaluate-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Parents often respond to a missing Maths subject with either premature panic or premature dismissal, without…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Check the marksheet fact together, before any exam conversation. Whether Mathematics… / Separate "this exam requires Maths eligibility" from "this exam has a quant section".… / Ask which of the fully open doors already fits your child's real interest. Medicine and… / If a bridge or foundation Maths route is on the table, ask for the real weekly time…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “What parents should evaluate before spending heavily…”: Check the marksheet fact together…; Separate "this exam requires…
-- Title attribute: What parents should evaluate before spending heavily on any of these…
-- Caption (also keep the key point in the HTML text): Parents often respond to a missing Maths subject with either premature panic or premature dismissal, without checking the actual eligibility facts…
+**Still open**
+1. Check the fully rendered page at 360, 390, 768 and 1366 px for placement, scaling, overflow and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Verify each eligibility statement against current notices, especially JEE Main versus NIT+ admission, B.Arch/B.Planning and NATA, Delhi University Economics, SSC/JSO, and IIT Madras BS Data Science entry requirements. Confirm the live linked IIT Madras page agrees with the diagram and caption.
+3. Confirm that social metadata and page cards use the route-specific assets and no generic fallback is rendered.
+4. Check the latest `Verify site` workflow after this audit update.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current authored visuals. No replacement is indicated by the visual review. The rendered page and current eligibility claims remain open.
 
 ---
-
 ### /blog/career-options/teaching-vs-corporate-career-india-which-to-choose/
 
 **H1:** Teaching vs corporate career India: which to choose, decided honestly  
