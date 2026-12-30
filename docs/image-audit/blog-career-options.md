@@ -717,82 +717,27 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Is Sales a Good Career? The Honest Verdict Before You Choose It  
 **Category:** career-options · **Words:** 4657 · **H2 sections:** 12 · **Search priority:** P1 (0 clicks, 162 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image uses the article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Sales a Good Career? The Honest Verdict Before You…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-sales-a-good-career*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The real trade you are…”, “How people actually get…”, “Real fresher pay…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed**
+- The route has an illustrated, field-sales cover, a route-specific social image, and six authored explainers placed through the article.
+- Reviewed all six desktop support visuals and all six mobile variants. The set covers sales fit, pay examples, adjacent commercial roles, portable career proof, AI-assisted tasks and human judgment.
+- The sales pay comparison uses five named published examples, not a sector-wide ranking. It distinguishes advertised salary, CTC and OTE, and makes location and incentive caveats visible in both desktop and mobile SVGs.
+- Source markup supplies descriptive alt text and captions. All six support figures have responsive mobile versions; the pay and career-growth explainers use dedicated SVG variants for both desktop and mobile.
 
-**Current images**
+**Open checks**
+1. Render the page at 390 px and 1280 px and check placement, sizing, legibility and layout.
+2. Verify all five linked pay examples are still available and confirm the role, location, pay basis and fresher status each figure describes.
+3. Verify the article’s attrition, AI task and career progression claims against current sources; keep role and sector variability clear.
+4. Confirm route-specific social metadata and that no generic fallback or page-card imagery is rendered.
+5. Check the latest `Verify site` workflow after the audit update.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+**Current image set**
+- 1 route-specific illustrated cover and 1 social JPG.
+- 6 authored support explainers; all 6 mobile variants were visually reviewed alongside their desktop counterparts.
+- No visual replacement is indicated by this review. Rendered-page and source checks remain open.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-sales-a-good-career.webp`, `is-sales-a-good-career-detail.webp`, `is-sales-a-good-career-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-sales-a-good-career-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-sales-a-good-career-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “Is Sales a Good Career? The Honest Verdict Before You Choose It”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Sales a Good Career? The Honest Verdict Before You Choose It
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-sales-a-good-career-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is sales a good career?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is sales a good career" / The real trade you are signing up for / How people actually get into sales / Real fresher pay, sector by sector / Sales vs marketing, customer success, and operations
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Sales a Good Career? The Honest Verdict Before You Choose It”
-- Title attribute: At a glance: Is Sales a Good Career? The Honest Verdict Before You…
-- Caption (also keep the key point in the HTML text): Is sales a good career?
-**V2 — Self-assessment checklist** (place after the H2 “The real trade you are signing up for” #the-real-trade)
-- File: `is-sales-a-good-career-self-real-trade-signing.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every career asks for something in exchange for what it pays.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Performance is visible and measured every single month, often on a shared dashboard your… / Rejection is a daily occurrence, not an occasional setback. Most outreach ends in a no… / Frontline field-sales roles in FMCG and insurance report annual attrition commonly in the… / Entry-level income genuinely swings month to month in commission-heavy roles — a slow… / A strong quarter in an Account Executive role can pay meaningfully more than base salary…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Frontline field-sales roles in FMCG and insurance report annual attrition commonly in the 25-35% range, driven by target pressure, travel, and commission-heavy pay.
-- Alt: Self-assessment checklist for “The real trade you are signing up for”: Performance is visible and measured…; Rejection is a daily occurrence, not…; Frontline…
-- Title attribute: The real trade you are signing up for
-- Caption (also keep the key point in the HTML text): Every career asks for something in exchange for what it pays.
-**V3 — Comparison table** (place after the H2 “Real fresher pay, sector by sector” #pay-by-sector)
-- File: `is-sales-a-good-career-comparison-real-fresher-pay-sector.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Sales salary in India" is close to meaningless as a single number, because entry-level pay and risk vary…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Sector, fresher stage | Typical range | Reality / Row: FMCG / retail field… | Rs 2.5-4.5 LPA fixed… | The lowest and fastest… / Row: BFSI relationship manager… | Rs 3-5.5 LPA fixed, plus… | Steadier income and a… / Row: Pharma medical… | Rs 3-5 LPA fixed, plus… | Regulated… / Row: SaaS / enterprise tech… | Rs 4-8 LPA total… | The highest fresher pay… / Row: Insurance sales agent… | Rs 2-4 LPA fixed, heavily… | Often the lowest…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Sector, fresher stage Typical range Reality FMCG / retail field sales, fresher Rs 2.5-4.5 LPA fixed, plus incentives The lowest and fastest entry point of the four sectors. | Heavy on travel and distributor visits; the highest annual attrition of any sales sector, commonly quoted in the 25-35% range at the frontline level. | BFSI relationship manager / sales, fresher Rs 3-5.5 LPA fixed, plus incentives Steadier income and a more structured ladder than FMCG, at the cost of a lower long-term pay ceiling than SaaS sales.
-- Alt: Comparison table for “Real fresher pay, sector by sector”: Sector, fresher stage | Typical range…; FMCG / retail field… | Rs 2.5-4.5 LPA…; BFSI relationship…
-- Title attribute: Real fresher pay, sector by sector
-- Caption (also keep the key point in the HTML text): "Sales salary in India" is close to meaningless as a single number, because entry-level pay and risk vary hugely by sector.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Sales vs marketing, customer success, and operations” #sales-vs-alternatives)
-- File: `is-sales-a-good-career-asymmetrical-sales-marketing-customer-success.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If the real question is "which career pays for results and lets me grow fast," sales is one strong answer…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): If the real question is "which career pays for results and lets me grow fast,"… / Comparing it honestly against the closest adjacent fields helps confirm whether… / Sales Highest uncapped upside, highest measurement pressure Pay is tied…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Sales vs marketing, customer success, and operations”: If the real question is "which career…; Comparing it honestly…
-- Title attribute: Sales vs marketing, customer success, and operations
-- Caption (also keep the key point in the HTML text): If the real question is "which career pays for results and lets me grow fast," sales is one strong answer, not the only one.
-**V5 — Self-assessment checklist** (place after the H2 “Where AI helps in sales, and where it genuinely does not” #ai-leverage)
-- File: `is-sales-a-good-career-self-where-helps-sales-where.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Sales is one of the fields where AI's impact is already visible and specific, not a vague future worry.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): How to actually use this instead of ignoring it / Lead research, first-draft cold outreach, and prospecting-list building are already being… / Call transcription, note-taking, and CRM data entry — historically a large share of an… / Buyers increasingly self-serve research before ever talking to a rep, using AI search and… / Negotiating a price, reading an unstated objection, and building trust with a stranger on… / Navigating a multi-stakeholder buying committee — where different people in the same deal…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “Where AI helps in sales, and where it genuinely does…”: How to actually use this instead of…; Lead research, first-draft cold…; Call…
-- Title attribute: Where AI helps in sales, and where it genuinely does not
-- Caption (also keep the key point in the HTML text): Sales is one of the fields where AI's impact is already visible and specific, not a vague future worry.
-**V6 — Comparison table** (place after the H2 “Who this genuinely fits, and who should look elsewhere” #who-fits)
-- File: `is-sales-a-good-career-comparison-who-genuinely-fits-who.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Sales rewards more than a talkative personality.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Warning sign | What is actually true / Row: You are choosing sales… | That belief is exactly… / Row: You want a stable… | Even the steadiest sales… / Row: You want minimal client… | Every sales role, in… / Row: You are hoping a single… | Reps who close…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Who this genuinely fits, and who should look elsewhere”: Warning sign | What is actually true; You are choosing sales… | That belief…; You…
-- Title attribute: Who this genuinely fits, and who should look elsewhere
-- Caption (also keep the key point in the HTML text): Sales rewards more than a talkative personality.
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
+**Done when:** the rendered page and social metadata match this inventory, image text agrees with verified article claims, and all open checks are resolved.
 
 ### /blog/career-options/msc-biotechnology-career-options/
 
