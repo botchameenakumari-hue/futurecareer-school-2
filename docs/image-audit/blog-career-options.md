@@ -275,73 +275,26 @@ I inspected the cover, social crop, all six desktop support visuals, and all six
 ### /blog/career-options/ca-vs-cma-vs-cfa-india-which-is-better/
 
 **H1:** CA vs CMA vs CFA India: Which Is Better Depends on Which Job You Actually Want  
-**Category:** career-options · **Words:** 4416 · **H2 sections:** 15 · **Search priority:** P1 (1 clicks, 413 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED** · og:image: article-specific social JPEG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “CA vs CMA vs CFA India: Which Is Better Depends on Which…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/ca-vs-cma-vs-cfa-india-which-is-better*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Ca”, “Cma Vs Cfa India Which…”, “The short answer”, “What CA, CMA, and CFA…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The historical generic-fallback findings were stale. The live route has a purpose-made three-scene editorial cover, its own social crop, and five supporting visuals placed beside the article sections they explain. Each supporting visual has a mobile-specific version.
 
-**Current images**
+- **Cover and social crop:** distinguish CA audit/tax work, CMA factory-cost decisions, and CFA investment analysis instead of relying on a credential logo or title card.
+- **Work outcomes:** follows each credential’s evidence into the decision and the people who rely on it.
+- **Short answer:** shows why the choice depends on the responsibility and workday a reader wants, not a prestige ranking.
+- **Pass-rate chart:** compares named 2026 sittings and candidate groups, labels the missing national CMA Foundation rate, and says the figures are context rather than a personal forecast.
+- **Cost and duration:** separates study runway, practical training, published fees, and exam fees. The old chart incorrectly called the CFA charter’s work-experience hours “required practice.” I replaced it with two crisp SVG versions that identify charter experience and state that eligible experience may be earned before, during, or after the program. The chart also keeps the three fee bases distinct.
+- **Four-check worksheet:** asks readers to name the work they want, time and income runway, preferred work setting, and current entry/fee evidence.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+I inspected the cover, social crop, all five desktop support visuals, and the five responsive mobile versions. The current authored files stay below 250 KB each; the updated cost comparison is vector artwork. The earlier raster cost comparison remains in the directory but is no longer referenced by the page.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `ca-vs-cma-vs-cfa-india-which-is-better.webp`, `ca-vs-cma-vs-cfa-india-which-is-better-detail.webp`, `ca-vs-cma-vs-cfa-india-which-is-better-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `ca-vs-cma-vs-cfa-india-which-is-better-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `ca-vs-cma-vs-cfa-india-which-is-better-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “CA vs CMA vs CFA India: Which Is Better Depends on Which Job You Actually Want”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: CA vs CMA vs CFA India: Which Is Better Depends on Which Job You…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `ca-vs-cma-vs-cfa-india-which-is-better-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: CA vs CMA vs CFA India which is better: real pass rates, cost, duration, and what each credential actually…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "CA vs CMA vs CFA India which is better" / What CA, CMA, and CFA actually stand for / What each qualification actually leads to / Difficulty and real pass rates, compared / Cost and duration, side by side
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “CA vs CMA vs CFA India: Which Is Better Depends on Which Job You…”
-- Title attribute: At a glance: CA vs CMA vs CFA India: Which Is Better Depends on Which…
-- Caption (also keep the key point in the HTML text): CA vs CMA vs CFA India which is better: real pass rates, cost, duration, and what each credential actually leads to, audit and tax vs corporate…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “The short answer to "CA vs CMA vs CFA India which is better"” #short-answer)
-- File: `ca-vs-cma-vs-cfa-india-which-is-better-asymmetrical-short-answer-cma-cfa.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: There is no universally "better" one among CA, CMA, and CFA.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): There is no universally "better" one among CA, CMA, and CFA. / Each is built to produce a different kind of finance professional, and India's… / The honest way to answer "which is better" is to first answer a narrower…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The short answer to "CA vs CMA vs CFA India which is…”: There is no universally "better" one…; Each is built to produce a…
-- Title attribute: The short answer to "CA vs CMA vs CFA India which is better"
-- Caption (also keep the key point in the HTML text): There is no universally "better" one among CA, CMA, and CFA.
-**V3 — Comparison table** (place after the H2 “Difficulty and real pass rates, compared” #difficulty)
-- File: `ca-vs-cma-vs-cfa-india-which-is-better-comparison-difficulty-real-pass-rates.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Difficulty is the number most students ask about first, and it is also the number coaching institutes are…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Qualification | Entry stage | Mid stage | Final stage / Row: CA (ICAI) | Foundation: roughly… | Intermediate (both… | Final (both groups)… / Row: CMA (ICMAI) | Foundation: roughly 75%… | Intermediate: typically… | Final: usually below 20%… / Row: CFA (CFA Institute) | Level I: roughly 39% to… | Level II: roughly 42% to… | Level III: roughly 49% to…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Qualification Entry stage Mid stage Final stage CA (ICAI) Foundation: roughly 14.78% to 21% in recent 2025-2026 sessions Intermediate (both groups): roughly 8.47% to 16.23% Final (both groups): roughly 14.07% to 16.23% CMA (ICMAI) Foundation: roughly 75% to 80 | CMA's Intermediate and Final stages run in a similarly tough sub-20% range as CA's mid and final stages, so the total journey is still a real filter, just distributed differently across the three stages.
-- Alt: Comparison table for “Difficulty and real pass rates, compared”: Qualification | Entry stage | Mid…; CA (ICAI) | Foundation: roughly… |…; CMA (ICMAI) | Foundation…
-- Title attribute: Difficulty and real pass rates, compared
-- Caption (also keep the key point in the HTML text): Difficulty is the number most students ask about first, and it is also the number coaching institutes are least likely to lead with.
-**V4 — Comparison table** (place after the H2 “Cost and duration, side by side” #cost-duration)
-- File: `ca-vs-cma-vs-cfa-india-which-is-better-comparison-cost-duration-side-side.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Difficulty tells you how hard the exams are.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic duration | Realistic total cost / Row: CA | 4 to 4.5 years minimum… | Official ICAI fees run… / Row: CMA | 2.5 to 4 years for most… | Roughly Rs 40,000 to… / Row: CFA | 2.5 to 4-plus years to… | Roughly Rs 3.5 lakh to 5…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic duration Realistic total cost CA 4 to 4.5 years minimum via the Foundation route after Class 12, or about 3 years minimum via direct entry after graduation. | Because pass rates are low at every level, most students take 6 to 7 years in practice, including a mandatory 2-year articleship. | Official ICAI fees run roughly Rs 25,000 to 30,000.
-- Alt: Comparison table for “Cost and duration, side by side”: Path | Realistic duration | Realistic…; CA | 4 to 4.5 years minimum… |…; CMA | 2.5 to 4 years for most… |…
-- Title attribute: Cost and duration, side by side
-- Caption (also keep the key point in the HTML text): Difficulty tells you how hard the exams are.
-**V5 — Self-assessment checklist** (place after the H2 “Use The 4-Checkpoint Protocol before you commit to one” #framework)
-- File: `ca-vs-cma-vs-cfa-india-which-is-better-self-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A salary table or a pass-rate comparison cannot tell you which of these three fits your specific life.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A salary table or a pass-rate comparison cannot tell you which of these three… / The 4-Checkpoint Protocol narrows the decision to what actually matters for you. / 01 The daily work test Picture a random Tuesday five years into each path.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): CMA: you are in a meeting explaining to a plant manager why unit costs rose 8% last quarter. | 04 The money-and-family runway check CA needs the longest family-funded runway (4-7 years, low-income articleship). | CMA needs a shorter, cheaper runway (2.5-4 years, lower total fees).
-- Alt: Self-assessment checklist for “Use The 4-Checkpoint Protocol before you commit to one”: A salary table or a pass-rate…; The 4-Checkpoint Protocol narrows the…; 01…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit to one
-- Caption (also keep the key point in the HTML text): A salary table or a pass-rate comparison cannot tell you which of these three fits your specific life.
+**Still open**
+1. Check the rendered route at 360, 390, 768, and 1366 px for text legibility, placement, overflow, and caption wrapping. Source and standalone artwork were inspected; rendered breakpoints have not been checked.
+2. Recheck all pass-rate and fee figures against their primary sources. The figure names the sittings and candidate groups; the article has source links, but this audit has not completed the full number-by-number source pass.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current cover and other supporting visuals. Replace the cost comparison with the corrected vector version because its earlier CFA label could misstate when charter experience must be completed.
 
 ---
 
