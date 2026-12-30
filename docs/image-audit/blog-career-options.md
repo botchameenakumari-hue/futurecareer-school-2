@@ -342,74 +342,20 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Career After BSc Computer Science: Job, MCA, or MSc, Decided Honestly  
 **Category:** career-options · **Words:** 2000 · **H2 sections:** 13 · **Search priority:** P1 (0 clicks, 181 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUAL SET PRESENT; RENDER AND SOURCE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career After BSc Computer Science: Job, MCA, or MSc…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-bsc-computer-science*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The four real forks…”, “Fork 1: go straight for…”, “Fork 2: MCA”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed current source and artwork**
 
-**Current images**
+- The current article has a route-specific illustrated cover, a route-specific 1200×630 social JPG, and six authored support figures placed through the page. The artwork covers entry checks for private jobs, further study and public recruitment; the four post-degree routes; salary comparison method; route choice; common assumptions; and an illustrative course-budget check.
+- The seven desktop visuals were reviewed. The figures use readable typography and clearly label examples as checks rather than promises. The budget figure explicitly calls ₹30,000 and ₹60,000 examples against a ₹3 lakh education budget, not fee quotes.
+- The old RED description of generic category and page-card art and a generic social image is stale; live markup points to the route’s authored visuals and its own social crop.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 85%, 86%, 87%… of the page, i.e. after the article).
+**Open checks**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-bsc-computer-science.webp`, `career-after-bsc-computer-science-detail.webp`, `career-after-bsc-computer-science-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-bsc-computer-science-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-bsc-computer-science-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a final-year student or recent graduate, a shared neighbourhood workspace. Props that belong to “Career After BSc Computer Science: Job, MCA, or MSc, Decided Honestly”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career After BSc Computer Science: Job, MCA, or MSc, Decided Honestly
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-bsc-computer-science-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after BSc Computer Science in India: the real fork between a direct job, an MCA, an MSc, or a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on career after BSc Computer Science / How a BSc CS graduate actually competes against BTech CSE / The four real forks after BSc CS / Fork 1: go straight for a job / Fork 2: MCA
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career After BSc Computer Science: Job, MCA, or MSc, Decided Honestly”
-- Title attribute: At a glance: Career After BSc Computer Science: Job, MCA, or MSc…
-- Caption (also keep the key point in the HTML text): Career after BSc Computer Science in India: the real fork between a direct job, an MCA, an MSc, or a government exam, and how a BSc CS graduate…
-**V2 — Comparison table** (place after the H2 “The four real forks after BSc CS” #four-forks)
-- File: `career-after-bsc-computer-science-comparison-four-real-forks-after.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Fork Fits you if Timeline Direct job (software/data/support roles) You have a real portfolio of projects and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Fork | Fits you if | Timeline / Row: Direct job… | You have a real portfolio… | Fastest to income, 0… / Row: MCA (Master of Computer… | You want deeper… | 2 extra years / Row: MSc Computer Science or… | You are aiming at… | 2 extra years / Row: A government exam route… | You want the stability of… | Variable, often 1-3…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Variable, often 1-3 attempts across 1-2 years
-- Alt: Comparison table for “The four real forks after BSc CS”: Fork | Fits you if | Timeline; Direct job… | You have a real…; MCA (Master of Computer… | You want…
-- Title attribute: The four real forks after BSc CS
-- Caption (also keep the key point in the HTML text): Fork Fits you if Timeline Direct job (software/data/support roles) You have a real portfolio of projects and coding practice already, regardless of…
-**V3 — Comparison table** (place after the H2 “Real pay by fork” #pay-reality)
-- File: `career-after-bsc-computer-science-comparison-real-pay-fork.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Fork and stage Typical pay Direct job: service-company software/support role (entry) Roughly Rs 3-5 LPA…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Fork and stage | Typical pay / Row: Direct job… | Roughly Rs 3-5 LPA / Row: Post-MCA, product or… | Roughly Rs 4-7 LPA, a… / Row: Post-MSc/M.Tech… | Roughly Rs 6-12 LPA, with… / Row: Government/PSU IT role… | Follows the standard…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Fork and stage Typical pay Direct job: service-company software/support role (entry) Roughly Rs 3-5 LPA Direct job: product-company or strong-portfolio hire (entry) Roughly Rs 5-9 LPA, occasionally higher with a genuinely strong project portfolio Post-MCA, pro
-- Alt: Comparison table for “Real pay by fork”: Fork and stage | Typical pay; Direct job… | Roughly Rs 3-5 LPA; Post-MCA, product or… | Roughly Rs…
-- Title attribute: Real pay by fork
-- Caption (also keep the key point in the HTML text): Fork and stage Typical pay Direct job: service-company software/support role (entry) Roughly Rs 3-5 LPA Direct job: product-company or…
-**V4 — Decision tree** (place after the H2 “Which fork actually fits you” #who-fits)
-- File: `career-after-bsc-computer-science-decision-fork-actually-fits.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: You already have real projects and coding practice to show Go straight for a job.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You already have real projects and coding practice to show Go straight for a… / A strong portfolio matters more than an additional two years of study right now. / Your BSc program was theory-heavy with limited applied software training An MCA…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree for “Which fork actually fits you”: You already have real projects and…; A strong portfolio matters more than…; Your BSc program was theory-heavy…
-- Title attribute: Which fork actually fits you
-- Caption (also keep the key point in the HTML text): You already have real projects and coding practice to show Go straight for a job.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that waste the degree” #mistakes)
-- File: `career-after-bsc-computer-science-mistakes-mistakes-waste-degree.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Assuming a BSc CS degree is automatically weaker than BTech CSE for every job Most private-sector hiring…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Assuming a BSc CS degree is automatically weaker than BTech CSE for every… / The gap matters most for roles and PSU posts that explicitly require an… / 02 Defaulting to MCA without checking whether your specific BSc program already…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Plan for 1-3 attempts across 1-2 years, not a single clean shot.
-- Alt: Mistakes versus smarter move panel for “Mistakes that waste the degree”: 01 Assuming a BSc CS degree is…; The gap matters most for roles and…; 02 Defaulting to MCA…
-- Title attribute: Mistakes that waste the degree
-- Caption (also keep the key point in the HTML text): 01 Assuming a BSc CS degree is automatically weaker than BTech CSE for every job Most private-sector hiring, especially at product companies, cares…
+1. Render and inspect the page at 360, 390, 768, and 1366 px. The mobile figures are tall; check their in-page sizing and legibility at those widths.
+2. Verify the salary comparisons and budget guidance against their cited/current sources and article wording.
+3. Confirm the latest Verify site workflow result after it finishes.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-after-btech-other-than-software/
 
