@@ -742,84 +742,32 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/msc-biotechnology-career-options/
 
 **H1:** MSc Biotechnology Career Options — The Real Fork Between a PhD and an Industry Role  
-**Category:** career-options · **Words:** 5401 · **H2 sections:** 10 · **Search priority:** P1 (1 clicks, 329 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1 (1 click, 329 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “MSc Biotechnology Career Options — The Real Fork Between a…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/msc-biotechnology-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The real fork after MSc…”, “The research route…”, “Industry roles that…”, “India”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The old RED findings are stale. The live article source references six authored explainers in the article body, with mobile-specific companions, and route-specific social metadata. The portrait cover is applied by the article-cover integration and is specific to biotechnology research and bioprocess work.
 
-**Current images**
+- **Cover and social crop:** the portrait illustration connects a microscope, culture dishes, biotechnology notebook and pilot bioprocess equipment. The separate social crop keeps the same subject and works as a wide preview.
+- **At-a-glance:** separates research, industry and public-scientist routes, with a reminder to verify each notice.
+- **Research route:** the SVG explains CSIR-NET, GATE and DBT-BET routes and the JRF/SRF funding progression. Its current copy includes eligibility and fellowship detail that still needs source verification.
+- **Industry proof:** connects bioinformatics, clinical research, regulatory affairs and bioprocess/QC work to evidence a candidate can show. It avoids presenting every listed role as requiring an MSc.
+- **PhD versus industry:** compares daily work, proof, money and timing, and reversibility rather than treating either path as universally better.
+- **Government routes:** distinguishes DBT institute recruitment, ICMR fellowship and Scientist-B routes, and ICAR/ASRB routes; both desktop and mobile art say to check current notices.
+- **Next step:** asks readers to choose a test, do real work, get feedback and check eligibility and finances.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
+I inspected the cover, social crop, all six desktop explainers and all six mobile versions. The mobile layouts preserve the full instructional copy and remain readable. The current article source points to the authored assets, not the old category or page-card fallback files. An older generated-r11 manifest for this route still contains stale generic entries and claims that do not match the current article source; its relationship to the build should be checked before deciding whether to update or remove it.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `msc-biotechnology-career-options.webp`, `msc-biotechnology-career-options-detail.webp`, `msc-biotechnology-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `msc-biotechnology-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `msc-biotechnology-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “MSc Biotechnology Career Options — The Real Fork Between a PhD and an Industry…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: MSc Biotechnology Career Options — The Real Fork Between a PhD and an…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `msc-biotechnology-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: MSc biotechnology career options, decided honestly: CSIR-NET/GATE/DBT-BET for a funded PhD, DBT/ICMR/ICAR…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The real fork after MSc Biotechnology / The research route: CSIR-NET, GATE, and DBT-BET, and what JRF/SRF… / Industry roles that specifically need your MSc, not just a biotech… / India's BioE3 push and what it actually means for your MSc career… / PhD vs industry: what each path actually leads to in India
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “MSc Biotechnology Career Options — The Real Fork Between a PhD and an…”
-- Title attribute: At a glance: MSc Biotechnology Career Options — The Real Fork Between…
-- Caption (also keep the key point in the HTML text): MSc biotechnology career options, decided honestly: CSIR-NET/GATE/DBT-BET for a funded PhD, DBT/ICMR/ICAR scientist routes, and the industry roles…
-**V2 — Comparison table** (place after the H2 “The research route: CSIR-NET, GATE, and DBT-BET, and what JRF/SRF actually pay” #research-route)
-- File: `msc-biotechnology-career-options-comparison-research-route-csir-net.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Three exams gate the funded-PhD door for an MSc Biotechnology graduate.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Exam | What it actually… / Row: CSIR-NET (Life Sciences) | Runs for MSc Life… / Row: GATE (Biotechnology /… | Open to final-year and… / Row: DBT-BET (via RCB) | The Biotechnology… / Where a funded PhD seat actually leads: the named institutes and the… / IISc Bengaluru Runs its own highly research-intensive MSc/PhD biological-sciences… / NCBS and inStem, Bengaluru NCBS runs a 6-year Integrated PhD (I-PhD) that folds an MSc…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Exam What it actually qualifies you for CSIR-NET (Life Sciences) Runs for MSc Life Sciences graduates or BTech Biotechnology graduates with 55% marks (50% for SC/ST/OBC/PwD). | A CSIR-NET or DBT-BET JRF rank pays roughly Rs 37,000 a month for the first two years, rising to about Rs 42,000 a month once you move to SRF status, plus a modest annual contingency grant for books, travel, and small research costs.
-- Alt: Comparison table for “The research route: CSIR-NET, GATE, and DBT-BET, and…”: Exam | What it actually…; CSIR-NET (Life Sciences) | Runs for…; GATE (Biotechnology /……
-- Title attribute: The research route: CSIR-NET, GATE, and DBT-BET, and what JRF/SRF…
-- Caption (also keep the key point in the HTML text): Three exams gate the funded-PhD door for an MSc Biotechnology graduate.
-**V3 — Comparison table** (place after the H2 “Industry roles that specifically need your MSc, not just a biotech degree” #industry-roles)
-- File: `msc-biotechnology-career-options-comparison-industry-roles-specifically-need.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A meaningful share of MSc Biotechnology graduates never sit for a qualifying exam at all, and that is not a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | Why the MSc matters… | Typical pay… / Row: Bioinformatics Analyst /… | The MSc gets you past the… | Entry roles often start… / Row: Clinical Research… | MSc Life Sciences or… | Entry CRA pay runs Rs… / Row: Regulatory Affairs… | Reading and building a… | Commonly starts Rs 3-6… / Row: Biomanufacturing /… | Vaccine and biologics… | Entry production and… / Row: Senior QC / QA Executive | Entry QC lab-bench roles… | A senior QC/QA executive…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Bioinformatics leads because its stated ceiling — Rs 18-30 LPA once you pair the degree with genuine coding or pipeline skill — is the highest of any industry role here, and clinical research follows because its associate-to-manager ladder also clears Rs 20 LP | Entry roles often start around Rs 2.5-4 LPA. | With genuine coding and pipeline skill layered on top, mid-level roles reach Rs 10-15 LPA and senior or managerial roles cross Rs 18-30 LPA — a ceiling a biology-only profile rarely reaches.
-- Alt: Comparison table for “Industry roles that specifically need your MSc, not…”: Role | Why the MSc matters… | Typical…; Bioinformatics Analyst /… | The MSc…; Clinical…
-- Title attribute: Industry roles that specifically need your MSc, not just a biotech…
-- Caption (also keep the key point in the HTML text): A meaningful share of MSc Biotechnology graduates never sit for a qualifying exam at all, and that is not a lesser outcome.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “PhD vs industry: what each path actually leads to in India” #phd-vs-industry)
-- File: `msc-biotechnology-career-options-asymmetrical-phd-industry-each-path.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the fork most MSc Biotechnology students avoid deciding cleanly, and it costs them a year or two of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Who should stay on the research track / Who should move to the industry-execution track / A dissertation, project, or internship you finished and were genuinely proud of, not… / A real attempt at CSIR-NET, GATE, or DBT-BET already made, or one seriously in progress… / You can sustain a JRF-level stipend for several years without derailing a more urgent… / Your hesitation about industry sounds like "I would rather own one deep question than… / Your real interest was always in getting a product, batch, or filing across the line, not…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 03 Money and age window A JRF or SRF stipend of Rs 37,000-42,000 a month is livable, but rarely fundable if you are already contributing to family income, carrying an education loan, or under a marriage-timeline expectation.
-- Alt: Asymmetrical pros-and-cons comparison for “PhD vs industry: what each path actually leads to in…”: Who should stay on the research track; Who should move to the…; A…
-- Title attribute: PhD vs industry: what each path actually leads to in India
-- Caption (also keep the key point in the HTML text): This is the fork most MSc Biotechnology students avoid deciding cleanly, and it costs them a year or two of drift.
-**V5 — Linear process chain or roadmap** (place after the H2 “Government scientist-cadre routes: DBT, ICMR, and ICAR” #government-routes)
-- File: `msc-biotechnology-career-options-linear-government-scientist-cadre-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A government scientist career is not one door.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): DBT and DBT-funded institutes DBT and its autonomous institutes (NII, NCCS, ICGEB… / ICMR: DHR-BRET and Scientist-B ICMR runs two separate doors. DHR-BRET (the renamed… / ICAR: ASRB NET and ARS ASRB (the ICAR recruitment board) runs a combined NET and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Government scientist-cadre routes: DBT, ICMR, and ICAR”: DBT and DBT-funded institutes DBT and…; ICMR: DHR-BRET and Scientist-B…
-- Title attribute: Government scientist-cadre routes: DBT, ICMR, and ICAR
-- Caption (also keep the key point in the HTML text): A government scientist career is not one door.
-**V6 — Linear next-step plan** (place after the H2 “What to do next” #next-step)
-- File: `msc-biotechnology-career-options-linear-next.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Do not let the MSc year end without a tested answer to the research-vs-industry fork, because the…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Biotechnology career options: the full field, stage by stage / Is biotechnology a good career? The honest evaluation / BTech biotechnology career options: the engineering-stage version of this decision / BSc biotechnology career options: the earlier-stage decision / MSc vs MBA India: the depth-vs-generalist fork
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear next-step plan for “What to do next”: Biotechnology career options: the…; Is biotechnology a good career? The…; BTech biotechnology career options…
-- Title attribute: What to do next
-- Caption (also keep the key point in the HTML text): Do not let the MSc year end without a tested answer to the research-vs-industry fork, because the exam-eligibility window and the industry-experience…
+**Still open**
+1. Check the fully rendered page at 360, 390, 768 and 1366 px for placement, scaling, overflow and caption wrapping. Source markup and artwork were inspected; a rendered-page check has not been completed.
+2. Verify the research exam eligibility, stipend and institute-route claims against the current CSIR, DBT/RCB, ICMR and ASRB notices. Check role and salary claims and the BioE3 policy framing against linked current sources.
+3. Resolve the stale generated-r11 manifest and confirm it does not feed rendered content or social metadata.
+4. Confirm social metadata and page cards use the route-specific assets and that no generic fallback is rendered.
+5. Check the latest `Verify site` workflow after this audit update.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current authored visuals. No replacement is indicated by the visual review. The rendered page, source claims and stale manifest relationship remain open.
 
 ---
-
 ### /blog/career-options/pcb-career-options-without-maths/
 
 **H1:** Career options with PCB without Maths: what's blocked and what's wide open  
