@@ -916,76 +916,30 @@ The article uses an illustrated, article-specific hero and five custom explanato
 ### /blog/career-options/biomedical-science-career-options/
 
 **H1:** Biomedical Science Career Options in India: Not the Same Degree as Biomedical Engineering  
-**Category:** career-options · **Words:** 2376 · **H2 sections:** 13 · **Search priority:** P2 (0 clicks, 77 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P2 (0 clicks, 77 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Biomedical Science Career Options in India: Not the Same…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/biomedical-science-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The real tracks inside…”, “Real pay, track by track”, “What to study after a…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The old RED findings are stale. The live article uses its own lab-science cover and social crop, plus five authored explainers in the article body, each with a phone version. The current source references these route-specific files and not the listed category or page-card fallbacks.
 
-**Current images**
+- **Cover and social crop:** microscope, tissue slides, cell models and a lab setting fit biomedical science and diagnostics.
+- **Career map:** distinguishes medical laboratory and diagnostics, biomedical research, clinical research, and pharma/biotech quality work; it identifies the article’s stated fastest route to paid work without a research PhD.
+- **Three-way comparison:** separates biomedical science, biomedical engineering and biotechnology by study and likely work, with a reminder to check each syllabus and entry rules.
+- **Pay evidence:** avoids unsupported universal salary ranges for diagnostic jobs; it labels UGC JRF/SRF rates as fellowship amounts and sends readers to current vacancy terms for job pay.
+- **Mistakes panel:** catches degree-name confusion and the assumption that a PhD is the only path.
+- **Next steps:** connects the target role to curriculum access, a work sample and the cost of further study.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 86%, 87%, 88%… of the page, i.e. after the article).
+I inspected the cover, social crop, all five desktop explainers and all five phone versions, including the two responsive SVGs. Copy is complete and legible in the image previews. The article source provides descriptive alt text, titles and captions for the five explainers.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `biomedical-science-career-options.webp`, `biomedical-science-career-options-detail.webp`, `biomedical-science-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `biomedical-science-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `biomedical-science-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a Class 12 or first-year medical aspirant, a school or college corridor bench. Props that belong to “Biomedical Science Career Options in India: Not the Same Degree as Biomedical…”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Biomedical Science Career Options in India: Not the Same Degree as…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `biomedical-science-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Biomedical science career options in India, and why it is a different degree from biomedical engineering and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on biomedical science career options / The three-way mix-up: science, engineering, biotechnology / Track 1: medical laboratory science and hospital diagnostics / Track 2: biomedical research (government and academic) / Tracks 3-4: clinical research and pharma/biotech QC-QA
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Biomedical Science Career Options in India: Not the Same Degree as…”
-- Title attribute: At a glance: Biomedical Science Career Options in India: Not the Same…
-- Caption (also keep the key point in the HTML text): Biomedical science career options in India, and why it is a different degree from biomedical engineering and biotechnology: medical lab science…
-**V2 — Comparison table** (place after the H2 “The three-way mix-up: science, engineering, biotechnology” #three-way-mix-up)
-- File: `biomedical-science-career-options-comparison-three-way-mix-science.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the confusion that costs students the most time, choosing a college program under one of these three…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Field | What it actually… | Typical jobs / Row: Biomedical Science | Human biology… | Medical lab technologist… / Row: Biomedical Engineering | Designing and maintaining… | Medical device design… / Row: Biotechnology | Applying biological… | R&D scientist, bioprocess…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The three-way mix-up: science, engineering…”: Field | What it actually… | Typical…; Biomedical Science | Human biology… |…; Biomedical…
-- Title attribute: The three-way mix-up: science, engineering, biotechnology
-- Caption (also keep the key point in the HTML text): This is the confusion that costs students the most time, choosing a college program under one of these three names without checking what it actually…
-**V3 — Comparison table** (place after the H2 “Real pay, track by track” #pay-by-track)
-- File: `biomedical-science-career-options-comparison-real-pay-track-track.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Track and stage Typical pay Medical lab technologist (diagnostic chain or hospital, entry) Roughly Rs 1.8-3.5…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track and stage | Typical pay / Row: Medical lab technologist… | Roughly Rs 1.8-3.5 LPA / Row: Senior lab scientist /… | Roughly Rs 3.5-6 LPA / Row: Lab manager / quality… | Roughly Rs 6-11 LPA / Row: Junior research fellow… | A fixed monthly… / Row: Scientist (post-PhD… | Follows the standard…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track and stage Typical pay Medical lab technologist (diagnostic chain or hospital, entry) Roughly Rs 1.8-3.5 LPA Senior lab scientist / section in-charge Roughly Rs 3.5-6 LPA Lab manager / quality manager (NABL-accredited lab) Roughly Rs 6-11 LPA Junior resea
-- Alt: Comparison table for “Real pay, track by track”: Track and stage | Typical pay; Medical lab technologist… | Roughly…; Senior lab scientist /… | Roughly Rs…
-- Title attribute: Real pay, track by track
-- Caption (also keep the key point in the HTML text): Track and stage Typical pay Medical lab technologist (diagnostic chain or hospital, entry) Roughly Rs 1.8-3.5 LPA Senior lab scientist / section…
-**V4 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that waste the degree” #mistakes)
-- File: `biomedical-science-career-options-mistakes-mistakes-waste-degree.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Confusing biomedical science with biomedical engineering while choosing a degree These are different…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Confusing biomedical science with biomedical engineering while choosing a… / Confirm the actual syllabus of the specific "biomedical" program before… / 02 Assuming a biomedical science degree only leads to a PhD and academia The…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes that waste the degree”: 01 Confusing biomedical science with…; Confirm the actual syllabus of the…; 02 Assuming a…
-- Title attribute: Mistakes that waste the degree
-- Caption (also keep the key point in the HTML text): 01 Confusing biomedical science with biomedical engineering while choosing a degree These are different fields with different core subjects, biology…
-**V5 — Linear next-step plan** (place after the H2 “What to do next” #next-step)
-- File: `biomedical-science-career-options-linear-next.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Confirm which of the four tracks you are actually aiming for before choosing a postgraduate specialisation…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Confirm which of the four tracks you are actually aiming for before choosing a… / Whichever track you pick, building a genuine high-value skill portfolio inside… / If you want a clearer read on which track fits your work style before…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear next-step plan for “What to do next”: Confirm which of the four tracks you…; Whichever track you pick, building a…; If you want a clearer read on which…
-- Title attribute: What to do next
-- Caption (also keep the key point in the HTML text): Confirm which of the four tracks you are actually aiming for before choosing a postgraduate specialisation, since an M.Sc chosen for the diagnostics…
+**Still open**
+1. Check the rendered article at 360, 390, 768 and 1366 px for image placement, scaling, overflow and caption wrapping. Source markup and artwork were inspected; a full-page render has not been completed.
+2. Recheck qualification and employment claims against current course and employer notices, including diagnostic-role qualification requirements, government scientist posts and the UGC fellowship rates.
+3. Confirm social metadata and page cards use the route-specific assets and no generic fallback is rendered.
+4. Check the latest `Verify site` workflow after this audit update.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current authored visuals. No replacement is indicated by the visual review. Page rendering and current-source checks remain open.
 
 ---
-
 ### /blog/career-options/biotechnology-career-scope-and-future/
 
 **H1:** Career scope in biotechnology: what's actually growing through 2030  
