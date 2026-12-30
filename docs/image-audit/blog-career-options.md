@@ -2585,73 +2585,28 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** How to get a product manager job after engineering: the real playbook  
 **Category:** career-options · **Words:** 4459 · **H2 sections:** 16 · **Search priority:** P2 (0 clicks, 44 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social image
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “How to get a product manager job after engineering: the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/how-to-get-product-manager-job-after-engineering*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Why engineers already…”, “The 2 real routes in”, “Route 1: the internal…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The article source already contained a route-specific hero and five authored explainers. The earlier RED findings about generic category and page-card images did not match the current source.
+2. All five explainers now select mobile-specific SVG layouts up to 640 px wide; desktop WebP images remain the default.
+3. The hero now shows engineers discussing a product roadmap and user flow. Full-page rendering and verification of role, salary, and timeline claims remain open.
 
 **Current images**
+- 1 route-specific hero and 5 authored explanatory visuals; no generic category or page-card images are referenced.
+- Responsive source selection is present for all five explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+**Completed**
+- Added a generated product-planning scene that connects engineering context with product decisions.
+- Added mobile layouts for the overview, two entry routes, external options, pay ranges, and realistic timeline.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `how-to-get-product-manager-job-after-engineering.webp`, `how-to-get-product-manager-job-after-engineering-detail.webp`, `how-to-get-product-manager-job-after-engineering-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `how-to-get-product-manager-job-after-engineering-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `how-to-get-product-manager-job-after-engineering-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a working professional after office hours, a modest office desk after hours. Props that belong to “How to get a product manager job after engineering: the real playbook”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: How to get a product manager job after engineering: the real playbook
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `how-to-get-product-manager-job-after-engineering-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: How to get a product manager job after engineering: the internal-transfer shortcut, the APM route, the skill…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / Why engineers already have a head start / The 2 real routes in / Route 1: the internal transfer / Route 2: the external switch (APM and lateral)
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “How to get a product manager job after engineering: the real playbook”
-- Title attribute: At a glance: How to get a product manager job after engineering: the…
-- Caption (also keep the key point in the HTML text): How to get a product manager job after engineering: the internal-transfer shortcut, the APM route, the skill gap you actually need to close, and a…
-**V2 — Linear process chain or roadmap** (place after the H2 “The 2 real routes in” #two-routes)
-- File: `how-to-get-product-manager-job-after-engineering-linear-real-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every version of "how to become a PM" you will read online eventually reduces to two real doors.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Internal transfer at your current company / External switch: APM programs or lateral PM roles / Every version of "how to become a PM" you will read online eventually reduces… / Pick based on what you actually have access to right now, not on which one… / Route 1 Internal transfer at your current company You move from engineer to PM…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Higher success rate 6-9 months typical prep Route 2 External switch: APM programs or lateral PM roles You apply from outside — either into a structured Associate Product Manager (APM) program at a large product company, or directly into a PM opening at a start | Best for Final-year students and engineers with 0-3 years who want a structured, mentored entry point, or experienced engineers targeting a specific company. | Harder odds 6-18 months typical If you are still weighing this against other post-engineering paths before committing, the wider career options guides cover adjacent routes, including a full map of career paths after B.Tech other than software if product manag
-- Alt: Linear process chain or roadmap for “The 2 real routes in”: Internal transfer at your current…; External switch: APM programs or…; Every version of "how to become a…
-- Title attribute: The 2 real routes in
-- Caption (also keep the key point in the HTML text): Every version of "how to become a PM" you will read online eventually reduces to two real doors.
-**V3 — Comparison table** (place after the H2 “Route 2: the external switch (APM and lateral)” #external-route)
-- File: `how-to-get-product-manager-job-after-engineering-comparison-route-external-switch-apm.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Associate Product Manager (APM) programs are the most structured external entry point.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Entry point | Best for | Reality check / Row: Structured APM program… | Final-year students or… | Often campus-only or… / Row: Lateral PM hire at a… | Engineers with 1-4 years… | No internal advocate… / Row: Technical / platform PM… | Engineers who want to… | Fewer openings than…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry point Best for Reality check Structured APM program (Google, Flipkart, and similar) Final-year students or very early-career engineers wanting mentored entry Often campus-only or narrow application windows; high competition for a small number of seats La
-- Alt: Comparison table for “Route 2: the external switch (APM and lateral)”: Entry point | Best for | Reality check; Structured APM program… | Final-year…; Lateral PM…
-- Title attribute: Route 2: the external switch (APM and lateral)
-- Caption (also keep the key point in the HTML text): Associate Product Manager (APM) programs are the most structured external entry point.
-**V4 — Comparison table** (place after the H2 “What it actually pays in India” #salary-reality)
-- File: `how-to-get-product-manager-job-after-engineering-comparison-actually-pays-india.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Numbers vary widely by company type and city, and the honest picture matters more than a single headline…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical range (India) | Context / Row: Associate Product Manager… | Rs 12-22 LPA | Top-tier APM programs… / Row: PM after internal… | Often a lateral or modest… | The internal move usually… / Row: Mid-level PM, 2-5 years… | Rs 20-40 LPA | Wide range driven by… / Row: Senior PM and above | Rs 40 LPA+ | Senior and leadership PM…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical range (India) Context Associate Product Manager (APM), product company Rs 12-22 LPA Top-tier APM programs (Google, well-funded consumer tech) can run higher; non-tech companies and smaller firms typically land Rs 8-15 LPA for the same title. | Mid-level PM, 2-5 years PM experience Rs 20-40 LPA Wide range driven by company type and city; Bengaluru, Gurugram, and Hyderabad sit at the higher end. | Senior PM and above Rs 40 LPA+ Senior and leadership PM hiring has grown fastest in the current market, ahead of junior-level hiring.
-- Alt: Comparison table for “What it actually pays in India”: Stage | Typical range (India) |…; Associate Product Manager… | Rs 12-22…; PM after internal… | Often a…
-- Title attribute: What it actually pays in India
-- Caption (also keep the key point in the HTML text): Numbers vary widely by company type and city, and the honest picture matters more than a single headline figure, especially since junior PM hiring…
-**V5 — Chronological timeline** (place after the H2 “A realistic timeline” #timeline)
-- File: `how-to-get-product-manager-job-after-engineering-chronological-realistic-timeline.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: An internal transfer, once you start visibly taking on product-shaped work, commonly takes about 6-9 months…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): An internal transfer, once you start visibly taking on product-shaped work… / An external switch, including proof-of-work building and a genuine job search… / Neither number is a guarantee, and some people move faster with strong existing…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): An internal transfer, once you start visibly taking on product-shaped work, commonly takes about 6-9 months of deliberate positioning before a real opening or a real conversation with your manager lands. | An external switch, including proof-of-work building and a genuine job search, more commonly runs 6-18 months — longer if you are also completing an MBA or making a full industry change at the same time.
-- Alt: Chronological timeline for “A realistic timeline”: An internal transfer, once you start…; An external switch, including…; Neither number is a guarantee, and…
-- Title attribute: A realistic timeline
-- Caption (also keep the key point in the HTML text): An internal transfer, once you start visibly taking on product-shaped work, commonly takes about 6-9 months of deliberate positioning before a real…
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current salary, hiring, and transition-timeline claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all six article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/hr-career-path-in-india-salary-growth/
