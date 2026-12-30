@@ -636,90 +636,28 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Is Forensic Science a Good Career in India? Real Pay, NFSU, and the BNSS Demand Surge  
 **Category:** career-options · **Words:** 7452 · **H2 sections:** 23 · **Search priority:** P1 (2 clicks, 394 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image uses the article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Forensic Science a Good Career in India? Real Pay, NFSU…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-forensic-science-a-good-career*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What a forensic…”, “The real gate: a…”, “NFSU, FACT-to-CUET-UG…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed**
+- The route has an illustrated evidence-handling cover, a route-specific social image, and seven authored explainers distributed through the article.
+- Reviewed all seven desktop support visuals and all seven mobile variants. The set covers the career decision, legal casework versus hiring, role-specific pay evidence, market forecasts, AI and expert judgment, the difference between television and lab practice, and concrete skills.
+- The hiring and pay visuals cite primary vacancy notices from Telangana and Delhi FSL. The pay comparison separates a published government scale, a fixed-term contract payment, and a small changing sample of private digital-forensics listings; it explicitly says these are not a national salary average.
+- Legal and market panels distinguish a statutory process from hiring volume and label market figures as forecasts. AI and skills panels avoid implying a salary premium without evidence.
+- Source markup includes descriptive alt text and captions. The salary explainer is an accessible SVG with a dedicated mobile SVG variant.
 
-**Current images**
+**Open checks**
+1. Render the page at 390 px and 1280 px and check placement, sizing, legibility and layout.
+2. Verify the cited current notices and forensic-listing sample, plus the BNSS rollout and digital-forensics market estimates, against the linked primary sources and any newer official notices.
+3. Check that the article body and image figures agree on pay examples, law, market forecast periods and hiring implications.
+4. Confirm route-specific social metadata and that no generic fallback or page-card imagery is rendered.
+5. Check the latest `Verify site` workflow after the audit update.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 93%, 93%, 94%… of the page, i.e. after the article).
+**Current image set**
+- 1 route-specific illustrated cover and 1 social JPG.
+- 7 authored support explainers; all 7 mobile variants were visually reviewed with their desktop counterparts.
+- No visual replacement is indicated by this review. Rendered-page and source checks remain open.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-forensic-science-a-good-career.webp`, `is-forensic-science-a-good-career-detail.webp`, `is-forensic-science-a-good-career-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-forensic-science-a-good-career-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-forensic-science-a-good-career-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “Is Forensic Science a Good Career in India? Real Pay, NFSU, and the BNSS Demand…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Forensic Science a Good Career in India? Real Pay, NFSU, and the…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 7 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-forensic-science-a-good-career-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is forensic science a good career in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is forensic science a good career" / Why this question hits differently for forensic science / What a forensic scientist actually does all day / The real gate: a recruitment exam, not a licence / NFSU, FACT-to-CUET-UG, and the entrance maze
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Forensic Science a Good Career in India? Real Pay, NFSU, and the…”
-- Title attribute: At a glance: Is Forensic Science a Good Career in India? Real Pay…
-- Caption (also keep the key point in the HTML text): Is forensic science a good career in India?
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Why this question hits differently for forensic science” #why-asking)
-- File: `is-forensic-science-a-good-career-asymmetrical-question-hits-differently-forensic.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Compared with most other science degrees, this question carries two extra layers most families never weigh…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The BNSS, which replaced the CrPC in 2023, legally requires a forensic expert to visit… / Unlike architecture or medicine, there is no professional licensing body deciding who can… / Hundreds of private colleges now offer "forensic science" degrees, but a degree does not… / At the same time, India's digital forensics sector is short roughly 90,000 trained…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Why this question hits differently for forensic science”: The BNSS, which replaced the CrPC in…; Unlike architecture or…
-- Title attribute: Why this question hits differently for forensic science
-- Caption (also keep the key point in the HTML text): Compared with most other science degrees, this question carries two extra layers most families never weigh together: a 2023 law just legally mandated…
-**V3 — Comparison table** (place after the H2 “Real pay, track by track” #pay-reality)
-- File: `is-forensic-science-a-good-career-comparison-real-pay-track-track.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Forensic scientist salary in India" is close to a meaningless single number, because the gap between a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track | Typical pay | Why the gap exists / Row: Lab/Scientific Assistant… | Rs 20,000-35,000 a month… | The most common entry… / Row: Scientific Officer, state… | Rs 3.5-6 LPA entry | Requires clearing a… / Row: Senior Scientific Officer… | Rs 7-12 LPA | Reached through… / Row: Digital/cyber forensic… | Rs 5-9 LPA entry… | India's digital forensics… / Row: Forensic accountant /… | Rs 6-10 LPA entry, Rs… | A commerce-track forensic…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track Typical pay Why the gap exists Lab/Scientific Assistant, state Forensic Science Laboratory (entry, govt) Rs 20,000-35,000 a month (roughly Rs 2.4-4.2 LPA) The most common entry point, filled through a state recruitment exam (UPSSSC, state PSC, or a depar | Scientific Officer, state FSL or Central Forensic Science Laboratory (post-exam, degree-qualified) Rs 3.5-6 LPA entry Requires clearing a genuinely competitive written exam plus interview, usually needing an NFSU or other recognised M.Sc/B.Sc forensic science  | Senior Scientific Officer / Assistant Director, government forensic services Rs 7-12 LPA Reached through seniority, further qualification (M.Sc or PhD), and internal promotion exams over 5-10+ years.
-- Alt: Comparison table for “Real pay, track by track”: Track | Typical pay | Why the gap…; Lab/Scientific Assistant… | Rs…; Scientific Officer, state… | Rs 3.5-6…
-- Title attribute: Real pay, track by track
-- Caption (also keep the key point in the HTML text): "Forensic scientist salary in India" is close to a meaningless single number, because the gap between a generic state-lab entry role and a digital…
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Where the real growth is right now” #growth-lanes)
-- File: `is-forensic-science-a-good-career-stat-where-real-growth-right.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Set aside the assumption that "forensic science just means DNA testing for the police." Three forces are…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Set aside the assumption that "forensic science just means DNA testing for the… / Real growth A 2023 law that legally requires forensic investigation The… / That single legal change converted forensic science from a specialist add-on…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): That single legal change converted forensic science from a specialist add-on into a required step in serious criminal cases nationwide, and demand has followed: the Bureau of Police Research and Development recorded a 12% annual rise in forensic science jobs b | Real growth India's digital forensics shortage India's digital forensics market is projected to reach roughly $1.39 billion by 2030, growing at close to 40% a year, driven by cybercrime, financial fraud, and data-breach litigation.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Where the real growth is right now”: Set aside the assumption that…; Real growth A 2023 law that legally……
-- Title attribute: Where the real growth is right now
-- Caption (also keep the key point in the HTML text): Set aside the assumption that "forensic science just means DNA testing for the police." Three forces are pulling this field's real growth in…
-**V5 — Self-assessment checklist** (place after the H2 “What AI is actually changing for forensic scientists” #ai-risk)
-- File: `is-forensic-science-a-good-career-self-actually-changing-forensic-scientists.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Set aside both extremes here too: "forensic work needs human judgment, AI cannot touch it" and "AI is coming…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Manual documentation, database entry, and chain-of-custody logging with no analytical… / Template-based report drafting and routine, first-pass case-file organisation. / Repetitive pattern-matching tasks with a single, unambiguous correct answer. / Judgment calls about what evidence actually means, and whether a specific method or tool… / Courtroom testimony and cross-examination, where a defensible, clearly explained…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): One automation-risk assessment rates forensic science technicians at roughly 40% automation probability, a moderate-risk read. | A separate assessment places the same role at around 75%, inside a high-risk zone.
-- Alt: Self-assessment checklist for “What AI is actually changing for forensic scientists”: Manual documentation, database entry…; Template-based report drafting and……
-- Title attribute: What AI is actually changing for forensic scientists
-- Caption (also keep the key point in the HTML text): Set aside both extremes here too: "forensic work needs human judgment, AI cannot touch it" and "AI is coming for every lab job." Neither survives…
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “The "CSI effect" myth vs the real job” #csi-myth)
-- File: `is-forensic-science-a-good-career-asymmetrical-csi-effect-myth-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A specific fantasy drives a large share of forensic science applications: the idea of walking into a crime…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A specific fantasy drives a large share of forensic science applications: the… / Honest take Researchers and courts actually have a name for the distorted… / The real, achievable version of this career looks much less dramatic and far…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The "CSI effect" myth vs the real job”: A specific fantasy drives a large…; Honest take Researchers and courts…; The…
-- Title attribute: The "CSI effect" myth vs the real job
-- Caption (also keep the key point in the HTML text): A specific fantasy drives a large share of forensic science applications: the idea of walking into a crime scene, spotting the one clue everyone else…
-**V7 — Comparison table** (place after the H2 “Skills that actually move the pay needle” #skills)
-- File: `is-forensic-science-a-good-career-comparison-skills-actually-move-pay.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Whatever college or specific track you land in, the skills below are what actually separate the Rs 2.5-4 LPA…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Skill | Why it matters / Row: Chain-of-custody… | Separates a lab… / Row: Digital forensics tools… | The single fastest way to… / Row: Statistics and… | Modern DNA and… / Row: Courtroom testimony and… | A forensic finding is… / Row: AI-assisted evidence… | Using AI tools to speed…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Whatever college or specific track you land in, the skills below are what actually separate the Rs 2.5-4 LPA outcome from the Rs 9-15 LPA+ outcome inside the same broad field. | Digital forensics tools and certifications (EnCase, FTK, Autopsy, GCFA, CHFI) The single fastest way to access the 30-40% private-sector pay premium created by the roughly 90,000-person digital forensics shortfall in India.
-- Alt: Comparison table for “Skills that actually move the pay needle”: Skill | Why it matters; Chain-of-custody… | Separates a lab…; Digital forensics tools… | The single…
-- Title attribute: Skills that actually move the pay needle
-- Caption (also keep the key point in the HTML text): Whatever college or specific track you land in, the skills below are what actually separate the Rs 2.5-4 LPA outcome from the Rs 9-15 LPA+ outcome…
-
-**Done when:** hero + 7 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
+**Done when:** the rendered page and social metadata match this inventory, image text agrees with verified article claims, and all open checks are resolved.
 
 ### /blog/career-options/is-lawyer-a-good-career-in-india/
 
