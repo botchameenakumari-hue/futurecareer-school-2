@@ -1635,82 +1635,25 @@ The diagrams keep the distinctions between persuasion, precision, mediation and 
 
 **H1:** Computer Science Career Options: 9 Tracks, Ranked by Real Growth  
 **Category:** career-options · **Words:** 6118 · **H2 sections:** 17 · **Search priority:** P2 (0 clicks, 61 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM HERO AND SIX EXPLAINERS; MOBILE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Computer Science Career Options: 9 Tracks, Ranked by Real…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/computer-science-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why this map is bigger…”, “The 9 real CS career…”, “The one track with no…”, “Match a track to how…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The article source contains a route-specific hero and six authored explainers. Each explainer now selects a 360 px mobile SVG at widths up to 640 px, with the existing desktop WebP retained as the default. The existing alt text, title, captions, and route-specific social image remain connected to the article.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 93%, 93%, 94%… of the page, i.e. after the article).
+- **Track map:** groups software, AI/ML, cybersecurity, cloud, product, quant, government technology, research, and SaaS/consulting.
+- **AI task shift:** separates routine drafting and triage from judgment, architecture, reliability, and system ownership.
+- **Pay comparison:** keeps the article's directional fresher, mid-career, and senior ranges together with its caveat.
+- **Degree comparison:** shows how requirements differ across public technology, AI/quant, research, software/security/cloud, and independent practice.
+- **Service-company route:** turns current support, QA, and ticket work into visible proof and one focused specialisation.
+- **Weak-signal comparison:** separates first-filter and proof burdens from longer-term project, client, and portfolio potential.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `computer-science-career-options.webp`, `computer-science-career-options-detail.webp`, `computer-science-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `computer-science-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `computer-science-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a quiet public library table. Props that belong to “Computer Science Career Options: 9 Tracks, Ranked by Real Growth”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Computer Science Career Options: 9 Tracks, Ranked by Real Growth
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `computer-science-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Computer science career options across software, AI/ML, cybersecurity, product, quant, government tech…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "computer science career options" is a bigger map than most… / The 9 real computer science career tracks — ordered by growth, not… / The one CS track where your income is not capped by hours / Match a track to how you actually like to work / Where the competition never really ends
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Computer Science Career Options: 9 Tracks, Ranked by Real Growth”
-- Title attribute: At a glance: Computer Science Career Options: 9 Tracks, Ranked by…
-- Caption (also keep the key point in the HTML text): Computer science career options across software, AI/ML, cybersecurity, product, quant, government tech, research, and running your own SaaS — ordered…
-**V2 — Decision tree by situation** (place after the H2 “What AI is already automating in CS work, and where it multiplies you” #ai)
-- File: `computer-science-career-options-decision-already-automating-work-where.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every one of these nine tracks now runs through the same filter: what does AI change about the daily work…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Boilerplate code: CRUD endpoints, config scaffolding, basic test writing, first-draft… / Simple bug fixes and pattern-based refactors spread across a codebase. / First-pass manual QA and repetitive support-ticket triage. / "I can write working code" as a standalone differentiator on a resume. / Directing and correcting an AI coding agent — reviewing its output for correctness…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “What AI is already automating in CS work, and where it…”: Boilerplate code: CRUD endpoints…; Simple bug fixes and pattern-based……
-- Title attribute: What AI is already automating in CS work, and where it multiplies you
-- Caption (also keep the key point in the HTML text): Every one of these nine tracks now runs through the same filter: what does AI change about the daily work, and what does it leave for you to do?
-**V3 — Comparison table** (place after the H2 “What each track actually pays, fresher to senior” #pay)
-- File: `computer-science-career-options-comparison-each-track-actually-pays.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Treat every number below as a directional range, not a promise.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track | Fresher (0–2 yrs) | Mid (3–6 yrs) | Senior / staff (8+… / Row: General software… | ₹3.5–15 LPA (services to… | ₹10–25 LPA | ₹25 LPA–1.2 Cr+ (top… / Row: AI/ML engineering | ₹6–14 LPA | ₹16–45 LPA | ₹55 LPA–2.5 Cr+ / Row: Cybersecurity | ₹4–8 LPA (SOC/analyst) | ₹8–18 LPA | ₹25 LPA–1 Cr+ (architect… / Row: Cloud, DevOps, platform | ₹5–16 LPA | ₹22–40 LPA | ₹40 LPA–1.5 Cr+ / Row: Product management | ₹12–28 LPA (APM) | ₹22–42 LPA | ₹65 LPA–3 Cr+…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track Fresher (0–2 yrs) Mid (3–6 yrs) Senior / staff (8+ yrs) Note General software development ₹3.5–15 LPA (services to mid-tier product) ₹10–25 LPA ₹25 LPA–1.2 Cr+ (top product/FAANG-tier) Company tier moves this more than years of experience alone. | AI/ML engineering ₹6–14 LPA ₹16–45 LPA ₹55 LPA–2.5 Cr+ GenAI/LLM specialisation adds a real premium at every level. | Cybersecurity ₹4–8 LPA (SOC/analyst) ₹8–18 LPA ₹25 LPA–1 Cr+ (architect to CISO) Ceiling rises fastest with specialisation, not tenure alone.
-- Alt: Comparison table for “What each track actually pays, fresher to senior”: Track | Fresher (0–2 yrs) | Mid (3–6…; General software… | ₹3.5–15 LPA…; AI/ML engineering…
-- Title attribute: What each track actually pays, fresher to senior
-- Caption (also keep the key point in the HTML text): Treat every number below as a directional range, not a promise.
-**V4 — Comparison table** (place after the H2 “Do you need a CS degree for each of these tracks?” #degree)
-- File: `computer-science-career-options-comparison-need-degree-each-these.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A CS or engineering degree is not equally load-bearing across all nine tracks.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track | Degree reality / Row: Government, defense, PSU… | A recognised engineering… / Row: AI/ML engineering and… | A strong CS or math-heavy… / Row: Academia/core research | Effectively required — a… / Row: General software dev… | A degree helps with the… / Row: Your own SaaS or… | The most degree-agnostic…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): A useful starting rule: treat roughly 10% of your total education budget as the default for the college itself, and keep the rest for tools, projects, internships, and the current online learning that most syllabi lag behind.
-- Alt: Comparison table for “Do you need a CS degree for each of these tracks?”: Track | Degree reality; Government, defense, PSU… | A…; AI/ML engineering and… | A strong…
-- Title attribute: Do you need a CS degree for each of these tracks?
-- Caption (also keep the key point in the HTML text): A CS or engineering degree is not equally load-bearing across all nine tracks.
-**V5 — Decision tree by situation** (place after the H2 “Already in a service-company IT job and want a stronger track?” #plateau)
-- File: `computer-science-career-options-decision-already-service-company-job.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A lot of CS graduates are not choosing between nine tracks in the abstract.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Turn ticket handling, support work, or QA into a visible artifact: an automation script… / Pick one of the nine tracks to specialise in, instead of collecting five trending skills… / If your target is a name-brand product company, remember the two-stage reality above… / Use your service-company exposure honestly — delivery discipline, production reality, and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “Already in a service-company IT job and want a…”: Turn ticket handling, support work…; Pick one of the nine tracks to…; If your…
-- Title attribute: Already in a service-company IT job and want a stronger track?
-- Caption (also keep the key point in the HTML text): A lot of CS graduates are not choosing between nine tracks in the abstract.
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “Weak college, low CGPA, or a non-CS degree — does that block you?” #low-signal)
-- File: `computer-science-career-options-asymmetrical-weak-college-low-cgpa.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: It changes the route.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Which large companies' first-round filters you clear automatically. / How much you may need to lean on projects and shipped proof instead of pedigree. / Whether the two-stage-competition tracks (quant, top-product-company ladders) stay… / Your ability to build and ship real projects in AI/ML, cloud, cybersecurity, or your own… / Your ability to land clients directly for a consulting practice, where a transcript…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Weak college, low CGPA, or a non-CS degree — does that…”: Which large companies' first-round…; How much you may need to…
-- Title attribute: Weak college, low CGPA, or a non-CS degree — does that block you?
-- Caption (also keep the key point in the HTML text): It changes the route.
+**Still open**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+1. Check the full rendered page at 360, 390, 768, and 1366 px for placement, legibility, overflow, and caption wrapping.
+2. Verify the article's salary ranges, hiring, and degree claims against current linked sources.
 
----
+**Decision:** keep the existing hero and desktop explainers. The mobile versions preserve their distinctions in stacked, phone-width layouts.
 
 ### /blog/career-options/computer-science-engineering-career-options/
 
