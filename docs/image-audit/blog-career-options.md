@@ -1640,82 +1640,25 @@ The existing desktop explainers are legible at their source dimensions and match
 
 **H1:** Career options for non-CS engineers: the real map across every branch  
 **Category:** career-options · **Words:** 4858 · **H2 sections:** 18 · **Search priority:** P2 (0 clicks, 41 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED ROUTE VISUALS** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options for non-CS engineers: the real map across…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-for-non-cs-engineers*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What is actually…”, “Career options by…”, “GATE and PSU jobs: the…”, “Mechanical: EV, design…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
+- Route-specific hero and six authored explainers: branch overview, assumption check, PSU branch fit, civil/BIM pay lanes, chemical engineering path, and salary context.
+- Each supporting explainer now has a mobile-specific SVG layout selected at 640 px and below. The source has seven figures, each with alt text, title and caption.
+- All 13 source image references resolve in the route asset directory. No category fallback or generated page-card image is referenced by the article source.
+- The assumption-check graphic had overlapping row text; it is replaced with a four-card SVG. The remaining desktop graphics were visually inspected and are legible at their source dimensions.
 
-**Current images**
+**Visual review**
+The hero and diagrams match the branch-focused article. The PSU and salary comparisons keep their ranges and branch context visible; the chemical route shows an ordered process path. Mobile versions stack the comparisons so labels and notes do not shrink into a narrow desktop table.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+**Still open**
+1. Render the complete page at 390 px and 1280 px to check placement, scaling, overflow and captions. Responsive source selection is present; a full-page render has not been checked.
+2. Verify salary, hiring and market figures against the article's current sources and notices.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-for-non-cs-engineers.webp`, `career-options-for-non-cs-engineers-detail.webp`, `career-options-for-non-cs-engineers-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-for-non-cs-engineers-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-for-non-cs-engineers-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “Career options for non-CS engineers: the real map across every branch”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options for non-CS engineers: the real map across every branch
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-for-non-cs-engineers-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options for non-CS engineers span GATE-PSU jobs, VLSI, BIM, data analytics, MBA, product roles, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "non-CS" feels like a smaller list than it is / What is actually happening to CS placements too / Career options for non-CS engineers: the quick map by branch / GATE and PSU jobs: the branch-agnostic ladder almost nobody explains… / Mechanical engineering: EV, design, and manufacturing growth
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options for non-CS engineers: the real map across every branch”
-- Title attribute: At a glance: Career options for non-CS engineers: the real map across…
-- Caption (also keep the key point in the HTML text): Career options for non-CS engineers span GATE-PSU jobs, VLSI, BIM, data analytics, MBA, product roles, and core-branch growth.
-**V2 — Framework cards** (place after the H2 “Why "non-CS" feels like a smaller list than it is” #why)
-- File: `career-options-for-non-cs-engineers-framework-non-feels-like-smaller.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every engineering campus in India now runs on the same three words: placements, package, product-based.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): If you are not in CS, do an MBA and figure it out later. / Non-CS roles do not pay as well, so take whatever core job you get, even a weak one. / Core branches are dying, so your branch does not matter anymore. / Every good career now runs through software, so switch fields entirely.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Framework cards for “Why "non-CS" feels like a smaller list than it is”: If you are not in CS, do an MBA and…; Non-CS roles do not pay as well, so…; Core branches…
-- Title attribute: Why "non-CS" feels like a smaller list than it is
-- Caption (also keep the key point in the HTML text): Every engineering campus in India now runs on the same three words: placements, package, product-based.
-**V3 — Comparison table** (place after the H2 “GATE and PSU jobs: the branch-agnostic ladder almost nobody explains well” #gate-psu)
-- File: `career-options-for-non-cs-engineers-comparison-gate-psu-jobs-branch.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the path with the biggest gap between how little campus placement cells talk about it and how…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Major PSU group | Branches with… | Note / Row: ONGC, IOCL, HPCL, BPCL… | Mechanical, Chemical… | Oil, gas, and fertiliser… / Row: NTPC, PowerGrid, NHPC… | Electrical, Mechanical… | Power generation and… / Row: NHAI, CPWD, State PWDs… | Civil | Infrastructure and… / Row: DRDO, BEL, ISRO, Indian… | ECE, Electrical | Defence electronics…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level CTC typically runs Rs 8-20 LPA once allowances are included, depending on branch and PSU, competitive with or better than many private-sector fresher offers, plus far more long-term stability through pension and structured promotion. | A PSU-shortlist-worthy score takes real, structured preparation, usually 8-12 months, on top of your final-year coursework.
-- Alt: Comparison table for “GATE and PSU jobs: the branch-agnostic ladder almost…”: Major PSU group | Branches with… |…; ONGC, IOCL, HPCL, BPCL… | Mechanical…; NTPC…
-- Title attribute: GATE and PSU jobs: the branch-agnostic ladder almost nobody explains…
-- Caption (also keep the key point in the HTML text): This is the path with the biggest gap between how little campus placement cells talk about it and how genuinely strong the pay and stability are…
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Civil engineering: infrastructure, BIM, and real estate” #civil)
-- File: `career-options-for-non-cs-engineers-stat-civil-engineering-infrastructure-bim.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Civil engineers are riding one of the strongest infrastructure investment cycles in Indian history right now…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Civil engineers are riding one of the strongest infrastructure investment… / India's National Infrastructure Pipeline, highway expansion under NHAI, metro… / Fresher pay in private construction and real estate typically starts around Rs…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Fresher pay in private construction and real estate typically starts around Rs 3-5.5 LPA, while GATE-PSU civil roles through CPWD, State PWDs, NHAI, and Railways run Rs 7-15 LPA. | BIM managers see mid-level pay in the Rs 14-22 LPA range, a faster trajectory than most generic site-engineer or design-engineer roles, because digital construction adoption across major EPC firms has outpaced the supply of engineers who can actually run it.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Civil engineering: infrastructure, BIM, and real estate”: Civil engineers are riding one of the…; India's…
-- Title attribute: Civil engineering: infrastructure, BIM, and real estate
-- Caption (also keep the key point in the HTML text): Civil engineers are riding one of the strongest infrastructure investment cycles in Indian history right now, not a shrinking one.
-**V5 — Linear process chain or roadmap** (place after the H2 “Chemical engineering: process industry and specialised roles” #chemical)
-- File: `career-options-for-non-cs-engineers-linear-chemical-engineering-process-industry.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Chemical is the smallest candidate pool of the five branches, which cuts both ways: fewer generic…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Chemical is the smallest candidate pool of the five branches, which cuts both… / Petrochemicals, pharmaceuticals, oil and gas, fertiliser, and food processing… / Private-sector fresher pay typically runs Rs 3.5-7 LPA, while PSU roles through…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Private-sector fresher pay typically runs Rs 3.5-7 LPA, while PSU roles through ONGC, IOCL, HPCL, BPCL, and GAIL, accessed via GATE, commonly start above Rs 10 LPA with strong long-term growth into senior process-engineering and plant-management roles.
-- Alt: Linear process chain or roadmap for “Chemical engineering: process industry and specialised…”: Chemical is the smallest candidate…; Petrochemicals, pharmaceuticals…
-- Title attribute: Chemical engineering: process industry and specialised roles
-- Caption (also keep the key point in the HTML text): Chemical is the smallest candidate pool of the five branches, which cuts both ways: fewer generic private-sector openings, but a genuinely…
-**V6 — Comparison table** (place after the H2 “Salary reality across branches and paths, not forum screenshots” #salary-reality)
-- File: `career-options-for-non-cs-engineers-comparison-salary-reality-across-branches.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic range | Context / Row: GATE-PSU engineer… | Rs 8-20 LPA CTC depending… | Mechanical and Electrical… / Row: VLSI / semiconductor… | Rs 8-25 LPA at top MNCs… | The widest fresher salary… / Row: BIM engineer / manager… | Rs 5-10 LPA fresher, Rs… | Currently the… / Row: Data or business analyst… | Rs 4-8 LPA fresher, up to… | Open to every engineering… / Row: MBA graduate… | Rs 15-25 LPA at strong… | Tier-2/3 MBA outcomes are…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic range Context GATE-PSU engineer, fresher (any core branch) Rs 8-20 LPA CTC depending on branch and PSU Mechanical and Electrical see the toughest PSU-shortlist cutoffs; Civil and Chemical are competitive but slightly more accessible at the short | VLSI / semiconductor design (ECE, fresher) Rs 8-25 LPA at top MNCs, Rs 3-6 LPA at smaller firms The widest fresher salary spread of any non-CS lane; the gap is almost entirely about which company and specialisation, not the degree itself. | BIM engineer / manager (Civil) Rs 5-10 LPA fresher, Rs 14-22 LPA mid-level Currently the fastest-growing salary trajectory inside civil engineering, tied to digital construction adoption across major EPC firms.
-- Alt: Comparison table for “Salary reality across branches and paths, not forum…”: Path | Realistic range | Context; GATE-PSU engineer… | Rs 8-20 LPA CTC…; VLSI /…
-- Title attribute: Salary reality across branches and paths, not forum screenshots
-- Caption (also keep the key point in the HTML text): Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** the stale generic-fallback report no longer describes the page source. Keep the custom hero and six explainers, including the replacement for the overlapping framework visual.
 
 ---
+
 
 ### /blog/career-options/career-options-for-pcb-with-psychology/
 
