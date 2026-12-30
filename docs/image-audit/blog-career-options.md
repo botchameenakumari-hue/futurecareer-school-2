@@ -399,82 +399,20 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Career after MBBS other than clinical practice India: 10 real paths that pay  
 **Category:** career-options · **Words:** 5945 · **H2 sections:** 18 · **Search priority:** P1 (6 clicks, 572 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUAL SET PRESENT; ONE FIGURE AND RENDER CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after MBBS other than clinical practice India: 10…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-mbbs-other-than-clinical-practice-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why MBBS graduates look…”, “What MBBS already…”, “Medical writing and…”, “Medical affairs and MSL…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed current source and artwork**
 
-**Current images**
+- The current article uses a route-specific illustrated portrait cover and social JPG, plus six authored supporting figures with mobile variants. Source markup places the figures alongside sections on skill transfer, ten career paths, healthcare-management study routes, total training cost, a portfolio, and pivot assumptions.
+- Directly reviewed the cover and five of the six desktop support images. They are specific to the article, legible at source size, and frame sample outputs and career choices as practice or checks rather than promises.
+- The prior RED note’s generic-only asset and generic social-image claims are stale. The current article source points to its own visual set and social crop.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 91%, 92%… of the page, i.e. after the article).
+**Open checks**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-mbbs-other-than-clinical-practice-india.webp`, `career-after-mbbs-other-than-clinical-practice-india-detail.webp`, `career-after-mbbs-other-than-clinical-practice-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-mbbs-other-than-clinical-practice-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-mbbs-other-than-clinical-practice-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a Class 12 or first-year medical aspirant, a family dining table in the evening. Props that belong to “Career after MBBS other than clinical practice India: 10 real paths that pay”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after MBBS other than clinical practice India: 10 real paths…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-mbbs-other-than-clinical-practice-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after MBBS other than clinical practice India spans healthcare management, medical writing, medical…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why MBBS graduates look beyond the clinic / What MBBS already built, without a PG seat / Career after MBBS other than clinical practice India: 10 real paths… / Healthcare management and hospital administration / Medical writing and regulatory writing
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after MBBS other than clinical practice India: 10 real paths…”
-- Title attribute: At a glance: Career after MBBS other than clinical practice India: 10…
-- Caption (also keep the key point in the HTML text): Career after MBBS other than clinical practice India spans healthcare management, medical writing, medical affairs, clinical research, public health…
-**V2 — Framework cards** (place after the H2 “Why MBBS graduates look beyond the clinic” #why-look-beyond)
-- File: `career-after-mbbs-other-than-clinical-practice-india-framework-mbbs-graduates-look-beyond.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The applicant-to-seat ratio for NEET-PG has held near 1 in 3 in recent cycles, even after seat counts…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): If you do not crack NEET-PG on the first attempt, keep re-attempting until you do, with… / Non-clinical work is only for doctors who "could not make it" as specialists. / Medical writing, medical affairs, and health-tech are "not real medical careers." / Healthcare management is vaguely mentioned once and never explained in detail.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Framework cards for “Why MBBS graduates look beyond the clinic”: If you do not crack NEET-PG on the…; Non-clinical work is only for doctors…; Medical writing…
-- Title attribute: Why MBBS graduates look beyond the clinic
-- Caption (also keep the key point in the HTML text): The applicant-to-seat ratio for NEET-PG has held near 1 in 3 in recent cycles, even after seat counts expanded.
-**V3 — Decision tree by situation** (place after the H2 “What MBBS already built, without a PG seat” #what-mbbs-built)
-- File: `career-after-mbbs-other-than-clinical-practice-india-decision-mbbs-already-built-without.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Strip away the words "MBBS graduate" and look at the raw material five and a half years of medical school and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Strip away the words "MBBS graduate" and look at the raw material five and a… / You built the ability to read a case history critically, translate complex… / That base feeds directly into medical writing (explaining complex trial data…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “What MBBS already built, without a PG seat”: Strip away the words "MBBS graduate"…; You built the ability to read a case…; That base…
-- Title attribute: What MBBS already built, without a PG seat
-- Caption (also keep the key point in the HTML text): Strip away the words "MBBS graduate" and look at the raw material five and a half years of medical school and internship actually gave you.
-**V4 — Comparison table** (place after the H2 “Career after MBBS other than clinical practice India: 10 real paths, not just…” #paths)
-- File: `career-after-mbbs-other-than-clinical-practice-india-comparison-career-after-mbbs-other.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list is not useful by itself.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Best for | Reality check / Row: Medical affairs and MSL | Graduates who like… | The best-paid… / Row: Healthcare management… | Graduates who like… | You are betting on a… / Row: Health-tech and digital… | Graduates comfortable… | Companies want your… / Row: Medical writing and… | Graduates who write… | Entry pay is modest… / Row: Clinical research… | Graduates who want to… | Medical monitor seats…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The best-paid non-clinical lane on this list, but companies mostly hire MSLs with 2-5 years of relevant experience, not fresh graduates. | You are betting on a second degree and 2 years of B-school-style study before the pay curve turns upward. | Entry pay is modest compared to clinical duty pay; the real income shows up after 3-5 years of specialised, provable output.
-- Alt: Comparison table for “Career after MBBS other than clinical practice India…”: Path | Best for | Reality check; Medical affairs and MSL | Graduates…; Healthcare…
-- Title attribute: Career after MBBS other than clinical practice India: 10 real paths…
-- Caption (also keep the key point in the HTML text): A flat list is not useful by itself.
-**V5 — Comparison table** (place after the H2 “Healthcare management and hospital administration” #healthcare-management)
-- File: `career-after-mbbs-other-than-clinical-practice-india-comparison-healthcare-management-hospital-administration.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the path most non-clinical guides mention first, and it deserves a clear-eyed look at both the…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | Entry exam | Duration | Note / Row: MBA/PGDM Hospital and… | CAT, XAT, NMAT, MAT… | 2 years, full-time | Open to graduates from… / Row: Executive MHA… | Institute-specific… | Typically 1-2 years… | A realistic option if you…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Route Entry exam Duration Note MBA/PGDM Hospital and Health Management (IIHMR and similar) CAT, XAT, NMAT, MAT, CMAT, ATMA, CUET-PG, or the institute's own management aptitude test 2 years, full-time Open to graduates from any discipline, not only MBBS, so you | Executive MHA (working-professional format) Institute-specific process, usually with some work experience preferred Typically 1-2 years, part-time or modular A realistic option if you are already working in a hospital or clinic and want the credential without  | Fresh graduates with an MHA or MBA in Hospital and Health Management typically start around Rs 8-15 LPA.
-- Alt: Comparison table for “Healthcare management and hospital administration”: Route | Entry exam | Duration | Note; MBA/PGDM Hospital and… | CAT, XAT…; Executive MHA… |…
-- Title attribute: Healthcare management and hospital administration
-- Caption (also keep the key point in the HTML text): This is the path most non-clinical guides mention first, and it deserves a clear-eyed look at both the ceiling and the cost of entry.
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes MBBS graduates make when they pivot” #mistakes)
-- File: `career-after-mbbs-other-than-clinical-practice-india-mistakes-mistakes-mbbs-graduates-make.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Treating "not clinical practice" as the whole decision Ruling out the ward is not the same as picking a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Treating "not clinical practice" as the whole decision Ruling out the ward… / Healthcare management, medical writing, medical affairs, clinical research… / 02 Assuming the MBBS alone is the qualification for every non-clinical role It…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 03 Chasing an MSL role straight out of internship MSL is genuinely one of the best-paid non-clinical lanes for doctors, but most companies hire MSLs with 2-5 years of medical affairs, clinical, or research experience. | 04 Starting a second full postgraduate degree without checking the market first An MHA, MBA-HM, or MPH is a real 1-2 year investment.
-- Alt: Mistakes versus smarter move panel for “Mistakes MBBS graduates make when they pivot”: 01 Treating "not clinical practice"…; Healthcare management, medical…; 02…
-- Title attribute: Mistakes MBBS graduates make when they pivot
-- Caption (also keep the key point in the HTML text): 01 Treating "not clinical practice" as the whole decision Ruling out the ward is not the same as picking a lane.
+1. Directly inspect the healthcare-management study-routes desktop image and the mobile versions of the visual set; the local decode for that one desktop file did not complete.
+2. Render and inspect at 360, 390, 768, and 1366 px, especially the tall mobile figures.
+3. Verify the pay and training-cost claims against their cited sources, then confirm the latest Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-after-mechanical-engineering-in-india/
 
