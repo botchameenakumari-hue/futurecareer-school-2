@@ -1217,82 +1217,27 @@ I inspected the hero, social crop, all six desktop explainers and all six mobile
 
 **H1:** Career in investment banking India: how to start without an IIM tag  
 **Category:** career-options · **Words:** 6293 · **H2 sections:** 20 · **Search priority:** P2 (0 clicks, 54 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED ROUTE VISUALS** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in investment banking India: how to start without an…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-investment-banking-india-how-to-start*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What investment banking…”, “The 4 real entry routes”, “Route 1: campus…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
+- Route-specific hero and social crop.
+- Six supporting explainers: at-a-glance summary, four entry routes, CA lateral, firm-tier comparison, analyst pay context, and the four-checkpoint protocol.
+- The entry-route, CA lateral, firm-tier and compensation explainers now use route-authored SVGs with mobile-specific variants. The source selects the mobile layout at 640 px and below.
+- Every figure keeps descriptive alt text, title and an explanatory caption. The source contains one eager hero; supporting figures are lazy-loaded.
 
-**Current images**
+**Visual review**
+The previous 1600×900 entry-route and CA-lateral graphics had overlapping or clipped text. The two comparison graphics had incomplete table content and text extending outside the table. Those four graphics are replaced in the article source with legible, card-based SVG layouts. The at-a-glance and checkpoint graphics remain in use.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+The visuals stay within the article's stated route and pay context. The compensation diagram labels ranges as indicative context and tells readers to check role-specific current offers. The route diagrams preserve the article's caveat that credentials alone do not guarantee entry.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-investment-banking-india-how-to-start.webp`, `career-in-investment-banking-india-how-to-start-detail.webp`, `career-in-investment-banking-india-how-to-start-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-investment-banking-india-how-to-start-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-investment-banking-india-how-to-start-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of an exam aspirant with preparation notes, a classroom desk after hours. Props that belong to “Career in investment banking India: how to start without an IIM tag”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in investment banking India: how to start without an IIM tag
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-investment-banking-india-how-to-start-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A career in investment banking India how to start guide: real entry routes, bulge bracket vs boutique pay…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / What investment banking work actually is / The 4 real entry routes / Route 1: campus placement at a target B-school / Route 2: CA to IB lateral
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in investment banking India: how to start without an IIM tag”
-- Title attribute: At a glance: Career in investment banking India: how to start without…
-- Caption (also keep the key point in the HTML text): A career in investment banking India how to start guide: real entry routes, bulge bracket vs boutique pay, actual work hours, and a roadmap for…
-**V2 — Linear process chain or roadmap** (place after the H2 “The 4 real entry routes” #entry-routes)
-- File: `career-in-investment-banking-india-how-to-start-linear-real-entry-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every "how to become an investment banker" guide eventually reduces to four real doors.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Campus placement at a target B-school / CA to IB lateral entry / CFA plus a strong modelling portfolio / Big 4 transaction advisory as a side door
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Best for You can clear CAT/GMAT at a competitive percentile, can fund or get aid for a 1-2 year program, and are willing to bet 2 years of opportunity cost on one shot at the front-office door. | Highest success rate 2 year program + placements Route 2 CA to IB lateral entry You qualify as a Chartered Accountant, spend 2-4 years in Big 4 audit, tax, or valuation work, then move sideways into a domestic IB, boutique, or transaction advisory team once yo | Slower but reliable 2-4 years to lateral in Route 3 CFA plus a strong modelling portfolio You clear CFA Level 1 or 2 while building a portfolio of stock pitches and DCF models, then use that combination as a credibility signal at boutique or domestic firms tha
-- Alt: Linear process chain or roadmap for “The 4 real entry routes”: Campus placement at a target B-school; CA to IB lateral entry; CFA plus a strong modelling portfolio
-- Title attribute: The 4 real entry routes
-- Caption (also keep the key point in the HTML text): Every "how to become an investment banker" guide eventually reduces to four real doors.
-**V3 — Linear process chain or roadmap** (place after the H2 “Route 2: CA to IB lateral” #route-ca)
-- File: `career-in-investment-banking-india-how-to-start-linear-route-lateral.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Chartered Accountancy is a long, serious qualification on its own — most CA aspirants who start never finish…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Do not expect your CA title to protect your seniority on the lateral move. Accepting an… / Build modelling depth on your own time during articleship or your first Big 4 years —… / Target the transaction advisory, valuation, or deal-team functions inside Big 4…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Chartered Accountancy is a long, serious qualification on its own — most CA aspirants who start never finish, and the path demands 2 years of articleship on modest pay before you even qualify. | But once qualified, CAs regularly lateral into Indian IB firms — Kotak Investment Banking, Avendus, JM Financial, ICICI Securities, and boutiques — after 2-4 years of Big 4 deals experience in valuation or transaction services. | Build modelling depth on your own time during articleship or your first Big 4 years — waiting for the employer to teach you delays the lateral by years.
-- Alt: Linear process chain or roadmap for “Route 2: CA to IB lateral”: Do not expect your CA title to…; Build modelling depth on your own…; Target the transaction…
-- Title attribute: Route 2: CA to IB lateral
-- Caption (also keep the key point in the HTML text): Chartered Accountancy is a long, serious qualification on its own — most CA aspirants who start never finish, and the path demands 2 years of…
-**V4 — Comparison table** (place after the H2 “Bulge bracket vs boutique vs domestic bank” #bb-vs-boutique)
-- File: `career-in-investment-banking-india-how-to-start-comparison-bulge-bracket-boutique-domestic.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once you are in, the firm tier you land at shapes your daily work as much as your pay.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Aspect | Bulge bracket | Boutique / domestic / Row: Who they are | Global full-service banks… | India-focused advisory… / Row: What they do | Full range: M&A advisory… | Mostly M&A and… / Row: Deal size and client base | Large caps, multinational… | Mid-market and… / Row: What the analyst… | More structured training… | Leaner teams mean more… / Row: Where pay lands | Highest headline… | Can match or occasionally…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Bulge bracket vs boutique vs domestic bank”: Aspect | Bulge bracket | Boutique /…; Who they are | Global full-service…; What they do | Full…
-- Title attribute: Bulge bracket vs boutique vs domestic bank
-- Caption (also keep the key point in the HTML text): Once you are in, the firm tier you land at shapes your daily work as much as your pay.
-**V5 — Comparison table** (place after the H2 “What analysts actually earn, by firm tier” #salary-reality)
-- File: `career-in-investment-banking-india-how-to-start-comparison-analysts-actually-earn-firm.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Compensation varies more by firm tier than almost any other factor in Indian IB, and the honest range matters…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Firm tier | Typical first-year… | Context / Row: Bulge bracket (Goldman… | Rs 18-22 LPA base + Rs… | Bonus typically runs… / Row: Domestic front-office IB… | Rs 10-25 LPA total… | Wide range depending on… / Row: Big 4 transaction… | Rs 6-12 LPA | Lower than front-office… / Row: Associate, 3-5 years… | Rs 25-45 LPA, higher at… | This is usually where an… / Row: VP and above, 6+ years | Rs 60 LPA to well over Rs… | Compensation structure…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Firm tier Typical first-year total comp Context Bulge bracket (Goldman Sachs, JPMorgan, Morgan Stanley India offices) Rs 18-22 LPA base + Rs 5-15 LPA bonus (Rs 25-35 LPA total) Bonus typically runs about 20% of total comp at analyst level, rising sharply at VP | Domestic front-office IB (Kotak Investment Banking, Avendus, ICICI Securities) Rs 10-25 LPA total, commonly Rs 12-14 LPA base + modest bonus Wide range depending on firm size and deal flow; established domestic names at the top of this band, smaller boutiques  | Big 4 transaction advisory / valuation (analyst level) Rs 6-12 LPA Lower than front-office IB pay, but this is the realistic entry point for people using Big 4 as a lateral stepping stone rather than a final destination.
-- Alt: Comparison table for “What analysts actually earn, by firm tier”: Firm tier | Typical first-year… |…; Bulge bracket (Goldman… | Rs 18-22…; Domestic front-office IB……
-- Title attribute: What analysts actually earn, by firm tier
-- Caption (also keep the key point in the HTML text): Compensation varies more by firm tier than almost any other factor in Indian IB, and the honest range matters more than one headline number that a…
-**V6 — Self-assessment checklist** (place after the H2 “The 4-Checkpoint Protocol before you commit” #checkpoint)
-- File: `career-in-investment-banking-india-how-to-start-self-checkpoint-protocol-before-commit.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before you spend years building toward this, run yourself through the same four-part check that applies to…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Stamina / Context / Market / Survival
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 01 Stamina Can your body and sleep pattern genuinely handle 10am-to-2am days for stretches at a time, with weekend work during live deals, for at least the first 2 years? | 02 Context Can you afford 2 years of an MBA (often Rs 15-25 lakh at a top institute) or 2-4 years of a CA-then-lateral runway before the IB paycheck arrives, without loans that eat your first 3 years of salary?
-- Alt: Self-assessment checklist for “The 4-Checkpoint Protocol before you commit”: Stamina; Context; Market
-- Title attribute: The 4-Checkpoint Protocol before you commit
-- Caption (also keep the key point in the HTML text): Before you spend years building toward this, run yourself through the same four-part check that applies to any serious career decision: Stamina…
+**Still open**
+1. Render the complete article at 390 px and 1280 px and check figure placement, scaling, page overflow and caption wrapping. Source-level responsive selection is present; full-page browser rendering has not been checked.
+2. Verify current compensation, hiring and market-size claims against the article's linked sources.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** the stale generic-fallback finding no longer describes this route. Keep the current route-specific hero and six supporting explainers; the four clipped/overlapping visuals have been replaced in source.
 
 ---
+
 
 ### /blog/career-options/career-in-public-relations-india/
 
