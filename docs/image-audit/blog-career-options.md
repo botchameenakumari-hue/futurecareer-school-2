@@ -2119,73 +2119,29 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Environmental Science Career Options in India: 6 Real Tracks Beyond "NGO Work"  
 **Category:** career-options · **Words:** 2157 · **H2 sections:** 14 · **Search priority:** P2 (0 clicks, 59 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Environmental Science Career Options in India: 6 Real…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/environmental-science-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The six real tracks, at…”, “Track 1: EIA and…”, “Track 3: corporate…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The current source already contained a route-specific hero and three authored explainers. The prior RED findings about generic category and page-card images did not match the current source.
+2. Two explanatory comparisons have been added, bringing the article to five supporting visuals. All five now select mobile-specific SVG layouts up to 640 px wide.
+3. The hero now shows an environmental field professional collecting a sample. Full-page rendering and verification of pay and sector claims remain open.
 
 **Current images**
+- 1 route-specific hero and 5 authored explainers; no generic category or page-card images are referenced.
+- Responsive source selection is present for all five explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 86%, 87%, 88%… of the page, i.e. after the article).
+**Completed**
+- Replaced the desk-study hero with a fieldwork image.
+- Added track-map and pay-by-track comparison visuals.
+- Added mobile layouts for the summary, entry routes, six tracks, pay ranges, and common mistakes.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `environmental-science-career-options.webp`, `environmental-science-career-options-detail.webp`, `environmental-science-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `environmental-science-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `environmental-science-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “Environmental Science Career Options in India: 6 Real Tracks Beyond "NGO Work"”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Environmental Science Career Options in India: 6 Real Tracks Beyond…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `environmental-science-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Environmental science career options in India: EIA consulting, pollution-board regulatory roles, corporate…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on environmental science career options / The six real tracks, at a glance / Track 1: EIA and environmental consulting / Track 2: pollution-board and government regulatory work / Track 3: corporate sustainability and ESG
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Environmental Science Career Options in India: 6 Real Tracks Beyond…”
-- Title attribute: At a glance: Environmental Science Career Options in India: 6 Real…
-- Caption (also keep the key point in the HTML text): Environmental science career options in India: EIA consulting, pollution-board regulatory roles, corporate ESG and sustainability, conservation…
-**V2 — Comparison table** (place after the H2 “The six real tracks, at a glance” #track-map)
-- File: `environmental-science-career-options-comparison-six-real-tracks-glance.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Track Where the jobs actually are Typical entry route EIA and Environmental Consulting Private consulting…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track | Where the jobs… | Typical entry route / Row: EIA and Environmental… | Private consulting firms… | M.Sc Environmental… / Row: Pollution-Board and… | Central and State… | B.Sc/M.Sc Environmental… / Row: Corporate Sustainability… | Listed companies'… | Environmental science or… / Row: Conservation and NGO Work | Wildlife and conservation… | B.Sc/M.Sc Environmental… / Row: Renewable Energy and… | Solar/wind developers… | Environmental science or…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The six real tracks, at a glance”: Track | Where the jobs… | Typical…; EIA and Environmental… | Private…; Pollution-Board and… | Central and…
-- Title attribute: The six real tracks, at a glance
-- Caption (also keep the key point in the HTML text): Track Where the jobs actually are Typical entry route EIA and Environmental Consulting Private consulting firms, preparing Environmental Impact…
-**V3 — Comparison table** (place after the H2 “Real pay, track by track” #pay-by-track)
-- File: `environmental-science-career-options-comparison-real-pay-track-track.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Track and stage Typical pay EIA/environmental consulting: junior associate Roughly Rs 3-5 LPA…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track and stage | Typical pay / Row: EIA/environmental… | Roughly Rs 3-5 LPA / Row: Pollution-board/government… | Follows the standard… / Row: Corporate sustainability… | Roughly Rs 6-12 LPA… / Row: Conservation / NGO… | Roughly Rs 2.5-5 LPA…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track and stage Typical pay EIA/environmental consulting: junior associate Roughly Rs 3-5 LPA EIA/environmental consulting: senior consultant Roughly Rs 8-15 LPA Pollution-board/government regulatory role (post-exam) Follows the standard state or central gover
-- Alt: Comparison table for “Real pay, track by track”: Track and stage | Typical pay; EIA/environmental… | Roughly Rs 3-5…; Pollution-board/government… | Follows…
-- Title attribute: Real pay, track by track
-- Caption (also keep the key point in the HTML text): Track and stage Typical pay EIA/environmental consulting: junior associate Roughly Rs 3-5 LPA EIA/environmental consulting: senior consultant Roughly…
-**V4 — Linear process chain or roadmap** (place after the H2 “Degree and certification routes by track” #entry-routes)
-- File: `environmental-science-career-options-linear-degree-certification-routes-track.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A plain B.Sc/M.Sc Environmental Science covers the EIA consulting, government regulatory, and research tracks…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A plain B.Sc/M.Sc Environmental Science covers the EIA consulting, government… / Corporate ESG increasingly rewards adding a specific sustainability or… / Renewable energy and climate compliance roles often come from an environmental…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Degree and certification routes by track”: A plain B.Sc/M.Sc Environmental…; Corporate ESG increasingly rewards…; Renewable…
-- Title attribute: Degree and certification routes by track
-- Caption (also keep the key point in the HTML text): A plain B.Sc/M.Sc Environmental Science covers the EIA consulting, government regulatory, and research tracks directly.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that waste the degree” #mistakes)
-- File: `environmental-science-career-options-mistakes-mistakes-waste-degree.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Assuming "environmental science" means NGO or conservation work by default That is one of six tracks, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Assuming "environmental science" means NGO or conservation work by default… / Corporate sustainability/ESG and EIA consulting currently pay considerably more… / 02 Ignoring the ESG/sustainability track because it "sounds like a business…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes that waste the degree”: 01 Assuming "environmental science"…; Corporate sustainability/ESG and EIA…; 02 Ignoring…
-- Title attribute: Mistakes that waste the degree
-- Caption (also keep the key point in the HTML text): 01 Assuming "environmental science" means NGO or conservation work by default That is one of six tracks, and typically the lowest-paying one.
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current salary and employment claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all six article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/financial-analyst-career-path-india/
