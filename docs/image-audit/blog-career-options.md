@@ -1243,82 +1243,25 @@ The visuals stay within the article's stated route and pay context. The compensa
 
 **H1:** Career in public relations India: real pay, real entry routes, and what's changing  
 **Category:** career-options · **Words:** 4870 · **H2 sections:** 15 · **Search priority:** P2 (0 clicks, 39 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED ROUTE VISUALS** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in public relations India: real pay, real entry…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-public-relations-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What PR work actually is”, “Agency vs in-house: the…”, “The 3 real entry routes”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
+- Route-specific hero and social crop, plus six supporting explainers: at-a-glance, agency vs. in-house, entry routes, career ladder, pay progression and the four-checkpoint protocol.
+- Each supporting explainer has a mobile-specific SVG layout selected at 640 px and below.
+- The career ladder and pay visuals had dark text on black cards and were unreadable. They have been replaced with light card-based SVGs for desktop and mobile.
+- The source has seven figures, each with alt text, title and a caption. All 13 image references resolve in the route asset folder. The obsolete generic-fallback findings do not match the current page source.
 
-**Current images**
+**Visual review**
+The hero fits the PR subject. The agency/in-house comparison, entry routes and checkpoint visuals remain readable at their source dimensions. The career ladder and pay visuals have been rebuilt to make their labels readable. Mobile layouts stack the comparison content into separate cards.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+**Still open**
+1. Render the full page at 390 px and 1280 px to verify placement, overflow and caption wrapping. Responsive source selection is present, but the full-page render has not been checked.
+2. Verify current compensation, industry growth and role claims against the article's linked sources.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-public-relations-india.webp`, `career-in-public-relations-india-detail.webp`, `career-in-public-relations-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-public-relations-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-public-relations-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “Career in public relations India: real pay, real entry routes, and what's…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in public relations India: real pay, real entry routes, and…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-public-relations-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A career in public relations India spans agency and in-house paths, real salary bands by experience and city…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / What PR work actually is / Agency vs in-house: the real trade-off / The 3 real entry routes / The PR career ladder, title by title
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in public relations India: real pay, real entry routes, and…”
-- Title attribute: At a glance: Career in public relations India: real pay, real entry…
-- Caption (also keep the key point in the HTML text): A career in public relations India spans agency and in-house paths, real salary bands by experience and city, and how digital and influencer PR are…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Agency vs in-house: the real trade-off” #agency-vs-inhouse)
-- File: `career-in-public-relations-india-asymmetrical-agency-house-real-trade.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the single biggest early decision in a PR career, and it is not about which one is "better" — it is…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Exposure to multiple clients and sectors at once, which compresses your learning curve… / You build a broad media network quickly because you are pitching for several accounts… / Entry-level pay usually sits lower (roughly Rs 2-4 LPA), and hours can be unpredictable… / Career progression can move faster if you consistently bring in results, since agencies… / You work on one organisation's narrative in depth, with more context and continuity than…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level pay usually sits lower (roughly Rs 2-4 LPA), and hours can be unpredictable around launches and client deadlines.
-- Alt: Asymmetrical pros-and-cons comparison for “Agency vs in-house: the real trade-off”: Exposure to multiple clients and…; You build a broad media network…; Entry-level…
-- Title attribute: Agency vs in-house: the real trade-off
-- Caption (also keep the key point in the HTML text): This is the single biggest early decision in a PR career, and it is not about which one is "better" — it is about what you need at your current stage.
-**V3 — Linear process chain or roadmap** (place after the H2 “The 3 real entry routes” #entry-routes)
-- File: `career-in-public-relations-india-linear-real-entry-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every "how to get into PR" guide eventually reduces to three real doors.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Mass communication or PR degree, then internship / Lateral entry from journalism or content writing / Internal move from marketing or social media
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Most structured 3-5 years total Route 2 Lateral entry from journalism or content writing Working journalists and content writers regularly move into PR because they already have the two hardest skills to teach: fast, accurate writing under deadline pressure, a
-- Alt: Linear process chain or roadmap for “The 3 real entry routes”: Mass communication or PR degree, then…; Lateral entry from journalism or…; Internal move from…
-- Title attribute: The 3 real entry routes
-- Caption (also keep the key point in the HTML text): Every "how to get into PR" guide eventually reduces to three real doors.
-**V4 — Comparison table** (place after the H2 “The PR career ladder, title by title” #career-ladder)
-- File: `career-in-public-relations-india-comparison-career-ladder-title-title.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Titles vary between agencies, but the shape of the ladder is fairly consistent across the Indian PR industry…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Title | Typical experience | What the work… / Row: PR intern / trainee | 0 years | Media list building… / Row: Account executive / PR… | 0-2 years | Drafting press releases… / Row: Senior executive /… | 2-4 years | Owns smaller accounts or… / Row: Account manager / manager | 4-7 years | Owns client… / Row: Senior manager / AVP | 7-10 years | Multi-account or category…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Titles vary between agencies, but the shape of the ladder is fairly consistent across the Indian PR industry: Title Typical experience What the work actually is PR intern / trainee 0 years Media list building, clipping and coverage tracking, drafting under sup | Account executive / PR executive 0-2 years Drafting press releases and pitches, pitching journalists directly, basic social content, client status reports. | Senior executive / associate 2-4 years Owns smaller accounts or a portion of a large account, builds independent media relationships, drafts campaign plans.
-- Alt: Comparison table for “The PR career ladder, title by title”: Title | Typical experience | What the…; PR intern / trainee | 0 years | Media…; Account executive / PR……
-- Title attribute: The PR career ladder, title by title
-- Caption (also keep the key point in the HTML text): Titles vary between agencies, but the shape of the ladder is fairly consistent across the Indian PR industry: Title Typical experience What the work…
-**V5 — Comparison table** (place after the H2 “What PR professionals actually earn” #salary-by-experience)
-- File: `career-in-public-relations-india-comparison-professionals-actually-earn.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Pay in Indian PR climbs slowly at the start and then accelerates once you own client relationships directly.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Career stage | Typical annual pay | Context / Row: Fresher / intern (0-1… | Rs 2-4 LPA (agency); Rs… | Many agencies pay a… / Row: Executive / account… | Rs 3.5-6 LPA | This is where most PR… / Row: Senior executive /… | Rs 6-12 LPA | The band widens sharply… / Row: Senior manager / AVP… | Rs 12-20 LPA | In-house corporate… / Row: Director / VP and above… | Rs 20-50+ LPA | At this level, pay…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Here is the realistic range by stage, based on current market data: Career stage Typical annual pay Context Fresher / intern (0-1 years) Rs 2-4 LPA (agency); Rs 3-5 LPA (in-house, when hired directly) Many agencies pay a stipend during a 3-6 month internship b | Executive / account executive (1-3 years) Rs 3.5-6 LPA This is where most PR careers actually start earning a stable salary — the gap between agency and in-house pay is usually smallest at this stage. | Senior executive / manager (3-6 years) Rs 6-12 LPA The band widens sharply here based on sector: fintech, healthcare, and tech clients tend to pay more than lifestyle or FMCG accounts at the same seniority.
-- Alt: Comparison table for “What PR professionals actually earn”: Career stage | Typical annual pay |…; Fresher / intern (0-1… | Rs 2-4 LPA…; Executive / account… | Rs…
-- Title attribute: What PR professionals actually earn
-- Caption (also keep the key point in the HTML text): Pay in Indian PR climbs slowly at the start and then accelerates once you own client relationships directly.
-**V6 — Self-assessment checklist** (place after the H2 “The 4-Checkpoint Protocol before you commit” #checkpoint)
-- File: `career-in-public-relations-india-self-checkpoint-protocol-before-commit.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before you spend years building toward a PR career, run yourself through the same four-part check that…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Fit / Context / Market / Survival
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Entry-level PR pay (Rs 2-6 LPA) is on the lower end compared to several other communication-heavy careers at the same stage. | Can you cover your costs on that pay for the first 2-3 years while you build the media relationships and portfolio that unlock the next salary jump? | 03 Market India's PR industry grew 11% to roughly Rs 3,230 crore in the 2025-26 financial year and is projected to reach about Rs 4,500 crore by 2030, according to PRCAI's SPRINT industry report.
-- Alt: Self-assessment checklist for “The 4-Checkpoint Protocol before you commit”: Fit; Context; Market
-- Title attribute: The 4-Checkpoint Protocol before you commit
-- Caption (also keep the key point in the HTML text): Before you spend years building toward a PR career, run yourself through the same four-part check that applies to any serious career decision…
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** keep the route-specific hero and six explainers; the two unreadable diagrams are replaced and all six supporting visuals now have mobile layouts.
 
 ---
+
 
 ### /blog/career-options/career-in-research-for-humanities-students-india/
 
