@@ -970,81 +970,24 @@ I inspected the cover, its phone crop, social crop, all five desktop explainers 
 ### /blog/career-options/bsc-biotechnology-career-options/
 
 **H1:** BSc Biotechnology Career Options: The MSc-vs-Job Fork, Decided Honestly  
-**Category:** career-options · **Words:** 5728 · **H2 sections:** 14 · **Search priority:** P2 (0 clicks, 102 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P2 (0 clicks, 102 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “BSc Biotechnology Career Options: The MSc-vs-Job Fork…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/bsc-biotechnology-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The real fork after a…”, “MSc specialisations…”, “Entrance exams: JAM…”, “Does the college…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. The article has a route-specific illustrated lab cover, a portrait phone crop and a social crop, plus six authored supporting explainers with responsive phone versions. The source includes contextual alt text, titles and captions.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+- **Cover and social crop:** botanical tissue cultures, microscope and an illustrated lab notebook establish the biotechnology context.
+- **MSc versus job-first fork:** compares deeper study, workplace evidence and a later review of the gap without promising an outcome.
+- **Specialisation work samples:** connects genomics, bioinformatics, industrial, medical and agricultural biotechnology to examples of work.
+- **Entrance routes:** distinguishes JAM, CUET-PG, GAT-B and university tests, and says a qualifying score does not guarantee a seat.
+- **College evidence:** directs readers to lab access, research, department-level placement evidence and total cost.
+- **BSc ceiling and next role:** suggests checking entry roles, applied skills and qualification requirements before another degree.
+- **Government and PSU routes:** identifies places to check and warns that vacancies and eligibility depend on each notice.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `bsc-biotechnology-career-options.webp`, `bsc-biotechnology-career-options-detail.webp`, `bsc-biotechnology-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `bsc-biotechnology-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `bsc-biotechnology-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of a final-year student or recent graduate, a neighbourhood cafe table. Props that belong to “BSc Biotechnology Career Options: The MSc-vs-Job Fork, Decided Honestly”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: BSc Biotechnology Career Options: The MSc-vs-Job Fork, Decided…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `bsc-biotechnology-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: BSc biotechnology career options: MSc specialisations, JAM/CUET-PG/GAT-B exams, real BSc-level jobs and pay…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The real fork after a BSc in biotechnology / MSc specialisations under a biotechnology degree / Entrance exams: JAM, CUET-PG, and GAT-B, compared / Does the college actually matter for a BSc in biotechnology? / What a bare BSc can realistically get you right now
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “BSc Biotechnology Career Options: The MSc-vs-Job Fork, Decided…”
-- Title attribute: At a glance: BSc Biotechnology Career Options: The MSc-vs-Job Fork…
-- Caption (also keep the key point in the HTML text): BSc biotechnology career options: MSc specialisations, JAM/CUET-PG/GAT-B exams, real BSc-level jobs and pay, and the honest ceiling without a…
-**V2 — Self-assessment checklist** (place after the H2 “The real fork after a BSc in biotechnology” #fork)
-- File: `bsc-biotechnology-career-options-self-real-fork-after-bsc.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once the BSc is finished, the question stops being "which degree" and becomes "what now." Two routes are…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A biotechnology-linked MSc runs about 2 years and is the realistic route into research… / Entrance exams (JAM, CUET-PG, GAT-B, or a university’s own test) fall a few months after… / No income for two years unless you land a stipend or fellowship-linked seat — budget for… / This is also the route that keeps the main biotech research fellowship, DBT-JRF (via the… / Lab technician, QC/QA analyst, and industry research-assistant roles hire straight out of…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The MSc route A biotechnology-linked MSc runs about 2 years and is the realistic route into research scientist, regulatory affairs, project-lead, and most senior industry roles later. | This is also the route that keeps the main biotech research fellowship, DBT-JRF (via the Biotechnology Eligibility Test, BET), genuinely open later — BET eligibility runs on a completed master’s (MSc/M.Tech/M.VSc/M.Pharm or similar), a BTech/BE, or a 4-year UG | Entry pay is modest — commonly ₹2.5–6 LPA depending on the role, company, and city — but income starts within months, not years.
-- Alt: Self-assessment checklist for “The real fork after a BSc in biotechnology”: A biotechnology-linked MSc runs about…; Entrance exams (JAM, CUET-PG, GAT-B…; No income…
-- Title attribute: The real fork after a BSc in biotechnology
-- Caption (also keep the key point in the HTML text): Once the BSc is finished, the question stops being "which degree" and becomes "what now." Two routes are genuinely competitive at this stage, and…
-**V3 — Comparison table** (place after the H2 “Entrance exams: JAM, CUET-PG, and GAT-B, compared” #entrance-exams)
-- File: `bsc-biotechnology-career-options-comparison-entrance-exams-jam-cuet.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Three national exams currently feed most MSc Biotechnology seats in India, and they are not interchangeable.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Exam | Who runs it | Eligibility | What it leads to / Row: IIT JAM — Biotechnology… | IITs, with the organising… | Bachelor’s degree that… | MSc and joint-degree… / Row: CUET-PG | NTA, for central… | Bachelor’s degree with… | MSc Biotechnology seats… / Row: GAT-B — Graduate Aptitude… | NTA, on behalf of the… | Bachelor’s degree (BSc… | DBT-supported MSc… / Row: University-specific tests | Individual universities… | Varies by institute —… | Direct seats at that one…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Exam Who runs it Eligibility What it leads to IIT JAM — Biotechnology paper IITs, with the organising institute rotating each year Bachelor’s degree that includes core biotech-linked subjects (molecular biology, biochemistry, genetics, microbiology, or similar | JAM runs as a roughly 3-hour computer-based test with 60 questions worth 100 marks (MCQs, MSQs, and numerical-answer questions, with negative marking only in one section). | GAT-B runs longer — 240 marks across 160 questions, of which you attempt 120 — and charges a non-refundable fee of around ₹1,300 (₹650 for SC/ST/PwD candidates).
-- Alt: Comparison table for “Entrance exams: JAM, CUET-PG, and GAT-B, compared”: Exam | Who runs it | Eligibility |…; IIT JAM — Biotechnology… | IITs, with…; CUET-PG |…
-- Title attribute: Entrance exams: JAM, CUET-PG, and GAT-B, compared
-- Caption (also keep the key point in the HTML text): Three national exams currently feed most MSc Biotechnology seats in India, and they are not interchangeable.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Does the college actually matter for a BSc in biotechnology?” #colleges)
-- File: `bsc-biotechnology-career-options-asymmetrical-college-actually-matter-bsc.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: It matters more than most students realise, and this is the part generic “career options” lists skip entirely.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It matters more than most students realise, and this is the part generic… / “BSc Biotechnology” is not one placement outcome. / It is dozens of different outcomes depending on which college you actually…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Research-heavy (BS / integrated tracks) IISc Bangalore, BITS Pilani, and IIT Madras-linked integrated programmes These run 4-year BS or integrated degrees, not the standard 3-year BSc, but they set the placement ceiling for the field — specialised biotech R&D  | Joseph’s College, Loyola College Chennai Several established affiliated colleges report roughly 80% placement rates for their biotechnology-linked programmes, with recruiters such as Biocon and Novartis appearing on recent placement lists. | Private biotechnology colleges commonly charge roughly ₹80,000–₹2,75,000 a year — test that total cost against the conservative 10%-of-total-education-budget heuristic, and only go meaningfully above it with a real reason: verified lab access, faculty research
-- Alt: Asymmetrical pros-and-cons comparison for “Does the college actually matter for a BSc in…”: It matters more than most students…; “BSc Biotechnology” is not one…; It…
-- Title attribute: Does the college actually matter for a BSc in biotechnology?
-- Caption (also keep the key point in the HTML text): It matters more than most students realise, and this is the part generic “career options” lists skip entirely.
-**V5 — Self-assessment checklist** (place after the H2 “The honest ceiling without a master’s” #ceiling)
-- File: `bsc-biotechnology-career-options-self-honest-ceiling-without-master.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most BSc-biotechnology advice skips.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A BSc alone commonly plateaus around senior QC/QA or lab-team-lead responsibilities.… / Check any R&D or regulatory-affairs job listing at a major biotech or pharma employer —… / A real share of BSc-only applicants lose out to MSc and BTech candidates for the exact… / India’s bioeconomy has grown from roughly $10 billion in 2014 to more than $195 billion… / The employer base is also widening, not just growing: India had roughly 11,855…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What genuinely raises the ceiling from here India’s bioeconomy has grown from roughly $10 billion in 2014 to more than $195 billion in 2025 — an 18% jump in that year alone — with a government target of $300 billion by 2030 under the BioE3 (Biotechnology for E | The employer base is also widening, not just growing: India had roughly 11,855 operational biotech startups by 2025, up from about 10,075 the year before — close to an 18% jump in a single year — with a rising share coming from Tier-2 and Tier-3 cities.
-- Alt: Self-assessment checklist for “The honest ceiling without a master’s”: A BSc alone commonly plateaus around…; Check any R&D or regulatory-affairs…; A real share of…
-- Title attribute: The honest ceiling without a master’s
-- Caption (also keep the key point in the HTML text): This is the part most BSc-biotechnology advice skips.
-**V6 — Comparison table** (place after the H2 “Government and PSU entry routes worth checking” #govt-psu)
-- File: `bsc-biotechnology-career-options-comparison-government-psu-entry-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A smaller but real set of government and public-sector routes hire biotechnology BSc graduates directly.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | What to actually… / Row: BIBCOL — Bharat… | A Central PSU under the… / Row: HLL Lifecare / HLL… | A Government of India… / Row: CSIR national… | Eligibility is… / Row: State agriculture and… | Junior Lab Assistant and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): CSIR national laboratories (Technical Assistant) Eligibility is institute-specific and often wants 60%+ marks plus a year of relevant lab experience.
-- Alt: Comparison table for “Government and PSU entry routes worth checking”: Route | What to actually…; BIBCOL — Bharat… | A Central PSU…; HLL Lifecare / HLL… | A…
-- Title attribute: Government and PSU entry routes worth checking
-- Caption (also keep the key point in the HTML text): A smaller but real set of government and public-sector routes hire biotechnology BSc graduates directly.
+I inspected the cover, phone crop, social crop, all six desktop explainers and all six phone variants. Their labels remain legible; the entrance, college and public-sector visuals retain their eligibility and evidence caveats. No visual replacement is indicated by this review.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Open checks:** full-page render at mobile and desktop widths; verify current exam eligibility and programme rules, college-specific outcome figures, and public-sector vacancy claims against their cited sources.
 
 ---
 
