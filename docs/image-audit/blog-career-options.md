@@ -1627,7 +1627,7 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 The existing desktop explainers are legible at their source dimensions and match the article. The new phone layouts stack their content into short cards. The generated hero is distinct from the PR page and depicts creative design and motion work.
 
 **Still open**
-1. The social JPG still uses the photo shared with the PR page. Replace it with a unique social crop in a supported JPG/WebP format; the GitHub text-file route used here cannot upload binary image files directly.
+1. The social JPG still uses the photo shared with the PR page. Replace it with a unique social crop in a supported JPG/WebP format.
 2. Render the complete page at 390 px and 1280 px to check placement, overflow and caption wrapping.
 3. Verify current opening counts, pay and market-size figures against the article's linked sources.
 
