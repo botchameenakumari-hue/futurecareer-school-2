@@ -1091,81 +1091,23 @@ I inspected the cover, social crop, all six desktop explainers and all six phone
 ### /blog/career-options/career-after-bcom-other-than-ca-and-mba/
 
 **H1:** Career after BCom other than CA and MBA: 11 paths that actually pay  
-**Category:** career-options · **Words:** 6551 · **H2 sections:** 17 · **Search priority:** P2 (0 clicks, 53 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P2  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after BCom other than CA and MBA: 11 paths that…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-bcom-other-than-ca-and-mba*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why you are allowed to…”, “Bank PO and SSC CGL…”, “MCom plus UGC NET: the…”, “UPSC: the honest odds…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. The article has a route-specific illustrated cover and social crop, plus six authored supporting explainers with responsive phone variants. The source includes contextual alt text, titles and captions.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+- **At a glance:** sorts routes by the work involved and points readers toward a deliberate skill layer.
+- **Eleven routes:** pairs each route with its work and the entry commitment.
+- **MCom and UGC NET:** shows the postgraduate, exam preparation and application sequence, with current eligibility caveats.
+- **Professional credentials:** separates company secretary, CMA and actuarial routes by work and entry rules.
+- **Ownership:** distinguishes insurance, family business and a new venture, with no guaranteed income implied.
+- **Pay comparison:** calls for like-for-like comparison by pay basis, career stage, entry cost and local context.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-bcom-other-than-ca-and-mba.webp`, `career-after-bcom-other-than-ca-and-mba-detail.webp`, `career-after-bcom-other-than-ca-and-mba-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-bcom-other-than-ca-and-mba-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-bcom-other-than-ca-and-mba-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a final-year student or recent graduate, a shared neighbourhood workspace. Props that belong to “Career after BCom other than CA and MBA: 11 paths that actually pay”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after BCom other than CA and MBA: 11 paths that actually pay
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-bcom-other-than-ca-and-mba-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after BCom other than CA and MBA spans bank PO, SSC CGL, business analyst, digital marketing, MCom…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why you are allowed to skip CA and MBA / What BCom already built, without CA or MBA on top / Career after BCom other than CA and MBA: 11 real paths, not just… / Bank PO and SSC CGL: the stability route / Business analyst, data analyst, and digital marketing: the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after BCom other than CA and MBA: 11 paths that actually pay”
-- Title attribute: At a glance: Career after BCom other than CA and MBA: 11 paths that…
-- Caption (also keep the key point in the HTML text): Career after BCom other than CA and MBA spans bank PO, SSC CGL, business analyst, digital marketing, MCom plus NET, and UPSC, with real salary data.
-**V2 — Comparison table** (place after the H2 “Career after BCom other than CA and MBA: 11 real paths, not just "government…” #paths)
-- File: `career-after-bcom-other-than-ca-and-mba-comparison-career-after-bcom-other.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list is not useful by itself.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Best for | Reality check / Row: Insurance, family… | Graduates with access to… | Insurance sales income is… / Row: Digital marketing | Graduates who are… | Low entry barrier, but a… / Row: Actuarial science | Graduates strong in… | Each core paper has to be… / Row: CMA (Cost and Management… | Graduates drawn to… | BCom graduates skip… / Row: CS (Company Secretary)… | Graduates who like law… | Still a real multi-year…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): BCom graduates skip Foundation and go straight to Intermediate, cutting the timeline to roughly 2.5-3 years — shorter than CA, but still a genuine exam grind.
-- Alt: Comparison table for “Career after BCom other than CA and MBA: 11 real…”: Path | Best for | Reality check; Insurance, family… | Graduates with…; Digital marketing |…
-- Title attribute: Career after BCom other than CA and MBA: 11 real paths, not just…
-- Caption (also keep the key point in the HTML text): A flat list is not useful by itself.
-**V3 — Linear process chain or roadmap** (place after the H2 “MCom plus UGC NET: the teaching route” #academic-track)
-- File: `career-after-bcom-other-than-ca-and-mba-linear-mcom-plus-ugc-net.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If your real goal was always to teach commerce, not to escape a placement season, this is the honest path…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You are choosing MCom because you have no other plan, not because you actually want to… / You have not checked whether your target university or college actually has stable… / You are treating NET as a guaranteed outcome instead of a competitive exam with its own… / You genuinely enjoy explaining commerce concepts and see yourself doing that as a career… / You can fund two more years of study without taking on damaging debt.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): You need an MCom first, with at least 55% aggregate marks (50% for reserved categories), before you can even register for NET. | Clearing NET opens the door to Assistant Professor roles, where a fresher can realistically expect a starting gross salary of roughly Rs 90,000-1,10,000 a month at central universities, with in-hand pay closer to Rs 75,000-90,000 after deductions.
-- Alt: Linear process chain or roadmap for “MCom plus UGC NET: the teaching route”: You are choosing MCom because you…; You have not checked whether your…; You are…
-- Title attribute: MCom plus UGC NET: the teaching route
-- Caption (also keep the key point in the HTML text): If your real goal was always to teach commerce, not to escape a placement season, this is the honest path, and it needs to be planned two years out…
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “CS, CMA, and actuarial science: lighter professional routes worth knowing about” #niche-exams)
-- File: `career-after-bcom-other-than-ca-and-mba-asymmetrical-cma-actuarial-science-lighter.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: These three get almost no airtime next to CA and MBA, but each one is a genuine, structured professional path…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): These three get almost no airtime next to CA and MBA, but each one is a… / Company Secretary (CS): BCom graduates register directly for CS Executive… / Executive plus Professional levels, plus practical training, typically take…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Executive plus Professional levels, plus practical training, typically take around 2-2.5 years. | Entry-level pay for a qualified CS commonly runs Rs 6-10 LPA, higher in listed-company compliance roles. | The full route shrinks to roughly 2.5-3 years post-graduation.
-- Alt: Asymmetrical pros-and-cons comparison for “CS, CMA, and actuarial science: lighter professional…”: These three get almost no airtime…; Company Secretary (CS)…
-- Title attribute: CS, CMA, and actuarial science: lighter professional routes worth…
-- Caption (also keep the key point in the HTML text): These three get almost no airtime next to CA and MBA, but each one is a genuine, structured professional path with direct entry built specifically…
-**V5 — Linear process chain or roadmap** (place after the H2 “Insurance, family business, and entrepreneurship: the ownership route” #ownership-track)
-- File: `career-after-bcom-other-than-ca-and-mba-linear-insurance-family-business-entrepreneurship.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This cluster gets the least structured advice of anything in this article, mostly because it does not fit…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This cluster gets the least structured advice of anything in this article… / Insurance: Becoming a licensed insurance agent needs you to be at least 18… / Average agent income sits modestly around Rs 2.5-3 lakh a year nationally, but…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Average agent income sits modestly around Rs 2.5-3 lakh a year nationally, but metro-based agents with a strong client base can reach Rs 3.5-8 lakh a year, and the underwriting side of the industry (assessing and pricing risk rather than selling policies) pays | The registered agent base has grown from roughly 28.5 lakh in 2020 to nearly 49 lakh in 2025, so competition for clients is rising too. | Family business and entrepreneurship: India has over 7.8 crore registered MSME enterprises employing more than 34 crore people, and MSMEs contribute roughly 31% of India's GDP.
-- Alt: Linear process chain or roadmap for “Insurance, family business, and entrepreneurship: the…”: This cluster gets the least…; Insurance: Becoming a licensed…; Average…
-- Title attribute: Insurance, family business, and entrepreneurship: the ownership route
-- Caption (also keep the key point in the HTML text): This cluster gets the least structured advice of anything in this article, mostly because it does not fit neatly into an exam calendar or a…
-**V6 — Comparison table** (place after the H2 “Salary reality, side by side” #salary-table)
-- File: `career-after-bcom-other-than-ca-and-mba-comparison-salary-reality-side-side.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic range | Context / Row: Bank PO (IBPS/SBI… | Rs 8-9 LPA CTC including… | IBPS PO 2026 notified… / Row: SSC CGL, Income Tax… | Roughly Rs 55,000-65,000… | SSC CGL 2026 notified… / Row: Business analyst… | Rs 4-7 LPA, up to Rs 8-9… | Candidates with SQL… / Row: Data analyst (fresher) | Rs 3.5-6 LPA | SQL plus Python plus… / Row: Digital marketing… | Rs 2.5-3.6 LPA… | Performance-marketing and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic range Context Bank PO (IBPS/SBI, post-selection) Rs 8-9 LPA CTC including allowances IBPS PO 2026 notified 6,715 vacancies; SBI PO notified 1,500. | Basic pay starts near Rs 48,480, in-hand roughly Rs 74,000-76,000 a month with allowances. | SSC CGL, Income Tax Inspector track Roughly Rs 55,000-65,000 in-hand per month SSC CGL 2026 notified 12,256 vacancies across posts.
-- Alt: Comparison table for “Salary reality, side by side”: Path | Realistic range | Context; Bank PO (IBPS/SBI… | Rs 8-9 LPA CTC…; SSC CGL, Income Tax… | Roughly Rs…
-- Title attribute: Salary reality, side by side
-- Caption (also keep the key point in the HTML text): Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
+I inspected the cover, social crop, all six desktop explainers and all six phone variants. The typography is legible, the mobile versions preserve their structure, and the eligibility, pay and income caveats remain visible. No visual replacement is indicated by this review.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Open checks:** full-page render at mobile and desktop widths; verify current UGC NET and credential eligibility, public-exam requirements and salary claims against their cited sources.
 
 ---
 
