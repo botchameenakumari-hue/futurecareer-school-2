@@ -1742,75 +1742,25 @@ The article source contains a route-specific hero and six authored explainers. E
 ### /blog/career-options/digital-marketing-career-path-india-role-progression/
 
 **H1:** Digital Marketing Career Path India: The Real Role Ladder, Executive to CMO  
-**Category:** career-options · **Words:** 3634 · **H2 sections:** 11 · **Search priority:** P2 (1 clicks, 23 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 3634 · **H2 sections:** 11 · **Search priority:** P2 (1 click, 23 impressions)  
+**Status: AMBER — CUSTOM HERO AND FIVE EXPLAINERS; MOBILE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Digital Marketing Career Path India: The Real Role Ladder…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/digital-marketing-career-path-india-role-progression*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The four-rung ladder”, “Rung 1: Executive”, “Rung 2: Specialist”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The source already contained a route-specific hero, social image, and five authored explainers. Each support figure now selects a 360 px mobile SVG at widths up to 640 px; its desktop WebP remains the default. Alt text, titles, and captions stay attached to the same five article ideas.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 88%, 89%, 90%… of the page, i.e. after the article).
+- **Four-rung map:** shows the move from executing campaigns to channel ownership, team and budget responsibility, and marketing leadership.
+- **Specialisation choice:** compares SEO, paid media, content, and analytics by working style and feedback.
+- **Agency vs in-house:** shows the breadth/depth trade-off in pace, ownership, and pay ceiling.
+- **Skills and proof:** connects fundamentals and tools to evidence, communication, and a clear market position.
+- **Career stalls:** pairs four common traps with the scope or proof needed for the next step.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `digital-marketing-career-path-india-role-progression.webp`, `digital-marketing-career-path-india-role-progression-detail.webp`, `digital-marketing-career-path-india-role-progression-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `digital-marketing-career-path-india-role-progression-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `digital-marketing-career-path-india-role-progression-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a learner at a laptop with a small project, a school or college corridor bench. Props that belong to “Digital Marketing Career Path India: The Real Role Ladder, Executive to CMO”: a laptop with a live project, job description printouts, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Digital Marketing Career Path India: The Real Role Ladder, Executive…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `digital-marketing-career-path-india-role-progression-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The digital marketing career path in India, role by role: executive, specialist, manager, and head of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / The four-rung ladder / The rungs in detail / The specialization forks / How to pick your fork, based on aptitude
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Digital Marketing Career Path India: The Real Role Ladder, Executive…”
-- Title attribute: At a glance: Digital Marketing Career Path India: The Real Role…
-- Caption (also keep the key point in the HTML text): The digital marketing career path in India, role by role: executive, specialist, manager, and head of marketing/CMO, with real salary jumps and how…
-**V2 — Comparison table** (place after the H2 “How to pick your fork, based on aptitude” #pick-a-fork)
-- File: `digital-marketing-career-path-india-role-progression-comparison-pick-fork-based-aptitude.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Do not pick a specialization purely off a salary screenshot someone posted online.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Area | SEO | Paid media | Content / Row: Ideal starting temperament | Patient, research-driven | Fast-paced, comfortable… | Strong writer… / Row: Time to see your own… | Months | Days to weeks | Weeks to months / Row: Freelance/consulting… | High, especially local SEO | High, but client trust… | Moderate to high / Row: Typical early salary edge | Slower start, catches up… | Faster early salary growth | Similar to SEO, slower…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “How to pick your fork, based on aptitude”: Area | SEO | Paid media | Content; Ideal starting temperament | Patient…; Time to see your own… |…
-- Title attribute: How to pick your fork, based on aptitude
-- Caption (also keep the key point in the HTML text): Do not pick a specialization purely off a salary screenshot someone posted online.
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “Agency vs in-house: the pace difference” #agency-vs-inhouse)
-- File: `digital-marketing-career-path-india-role-progression-asymmetrical-agency-house-pace-difference.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Agencies tend to move you through rungs one and two faster because you are exposed to many clients and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Agencies tend to move you through rungs one and two faster because you are… / The trade-off is that agency roles often cap out earlier on pay at the… / Practical read A common, reasonably effective sequence is two to three years at…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Agency vs in-house: the pace difference”: Agencies tend to move you through…; The trade-off is that agency roles……
-- Title attribute: Agency vs in-house: the pace difference
-- Caption (also keep the key point in the HTML text): Agencies tend to move you through rungs one and two faster because you are exposed to many clients and channels at once, which builds breadth quickly.
-**V4 — Skill map** (place after the H2 “Certifications, tools, and the proof that actually moves you up” #proof-and-skills)
-- File: `digital-marketing-career-path-india-role-progression-skill-certifications-tools-proof-actually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Certifications alone rarely move you up a rung.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The right skill mix for your fork: Google Analytics/GA4 and a data tool (Excel, Looker… / Proof of work over certificates: a ranked page you took from zero, a campaign with a… / Communication: the ability to explain why a campaign worked or failed in plain language… / Market positioning of yourself: a specialist known for one specific, defensible outcome… / Personal fit: match the fork to your actual temperament (see the table above), because…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Market positioning of yourself: a specialist known for one specific, defensible outcome ("I grew organic leads 40% in nine months") gets hired and promoted faster than a generalist with a long, unfocused skills list.
-- Alt: Skill map for “Certifications, tools, and the proof that actually…”: The right skill mix for your fork…; Proof of work over certificates: a…; Communication: the…
-- Title attribute: Certifications, tools, and the proof that actually moves you up
-- Caption (also keep the key point in the HTML text): Certifications alone rarely move you up a rung.
-**V5 — Linear process chain or roadmap** (place after the H2 “What stalls this ladder” #mistakes)
-- File: `digital-marketing-career-path-india-role-progression-linear-stalls-ladder.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Staying a generalist past year 3 Being able to touch every channel a little is useful at rung one.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Staying a generalist past year 3 / Chasing a manager title without team or budget proof / Ignoring analytics because "that is someone else's job" / Job-hopping for title inflation instead of scope
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “What stalls this ladder”: Staying a generalist past year 3; Chasing a manager title without team…; Ignoring analytics because…
-- Title attribute: What stalls this ladder
-- Caption (also keep the key point in the HTML text): 01 Staying a generalist past year 3 Being able to touch every channel a little is useful at rung one.
+**Still open**
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+1. Check the full rendered page at 360, 390, 768, and 1366 px for placement, legibility, overflow, and caption wrapping.
+2. Verify the article's current compensation and progression claims against its linked sources.
 
----
+**Decision:** keep the existing hero and authored desktop explainers. The mobile variants keep the same career distinctions in stacked layouts.
 
 ### /blog/career-options/e-commerce-operations-career-india-how-to-get-into-ecommerce-ops/
 
