@@ -9791,6 +9791,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 7,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'buying-a-small-business-in-india-checklist',
+    title: "Buying a Small Business in India Checklist: Check Before You Pay",
+    description:
+      "Buying a small business in India checklist: prove sales, find old GST and PF dues, check lease and licences, and test if profit can repay the price.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 11,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'profit-share-offer-at-work-what-to-ask',
+    title: "Profit Share Offer at Work: What to Ask Before You Say Yes",
+    description:
+      "Profit share offer at work: what to ask about how profit is counted, when it is paid and what happens if you leave. Includes a free check and message.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'should-i-join-an-early-startup-for-ownership',
+    title: "Should I Join an Early Startup for Ownership? How to Decide",
+    description:
+      "Should I join an early startup for ownership? Only if the job is worth it with shares at zero. Check the company, the role and your savings first.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 6,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",

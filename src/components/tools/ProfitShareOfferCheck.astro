@@ -1,0 +1,153 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="offer-check" class="fx-tool" aria-labelledby="ps-title">
+  <h2 id="ps-title">Check your profit share offer</h2>
+  <p>Put in what you were told. You see what the share would pay, what a weak year does to it and which questions are still open. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the sum and the question table below.</p></noscript>
+  <form class="ps-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Your share of profit (%)<input name="share" type="number" min="0" max="100" step="0.01" inputmode="decimal" /></label>
+      <label>Last full year's profit before owner pay and interest (₹, blank if not told)<input name="profit" type="number" inputmode="decimal" /></label>
+      <label>Owner pay, interest and other amounts taken out first (₹ a year, 0 if none)<input name="taken" type="number" min="0" inputmode="decimal" /></label>
+      <label>Profit that must be crossed before your share starts (₹, 0 if none)<input name="floor" type="number" min="0" inputmode="decimal" /></label>
+      <label>Monthly pay you give up for this share (₹, 0 if none)<input name="cut" type="number" min="0" inputmode="decimal" /></label>
+    </div>
+    <fieldset class="fx-set ps-terms">
+      <legend>Tick only what is written down</legend>
+      <label><input type="checkbox" name="t" value="meaning" /> How profit is counted and what comes out first</label>
+      <label><input type="checkbox" name="t" value="date" /> When it is paid, and in cash or not</label>
+      <label><input type="checkbox" name="t" value="leave" /> What I get if I leave during the year</label>
+      <label><input type="checkbox" name="t" value="books" /> Which accounts or statement I can see</label>
+      <label><input type="checkbox" name="t" value="loss" /> That I never pay back money or carry a loss</label>
+      <label><input type="checkbox" name="t" value="change" /> Who can change or end the share, and with what notice</label>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check the offer</button>
+      <button type="button" data-ps="example">Try a made-up example</button>
+      <button type="button" data-ps="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result ps-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+<style is:global>
+  .fx-tool .ps-terms label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: .2rem 0; }
+  .fx-tool .ps-terms input { flex: 0 0 22px; width: 22px; min-height: 22px; height: 22px; margin: 0; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#offer-check');
+  const form = root?.querySelector('.ps-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.ps-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const raw = (n) => f(n).value.trim();
+    const num = (n) => Number(raw(n));
+    const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const asks = {
+      meaning: 'How is profit counted? Which costs, pay, interest and tax come out before my share?',
+      date: 'On what date is my share paid each year, and is all of it paid in cash?',
+      leave: 'If I leave or am asked to leave during the year, what part do I still get?',
+      books: 'Which signed statement or accounts will show me how my share was worked out?',
+      loss: 'Please confirm that I never pay back money or carry any part of a loss.',
+      change: 'Who can change or end this share, and how much notice will I get?',
+    };
+    const reset = () => { out.hidden = true; err.hidden = true; };
+    form.addEventListener('input', reset);
+    form.addEventListener('change', reset);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      reset();
+      const needed = ['share', 'taken', 'floor', 'cut'];
+      const bad = needed.some((n) => raw(n) === '' || !(num(n) >= 0)) || num('share') <= 0 || num('share') > 100 || f('profit').validity.badInput;
+      if (bad) {
+        err.textContent = 'Fill in your share (above 0 and up to 100) and the three amounts, using 0 where there is none. Only last year\'s profit may be left blank.';
+        err.hidden = false;
+        return;
+      }
+      const share = num('share') / 100;
+      const known = raw('profit') !== '';
+      const pay = (p) => Math.max(0, p - num('taken') - num('floor')) * share;
+      const year = num('cut') * 12;
+      const needed_profit = year / share + num('taken') + num('floor');
+      const ticked = [...form.querySelectorAll('input[name="t"]:checked')].map((b) => b.value);
+      const missing = Object.keys(asks).filter((k) => !ticked.includes(k));
+      const last = known ? pay(num('profit')) : 0;
+      const weak = known ? pay(num('profit') / 2) : 0;
+
+      let head;
+      let next;
+      if (!known) {
+        head = 'You cannot value this yet.';
+        next = 'Ask for last year\'s profit, counted the same way your share will be counted.' + (year ? ' Give up no pay until you see it.' : '');
+      } else if (year && last < year) {
+        head = 'At last year\'s profit, this trade loses you money.';
+        next = 'You would give up ' + rs(year) + ' a year to receive ' + rs(last) + '. Keep the salary, or ask for a bigger share or a fixed minimum.';
+      } else if (!last) {
+        head = 'At last year\'s figures, this share pays nothing.';
+        next = 'Treat it as a maybe. Do not let it replace a raise you have earned.';
+      } else if (missing.length) {
+        head = 'The sum can work. The paper is not ready.';
+        next = 'Get answers to the open questions in writing before you count this money.';
+      } else if (year && weak < year) {
+        head = 'It works in a normal year, not a weak one.';
+        next = 'Ask for a fixed minimum, or keep enough savings to cover the gap in a bad year.';
+      } else {
+        head = 'This offer is reasonable to consider.';
+        next = 'Still check the figures against accounts you trust, and ask a chartered accountant how the payment is taxed.';
+      }
+
+      const list = el('ul');
+      if (known) {
+        list.appendChild(el('li', 'At last year\'s profit your share is about ' + rs(last) + ' a year, before tax.'));
+        list.appendChild(el('li', 'If profit before those deductions halves, your share is about ' + rs(weak) + '.'));
+      }
+      list.appendChild(el('li', 'In a year with no profit, it pays nothing unless a minimum is written down.'));
+      list.appendChild(el('li', year ? 'To replace the pay you give up, profit before those deductions must reach about ' + rs(needed_profit) + '.' : 'You give up no pay, so this is extra money, not income to plan bills around.'));
+      out.textContent = '';
+      out.appendChild(el('h3', head));
+      out.appendChild(el('p', next));
+      out.appendChild(list);
+
+      if (missing.length || !known) {
+        const q = missing.map((k) => asks[k]);
+        if (!known) q.unshift('What was last year\'s profit, counted the way my share would be counted?');
+        const msg = 'Thank you for the offer. Before I decide, please answer these in writing:\n' + q.map((t, i) => (i + 1) + '. ' + t).join('\n');
+        const box = el('textarea');
+        box.readOnly = true;
+        box.rows = 10;
+        box.value = msg;
+        box.setAttribute('aria-label', 'Questions to send');
+        box.style.width = '100%';
+        out.appendChild(box);
+        const copy = el('button', 'Copy the questions');
+        copy.type = 'button';
+        copy.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(msg); copy.textContent = 'Copied'; }
+          catch { box.select(); copy.textContent = 'Press Ctrl+C or hold to copy'; }
+        });
+        const wrap = el('div');
+        wrap.className = 'fx-actions';
+        wrap.appendChild(copy);
+        out.appendChild(wrap);
+      }
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-ps="example"]').addEventListener('click', () => {
+      const v = { share: 5, profit: 3000000, taken: 1500000, floor: 1000000, cut: 10000 };
+      Object.entries(v).forEach(([k, x]) => { f(k).value = String(x); });
+      form.querySelectorAll('input[name="t"]').forEach((b) => { b.checked = b.value === 'date'; });
+      form.requestSubmit();
+    });
+    root.querySelector('[data-ps="clear"]').addEventListener('click', () => { form.reset(); reset(); });
+  }
+</script>

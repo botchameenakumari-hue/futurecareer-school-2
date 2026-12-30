@@ -1,0 +1,187 @@
+---
+import FreedomToolStyles from './FreedomToolStyles.astro';
+---
+<section id="join-check" class="fx-tool" aria-labelledby="ej-title">
+  <h2 id="ej-title">Check the startup before you join</h2>
+  <p>Answer for one real offer. You see what kind of job it is, how long you can last and the date to look again. Nothing you type leaves your browser.</p>
+  <noscript><p><strong>Without JavaScript:</strong> use the company questions and the money sum below.</p></noscript>
+  <form class="ej-form" novalidate hidden>
+    <div class="fx-grid">
+      <label>Money your home needs each month (₹)<input name="need" type="number" min="1" inputmode="decimal" /></label>
+      <label>Monthly cash pay in the offer (₹)<input name="pay" type="number" min="0" inputmode="decimal" /></label>
+      <label>Savings you can spend and still feel safe (₹)<input name="savings" type="number" min="0" inputmode="decimal" /></label>
+      <label>Months you would need to find your next job<input name="search" type="number" min="1" max="36" inputmode="numeric" /></label>
+      <label>Months the company's money will last (leave empty if not told)<input name="runway" type="number" min="0" max="120" inputmode="numeric" /></label>
+      <label>Who pays the company today?<select name="customers"><option value="none">Nobody yet</option><option value="trial">Free users or unpaid trials</option><option value="paying">Customers who pay</option></select></label>
+      <label>Do salaries arrive on time?<select name="salaries"><option value="unasked">I have not asked anyone there</option><option value="late">Someone there said they come late</option><option value="ok">People there said yes</option></select></label>
+      <label>Can you say how it will make money, in two sentences?<select name="explain"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      <label>Your share of the company<select name="equity"><option value="none">No shares or options offered</option><option value="talk">Talked about, not written</option><option value="written">Percentage and dates in writing</option></select></label>
+      <label>If the shares end at zero, is this job still worth taking?<select name="zero"><option value="no">No</option><option value="yes">Yes</option></select></label>
+    </div>
+    <fieldset class="fx-set ej-gives">
+      <legend>Tick what the role will really give you</legend>
+      <label><input type="checkbox" name="g" value="cust" /> I will speak with customers or bring in money</label>
+      <label><input type="checkbox" name="g" value="result" /> I will own one result, not only a list of tasks</label>
+      <label><input type="checkbox" name="g" value="review" /> A skilled person will check my work</label>
+      <label><input type="checkbox" name="g" value="proof" /> I will finish work I am allowed to show later</label>
+      <label><input type="checkbox" name="g" value="money" /> I will see how prices, costs and hiring are decided</label>
+    </fieldset>
+    <div class="fx-actions">
+      <button type="submit" class="fx-primary">Check this startup</button>
+      <button type="button" data-ej="example">Try a made-up example</button>
+      <button type="button" data-ej="clear">Clear</button>
+    </div>
+    <p class="fx-error" role="alert" hidden></p>
+  </form>
+  <div class="fx-result ej-out" tabindex="-1" hidden></div>
+</section>
+<FreedomToolStyles />
+<style is:global>
+  .fx-tool .ej-gives label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: .2rem 0; }
+  .fx-tool .ej-gives input { flex: 0 0 22px; width: 22px; min-height: 22px; height: 22px; margin: 0; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const root = document.querySelector('#join-check');
+  const form = root?.querySelector('.ej-form');
+  if (form) {
+    form.hidden = false;
+    const out = root.querySelector('.ej-out');
+    const err = root.querySelector('.fx-error');
+    const f = (n) => form.elements.namedItem(n);
+    const raw = (n) => f(n).value.trim();
+    const num = (n) => Number(raw(n));
+    const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const mon = (n) => n + (n === 1 ? ' month' : ' months');
+    const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+    const reset = () => { out.hidden = true; err.hidden = true; };
+    form.addEventListener('input', reset);
+    form.addEventListener('change', reset);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      reset();
+      const needed = ['need', 'pay', 'savings', 'search'];
+      const bad = needed.some((n) => raw(n) === '' || !(num(n) >= 0) || !Number.isFinite(num(n)))
+        || num('need') <= 0 || num('search') < 1
+        || (raw('runway') !== '' && !(num('runway') >= 0 && Number.isFinite(num('runway'))));
+      if (bad) {
+        err.textContent = 'Fill in the four money and month boxes with numbers. Home costs must be above zero and the job search at least 1 month.';
+        err.hidden = false;
+        return;
+      }
+      const need = num('need');
+      const pay = num('pay');
+      const savings = num('savings');
+      const search = num('search');
+      const runway = raw('runway') === '' ? null : num('runway');
+      const noPay = Math.floor(savings / need);
+      const gap = Math.max(0, need - pay);
+      const gapLasts = gap ? Math.floor(savings / gap) : null;
+      const gapUntil = runway === null ? search : runway;
+      const shortPay = gap > 0 && savings < gap * gapUntil;
+      const customers = raw('customers');
+      const salaries = raw('salaries');
+      const explain = raw('explain');
+      const equity = raw('equity');
+      const zero = raw('zero');
+      const gives = [...form.querySelectorAll('input[name="g"]:checked')].length;
+      const unknown = salaries === 'unasked' || runway === null || explain === 'no';
+
+      let kind;
+      if (gives < 2) kind = equity === 'none' ? 'a job that teaches little' : 'a job that teaches little, with a lottery ticket attached';
+      else if (equity === 'written' && gives >= 3) kind = 'a possible equity seat: real learning and a written share';
+      else kind = 'a paid school: take it for what it teaches';
+
+      let head;
+      let next;
+      if (salaries === 'late') {
+        head = 'Do not join on these terms.';
+        next = 'Late salaries are the plainest warning you can get. Find out what happened before you think about shares.';
+      } else if (shortPay) {
+        head = 'The pay does not run your home.';
+        next = 'Your savings cover the monthly gap for ' + mon(gapLasts) + '. Ask for more cash, or keep your job and help part-time if your contract allows it.';
+      } else if (zero === 'no') {
+        head = 'The shares are doing all the work. Ask for more or say no.';
+        next = 'Change the pay or the role until the job is worth taking with the shares at zero.';
+      } else if (gives < 2) {
+        head = 'Look for a better role first.';
+        next = 'Ask for a role that owns a result and sits near customers. Shares cannot repay years in which you learn little.';
+      } else if (unknown) {
+        head = 'Not yet. Find the missing facts.';
+        next = 'Send the questions below and speak with people who work there. Decide after the answers arrive.';
+      } else if (equity === 'talk') {
+        head = 'Get the share terms in writing first.';
+        next = 'A talk is not ownership. Ask for the percentage, the dates and what happens if you leave.';
+      } else if (customers !== 'paying') {
+        head = 'Join only as an early bet you can afford to lose.';
+        next = 'No paying customer yet means the idea is still untested. Keep your savings safe and set the review date below.';
+      } else if (equity === 'none') {
+        head = 'Join for the learning, not for ownership.';
+        next = 'You have no share on offer. Judge this like any job, and ask when shares will be discussed.';
+      } else if (gives < 3) {
+        head = 'Fair to join, but do not pay much for the shares.';
+        next = 'The role teaches something, not a lot. Ask to own one result near customers before you accept.';
+      } else if (runway <= search) {
+        head = 'The company may stop before you are ready.';
+        next = 'Its money lasts no longer than your job search. Join only if you can afford to start looking on day one.';
+      } else if (noPay < search) {
+        head = 'Build your safety net before you resign.';
+        next = 'The company and the role hold up on your answers. Your savings are shorter than your job search, so save more first.';
+      } else {
+        head = 'This is worth serious thought.';
+        next = 'The company, the role and your safety net hold up on your answers. Check the papers with your own lawyer and accountant.';
+      }
+
+      out.textContent = '';
+      out.appendChild(el('h3', head));
+      out.appendChild(el('p', next));
+      const list = el('ul');
+      list.appendChild(el('li', 'What this job is: ' + kind + '.'));
+      list.appendChild(el('li', 'If all pay stopped, your savings would cover ' + mon(noPay) + '. You expect a job search of ' + mon(search) + '.' + (noPay < search ? ' Build this up before you join.' : '')));
+      if (gap) list.appendChild(el('li', 'Cash pay is ' + rs(gap) + ' a month short of your home costs.'));
+      if (runway === null) list.appendChild(el('li', 'Date to look again: cannot be set until you know how long the company money lasts.'));
+      else if (runway <= search) list.appendChild(el('li', 'The company money (' + mon(runway) + ') is no longer than your job search. Keep looking from day one.'));
+      else list.appendChild(el('li', 'Date to look again: month ' + (runway - search) + ' after joining. If no new money or sales have arrived by then, start your job search.'));
+      list.appendChild(el('li', customers === 'paying' ? 'Paying customers: ask what share of the money comes from the largest one.' : customers === 'trial' ? 'Free users are interest, not proof. Ask what happens when they are asked to pay.' : 'Nobody pays yet. Ask who has agreed to pay, and how that was checked.'));
+      out.appendChild(list);
+
+      const q = [];
+      if (runway === null) q.push('How many months can the company pay salaries with the money it has today?');
+      if (explain === 'no') q.push('Who pays us, for what, and how much is left after costs?');
+      if (customers === 'paying') q.push('What share of our income comes from the largest customer?');
+      else q.push('Who has agreed to pay, and what have they paid so far?');
+      if (salaries !== 'ok') q.push('Have salaries been paid on the due date every month?');
+      if (equity !== 'written') q.push('What percentage of the whole company would be mine, when does it become mine, and what do I keep if I leave?');
+      q.push('What result should my first three months produce, and who will check my work?');
+      const msg = 'Before I decide, could you help me with these?\n' + q.map((t, i) => (i + 1) + '. ' + t).join('\n');
+      const box = el('textarea');
+      box.readOnly = true;
+      box.rows = Math.min(14, q.length * 2 + 2);
+      box.value = msg;
+      box.setAttribute('aria-label', 'Questions for the founder');
+      out.appendChild(box);
+      const copy = el('button', 'Copy the questions');
+      copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(msg); copy.textContent = 'Copied'; }
+        catch { box.select(); copy.textContent = 'Press Ctrl+C or hold to copy'; }
+      });
+      const wrap = el('div');
+      wrap.className = 'fx-actions';
+      wrap.appendChild(copy);
+      out.appendChild(wrap);
+      out.hidden = false;
+      out.focus();
+    });
+
+    root.querySelector('[data-ej="example"]').addEventListener('click', () => {
+      const v = { need: 40000, pay: 55000, savings: 300000, search: 4, runway: 14, customers: 'paying', salaries: 'ok', explain: 'yes', equity: 'talk', zero: 'yes' };
+      Object.entries(v).forEach(([k, x]) => { f(k).value = String(x); });
+      form.querySelectorAll('input[name="g"]').forEach((b) => { b.checked = ['cust', 'result', 'proof'].includes(b.value); });
+      form.requestSubmit();
+    });
+    root.querySelector('[data-ej="clear"]').addEventListener('click', () => { form.reset(); reset(); });
+  }
+</script>
