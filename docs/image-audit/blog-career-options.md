@@ -381,82 +381,19 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Career after electrical engineering in India: 12 paths from DISCOMs to VLSI and EVs  
 **Category:** career-options · **Words:** 6577 · **H2 sections:** 20 · **Search priority:** P1 (2 clicks, 595 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUAL SET PRESENT; DIRECT ART AND RENDER CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after electrical engineering in India: 12 paths from…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-electrical-engineering-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why electrical feels…”, “What an electrical…”, “12 real paths, grouped…”, “Renewable energy and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed current article source**
 
-**Current images**
+- Current markup includes a page-specific portrait cover and route-specific social JPG, plus six authored supporting figures. Their nearby sections and alt/caption text describe an at-a-glance route grouping, PSU/DISCOM hiring checks, renewable-grid project work, EV powertrain skills, graduate-study decisions, and salary comparison.
+- The old RED entry’s claims of generic-only art and generic social metadata do not describe the current article source. The authored binary artwork still needs direct visual inspection before its legibility and factual labels can be signed off.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+**Open checks**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-electrical-engineering-in-india.webp`, `career-after-electrical-engineering-in-india-detail.webp`, `career-after-electrical-engineering-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-electrical-engineering-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-electrical-engineering-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a final-year student or recent graduate, a neighbourhood cafe table. Props that belong to “Career after electrical engineering in India: 12 paths from DISCOMs to VLSI and…”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after electrical engineering in India: 12 paths from DISCOMs…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-electrical-engineering-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after electrical engineering in India spans GATE-PSU jobs, DISCOM and railway posts, EPC and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why electrical feels split between "government job" and "just do IT" / What an electrical degree actually built in you, stripped of the… / Career after electrical engineering in India: 12 real paths, grouped… / GATE, PSUs, and DISCOMs: the ladder nobody maps clearly enough / Renewable energy and grid integration: where the growth is real, not…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after electrical engineering in India: 12 paths from DISCOMs…”
-- Title attribute: At a glance: Career after electrical engineering in India: 12 paths…
-- Caption (also keep the key point in the HTML text): Career after electrical engineering in India spans GATE-PSU jobs, DISCOM and railway posts, EPC and switchgear roles, renewable energy, EV power…
-**V2 — Linear process chain or roadmap** (place after the H2 “GATE, PSUs, and DISCOMs: the ladder nobody maps clearly enough” #psu-gate)
-- File: `career-after-electrical-engineering-in-india-linear-gate-psus-discoms-ladder.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the path with the biggest gap between how casually it gets mentioned on campus and how genuinely…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the path with the biggest gap between how casually it gets mentioned on… / Over 70 PSUs, including NTPC, Power Grid (PGCIL), ONGC, GAIL, BHEL, and… / Entry-level CTC at central PSUs typically runs roughly Rs 6-12 LPA fixed once…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level CTC at central PSUs typically runs roughly Rs 6-12 LPA fixed once allowances are included, with NTPC and Power Grid running among the higher packages in the electrical PSU space once IDA pay-scale components, HRA, and perks stack up. | GATE 2026 data shows the general-category qualifying cutoff for Electrical Engineering sitting around 27-35 marks, but a genuinely safe PSU-shortlist score runs closer to 850+ (roughly 85+ marks), with top-IIT M.Tech admission needing somewhere around 700-780+ | A PSU-shortlist-worthy score takes real, structured preparation, usually 8-12 months, on top of your final-year coursework, and Electrical's competition for that score is genuinely stiff.
-- Alt: Linear process chain or roadmap for “GATE, PSUs, and DISCOMs: the ladder nobody maps…”: This is the path with the biggest gap…; Over 70 PSUs, including NTPC…
-- Title attribute: GATE, PSUs, and DISCOMs: the ladder nobody maps clearly enough
-- Caption (also keep the key point in the HTML text): This is the path with the biggest gap between how casually it gets mentioned on campus and how genuinely tough the qualifying score actually is for…
-**V3 — Comparison table** (place after the H2 “Renewable energy and grid integration: where the growth is real, not just…” #renewables)
-- File: `career-after-electrical-engineering-in-india-comparison-renewable-energy-grid-integration.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If you want the honest answer to "is electrical still relevant," this is one of the two sections that answers…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | What it actually… / Row: Grid integration / T&D… | Owns how renewable… / Row: Solar/wind project… | Designs, commissions, or… / Row: Energy-storage / BESS… | Works on battery…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reported solar-engineer pay in India commonly runs Rs 3.6-10 LPA depending on role, tool depth, and site versus design-office work. | The honest trade-off: reported solar and renewable-engineering pay varies widely by source, roughly Rs 3.6-10 LPA for typical project-engineer roles, climbing well beyond that for engineers who add real grid-integration, SCADA, or energy-storage depth.
-- Alt: Comparison table for “Renewable energy and grid integration: where the…”: Role | What it actually…; Grid integration / T&D… | Owns how…; Solar/wind project… |…
-- Title attribute: Renewable energy and grid integration: where the growth is real, not…
-- Caption (also keep the key point in the HTML text): If you want the honest answer to "is electrical still relevant," this is one of the two sections that answers it, not a general mood on campus.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “EV and power electronics: the fastest-paying lane in the electrical family” #ev-power-electronics)
-- File: `career-after-electrical-engineering-in-india-stat-power-electronics-fastest-paying.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the second section that answers "is electrical still relevant" with numbers instead of vibes.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the second section that answers "is electrical still relevant" with… / India's ACC Production-Linked Incentive scheme (roughly Rs 18,100 crore) and… / This is arguably the single strongest fit for an electrical degree inside the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): India's ACC Production-Linked Incentive scheme (roughly Rs 18,100 crore) and new battery gigafactories from players like Ola, Exide, and Amara Raja have created real, fast-growing demand for engineers who understand power electronics, motor drives, and battery | Reported entry-level pay for junior EV and battery-technology engineers commonly runs Rs 6-15 LPA, with top offers from leading EV and battery firms reaching Rs 15-18 LPA, and mid-career specialists in BMS or power electronics reporting Rs 18-35 LPA. | Battery and power-electronics roles carry a reported 10-15% premium over general design roles at the same experience level, and EV-sector pay overall runs an estimated 20-45% higher than equivalent traditional-automotive or generic-electrical roles at entry le
-- Alt: Stat panel or bar chart (only the numbers listed) for “EV and power electronics: the fastest-paying lane in…”: This is the second section that…; India's ACC…
-- Title attribute: EV and power electronics: the fastest-paying lane in the electrical…
-- Caption (also keep the key point in the HTML text): This is the second section that answers "is electrical still relevant" with numbers instead of vibes.
-**V5 — Chronological timeline** (place after the H2 “M.Tech, MS abroad, and research: strong when specific, weak when used to delay…” #mtech-research)
-- File: `career-after-electrical-engineering-in-india-chronological-tech-abroad-research-strong.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A postgraduate degree, in India or abroad, is a genuine path, not automatically a stronger one than going…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Decide the actual reason first. A stronger GATE score for a better PSU rank, a specific… / Pick the specialisation, not just the institute name. Power systems, power electronics… / Check the GATE score band for your target IIT/NIT honestly. IIT M.Tech admission for… / Compare against the GATE-PSU alternative before committing two years. The same GATE score…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The same GATE score that gets you into a mid-tier M.Tech program might also qualify you for PSU shortlisting at roughly Rs 6-12 LPA starting. | IIT M.Tech placements vary sharply by institute and specialisation; average outcomes for strong electrical specialisations, power electronics in particular, commonly land somewhere around Rs 8-18 LPA, though this range moves a great deal depending on the speci | Honest take Working for 1-3 years before an MS abroad or a specialised M.Tech, then applying with a defined specialisation like power electronics, grid systems, or VLSI, generally improves both admission outcomes and post-degree ROI compared to going straight 
-- Alt: Chronological timeline for “M.Tech, MS abroad, and research: strong when specific…”: Decide the actual reason first. A…; Pick the specialisation, not just the……
-- Title attribute: M.Tech, MS abroad, and research: strong when specific, weak when used…
-- Caption (also keep the key point in the HTML text): A postgraduate degree, in India or abroad, is a genuine path, not automatically a stronger one than going straight into work.
-**V6 — Comparison table** (place after the H2 “Salary reality by path, not by forum screenshots” #salary-reality)
-- File: `career-after-electrical-engineering-in-india-comparison-salary-reality-path-forum.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic range | Context / Row: GATE-PSU / DISCOM… | Rs 6-12 LPA fixed CTC | NTPC and Power Grid roles… / Row: Core-sector fresher… | Rs 2.8-6 LPA typical | Large MNCs like Siemens… / Row: Renewable energy /… | Rs 3.6-10 LPA entry… | Employees with deep… / Row: EV power electronics /… | Rs 6-15 LPA entry, Rs… | Battery-management and… / Row: VLSI / chip-design… | Rs 3-6 LPA entry at… | Top global semiconductor…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic range Context GATE-PSU / DISCOM electrical engineer (fresher, top PSUs) Rs 6-12 LPA fixed CTC NTPC and Power Grid roles often run higher once allowances and IDA pay-scale components are included; DISCOM and state electricity board pay tends to s | Core-sector fresher (private manufacturing, EPC) Rs 2.8-6 LPA typical Large MNCs like Siemens, ABB, Schneider Electric, and L&T can run meaningfully higher, roughly Rs 4.5-14 LPA, for selective campus tracks and design-office roles. | Renewable energy / solar-wind project engineer Rs 3.6-10 LPA entry, higher for grid-integration specialists Employees with deep solar/renewable-energy skill report much wider averages once experience and city are factored in; site-heavy roles and design-office
-- Alt: Comparison table for “Salary reality by path, not by forum screenshots”: Path | Realistic range | Context; GATE-PSU / DISCOM… | Rs 6-12 LPA…; Core-sector fresher… |…
-- Title attribute: Salary reality by path, not by forum screenshots
-- Caption (also keep the key point in the HTML text): Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
+1. Inspect all seven actual image files, including desktop and mobile variants, for layout, legibility and claims.
+2. Render the page at 360, 390, 768, and 1366 px and check the tall mobile figures in context.
+3. Verify the figures and salary/market claims against their cited sources, then confirm the latest Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-after-mbbs-other-than-clinical-practice-india/
 
