@@ -2110,82 +2110,18 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** HR career path in India: the real salary growth ladder, not just job titles  
 **Category:** career-options · **Words:** 5307 · **H2 sections:** 16 · **Search priority:** P2 (1 clicks, 123 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM HERO AND FIVE EXPLAINERS; MOBILE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “HR career path in India: the real salary growth ladder, not…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/hr-career-path-in-india-salary-growth*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What HR work actually…”, “The progression ladder…”, “Real salary by…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The route has a custom hero and five authored explainers. Each support visual now selects a mobile SVG at widths up to 640 px while retaining its desktop WebP. The salary visual preserves the article ranges and labels them as directional.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+The five explainers cover role progression, salary by experience, specialist branches, employer-type differences, and the pre-commit check.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `hr-career-path-in-india-salary-growth.webp`, `hr-career-path-in-india-salary-growth-detail.webp`, `hr-career-path-in-india-salary-growth-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `hr-career-path-in-india-salary-growth-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `hr-career-path-in-india-salary-growth-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a quiet public library table. Props that belong to “HR career path in India: the real salary growth ladder, not just job titles”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: HR career path in India: the real salary growth ladder, not just job…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `hr-career-path-in-india-salary-growth-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The HR career path in India salary growth story runs from recruiter to HRBP to HR manager to CHRO, but…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / What HR work actually looks like / The progression ladder, title by title / Real salary by experience level / The 4 specialisation branches
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “HR career path in India: the real salary growth ladder, not just job…”
-- Title attribute: At a glance: HR career path in India: the real salary growth ladder…
-- Caption (also keep the key point in the HTML text): The HR career path in India salary growth story runs from recruiter to HRBP to HR manager to CHRO, but specialisation changes the math.
-**V2 — Linear process chain or roadmap** (place after the H2 “The progression ladder, title by title” #progression-ladder)
-- File: `hr-career-path-in-india-salary-growth-linear-progression-ladder-title-title.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Titles vary by company, but the shape of the climb is consistent across most Indian employers, from startups…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): HR Executive / Recruiter / HR Generalist / HR Business Partner (HRBP) / HR Manager / Senior HRBP / HR Director / AVP-HR
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 0-2 years HR Executive / Recruiter Sourcing, screening, scheduling interviews, onboarding paperwork, HRIS data entry, and basic policy support under supervision. | 2-4 years HR Generalist Owns end-to-end HR for a small team or business unit: recruitment, onboarding, engagement activities, exit formalities, and first-level employee-relations issues, with less hand-holding from a senior HR leader. | 4-8 years HR Business Partner (HRBP) Partners directly with one or more business leaders on workforce planning, performance calibration, attrition analysis, and organisation-design decisions.
-- Alt: Linear process chain or roadmap for “The progression ladder, title by title”: HR Executive / Recruiter; HR Generalist; HR Business Partner (HRBP)
-- Title attribute: The progression ladder, title by title
-- Caption (also keep the key point in the HTML text): Titles vary by company, but the shape of the climb is consistent across most Indian employers, from startups to large enterprises.
-**V3 — Comparison table** (place after the H2 “Real salary by experience level” #salary-by-experience)
-- File: `hr-career-path-in-india-salary-growth-comparison-real-salary-experience-level.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the honest pay curve across the core ladder, based on current market data across Indian employers of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Experience stage | Typical total pay | Context / Row: Entry-level, 0-2 years | Rs 2.5-4.5 LPA | Typical range for an HR… / Row: Early career, 2-4 years | Rs 4.5-7.5 LPA | HR Generalist territory… / Row: Mid-career, 4-8 years | Rs 8-20 LPA | HRBP band. National… / Row: Senior, 7-15 years | Rs 18-35 LPA | HR Manager to HR Director… / Row: Late career, 18+ years | Rs 45 LPA to Rs 1-4 crore+ | CHRO / VP-HR band. Broad…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Experience stage Typical total pay Context Entry-level, 0-2 years Rs 2.5-4.5 LPA Typical range for an HR Executive or Recruiter role at most Indian companies. | Early career, 2-4 years Rs 4.5-7.5 LPA HR Generalist territory, once you can run a full recruitment cycle, onboarding process, or basic engagement calendar without close supervision. | Mid-career, 4-8 years Rs 8-20 LPA HRBP band.
-- Alt: Comparison table for “Real salary by experience level”: Experience stage | Typical total pay…; Entry-level, 0-2 years | Rs 2.5-4.5…; Early career, 2-4 years | Rs…
-- Title attribute: Real salary by experience level
-- Caption (also keep the key point in the HTML text): Here is the honest pay curve across the core ladder, based on current market data across Indian employers of varying sizes.
-**V4 — Comparison table** (place after the H2 “Why specialists can out-earn generalist HRBPs” #specialisation-pays-more)
-- File: `hr-career-path-in-india-salary-growth-comparison-specialists-out-earn-generalist.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part of the HR career path in India salary growth story most generic advice skips entirely: at…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Specialised role | Typical pay range | What drives the… / Row: HR Analyst / People… | Rs 8.9 LPA entry (1-3… | Analytics leadership… / Row: Compensation & Benefits… | Rs 14-35 LPA… | Total Rewards Head or… / Row: Talent Acquisition Manager | Rs 8.5-19.5 LPA (avg… | VP/Head of Talent… / Row: L&D Specialist / Manager | Rs 4-14 LPA fresher; Rs… | Digital and AI-enabled…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Specialised role Typical pay range What drives the premium HR Analyst / People Analytics Rs 8.9 LPA entry (1-3 yrs) to Rs 20-50 LPA mid-senior Analytics leadership roles in the Bangalore/Mumbai/Delhi NCR/Hyderabad GCC belt pay well above the national median; A | Compensation & Benefits Specialist / Manager Rs 14-35 LPA specialist/manager band Total Rewards Head or Director-level C&B roles at large companies can reach Rs 130-180 LPA. | Hi-Tech, BFSI, and Bangalore-based roles carry an additional 25-45% premium.
-- Alt: Comparison table for “Why specialists can out-earn generalist HRBPs”: Specialised role | Typical pay range…; HR Analyst / People… | Rs 8.9 LPA…; Compensation &…
-- Title attribute: Why specialists can out-earn generalist HRBPs
-- Caption (also keep the key point in the HTML text): This is the part of the HR career path in India salary growth story most generic advice skips entirely: at the senior end, specialisation frequently…
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “PSU, government, and startup HR pay differences” #sector-differences)
-- File: `hr-career-path-in-india-salary-growth-asymmetrical-psu-government-startup-pay.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Two HR professionals at the same experience level can end up on very different pay curves once you factor in…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): PSU and government HR roles (through exams like SBI PO/HR, RBI Grade B-HR, or PSU HR… / Startup HR roles often pay close to or slightly below market rate in cash, but can offer… / Large enterprise and MNC HR roles pay the most predictably at every stage and offer the… / Global Capability Centre (GCC) HR roles in Bangalore, Pune, Hyderabad, and the Delhi NCR…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Startup HR roles often pay close to or slightly below market rate in cash, but can offer faster scope expansion — a 2-year HR generalist at a 100-person startup may already be doing HRBP-level work a large-company peer will not touch for another 3-4 years. | Global Capability Centre (GCC) HR roles in Bangalore, Pune, Hyderabad, and the Delhi NCR belt frequently pay 15-25% above the national average for the same title, especially in HR analytics and compensation, because these centres run people-strategy functions 
-- Alt: Asymmetrical pros-and-cons comparison for “PSU, government, and startup HR pay differences”: PSU and government HR roles (through…; Startup HR roles often pay close…
-- Title attribute: PSU, government, and startup HR pay differences
-- Caption (also keep the key point in the HTML text): Two HR professionals at the same experience level can end up on very different pay curves once you factor in the type of employer, not just the…
-**V6 — Self-assessment checklist** (place after the H2 “The 4-Checkpoint Protocol before you commit” #checkpoint)
-- File: `hr-career-path-in-india-salary-growth-self-checkpoint-protocol-before-commit.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before you spend years building toward this path, run yourself through the same four-part check that applies…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Fit / Context / Market / Survival
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Can you afford the entry-level pay band (Rs 2.5-4.5 LPA) for the 2-4 years it typically takes to reach HR Generalist pay, or do you need a parallel income plan while you build toward HRBP-level compensation? | 03 Market HR analytics is growing at roughly 14.3% CAGR through 2030, and India's Global Capability Centres continue to add large numbers of structured, well-paid HR roles each year. | Indian IT and ITES companies are projected to hit roughly 84% AI adoption in recruitment by the end of 2026, and AI-linked job postings are growing 32% year-on-year.
-- Alt: Self-assessment checklist for “The 4-Checkpoint Protocol before you commit”: Fit; Context; Market
-- Title attribute: The 4-Checkpoint Protocol before you commit
-- Caption (also keep the key point in the HTML text): Before you spend years building toward this path, run yourself through the same four-part check that applies to any serious career decision: Fit…
+**Remaining review**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+Check the rendered page at 360, 390, 768, and 1366 px. Confirm the salary cards and captions remain readable.
 
----
 
 ### /blog/career-options/is-aeronautical-engineering-a-good-career-in-india/
 
