@@ -1861,84 +1861,20 @@ Check the rendered page at 360, 390, 768, and 1366 px. Confirm mobile text and c
 
 ### /blog/career-options/good-career-options-in-india/
 
-**H1:** Good career options in India: 13 real paths, real pay, honest catches  
+**H1:** Good career options in India: 12 real paths, real pay, honest catches  
 **Category:** career-options · **Words:** 5559 · **H2 sections:** 13 · **Search priority:** P2 (2 clicks, 74 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM HERO AND SIX EXPLAINERS; MOBILE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Good career options in India: 13 real paths, real pay…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/good-career-options-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Why most”, “How to read this list”, “13 good career options…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The article contains a custom hero and six authored explainers. Each supporting visual now selects a mobile SVG at widths up to 640 px while retaining its desktop WebP. The article's comparison data contains 12 fields; titles, headings, and image titles now match that count.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 92%, 93%… of the page, i.e. after the article).
+The six explainers cover decision checks, comparison groups, route-testing steps, personal-fit questions, and common selection mistakes. Alt text and captions remain attached to the desktop images.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `good-career-options-in-india.webp`, `good-career-options-in-india-detail.webp`, `good-career-options-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `good-career-options-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `good-career-options-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “Good career options in India: 13 real paths, real pay, honest catches”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Good career options in India: 13 real paths, real pay, honest catches
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `good-career-options-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Good career options in India: engineering, medicine, law, commerce, government, design, teaching, and trades…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Good career options in India: the short answer / Why most "good career" lists are thin / How to read this list / 13 good career options in India, compared / The 13 paths, one by one
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Good career options in India: 13 real paths, real pay, honest catches”
-- Title attribute: At a glance: Good career options in India: 13 real paths, real pay…
-- Caption (also keep the key point in the HTML text): Good career options in India: engineering, medicine, law, commerce, government, design, teaching, and trades, compared on real pay, demand, and…
-**V2 — Linear process chain or roadmap** (place after the H2 “How to read this list” #how-to-read)
-- File: `good-career-options-in-india-linear-read-list.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Each of the 13 clusters below is scored on the same four things, so you can compare them honestly instead of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Each of the 13 clusters below is scored on the same four things, so you can… / Check 2 Realistic entry pay in India right now What a genuine fresher earns… / Check 3 The current India-specific demand signal A real, checkable number — a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “How to read this list”: Each of the 13 clusters below is…; Check 2 Realistic entry pay in India…; Check 3 The current…
-- Title attribute: How to read this list
-- Caption (also keep the key point in the HTML text): Each of the 13 clusters below is scored on the same four things, so you can compare them honestly instead of reading thirteen unrelated pitches…
-**V3 — Comparison table** (place after the H2 “13 good career options in India, compared” #compare)
-- File: `good-career-options-in-india-comparison-good-career-options-india.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A fast side-by-side view before the full capsules below.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Field | Entry path | Realistic entry pay | Current demand signal / Row: Data, AI & specialist tech | BTech/BSc + applied… | ₹8-25 LPA depending on… | NASSCOM tracks a real… / Row: Skilled trades & applied… | ITI/diploma +… | ₹8,000-18,000/month… | 80% of Indian employers… / Row: Freelancing, creator work… | No fixed entry — built on… | Highly variable; median… | Growing steadily as AI… / Row: Sales & business… | Any degree +… | Base ₹2.5-4 LPA +… | Every growth-stage… / Row: Design & architecture | BArch/UI-UX bootcamp/BDes | ₹3-8 LPA entry; freelance… | India crossed 1.2 lakh…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Field Entry path Realistic entry pay Current demand signal Honest catch Data, AI & specialist tech BTech/BSc + applied projects, or bootcamp + portfolio ₹8-25 LPA depending on specialisation and proof of work NASSCOM tracks a real AI-talent gap even as entry-l
-- Alt: Comparison table for “13 good career options in India, compared”: Field | Entry path | Realistic entry…; Data, AI & specialist tech |…; Skilled trades & applied… |…
-- Title attribute: 13 good career options in India, compared
-- Caption (also keep the key point in the HTML text): A fast side-by-side view before the full capsules below.
-**V4 — Linear process chain or roadmap** (place after the H2 “The 13 paths, one by one” #paths)
-- File: `good-career-options-in-india-linear-paths-one-one.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Each capsule below covers the real entry path, current India data, who genuinely fits it, and where to read…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Each capsule below covers the real entry path, current India data, who… / The order below leads with real scalability and growth headroom rather than… / 01 · Data, AI & specialist tech Kept brief here on purpose This roundup keeps…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Cybersecurity roadmap India 02 · Skilled trades & applied technical work The most underrated cluster on this whole list 80% of Indian employers reported difficulty finding skilled talent in 2025 — above the 74% global average — and PMKVY has trained over 1.57  | A fresher ITI electrician typically starts around ₹8,000-18,000 a month domestically, which sounds low next to a degree job, but skilled electricians and technicians commonly earn ₹80,000-1,20,000 a month on Gulf placements, and domestic pay rises fast with ce | How to start freelancing in India Starting a business vs a job in India 04 · Sales & business development The uncapped lane that rewards process more than charisma Entry-level sales and business-development roles in India commonly pay a modest fixed base of ro
-- Alt: Linear process chain or roadmap for “The 13 paths, one by one”: Each capsule below covers the real…; The order below leads with real…; 01 · Data, AI & specialist…
-- Title attribute: The 13 paths, one by one
-- Caption (also keep the key point in the HTML text): Each capsule below covers the real entry path, current India data, who genuinely fits it, and where to read the full breakdown if a field already has…
-**V5 — Self-assessment checklist** (place after the H2 “What actually makes one of these "good" for you” #what-makes-good)
-- File: `good-career-options-in-india-self-actually-makes-one-these.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Everything above compares fields against each other.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Income ceiling: what the role can plausibly pay someone genuinely good at it after ten… / Security: how likely the role survives a downturn or a technology shift, for you… / Growth trajectory: how fast pay and scope actually move for someone good, separate from… / AI-resilience: how much of the daily task list is pattern-following execution versus… / Life-fit demand: what the role asks of your hours and energy on an ordinary week, not a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “What actually makes one of these "good" for you”: Income ceiling: what the role can…; Security: how likely the role…; Growth…
-- Title attribute: What actually makes one of these "good" for you
-- Caption (also keep the key point in the HTML text): Everything above compares fields against each other.
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes people make picking from a list like this” #mistakes)
-- File: `good-career-options-in-india-mistakes-mistakes-people-make-picking.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Choosing by prestige label instead of daily task reality "Doctor," "engineer," and "CA" all sound…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Choosing by prestige label instead of daily task reality "Doctor,"… / None of that tells you what the actual Tuesday looks like five years in — check… / 02 Ignoring the exam or entry odds until after committing money A 1-in-18…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Ignoring the exam or entry odds until after committing money A 1-in-18 NEET-UG seat ratio, a 16% CA Final pass rate, and a 0.1-0.2% UPSC selection ratio are not reasons to avoid these fields — they are reasons to build a parallel plan before spending years 
-- Alt: Mistakes versus smarter move panel for “Mistakes people make picking from a list like this”: 01 Choosing by prestige label instead…; None of that tells you what…
-- Title attribute: Mistakes people make picking from a list like this
-- Caption (also keep the key point in the HTML text): 01 Choosing by prestige label instead of daily task reality "Doctor," "engineer," and "CA" all sound respectable at a family dinner.
+**Remaining review**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+Check the rendered page at 360, 390, 768, and 1366 px. Confirm text remains legible and captions wrap.
 
----
 
 ### /blog/career-options/health-science-career-opportunities/
 
