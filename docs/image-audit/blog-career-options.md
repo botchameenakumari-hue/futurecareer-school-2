@@ -1428,82 +1428,26 @@ The hero, at-a-glance summary and teaching comparison remain in use. Mobile vers
 
 **H1:** Career options for average students in India: real paths, not a consolation list  
 **Category:** career-options · **Words:** 4774 · **H2 sections:** 13 · **Search priority:** P2 (0 clicks, 91 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT; RESPONSIVE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options for average students in India: real paths…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-for-average-students-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The marks-equals-worth…”, “What marks actually…”, “The 4 real lanes for…”, “Lane 2: Skill-first…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The current page source has a route-specific editorial cover and six article-specific explainers. I retained those desktop assets and added mobile SVG layouts for all six supporting figures, selected at widths up to 640 px.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 90%, 91%… of the page, i.e. after the article).
+- **Four-lane summary:** separates government and defence, skill-first tech, practical trades, and business or freelance routes.
+- **Marks and worth:** shows where marks can affect admission or funding while keeping them distinct from learning, problem-solving, communication, and work evidence.
+- **Admissions, scholarships, and hiring:** distinguishes their different signals instead of treating one exam result as a universal predictor.
+- **Lane trade-offs:** compares entry rules and the kind of proof each route asks a student to build.
+- **Government and defence checks:** keeps SSC CGL, Agniveer, Delhi Police, and NDA thresholds tied to the article's wording, with a notice-check reminder.
+- **Skill-first tech:** maps problem, artifact, decisions, and results into inspectable work.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-for-average-students-india.webp`, `career-options-for-average-students-india-detail.webp`, `career-options-for-average-students-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-for-average-students-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-for-average-students-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of a Class 12 or first-year medical aspirant, a quiet public library table. Props that belong to “Career options for average students in India: real paths, not a consolation list”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options for average students in India: real paths, not a…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-for-average-students-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options for average students in India span government exams with no percentage cutoff, skill-first…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The marks-equals-worth myth, and why it survives / What marks actually predict, and what they do not / The 4 real lanes for average scorers / Lane 1: Government and defence, no percentage cutoff / Lane 2: Skill-first tech and digital roles
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options for average students in India: real paths, not a…”
-- Title attribute: At a glance: Career options for average students in India: real paths…
-- Caption (also keep the key point in the HTML text): Career options for average students in India span government exams with no percentage cutoff, skill-first tech and digital roles, diploma and trade…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “The marks-equals-worth myth, and why it survives” #myth)
-- File: `career-options-for-average-students-india-asymmetrical-marks-equals-worth-myth.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Somewhere along the way, "average marks" quietly turned into "average person" in a lot of Indian households.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It treats "average" as a fixed identity instead of one data point from one exam season. / It jumps straight to a short consolation list - "try BA, try a diploma" - without… / It rarely separates what marks genuinely affect (admission cutoffs, some scholarships)… / It skips the part where a huge share of successful founders, tradespeople, and government…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The marks-equals-worth myth, and why it survives”: It treats "average" as a fixed…; It jumps straight to a short…; It…
-- Title attribute: The marks-equals-worth myth, and why it survives
-- Caption (also keep the key point in the HTML text): Somewhere along the way, "average marks" quietly turned into "average person" in a lot of Indian households.
-**V3 — Comparison table** (place after the H2 “What marks actually predict, and what they do not” #what-marks-predict)
-- File: `career-options-for-average-students-india-comparison-marks-actually-predict-they.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of treating "do marks matter" as a yes-or-no question, it helps to split it into specific claims and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Claim | Verdict | What the evidence… / Row: College admission cutoffs | True effect | Marks genuinely gate… / Row: Scholarship and… | True effect | Many scholarships use a… / Row: Whether you can hold a… | Weak to no effect | Career success research… / Row: Whether recruiters will… | Shrinking effect | 80% of Indian employers… / Row: Whether you can build a… | No fixed effect | Founders, freelancers…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Whether recruiters will hire you at all Shrinking effect 80% of Indian employers now say they would rather hire proven skill over a better degree, up from under 40% in 2020 - the fastest hiring shift in a decade.
-- Alt: Comparison table for “What marks actually predict, and what they do not”: Claim | Verdict | What the evidence…; College admission cutoffs | True…; Scholarship and……
-- Title attribute: What marks actually predict, and what they do not
-- Caption (also keep the key point in the HTML text): Instead of treating "do marks matter" as a yes-or-no question, it helps to split it into specific claims and check each one honestly.
-**V4 — Chronological timeline** (place after the H2 “The 4 real lanes for average scorers” #four-lanes)
-- File: `career-options-for-average-students-india-chronological-real-lanes-average-scorers.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of one generic "options for low scorers" list, it is more useful to think in lanes - broad categories…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Instead of one generic "options for low scorers" list, it is more useful to… / They are ordered below by real growth headroom rather than by which one sounds… / Each lane below has its own real trade-offs, and none of them require you to…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Lane 4 Business, sales, and freelancing paths India now has an estimated 1.5 crore professional freelancers, with average annual freelance income near Rs 20 lakh across skilled freelancers and 23% earning above Rs 40 lakh - driven entirely by skill and client  | zero marks dependency strongest long-term scalability Lane 2 Skill-first tech and digital roles A 65% board scorer with a working GitHub profile full of shipped projects gets hired over a 95% scorer with no practical work, in the hiring pattern Indian tech fir | NASSCOM data shows 65% of Indian tech firms now prioritise demonstrated skills over formal qualifications for entry-level hiring, and IT companies hired 450,000+ freshers in 2025 mostly through skills assessments and project portfolios.
-- Alt: Chronological timeline for “The 4 real lanes for average scorers”: Instead of one generic "options for…; They are ordered below by real growth…; Each lane below has…
-- Title attribute: The 4 real lanes for average scorers
-- Caption (also keep the key point in the HTML text): Instead of one generic "options for low scorers" list, it is more useful to think in lanes - broad categories of work that genuinely do not gate…
-**V5 — Chronological timeline** (place after the H2 “Lane 1: Government and defence, no percentage cutoff” #lane-1)
-- File: `career-options-for-average-students-india-chronological-lane-government-defence-percentage.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the lane most average scorers dismiss first, usually without ever checking the actual eligibility…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the lane most average scorers dismiss first, usually without ever… / That is a mistake worth correcting today, because several of India's most… / SSC CGL, one of the most accessible graduate-level government exams in the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Agniveer entry into the Indian Army needs a Class 10 and 12 pass with 50% aggregate marks - well within reach for most average scorers. | Even NDA, one of the more academically demanding defence entries, sets its class 12 threshold at 60% - a real number worth knowing, but far from requiring top-percentile marks, and the exam itself resets the competition fresh on exam day regardless of your boa
-- Alt: Chronological timeline for “Lane 1: Government and defence, no percentage cutoff”: This is the lane most average scorers…; That is a mistake worth correcting…; SSC…
-- Title attribute: Lane 1: Government and defence, no percentage cutoff
-- Caption (also keep the key point in the HTML text): This is the lane most average scorers dismiss first, usually without ever checking the actual eligibility line.
-**V6 — Skill map** (place after the H2 “Lane 2: Skill-first tech and digital roles” #lane-2)
-- File: `career-options-for-average-students-india-skill-lane-skill-first-tech.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the lane changing fastest, and the shift is measurable, not just a feel-good claim.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Web and app development, where a deployed project speaks louder than a transcript. / UI/UX design, where a portfolio of real interface work is the actual application. / Digital marketing and content, where a live campaign or published body of work is the… / Data analysis, where one clean, well-explained project can outweigh a semester of… / Time spent building, not just watching tutorials - one finished project beats five…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 80% of Indian employers now say they would rather hire someone with a proven skill than someone with a better degree - up from under 40% in 2020. | NASSCOM-linked industry surveys show 65% of Indian tech firms now prioritise demonstrated skills over formal qualifications for entry-level hiring, and Indian IT companies hired over 450,000 freshers in 2025, the majority selected through skills assessments an | A 65% board scorer with a GitHub profile full of shipped, working projects is genuinely more hireable at many of these firms than a 95% scorer with no practical work to show.
-- Alt: Skill map for “Lane 2: Skill-first tech and digital roles”: Web and app development, where a…; UI/UX design, where a portfolio of…; Digital marketing and content…
-- Title attribute: Lane 2: Skill-first tech and digital roles
-- Caption (also keep the key point in the HTML text): This is the lane changing fastest, and the shift is measurable, not just a feel-good claim.
+**Still open**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+1. Inspect the desktop and mobile artwork directly and check the rendered article at 360, 390, 768, and 1366 px for legibility, scaling, placement, overflow, and caption wrapping.
+2. Verify government and defence eligibility statements against current official notices before treating the cutoffs as current.
 
----
+**Decision:** retain the existing vertical cover and desktop explainers. The new mobile versions preserve their decision steps in portrait layouts; no new desktop visuals are proposed.
+
 
 ### /blog/career-options/career-options-for-creative-people-india/
 
