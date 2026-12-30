@@ -1745,90 +1745,25 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Career options for people good at communication in India - the 4 currencies before you pick a lane  
 **Category:** career-options · **Words:** 7023 · **H2 sections:** 17 · **Search priority:** P2 (0 clicks, 31 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED ROUTE VISUALS** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options for people good at communication in India …”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-for-people-good-at-communication-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The 5 real lanes for…”, “Lane 4: Journalism…”, “What proof of work…”, “A short test before you…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
+- Route-specific hero and seven authored explainers: communication currencies, five career lanes, market signals, PR pay context and common mistakes.
+- Every supporting explainer now has a mobile-specific SVG layout selected at 640 px and below.
+- The source has eight figures, each with alt text, title and caption. All 15 image references resolve in the route's asset folder. No category fallback or generated page-card reference appears in the article source.
+- I inspected the hero, social image and all seven desktop explainers. The visuals are legible at their source dimensions and match the article's four communication currencies and five career lanes.
 
-**Current images**
+**Visual review**
+The diagrams keep the distinctions between persuasion, precision, mediation and amplification clear. The lane comparison and market panels show their pay or industry figures with context. The phone layouts use stacked cards for the same information.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+**Still open**
+1. Render the full article at 390 px and 1280 px to check placement, scaling, overflow and captions. Responsive source selection is present; the full-page render has not been checked.
+2. Verify the article's industry, client-mix, pay and salary figures against current linked sources.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-for-people-good-at-communication-india.webp`, `career-options-for-people-good-at-communication-india-detail.webp`, `career-options-for-people-good-at-communication-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-for-people-good-at-communication-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-for-people-good-at-communication-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Career options for people good at communication in India - the 4 currencies…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options for people good at communication in India - the 4…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 7 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-for-people-good-at-communication-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options for people good at communication in India go beyond sales and teaching - real PR, HR…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "you talk well, so go into sales or teaching" is bad advice by… / Good at communication is not one trait - it is four different… / Why India is paying real money for this exact skill right now / What actually predicts whether you get paid for this, not just… / The 4 Communication Currencies test before you pick a lane
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options for people good at communication in India - the 4…”
-- Title attribute: At a glance: Career options for people good at communication in India…
-- Caption (also keep the key point in the HTML text): Career options for people good at communication in India go beyond sales and teaching - real PR, HR, journalism, and diplomacy pay data, tested…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Good at communication is not one trait - it is four different currencies” #split)
-- File: `career-options-for-people-good-at-communication-india-asymmetrical-good-communication-one-trait.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This confusion deserves its own section before anything else, because it changes which lane actually fits.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Convincing someone who is genuinely resistant - not a friendly, already-decided listener… / Getting a complex or sensitive fact exactly right so a stranger with no context can trust… / Holding two people or two sides together long enough to find a workable middle ground… / Building and holding the attention of a room, an audience, or a brand across many people… / "Confident and chatty" - talking a lot in a meeting is not the same as changing a decided…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Good at communication is not one trait - it is four…”: Convincing someone who is genuinely…; Getting a complex or…
-- Title attribute: Good at communication is not one trait - it is four different…
-- Caption (also keep the key point in the HTML text): This confusion deserves its own section before anything else, because it changes which lane actually fits.
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Why India is paying real money for this exact skill right now” #demand)
-- File: `career-options-for-people-good-at-communication-india-stat-india-paying-real-money.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is not a soft, feel-good claim about the value of "people skills." It shows up as hard demand and real…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is not a soft, feel-good claim about the value of "people skills." It… / What the PR and advertising money is actually doing India's public relations… / The client mix is shifting fast too: government's share of top PR client…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What the PR and advertising money is actually doing India's public relations industry grew 11% to reach Rs 3,230 crore in FY26 and is projected to touch Rs 4,500 crore by 2030, according to the PRCAI SPRINT 2026 report - India now accounts for roughly 12.6% of | The client mix is shifting fast too: government's share of top PR client categories has nearly tripled since 2022, from 4% to 11%, while start-ups have nearly quadrupled their share, from 6% to 22%. | Layer on top of that an advertising economy GroupM values near Rs 1,64,137 crore in 2025 (7% growth, digital's share climbing toward 60%), while Dentsu's separate estimate puts the industry at Rs 1,07,664 crore this year, growing 6.5% - the exact figure depend
-- Alt: Stat panel or bar chart (only the numbers listed) for “Why India is paying real money for this exact skill…”: This is not a soft, feel-good claim…; What the PR and…
-- Title attribute: Why India is paying real money for this exact skill right now
-- Caption (also keep the key point in the HTML text): This is not a soft, feel-good claim about the value of "people skills." It shows up as hard demand and real money across at least three separate…
-**V4 — Comparison table** (place after the H2 “The 4 Communication Currencies test before you pick a lane” #currencies)
-- File: `career-options-for-people-good-at-communication-india-comparison-communication-currencies-test-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before picking any lane, most people benefit from a structured check rather than a feelings-based guess.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Currency | What to actually ask… / Row: Persuasion Currency | Can you get someone who… / Row: Precision Currency | Can you take a… / Row: Mediation Currency | Can you sit between two… / Row: Amplification Currency | Can you make one message…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The 4 Communication Currencies test before you pick a…”: Currency | What to actually ask…; Persuasion Currency | Can you get…; Precision…
-- Title attribute: The 4 Communication Currencies test before you pick a lane
-- Caption (also keep the key point in the HTML text): Before picking any lane, most people benefit from a structured check rather than a feelings-based guess.
-**V5 — Comparison table** (place after the H2 “The 5 real lanes for good communicators in India” #lanes)
-- File: `career-options-for-people-good-at-communication-india-comparison-real-lanes-good-communicators.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of one flat "go into sales or teaching" answer, it helps to think in lanes - broad categories of work…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Lane | Entry gate | Pay ceiling | Risk / reality / Row: Sales, BD, and customer… | None formally required… | High, commission-driven… | Rejection-heavy, target… / Row: PR, corporate comms, and… | None required; portfolio… | Strong at… | Crisis on-call hours… / Row: HR and people operations | Degree common, not… | Steady, rises with… | Emotionally heavy… / Row: Journalism, content… | None required; clips and… | Wide gap - legacy low… | Legacy pay collapse… / Row: Diplomacy and government… | UPSC Civil Services Exam… | Stable government scale… | Multi-year prep risk…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level sales executives commonly start around Rs 2.2-3 lakh fixed (base bands run roughly Rs 1.55-4.93 lakh) with bonus, profit-share, and commission stacked on top. | Sales managers with 5-8 years average close to Rs 5.1 lakh nationally (range Rs 2.3-12 lakh, closer to Rs 6 lakh in Mumbai and Bengaluru), while Customer Success Managers average around Rs 16.1 lakh overall - entry roles near Rs 5.1 lakh, 1-4 years near Rs 8.2 | India's PR industry crossed Rs 3,230 crore in FY26, growing 11% a year toward a projected Rs 4,500 crore by 2030.
-- Alt: Comparison table for “The 5 real lanes for good communicators in India”: Lane | Entry gate | Pay ceiling |…; Sales, BD, and customer… | None…; PR, corporate comms…
-- Title attribute: The 5 real lanes for good communicators in India
-- Caption (also keep the key point in the HTML text): Instead of one flat "go into sales or teaching" answer, it helps to think in lanes - broad categories of work that all reward communication skill but…
-**V6 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Lane 2: Public relations, corporate communications, and brand” #lane-2)
-- File: `career-options-for-people-good-at-communication-india-stat-lane-public-relations-corporate.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This lane blends Amplification Currency - making a message land with an audience you will never meet - with…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Agency versus in-house corporate role - corporate PR managers typically out-earn… / Crisis-handling proof - a documented case where you managed a real reputational issue… / Sector - finance, IT, and pharma companies tend to pay above the generalist PR average… / Government work is now a genuinely large and growing client category, not a niche one … / Most of the actual work is writing, monitoring, and coordinating, not glamorous media…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): India's PR industry crossed Rs 3,230 crore in FY26, growing 11% a year toward a projected Rs 4,500 crore by 2030, according to the PRCAI SPRINT 2026 report, with government and start-up clients now making up a much larger share of the business than they did ev | Corporate communications managers average Rs 11.6-12.65 lakh nationally, with the top 10% clearing Rs 27.3 lakh, while dedicated PR managers typically start lower - Rs 3.4-5 lakh in the first two years - before climbing past Rs 20 lakh in senior corporate role | The lane sits inside an advertising economy GroupM values near Rs 1,64,137 crore in 2025, with digital's share of that spend climbing toward 60%.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Lane 2: Public relations, corporate communications…”: Agency versus in-house corporate role…; Crisis-handling…
-- Title attribute: Lane 2: Public relations, corporate communications, and brand
-- Caption (also keep the key point in the HTML text): This lane blends Amplification Currency - making a message land with an audience you will never meet - with Precision Currency, since a PR message…
-**V7 — Mistakes versus smarter move panel** (place after the H2 “Mistakes good communicators make when picking a lane” #mistakes)
-- File: `career-options-for-people-good-at-communication-india-mistakes-mistakes-good-communicators-make.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the mismatch here does not come from picking the "wrong" industry - it comes from a handful of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Assuming "good communicator" automatically means sales-ready. Persuading a friend over… / Treating journalism as the only "real" communication career. Mainstream newsroom entry… / Chasing the most prestigious lane with no parallel plan. Only 1,009 candidates were… / Confusing "loud and extroverted" with actually persuasive, precise, or mediating. Roughly… / Relying on the compliment instead of building proof of the actual currency. "Everyone…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Mainstream newsroom entry pay in India is genuinely low - often under Rs 25,000 a month - while corporate communications, PR, and content roles reward the same reporting, writing, and interviewing instincts at meaningfully higher pay from year one. | Only 1,009 candidates were recommended for appointment across every Indian civil service combined in 2024, out of 5,83,213 who appeared - and the Indian Foreign Service itself carries only around 1,011 officers nationwide, with roughly 30-35 new entrants a yea | Roughly 77% of adults report some fear of public speaking, and only about one in ten genuinely enjoys it - yet plenty of quiet, methodical people out-earn the loudest person in the room in precision-heavy and mediation-heavy lanes like corporate communications
-- Alt: Mistakes versus smarter move panel for “Mistakes good communicators make when picking a lane”: Assuming "good communicator"…; Treating journalism as the only……
-- Title attribute: Mistakes good communicators make when picking a lane
-- Caption (also keep the key point in the HTML text): Most of the mismatch here does not come from picking the "wrong" industry - it comes from a handful of reasoning errors that show up again and again…
-
-**Done when:** hero + 7 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** the stale generic-fallback findings do not describe the current source. Keep the custom hero and seven explainers, including the mobile-specific layouts.
 
 ---
+
 
 ### /blog/career-options/careers-for-people-who-dont-like-desk-jobs-india/
 
