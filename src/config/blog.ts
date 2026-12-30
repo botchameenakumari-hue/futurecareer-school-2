@@ -4735,7 +4735,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'career-guidance',
     slug: 'how-to-choose-between-two-career-options-india',
-    title: "How to Choose Between Two Career Options: A Four-Week Test for India",
+    title: "How to Choose Between Two Career Options: A Small Test That Settles It",
     description:
       "How to choose between two career options in India: a four-week test with notices, conversations and a scoring table.",
     publishedAtISO: '2026-10-30',
@@ -8623,7 +8623,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
 {
   categorySlug: 'career-guidance',
   slug: 'i-am-confused-about-my-career-after-10th',
-  title: 'I am confused about my career after 10th: what to decide now and what can wait',
+  title: 'Confused About Your Career After 10th: What to Decide Now and What Can Wait',
   description:
     'Confused about your career after 10th? You do not need a career yet, only one route for Class 11 and 12 that keeps doors open. Here is how to pick it.',
   publishedAtISO: '2026-11-15',
