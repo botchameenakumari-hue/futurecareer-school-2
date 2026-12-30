@@ -1017,81 +1017,23 @@ I inspected the cover, its phone crop, social crop, all six desktop explainers a
 ### /blog/career-options/career-after-12th-maths-without-engineering/
 
 **H1:** Career after 12th maths without engineering: 12 real paths that actually work  
-**Category:** career-options · **Words:** 4706 · **H2 sections:** 19 · **Search priority:** P2 (0 clicks, 36 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P2 (0 clicks, 36 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after 12th maths without engineering: 12 real paths…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-12th-maths-without-engineering*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The maths skill you…”, “12 real paths without…”, “If you took commerce…”, “Statistics, data, and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. The article has a route-specific cover illustration and social crop, plus six authored supporting explainers with responsive phone variants. The source includes contextual alt text, titles and captions.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+- **At a glance:** groups twelve paths by the work they involve and calls out institution- and year-specific rules.
+- **Career families:** compares six routes by the kind of work and entry gate.
+- **Quantitative work:** distinguishes the evidence expected for quant, actuarial, statistics and data roles.
+- **Professional qualifications:** separates CA, CMA and CS progression and work.
+- **Public service:** distinguishes direct-after-Class-12 options from later degree-based technical routes.
+- **Pay comparison:** asks readers to compare role, stage, city, experience and evidence, and keeps trainee, qualified and experienced pay distinct.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-12th-maths-without-engineering.webp`, `career-after-12th-maths-without-engineering-detail.webp`, `career-after-12th-maths-without-engineering-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-12th-maths-without-engineering-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-12th-maths-without-engineering-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a Class 11-12 student with a parent or sibling nearby, a family dining table in the evening. Props that belong to “Career after 12th maths without engineering: 12 real paths that actually work”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after 12th maths without engineering: 12 real paths that…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-12th-maths-without-engineering-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after 12th maths without engineering spans actuarial science, statistics, CA, economics, architecture…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "no engineering" still feels riskier than it is / The maths skill you already have is more portable than you think / Career after 12th maths without engineering: 12 real path buckets / If you took commerce with maths, not PCM / Actuarial science: the maths path almost nobody explains properly
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after 12th maths without engineering: 12 real paths that…”
-- Title attribute: At a glance: Career after 12th maths without engineering: 12 real…
-- Caption (also keep the key point in the HTML text): Career after 12th maths without engineering spans actuarial science, statistics, CA, economics, architecture, quant finance, and defense routes.
-**V2 — Comparison table** (place after the H2 “Career after 12th maths without engineering: 12 real path buckets” #paths)
-- File: `career-after-12th-maths-without-engineering-comparison-career-after-12th-maths.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list of course names is not useful on its own.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: Actuarial science | Students who like… | India has under 600… / Row: Statistics and data… | Students who like… | Entry pay is modest… / Row: CA, CS, or CMA | Students who want a… | Open to any stream after… / Row: Architecture (B.Arch) | Students who want… | NATA requires maths in… / Row: Economics (BA/BSc Hons) | Students who like models… | Top programs make maths…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Career after 12th maths without engineering: 12 real…”: Path bucket | Best for | Reality check; Actuarial science | Students who…; Statistics…
-- Title attribute: Career after 12th maths without engineering: 12 real path buckets
-- Caption (also keep the key point in the HTML text): A flat list of course names is not useful on its own.
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Statistics, data analytics, and quant finance” #quant-data)
-- File: `career-after-12th-maths-without-engineering-stat-statistics-data-analytics-quant.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: These four are not equally scalable, so the order below leads with headroom rather than ease.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You heard "data science" pays well without checking the fresher range. / You want to avoid coding entirely but this lane needs at least basic SQL or Python. / You are choosing the degree name, not the daily work of cleaning and interpreting data. / You genuinely like finding patterns in messy numbers. / You are willing to build one real project before you apply anywhere.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Average pay lands around Rs 5 to 8 LPA once you have a year or two of real project work behind you. | Data analyst The lowest-friction entry point Entry pay in India runs roughly Rs 3.5 to 6 LPA.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Statistics, data analytics, and quant finance”: You heard "data science" pays well…; You want to avoid coding…
-- Title attribute: Statistics, data analytics, and quant finance
-- Caption (also keep the key point in the HTML text): These four are not equally scalable, so the order below leads with headroom rather than ease.
-**V4 — Linear process chain or roadmap** (place after the H2 “CA, CS, and CMA: professional routes that never required engineering” #ca-route)
-- File: `career-after-12th-maths-without-engineering-linear-cma-professional-routes-never.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is something most maths students do not realise: the Institute of Chartered Accountants of India does…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): CA (Chartered Accountancy) / CMA (Cost and Management Accountant) / Path: CA Foundation, then CA Intermediate, a 2-year articleship, then CA Final. About 4-5… / Pay: Early qualified CAs typically land Rs 7-12 LPA, with strong advisory or Big 4 roles… / Watch-out: Articleship years pay a modest stipend, not a full salary. Plan the family… / Path: Similar structure to CA, focused on costing, financial planning, and performance… / Pay: Freshers typically see Rs 5-10 LPA, often stronger than a generic accounting role…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): About 4-5 years total if cleared on schedule. | Pay: Early qualified CAs typically land Rs 7-12 LPA, with strong advisory or Big 4 roles going well beyond that with experience. | Pay: Freshers typically see Rs 5-10 LPA, often stronger than a generic accounting role because of the specialised skill set.
-- Alt: Linear process chain or roadmap for “CA, CS, and CMA: professional routes that never…”: CA (Chartered Accountancy); CMA (Cost and Management Accountant); Path: CA…
-- Title attribute: CA, CS, and CMA: professional routes that never required engineering
-- Caption (also keep the key point in the HTML text): Here is something most maths students do not realise: the Institute of Chartered Accountants of India does not require you to be from commerce at all.
-**V5 — Linear process chain or roadmap** (place after the H2 “Government, defense, and PSU routes that reward maths directly” #govt-defense)
-- File: `career-after-12th-maths-without-engineering-linear-government-defense-psu-routes.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Families often assume PCM leads only to private-sector engineering or medicine.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Defense routes / Public sector and research routes / NDA (Air Force and Navy wings): Physics and Maths in 12th are compulsory specifically for… / Merchant Navy (Nautical Science or Marine Engineering): Requires 12th PCM with roughly… / PSUs via GATE: BHEL, ONGC, NTPC, and similar PSUs hire engineering graduates through GATE… / ISRO and DRDO: Scientist/Engineer-B posts recruit through dedicated boards, rewarding…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level pay plus benefits typically runs Rs 15-25 LPA equivalent once commissioned. | Merchant Navy (Nautical Science or Marine Engineering): Requires 12th PCM with roughly 60% aggregate. | Deck cadets start around Rs 25,000-85,000 a month; Captain-level officers can reach well over Rs 1 crore a year, with tax exemptions on sea-service income.
-- Alt: Linear process chain or roadmap for “Government, defense, and PSU routes that reward maths…”: Defense routes; Public sector and research routes; NDA (Air Force and…
-- Title attribute: Government, defense, and PSU routes that reward maths directly
-- Caption (also keep the key point in the HTML text): Families often assume PCM leads only to private-sector engineering or medicine.
-**V6 — Comparison table** (place after the H2 “Salary reality by path, not by forum screenshots” #salary-reality)
-- File: `career-after-12th-maths-without-engineering-comparison-salary-reality-path-forum.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic range | Context / Row: Data analyst (fresher) | Rs 3.5 - 6 LPA | Bengaluru and Hyderabad… / Row: BSc Statistics graduate | Rs 3 - 8 LPA | Wider range because… / Row: CA (qualified, early… | Rs 7 - 12 LPA | Can go well beyond this… / Row: CMA (fresher) | Rs 5 - 10 LPA | Costing and… / Row: Actuarial trainee to… | Rs 4-6 LPA trainee, Rs… | The gap between trainee…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic range Context Data analyst (fresher) Rs 3.5 - 6 LPA Bengaluru and Hyderabad pay 15-20% above the national average for the same role. | BSc Statistics graduate Rs 3 - 8 LPA Wider range because outcome depends heavily on projects and a Masters vs straight into work. | CA (qualified, early career) Rs 7 - 12 LPA Can go well beyond this in specialised advisory, but the 4-5 year path to qualification is unpaid-heavy in the early articleship years.
-- Alt: Comparison table for “Salary reality by path, not by forum screenshots”: Path | Realistic range | Context; Data analyst (fresher) | Rs 3.5 - 6…; BSc Statistics…
-- Title attribute: Salary reality by path, not by forum screenshots
-- Caption (also keep the key point in the HTML text): Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
+I inspected the cover, social crop, all six desktop explainers and all six phone variants. The type remains legible, the mobile layouts preserve their hierarchy, and route-specific caveats about admission, recruitment and pay are visible. No visual replacement is indicated by this review.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Open checks:** full-page render at mobile and desktop widths; verify current course eligibility, professional-exam stages, public-service requirements and salary ranges against their cited sources.
 
 ---
 
