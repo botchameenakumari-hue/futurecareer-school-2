@@ -440,83 +440,20 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/career-in-biotechnology-after-12th/
 
 **H1:** Career in Biotechnology After 12th: The Stream, Degree, and Test-It-First Checklist  
-**Category:** career-options · **Words:** 5126 · **H2 sections:** 13 · **Search priority:** P1 (0 clicks, 177 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — PAGE-SPECIFIC ARTWORK REVIEWED; RESPONSIVE AND SOURCE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in Biotechnology After 12th: The Stream, Degree, and…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-biotechnology-after-12th*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Which 12th stream…”, “CUET, JEE, and…”, “BSc or BTech: the real…”, “Test the interest…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- The current page has a distinctive block-print cover, five article-specific desktop support visuals with mobile variants, and its own social-preview JPG. The cover shows a student and parent comparing biology and engineering options with a microscope and plant sample. I compared a newly generated alternative with the existing cover and kept the existing one: it is more focused on the student-family decision.
+- Visually reviewed the cover and all six desktop support images before editing. The degree comparison, budgeting heuristic, PCB trade-off, and assumption/check table each carry a useful route-specific point. The “three gates” summary is broad and repeats adjacent material; keep it under review during page rendering.
+- Removed the stream graphic and both responsive files because they reduced the detailed PCB/PCM/PCMB HTML table to generic prompts (“check biology routes,” “check technical routes,” “compare the full list”). The source table carries the specific admissions detail more clearly.
+- Current page source contains six figures: the cover and five supporting visuals. The previous generic-fallback and generated-card findings are stale.
 
-**Current images**
+**Open checks**
+1. Inspect the five remaining mobile images and the social-preview crop.
+2. Render and inspect at 360, 390, 768, and 1366 px, including typography, placement, and caption flow.
+3. Verify the stream, degree, and fee claims against the current admissions notices and cited sources; confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-biotechnology-after-12th.webp`, `career-in-biotechnology-after-12th-detail.webp`, `career-in-biotechnology-after-12th-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-biotechnology-after-12th-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-biotechnology-after-12th-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a Class 11-12 student with a parent or sibling nearby, a family dining table in the evening. Props that belong to “Career in Biotechnology After 12th: The Stream, Degree, and Test-It-First…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in Biotechnology After 12th: The Stream, Degree, and…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-biotechnology-after-12th-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career in biotechnology after 12th: which stream (PCB, PCM, or PCMB) actually qualifies, BSc vs BTech…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Which 12th stream actually qualifies for biotechnology, and through… / What CUET, JEE, and state-CET prep looks like once you start in 11th / BSc or BTech Biotechnology straight after 12th: the real choice / How to test if biotechnology is genuinely your thing before you commit / Pass The 3 Gates before you commit years and money to this
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in Biotechnology After 12th: The Stream, Degree, and…”
-- Title attribute: At a glance: Career in Biotechnology After 12th: The Stream, Degree…
-- Caption (also keep the key point in the HTML text): Career in biotechnology after 12th: which stream (PCB, PCM, or PCMB) actually qualifies, BSc vs BTech, CUET/JEE prep, and how to test real interest…
-**V2 — Comparison table** (place after the H2 “Which 12th stream actually qualifies for biotechnology, and through which exam” #streams-exams)
-- File: `career-in-biotechnology-after-12th-comparison-12th-stream-actually-qualifies.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the decision that shapes everything after it, and most students make it based on rumour, not the…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Your 12th stream | What it opens | What it closes or… / Row: PCB (Physics, Chemistry… | BSc Biotechnology through… | BTech Biotechnology… / Row: PCM (Physics, Chemistry… | BTech Biotechnology… | MBBS, BDS, BAMS… / Row: PCMB (Physics, Chemistry… | Both BSc and BTech… | Nothing on paper. The…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Which 12th stream actually qualifies for…”: Your 12th stream | What it opens |…; PCB (Physics, Chemistry… | BSc…; PCM (Physics, Chemistry… |…
-- Title attribute: Which 12th stream actually qualifies for biotechnology, and through…
-- Caption (also keep the key point in the HTML text): This is the decision that shapes everything after it, and most students make it based on rumour, not the actual eligibility rules.
-**V3 — Self-assessment checklist** (place after the H2 “BSc or BTech Biotechnology straight after 12th: the real choice” #bsc-vs-btech)
-- File: `career-in-biotechnology-after-12th-self-bsc-btech-biotechnology-straight.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once your stream is settled, this is the decision your sibling pages exist to go deep on.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Admission through CUET, state CETs, or direct merit on your 12th PCB/PCMB marks — no… / Day-to-day training leans bench-science: microbiology, molecular biology, cell biology… / A bare BSc alone typically opens junior research-assistant, lab-technician, and… / Admission through JEE Main/Advanced (Maths compulsory) at IITs and NITs, or through… / Training runs through an engineering lens: bioprocess design, fermentation technology…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): BSc Biotechnology 3 years, science-first, needs a further step to pay well Admission through CUET, state CETs, or direct merit on your 12th PCB/PCMB marks — no Maths required, generally cheaper, and available at a much wider range of colleges including state u | Full BSc biotechnology career options guide BTech Biotechnology 4 years, engineering-first, Maths-gated, pricier at most colleges Admission through JEE Main/Advanced (Maths compulsory) at IITs and NITs, or through VITEEE, SRMJEEE, MU-OET, and similar institute
-- Alt: Self-assessment checklist for “BSc or BTech Biotechnology straight after 12th: the…”: Admission through CUET, state CETs…; Day-to-day training leans…; A bare BSc…
-- Title attribute: BSc or BTech Biotechnology straight after 12th: the real choice
-- Caption (also keep the key point in the HTML text): Once your stream is settled, this is the decision your sibling pages exist to go deep on.
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The family and budget conversation to have before you commit” #family-budget)
-- File: `career-in-biotechnology-after-12th-stat-family-budget-conversation-have.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Use 10% of your total education budget as the planning heuristic, not a hard rule If your family's complete…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Use 10% of your total education budget as the planning heuristic, not a hard… / This is a strict decision heuristic, not a universal research fact — spending… / A private BTech biotechnology seat can run well above a state BSc Biotechnology…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Use 10% of your total education budget as the planning heuristic, not a hard rule If your family's complete education budget for this stage is ₹10 lakh, a conservative starting point is roughly ₹1 lakh going to college fees themselves, leaving about ₹9 lakh fo
-- Alt: Stat panel or bar chart (only the numbers listed) for “The family and budget conversation to have before you…”: Use 10% of your total education…; This is a strict…
-- Title attribute: The family and budget conversation to have before you commit
-- Caption (also keep the key point in the HTML text): Use 10% of your total education budget as the planning heuristic, not a hard rule If your family's complete education budget for this stage is ₹10…
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “The "just do PCB and stay flexible" option, compared honestly” #pcb-flexible)
-- File: `career-in-biotechnology-after-12th-asymmetrical-just-pcb-stay-flexible.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Honest take A huge number of students pick PCB not because they have decided on biotechnology, but because it…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Honest take A huge number of students pick PCB not because they have decided on… / That is a reasonable instinct at 15 or 16 — but it is not free. / Two years of NEET-focused biology preparation is built around exam-pattern…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The "just do PCB and stay flexible" option, compared…”: Honest take A huge number of students…; That is a reasonable…
-- Title attribute: The "just do PCB and stay flexible" option, compared honestly
-- Caption (also keep the key point in the HTML text): Honest take A huge number of students pick PCB not because they have decided on biotechnology, but because it "keeps medicine open" while they figure…
-**V6 — Mistakes versus smarter move panel** (place after the H2 “The expensive mistakes 12th-stage students make with this decision” #mistakes)
-- File: `career-in-biotechnology-after-12th-mistakes-expensive-mistakes-12th-stage.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Choosing PCB "to keep medicine open" without ever seriously testing whether biotechnology, not medicine, is…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Choosing PCB "to keep medicine open" without ever seriously testing whether… / Assuming biotechnology needs NEET. It does not. CUET, state CETs, and (for BTech) JEE are… / Picking an expensive private BTech biotechnology seat for the "engineering" label without… / Assuming a PCM background moves freely into BSc Biotechnology later. Several universities… / Treating a bare BSc as the finish line and only discovering the MSc-or-stuck reality…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “The expensive mistakes 12th-stage students make with…”: Choosing PCB "to keep medicine open"…; Assuming biotechnology needs…
-- Title attribute: The expensive mistakes 12th-stage students make with this decision
-- Caption (also keep the key point in the HTML text): Choosing PCB "to keep medicine open" without ever seriously testing whether biotechnology, not medicine, is the actual pull — then discovering in…
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-in-psychology-india-salary-scope/
 
