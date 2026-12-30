@@ -994,81 +994,23 @@ I inspected the cover, phone crop, social crop, all six desktop explainers and a
 ### /blog/career-options/btech-biotechnology-career-options/
 
 **H1:** BTech Biotechnology Career Options: The Real Placement Story  
-**Category:** career-options · **Words:** 5894 · **H2 sections:** 16 · **Search priority:** P2 (0 clicks, 127 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P2 (0 clicks, 127 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “BTech Biotechnology Career Options: The Real Placement Story”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/btech-biotechnology-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “BTech vs BSc…”, “The JEE route and which…”, “What the four years…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. The article has a route-specific illustrated pilot bioreactor cover with a phone crop and social image, plus six authored supporting explainers with responsive phone versions. The source includes contextual alt text, titles and captions.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 91%, 92%… of the page, i.e. after the article).
+- **At-a-glance decision check:** asks readers to compare department outcomes, total cost and fit of the work.
+- **BTech versus BSc:** distinguishes engineering applied to biology from science and lab methods, while describing pathways as typical rather than guaranteed.
+- **Four-year curriculum:** frames a conceptual sequence from engineering foundations and biology through process work and project proof, with a note that course order varies.
+- **Hiring map:** groups employer examples by work and labels pay ranges as estimates that need current confirmation.
+- **Government routes:** separates exam and recruitment tracks and says eligibility varies by exam and post.
+- **Costly assumptions:** pairs common assumptions with checks readers can make before paying for a course or degree.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `btech-biotechnology-career-options.webp`, `btech-biotechnology-career-options-detail.webp`, `btech-biotechnology-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `btech-biotechnology-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `btech-biotechnology-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of a final-year student or recent graduate, a modest office desk after hours. Props that belong to “BTech Biotechnology Career Options: The Real Placement Story”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: BTech Biotechnology Career Options: The Real Placement Story
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `btech-biotechnology-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: BTech biotechnology career options explained: the JEE admission route, honest placement data vs CSE…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / BTech vs BSc Biotechnology: the real difference / The JEE route and which colleges it opens / What the four years actually cover / The honest placement reality
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “BTech Biotechnology Career Options: The Real Placement Story”
-- Title attribute: At a glance: BTech Biotechnology Career Options: The Real Placement…
-- Caption (also keep the key point in the HTML text): BTech biotechnology career options explained: the JEE admission route, honest placement data vs CSE, bioprocess engineering roles, and real paths…
-**V2 — Comparison table** (place after the H2 “BTech vs BSc Biotechnology: the real difference” #btech-vs-bsc)
-- File: `btech-biotechnology-career-options-comparison-btech-bsc-biotechnology-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Parents, and a fair number of students, treat "biotechnology" as one degree with two entry points.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Area | BTech Biotechnology | BSc Biotechnology / Row: Admission route | JEE Main (most… | State CETs, university… / Row: Duration and degree type | 4-year engineering degree… | 3-year pure science… / Row: Core training | Biology taught through an… | Deeper bench-science… / Row: Typical first role | Bioprocess/production… | Junior research… / Row: Natural next degree | M.Tech via GATE (BT/XL)… | M.Sc. or PhD is close to…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “BTech vs BSc Biotechnology: the real difference”: Area | BTech Biotechnology | BSc…; Admission route | JEE Main (most… |…; Duration and degree…
-- Title attribute: BTech vs BSc Biotechnology: the real difference
-- Caption (also keep the key point in the HTML text): Parents, and a fair number of students, treat "biotechnology" as one degree with two entry points.
-**V3 — Chronological timeline** (place after the H2 “What the four years actually cover” #what-you-study)
-- File: `btech-biotechnology-career-options-chronological-four-years-actually-cover.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The syllabus leans deliberately toward engineering applied to biology, not biology taught as pure science.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The syllabus leans deliberately toward engineering applied to biology, not… / Expect core coursework in genetic engineering, cell and molecular biology… / A smaller but growing number of colleges also offer a plant and agricultural…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “What the four years actually cover”: The syllabus leans deliberately…; Expect core coursework in genetic…; A smaller but growing number…
-- Title attribute: What the four years actually cover
-- Caption (also keep the key point in the HTML text): The syllabus leans deliberately toward engineering applied to biology, not biology taught as pure science.
-**V4 — Comparison table** (place after the H2 “Who actually hires, and what they pay” #who-hires)
-- File: `btech-biotechnology-career-options-comparison-who-actually-hires-they.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The employer list for core biotechnology roles is shorter than most students expect walking in, which is…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Employer type | What they hire BTech… | Typical entry-level… / Row: Biocon and Syngene… | Bioprocess… | Roughly ₹3.5-6 LPA at… / Row: Serum Institute of India… | Vaccine manufacturing… | Roughly ₹3.5-6 LPA at… / Row: Reliance Life Sciences… | Production/process roles… | Roughly ₹3.5-6 LPA at… / Row: Piramal Pharma, Aurobindo… | Production, quality… | Roughly ₹3-5.5 LPA at… / Row: IQVIA and other contract… | Clinical research… | Roughly ₹4-7 LPA at entry…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Employer type What they hire BTech Biotech grads for Typical entry-level pay Biocon and Syngene International Bioprocess, manufacturing, QC, and contract-research support roles Roughly ₹3.5-6 LPA at entry level Serum Institute of India and Bharat Biotech Vacci | Reddy's, Glenmark, Novartis Production/process roles, R&D support, and regulatory affairs Roughly ₹3.5-6 LPA at entry level Piramal Pharma, Aurobindo Pharma, and Panacea Biotec Production, quality control, and warehouse/formulation roles across manufacturing s
-- Alt: Comparison table for “Who actually hires, and what they pay”: Employer type | What they hire BTech……; Biocon and Syngene… | Bioprocess… |…; Serum Institute of…
-- Title attribute: Who actually hires, and what they pay
-- Caption (also keep the key point in the HTML text): The employer list for core biotechnology roles is shorter than most students expect walking in, which is exactly why understanding it early matters…
-**V5 — Linear process chain or roadmap** (place after the H2 “Government and PSU routes most students never hear about” #government-routes)
-- File: `btech-biotechnology-career-options-linear-government-psu-routes-most.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most college brochures talk about private placements and stop there, but a meaningful share of biotechnology…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): GATE Biotechnology (BT) for BARC, DRDO, ISRO, and PSUs / CSIR-UGC-NET and the newly merged JRF-NET exam / ICMR-JRF and ICAR-JRF for specialised research tracks / Drug Inspector and Food Safety Officer posts
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Government and PSU routes most students never hear…”: GATE Biotechnology (BT) for BARC…; CSIR-UGC-NET and the newly merged……
-- Title attribute: Government and PSU routes most students never hear about
-- Caption (also keep the key point in the HTML text): Most college brochures talk about private placements and stop there, but a meaningful share of biotechnology graduates build a stable career through…
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that cost people a year” #mistakes)
-- File: `btech-biotechnology-career-options-mistakes-mistakes-cost-people-year.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Treating "biotechnology" as one interchangeable degree A BTech and a BSc in biotechnology lead to…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Treating "biotechnology" as one interchangeable degree / Paying CSE-level private college fees for a biotech seat / Waiting until final year to start GATE prep or a portfolio / Treating an IT pivot as proof the degree failed / Building only the biology-engineering combination and stopping there
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Paying CSE-level private college fees for a biotech seat A BTech Biotechnology seat at a large private university can cost close to what a CSE seat at the same college costs, often ₹10-16 lakh across four years.
-- Alt: Mistakes versus smarter move panel for “Mistakes that cost people a year”: Treating "biotechnology" as one…; Paying CSE-level private college fees…; Waiting until…
-- Title attribute: Mistakes that cost people a year
-- Caption (also keep the key point in the HTML text): 01 Treating "biotechnology" as one interchangeable degree A BTech and a BSc in biotechnology lead to different work by design.
+I inspected the cover, its phone crop, social crop, all six desktop explainers and all six phone variants. The type remains legible, the mobile versions preserve their hierarchy, and the hiring and government visuals retain their caveats. No visual replacement is indicated by this review.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Open checks:** full-page render at mobile and desktop widths; verify current admission and exam rules, institution-specific placement and pay claims, and eligibility for public-sector routes against cited sources.
 
 ---
 
