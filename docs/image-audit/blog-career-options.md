@@ -1115,80 +1115,22 @@ I inspected the cover, social crop, all six desktop explainers and all six phone
 
 **H1:** Best Career After BSc for PCB Students: The Complete Options Chart  
 **Category:** career-options · **Words:** 5176 · **H2 sections:** 14 · **Search priority:** P2 (0 clicks, 73 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Best Career After BSc for PCB Students: The Complete…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-bsc-for-pcb-students*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Why this decision is…”, “The full BSc career…”, “MSc routes by BSc…”, “The research track…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. The article has a route-specific illustrated cover and social crop, plus six authored supporting explainers with responsive phone variants. The source includes contextual alt text, titles and captions.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+- **At a glance:** separates deeper science routes from earning, public service and field pivots, and frames the decision around fit, time and money.
+- **Seven routes:** compares likely next steps and flags where time, entrance cycles or vacancy rules need checking.
+- **Decision check:** asks about subject fit, income runway, time to qualify and daily work.
+- **Public-science roles:** lists five employer or recruitment families and directs readers to current vacancy notices.
+- **Bridge routes:** distinguishes B.Ed, MBA and a data bridge by cost and work fit.
+- **Reality check:** pairs a BSc foundation with the evidence, experience and skills that affect the next role; salary values are identified as reported ranges that need local verification.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-bsc-for-pcb-students.webp`, `career-after-bsc-for-pcb-students-detail.webp`, `career-after-bsc-for-pcb-students-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-bsc-for-pcb-students-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-bsc-for-pcb-students-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a Class 12 or first-year medical aspirant, a home study corner with natural window light. Props that belong to “Best Career After BSc for PCB Students: The Complete Options Chart”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Best Career After BSc for PCB Students: The Complete Options Chart
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-bsc-for-pcb-students-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Best career after BSc for PCB students, in one chart: MSc routes by subject, NET/JRF research, ICAR/DRDO/CSIR…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why the best career after BSc for PCB students is a different question / The best career after BSc for PCB students: the full options chart / MSc and higher-studies routes by BSc subject / The research track: NET, JRF, and PhD, explained honestly / Government science-sector jobs worth checking
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Best Career After BSc for PCB Students: The Complete Options Chart”
-- Title attribute: At a glance: Best Career After BSc for PCB Students: The Complete…
-- Caption (also keep the key point in the HTML text): Best career after BSc for PCB students, in one chart: MSc routes by subject, NET/JRF research, ICAR/DRDO/CSIR jobs, private-sector roles, and the…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “Why the best career after BSc for PCB students is a different question” #why-different)
-- File: `career-after-bsc-for-pcb-students-asymmetrical-best-career-after-bsc.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most PCB career advice online stops at 12th grade.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You already finished the degree decision three or four years ago. / You now hold an actual BSc — in Biology, Botany, Zoology, Chemistry, Biotechnology, or… / Your options today are shaped by your marks, your subject, your college, and how much… / The question is no longer "what should I study" — it is "what do I do with what I already…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Why the best career after BSc for PCB students is a…”: You already finished the degree…; You now hold an actual BSc —…
-- Title attribute: Why the best career after BSc for PCB students is a different question
-- Caption (also keep the key point in the HTML text): Most PCB career advice online stops at 12th grade.
-**V3 — Comparison table** (place after the H2 “The best career after BSc for PCB students: the full options chart” #chart)
-- File: `career-after-bsc-for-pcb-students-comparison-best-career-after-bsc.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is every real direction in one chart, compared by fit, timeline, money reality, and where it leads.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Best for | Realistic timeline | Money reality / Row: Certification-based… | Students who want to keep… | A focused stretch of a… | Low upfront cost; income… / Row: Private-sector lab… | Students who want to… | A few months of job… | Entry pay is modest; it… / Row: MBA as a business-side… | Students who want to move… | 2 years, plus an entrance… | Fee-heavy unless the ROI… / Row: MSc in the same or an… | Students who want deeper… | 2 years, plus an entrance… | No income during the MSc… / Row: Research track: NET, JRF… | Students with genuine… | 5+ years from BSc to a… | JRF stipends are modest…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 2 years, plus an entrance exam Fee-heavy unless the ROI is checked college by college Healthcare and pharma management, market research, hospital administration MSc in the same or an adjacent subject Students who want deeper subject mastery and access to resea | 2 years, plus an entrance exam cycle No income during the MSc unless you get a stipend seat PhD, NET/JRF, specialist industry roles, or teaching Research track: NET, JRF, PhD Students with genuine curiosity, patience for slow feedback, and comfort with ambigui | 2 years for B.Ed, then a state or central TET Government teaching pay is stable; private-school pay varies widely School science teaching, coaching, ed-tech content, or academic administration Government science-sector jobs (ICAR, DRDO, CSIR, forensic, polluti
-- Alt: Comparison table for “The best career after BSc for PCB students: the full…”: Path | Best for | Realistic timeline…; Certification-based… | Students who……
-- Title attribute: The best career after BSc for PCB students: the full options chart
-- Caption (also keep the key point in the HTML text): Here is every real direction in one chart, compared by fit, timeline, money reality, and where it leads.
-**V4 — Comparison table** (place after the H2 “Government science-sector jobs worth checking” #government-jobs)
-- File: `career-after-bsc-for-pcb-students-comparison-government-science-sector-jobs.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: These are real, structured career ladders — but eligibility is far more specific than most students expect.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | What to actually… / Row: ICAR (agriculture and… | ICAR's JRF route, run… / Row: DRDO (CEPTAM Senior… | DRDO's CEPTAM exam… / Row: CSIR national… | Eligibility is… / Row: Forensic science… | State-level recruitment… / Row: State Pollution Control… | Junior Lab Assistant and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Route What to actually verify ICAR (agriculture and allied life sciences) ICAR's JRF route, run through the Agricultural Scientists Recruitment Board (ASRB) and the AIEEA-PG entrance, is built primarily for BSc Agriculture graduates and pays a stipend of rough | CSIR-CCMB, for instance, wants a BSc in Molecular Biology, Biochemistry, Microbiology, Biotechnology, Bioinformatics, or Biomedical Sciences with a minimum of 60% marks, plus one year of relevant experience. | CSIR-CBRI and CSIR-IHBT lean toward Chemistry, Physics, or Geology, also with 60%+ and prior lab experience.
-- Alt: Comparison table for “Government science-sector jobs worth checking”: Route | What to actually…; ICAR (agriculture and… | ICAR's JRF…; DRDO (CEPTAM Senior… | DRDO's…
-- Title attribute: Government science-sector jobs worth checking
-- Caption (also keep the key point in the HTML text): These are real, structured career ladders — but eligibility is far more specific than most students expect.
-**V5 — Linear process chain or roadmap** (place after the H2 “B.Ed, MBA, and certification-based bridge routes” #bridge-routes)
-- File: `career-after-bsc-for-pcb-students-linear-mba-certification-based-bridge.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Not every strong next step keeps you inside a lab.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The certification bridge into data and analytics / A standard B.Ed is a 2-year, NCTE-recognised programme open to any BSc graduate; a few… / A B.Ed alone does not make you employable — you also need to clear CTET or the relevant… / This route fits a genuine interest in teaching and explaining science, not a fallback for… / Any bachelor's degree, including a BSc, is eligible — the usual bar is roughly 50%… / CAT is mandatory only for the IIMs; CMAT (run by the NTA) is valid across most…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): MBA: the business-side pivot Any bachelor's degree, including a BSc, is eligible — the usual bar is roughly 50% aggregate for general category and 45% for reserved categories, and final-year students can typically apply. | Treat 5-25% of your total remaining education budget as a strict starting benchmark for any paid course here — the internet already carries most of the raw information for free.
-- Alt: Linear process chain or roadmap for “B.Ed, MBA, and certification-based bridge routes”: The certification bridge into data…; A standard B.Ed is a 2-year…; A B.Ed…
-- Title attribute: B.Ed, MBA, and certification-based bridge routes
-- Caption (also keep the key point in the HTML text): Not every strong next step keeps you inside a lab.
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “The honest reality check: what a BSc alone is worth in India right now” #reality-check)
-- File: `career-after-bsc-for-pcb-students-asymmetrical-honest-reality-check-bsc.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most articles skip.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Direct campus placement rates for BSc programmes vary enormously by college and… / Packages at better BSc colleges commonly cluster around ₹3-7 LPA for placed students, but… / A bare BSc credential, with no chosen direction and no visible proof of work, rarely… / One deliberately chosen direction — MSc, research prep, a government exam track, or a… / Visible proof of work, even something small like a documented lab project, a literature…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Packages at better BSc colleges commonly cluster around ₹3-7 LPA for placed students, but a large share of BSc-only entry roles in smaller cities and average colleges start closer to ₹2-4 LPA.
-- Alt: Asymmetrical pros-and-cons comparison for “The honest reality check: what a BSc alone is worth in…”: Direct campus placement rates for BSc…; Packages at better BSc…
-- Title attribute: The honest reality check: what a BSc alone is worth in India right now
-- Caption (also keep the key point in the HTML text): This is the part most articles skip.
+I inspected the cover, social crop, all six desktop explainers and all six phone variants. Text remains legible, layouts preserve the route comparisons, and the public-sector and salary caveats remain visible. No visual replacement is indicated by this review.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Open checks:** full-page render at mobile and desktop widths; verify current admission and exam requirements, public-science eligibility, and the article’s placement and salary figures against cited sources.
 
 ---
 
