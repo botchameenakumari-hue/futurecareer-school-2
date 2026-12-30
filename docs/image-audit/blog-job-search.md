@@ -78,73 +78,22 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 ### /blog/job-search/gap-year-after-graduation-india/
 
 **H1:** Gap Year After Graduation India: When It Helps and When It Quietly Costs You  
-**Category:** job-search · **Words:** 4234 · **H2 sections:** 13 · **Search priority:** P1 (4 clicks, 1086 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** job-search · **Search priority:** P1 (4 clicks, 1086 impressions)  
+**Current state checked:** 2026-12-30  
+**Status: AMBER — ROUTE-SPECIFIC HERO + TWO EXPLAINERS**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 7 other articles, with identical alt text and captions, so they say nothing specific about “Gap Year After Graduation India: When It Helps and When It…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/job-search/gap-year-after-graduation-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Any job vs a planned…”, “Where a gap year…”, “The 4-Question Gap Year…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current visuals**
+- The article uses a route-specific portrait hero and a route-specific social image.
+- The existing mistakes visual names common failure modes and corrective actions.
+- A new responsive SVG follows the article's four-question gap-year framework: aim, end date, visible outcome and whether a smaller step could solve the same problem.
+- The result panel uses the article's own rule: if two or more answers are vague, reshape the plan or reconsider a full year.
+- The BaseLayout no longer renders the generic blog fallback system; the article source references these three route-specific visuals directly.
 
-**Current images**
+**Still open**
+1. Review the rendered page at 360, 390, 768 and 1366 px for legibility, placement, overflow and caption wrapping. Source-level SVG dimensions and copy have been checked; rendered review is not confirmed.
+2. Confirm the latest `Verify site` result for this main-branch state.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 88%, 89%, 90%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `job-search-editorial-cover.webp`, `job-search-context.webp`, `job-search-sequence.webp`, `job-search-research.webp`, `job-search-loop.webp`, `job-search-interview.webp`, `job-search-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `gap-year-after-graduation-india.webp`, `gap-year-after-graduation-india-detail.webp`, `gap-year-after-graduation-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `gap-year-after-graduation-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `gap-year-after-graduation-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a final-year student or recent graduate, a quiet corner of a library. Props that belong to “Gap Year After Graduation India: When It Helps and When It Quietly Costs You”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Gap Year After Graduation India: When It Helps and When It Quietly…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `gap-year-after-graduation-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A gap year after graduation India can be built well or wasted.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / Why this is a different decision than a gap year after 12th / Honest reasons graduates actually take this gap year / How to use the time so it strengthens your resume, not weakens it / Financial planning for a gap year without a salary
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Gap Year After Graduation India: When It Helps and When It Quietly…”
-- Title attribute: At a glance: Gap Year After Graduation India: When It Helps and When…
-- Caption (also keep the key point in the HTML text): A gap year after graduation India can be built well or wasted.
-**V2 — Comparison table** (place after the H2 “How to use the time so it strengthens your resume, not weakens it” #use-it-well)
-- File: `gap-year-after-graduation-india-comparison-use-time-strengthens-resume.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A gap year is not automatically productive or automatically wasted - it becomes one or the other based on…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: What to do with the… | Why it helps | Watch out for / Row: A short, focused… | Shows you used the gap to… | Pick one that leads to a… / Row: A structured internship… | Gives you a recent… | A one-line "assisted… / Row: Freelance or volunteer… | Produces something you… | Choose work you can talk… / Row: Travel or family time… | Genuine rest has real… | Give it a fixed window… / Row: Preparing for a specific… | Turns waiting time into… | Keep one visible fallback…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “How to use the time so it strengthens your resume, not…”: What to do with the… | Why it helps |…; A short, focused… | Shows you used…; A…
-- Title attribute: How to use the time so it strengthens your resume, not weakens it
-- Caption (also keep the key point in the HTML text): A gap year is not automatically productive or automatically wasted - it becomes one or the other based on what you choose to do inside it.
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “Any job vs a planned gap year: which one actually serves you” #any-job-vs-gap)
-- File: `gap-year-after-graduation-india-asymmetrical-any-job-planned-gap.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A common question graduates ask is whether it is safer to just take any available job rather than risk a gap.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): You have no clear plan for the gap and no financial cushion to support it. / The role, even if imperfect, still builds transferable skills or gives you paid… / You need income now, and can keep building a specific skill on the side while working. / You have a genuine, time-bound reason and a way to fund it without debt. / Taking a mismatched job now would likely cost you more time later, through a bad…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Any job vs a planned gap year: which one actually…”: You have no clear plan for the gap…; The role, even if imperfect…
-- Title attribute: Any job vs a planned gap year: which one actually serves you
-- Caption (also keep the key point in the HTML text): A common question graduates ask is whether it is safer to just take any available job rather than risk a gap.
-**V4 — Chronological timeline** (place after the H2 “Where a gap year genuinely hurts you” #where-it-hurts)
-- File: `gap-year-after-graduation-india-chronological-where-gap-year-genuinely.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: It would be dishonest to say a gap year never carries risk.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Momentum loss: the discipline built up during final semesters and placement prep fades… / Skill-currency drift: fields that move fast, like tech, analytics, or anything… / Recruiter caution on unexplained silence: a portion of hiring managers still filter out… / A visible activity, even a small one, keeps skills and confidence from going fully stale. / A fixed end date forces the restart to actually happen, instead of sliding indefinitely.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “Where a gap year genuinely hurts you”: Momentum loss: the discipline built…; Skill-currency drift: fields that…; Recruiter caution on…
-- Title attribute: Where a gap year genuinely hurts you
-- Caption (also keep the key point in the HTML text): It would be dishonest to say a gap year never carries risk.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that turn a planned gap into a lost year” #mistakes)
-- File: `gap-year-after-graduation-india-mistakes-mistakes-turn-planned-gap.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Starting the gap with no plan, expecting clarity to arrive on its own.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Starting the gap with no plan, expecting clarity to arrive on its own. Clarity tends to… / Letting the "short break" quietly become a year with no fixed end. Without a set end… / Avoiding the job market entirely instead of testing it lightly. You do not need to fully… / Treating the gap as a private matter you will explain "if it comes up". Decide your… / Comparing your gap to a friend's straight-through path and panicking. A friend who joined…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes that turn a planned gap into a lost year”: Starting the gap with no plan…; Letting the "short break" quietly……
-- Title attribute: Mistakes that turn a planned gap into a lost year
-- Caption (also keep the key point in the HTML text): Starting the gap with no plan, expecting clarity to arrive on its own.
-
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** keep the existing hero and mistakes visual; add the decision diagram because it turns the article's four-question test into a compact review tool. No fixed visual count applies.
 
 ---
 
