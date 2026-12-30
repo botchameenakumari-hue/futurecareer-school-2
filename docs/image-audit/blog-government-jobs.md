@@ -778,81 +778,27 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 ### /blog/government-jobs/defence-services-career-india/
 
 **H1:** Defence services career India: entry routes, ranks, pay, and the trade-offs no recruiter mentions  
-**Category:** government-jobs · **Words:** 4952 · **H2 sections:** 16 · **Search priority:** P2 (0 clicks, 131 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** government-jobs · **Search priority:** P2 (0 clicks, 131 impressions)  
+**Current state checked:** 2026-12-30  
+**Status: AMBER — ROUTE-SPECIFIC HERO + RESPONSIVE, SOURCE-BACKED ENTRY TIMELINE**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 12 other articles, with identical alt text and captions, so they say nothing specific about “Defence services career India: entry routes, ranks, pay…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/government-jobs/defence-services-career-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Officer vs other ranks…”, “Every entry route, one…”, “NDA after 12th: the…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current visuals**
+- The article uses its route-specific 1600×900 hero and 1200×630 social image.
+- A new responsive SVG timeline follows the entry-route table. It compares NDA, TES and CDS as commissioned-officer routes and shows Agnipath separately as an other-ranks route.
+- The timeline uses only article-backed route lengths and the Ministry's 4 November 2026 Agnipath update. It labels the two-year second engagement as conditional on willingness and the later enrolment offer as subject to willingness and selection criteria.
+- The BaseLayout no longer renders the generic blog fallback system; the article source references the hero and one supporting timeline.
 
-**Current images**
+**Content correction**
+- Removed the outdated claim that the remaining Agniveers may apply for regular recruitment after a possible second tour.
+- Current wording follows the Ministry's official update: up to 25% may be offered regular service on merit; the remaining 75% are offered a two-year second engagement if willing; after that, all are to be offered enrolment subject to willingness and selection criteria.
+- Agnipath is described as a distinct other-ranks route, not a short trial for an officer commission or a guaranteed four-year exit.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+**Still open**
+1. Review the rendered page at 360, 390, 768 and 1366 px for image legibility, placement, overflow and caption wrapping. Source-level sizes and text have been checked; rendered review is not confirmed.
+2. Recheck current eligibility and entry requirements against the latest UPSC, Army, Navy and Air Force notices before relying on any age or marks figure.
+3. Confirm the latest `Verify site` result for this main-branch state.
 
-**Required actions**
-1. REMOVE the category images from this route: `government-jobs-editorial-cover.webp`, `government-jobs-context.webp`, `government-jobs-filters.webp`, `government-jobs-compare.webp`, `government-jobs-sequence.webp`, `government-jobs-backup.webp`, `government-jobs-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `defence-services-career-india.webp`, `defence-services-career-india-detail.webp`, `defence-services-career-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `defence-services-career-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `defence-services-career-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an exam aspirant with preparation notes, a quiet public library table. Props that belong to “Defence services career India: entry routes, ranks, pay, and the trade-offs no…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Defence services career India: entry routes, ranks, pay, and the…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `defence-services-career-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Defence services career India: compare NDA, CDS, Technical Entry, and Agnipath routes, officer vs other-ranks…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on a defence services career in India / Officer vs other ranks: the core split you need to understand first / Every entry route into a defence services career, in one table / NDA after 12th: the earliest door, and the biggest early commitment / CDS after graduation: the degree-first route
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Defence services career India: entry routes, ranks, pay, and the…”
-- Title attribute: At a glance: Defence services career India: entry routes, ranks, pay…
-- Caption (also keep the key point in the HTML text): Defence services career India: compare NDA, CDS, Technical Entry, and Agnipath routes, officer vs other-ranks paths, 7th CPC pay, and the honest…
-**V2 — Comparison table** (place after the H2 “Every entry route into a defence services career, in one table” #entry-routes)
-- File: `defence-services-career-india-comparison-every-entry-route-into.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is what each of the four main routes actually requires and how the process runs, side by side.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | Who is eligible | How selection… / Row: NDA (National Defence… | Class 12 pass, unmarried… | UPSC written exam (Maths… / Row: CDS (Combined Defence… | Bachelor's degree in any… | UPSC written exam twice a… / Row: Technical Entry Scheme… | Class 12 pass with… | No separate written exam… / Row: Agnipath (Agniveer, other… | 10th or 12th pass… | Written/online test…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Route Who is eligible How selection actually works NDA (National Defence Academy) Class 12 pass, unmarried, 16.5-19.5 years. | Selected candidates train 3 years at NDA Khadakwasla, then 1 year at the respective service academy before commissioning. | Training runs 1-1.5 years depending on the academy before commissioning as an officer.
-- Alt: Comparison table for “Every entry route into a defence services career, in…”: Route | Who is eligible | How…; NDA (National Defence… | Class 12…; CDS (Combined…
-- Title attribute: Every entry route into a defence services career, in one table
-- Caption (also keep the key point in the HTML text): Here is what each of the four main routes actually requires and how the process runs, side by side.
-**V3 — Linear process chain or roadmap** (place after the H2 “Agnipath: the other-ranks route now” #agnipath)
-- File: `defence-services-career-india-linear-agnipath-other-ranks-route.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Since 2022, most fresh recruitment into other-ranks positions across the Army, Navy, and Air Force runs…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Since 2022, most fresh recruitment into other-ranks positions across the Army… / Eligible candidates are roughly 17.5 to 21 years old for the Navy and 17.5 to… / Selected Agniveers serve a fixed 4-year tenure, receiving full training…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Eligible candidates are roughly 17.5 to 21 years old for the Navy and 17.5 to 23 for the Army and Air Force, with a 10th or 12th pass requirement depending on the trade applied for. | At the end of the tenure, up to 25% of each batch is retained for full regular service — continuing under the standard other-ranks pay and pension structure — while the remaining 75% exit with a tax-free Seva Nidhi package (commonly reported around Rs 11.71 la | Agnipath is genuinely the lowest-commitment way to test whether military life fits you, since the tenure is fixed at 4 years rather than an open-ended career.
-- Alt: Linear process chain or roadmap for “Agnipath: the other-ranks route now”: Since 2022, most fresh recruitment…; Eligible candidates are roughly 17.5…; Selected…
-- Title attribute: Agnipath: the other-ranks route now
-- Caption (also keep the key point in the HTML text): Since 2022, most fresh recruitment into other-ranks positions across the Army, Navy, and Air Force runs through the Agnipath scheme.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Short Service Commission vs Permanent Commission: the difference that matters…” #ssc-vs-pc)
-- File: `defence-services-career-india-asymmetrical-short-service-commission-permanent.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: For officers, the biggest long-term decision is not which exam you clear, but which commission type you end…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Entry routes specifically for women / A full career until retirement age, with the widest promotion eligibility across the… / Pension entitlement after completing the qualifying period of service (broadly 20 years). / Access to command postings and senior staff appointments that shape the highest ranks. / A fixed tenure, commonly 10-14 years, with the option to apply for Permanent Commission… / Officers who exit without crossing the pension-qualifying threshold and without a PC…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Pension entitlement after completing the qualifying period of service (broadly 20 years). | Short Service Commission A fixed tenure, commonly 10-14 years, with the option to apply for Permanent Commission after 10 years — vacancies are limited and not guaranteed.
-- Alt: Asymmetrical pros-and-cons comparison for “Short Service Commission vs Permanent Commission: the…”: Entry routes specifically for women; A full career until…
-- Title attribute: Short Service Commission vs Permanent Commission: the difference that…
-- Caption (also keep the key point in the HTML text): For officers, the biggest long-term decision is not which exam you clear, but which commission type you end up in — and this is the part most…
-**V5 — Linear process chain or roadmap** (place after the H2 “The rank ladder and how fast it actually moves” #rank-ladder)
-- File: `defence-services-career-india-linear-rank-ladder-fast-actually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Rank progression for officers is not a smooth, guaranteed climb.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Rank progression for officers is not a smooth, guaranteed climb. / The first several ranks move mostly on a time-scale basis; everything from… / 01 Lieutenant to Captain to Major A commissioned officer starts as a Lieutenant…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 01 Lieutenant to Captain to Major A commissioned officer starts as a Lieutenant (Sub-Lieutenant in the Navy, Flying Officer in the Air Force) and moves to Captain (Lieutenant in Navy, Flight Lieutenant in Air Force) around 2 years of service, then to Major (Li | 02 Lieutenant Colonel around 13 years Officers with roughly 13 years of commissioned service move to the Lieutenant Colonel rank (Commander in Navy, Wing Commander in Air Force), which sits at Pay Level 12A in the 7th CPC defence pay matrix. | 03 Colonel and Brigadier: the real selection bottleneck Colonel rank (roughly 16 years of service, Pay Level 13) and Brigadier rank (Pay Level 13A) are selection-based, not time-based, and a meaningful share of officers who reach Lieutenant Colonel do not go f
-- Alt: Linear process chain or roadmap for “The rank ladder and how fast it actually moves”: Rank progression for officers is not…; The first several ranks move mostly……
-- Title attribute: The rank ladder and how fast it actually moves
-- Caption (also keep the key point in the HTML text): Rank progression for officers is not a smooth, guaranteed climb.
-**V6 — Comparison table** (place after the H2 “Pay and perks under the 7th CPC defence pay matrix” #pay-perks)
-- File: `defence-services-career-india-comparison-pay-perks-under-7th.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Defence pay uses the same 7th CPC pay matrix structure (Level 1 to 18) as civilian central government…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Component | What it actually… / Row: Basic pay band (7th CPC) | The defence pay matrix… / Row: Military Service Pay (MSP) | A fixed monthly addition… / Row: Allowances | Beyond basic pay and MSP… / Row: Non-cash perks | Free rations or ration… / Row: Group insurance and… | Army/Navy/Air Force Group…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Component What it actually looks like Basic pay band (7th CPC) The defence pay matrix runs from Level 3 to Level 18, with a minimum basic pay around Rs 21,700 (other ranks entry) and a maximum near Rs 2,50,000 (service chief level). | Military Service Pay (MSP) A fixed monthly addition on top of basic pay: Rs 15,500 for commissioned officers (Level 10 and above) and Rs 5,200 for JCOs and other ranks (Level 1-9).
-- Alt: Comparison table for “Pay and perks under the 7th CPC defence pay matrix”: Component | What it actually…; Basic pay band (7th CPC) | The…; Military Service Pay…
-- Title attribute: Pay and perks under the 7th CPC defence pay matrix
-- Caption (also keep the key point in the HTML text): Defence pay uses the same 7th CPC pay matrix structure (Level 1 to 18) as civilian central government employees, but with a defence-specific Military…
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** keep the existing hero and add the single timeline because it shows the differences in entry timing and commitment in a form the table alone does not. No additional visual count target is imposed.
 
 ---
 
