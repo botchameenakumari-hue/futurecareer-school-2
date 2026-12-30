@@ -2383,73 +2383,28 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Health Science Career Opportunities in India: What the Umbrella Degree Actually Covers  
 **Category:** career-options · **Words:** 1777 · **H2 sections:** 12 · **Search priority:** P2 (0 clicks, 27 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Health Science Career Opportunities in India: What the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/health-science-career-opportunities*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Real pay, track by track”, “How the degree names…”, “What AI is actually…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The article source already contained a route-specific hero and five authored explainers. The earlier RED findings about generic category and page-card images did not match the current source.
+2. The hero now shows a health-science student discussing allied-health paths in a college lab. All five explainers select mobile-specific SVG layouts up to 640 px wide.
+3. The route-specific social image is retained in page metadata. Full-page rendering and verification of salary and credential claims remain open.
 
 **Current images**
+- 1 route-specific hero and 5 authored explanatory visuals; no generic category or page-card images are referenced.
+- Responsive source selection is present for all five explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 85%, 86%, 87%… of the page, i.e. after the article).
+**Completed**
+- Replaced the desk-study hero with a campus lab conversation that fits the umbrella-degree decision.
+- Added mobile layouts for the overview, specialisations, pay, degree structures, and common mistakes.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `health-science-career-opportunities.webp`, `health-science-career-opportunities-detail.webp`, `health-science-career-opportunities-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `health-science-career-opportunities-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `health-science-career-opportunities-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a Class 12 or first-year medical aspirant, a school or college corridor bench. Props that belong to “Health Science Career Opportunities in India: What the Umbrella Degree Actually…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Health Science Career Opportunities in India: What the Umbrella…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `health-science-career-opportunities-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Health science careers in India are six separate allied-health paths under one degree name, plus…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on health science career opportunities / Why "health science" is an umbrella name, not one job / The specialisations inside a Health Science / Allied Health degree / Track: health administration and hospital management / Track: health information management and informatics
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Health Science Career Opportunities in India: What the Umbrella…”
-- Title attribute: At a glance: Health Science Career Opportunities in India: What the…
-- Caption (also keep the key point in the HTML text): Health science careers in India are six separate allied-health paths under one degree name, plus administration and informatics.
-**V2 — Comparison table** (place after the H2 “The specialisations inside a Health Science / Allied Health degree” #specialisations)
-- File: `health-science-career-opportunities-comparison-specialisations-inside-health-science.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Specialisation What actually distinguishes it Physiotherapy Its own full licensing and practice track…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Specialisation | What actually… / Row: Physiotherapy | Its own full licensing… / Row: Medical Imaging /… | Operates X-ray, CT, and… / Row: Optometry | Vision testing and… / Row: Nutrition and Dietetics | Clinical dietician roles… / Row: Medical Laboratory… | Overlaps directly with…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The specialisations inside a Health Science / Allied…”: Specialisation | What actually…; Physiotherapy | Its own full…; Medical Imaging /… |…
-- Title attribute: The specialisations inside a Health Science / Allied Health degree
-- Caption (also keep the key point in the HTML text): Specialisation What actually distinguishes it Physiotherapy Its own full licensing and practice track, usually a dedicated BPT degree rather than a…
-**V3 — Comparison table** (place after the H2 “Real pay, track by track” #pay-by-track)
-- File: `health-science-career-opportunities-comparison-real-pay-track-track.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Track and stage Typical pay Medical imaging / radiography technologist (entry) Roughly Rs 2.5-4.5 LPA…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track and stage | Typical pay / Row: Medical imaging /… | Roughly Rs 2.5-4.5 LPA / Row: Clinical dietician… | Roughly Rs 2-4 LPA, with… / Row: Respiratory therapist… | Roughly Rs 2.5-4.5 LPA / Row: Hospital administration… | Roughly Rs 3.5-6 LPA… / Row: Health information… | Covered in full in the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track and stage Typical pay Medical imaging / radiography technologist (entry) Roughly Rs 2.5-4.5 LPA Clinical dietician (hospital, entry) Roughly Rs 2-4 LPA, with a separate, harder-to-standardise private/online-consulting income ceiling above it Respiratory 
-- Alt: Comparison table for “Real pay, track by track”: Track and stage | Typical pay; Medical imaging /… | Roughly Rs…; Clinical dietician… | Roughly Rs 2-4…
-- Title attribute: Real pay, track by track
-- Caption (also keep the key point in the HTML text): Track and stage Typical pay Medical imaging / radiography technologist (entry) Roughly Rs 2.5-4.5 LPA Clinical dietician (hospital, entry) Roughly Rs…
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “How the degree names differ college to college” #entry-routes)
-- File: `health-science-career-opportunities-asymmetrical-degree-names-differ-college.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Some universities offer a single "B.Sc Health Sciences" with specialisation chosen after year one.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Some universities offer a single "B.Sc Health Sciences" with specialisation… / Others run separate named degrees from day one: B.Sc Medical Imaging… / Neither structure is wrong, but they need different research before enrolling…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “How the degree names differ college to college”: Some universities offer a single…; Others run separate named degrees……
-- Title attribute: How the degree names differ college to college
-- Caption (also keep the key point in the HTML text): Some universities offer a single "B.Sc Health Sciences" with specialisation chosen after year one.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that waste the degree” #mistakes)
-- File: `health-science-career-opportunities-mistakes-mistakes-waste-degree.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Enrolling in a "Health Science" or "Allied Health Sciences" program without checking which specialisation…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Enrolling in a "Health Science" or "Allied Health Sciences" program without… / Confirm exactly which specialisations a specific program offers before… / 02 Assuming every allied-health specialisation pays and scales the same way…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “Mistakes that waste the degree”: 01 Enrolling in a "Health Science" or…; Confirm exactly which specialisations…; 02 Assuming…
-- Title attribute: Mistakes that waste the degree
-- Caption (also keep the key point in the HTML text): 01 Enrolling in a "Health Science" or "Allied Health Sciences" program without checking which specialisation it actually commits you to Many of these…
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current pay and credential claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all six article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/hotel-management-career-india-scope-and-salary/
