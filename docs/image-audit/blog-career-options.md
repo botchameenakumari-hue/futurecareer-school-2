@@ -322,82 +322,21 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Career after BA history India: 9 real paths beyond UPSC and the classroom  
 **Category:** career-options · **Words:** 4837 · **H2 sections:** 18 · **Search priority:** P1 (7 clicks, 757 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUAL SET PRESENT; RENDER AND SOURCE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after BA history India: 9 real paths beyond UPSC and…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-ba-history-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The question that…”, “What a history degree…”, “9 real career paths…”, “Law through CLAT”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed current source and artwork**
 
-**Current images**
+- The live article has a route-specific portrait cover and six supporting figures placed through the body. The cover connects an open history atlas and archival box to a mapped route and archive entrance.
+- Reviewed the cover and all six desktop support figures. They cover route families, common assumptions to challenge, sample work that demonstrates history skills, nine career paths with a first check, UPSC evidence, and a four-question decision map. Each figure has descriptive alt text, a title, and a caption in the article source.
+- The UPSC figure correctly separates the CSE 2025 overall funnel from the CSE Main 2022 History optional cohort. The 2025 counts (5,76,793 appeared, 14,161 qualified for Mains, 958 recommended) match the [PIB result release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2235933&reg=3&lang=1). History’s 38 of 636 (6.0%) matches Table 5 of the [UPSC 74th Annual Report](https://upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf).
+- The previous RED entry described generic category and page-card art and a generic social image. It is stale: current markup uses authored figures and a route-specific cover.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
+**Open checks**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-ba-history-india.webp`, `career-after-ba-history-india-detail.webp`, `career-after-ba-history-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-ba-history-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-ba-history-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Career after BA history India: 9 real paths beyond UPSC and the classroom”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after BA history India: 9 real paths beyond UPSC and the…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-ba-history-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after BA history India spans archives, museums, archaeology, civil services, teaching, law, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The question that actually matters / What a history degree already built in you / The MA-Fork: your postgraduate track decides the door / Career after BA history India: 9 real paths, compared / Law through CLAT
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after BA history India: 9 real paths beyond UPSC and the…”
-- Title attribute: At a glance: Career after BA history India: 9 real paths beyond UPSC…
-- Caption (also keep the key point in the HTML text): Career after BA history India spans archives, museums, archaeology, civil services, teaching, law, and heritage tourism.
-**V2 — Self-assessment checklist** (place after the H2 “The question that actually matters” #question)
-- File: `career-after-ba-history-india-self-question-actually-matters.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "What will you even do with a BA in history" is the wrong question, because it assumes the BA is the whole…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): History is only good for UPSC. / Do an MA in whatever, it does not matter which one. / Teaching is the safe fallback if nothing else works out. / A history degree is basically wasted unless you clear a government exam.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “The question that actually matters”: History is only good for UPSC.; Do an MA in whatever, it does not…; Teaching is the safe…
-- Title attribute: The question that actually matters
-- Caption (also keep the key point in the HTML text): "What will you even do with a BA in history" is the wrong question, because it assumes the BA is the whole plan.
-**V3 — Decision tree by situation** (place after the H2 “What a history degree already built in you” #skills)
-- File: `career-after-ba-history-india-decision-history-degree-already-built.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before the job list, it helps to name what four years of reading primary sources, writing argument-based…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Before the job list, it helps to name what four years of reading primary… / These are transferable, paid skills, not soft trivia. / Source evaluation You already know how to tell a reliable account from a weak…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Decision tree by situation for “What a history degree already built in you”: Before the job list, it helps to name…; These are transferable, paid skills…; Source…
-- Title attribute: What a history degree already built in you
-- Caption (also keep the key point in the HTML text): Before the job list, it helps to name what four years of reading primary sources, writing argument-based essays, and tracing cause and effect across…
-**V4 — Comparison table** (place after the H2 “Career after BA history India: 9 real paths, compared” #paths)
-- File: `career-after-ba-history-india-comparison-career-after-history-india.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the full map before the detail.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Best for | Reality check / Row: Law through CLAT | Graduates who found the… | CLAT has no age limit and… / Row: Corporate and generalist… | Graduates who want… | History alone rarely… / Row: Journalism, publishing… | Graduates who write well… | Entry-level reporter… / Row: Heritage tourism and… | Graduates who like direct… | The Ministry of Tourism… / Row: Museums and heritage… | Graduates drawn to… | Entry-level assistant…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Top NLU graduates can start above Rs 15-18 LPA; tier-2 and tier-3 law college outcomes are far more modest. | Entry-level reporter, editorial, and documentary-research roles typically start around Rs 2.5-5 LPA. | Entry-level assistant curator roles typically pay roughly Rs 30,000-45,000 a month; senior curator and director roles can reach Rs 1.5-3 lakh a month over a full career.
-- Alt: Comparison table for “Career after BA history India: 9 real paths, compared”: Path | Best for | Reality check; Law through CLAT | Graduates who…; Corporate and…
-- Title attribute: Career after BA history India: 9 real paths, compared
-- Caption (also keep the key point in the HTML text): Here is the full map before the detail.
-**V5 — Comparison table** (place after the H2 “Civil services: UPSC and State PSC with History optional” #civil-services)
-- File: `career-after-ba-history-india-comparison-civil-services-upsc-state.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: History remains one of the most chosen UPSC optionals, largely because of syllabus overlap with General…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Metric (CSE 2025… | Figure / Row: Vacancies | 1,087 posts / Row: Candidates who appeared | 5,76,793 / Row: Candidates finally… | 958 / Row: Overall selection ratio | Roughly 0.1% / Row: History optional… | Roughly 4-9%, varying by…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reality check Selection rates for the optional have moved between roughly 4% and 9% across recent cycles The overall Civil Services Examination selection ratio was roughly 0.1% in the 2025 cycle, with 958 final selections from 5,76,793 candidates who appeared. | Metric (CSE 2025 cycle) Figure Vacancies 1,087 posts Candidates who appeared 5,76,793 Candidates finally selected 958 Overall selection ratio Roughly 0.1% History optional selection rate (recent cycles) Roughly 4-9%, varying by year Sources: Press Information  | Do not treat the 0.1% figure as one single filter.
-- Alt: Comparison table for “Civil services: UPSC and State PSC with History…”: Metric (CSE 2025… | Figure; Vacancies | 1,087 posts; Candidates who appeared | 5,76,793
-- Title attribute: Civil services: UPSC and State PSC with History optional
-- Caption (also keep the key point in the HTML text): History remains one of the most chosen UPSC optionals, largely because of syllabus overlap with General Studies and abundant coaching support.
-**V6 — Linear process chain or roadmap** (place after the H2 “How to actually choose between these” #choose)
-- File: `career-after-ba-history-india-linear-actually-choose-between-these.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Run through these four questions honestly before you commit to an MA specialisation or an exam.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Do you want fieldwork or desk work. Archaeology and heritage tourism are physically… / Do you want a government-gated door or a private-sector door. Archives, ASI, civil… / Can you commit to another degree, or do you need to start earning sooner. Archives… / Do you want to stay inside history itself, or use it as a base for something adjacent.…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “How to actually choose between these”: Do you want fieldwork or desk work.…; Do you want a government-gated door…; Can you…
-- Title attribute: How to actually choose between these
-- Caption (also keep the key point in the HTML text): Run through these four questions honestly before you commit to an MA specialisation or an exam.
+1. Render and inspect the page at the project’s required widths: 360, 390, 768, and 1366 px; confirm the tall mobile figures remain readable in context.
+2. Complete the remaining source checks for the salary and route-comparison claims.
+3. Confirm the latest Verify site workflow result after it finishes.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-after-bsc-computer-science/
 
