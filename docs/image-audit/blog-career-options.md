@@ -1324,74 +1324,25 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Career in research for humanities students India: 5 lanes beyond the PhD track  
 **Category:** career-options · **Words:** 3692 · **H2 sections:** 12 · **Search priority:** P2 (2 clicks, 59 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED ROUTE VISUALS** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in research for humanities students India: 5 lanes…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-research-for-humanities-students-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The mistake: treating…”, “5 research lanes for…”, “UX research”, “Market and consumer…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
+- A route-specific illustrated hero and social crop.
+- Five authored explainers: at-a-glance lanes, the research-career reframe, lane comparison, pay comparison, and mistakes to avoid.
+- All five explainers have mobile-specific SVG layouts selected at 640 px and below. Each of the six article figures has alt text, a title and a caption. Supporting images are lazy-loaded; the hero is eager with high fetch priority.
+- All 11 image references in the page resolve to files in the route asset folder. No category fallback or page-card file is referenced by the article source.
 
-**Current images**
+**Visual review**
+The hero matches the research theme through field notes, a city map, interview material and a product wireframe. The five desktop explainers are legible at their source dimensions and cover the article's five research lanes, entry realities and runway trade-offs. Mobile layouts now stack the content so the comparison text does not have to shrink into a narrow desktop table.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 88%, 89%, 90%… of the page, i.e. after the article).
+**Still open**
+1. Render the complete page at 390 px and 1280 px to check placement, scaling, overflow and caption wrapping. Responsive source selection is present; full-page rendering has not been checked.
+2. Verify the salary, stipend, NET/JRF and market figures against current linked sources. The hero is about 246 KB, above the original 150 KB target; reduce its payload if quality can be preserved.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-research-for-humanities-students-india.webp`, `career-in-research-for-humanities-students-india-detail.webp`, `career-in-research-for-humanities-students-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-research-for-humanities-students-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-research-for-humanities-students-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a Class 12 or first-year medical aspirant, a quiet public library table. Props that belong to “Career in research for humanities students India: 5 lanes beyond the PhD track”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in research for humanities students India: 5 lanes beyond the…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-research-for-humanities-students-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A career in research for humanities students India spans academia, policy think tanks, market research, UX…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The mistake: treating research as one career / 5 research lanes for humanities graduates / UX research / Market and consumer research / Policy and think tank research
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in research for humanities students India: 5 lanes beyond the…”
-- Title attribute: At a glance: Career in research for humanities students India: 5…
-- Caption (also keep the key point in the HTML text): A career in research for humanities students India spans academia, policy think tanks, market research, UX research, and NGO/social-sector research.
-**V2 — Mistakes versus smarter move panel** (place after the H2 “The mistake: treating research as one career” #reframe)
-- File: `career-in-research-for-humanities-students-india-mistakes-mistake-treating-research-one.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Ask ten humanities students what "a career in research" means and you will get ten different pictures in…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): If you like research, just do a PhD. / Research careers are academic careers, full stop. / Humanities research does not pay; switch to a "real" subject. / Any research job is basically the same, just pick one.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “The mistake: treating research as one career”: If you like research, just do a PhD.; Research careers are academic……
-- Title attribute: The mistake: treating research as one career
-- Caption (also keep the key point in the HTML text): Ask ten humanities students what "a career in research" means and you will get ten different pictures in their heads: a professor with a PhD, a…
-**V3 — Comparison table** (place after the H2 “5 research lanes for humanities graduates” #lanes)
-- File: `career-in-research-for-humanities-students-india-comparison-research-lanes-humanities-graduates.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the full picture before the detail.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Lane | Best for | Reality check / Row: UX research | People who like… | Entry-level UX… / Row: Market and consumer… | People who want faster… | Entry-level market… / Row: Policy and think tank… | People who liked… | Entry-level policy… / Row: Social-sector and NGO… | People who want research… | Entry-level roles often… / Row: Academic research… | People who want deep… | JRF stipend is Rs…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level UX researchers with under a year of experience earn roughly Rs 5.4 lakh a year on average; this climbs toward Rs 9.5 lakh by 1-4 years with a portfolio. | Entry-level market research analyst pay in India runs roughly Rs 5-8 LPA, rising to Rs 10-18 LPA by 3-6 years with quantitative skills like SQL. | Entry-level policy analyst pay commonly runs Rs 5-9 LPA, but research-associate-level roles at smaller think tanks can start closer to Rs 2.5-4 LPA.
-- Alt: Comparison table for “5 research lanes for humanities graduates”: Lane | Best for | Reality check; UX research | People who like… |…; Market and consumer… | People…
-- Title attribute: 5 research lanes for humanities graduates
-- Caption (also keep the key point in the HTML text): Here is the full picture before the detail.
-**V4 — Comparison table** (place after the H2 “The real money math, lane by lane” #money)
-- File: `career-in-research-for-humanities-students-india-comparison-real-money-math-lane.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most students compare research careers only by prestige.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage/lane | Typical pay / Row: UX research: entry pay… | Roughly Rs 5.4 lakh… / Row: Market research: entry… | Roughly Rs 5-8 LPA… / Row: Policy research: entry… | Roughly Rs 2.5-4 LPA at… / Row: NGO/social-sector… | Roughly Rs… / Row: Academic: JRF stipend… | Rs 37,000/month, plus…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage/lane Typical pay UX research: entry pay (under 1 year experience) Roughly Rs 5.4 lakh average, moving toward Rs 9.5 lakh by 1-4 years. | Market research: entry analyst pay Roughly Rs 5-8 LPA, rising to Rs 10-18 LPA by 3-6 years. | Policy research: entry analyst/associate pay Roughly Rs 2.5-4 LPA at smaller think tanks up to Rs 5-9 LPA for analyst-titled roles.
-- Alt: Comparison table for “The real money math, lane by lane”: Stage/lane | Typical pay; UX research: entry pay… | Roughly Rs…; Market research: entry… | Roughly Rs…
-- Title attribute: The real money math, lane by lane
-- Caption (also keep the key point in the HTML text): Most students compare research careers only by prestige.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes that waste years” #mistakes)
-- File: `career-in-research-for-humanities-students-india-mistakes-mistakes-waste-years.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Treating "research" as a single career instead of five very different jobs An academic historian, a policy…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Treating "research" as a single career instead of five very different jobs… / Picking "research" without picking a lane is not a decision. / 02 Committing to a PhD before testing whether you actually enjoy 5-8 years of…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Committing to a PhD before testing whether you actually enjoy 5-8 years of narrow depth A PhD is the longest, lowest-paying, and highest-commitment lane on this list. | 03 Assuming a JRF slot is guaranteed once you clear NET Only the top 6% of NET-qualified candidates in a subject receive a JRF slot in a given cycle.
-- Alt: Mistakes versus smarter move panel for “Mistakes that waste years”: 01 Treating "research" as a single…; Picking "research" without picking a…; 02 Committing to a…
-- Title attribute: Mistakes that waste years
-- Caption (also keep the key point in the HTML text): 01 Treating "research" as a single career instead of five very different jobs An academic historian, a policy analyst, a UX researcher, and an NGO…
-
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** the previous generic-fallback finding no longer describes the current route source. Keep the route-specific hero and five explainers, including their mobile layouts.
 
 ---
+
 
 ### /blog/career-options/career-in-social-media-management-india/
 
