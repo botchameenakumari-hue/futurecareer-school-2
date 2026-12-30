@@ -1191,83 +1191,28 @@ I inspected the illustrated hero and social crop, the desktop explainers, and th
 
 **H1:** Career in Home Science: What It Actually Leads To in India  
 **Category:** career-options · **Words:** 6294 · **H2 sections:** 22 · **Search priority:** P2 (0 clicks, 115 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CURRENT ARTICLE-SPECIFIC SET REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in Home Science: What It Actually Leads To in India”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-home-science*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The stereotype it still…”, “The real career tracks”, “Real pay by track”, “Dietetics and clinical…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. The route has an illustrated Home Science hero and matching social crop, plus six authored explainers with mobile variants. The source no longer references the generic category fallback or generated page-card image files.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 93%, 93%, 94%… of the page, i.e. after the article).
+- **Six routes:** connects specialisation to the daily work in food and nutrition, child development, textiles, public programmes, hospitality, and independent work.
+- **Track development:** presents qualitative career progression and labels it clearly as a work map rather than a salary scale.
+- **Track comparison:** pairs the work setting with the next piece of evidence or experience to build.
+- **Dietetics:** contrasts institution-led clinical experience with practice-led service development and keeps the professional-competence boundary visible.
+- **Textile and apparel:** shows a path from material knowledge through making, testing, documentation, portfolio, and market.
+- **Public nutrition roles:** compares role requirements and directs readers to current state and recruitment notices.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-home-science.webp`, `career-in-home-science-detail.webp`, `career-in-home-science-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-home-science-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-home-science-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “Career in Home Science: What It Actually Leads To in India”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in Home Science: What It Actually Leads To in India
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-home-science-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A career in home science covers dietetics, food technology, textile design, child development, and real…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The stereotype a career in home science still has to fight / Career in home science: the real tracks, ranked by growth headroom / Real pay by track: entry, ceiling, and the ownership route / Dietetics and clinical nutrition: the slow-start, highest-ceiling… / Food science, food technology and product development
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in Home Science: What It Actually Leads To in India”
-- Title attribute: At a glance: Career in Home Science: What It Actually Leads To in…
-- Caption (also keep the key point in the HTML text): A career in home science covers dietetics, food technology, textile design, child development, and real government and business routes.
-**V2 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Career in home science: the real tracks, ranked by growth headroom” #tracks)
-- File: `career-in-home-science-stat-career-home-science-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list of "things home science graduates can do" is not useful on its own.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A flat list of "things home science graduates can do" is not useful on its own. / What matters more is which tracks have real room to scale your income and which… / It is ranked by how much realistic growth headroom each track actually has…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Food technologists start around ₹4.5 LPA, and R&D or product-development roles inside companies like Britannia, Dabur, Cadbury, and the Food Corporation of India can reach ₹18-30 LPA with six to ten years of depth. | Entry ~₹4.5L Ceiling ~₹18-30L Real product-business route 2. | Highest ceiling, slowest start Dietetics and clinical nutrition Salaried clinical dietitian roles are genuinely modest at the start, with hospital pay in India averaging close to ₹20,000-25,000 a month.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Career in home science: the real tracks, ranked by…”: A flat list of "things home science…; What matters more…
-- Title attribute: Career in home science: the real tracks, ranked by growth headroom
-- Caption (also keep the key point in the HTML text): A flat list of "things home science graduates can do" is not useful on its own.
-**V3 — Comparison table** (place after the H2 “Real pay by track: entry, ceiling, and the ownership route” #pay)
-- File: `career-in-home-science-comparison-real-pay-track-entry.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the same seven tracks side by side, so you can compare entry pay, realistic ceiling, and the…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track | Entry pay | Realistic ceiling | Ownership route / Row: Food science / food… | ~₹4.5 LPA | ~₹18-30 LPA (senior R&D… | Packaged or specialty… / Row: Dietetics / clinical… | ~₹20,000-25,000/month… | Practice-dependent… | Private… / Row: Textile / apparel design | ~₹2.5-4.6 LPA | ~₹10-18 LPA salaried… | Personal design/textile… / Row: Hospitality / catering… | ~₹2.5-4 LPA (entry ops… | Rises with multi-property… | Catering or food-service… / Row: Child development / ECE | ~₹2.9-3 LPA | Modest unless in… | Own preschool or daycare…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track Entry pay Realistic ceiling Ownership route Food science / food technology ~₹4.5 LPA ~₹18-30 LPA (senior R&D, quality, regulatory) Packaged or specialty food brand Dietetics / clinical nutrition ~₹20,000-25,000/month (hospital/salaried) Practice-dependen
-- Alt: Comparison table for “Real pay by track: entry, ceiling, and the ownership…”: Track | Entry pay | Realistic ceiling…; Food science / food… | ~₹4.5 LPA |…; Dietetics…
-- Title attribute: Real pay by track: entry, ceiling, and the ownership route
-- Caption (also keep the key point in the HTML text): Here is the same seven tracks side by side, so you can compare entry pay, realistic ceiling, and the ownership route without flipping between…
-**V4 — Self-assessment checklist** (place after the H2 “Dietetics and clinical nutrition: the slow-start, highest-ceiling track” #dietetics)
-- File: `career-in-home-science-self-dietetics-clinical-nutrition-slow.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Dietetics is the track most people picture when they hear "nutrition career," and it is also the one most…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Hospital and clinic dietitian pay is genuinely modest to start, and it rises with… / Corporate wellness platforms and apps sometimes pay closer to ₹2.5-2.75 LPA at entry… / This route gives structure, a steady paycheck, and hands-on exposure to complex cases you… / Income comes from consultations and packages, not a fixed salary, so the first year or… / Retention matters more than your rate — a client who renews is worth far more than one…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): A hospital-employed clinical dietitian's salary in India is genuinely modest to start — job-portal data puts the average close to ₹20,000-25,000 a month, with some city variation and higher pay in corporate wellness platforms. | Corporate wellness platforms and apps sometimes pay closer to ₹2.5-2.75 LPA at entry, which is stronger than a typical hospital starting salary.
-- Alt: Self-assessment checklist for “Dietetics and clinical nutrition: the slow-start…”: Hospital and clinic dietitian pay is…; Corporate wellness platforms and apps……
-- Title attribute: Dietetics and clinical nutrition: the slow-start, highest-ceiling…
-- Caption (also keep the key point in the HTML text): Dietetics is the track most people picture when they hear "nutrition career," and it is also the one most misunderstood on pay.
-**V5 — Linear process chain or roadmap** (place after the H2 “Textile and apparel design: craft plus a real label route” #textile)
-- File: `career-in-home-science-linear-textile-apparel-design-craft.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Home science's textile and clothing specialisation covers fabric construction, dyeing, printing, and…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Home science's textile and clothing specialisation covers fabric construction… / Salaried textile and apparel design pay moves from roughly ₹2.5-4.6 LPA at… / Freelance work, once a portfolio and client base exist, spans a much wider…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Salaried textile and apparel design pay moves from roughly ₹2.5-4.6 LPA at entry (graduates from stronger institutes report closer to ₹5 LPA) to ₹5-9 LPA mid-career and ₹10-18 LPA past six years of experience. | Freelance work, once a portfolio and client base exist, spans a much wider ₹2-30 LPA range depending on skill, niche, and reputation.
-- Alt: Linear process chain or roadmap for “Textile and apparel design: craft plus a real label…”: Home science's textile and clothing…; Salaried textile and apparel…
-- Title attribute: Textile and apparel design: craft plus a real label route
-- Caption (also keep the key point in the HTML text): Home science's textile and clothing specialisation covers fabric construction, dyeing, printing, and performance testing — the technical side of…
-**V6 — Comparison table** (place after the H2 “Extension education and government nutrition programs” #extension)
-- File: `career-in-home-science-comparison-extension-education-government-nutrition.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the track most closely tied to India's public nutrition and child-welfare system — the Integrated…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Role | Requirement | Reality / Row: Anganwadi Worker / Helper | Class 10 or 12 | An honorarium post, not… / Row: Anganwadi Supervisor… | Graduate degree; home… | Selection is mixed —… / Row: Child Development Project… | Graduate degree | Direct recruitment…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Pay is structured and predictable — an FSSAI Technical Officer's gross salary runs close to ₹74,000 a month at Level-7, with the usual central government allowances on top — but it is fixed by the pay scale, not by your own output.
-- Alt: Comparison table for “Extension education and government nutrition programs”: Role | Requirement | Reality; Anganwadi Worker / Helper | Class 10…; Anganwadi…
-- Title attribute: Extension education and government nutrition programs
-- Caption (also keep the key point in the HTML text): This is the track most closely tied to India's public nutrition and child-welfare system — the Integrated Child Development Services (ICDS) scheme…
+I inspected the hero, social crop, all six desktop explainers and all six mobile variants. The route-specific artwork is legible; the qualitative career map does not imply a salary scale, and the government-role visual keeps state, post, notice and eligibility caveats visible. All 14 current image files are below 250 KB.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Still open**
+1. Check the fully rendered page at 390 px and 1280 px for placement, scaling, overflow, and caption wrapping. The assets and source-level responsive markup were inspected; the full article has not been rendered at those widths.
+2. Verify current training, credential, public-role eligibility and compensation claims against the article’s linked sources and notices.
+
+**Decision:** retain the current hero, social crop and six explanatory visuals. No replacement is indicated by this visual review; the previous generic-fallback findings no longer describe the current source.
 
 ---
-
 ### /blog/career-options/career-in-investment-banking-india-how-to-start/
 
 **H1:** Career in investment banking India: how to start without an IIM tag  
