@@ -493,83 +493,19 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/career-options-in-pcb-with-computer-science/
 
 **H1:** Career options in PCB with Computer Science: what the combination really unlocks  
-**Category:** career-options · **Words:** 5666 · **H2 sections:** 20 · **Search priority:** P1 (2 clicks, 655 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — ARTICLE-SPECIFIC VISUAL SET REVIEWED; MOBILE AND CLAIM CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options in PCB with Computer Science: what the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-in-pcb-with-computer-science*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What PCB with Computer…”, “The eligibility myth to…”, “What the combination…”, “Choose by work style”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- Current source has one object-led editorial cover, six supporting desktop visuals with mobile sources, and a route-specific social-preview image. I reviewed all seven desktop images.
+- The support set maps four career directions, separates CS skills from admission eligibility, compares five routes by work and gate, and illustrates bioinformatics, health-informatics, and healthcare-analytics work. The examples label synthetic data and ask readers to check specific programme prerequisites.
+- The old generic-fallback and generated-card findings are stale for this route.
 
-**Current images**
+**Open checks**
+1. Inspect all six mobile variants and verify image dimensions/ratios and typography at actual rendered widths.
+2. Render and inspect at 360, 390, 768, and 1366 px, including all labels, captions, and figure placement.
+3. Verify every entrance-eligibility statement and route example against current official programme notices; confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-in-pcb-with-computer-science.webp`, `career-options-in-pcb-with-computer-science-detail.webp`, `career-options-in-pcb-with-computer-science-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-in-pcb-with-computer-science-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-in-pcb-with-computer-science-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of a Class 12 or first-year medical aspirant, a quiet public library table. Props that belong to “Career options in PCB with Computer Science: what the combination really unlocks”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options in PCB with Computer Science: what the combination…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-in-pcb-with-computer-science-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options in PCB with Computer Science: what studying CS alongside Physics, Chemistry, and Biology…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What PCB with Computer Science actually means / The eligibility myth to kill first / Choose by work style, not by how technical the label sounds / Bioinformatics and computational biology: the most direct fit
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options in PCB with Computer Science: what the combination…”
-- Title attribute: At a glance: Career options in PCB with Computer Science: what the…
-- Caption (also keep the key point in the HTML text): Career options in PCB with Computer Science: what studying CS alongside Physics, Chemistry, and Biology actually unlocks, and the honest limits of…
-**V2 — Mistakes versus smarter move panel** (place after the H2 “The eligibility myth to kill first” #eligibility-myth)
-- File: `career-options-in-pcb-with-computer-science-mistakes-eligibility-myth-kill-first.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the single most expensive misunderstanding students carry into this decision.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It does not make you eligible for JEE Main or a JEE-route B.Tech in Computer Science or… / It does not affect your NEET eligibility either way. NEET is calculated only on your… / It does not automatically qualify you for a BSc Computer Science (Hons) seat at most… / It gives you a working head start in Python and database concepts before you touch a… / It opens BCA at most private universities, where Maths in Class 12 is not a strict…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Mistakes versus smarter move panel for “The eligibility myth to kill first”: It does not make you eligible for JEE…; It does not affect your NEET…; It does not…
-- Title attribute: The eligibility myth to kill first
-- Caption (also keep the key point in the HTML text): Here is the single most expensive misunderstanding students carry into this decision.
-**V3 — Comparison table** (place after the H2 “What PCB with Computer Science actually unlocks” #path-map)
-- File: `career-options-in-pcb-with-computer-science-comparison-pcb-computer-science-actually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Once the myth is out of the way, the real map gets much clearer.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: Data and analytics roles… | Students who like… | Rarely needs one named… / Row: Bioinformatics and… | Students who want biology… | No Maths required for… / Row: A full pivot into… | Students who realise… | Real, but not equivalent… / Row: Health informatics and… | Students who want… | Usually needs a… / Row: Biomedical engineering | Students who want to… | The mainstream JEE-based…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “What PCB with Computer Science actually unlocks”: Path bucket | Best for | Reality check; Data and analytics roles… | Students……
-- Title attribute: What PCB with Computer Science actually unlocks
-- Caption (also keep the key point in the HTML text): Once the myth is out of the way, the real map gets much clearer.
-**V4 — Decision tree** (place after the H2 “Bioinformatics and computational biology: the most direct fit” #bioinformatics)
-- File: `career-options-in-pcb-with-computer-science-decision-bioinformatics-computational-biology-most.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is where PCB with Computer Science lines up most cleanly with an actual field.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): BSc and BTech Bioinformatics programmes generally require only a PCB pass with about 50%… / The DBT-BINC (Bioinformatics National Certification) exam is open to graduates and… / A common route is BSc Biotechnology or Life Sciences followed by an MSc in Bioinformatics… / Entry-level bioinformatics analyst pay in India runs roughly ₹2.5-6 lakh a year depending…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): BSc and BTech Bioinformatics programmes generally require only a PCB pass with about 50% aggregate — Mathematics is not a mandatory Class 12 subject for most of these courses. | Entry-level bioinformatics analyst pay in India runs roughly ₹2.5-6 lakh a year depending on employer and role; broader computational-biology-adjacent roles with stronger programming depth can start higher and scale into the ₹12-25 lakh mid-career range with r
-- Alt: Decision tree for “Bioinformatics and computational biology: the most…”: BSc and BTech Bioinformatics…; The DBT-BINC (Bioinformatics National…; A common route is…
-- Title attribute: Bioinformatics and computational biology: the most direct fit
-- Caption (also keep the key point in the HTML text): This is where PCB with Computer Science lines up most cleanly with an actual field.
-**V5 — Linear process chain or roadmap** (place after the H2 “Health informatics and healthcare IT: real, but a second-degree route” #health-informatics)
-- File: `career-options-in-pcb-with-computer-science-linear-health-informatics-healthcare-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Health informatics blends healthcare knowledge with information systems and technology.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Most MSc Health Informatics programmes ask for a bachelor's degree in a health-science… / India's Ayushman Bharat Digital Mission is actively pushing hospitals and health systems… / Reported entry-level pay for health informatics and healthcare IT roles runs roughly… / Typical roles include clinical informatics analyst, health information technologist…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reported entry-level pay for health informatics and healthcare IT roles runs roughly ₹5-10 lakh a year, with mid-level roles around ₹6-18 lakh and senior, specialised roles reaching considerably higher with experience.
-- Alt: Linear process chain or roadmap for “Health informatics and healthcare IT: real, but a…”: Most MSc Health Informatics…; India's Ayushman Bharat Digital…; Reported…
-- Title attribute: Health informatics and healthcare IT: real, but a second-degree route
-- Caption (also keep the key point in the HTML text): Health informatics blends healthcare knowledge with information systems and technology.
-**V6 — Linear process chain or roadmap** (place after the H2 “Data and analytics roles in healthcare or pharma: the lowest-gatekeeping path” #data-healthcare)
-- File: `career-options-in-pcb-with-computer-science-linear-data-analytics-roles-healthcare.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the bucket with the fewest formal degree requirements and the highest reward for demonstrated skill.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Pharma and healthcare employers are actively hiring for AI/ML-linked roles in drug… / These roles rarely gate on one named undergraduate degree. What gets you hired is a… / India's healthtech market is projected to grow sharply through the rest of the decade… / This is the path with the lowest formal-degree gatekeeping and the highest reward for…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Data and analytics roles in healthcare or pharma: the…”: Pharma and healthcare employers are…; These roles rarely gate on one…
-- Title attribute: Data and analytics roles in healthcare or pharma: the…
-- Caption (also keep the key point in the HTML text): This is the bucket with the fewest formal degree requirements and the highest reward for demonstrated skill.
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/data-science-vs-software-engineering-career-india/
 
