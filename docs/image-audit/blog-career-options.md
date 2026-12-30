@@ -662,83 +662,29 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/is-lawyer-a-good-career-in-india/
 
 **H1:** Is Lawyer a Good Career in India? The First 5 Years Decide Everything  
-**Category:** career-options · **Words:** 6188 · **H2 sections:** 20 · **Search priority:** P1 (1 clicks, 155 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 6188 · **H2 sections:** 20 · **Search priority:** P1 (1 click, 155 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image uses the article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Lawyer a Good Career in India? The First 5 Years Decide…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-lawyer-a-good-career-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The real path: LLB to…”, “AIBE and Bar Council…”, “Finding a senior and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed**
+- The route has an illustrated court-practice cover, route-specific social image, and six authored explainers placed through the article.
+- Reviewed all six desktop support images and all six mobile variants. They explain litigation’s place among law careers, the steps to practice, early pay evidence, litigation versus corporate work, and practical fit checks.
+- The pay panel separates a 2019–20 Vidhi survey estimate from the Bar Council of India’s recommended stipend benchmark. It labels the survey as respondents’ estimates rather than payroll data and says the recommendation is not guaranteed payment.
+- Source markup supplies descriptive alt text, titles and captions. All six support figures provide responsive mobile variants.
 
-**Current images**
+**Open checks**
+1. Render the page at 390 px and 1280 px and check placement, sizing, legibility and layout.
+2. Recheck current State Bar Council enrolment and AIBE / Certificate of Practice requirements against current official guidance.
+3. Verify the dated survey wording and the BCI stipend recommendation against their linked sources; keep the dates and “recommended, not guaranteed” qualification visible.
+4. Check the article’s remaining pay and practice claims against current primary sources.
+5. Confirm route-specific social metadata and that no generic fallback or page-card imagery is rendered.
+6. Check the latest `Verify site` workflow after the audit update.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 92%, 93%… of the page, i.e. after the article).
+**Current image set**
+- 1 route-specific illustrated cover and 1 social JPG.
+- 6 authored support explainers; all 6 mobile variants were visually reviewed with their desktop counterparts.
+- No visual replacement is indicated by this review. Rendered-page and source checks remain open.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-lawyer-a-good-career-in-india.webp`, `is-lawyer-a-good-career-in-india-detail.webp`, `is-lawyer-a-good-career-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-lawyer-a-good-career-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-lawyer-a-good-career-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Is Lawyer a Good Career in India? The First 5 Years Decide Everything”: sketchbook, case notes, a camera or design samples. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Lawyer a Good Career in India? The First 5 Years Decide Everything
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-lawyer-a-good-career-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is being a lawyer a good career in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is lawyer a good career" / Why "lawyer" is a narrower question than "law" / The real path: LLB to your first case / AIBE and Bar Council enrolment, the exact gate / Finding a senior and landing a chamber
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Lawyer a Good Career in India? The First 5 Years Decide Everything”
-- Title attribute: At a glance: Is Lawyer a Good Career in India? The First 5 Years…
-- Caption (also keep the key point in the HTML text): Is being a lawyer a good career in India?
-**V2 — Self-assessment checklist** (place after the H2 “Why "lawyer" is a narrower question than "law"” #why-different)
-- File: `is-lawyer-a-good-career-in-india-self-lawyer-narrower-question-than.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A law degree opens several genuinely different careers, corporate counsel, judiciary, compliance, policy…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Litigation runs on an apprenticeship model with no fixed salary structure, unlike a… / Your income depends first on your senior's docket, then on your own client relationships… / The credentialing path is different too: AIBE and State Bar Council enrolment… / The ceiling is real but reached differently: through Senior Advocate designation or…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Self-assessment checklist for “Why "lawyer" is a narrower question than "law"”: Litigation runs on an apprenticeship…; Your income depends first on your…; The…
-- Title attribute: Why "lawyer" is a narrower question than "law"
-- Caption (also keep the key point in the HTML text): A law degree opens several genuinely different careers, corporate counsel, judiciary, compliance, policy work, academia.
-**V3 — Linear process chain or roadmap** (place after the H2 “The real path: LLB to your first case” #the-path)
-- File: `is-lawyer-a-good-career-in-india-linear-real-path-llb-first.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Finishing an LLB does not make you a lawyer in the practising sense.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Finishing an LLB does not make you a lawyer in the practising sense. / Four real steps stand between the degree and your first independent matter, and… / 01 Finish the LLB and enrol provisionally Complete the 3-year or 5-year LLB…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “The real path: LLB to your first case”: Finishing an LLB does not make you a…; Four real steps stand between the…; 01 Finish…
-- Title attribute: The real path: LLB to your first case
-- Caption (also keep the key point in the HTML text): Finishing an LLB does not make you a lawyer in the practising sense.
-**V4 — Comparison table** (place after the H2 “Chamber-junior pay, the real numbers” #chamber-pay)
-- File: `is-lawyer-a-good-career-in-india-comparison-chamber-junior-pay-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Lawyer salary in India" is a near-meaningless number without a stage attached.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical pay | What actually… / Row: Fresh chamber junior… | One widely cited survey… | Some seniors treat the… / Row: Junior with roughly 4… | Reported figures commonly… | This is also roughly when… / Row: Junior under an… | A small number of… | This is the exception… / Row: Independent junior… | Highly variable, often… | This is the stage where…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical pay What actually explains it Fresh chamber junior (year 1) One widely cited survey found roughly 85% of litigation juniors in India earn under Rs 15,000 a month; a meaningful share start at nothing at all for the first year. | Junior with roughly 4 years standing Reported figures commonly reach up to around Rs 35,000 a month by this stage, though the range is wide and depends heavily on the city, the court, and how much independent work the senior hands over. | Junior under an established, high-volume senior A small number of well-known seniors pay Rs 80,000-90,000 a month or more.
-- Alt: Comparison table for “Chamber-junior pay, the real numbers”: Stage | Typical pay | What actually…; Fresh chamber junior… | One widely…; Junior with roughly 4… |…
-- Title attribute: Chamber-junior pay, the real numbers
-- Caption (also keep the key point in the HTML text): "Lawyer salary in India" is a near-meaningless number without a stage attached.
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “Litigation vs corporate practice: the fork every graduate hits” #litigation-vs-corporate)
-- File: `is-lawyer-a-good-career-in-india-asymmetrical-litigation-corporate-practice-fork.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most law graduates who consider litigation seriously also consider a corporate law firm or in-house counsel…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Lower, often unpredictable pay in the first three to five years, sometimes nothing at all… / Income depends on your senior's docket and, later, your own client relationships, not a… / A genuinely high, largely uncapped long-term ceiling: Senior Advocates and established… / Builds a personal, portable reputation. Your name, not a firm's letterhead, is what… / Meaningfully higher entry pay: Tier-1 firm fresher associates commonly start around Rs…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Corporate law firm / in-house Meaningfully higher entry pay: Tier-1 firm fresher associates commonly start around Rs 15-22.5 LPA.
-- Alt: Asymmetrical pros-and-cons comparison for “Litigation vs corporate practice: the fork every…”: Lower, often unpredictable pay in the…; Income depends on your…
-- Title attribute: Litigation vs corporate practice: the fork every graduate hits
-- Caption (also keep the key point in the HTML text): Most law graduates who consider litigation seriously also consider a corporate law firm or in-house counsel role.
-**V6 — Comparison table** (place after the H2 “Who should think twice before committing” #who-pause)
-- File: `is-lawyer-a-good-career-in-india-comparison-who-should-think-twice.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Warning sign What is actually true Chose litigation mainly because of courtroom drama on TV or in films Most…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Warning sign | What is actually true / Row: Chose litigation mainly… | Most early chamber years… / Row: Education loan EMIs start… | Roughly 85% of chamber… / Row: Assuming a law degree… | Provisional Bar Council…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Education loan EMIs start immediately after graduation Roughly 85% of chamber juniors earn under Rs 15,000 a month in the early years.
-- Alt: Comparison table for “Who should think twice before committing”: Warning sign | What is actually true; Chose litigation mainly… | Most early…; Education loan EMIs…
-- Title attribute: Who should think twice before committing
-- Caption (also keep the key point in the HTML text): Warning sign What is actually true Chose litigation mainly because of courtroom drama on TV or in films Most early chamber years are filing…
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
+**Done when:** the rendered page and social metadata match this inventory, image text agrees with verified article claims, and all open checks are resolved.
 
 ### /blog/career-options/is-pilot-a-good-career-in-india/
 
