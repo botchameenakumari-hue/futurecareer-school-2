@@ -6,6 +6,9 @@ const R = (match, warn, better, steps) => ({ match, warn, better, steps });
 
 export const BOOK_RULES = [
   // Exact pages whose topic a broad word below would miss
+  R(/^proprietorship-vs-llp-vs-private-limited-for-consultants$/, "Fixed yearly costs before paying clients can drain you.", "Start as small as your risk and owners allow, and switch on a clear signal.", ["Write the most you could lose on one project.","Get one yearly quote for filings.","Ask an accountant before you register."]),
+  R(/^partnership-terms-checklist-between-friends-india$/, "Friendship is not proof you can run a business together, and an equal split with no tie-breaker can stall it.", "Do one small project together before sharing ownership.", ["Each of you answers the terms alone.","Test one real project.","Write the terms and see a lawyer."]),
+  R(/^sweat-equity-vs-salary-how-to-decide$/, "Shares may never pay your bills, because many young companies close.", "Take the offer only if your home runs on the cash pay and the role is worth it with the shares at zero.", ["Check your savings cover the gap.","Work out what the company must be worth.","Get share, vesting and leaving terms signed."]),
   R(/^month-off-test-for-business-owners$/, "If work or money stops when you leave, you still own a job.", "Build cover one job at a time and count the profit left after paying for it.", ["Name who covers each job.","Take one day away and note every call.","Fix the biggest gap, then try longer."]),
   R(/^bootstrapping-checklist-india$/, "A busy month can still leave you short of cash, and costs added before sales arrive are the most dangerous.", "Get paid early, keep every sale profitable and add a cost only when sales already pay for it.", ["Write your maximum loss and stopping rule.","Keep business money apart.","Keep a reserve before new spending."]),
   R(/^udyam-registration-benefits-for-freelancers$/, "Registering after a client stops paying will not cover that old bill, and a certificate is not a client.", "Register free before your next bill, and still protect yourself with written terms and a deposit.", ["Check which benefits apply to you.","Register on the official portal only.","Put price, scope and pay date in writing."]),
@@ -208,6 +211,9 @@ const WORDS = { esop: 'ESOP', ai: 'AI', it: 'IT', mba: 'MBA', mbbs: 'MBBS', neet
 const slugOf = (path) => path.split('/').filter(Boolean).pop() || '';
 
 const TOPICS = {
+  "proprietorship-vs-llp-vs-private-limited-for-consultants": "Choosing a business structure",
+  "partnership-terms-checklist-between-friends-india": "Partnering with a friend",
+  "sweat-equity-vs-salary-how-to-decide": "Sweat equity offers",
   "month-off-test-for-business-owners": "Stepping back from your business",
   "bootstrapping-checklist-india": "Growing on your own money",
   "udyam-registration-benefits-for-freelancers": "Udyam registration",

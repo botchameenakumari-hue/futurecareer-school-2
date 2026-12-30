@@ -9764,6 +9764,33 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 5,
   },
   {
+    categorySlug: 'business-ownership',
+    slug: 'proprietorship-vs-llp-vs-private-limited-for-consultants',
+    title: "Proprietorship vs LLP vs Private Limited for Consultants: Which Fits",
+    description:
+      "Proprietorship vs LLP vs private limited for consultants: compare owners, liability, tax rates and yearly filings, then get your own starting point.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'partnership-terms-checklist-between-friends-india',
+    title: "Partnership Terms Checklist Between Friends in India: Before You Start",
+    description:
+      "Partnership terms checklist between friends in India: shares, work, money, decisions, exit and tie-breaks. Fill it in and copy a one-page term sheet.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
+    categorySlug: 'business-ownership',
+    slug: 'sweat-equity-vs-salary-how-to-decide',
+    title: "Sweat Equity vs Salary: How to Decide Before You Say Yes",
+    description:
+      "Sweat equity vs salary: how to decide using the pay you give up, your savings and what the shares must be worth. Free check and terms to get in writing.",
+    publishedAtISO: '2026-12-30',
+    readTimeMinutes: 7,
+  },
+  {
     categorySlug: 'skills',
     slug: 'skills-that-pay-in-dollars-from-india',
     title: "Skills That Pay in Dollars From India: How to Pick One",
