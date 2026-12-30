@@ -943,76 +943,30 @@ I inspected the cover, social crop, all five desktop explainers and all five pho
 ### /blog/career-options/biotechnology-career-scope-and-future/
 
 **H1:** Career scope in biotechnology: what's actually growing through 2030  
-**Category:** career-options · **Words:** 4419 · **H2 sections:** 15 · **Search priority:** P2 (1 clicks, 135 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P2 (1 click, 135 impressions)  
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career scope in biotechnology: what's actually growing…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/biotechnology-career-scope-and-future*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Is biotechnology…”, “Where the growth sits…”, “Four sub-sectors hiring…”, “Cell and gene therapy…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
+The old RED findings are stale. The live article has a custom illustrated cover with its own portrait phone crop and social image, plus five authored explainers with responsive phone variants. The article source references these assets and captions them in context.
 
-**Current images**
+- **Cover and social crop:** a pilot bioreactor, plant cultures and fermentation equipment connect the article’s national biotech outlook to industrial work.
+- **Four work lanes:** separates BioIndustrial, BioPharma, BioServices and BioAgri, and explicitly says the segments describe different processes, employers and skills.
+- **Bioeconomy segment chart:** shows the 2025 segment values with the report named in the image and caption. The caption warns that output values do not directly measure vacancies.
+- **Policy and funding timeline:** separates BioE3 approval, the Biopharma SHAKTI announced outlay and December 2026 status, pharma PLI investment from incentives paid, and BIRAC RDI fund availability. The graphic says those figures are not a vacancy count.
+- **Three-signal growth test:** asks for evidence of money moved, live jobs and customer proof before treating a sub-field headline as a career signal.
+- **Work clusters:** labels the graphic as schematic, not a geographic map, and distinguishes regional biotech ecosystems without implying distances.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 90%, 91%… of the page, i.e. after the article).
+I inspected the cover, its phone crop, social crop, all five desktop explainers and all five phone variants, including the policy SVG. The layouts preserve their labels and caveats and are legible in the image previews. No visual replacement is indicated by this review.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `biotechnology-career-scope-and-future.webp`, `biotechnology-career-scope-and-future-detail.webp`, `biotechnology-career-scope-and-future-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `biotechnology-career-scope-and-future-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `biotechnology-career-scope-and-future-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “Career scope in biotechnology: what's actually growing through 2030”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career scope in biotechnology: what's actually growing through 2030
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `biotechnology-career-scope-and-future-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Biotechnology's career scope in India is shifting fast.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Is biotechnology actually growing in India, or just getting louder / Where the growth actually sits: the four segments behind the number / The four sub-sectors hiring ahead of the curve / Cell and gene therapy: from zero to a $50,000 CAR-T in a decade / AI, precision medicine, and genomics: a data problem, not just a lab…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career scope in biotechnology: what's actually growing through 2030”
-- Title attribute: At a glance: Career scope in biotechnology: what's actually growing…
-- Caption (also keep the key point in the HTML text): Biotechnology's career scope in India is shifting fast.
-**V2 — Comparison table** (place after the H2 “Where the growth actually sits: the four segments behind the number” #segments)
-- File: `biotechnology-career-scope-and-future-comparison-where-growth-actually-sits.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Treat "biotechnology" as four separate economies stacked under one label, because that is what the data shows.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Segment | 2025 value | Where it's headed / Row: BioIndustrial | $90.2 billion (about 46%… | Projected toward roughly… / Row: BioPharma | $64.5 billion (about 33%) | No official segment-level… / Row: BioServices (CROs, GCCs… | $26 billion (about 13%) | Projected toward roughly… / Row: BioAgri | $14.6 billion (about 7.5%) | Projected toward roughly…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Segment 2025 value Where it's headed BioIndustrial $90.2 billion (about 46% of the bioeconomy) Projected toward roughly $121 billion — biofuels, industrial enzymes, bio-based chemicals, and waste-to-value processing keep this the single largest segment. | BioPharma $64.5 billion (about 33%) No official segment-level 2030 figure is public. | If the $300 billion national target holds, biopharma alone would need to nearly double from where it sits today.
-- Alt: Comparison table for “Where the growth actually sits: the four segments…”: Segment | 2025 value | Where it's…; BioIndustrial | $90.2 billion (about…; BioPharma |…
-- Title attribute: Where the growth actually sits: the four segments behind the number
-- Caption (also keep the key point in the HTML text): Treat "biotechnology" as four separate economies stacked under one label, because that is what the data shows.
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The policy money behind the hiring, not just the headlines” #policy)
-- File: `biotechnology-career-scope-and-future-stat-policy-money-behind-hiring.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Four funding pushes, stacked together The BioE3 Policy , approved in August 2024, names Precision…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Four funding pushes, stacked together The BioE3 Policy , approved in August… / The Production-Linked Incentive scheme for pharmaceuticals has already pulled… / The Biopharma SHAKTI scheme , proposed at ₹10,000 crore over five years in the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The Production-Linked Incentive scheme for pharmaceuticals has already pulled in ₹41,943 crore of real investment against a ₹15,000 crore outlay — proof the money is moving, not just budgeted. | The Biopharma SHAKTI scheme , proposed at ₹10,000 crore over five years in the Union Budget 2026-27, targets biologics and biosimilars manufacturing directly. | And the BIRAC-RDI Fund , worth ₹2,000 crore, exists specifically to move lab-stage research into industrial-scale production.
-- Alt: Stat panel or bar chart (only the numbers listed) for “The policy money behind the hiring, not just the…”: Four funding pushes, stacked together…; The…
-- Title attribute: The policy money behind the hiring, not just the headlines
-- Caption (also keep the key point in the HTML text): Four funding pushes, stacked together The BioE3 Policy , approved in August 2024, names Precision Biotherapeutics — indigenous mRNA therapeutics…
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Tell real growth from hype: The 3-Signal Growth Test” #signal-test)
-- File: `biotechnology-career-scope-and-future-stat-tell-real-growth-hype.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every hyped biotechnology sub-field gets the same three questions before you should trust it with years of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Government money already disbursed against a named project, not just an announced outlay. / Global capability centres and CROs posting live job openings for the specific skill… / A verified export order, patent-cliff opportunity, or paying domestic customer behind the… / At least one working commercial or clinical case study, not only a lab-stage proof of… / A policy announcement with no disbursed funding and no construction timeline attached.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The pharma PLI scheme has already pulled in ₹41,943 crore in real investment against a ₹15,000 crore outlay.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Tell real growth from hype: The 3-Signal Growth Test”: Government money already disbursed…; Global capability…
-- Title attribute: Tell real growth from hype: The 3-Signal Growth Test
-- Caption (also keep the key point in the HTML text): Every hyped biotechnology sub-field gets the same three questions before you should trust it with years of your life.
-**V5 — Comparison table** (place after the H2 “Where the jobs actually cluster: the city question” #hubs)
-- File: `biotechnology-career-scope-and-future-comparison-where-jobs-actually-cluster.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Growth on a national chart does not tell you where to actually move.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Hub | What concentrates… / Row: Hyderabad (Genome Valley) | India's largest vaccine… / Row: Bengaluru | Biocon, Syngene, and the… / Row: Pune | Serum Institute of India… / Row: Ahmedabad / Vadodara | A strong… / Row: Delhi NCR | A mix of government…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Where the jobs actually cluster: the city question”: Hub | What concentrates…; Hyderabad (Genome Valley) | India's…; Bengaluru | Biocon…
-- Title attribute: Where the jobs actually cluster: the city question
-- Caption (also keep the key point in the HTML text): Growth on a national chart does not tell you where to actually move.
+**Still open**
+1. Check the rendered article at 360, 390, 768 and 1366 px for placement, scaling, overflow and caption wrapping. Source markup and artwork were inspected; a full-page render has not been completed.
+2. Verify the 2025 segment values against the India BioEconomy Report 2026 and the dated BioE3, Biopharma SHAKTI, pharma PLI and BIRAC RDI claims against their linked official sources. Keep output, proposed outlay, investment, disbursement and fund availability distinct.
+3. Confirm social metadata and page cards use the route-specific assets and no generic fallback is rendered.
+4. Check the latest `Verify site` workflow after this audit update.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** retain the current authored visuals. No replacement is indicated by the visual review. Render and source checks remain open.
 
 ---
-
 ### /blog/career-options/bsc-biotechnology-career-options/
 
 **H1:** BSc Biotechnology Career Options: The MSc-vs-Job Fork, Decided Honestly  
