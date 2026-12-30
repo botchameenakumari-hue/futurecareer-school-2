@@ -1990,81 +1990,28 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Data Science Career Path: The Real Role Ladder and Opportunity Map  
 **Category:** career-options · **Words:** 5966 · **H2 sections:** 14 · **Search priority:** P2 (0 clicks, 46 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Data Science Career Path: The Real Role Ladder and…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/data-science-career-path-and-opportunities*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The role ladder…”, “Real pay by level”, “The two-stage…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The article already contained a route-specific hero and six authored explainers. The previous RED findings about generic category and page-card images did not match the current source.
+2. All six explainers now select mobile-specific SVG layouts up to 640 px wide; the desktop WebP images remain the default.
+3. The article hero now uses a newly generated 1200×675 data-professional scene. Full-page rendering and verification of salary, market, and AI-impact claims remain open.
 
 **Current images**
+- 1 route-specific hero and 6 authored explanatory visuals; no generic category or page-card images are referenced.
+- Responsive source selection is present for all six explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 93%, 93%… of the page, i.e. after the article).
+**Completed**
+- Added a distinct data-science workspace hero.
+- Added mobile layouts for the role ladder, career path, salary bands, competition stages, AI task shifts, and next-step plan.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `data-science-career-path-and-opportunities.webp`, `data-science-career-path-and-opportunities-detail.webp`, `data-science-career-path-and-opportunities-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `data-science-career-path-and-opportunities-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `data-science-career-path-and-opportunities-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of a learner at a laptop with a small project, a home study corner with natural window light. Props that belong to “Data Science Career Path: The Real Role Ladder and Opportunity Map”: a laptop with a live project, job description printouts, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Data Science Career Path: The Real Role Ladder and Opportunity Map
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `data-science-career-path-and-opportunities-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The real data science career path in India: analyst to senior to four specialisation tracks, who's actually…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer: what a data science career path actually looks like / The real role ladder: analyst to lead / Real pay by level, fresher to lead / The two-stage competition problem few articles mention / Where the ladder forks: four specialisation tracks
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Data Science Career Path: The Real Role Ladder and Opportunity Map”
-- Title attribute: At a glance: Data Science Career Path: The Real Role Ladder and…
-- Caption (also keep the key point in the HTML text): The real data science career path in India: analyst to senior to four specialisation tracks, who's actually hiring, and where independent…
-**V2 — Linear process chain or roadmap** (place after the H2 “The short answer: what a data science career path actually looks like” #short-answer)
-- File: `data-science-career-path-and-opportunities-linear-short-answer-data-science.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most "data science career" content answers a different question than the one people actually search for.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Most "data science career" content answers a different question than the one… / It explains what the job is, or whether it pays well, without ever mapping the… / Here is the honest structure.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “The short answer: what a data science career path…”: Most "data science career" content…; It explains what the job is, or……
-- Title attribute: The short answer: what a data science career path actually looks like
-- Caption (also keep the key point in the HTML text): Most "data science career" content answers a different question than the one people actually search for.
-**V3 — Comparison table** (place after the H2 “Real pay by level, fresher to lead” #salary-bands)
-- File: `data-science-career-path-and-opportunities-comparison-real-pay-level-fresher.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A single "data science salary in India" number hides more than it reveals, because the spread between a…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical range | Reality / Row: Entry-level, 0-2 years | Avg ~Rs 9 LPA; strong… | Company type is already… / Row: Mid-level, 2-5 years | Avg ~Rs 18 LPA; strong… | Moving from entry to… / Row: Senior, 5-8 years | Avg ~Rs 32 LPA; strong… | This is where the ladder… / Row: Lead / Principal, 8+ years | Avg ~Rs 48 LPA; strong… | Fewer seats exist at this… / Row: MLOps engineer, for… | Roughly Rs 6-13 LPA… | One of the few lanes…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical range Reality Entry-level, 0-2 years Avg ~Rs 9 LPA; strong offers Rs 14-20 LPA Company type is already the biggest swing factor at this stage — a plain-certificate fresher at an IT-services firm sits near the low end; a project-backed fresher at  | Mid-level, 2-5 years Avg ~Rs 18 LPA; strong offers Rs 28-38 LPA Moving from entry to mid-level alone roughly doubles average pay — but only once real modelling and delivery experience exists, not just years on a badge. | Senior, 5-8 years Avg ~Rs 32 LPA; strong offers Rs 45-58 LPA This is where the ladder starts forking.
-- Alt: Comparison table for “Real pay by level, fresher to lead”: Stage | Typical range | Reality; Entry-level, 0-2 years | Avg ~Rs 9…; Mid-level, 2-5 years | Avg ~Rs 18…
-- Title attribute: Real pay by level, fresher to lead
-- Caption (also keep the key point in the HTML text): A single "data science salary in India" number hides more than it reveals, because the spread between a plain-certificate fresher and a specialised…
-**V4 — Chronological timeline** (place after the H2 “The two-stage competition problem few articles mention” #two-stage)
-- File: `data-science-career-path-and-opportunities-chronological-two-stage-competition-problem.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most "is data science oversaturated" content describes only half the problem.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Data science degree and certificate programmes have grown far faster than the job… / One industry estimate puts roughly 3.5 qualified candidates competing for every… / A large majority of listed data-hiring openings — commonly cited around three-quarters to… / Clearing the entry flood does not guarantee the next climb. Most data teams are… / Global Capability Centres — currently one of the biggest hiring channels for this field…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage 1: the entry-level flood Data science degree and certificate programmes have grown far faster than the job openings absorbing their graduates — one analysis put annual growth in data science credentials above 35%, against related employment growth estima | One industry estimate puts roughly 3.5 qualified candidates competing for every entry-level opening; another puts it as roughly 6 lakh data science graduates chasing about 1.8 lakh relevant openings in India each year.
-- Alt: Chronological timeline for “The two-stage competition problem few articles mention”: Data science degree and certificate…; One industry estimate puts roughly…; A…
-- Title attribute: The two-stage competition problem few articles mention
-- Caption (also keep the key point in the HTML text): Most "is data science oversaturated" content describes only half the problem.
-**V5 — Decision tree by situation** (place after the H2 “What AI is already automating, and where it multiplies you instead” #ai-kill-grow)
-- File: `data-science-career-path-and-opportunities-decision-already-automating-where-multiplies.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every "data science career" conversation eventually gets to this question, and the honest answer depends on…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): How to actually use this instead of fearing it / Data cleaning and first-pass feature engineering — once 60-80% of a typical week, now… / Exploratory data analysis itself: tools such as ydata-profiling now generate not just… / Boilerplate model selection and training through AutoML frameworks, which can try dozens… / First-draft SQL, code generation, and report or dashboard summaries from a plain-English… / Framing the right business question before any modelling starts — knowing that "reduce…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): What is already being automated Data cleaning and first-pass feature engineering — once 60-80% of a typical week, now increasingly a few AI-assisted steps.
-- Alt: Decision tree by situation for “What AI is already automating, and where it multiplies…”: How to actually use this instead of…; Data cleaning and first-pass…
-- Title attribute: What AI is already automating, and where it multiplies you instead
-- Caption (also keep the key point in the HTML text): Every "data science career" conversation eventually gets to this question, and the honest answer depends on which half of the job you actually do.
-**V6 — Linear next-step plan** (place after the H2 “What to do next” #next-step)
-- File: `data-science-career-path-and-opportunities-linear-next.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Do not try to plan a multi-year data science career path off one salary screenshot or one relative’s opinion…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Data science vs software engineering career India — deciding between the two fields… / Machine learning vs data science career path India — the deeper head-to-head if the… / Is data science a good career in India? The honest 2026 verdict — whether to enter the… / Generative AI career path India — the roles this newer field created, if AI-building…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear next-step plan for “What to do next”: Data science vs software engineering…; Machine learning vs data science…; Is data science a good career in…
-- Title attribute: What to do next
-- Caption (also keep the key point in the HTML text): Do not try to plan a multi-year data science career path off one salary screenshot or one relative’s opinion about "scope." Pick your track using The…
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current salary, market, hiring, and AI-impact claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all seven article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/digital-marketing-career-path-india-role-progression/
