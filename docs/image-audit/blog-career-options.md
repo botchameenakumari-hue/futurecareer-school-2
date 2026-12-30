@@ -528,75 +528,19 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/digital-marketing-career-for-commerce-students-india/
 
 **H1:** Digital Marketing Career for Commerce Students India: Why BCom Fits Better Than You Think  
-**Category:** career-options · **Words:** 3825 · **H2 sections:** 12 · **Search priority:** P1 (0 clicks, 164 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — ARTICLE-SPECIFIC VISUAL SET REVIEWED; RESPONSIVE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Digital Marketing Career for Commerce Students India: Why…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/digital-marketing-career-for-commerce-students-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What BCom/BBA already…”, “What your degree does…”, “Certifications worth…”, “The 4-Checkpoint…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- Current source has one article-specific editorial cover, five supporting visuals with mobile sources, and its own social-preview image. I reviewed the cover and all five desktop support images.
+- The cover connects commerce study, campaign planning, and measured results. Supporting visuals map coursework to marketing decisions, show the skill layers around a campaign brief, distinguish useful certification from badge collecting, and turn broad hiring claims into inspectable evidence. Each graphic carries a distinct reader action.
+- The previous generic-fallback and generated-card findings are stale for this route.
 
-**Current images**
+**Open checks**
+1. Inspect the five mobile variants and social-preview crop.
+2. Render and inspect at 360, 390, 768, and 1366 px, including type size, labels, and caption flow.
+3. Verify credential and hiring guidance against current official programme and job sources; confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 88%, 89%, 90%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `digital-marketing-career-for-commerce-students-india.webp`, `digital-marketing-career-for-commerce-students-india-detail.webp`, `digital-marketing-career-for-commerce-students-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `digital-marketing-career-for-commerce-students-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `digital-marketing-career-for-commerce-students-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a Class 12 or first-year medical aspirant, a classroom desk after hours. Props that belong to “Digital Marketing Career for Commerce Students India: Why BCom Fits Better Than…”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Digital Marketing Career for Commerce Students India: Why BCom Fits…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `digital-marketing-career-for-commerce-students-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Digital marketing career for commerce students India: why BCom/BBA numbers skills transfer into campaign ROI…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why a commerce background actually fits digital marketing / What BCom/BBA already gave you / What your degree does not teach you / Certifications worth doing, and ones to skip / Commerce vs mass-comm vs generic BA: the honest comparison
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Digital Marketing Career for Commerce Students India: Why BCom Fits…”
-- Title attribute: At a glance: Digital Marketing Career for Commerce Students India…
-- Caption (also keep the key point in the HTML text): Digital marketing career for commerce students India: why BCom/BBA numbers skills transfer into campaign ROI, what to learn beyond the degree, and…
-**V2 — Comparison table** (place after the H2 “What BCom/BBA already gave you” #transfer)
-- File: `digital-marketing-career-for-commerce-students-india-comparison-bcom-bba-already-gave.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Strip away the exam-answer format and look at the raw skill your commerce coursework actually built, then map…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Commerce skill | Where it shows up in… / Row: Reading a P&L or balance… | Understanding how… / Row: Basic statistics and… | Reading CTR, conversion… / Row: Cost and budgeting logic… | Allocating an ad budget… / Row: Business law and taxation… | Understanding GST on ad… / Row: Comfort with spreadsheets… | Building campaign…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “What BCom/BBA already gave you”: Commerce skill | Where it shows up in…; Reading a P&L or balance… |…; Basic statistics and… | Reading CTR…
-- Title attribute: What BCom/BBA already gave you
-- Caption (also keep the key point in the HTML text): Strip away the exam-answer format and look at the raw skill your commerce coursework actually built, then map it directly onto marketing work.
-**V3 — Comparison table** (place after the H2 “What your degree does not teach you” #gap)
-- File: `digital-marketing-career-for-commerce-students-india-comparison-degree-teach.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A real advantage is not a free pass.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Gap layer | What it means in… / Row: Platform skill | Meta Ads Manager, Google… / Row: Content and copy sense | Writing an ad headline or… / Row: SEO and content structure | Keyword research, on-page… / Row: Design literacy | You do not need to become… / Row: AI-tool fluency | Using AI tools to draft…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “What your degree does not teach you”: Gap layer | What it means in…; Platform skill | Meta Ads Manager…; Content and copy sense | Writing an…
-- Title attribute: What your degree does not teach you
-- Caption (also keep the key point in the HTML text): A real advantage is not a free pass.
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Certifications worth doing, and ones to skip” #certs)
-- File: `digital-marketing-career-for-commerce-students-india-asymmetrical-certifications-worth-doing-ones.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Specialised certifications build credibility with recruiters, but only when they are backed by real, hands-on…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Specialised certifications build credibility with recruiters, but only when… / Free, worth doing Google Ads certifications (Search, Display, Measurement)… / Employers recognise the Google name.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Certifications worth doing, and ones to skip”: Specialised certifications build…; Free, worth doing Google Ads……
-- Title attribute: Certifications worth doing, and ones to skip
-- Caption (also keep the key point in the HTML text): Specialised certifications build credibility with recruiters, but only when they are backed by real, hands-on practice, not collected as a checklist.
-**V5 — Mistakes versus smarter move panel** (place after the H2 “Mistakes commerce students make entering digital marketing” #mistakes)
-- File: `digital-marketing-career-for-commerce-students-india-mistakes-mistakes-commerce-students-make.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Treating "I understand numbers" as the whole pitch Numeric comfort is a real advantage, but recruiters…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Treating "I understand numbers" as the whole pitch Numeric comfort is a real… / 02 Collecting certificates without touching a live ad account A stack of free… / One real practice campaign with real (even small) numbers attached sets you…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 04 Applying only for "Digital Marketing Manager" titles as a first job Manager-level titles usually expect 2-4 years of experience even when the job description is vague. | The second, separate squeeze comes later: moving out of the generalist or executive band into specialist or manager-level work, which typically expects 2-4 years of track record and proof, not just another certificate.
-- Alt: Mistakes versus smarter move panel for “Mistakes commerce students make entering digital…”: 01 Treating "I understand numbers" as…; 02 Collecting certificates…
-- Title attribute: Mistakes commerce students make entering digital marketing
-- Caption (also keep the key point in the HTML text): 01 Treating "I understand numbers" as the whole pitch Numeric comfort is a real advantage, but recruiters still need to see it applied to an actual…
-
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/how-to-become-a-teacher-trainer-india/
 
