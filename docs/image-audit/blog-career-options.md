@@ -1518,7 +1518,7 @@ The page source already contained an article-specific hero and six route-specifi
 **Still open**
 
 1. Inspect the desktop and mobile artwork directly and check the rendered page at 360, 390, 768, and 1366 px for legibility, layout, scaling, overflow, and caption wrapping.
-2. RCI's current course list confirms the Master in Clinical Psychology (M.Clin.Psy) nomenclature and a 2-year duration; its May 3, 2026 memorandum says the nomenclature applies from course initiation by RCI. The article links the memorandum, course list, and current approved-institute list. Still verify the admission cohort's approved course and intake, the full route sequence, the roughly 900 MD Psychiatry seats claim, and all compensation figures against current official notices and current hiring sources.
+2. RCI's current course list confirms the Master in Clinical Psychology (M.Clin.Psy) nomenclature and a 2-year duration; its May 3, 2026 memorandum says the nomenclature applies from course initiation by RCI. The article links the memorandum, course list, and current approved-institute list. Still verify the admission cohort's approved course and intake, the full route sequence and training timelines, and all compensation figures against current official notices and current hiring sources. The stale fixed 900-seat claim was removed from the article, and the desktop route diagram now directs readers to NMC's year-specific seat matrix.
 
 **Decision:** keep the existing hero and desktop explainers. The mobile variants preserve the route distinctions while using RCI's current course name and cohort-specific verification prompt.
 
