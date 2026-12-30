@@ -122,7 +122,7 @@ This audit does not claim that all 118 proposed new tools exist. It does not cla
 
 ## Current count refresh — 30 December 2026
 
-The GitHub Verify site run for commit e18b4da completed the production build and image scan before stopping at this document's stale count check. Its output recorded 1,801 HTML files, 1,464 sitemap locations, and 1,460 source page entry files (including 52 assessment entries and 36 tool-page entries). The rendered scan covered 1,494 pages.
+The GitHub Verify site run for commit e18b4da completed the production build and image scan before stopping at this document's stale count check. Its output recorded 1,801 HTML files, 1,464 sitemap locations, and 1,460 page entry files in the source tree (including 52 assessment entries and 36 tool-page entries). The rendered scan covered 1,494 pages.
 
 - Internal URL check across 1,800 pages.
 - Page-media check across 1,494 pages.
