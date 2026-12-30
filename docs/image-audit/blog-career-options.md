@@ -3147,81 +3147,27 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Is Biomedical Engineering a Good Career in India? Real Pay and the Biotech Mix-Up  
 **Category:** career-options · **Words:** 6575 · **H2 sections:** 18 · **Search priority:** P2 (0 clicks, 43 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Biomedical Engineering a Good Career in India? Real Pay…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-biomedical-engineering-a-good-career*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “Biomedical engineering…”, “India”, “Real salaries and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The current source contains a route-specific student-and-device hero and six authored explainers. The previous RED findings about generic category and page-card images did not match the current source.
+2. All six explainers now select mobile-specific SVG layouts up to 640 px wide; desktop WebP assets remain the default.
+3. The page keeps its route-specific social preview. Full-page rendering and verification of medtech, placement, and compensation claims remain open.
 
 **Current images**
+- 1 route-specific hero and 6 authored explanatory visuals; no generic category or page-card images are referenced.
+- Responsive source selection is present for all six explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 92%, 93%, 93%… of the page, i.e. after the article).
+**Completed**
+- Added mobile layouts for the overview, biomedical-versus-biotech comparison, medtech market, pay and placement, core-engineering comparison, and four-checkpoint decision guide.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-biomedical-engineering-a-good-career.webp`, `is-biomedical-engineering-a-good-career-detail.webp`, `is-biomedical-engineering-a-good-career-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-biomedical-engineering-a-good-career-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-biomedical-engineering-a-good-career-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of a Class 12 or first-year medical aspirant, a school or college corridor bench. Props that belong to “Is Biomedical Engineering a Good Career in India? Real Pay and the Biotech…”: stethoscope, NEET/NCERT books, a fee sheet, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Biomedical Engineering a Good Career in India? Real Pay and the…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-biomedical-engineering-a-good-career-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is biomedical engineering a good career in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is biomedical engineering a good career in India" / Biomedical engineering vs biotechnology: clearing up the mix-up / India's medtech boom: what is actually driving demand / The real problem: a niche branch fighting inside a mass-branch… / Real salaries and placements, stage by stage
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Biomedical Engineering a Good Career in India? Real Pay and the…”
-- Title attribute: At a glance: Is Biomedical Engineering a Good Career in India? Real…
-- Caption (also keep the key point in the HTML text): Is biomedical engineering a good career in India?
-**V2 — Comparison table** (place after the H2 “Biomedical engineering vs biotechnology: clearing up the mix-up” #vs-biotechnology)
-- File: `is-biomedical-engineering-a-good-career-comparison-biomedical-engineering-biotechnology-clearing.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before anything else, settle this, because a wrong answer here can cost a year of exam preparation for the…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Dimension | Biomedical engineering | Biotechnology / Row: Admission route | JEE Main or JEE Advanced… | CUET, state BSc… / Row: Degree identity | B.Tech / BE — an… | BSc / BTech / MSc — a… / Row: Core coursework | Circuits, signal… | Molecular biology… / Row: Daily work | Designing, testing… | Lab experiments… / Row: Typical employers | Device manufacturers… | Pharma companies…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Biomedical engineering vs biotechnology: clearing up…”: Dimension | Biomedical engineering |…; Admission route | JEE Main or JEE…; Degree…
-- Title attribute: Biomedical engineering vs biotechnology: clearing up the mix-up
-- Caption (also keep the key point in the HTML text): Before anything else, settle this, because a wrong answer here can cost a year of exam preparation for the wrong entrance test.
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “India's medtech boom: what is actually driving demand” #growth-story)
-- File: `is-biomedical-engineering-a-good-career-stat-india-medtech-boom-actually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: It is worth being fair to the growth story first, because it is real.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): It is worth being fair to the growth story first, because it is real. / India's medical devices sector — everything from diagnostic imaging systems to… / Market size $16-18 billion in 2025-2026, growing near 9-10% a year India's…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Market size $16-18 billion in 2025-2026, growing near 9-10% a year India's medical devices market is one of the fastest-scaling healthcare segments in the country, per IBEF and Mordor Intelligence estimates, driven by rising chronic-disease case volumes, hospi | Import-substitution goal Government aim: cut import dependence toward 30%, reach the global top 5 The National Medical Devices Policy 2023 sets this as a stated goal, backed by the PLI Scheme for Medical Devices, an outlay of roughly Rs 3,420 crore across four | PLI momentum 26 projects approved, over Rs 1,200 crore already committed That is real investment flowing into device-manufacturing capacity, not just policy language.
-- Alt: Stat panel or bar chart (only the numbers listed) for “India's medtech boom: what is actually driving demand”: It is worth being fair to the growth…; India's…
-- Title attribute: India's medtech boom: what is actually driving demand
-- Caption (also keep the key point in the HTML text): It is worth being fair to the growth story first, because it is real.
-**V4 — Comparison table** (place after the H2 “Real salaries and placements, stage by stage” #salary-data)
-- File: `is-biomedical-engineering-a-good-career-comparison-real-salaries-placements-stage.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Biomedical engineering salary in India" is close to meaningless as a single number, because the gap between…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical range | Reality / Row: BTech Biomedical, average… | Rs 2.5-4.2 LPA | Hospital, diagnostics… / Row: BTech Biomedical +… | Rs 4-6.5 LPA | A real internship at a… / Row: BTech Biomedical, premium… | Rs 6-14 LPA, directional | Branch-wise placement… / Row: MTech Biomedical… | ~Rs 22 LPA average, ~96%… | This is the track that… / Row: Hospital / clinical… | Rs 2-5 LPA (1-5 yrs)… | Steadier and less…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical range Reality BTech Biomedical, average private institute Rs 2.5-4.2 LPA Hospital, diagnostics, and often generic IT-service roles dominate at this tier, because most average colleges have thin device-industry recruiter presence. | BTech Biomedical + device-industry internship or embedded-systems project Rs 4-6.5 LPA A real internship at a device company or hospital biomedical department, or a demonstrable signal-processing/embedded project, is usually what moves a graduate out of the ge | BTech Biomedical, premium institute (IIT Hyderabad, IIT BHU, IIT Ropar, BITS, top VIT/SRM/Manipal slice) Rs 6-14 LPA, directional Branch-wise placement data specifically for biomedical is thin even here — most public reports show campus-wide averages, not this
-- Alt: Comparison table for “Real salaries and placements, stage by stage”: Stage | Typical range | Reality; BTech Biomedical, average… | Rs…; BTech Biomedical +… | Rs…
-- Title attribute: Real salaries and placements, stage by stage
-- Caption (also keep the key point in the HTML text): "Biomedical engineering salary in India" is close to meaningless as a single number, because the gap between a plain BTech at an average college and…
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “Biomedical vs mechanical/EEE: the closer, more useful comparison” #vs-core-engineering)
-- File: `is-biomedical-engineering-a-good-career-asymmetrical-biomedical-mechanical-eee-closer.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The biotechnology comparison above settles a common confusion, but it is not the trade-off most JEE-track…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Mechanical and EEE batches run roughly 5-10x the size of biomedical at most colleges… / GATE Mechanical and GATE EE open a genuinely large PSU landscape — BHEL, NTPC, ONGC… / The trade-off: mechanical and EEE graduates rarely get direct access to the… / Biomedical's batch sizes are small, campus recruiter depth is thinner, and GATE BM — a… / What biomedical does offer that mechanical or EEE do not: direct entry into…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Biomedical vs mechanical/EEE: the closer, more useful…”: Mechanical and EEE batches run…; GATE Mechanical and GATE EE…
-- Title attribute: Biomedical vs mechanical/EEE: the closer, more useful comparison
-- Caption (also keep the key point in the HTML text): The biotechnology comparison above settles a common confusion, but it is not the trade-off most JEE-track students are actually weighing.
-**V6 — Linear process chain or roadmap** (place after the H2 “Use The 4-Checkpoint Protocol before you commit to this path” #checkpoint)
-- File: `is-biomedical-engineering-a-good-career-linear-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A single salary number, or a single relative's opinion about "biomedical scope," cannot tell you whether this…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A single salary number, or a single relative's opinion about "biomedical… / The 4-Checkpoint Protocol narrows the decision to what actually matters for you. / 01 Work style Are you fine with hands-on hardware work that sits next to a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Can your family fund a premium-institute seat or a postgraduate specialisation, or would an average private college with weak device-industry placement leave you paying full engineering fees for a Rs 2.5-4.2 LPA hospital or generic-IT outcome? | A useful starting discipline: treat roughly 10% of your family's total education budget as the default ceiling for a branch this specialised, reserving the rest for internships, certifications, and the specialisation layer this article keeps pointing back to. | 03 Market India's medtech sector is genuinely growing — a $16-18 billion market backed by PLI-driven manufacturing expansion — but is your target lane (device R&D, imaging, regulatory affairs, hospital engineering) actually inside that growth, and does your ta
-- Alt: Linear process chain or roadmap for “Use The 4-Checkpoint Protocol before you commit to…”: A single salary number, or a single…; The 4-Checkpoint Protocol narrows…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit to this path
-- Caption (also keep the key point in the HTML text): A single salary number, or a single relative's opinion about "biomedical scope," cannot tell you whether this branch fits your specific life.
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current market, placement, and salary claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all seven article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/is-biotechnology-a-good-career/
