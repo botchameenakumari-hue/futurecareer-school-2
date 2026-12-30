@@ -582,82 +582,27 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Is CA a good career in India? The honest verdict, not the family-function version  
 **Category:** career-options · **Words:** 6047 · **H2 sections:** 17 · **Search priority:** P1 (0 clicks, 824 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ARTICLE-SPECIFIC VISUALS PRESENT; FINAL RENDER AND FULL CLAIM AUDIT OPEN** · og:image uses the article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is CA a good career in India? The honest verdict, not the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-ca-a-good-career-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What the CA course…”, “The real pass rates…”, “Who actually hires and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed**
+- The route has an article-specific illustrated cover and six authored support visuals, placed through the article body. The cover shows a trainee and small-business owner reviewing ledger work; the social image is route-specific.
+- Reviewed all six desktop support images and all six mobile variants. The pass-rate chart distinguishes exam sittings and candidate groups and says a sitting rate is not a personal probability. The articleship panel labels the stipend figures as proposed and says to verify final rules. Other visuals explain work settings, practical decision checks, and assumptions to test.
+- Source markup supplies descriptive alt text, title attributes and captions. Responsive `picture` sources are present for all six support visuals.
+- The current September 2026 Foundation and Intermediate and May 2026 Final pass-rate figures match published ICAI results. ICAI’s 2026 announcement confirms the quoted stipend amounts were proposed draft amendments, not final regulations.
 
-**Current images**
+**Open checks**
+1. Render the page at 390 px and 1280 px and check image sizing, text legibility, placement and layout.
+2. Verify the article’s salary ranges, placement averages, hiring-demand projection, and career-ladder claims against current primary sources. Keep the stipend language explicitly provisional until the final regulation is confirmed.
+3. Confirm the article-specific social image metadata and ensure no generic fallback or page-card imagery is rendered on this route.
+4. Check the latest `Verify site` workflow after the audit update.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+**Current image set**
+- 1 article-specific illustrated cover plus 6 authored explanatory visuals.
+- 6 mobile-specific support variants; all were visually reviewed alongside their desktop counterparts.
+- No visual replacement is currently indicated. The main remaining work is rendered-page and claim verification.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-ca-a-good-career-in-india.webp`, `is-ca-a-good-career-in-india-detail.webp`, `is-ca-a-good-career-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-ca-a-good-career-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-ca-a-good-career-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a quiet public library table. Props that belong to “Is CA a good career in India? The honest verdict, not the family-function…”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is CA a good career in India? The honest verdict, not the…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-ca-a-good-career-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is CA a good career in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is CA a good career in India" / What the CA course actually tests, level by level / The real pass rates nobody shows you upfront / The real timeline: 4-5 years, not the brochure version / Articleship life: stipend, hours, and what actually happens
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is CA a good career in India? The honest verdict, not the…”
-- Title attribute: At a glance: Is CA a good career in India? The honest verdict, not…
-- Caption (also keep the key point in the HTML text): Is CA a good career in India?
-**V2 — Comparison table** (place after the H2 “The real pass rates nobody shows you upfront” #pass-rates)
-- File: `is-ca-a-good-career-in-india-comparison-real-pass-rates-nobody.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Coaching institute ads show toppers and record placement packages.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Level | Recent pass rate | What it actually means / Row: CA Foundation | 14.78% (Sep 2025) to… | The first filter. Most… / Row: CA Intermediate (both… | 8.47% to 16.23% across… | This is the level that… / Row: CA Final (both groups… | 14.07% to 16.23% in… | Even after surviving…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Level Recent pass rate What it actually means CA Foundation 14.78% (Sep 2025) to around 19-21% (Jan and May 2026 sessions) The first filter. | CA Intermediate (both groups together) 8.47% to 16.23% across recent 2025-2026 sessions This is the level that quietly ends most people's attempt. | Single-group pass rates run higher (16-25%), but clearing both groups together is brutally rare.
-- Alt: Comparison table for “The real pass rates nobody shows you upfront”: Level | Recent pass rate | What it…; CA Foundation | 14.78% (Sep 2025) to……; CA Intermediate…
-- Title attribute: The real pass rates nobody shows you upfront
-- Caption (also keep the key point in the HTML text): Coaching institute ads show toppers and record placement packages.
-**V3 — Comparison table** (place after the H2 “Articleship life: stipend, hours, and what actually happens” #articleship-life)
-- File: `is-ca-a-good-career-in-india-comparison-articleship-life-stipend-hours.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Articleship is the 2-year mandatory practical training period, and it is where most "is CA worth it" doubts…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: City population | Year 1 | Year 2 | Year 3 / Row: Population above 20 lakh… | Rs 4,000/month | Rs 5,000/month | Rs 6,000/month / Row: Population 5-20 lakh | Rs 3,000/month | Rs 4,000/month | Rs 5,000/month / Row: Population below 5 lakh | Rs 2,000/month | Rs 3,000/month | Rs 4,000/month / The stipend, by city size / The hours
-- Numbers: use ONLY these facts from the article (exact values, no new ones): The stipend, by city size City population Year 1 Year 2 Year 3 Population above 20 lakh (metro) Rs 4,000/month Rs 5,000/month Rs 6,000/month Population 5-20 lakh Rs 3,000/month Rs 4,000/month Rs 5,000/month Population below 5 lakh Rs 2,000/month Rs 3,000/month | There is no ICAI-mandated upper limit — Big 4 firms commonly pay Rs 10,000-20,000 per month, well above the floor, but still below a comfortable living wage in a metro city for most trainees.
-- Alt: Comparison table for “Articleship life: stipend, hours, and what actually…”: City population | Year 1 | Year 2 |…; Population above 20 lakh… | Rs…; Population 5-20…
-- Title attribute: Articleship life: stipend, hours, and what actually happens
-- Caption (also keep the key point in the HTML text): Articleship is the 2-year mandatory practical training period, and it is where most "is CA worth it" doubts actually get tested against reality, not…
-**V4 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Who actually hires and pays CAs” #who-hires)
-- File: `is-ca-a-good-career-in-india-stat-who-actually-hires-pays.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "CA salary" changes completely depending on which employer segment you target, not just which firm tier.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): "CA salary" changes completely depending on which employer segment you target… / The list below is ordered by real scalability and growth headroom, not… / Your own practice leads because it is the only option where you set the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): ICAI's long-term projection of needing 50 lakh CAs by 2050 is built on exactly this spread of employers, not just Big 4 hiring. | Corporate India's controllership and compliance functions, PSU finance departments, and the roughly 1 lakh existing CA firms across the country all need a steady pipeline of qualified professionals, even if the entry-level competition for the most visible Big 
-- Alt: Stat panel or bar chart (only the numbers listed) for “Who actually hires and pays CAs”: "CA salary" changes completely…; The list below is ordered by real…; Your…
-- Title attribute: Who actually hires and pays CAs
-- Caption (also keep the key point in the HTML text): "CA salary" changes completely depending on which employer segment you target, not just which firm tier.
-**V5 — Linear process chain or roadmap** (place after the H2 “Use The 4-Checkpoint Protocol before you commit to this path” #checkpoint)
-- File: `is-ca-a-good-career-in-india-linear-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A single salary number, or a single relative's success story, cannot tell you whether CA fits your specific…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A single salary number, or a single relative's success story, cannot tell you… / The 4-Checkpoint Protocol narrows the decision to what actually matters for you. / 01 Work style Can you sit through 12-14 hour audit days for months at a stretch…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Can your family fund 4-5 years of coaching fees, exam fees, and a stipend of Rs 2,000-6,000 a month with almost no real income during that stretch? | A Rs 4,000/month articleship stipend in a metro does not cover rent in most Indian cities. | 03 Market ICAI projects India will need 50 lakh CAs by 2050 against roughly 4.85 lakh registered today, which sounds like guaranteed demand.
-- Alt: Linear process chain or roadmap for “Use The 4-Checkpoint Protocol before you commit to…”: A single salary number, or a single…; The 4-Checkpoint Protocol narrows…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit to this path
-- Caption (also keep the key point in the HTML text): A single salary number, or a single relative's success story, cannot tell you whether CA fits your specific life.
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes to avoid when deciding on CA” #mistakes)
-- File: `is-ca-a-good-career-in-india-mistakes-mistakes-avoid-deciding.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Registering for CA without ever attempting a timed mock exam first Foundation pass rates run 15-20% in…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Registering for CA without ever attempting a timed mock exam first… / People routinely discover the paper style and pressure do not suit them only… / 02 Picking an articleship firm only for the stipend number Big 4 stipends (Rs…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 01 Registering for CA without ever attempting a timed mock exam first Foundation pass rates run 15-20% in recent sessions. | 02 Picking an articleship firm only for the stipend number Big 4 stipends (Rs 10,000-20,000/month) beat the ICAI minimum (Rs 2,000-6,000/month) by a wide margin, but a small firm that genuinely exposes you to varied client work start-to-finish can build strong | 04 Assuming the campus placement average is your realistic outcome ICAI campus placement figures (Rs 11.5-13 LPA average, record highs above Rs 30 LPA) reflect the subset of candidates who cleared on schedule, ranked well, and sat for placement.
-- Alt: Mistakes versus smarter move panel for “Mistakes to avoid when deciding on CA”: 01 Registering for CA without ever…; People routinely discover the paper…; 02…
-- Title attribute: Mistakes to avoid when deciding on CA
-- Caption (also keep the key point in the HTML text): 01 Registering for CA without ever attempting a timed mock exam first Foundation pass rates run 15-20% in recent sessions.
+**Done when:** the checks above are complete and the route’s rendered imagery, source claims and social metadata match the current article.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/is-data-engineer-a-good-career/
 
