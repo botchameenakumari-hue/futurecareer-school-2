@@ -3174,81 +3174,28 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Is Biotechnology a Good Career in India? The Honest Verdict on Pay and Placements  
 **Category:** career-options · **Words:** 6299 · **H2 sections:** 16 · **Search priority:** P2 (0 clicks, 137 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social JPG
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is Biotechnology a Good Career in India? The Honest Verdict…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-biotechnology-a-good-career*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The bioeconomy boom…”, “Real salaries and…”, “Biotechnology vs…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The article already contained a route-specific laboratory hero and five authored explainers. The earlier RED findings about generic category and page-card images did not match the current source.
+2. An authored overview visual has been added, bringing the page to six explainers. All six now select mobile-specific SVG layouts up to 640 px wide; desktop visuals remain the default.
+3. The route-specific social image remains in page metadata. Full-page rendering and verification of bioeconomy, salary, and placement claims remain open.
 
 **Current images**
+- 1 route-specific hero and 6 authored explanatory visuals; no generic category or page-card images are referenced.
+- Responsive source selection is present for all six explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+**Completed**
+- Added an overview of the biotechnology career decision after the introduction.
+- Added mobile layouts for the overview, bioeconomy growth, pay by degree, pharmacy comparison, candidate fit, and pivot lanes.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-biotechnology-a-good-career.webp`, `is-biotechnology-a-good-career-detail.webp`, `is-biotechnology-a-good-career-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-biotechnology-a-good-career-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-biotechnology-a-good-career-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Candid side profile near a window of an Indian student or adult at a home desk, a school or college corridor bench. Props that belong to “Is Biotechnology a Good Career in India? The Honest Verdict on Pay and…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is Biotechnology a Good Career in India? The Honest Verdict on Pay…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-biotechnology-a-good-career-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is biotechnology a good career in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is biotechnology a good career in India" / The bioeconomy boom: what is actually driving demand / The real problem: too many graduates, not enough core-biotech jobs / Real salaries and placements, degree by degree / Biotechnology vs pharmacy: the closer, more useful comparison
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is Biotechnology a Good Career in India? The Honest Verdict on Pay…”
-- Title attribute: At a glance: Is Biotechnology a Good Career in India? The Honest…
-- Caption (also keep the key point in the HTML text): Is biotechnology a good career in India?
-**V2 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The bioeconomy boom: what is actually driving demand” #growth-story)
-- File: `is-biotechnology-a-good-career-stat-bioeconomy-boom-actually-driving.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before getting into the harder numbers, it is worth being fair to the growth story, because it is real.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Before getting into the harder numbers, it is worth being fair to the growth… / India’s bioeconomy — the total economic value produced by biology-based… / Bioeconomy size $195 billion in 2025, up from about $10 billion in 2014 India’s…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Bioeconomy size $195 billion in 2025, up from about $10 billion in 2014 India’s bioeconomy grew roughly 18% in 2025 alone, according to BIRAC’s India BioEconomy Report 2026 — a genuinely fast-growing sector, not a stagnant one. | 2030 target $300 billion national bioeconomy target The government’s own target implies sustained double-digit growth through 2030, spread across BioPharma, BioAgriculture, BioIndustrial, and BioServices. | Workforce India’s biotech workforce has crossed 3 lakh professionals That is real absorption, not a paper number — but it is spread across pharma manufacturing, agri-biotech, industrial biotech, and services, not concentrated in glamorous "research scientist" 
-- Alt: Stat panel or bar chart (only the numbers listed) for “The bioeconomy boom: what is actually driving demand”: Before getting into the harder…; India’s bioeconomy —…
-- Title attribute: The bioeconomy boom: what is actually driving demand
-- Caption (also keep the key point in the HTML text): Before getting into the harder numbers, it is worth being fair to the growth story, because it is real.
-**V3 — Comparison table** (place after the H2 “Real salaries and placements, degree by degree” #salary-data)
-- File: `is-biotechnology-a-good-career-comparison-real-salaries-placements-degree.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Biotechnology salary in India" is close to a meaningless single number, because the spread between a plain…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Stage | Typical starting range | Reality / Row: BSc Biotechnology, plain… | Rs 2.5-4 LPA | Realistic outcome is a QC… / Row: BSc Biotechnology +… | Rs 3.5-5.5 LPA | One visible proof layer… / Row: MSc Biotechnology, plain… | Rs 3.5-6 LPA | Wider access to… / Row: BTech Biotechnology… | Rs 3-8 LPA | Entry-level packages run… / Row: PhD / research-scientist… | Rs 8-15 LPA and up | The one track where the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Stage Typical starting range Reality BSc Biotechnology, plain degree Rs 2.5-4 LPA Realistic outcome is a QC or lab-technician-level role. | BSc Biotechnology + internship or certification Rs 3.5-5.5 LPA One visible proof layer (a real lab internship, a GMP/QA certification, or a data-analysis add-on) is usually the difference between this range and the plain-degree range above. | MSc Biotechnology, plain degree Rs 3.5-6 LPA Wider access to research-assistant and junior-analyst roles than a BSc, but career-forum threads consistently describe an effective Rs 5 LPA ceiling for "just an MSc" without a specialization.
-- Alt: Comparison table for “Real salaries and placements, degree by degree”: Stage | Typical starting range |…; BSc Biotechnology, plain… | Rs 2.5-4…; BSc Biotechnology…
-- Title attribute: Real salaries and placements, degree by degree
-- Caption (also keep the key point in the HTML text): "Biotechnology salary in India" is close to a meaningless single number, because the spread between a plain BSc from an average college and a…
-**V4 — Asymmetrical pros-and-cons comparison** (place after the H2 “Biotechnology vs pharmacy: the closer, more useful comparison” #vs-pharmacy)
-- File: `is-biotechnology-a-good-career-asymmetrical-biotechnology-pharmacy-closer-more.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The computer-science comparison above is real, but it is not the comparison most PCB students are actually…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A B.Pharm or D.Pharm graduate cannot legally work as a pharmacist without registering… / Entry pay in a retail or hospital pharmacist role is modest and close to a plain biotech… / The pharmacy license is portable and recognised the same way in every state, which… / No licensing gate exists in biotechnology — anyone with the degree can apply for any… / Entry pay bands sit close to pharmacy’s unlicensed roles: Rs 2.5-6 LPA for a plain…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry pay in a retail or hospital pharmacist role is modest and close to a plain biotech degree: typically Rs 1.8-4 LPA. | The real pharmacy ceiling opens through specialization: regulatory affairs managers commonly report Rs 12-22 LPA, pharmacovigilance and drug-safety roles Rs 10-20 LPA, and product-management roles (often paired with an MBA) Rs 15-30 LPA. | Entry pay bands sit close to pharmacy’s unlicensed roles: Rs 2.5-6 LPA for a plain BSc/MSc.
-- Alt: Asymmetrical pros-and-cons comparison for “Biotechnology vs pharmacy: the closer, more useful…”: A B.Pharm or D.Pharm graduate cannot…; Entry pay in a retail or…
-- Title attribute: Biotechnology vs pharmacy: the closer, more useful comparison
-- Caption (also keep the key point in the HTML text): The computer-science comparison above is real, but it is not the comparison most PCB students are actually weighing.
-**V5 — Comparison table** (place after the H2 “Who should not choose biotechnology” #who-should-not)
-- File: `is-biotechnology-a-good-career-comparison-who-should-choose-biotechnology.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the section most "is biotech good" articles skip, because it is not a good sales pitch.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Warning sign | What is actually true / Row: You are choosing biotech… | A branded-institute CS… / Row: You want the fastest… | A plain BSc or MSc alone… / Row: You dislike paperwork… | GLP (Good Laboratory… / Row: You picked biotech only… | Biotechnology is not a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Warning sign What is actually true You are choosing biotech while expecting CS-level starting pay A branded-institute CS fresher commonly starts around Rs 8-15 LPA. | A biotechnology fresher, BSc or MSc, from an average institute commonly starts around Rs 3-6 LPA. | The faster-growing, better-paying lanes — regulatory affairs, bioinformatics, QA leadership, clinical research — almost always need one more layer: a certification, a real project, or 1-2 years of targeted experience.
-- Alt: Comparison table for “Who should not choose biotechnology”: Warning sign | What is actually true; You are choosing biotech… | A…; You want the fastest… | A plain…
-- Title attribute: Who should not choose biotechnology
-- Caption (also keep the key point in the HTML text): This is the section most "is biotech good" articles skip, because it is not a good sales pitch.
-**V6 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The pivot lanes that actually pay right now” #pivot-paths)
-- File: `is-biotechnology-a-good-career-stat-pivot-lanes-actually-pay.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: If a multi-year PhD does not fit your timeline or budget, several lanes inside the same bioeconomy are hiring…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): If a multi-year PhD does not fit your timeline or budget, several lanes inside… / India’s pharma exports crossed $27.9 billion in FY2024 and have since climbed… / The lanes below are ordered by real growth headroom, not by familiarity.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): India’s pharma exports crossed $27.9 billion in FY2024 and have since climbed past $31 billion, and the CRO and CDMO sector expanding around that growth is actively recruiting into exactly these roles. | Worth naming directly, not just implying: once you have 3-5 years of depth in regulatory affairs or GMP/QA compliance, an independent consulting practice serving multiple CDMOs and biotech companies is a genuine, scalable option.
-- Alt: Stat panel or bar chart (only the numbers listed) for “The pivot lanes that actually pay right now”: If a multi-year PhD does not fit your…; India’s pharma exports…
-- Title attribute: The pivot lanes that actually pay right now
-- Caption (also keep the key point in the HTML text): If a multi-year PhD does not fit your timeline or budget, several lanes inside the same bioeconomy are hiring right now without requiring one.
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current bioeconomy, salary, and placement claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all seven article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/is-business-analyst-a-good-career-in-india/
