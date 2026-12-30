@@ -1962,81 +1962,28 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Career in content writing vs copywriting India: the honest pay-and-fit comparison  
 **Category:** career-options · **Words:** 5401 · **H2 sections:** 17 · **Search priority:** P2 (0 clicks, 40 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social image
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in content writing vs copywriting India: the honest…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/content-writing-vs-copywriting-career-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Content Writing”, “Copywriting Career India”, “The short answer”, “What the daily work…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The article already contained a route-specific hero and six authored explainers. The prior RED findings about generic category and page-card images did not match the current source.
+2. Six explainers now select mobile-specific SVG layouts up to 640 px wide; desktop WebP images remain the default.
+3. The article hero now uses a newly generated 1200×675 writer-at-work scene. Full-page rendering and verification of salary, employer, and AI-impact claims remain open.
 
 **Current images**
+- 1 route-specific hero and 6 authored explainers; no generic category or page-card images are referenced by the article.
+- Responsive source selection is present for all six explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+**Completed**
+- Added a distinct writer hero showing the comparison between long-form work and a campaign brief.
+- Added mobile layouts for the overview, career-fit comparison, employer map, salary ranges, freelance/in-house trade-offs, and four-checkpoint decision guide.
+- Updated article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `content-writing-vs-copywriting-career-india.webp`, `content-writing-vs-copywriting-career-india-detail.webp`, `content-writing-vs-copywriting-career-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `content-writing-vs-copywriting-career-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `content-writing-vs-copywriting-career-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Top-down desk view with hands in frame of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “Career in content writing vs copywriting India: the honest pay-and-fit…”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in content writing vs copywriting India: the honest…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `content-writing-vs-copywriting-career-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career in content writing vs copywriting India compared on real pay, entry path, freelance vs in-house…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to content writing vs copywriting career India / What the daily work actually looks like in each career / Entry path: courses, portfolio, and your first break / Who actually hires for each career / Salary reality: fresher to senior, without the highlight-reel numbers
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in content writing vs copywriting India: the honest…”
-- Title attribute: At a glance: Career in content writing vs copywriting India: the…
-- Caption (also keep the key point in the HTML text): Career in content writing vs copywriting India compared on real pay, entry path, freelance vs in-house patterns, and how AI is squeezing each…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “The short answer to content writing vs copywriting career India” #short-answer)
-- File: `content-writing-vs-copywriting-career-india-asymmetrical-short-answer-content-writing.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most comparison articles treat "writer" as one job.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Most comparison articles treat "writer" as one job. / It is not — content writing and copywriting sit on opposite ends of the same… / Content writing wins on a lower barrier to entry, a wider employer base, and a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The short answer to content writing vs copywriting…”: Most comparison articles treat…; It is not — content writing and……
-- Title attribute: The short answer to content writing vs copywriting career India
-- Caption (also keep the key point in the HTML text): Most comparison articles treat "writer" as one job.
-**V3 — Comparison table** (place after the H2 “Who actually hires for each career” #employers)
-- File: `content-writing-vs-copywriting-career-india-comparison-who-actually-hires-each.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Where you can realistically get hired matters as much as the job title itself.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Employer segment | What it actually… / Row: Where content writers get… | Marketing agencies, SaaS… / Row: Where copywriters get… | Creative and digital… / Row: Freelance and gig… | Content writing has a… / Wide, horizontal pool: agencies, SaaS and product companies, e-commerce, ed-tech, and… / Nearly any company with a website is a potential employer, which keeps total demand high. / Highest-paying niches (B2B SaaS, fintech, healthcare) sit inside product companies, not…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Freelance and gig platforms Content writing has a mature, high-volume freelance market on Upwork, Fiverr, and direct client outreach, with over 15 million Indians earning some income through freelance work as of 2026.
-- Alt: Comparison table for “Who actually hires for each career”: Employer segment | What it actually…; Where content writers get… |…; Where copywriters get… | Creative…
-- Title attribute: Who actually hires for each career
-- Caption (also keep the key point in the HTML text): Where you can realistically get hired matters as much as the job title itself.
-**V4 — Comparison table** (place after the H2 “Salary reality: fresher to senior, without the highlight-reel numbers” #salary-reality)
-- File: `content-writing-vs-copywriting-career-india-comparison-salary-reality-fresher-senior.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Salary content for this exact comparison tends to quote the best-case number for whichever field it favours.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Career stage | Content writing | Copywriting / Row: Fresher, 0-1 years | Roughly Rs 2.5-4.5 LPA at… | Roughly Rs 3-5 LPA at… / Row: 2-4 years experience | Rs 4-7 LPA on average… | Rs 5-9 LPA for a… / Row: 5+ years, senior | Senior content… | Senior copywriters and… / Row: Typical pay pattern | Mixed. Many content… | Also mixed, but with a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Career stage Content writing Copywriting Fresher, 0-1 years Roughly Rs 2.5-4.5 LPA at agencies and startups, often paid as Rs 15,000-22,000 a month; niche B2B or SaaS content roles can start higher for candidates with a strong writing sample. | Roughly Rs 3-5 LPA at agencies for a junior copywriter role; entry-level pay depends heavily on the agency's size and client roster more than on the candidate's degree. | 2-4 years experience Rs 4-7 LPA on average; writers who specialise in a paying niche such as B2B SaaS, fintech, or technical documentation can reach Rs 6-18 LPA, well ahead of generalist writers at the same experience level.
-- Alt: Comparison table for “Salary reality: fresher to senior, without the…”: Career stage | Content writing |…; Fresher, 0-1 years | Roughly Rs…; 2-4 years experience |…
-- Title attribute: Salary reality: fresher to senior, without the highlight-reel numbers
-- Caption (also keep the key point in the HTML text): Salary content for this exact comparison tends to quote the best-case number for whichever field it favours.
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “Freelance vs in-house: two different money games” #freelance-vs-inhouse)
-- File: `content-writing-vs-copywriting-career-india-asymmetrical-freelance-house-two-different.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most "which career is better" content skips, and it matters more than the raw salary numbers…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the part most "which career is better" content skips, and it matters… / Content writing A wider gig market — but a compressed per-piece rate Content… / That volume is exactly where AI-assisted drafting has applied the most price…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Freelance vs in-house: two different money games”: This is the part most "which career…; Content writing A wider gig…
-- Title attribute: Freelance vs in-house: two different money games
-- Caption (also keep the key point in the HTML text): This is the part most "which career is better" content skips, and it matters more than the raw salary numbers above.
-**V6 — Linear process chain or roadmap** (place after the H2 “Use The 4-Checkpoint Protocol before you commit to either path” #checkpoint)
-- File: `content-writing-vs-copywriting-career-india-linear-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A salary table cannot tell you which one fits your actual temperament and life situation.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A salary table cannot tell you which one fits your actual temperament and life… / The 4-Checkpoint Protocol narrows this decision to what genuinely matters for… / 01 Biology Content writing rewards people who get energy from deep, quiet…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Use The 4-Checkpoint Protocol before you commit to…”: A salary table cannot tell you which…; The 4-Checkpoint Protocol…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit to either path
-- Caption (also keep the key point in the HTML text): A salary table cannot tell you which one fits your actual temperament and life situation.
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current salary, employer-market, and AI-impact claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all seven article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/data-science-career-path-and-opportunities/
