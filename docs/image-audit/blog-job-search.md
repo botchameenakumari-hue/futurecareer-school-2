@@ -87,13 +87,13 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 - The existing mistakes visual names common failure modes and corrective actions.
 - A new responsive SVG follows the article's four-question gap-year framework: aim, end date, visible outcome and whether a smaller step could solve the same problem.
 - The result panel uses the article's own rule: if two or more answers are vague, reshape the plan or reconsider a full year.
-- The desktop version uses larger type so labels remain readable when the article image is capped at 760 px; the mobile version stays on its 390 px artboard.
-- Standalone renders were checked at 390 px mobile and 760 px desktop widths. Full-article placement and caption wrapping still need viewport review.
+- The desktop SVG uses larger type for the article's 712 px image width (760 px post-body outer width less 24 px padding on each side); the mobile artboard is now 390×1540 after removing unused canvas below the final note.
+- Standalone figure-and-caption renders use the current source SVGs at the actual article content widths: 329.6 px at a 360 px viewport, 359.6 px at 390 px, and 712 px at 768 px or wider. Mobile caption wrapping was reviewed at both widths; full-article placement and overflow still need page-level review.
 - The BaseLayout no longer renders the generic blog fallback system; the article source references these three route-specific visuals directly.
 
 **Still open**
-1. Review the full article at 360, 390, 768 and 1366 px for placement, overflow and caption wrapping. The standalone diagram was rendered at 390 px and at its 760 px article cap, but full-page review is not confirmed.
-2. Verify Site run #2563 completed with a failure in the unrelated current-feature contract suite (13 failures, 16 passes). Type checking, the Astro build, strict image audit (0 issues across 1,494 pages) and audit consistency passed; no gap-year/image failure was reported.
+1. Review the full article at 360, 390, 768 and 1366 px for figure placement and overflow. Standalone figure-and-caption renders were checked at the exact content widths above; full-page review is not confirmed.
+2. Verify Site run #2564 completed with the same unrelated current-feature contract failure (13 failures, 16 passes). Type checking, the Astro build, strict image audit (0 issues across 1,494 pages) and audit consistency passed; no gap-year/image failure was reported.
 
 **Decision:** keep the existing hero and mistakes visual; add the decision diagram because it turns the article's four-question test into a compact review tool. No fixed visual count applies.
 
