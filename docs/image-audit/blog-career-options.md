@@ -563,75 +563,20 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/is-bams-a-good-career-option/
 
 **H1:** Is BAMS a Good Career Option? Real Pay, Scope, and Verdict  
-**Category:** career-options · **Words:** 3963 · **H2 sections:** 15 · **Search priority:** P1 (0 clicks, 203 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT ARTWORK REVIEWED; RESPONSIVE AND CLAIM CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Is BAMS a Good Career Option? Real Pay, Scope, and Verdict”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/is-bams-a-good-career-option*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What a BAMS degree…”, “Real income by career…”, “BAMS vs MBBS: the…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- Current source has one distinctive editorial cover, five supporting desktop visuals with mobile sources, and an article-specific social-preview image. I reviewed all six desktop images.
+- The cover shows an Ayurvedic clinician speaking with a patient in a teaching-clinic context. Supporting visuals cover fit, career pay models, the difference between BAMS and MBBS, reasons to pause, and alternative routes. The pay panel clearly identifies a single HPPSC trainee vacancy as a role-specific example, not a national benchmark.
+- The HPPSC notice supports the ₹29,500 monthly trainee emolument and date shown. NCISM and NMC materials support the visual’s 4.5 years of study plus one-year internship comparison; the two degrees are clearly labeled as different medical systems.
+- The previous generic-fallback and generated-card findings are stale for this route.
 
-**Current images**
+**Open checks**
+1. Inspect the five mobile variants and social-preview crop.
+2. Render and inspect at 360, 390, 768, and 1366 px, including figure text and captions.
+3. Verify NEET/admission and practice-scope statements against current official rules and confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `is-bams-a-good-career-option.webp`, `is-bams-a-good-career-option-detail.webp`, `is-bams-a-good-career-option-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `is-bams-a-good-career-option-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `is-bams-a-good-career-option-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Is BAMS a Good Career Option? Real Pay, Scope, and Verdict”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Is BAMS a Good Career Option? Real Pay, Scope, and Verdict
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `is-bams-a-good-career-option-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Is BAMS a good career option in India?
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to "is BAMS a good career option" / What a BAMS degree actually is / Real income by career path / BAMS vs MBBS: the honest comparison / What AI actually changes for BAMS practice, honestly
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Is BAMS a Good Career Option? Real Pay, Scope, and Verdict”
-- Title attribute: At a glance: Is BAMS a Good Career Option? Real Pay, Scope, and…
-- Caption (also keep the key point in the HTML text): Is BAMS a good career option in India?
-**V2 — Comparison table** (place after the H2 “Real income by career path” #salary-data)
-- File: `is-bams-a-good-career-option-comparison-real-income-career-path.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A single "BAMS salary in India" figure is close to meaningless, because government-role income, early private…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Career path | Typical range | Reality / Row: Government hospital / PHC… | Rs 4-7 LPA | Pay scale depends on the… / Row: Private clinic practice… | Rs 3-8 LPA | Highly location- and… / Row: Established private… | Rs 8-20 LPA and above | Requires real… / Row: Wellness/Ayurveda resort… | Rs 4-12 LPA | A genuinely growing… / Row: PG (MD/MS Ayurveda)… | Rs 6-15 LPA | Requires clearing AIAPGET…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Career path Typical range Reality Government hospital / PHC medical officer, entry-level Rs 4-7 LPA Pay scale depends on the state government pay commission; several states run dedicated Ayurvedic-officer recruitment through public health departments. | Private clinic practice, early years Rs 3-8 LPA Highly location- and reputation-dependent; a new practitioner in a smaller town typically earns less than one building a practice in a metro with genuine patient volume. | Established private practice, 5-10+ years Rs 8-20 LPA and above Requires real patient-base building over years, not automatic with the degree alone — practice-building skill matters as much as clinical skill at this stage.
-- Alt: Comparison table for “Real income by career path”: Career path | Typical range | Reality; Government hospital / PHC… | Rs 4-7…; Private clinic practice… | Rs 3-8…
-- Title attribute: Real income by career path
-- Caption (also keep the key point in the HTML text): A single "BAMS salary in India" figure is close to meaningless, because government-role income, early private practice, and an established practice…
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “BAMS vs MBBS: the honest comparison” #bams-vs-mbbs)
-- File: `is-bams-a-good-career-option-asymmetrical-bams-mbbs-honest-comparison.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the comparison every "is BAMS good" search is really circling, and it deserves an honest answer…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): MBBS is a 5.5-year degree (including internship) in allopathic/modern medicine, entered… / BAMS is also a 5.5-year degree (including internship) in Ayurvedic medicine, entered… / The honest comparison is not "MBBS is simply better" — it is that they are different… / Someone choosing BAMS purely as a fallback, with no real interest in Ayurvedic medicine…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): A useful gut-check: if a genuine, specific interest in Ayurveda disappeared and only the "it's still a medical degree" reasoning remained, that is a signal the choice may be a fallback rather than a deliberate one — worth being honest with yourself about befor
-- Alt: Asymmetrical pros-and-cons comparison for “BAMS vs MBBS: the honest comparison”: MBBS is a 5.5-year degree (including…; BAMS is also a 5.5-year degree…; The honest…
-- Title attribute: BAMS vs MBBS: the honest comparison
-- Caption (also keep the key point in the HTML text): This is the comparison every "is BAMS good" search is really circling, and it deserves an honest answer rather than either extreme.
-**V4 — Comparison table** (place after the H2 “Who should think twice before choosing BAMS” #who-pause)
-- File: `is-bams-a-good-career-option-comparison-who-should-think-twice.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the section most college admissions marketing skips, because it does not make for good brochure copy.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Warning sign | What is actually true / Row: You are choosing BAMS… | A fallback choice with no… / Row: You are expecting BAMS to… | BAMS and MBBS are… / Row: You dislike the idea of… | Institutional and… / Row: You are assuming a bridge… | Bridge-course provisions…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): It is the section that saves a wasted 5.5 years and a genuinely unhappy career.
-- Alt: Comparison table for “Who should think twice before choosing BAMS”: Warning sign | What is actually true; You are choosing BAMS… | A fallback…; You are expecting…
-- Title attribute: Who should think twice before choosing BAMS
-- Caption (also keep the key point in the HTML text): This is the section most college admissions marketing skips, because it does not make for good brochure copy.
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “When a nearby path fits better” #alternatives)
-- File: `is-bams-a-good-career-option-asymmetrical-nearby-path-fits-better.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: BAMS is not the only route into medicine or the wellness industry, and it is not always the best-fitting one…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): BAMS is not the only route into medicine or the wellness industry, and it is… / MBBS, if allopathic medicine specifically is the real draw and your NEET-UG… / BHMS or BUMS, if a different Indian system of medicine (homeopathy or Unani)…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “When a nearby path fits better”: BAMS is not the only route into…; MBBS, if allopathic medicine…; BHMS or BUMS, if a…
-- Title attribute: When a nearby path fits better
-- Caption (also keep the key point in the HTML text): BAMS is not the only route into medicine or the wellness industry, and it is not always the best-fitting one depending on which part of it actually…
-
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/is-ca-a-good-career-in-india/
 
