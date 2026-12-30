@@ -1164,83 +1164,29 @@ I inspected the hero, social crop, four existing desktop explainers and their fo
 
 **H1:** Career in finance vs accounting India: the honest head-to-head  
 **Category:** career-options · **Words:** 4956 · **H2 sections:** 15 · **Search priority:** P2 (0 clicks, 76 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — ROUTE-SPECIFIC VISUALS REVIEWED; RENDER AND CLAIM CHECKS OPEN** · og:image: article-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career in finance vs accounting India: the honest…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-in-finance-vs-accounting-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Career In Finance”, “Accounting India”, “The short answer”, “What the daily work…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state reviewed on main**
 
-**Current images**
+The old RED findings are stale. This route has its own illustrated hero and social crop, six authored explainers with responsive phone variants, and an additional pay-and-practice SVG. The source no longer references the category fallback or generated page-card images.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 91%, 92%… of the page, i.e. after the article).
+- **At a glance:** contrasts finance’s forecasting and decision work with accounting’s record and verification work.
+- **Career trade-off:** compares earlier analyst entry with the time and financial runway of credential-led CA or CMA routes.
+- **Entry paths:** maps analyst, banking, planning, CA, CMA and junior-accounts routes to the proof or credential to check.
+- **Hiring markets:** explains where finance and accounting roles overlap and how their work differs.
+- **Pay and practice:** separates reported analyst pay ranges from the variable income and capacity levers of CA/CMA practice.
+- **Four-checkpoint protocol:** asks about daily work, financial runway, current market demand, and where judgement remains.
+- **Mistakes:** turns reputation, headline banking pay and bookkeeping assumptions into practical checks.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-in-finance-vs-accounting-india.webp`, `career-in-finance-vs-accounting-india-detail.webp`, `career-in-finance-vs-accounting-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-in-finance-vs-accounting-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-in-finance-vs-accounting-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an Indian student or adult at a home desk, a classroom desk after hours. Props that belong to “Career in finance vs accounting India: the honest head-to-head”: a ledger, calculator, balance sheet printouts, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career in finance vs accounting India: the honest head-to-head
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-in-finance-vs-accounting-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career in finance vs accounting India compared on real pay, entry exams, day-to-day work, and AI risk for…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to career in finance vs accounting India / What the daily work actually looks like in each field / Entry paths and exams: what you actually need for each / Salary reality: fresher to senior level, without the marketing numbers / Which side has more real demand right now
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career in finance vs accounting India: the honest head-to-head”
-- Title attribute: At a glance: Career in finance vs accounting India: the honest…
-- Caption (also keep the key point in the HTML text): Career in finance vs accounting India compared on real pay, entry exams, day-to-day work, and AI risk for analysts, investment bankers, CAs, and…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “The short answer to career in finance vs accounting India” #short-answer)
-- File: `career-in-finance-vs-accounting-india-asymmetrical-short-answer-career-finance.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: There is no universal winner here, and anyone who tells you there is has not looked closely at both the exam…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): There is no universal winner here, and anyone who tells you there is has not… / Finance wins on speed and openness: no licensing exam, a working salary from… / Accounting wins on protection and ceiling, for the specific people who clear…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The short answer to career in finance vs accounting…”: There is no universal winner here…; Finance wins on speed and…
-- Title attribute: The short answer to career in finance vs accounting India
-- Caption (also keep the key point in the HTML text): There is no universal winner here, and anyone who tells you there is has not looked closely at both the exam data and the salary data at the same…
-**V3 — Comparison table** (place after the H2 “Entry paths and exams: what you actually need for each” #entry-paths)
-- File: `career-in-finance-vs-accounting-india-comparison-entry-paths-exams-actually.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is where the two fields diverge the most structurally, and where most people underestimate how different…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Route | What it actually… / Row: Financial analyst /… | No licensing exam… / Row: Investment banking /… | Entry is resume- and… / Row: Financial planning (CFP) | Certified Financial… / Row: Chartered Accountant (CA) | Foundation, Intermediate… / Row: Cost and Management… | Foundation, Intermediate…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Financial planning (CFP) Certified Financial Planner (CFP) from FPSB India requires coursework plus an exam; the average pass rate is around 55-65%. | Total cost typically runs Rs 1.5-2 lakh, and it is optional, not a legal requirement to give financial advice in most roles. | Chartered Accountant (CA) Foundation, Intermediate, and Final exams through ICAI, plus 2 years of mandatory articleship.
-- Alt: Comparison table for “Entry paths and exams: what you actually need for each”: Route | What it actually…; Financial analyst /… | No licensing…; Investment banking…
-- Title attribute: Entry paths and exams: what you actually need for each
-- Caption (also keep the key point in the HTML text): This is where the two fields diverge the most structurally, and where most people underestimate how different the entry cost really is.
-**V4 — Comparison table** (place after the H2 “Which side has more real demand right now” #demand-reality)
-- File: `career-in-finance-vs-accounting-india-comparison-side-has-more-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: "Both are in demand" is true and also useless, because the two hiring markets are shaped completely…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Demand signal | What it actually shows / Row: Entry barrier to the… | Finance roles (analyst… / Row: Where GCCs are hiring… | India is projected to add… / Row: Volume of open roles | Accounting and… / Row: Credential scarcity vs… | ICAI produces a… / No exam gate: a large, open applicant pool competes for analyst, IB, and FP&A roles. / Faster entry, but higher competition per opening at the very entry level.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Accounting roles built around CA have a brutal exam gate: Final-level pass rates sat around 16-27% per group through 2025, meaning most CA aspirants who start never finish. | Where GCCs are hiring both sides India is projected to add roughly 4.5 lakh GCC jobs in 2026 across 1,700+ Global Capability Centres, with the strongest demand spanning actuarial work, risk management, FP&A, audit and tax shared services, and analytics — both 
-- Alt: Comparison table for “Which side has more real demand right now”: Demand signal | What it actually shows; Entry barrier to the… | Finance roles…; Where GCCs are…
-- Title attribute: Which side has more real demand right now
-- Caption (also keep the key point in the HTML text): "Both are in demand" is true and also useless, because the two hiring markets are shaped completely differently.
-**V5 — Linear process chain or roadmap** (place after the H2 “Use The 4-Checkpoint Protocol before you commit to either path” #checkpoint)
-- File: `career-in-finance-vs-accounting-india-linear-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A salary chart cannot tell you which field fits your actual thinking style and life situation.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A salary chart cannot tell you which field fits your actual thinking style and… / The 4-Checkpoint Protocol narrows this decision to what genuinely matters for… / 01 Work style Finance roles reward people who are comfortable making a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 02 Context Can your family runway absorb 2-3 years of low or moderate pay while you build proof? | CA articleship pays a stipend of roughly Rs 2,000-6,000 a month depending on city tier and year, for two full years, before the qualification even starts paying real money. | Accounting via CA pulls from a smaller, exam-filtered pool — the September 2025 CA Final saw only 16.23% pass both groups — so far fewer people finish, but that scarcity itself protects qualified CA pay.
-- Alt: Linear process chain or roadmap for “Use The 4-Checkpoint Protocol before you commit to…”: A salary chart cannot tell you which…; The 4-Checkpoint Protocol…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit to either path
-- Caption (also keep the key point in the HTML text): A salary chart cannot tell you which field fits your actual thinking style and life situation.
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes to avoid when making this decision” #mistakes)
-- File: `career-in-finance-vs-accounting-india-mistakes-mistakes-avoid-making-decision.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Choosing CA only for the "respected in every Indian household" reputation CA is genuinely respected, but…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Choosing CA only for the "respected in every Indian household" reputation CA… / Test this with one real practice paper before committing to the multi-year path. / 02 Choosing finance only because "investment banking pays crores" MD-level comp…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 01 Choosing CA only for the "respected in every Indian household" reputation CA is genuinely respected, but respect does not survive a 16-27% pass rate if you have not honestly tested whether you can sit with dense standards and detailed rule-following for yea | Most finance-track fresher pay (Rs 3-6 LPA for a plain financial analyst role) is closer to a CA fresher's Big 4 offer than salary-screenshot content suggests. | 03 Assuming non-CA accounting work is a stable, safe default Plain bookkeeping and data-entry-heavy accounting is precisely the layer AI tools are automating fastest right now — CA firms already report up to 80% cuts in manual data-entry time using AI.
-- Alt: Mistakes versus smarter move panel for “Mistakes to avoid when making this decision”: 01 Choosing CA only for the…; Test this with one real practice…; 02 Choosing…
-- Title attribute: Mistakes to avoid when making this decision
-- Caption (also keep the key point in the HTML text): 01 Choosing CA only for the "respected in every Indian household" reputation CA is genuinely respected, but respect does not survive a 16-27% pass…
+I inspected the illustrated hero and social crop, the desktop explainers, and their existing phone variants. The entry-path and hiring-market comparison graphics are now included in the article; dedicated mobile SVGs preserve the same labels and comparison details with larger text. The extra salary/practice SVG distinguishes reported ranges from variable practice income. Captions and alt text keep the figures tied to article sections.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Still open**
+1. Check the fully rendered page at 390 px and 1280 px for placement, scaling, overflow, and caption wrapping. The new mobile SVGs have not yet been checked in the rendered page.
+2. Verify exam, credential, hiring-demand and compensation claims against the article’s linked sources. The visuals preserve the article’s stated caveats.
+
+**Decision:** keep the current route-specific artwork and the two newly connected comparison graphics. The previous RED findings and required-action image prompts no longer match the current page source.
 
 ---
-
 ### /blog/career-options/career-in-home-science/
 
 **H1:** Career in Home Science: What It Actually Leads To in India  
