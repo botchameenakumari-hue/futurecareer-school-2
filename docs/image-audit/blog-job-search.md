@@ -87,10 +87,12 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 - The existing mistakes visual names common failure modes and corrective actions.
 - A new responsive SVG follows the article's four-question gap-year framework: aim, end date, visible outcome and whether a smaller step could solve the same problem.
 - The result panel uses the article's own rule: if two or more answers are vague, reshape the plan or reconsider a full year.
+- The desktop version uses larger type so labels remain readable when the article image is capped at 760 px; the mobile version stays on its 390 px artboard.
+- Standalone renders were checked at 390 px mobile and 760 px desktop widths. Full-article placement and caption wrapping still need viewport review.
 - The BaseLayout no longer renders the generic blog fallback system; the article source references these three route-specific visuals directly.
 
 **Still open**
-1. Review the rendered page at 360, 390, 768 and 1366 px for legibility, placement, overflow and caption wrapping. Source-level SVG dimensions and copy have been checked; rendered review is not confirmed.
+1. Review the full article at 360, 390, 768 and 1366 px for placement, overflow and caption wrapping. The standalone diagram was rendered at 390 px and at its 760 px article cap, but full-page review is not confirmed.
 2. Confirm the latest `Verify site` result for this main-branch state.
 
 **Decision:** keep the existing hero and mistakes visual; add the decision diagram because it turns the article's four-question test into a compact review tool. No fixed visual count applies.
