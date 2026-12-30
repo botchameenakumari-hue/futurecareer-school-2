@@ -39,6 +39,16 @@ Adding a URL before the file is ready will put a broken page in the sitemap.
 | Career resources | `CareerResourceLayout.astro` (or BaseLayout) | Inline or in dedicated config |
 | Core pages (home, about, contact) | `BaseLayout.astro` | Inline |
 
+### Shared Analytics and privacy choices
+
+Every new public page must use a shared layout that renders `src/layouts/BaseLayout.astro` exactly once, directly or through its page-type wrapper. BaseLayout is the central owner of `GoogleAnalytics.astro` and `ConsentBanner.astro`; this keeps the measurement ID, consent behavior, privacy-choice control, and responsive UI consistent across routes.
+
+- Do not paste Google tag snippets, consent scripts, or banner markup into an individual page.
+- Do not add another copy of the analytics or consent components to a page wrapper.
+- Preserve the existing dashboard-specific consent UI exception and never send form fields, assessment answers, or other user-entered values to GA events.
+- If a new page type needs a custom document shell, make it delegate to BaseLayout or document and review the exception before release.
+- When changing page layouts or Analytics consent behavior, run `pnpm run audit:sitemap-analytics` and the relevant consent-mode browser test; include a mobile viewport check.
+
 ---
 
 ## 3. Adding a new service/BOFU page
