@@ -1844,74 +1844,20 @@ Check the rendered route at 360, 390, 768, and 1366 px. Confirm SVG text stays l
 
 **H1:** Forensic Science Career Options in India: The Real Track Map, Not Just the Lab  
 **Category:** career-options · **Words:** 3201 · **H2 sections:** 14 · **Search priority:** P2 (0 clicks, 63 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM HERO AND FIVE EXPLAINERS; MOBILE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Forensic Science Career Options in India: The Real Track…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/forensic-science-career-options*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “The eight real tracks…”, “Track 1: the government…”, “Track 2: digital and…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The route has a custom hero and five authored explainers. Each explainer now selects a mobile SVG at widths up to 640 px while retaining its desktop WebP. The mobile set covers the track map, FSL ladder, directional pay ranges, and demand signals.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 88%, 89%, 90%… of the page, i.e. after the article).
+**Accuracy update**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `forensic-science-career-options.webp`, `forensic-science-career-options-detail.webp`, `forensic-science-career-options-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `forensic-science-career-options-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `forensic-science-career-options-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an Indian student or adult at a home desk, a quiet public library table. Props that belong to “Forensic Science Career Options in India: The Real Track Map, Not Just the Lab”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Forensic Science Career Options in India: The Real Track Map, Not…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `forensic-science-career-options-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Forensic science career options in India go past the FSL lab bench: DNA/biology, digital forensics…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer on forensic science career options / The eight real tracks, at a glance / Track 1: the government FSL ladder (biology, toxicology, ballistics… / Track 2: digital and cyber forensics / Track 3: forensic accounting and fraud examination
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Forensic Science Career Options in India: The Real Track Map, Not…”
-- Title attribute: At a glance: Forensic Science Career Options in India: The Real Track…
-- Caption (also keep the key point in the HTML text): Forensic science career options in India go past the FSL lab bench: DNA/biology, digital forensics, toxicology, documents, ballistics, forensic…
-**V2 — Comparison table** (place after the H2 “The eight real tracks, at a glance” #track-map)
-- File: `forensic-science-career-options-comparison-eight-real-tracks-glance.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Track Where the jobs actually are Typical entry route Forensic Biology / DNA & Serology Government (state…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track | Where the jobs… | Typical entry route / Row: Forensic Biology / DNA &… | Government (state FSL… | NFSU or university M.Sc… / Row: Digital & Cyber Forensics | Private-heavy: banks… | CS/IT degree plus CHFI… / Row: Forensic Accounting &… | Private: Big-4 and… | Commerce/CA background… / Row: Forensic Toxicology | Government FSL and… | M.Sc Forensic Science or… / Row: Ballistics & Firearms… | Government FSL only, a… | M.Sc Forensic Science…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “The eight real tracks, at a glance”: Track | Where the jobs… | Typical…; Forensic Biology / DNA &… |…; Digital & Cyber Forensics |…
-- Title attribute: The eight real tracks, at a glance
-- Caption (also keep the key point in the HTML text): Track Where the jobs actually are Typical entry route Forensic Biology / DNA & Serology Government (state FSL, CFSL) NFSU or university M.Sc Forensic…
-**V3 — Linear process chain or roadmap** (place after the H2 “Track 1: the government FSL ladder (biology, toxicology, ballistics, documents)” #lab-track)
-- File: `forensic-science-career-options-linear-track-government-fsl-ladder.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Four of the eight tracks, forensic biology/DNA and serology, toxicology, ballistics, and questioned…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Four of the eight tracks, forensic biology/DNA and serology, toxicology… / 01 Lab/Scientific Assistant The most common entry point, filled through a state… / Pay follows a government scale, so it looks modest on day one but rises on a…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Track 1: the government FSL ladder (biology…”: Four of the eight tracks, forensic…; 01 Lab/Scientific Assistant The most…; Pay…
-- Title attribute: Track 1: the government FSL ladder (biology, toxicology, ballistics…
-- Caption (also keep the key point in the HTML text): Four of the eight tracks, forensic biology/DNA and serology, toxicology, ballistics, and questioned documents, share the same employer type (state…
-**V4 — Comparison table** (place after the H2 “Real pay, track by track” #pay-by-track)
-- File: `forensic-science-career-options-comparison-real-pay-track-track.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Track and stage Typical pay Government FSL: Lab/Scientific Assistant (entry) Rs 20,000-35,000 a month…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Track and stage | Typical pay / Row: Government FSL… | Rs 20,000-35,000 a month… / Row: Government FSL… | Rs 3.5-6 LPA entry / Row: Government FSL: Senior… | Rs 7-12 LPA / Row: Digital/cyber forensic… | Rs 5-9 LPA entry… / Row: Forensic accountant / CFE… | Rs 6-11 LPA entry, Rs…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Track and stage Typical pay Government FSL: Lab/Scientific Assistant (entry) Rs 20,000-35,000 a month (roughly Rs 2.4-4.2 LPA) Government FSL: Scientific Officer Rs 3.5-6 LPA entry Government FSL: Senior Scientific Officer / Assistant Director Rs 7-12 LPA Digi
-- Alt: Comparison table for “Real pay, track by track”: Track and stage | Typical pay; Government FSL… | Rs 20,000-35,000 a…; Government FSL… | Rs 3.5-6 LPA entry
-- Title attribute: Real pay, track by track
-- Caption (also keep the key point in the HTML text): Track and stage Typical pay Government FSL: Lab/Scientific Assistant (entry) Rs 20,000-35,000 a month (roughly Rs 2.4-4.2 LPA) Government FSL…
-**V5 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “Why BNSS just changed the demand picture” #bnss-signal)
-- File: `forensic-science-career-options-stat-bnss-just-changed-demand.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The Bharatiya Nagarik Suraksha Sanhita (BNSS), which replaced the old Code of Criminal Procedure in 2024…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The Bharatiya Nagarik Suraksha Sanhita (BNSS), which replaced the old Code of… / That is a legal staffing requirement now sitting on top of India's pre-existing… / Digital forensics has its own, separate demand driver: a Deloitte-DSCI report…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Digital forensics has its own, separate demand driver: a Deloitte-DSCI report puts India's digital forensics sector short by roughly 90,000 trained professionals against a market projected to reach $1.39 billion (roughly Rs 11,924 crore) by 2030.
-- Alt: Stat panel or bar chart (only the numbers listed) for “Why BNSS just changed the demand picture”: The Bharatiya Nagarik Suraksha…; That is a legal staffing…
-- Title attribute: Why BNSS just changed the demand picture
-- Caption (also keep the key point in the HTML text): The Bharatiya Nagarik Suraksha Sanhita (BNSS), which replaced the old Code of Criminal Procedure in 2024, made forensic evidence collection at the…
+BNSS §176(3) has a seven-year offence threshold, with implementation from dates notified by State Governments within five years. The Deloitte–DSCI report projects the digital-forensics market at Rs 11,829 crore (US$1.39 billion) by FY 2029–30 and describes a 90,000-person projected shortfall across the broader forensic workforce. The article now distinguishes those projections from current job openings.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Remaining review**
 
----
+Check the rendered page at 360, 390, 768, and 1366 px. Confirm mobile text and captions remain readable.
+
 
 ### /blog/career-options/good-career-options-in-india/
 
