@@ -361,82 +361,21 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 
 **H1:** Career after B.Tech other than software: 12 real paths that pay  
 **Category:** career-options · **Words:** 5702 · **H2 sections:** 22 · **Search priority:** P1 (14 clicks, 854 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED VISUAL SET PRESENT; RENDER AND SOURCE CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career after B.Tech other than software: 12 real paths that…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-after-btech-other-than-software*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“What a B.Tech actually…”, “12 real paths, grouped…”, “GATE and PSU jobs: the…”, “UPSC ESE and civil…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Reviewed current source and artwork**
 
-**Current images**
+- The live page has its own cut-paper engineering cover and social JPG, plus five supporting figures placed through the article. The support art maps six work families, turns engineering skills into sample evidence, explains notice-first PSU checks, shows the 2023 UPSC ESE candidate stages, and gives a decision path for MBA study.
+- The cover and all five desktop support figures were reviewed. They are page-specific, readable, and tied to the nearby article sections. The exam art explicitly says the ESE counts are historical, and notes that results for 85 vacancies were still pending when UPSC prepared the report.
+- UPSC’s [74th Annual Report](https://upsc.gov.in/uploads/2026/06/74th-Annual-Report.pdf) confirms the image’s ESE 2023 counts: 83,963 applications, 33,864 preliminary appearances, 3,524 qualified for Mains, 3,183 appeared in Mains, 1,255 qualified for the personality test, 1,233 attended, and 401 were initially recommended. It also records 85 results pending.
+- The prior RED description of generic-only assets and generic social metadata is stale: the current article source uses the route-specific cover, support figures, and social image.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 92%… of the page, i.e. after the article).
+**Open checks**
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-after-btech-other-than-software.webp`, `career-after-btech-other-than-software-detail.webp`, `career-after-btech-other-than-software-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-after-btech-other-than-software-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-after-btech-other-than-software-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of a final-year student or recent graduate, a home desk near a window in the evening. Props that belong to “Career after B.Tech other than software: 12 real paths that pay”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career after B.Tech other than software: 12 real paths that pay
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-after-btech-other-than-software-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career after B.Tech other than software spans GATE-PSU jobs, UPSC ESE, MBA, product management, data…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "not software" feels like a smaller list than it is / What a B.Tech actually gave you, stripped of the branch label / Career after B.Tech other than software: 12 real paths, grouped into… / GATE and PSU jobs: the core-branch route almost nobody explains well / UPSC ESE and civil services: the exam-heavy route with the longest…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career after B.Tech other than software: 12 real paths that pay”
-- Title attribute: At a glance: Career after B.Tech other than software: 12 real paths…
-- Caption (also keep the key point in the HTML text): Career after B.Tech other than software spans GATE-PSU jobs, UPSC ESE, MBA, product management, data analytics, and patent law.
-**V2 — Comparison table** (place after the H2 “Career after B.Tech other than software: 12 real paths, grouped into 6 buckets” #paths)
-- File: `career-after-btech-other-than-software-comparison-career-after-tech-other.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A flat list of twelve job titles is not useful by itself.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path bucket | Best for | Reality check / Row: Product management | Engineers who like… | Almost nobody enters PM… / Row: Management consulting | Engineers who like… | Big 4 entry without an… / Row: MBA and management roles | Engineers who understand… | Only pays off with a… / Row: Data and business… | Any branch, not just CSE.… | The real gate is SQL… / Row: GATE to PSU (core-branch) | Students who liked their… | Entry CTC runs roughly Rs…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Most product managers spent 2-4 years first as an engineer, analyst, or in a related function. | Big 4 entry without an MBA typically starts lower than the headline consulting salary; the premium comes after an MBA or 3-4 years of proof. | Entry CTC runs roughly Rs 12-20 LPA at top PSUs, but the GATE score bar for Mechanical and Electrical is genuinely tough, not a backup-plan exam.
-- Alt: Comparison table for “Career after B.Tech other than software: 12 real…”: Path bucket | Best for | Reality check; Product management | Engineers who…; Management…
-- Title attribute: Career after B.Tech other than software: 12 real paths, grouped into…
-- Caption (also keep the key point in the HTML text): A flat list of twelve job titles is not useful by itself.
-**V3 — Linear process chain or roadmap** (place after the H2 “GATE and PSU jobs: the core-branch route almost nobody explains well” #psu-gate)
-- File: `career-after-btech-other-than-software-linear-gate-psu-jobs-core.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the path with the biggest gap between how little campus placement cells talk about it and how…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): This is the path with the biggest gap between how little campus placement cells… / Over 70 PSUs, including NTPC, ONGC, BHEL, IOCL, GAIL, PowerGrid, and HPCL… / Entry-level CTC typically runs Rs 12-20 LPA once allowances are included, with…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level CTC typically runs Rs 12-20 LPA once allowances are included, with GATE score cutoffs for PSU shortlisting usually landing in the 650-850+ range depending on branch and PSU. | A PSU-shortlist-worthy score takes real, structured preparation, usually 8-12 months, on top of your final-year coursework.
-- Alt: Linear process chain or roadmap for “GATE and PSU jobs: the core-branch route almost nobody…”: This is the path with the biggest gap…; Over 70 PSUs, including NTPC…
-- Title attribute: GATE and PSU jobs: the core-branch route almost nobody explains well
-- Caption (also keep the key point in the HTML text): This is the path with the biggest gap between how little campus placement cells talk about it and how genuinely strong the pay and stability are.
-**V4 — Linear process chain or roadmap** (place after the H2 “UPSC ESE and civil services: the exam-heavy route with the longest ceiling” #ese-upsc)
-- File: `career-after-btech-other-than-software-linear-upsc-ese-civil-services.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: UPSC Engineering Services Examination, still widely known by its older name IES, is sometimes called "the IAS…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Confirm branch eligibility. UPSC ESE currently recruits through Civil, Mechanical… / Clear the Preliminary stage. Objective papers on General Studies and Engineering… / Clear the Mains. Conventional, written-answer papers in your specific engineering… / Personality Test and allocation. Final interview, then allocation to services like the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): This stage filters out the vast majority of the roughly 2-3 lakh applicants. | The honest trade-off: roughly 2-3 lakh candidates apply for around 500-800 final selections, a selection rate near 0.2-0.4%. | Entry basic pay starts around Rs 56,100 under the 7th Pay Commission, modest compared to a strong private-sector offer, but the value is the structured, time-bound promotion ladder across a full career, not the starting number.
-- Alt: Linear process chain or roadmap for “UPSC ESE and civil services: the exam-heavy route with…”: Confirm branch eligibility. UPSC ESE…; Clear the Preliminary stage.……
-- Title attribute: UPSC ESE and civil services: the exam-heavy route with the longest…
-- Caption (also keep the key point in the HTML text): UPSC Engineering Services Examination, still widely known by its older name IES, is sometimes called "the IAS for engineers." It recruits engineering…
-**V5 — Chronological timeline** (place after the H2 “MBA and management roles: powerful when the goal is clear, weak as an escape…” #mba-management)
-- File: `career-after-btech-other-than-software-chronological-mba-management-roles-powerful.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: An MBA after B.Tech is one of the most common non-software moves, and one of the most misunderstood.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Coding did not click, so an MBA feels like the safe exit. / You have not identified which business function actually interests you. / You are choosing based on placement-brochure salary numbers, not the actual work of the… / You already know you want product, consulting, operations, or a specific business… / You are targeting a program with a genuinely strong placement record in that function.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Done with a clear target function, consulting, product, operations, marketing, or a specific industry, it genuinely opens management and leadership roles earlier than a purely technical track would, with reported outcomes around Rs 15-25 LPA for strong program
-- Alt: Chronological timeline for “MBA and management roles: powerful when the goal is…”: Coding did not click, so an MBA feels…; You have not identified which…; You are…
-- Title attribute: MBA and management roles: powerful when the goal is clear, weak as an…
-- Caption (also keep the key point in the HTML text): An MBA after B.Tech is one of the most common non-software moves, and one of the most misunderstood.
-**V6 — Comparison table** (place after the H2 “Salary reality by path, not by forum screenshots” #salary-reality)
-- File: `career-after-btech-other-than-software-comparison-salary-reality-path-forum.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Path | Realistic range | Context / Row: GATE-PSU engineer… | Rs 12-20 LPA CTC | Entry-level basic pay of… / Row: UPSC ESE officer (Level… | Rs 56,100 basic +… | Under the 7th Pay… / Row: MBA graduate… | Rs 15-25 LPA | Tier-1 B-school outcome… / Row: Product manager… | Rs 23-41 LPA average… | Rarely a fresher entry… / Row: Data or business analyst… | Rs 4-8 LPA, up to Rs 14… | Open to any engineering…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Path Realistic range Context GATE-PSU engineer (fresher, top PSUs) Rs 12-20 LPA CTC Entry-level basic pay of Rs 50,000-75,000/month plus allowances; competitive GATE scores of 650-850+ needed depending on branch and PSU. | UPSC ESE officer (Level 10 entry) Rs 56,100 basic + allowances Under the 7th Pay Commission; the real value is the structured, time-bound promotion ladder over a full career, not the starting number. | MBA graduate (product/consulting/ops roles) Rs 15-25 LPA Tier-1 B-school outcome; Tier-2/3 MBA outcomes are meaningfully lower and depend heavily on the specific program's placement record.
-- Alt: Comparison table for “Salary reality by path, not by forum screenshots”: Path | Realistic range | Context; GATE-PSU engineer… | Rs 12-20 LPA CTC…; UPSC ESE officer…
-- Title attribute: Salary reality by path, not by forum screenshots
-- Caption (also keep the key point in the HTML text): Every one of these paths has a viral "I earn X lakhs" story attached to it somewhere online.
+1. Render and inspect at 360, 390, 768, and 1366 px, with particular attention to the tall mobile versions and where figures sit in the article.
+2. Complete source checks for the other claims in the article and confirm all salary/market wording matches its evidence.
+3. Confirm the latest Verify site workflow result after it finishes.
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/career-after-electrical-engineering-in-india/
 
