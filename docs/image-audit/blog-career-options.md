@@ -510,83 +510,20 @@ I inspected the cover, social crop, all five desktop support visuals, and the fi
 ### /blog/career-options/data-science-vs-software-engineering-career-india/
 
 **H1:** Data science vs software engineering career India: the honest 2026 comparison  
-**Category:** career-options · **Words:** 5035 · **H2 sections:** 16 · **Search priority:** P1 (3 clicks, 396 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Search priority:** P1  
+**Status: AMBER — CURRENT VISUAL SET AND DATA PANELS REVIEWED; MOBILE AND RENDER CHECKS OPEN**
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Data science vs software engineering career India: the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/data-science-vs-software-engineering-career-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“Data Science”, “Software Engineering…”, “The short answer”, “What the daily work…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Evidence reviewed**
+- Current source has one route-specific editorial cover, six supporting desktop visuals with mobile sources, and an article-specific social-preview image. I reviewed all seven desktop images.
+- The support set distinguishes the work, offers a small trial for each lane, compares fixed-CTC medians by experience, separates hiring snapshots with different time windows, and gives decision and salary-range checks.
+- The visible Weekday median values in the experience table (software engineering ₹4.2/₹5.0/₹8.3 LPA; data science ₹5.9/₹8.0/₹13.0 LPA) match the dated source table. The hiring graphic’s January +34%, June +25%, and FY26 +45% AI/ML figures and its time-window caveat match the CIEL HR release, which attributes the snapshots to Naukri JobSpeak. The visuals correctly distinguish platform salary medians and hiring trends from guaranteed offers or vacancy counts.
+- The prior generic-fallback and generated-card findings are stale for this route.
 
-**Current images**
+**Open checks**
+1. Inspect all six mobile variants and confirm the exact rendered typography and aspect ratios.
+2. Render and inspect at 360, 390, 768, and 1366 px, including all chart labels and captions.
+3. Verify the rest of the article’s pay ranges and hiring claims against their cited sources; confirm the latest Verify site workflow result.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 92%… of the page, i.e. after the article).
-
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `data-science-vs-software-engineering-career-india.webp`, `data-science-vs-software-engineering-career-india-detail.webp`, `data-science-vs-software-engineering-career-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `data-science-vs-software-engineering-career-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `data-science-vs-software-engineering-career-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of a learner at a laptop with a small project, a classroom desk after hours. Props that belong to “Data science vs software engineering career India: the honest 2026 comparison”: a circuit board, graph paper, a laptop with CAD or code, a notebook. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Data science vs software engineering career India: the honest 2026…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `data-science-vs-software-engineering-career-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Data science vs software engineering career India compared on real pay, entry difficulty, degree needs, AI…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer to data science vs software engineering career India / What the daily work actually looks like in each career / Salary reality: fresher to 5 years, without the marketing numbers / Which one has more real demand right now / The oversupply trap hiding inside the data science hype
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Data science vs software engineering career India: the honest 2026…”
-- Title attribute: At a glance: Data science vs software engineering career India: the…
-- Caption (also keep the key point in the HTML text): Data science vs software engineering career India compared on real pay, entry difficulty, degree needs, AI risk, and who actually wins each lane in…
-**V2 — Asymmetrical pros-and-cons comparison** (place after the H2 “The short answer to data science vs software engineering career India” #short-answer)
-- File: `data-science-vs-software-engineering-career-india-asymmetrical-short-answer-data-science.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: There is no universal winner here, and anyone who tells you there is has not looked at both the salary data…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): There is no universal winner here, and anyone who tells you there is has not… / Software engineering wins on volume: more total roles, more companies hiring… / Data science wins on ceiling, for the specific people who build real depth…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “The short answer to data science vs software…”: There is no universal winner here…; Software engineering wins on volume……
-- Title attribute: The short answer to data science vs software engineering career India
-- Caption (also keep the key point in the HTML text): There is no universal winner here, and anyone who tells you there is has not looked at both the salary data and the job-posting data at the same time.
-**V3 — Comparison table** (place after the H2 “Salary reality: fresher to 5 years, without the marketing numbers” #salary-reality)
-- File: `data-science-vs-software-engineering-career-india-comparison-salary-reality-fresher-years.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Salary comparison articles for this exact keyword tend to quote the best-case numbers for whichever field…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Career stage | Software engineering | Data science / Row: Fresher, 0-1 years | Rs 3.5-8 LPA at most… | Rs 6-10 LPA on average… / Row: 2-4 years experience | Rs 8-18 LPA depending on… | Rs 12-22 LPA, often ahead… / Row: 5+ years, senior | Rs 18-30 LPA+, with… | Rs 15-30 LPA+, with… / Row: Applicant competition per… | High, but spread across a… | Roughly 280 applicants…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Career stage Software engineering Data science Fresher, 0-1 years Rs 3.5-8 LPA at most services and mid-tier product firms; Rs 15-18 LPA+ only at a small slice of Tier-1 campuses. | Rs 6-10 LPA on average; Rs 4-6 LPA for weak-portfolio bootcamp entrants, Rs 12-15 LPA+ for strong-portfolio candidates from top colleges. | 2-4 years experience Rs 8-18 LPA depending on services vs product company, with a common 50-100% jump when switching from services to product.
-- Alt: Comparison table for “Salary reality: fresher to 5 years, without the…”: Career stage | Software engineering |…; Fresher, 0-1 years | Rs 3.5-8 LPA at…; 2-4 years…
-- Title attribute: Salary reality: fresher to 5 years, without the marketing numbers
-- Caption (also keep the key point in the HTML text): Salary comparison articles for this exact keyword tend to quote the best-case numbers for whichever field they are promoting.
-**V4 — Comparison table** (place after the H2 “Which one has more real demand right now” #demand-reality)
-- File: `data-science-vs-software-engineering-career-india-comparison-one-has-more-real.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most comparison articles get lazy on.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Demand signal | What it actually shows / Row: Total open roles on major… | Naukri and other large… / Row: Growth rate of the… | AI and machine learning… / Row: Where the shortage… | Industry estimates put… / Row: GCC and product company… | Global Capability Centres… / Wide funnel: tens of thousands of open roles across services, product, and startups. / More predictable hiring process built around DSA and system design.
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Growth rate of the smaller pool AI and machine learning hiring rose roughly 25-45% year-on-year through parts of FY26 even as general IT hiring stayed flat or dipped slightly, so data science-adjacent demand is growing faster off a much smaller base. | GCC and product company hiring mix Global Capability Centres in India, employing roughly 2.4 million people and still expanding, increasingly hire for AI, cloud, platform engineering, and applied data science together rather than treating them as separate trac
-- Alt: Comparison table for “Which one has more real demand right now”: Demand signal | What it actually shows; Total open roles on major… | Naukri…; Growth rate of the… |…
-- Title attribute: Which one has more real demand right now
-- Caption (also keep the key point in the HTML text): This is the part most comparison articles get lazy on.
-**V5 — Linear process chain or roadmap** (place after the H2 “Use The 4-Checkpoint Protocol before you commit to either path” #checkpoint)
-- File: `data-science-vs-software-engineering-career-india-linear-use-checkpoint-protocol-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: A salary chart cannot tell you which one fits your actual life and thinking style.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A salary chart cannot tell you which one fits your actual life and thinking… / The 4-Checkpoint Protocol narrows this decision to what genuinely matters for… / 01 Work style Software engineering rewards people who can sit with a stubborn…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Data science rewards people who enjoy sitting with ambiguous, messy numbers and are comfortable saying "I am 70% confident" instead of a clean yes or no. | 02 Context Can your family runway absorb a services-level fresher salary (Rs 3.5-8 LPA) for 2-3 years while you build proof in either lane?
-- Alt: Linear process chain or roadmap for “Use The 4-Checkpoint Protocol before you commit to…”: A salary chart cannot tell you which…; The 4-Checkpoint Protocol…
-- Title attribute: Use The 4-Checkpoint Protocol before you commit to either path
-- Caption (also keep the key point in the HTML text): A salary chart cannot tell you which one fits your actual life and thinking style.
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes to avoid when making this decision” #mistakes)
-- File: `data-science-vs-software-engineering-career-india-mistakes-mistakes-avoid-making-decision.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: 01 Choosing data science only because of the salary screenshots you saw online The Rs 20+ LPA data science…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): 01 Choosing data science only because of the salary screenshots you saw online… / Most data science freshers without a strong portfolio start at Rs 4-7 LPA… / 02 Assuming a data science bootcamp certificate alone will get you hired…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 01 Choosing data science only because of the salary screenshots you saw online The Rs 20+ LPA data science numbers circulating online are usually senior, product-company, or GenAI-specialist outcomes, not typical fresher pay. | Most data science freshers without a strong portfolio start at Rs 4-7 LPA, sometimes lower than a services-company software engineering offer.
-- Alt: Mistakes versus smarter move panel for “Mistakes to avoid when making this decision”: 01 Choosing data science only because…; Most data science freshers without a……
-- Title attribute: Mistakes to avoid when making this decision
-- Caption (also keep the key point in the HTML text): 01 Choosing data science only because of the salary screenshots you saw online The Rs 20+ LPA data science numbers circulating online are usually…
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
----
 
 ### /blog/career-options/digital-marketing-career-for-commerce-students-india/
 
