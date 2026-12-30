@@ -93,7 +93,7 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **Still open**
 1. Review the full article at 360, 390, 768 and 1366 px for placement, overflow and caption wrapping. The standalone diagram was rendered at 390 px and at its 760 px article cap, but full-page review is not confirmed.
-2. Confirm the latest `Verify site` result for this main-branch state.
+2. Verify Site run #2563 completed with a failure in the unrelated current-feature contract suite (13 failures, 16 passes). Type checking, the Astro build, strict image audit (0 issues across 1,494 pages) and audit consistency passed; no gap-year/image failure was reported.
 
 **Decision:** keep the existing hero and mistakes visual; add the decision diagram because it turns the article's four-question test into a compact review tool. No fixed visual count applies.
 
