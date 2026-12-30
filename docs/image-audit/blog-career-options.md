@@ -2483,74 +2483,29 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 ### /blog/career-options/how-to-become-a-business-analyst-entry-level-india/
 
 **H1:** How to become a business analyst entry-level in India: what actually gets you hired  
-**Category:** career-options · **Words:** 4481 · **H2 sections:** 14 · **Search priority:** P2 (1 clicks, 40 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Category:** career-options · **Words:** 4481 · **H2 sections:** 14 · **Search priority:** P2 (1 click, 40 impressions)  
+**Status: AMBER — AUTHORED VISUALS PRESENT** · og:image: route-specific social image
 
 **Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “How to become a business analyst entry-level in India: what…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/how-to-become-a-business-analyst-entry-level-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “If you have not decided…”, “What qualifications…”, “Certifications worth it…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+1. The article source already contained a route-specific hero and five authored explainers. The previous RED findings about generic category and page-card images did not match the current source.
+2. All five explainers now select mobile-specific SVG layouts up to 640 px wide; desktop WebP images remain the default.
+3. The hero now shows a junior analyst reviewing a process map with a colleague. Full-page rendering and verification of qualification, certification, salary, and hiring claims remain open.
 
 **Current images**
+- 1 route-specific hero and 5 authored explanatory visuals; no generic category or page-card images are referenced.
+- Responsive source selection is present for all five explainers.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 90%, 91%, 91%… of the page, i.e. after the article).
+**Completed**
+- Added a generated business-analysis workspace hero.
+- Added mobile layouts for the entry overview, qualifications, certifications, proof-of-work, and hiring sectors.
+- Updated the article source and audit summary.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `how-to-become-a-business-analyst-entry-level-india.webp`, `how-to-become-a-business-analyst-entry-level-india-detail.webp`, `how-to-become-a-business-analyst-entry-level-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `how-to-become-a-business-analyst-entry-level-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `how-to-become-a-business-analyst-entry-level-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Over-the-shoulder shot of an independent freelancer at a neighbourhood workspace, a home desk near a window in the evening. Props that belong to “How to become a business analyst entry-level in India: what actually gets you…”: a client brief, a pricing notebook, a laptop. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: How to become a business analyst entry-level in India: what actually…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `how-to-become-a-business-analyst-entry-level-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: How to become a business analyst entry-level in India: which degrees actually matter, which certification to…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): What this guide covers / The short answer to how to become a business analyst entry-level in… / If you have not decided BA is the right fit yet / What qualifications actually matter for entry-level business analyst… / Certifications worth it early vs later
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “How to become a business analyst entry-level in India: what actually…”
-- Title attribute: At a glance: How to become a business analyst entry-level in India…
-- Caption (also keep the key point in the HTML text): How to become a business analyst entry-level in India: which degrees actually matter, which certification to skip until later, how to build proof…
-**V2 — Comparison table** (place after the H2 “What qualifications actually matter for entry-level business analyst roles”)
-- File: `how-to-become-a-business-analyst-entry-level-india-comparison-qualifications-actually-matter-entry.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Job postings for entry-level BA roles in India are wider on degree requirements than most students assume.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Aspect | What actually matters / Row: Degree background | Commerce, business… / Row: Is a specific degree… | No. Job postings for… / Row: MBA — does it help | Yes, meaningfully, for… / Row: Technical baseline… | Employers now expect…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): But an MBA is not a requirement for every entry point — plenty of BAs enter through IT services or a junior operations role first and build the title over 1-2 years without ever doing an MBA.
-- Alt: Comparison table for “What qualifications actually matter for entry-level…”: Aspect | What actually matters; Degree background | Commerce…; Is a specific degree… |…
-- Title attribute: What qualifications actually matter for entry-level business analyst…
-- Caption (also keep the key point in the HTML text): Job postings for entry-level BA roles in India are wider on degree requirements than most students assume.
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “Certifications worth it early vs later”)
-- File: `how-to-become-a-business-analyst-entry-level-india-asymmetrical-certifications-worth-early-later.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: One of the most common mistakes freshers make is picking the wrong certification for their stage.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): IIBA ECBA (Entry Certificate in Business Analysis) / CBAP (Certified Business Analysis Professional) / Agile/Scrum credentials (CSPO, PSPO) / Tool-only certificates with no project behind them
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Certifications worth it early vs later”: IIBA ECBA (Entry Certificate in…; CBAP (Certified Business Analysis……
-- Title attribute: Certifications worth it early vs later
-- Caption (also keep the key point in the HTML text): One of the most common mistakes freshers make is picking the wrong certification for their stage.
-**V4 — Linear process chain or roadmap** (place after the H2 “Build BA-relevant proof of work without prior BA experience”)
-- File: `how-to-become-a-business-analyst-entry-level-india-linear-build-relevant-proof-work.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is the part most entry-level guides skip, and it is the part that actually decides whether your resume…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): A business requirement document (BRD) for a real, observable process / A current-state vs future-state process map / A set of user stories with acceptance criteria / A short stakeholder interview writeup
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Linear process chain or roadmap for “Build BA-relevant proof of work without prior BA…”: A business requirement document (BRD)…; A current-state vs future-state…; A…
-- Title attribute: Build BA-relevant proof of work without prior BA experience
-- Caption (also keep the key point in the HTML text): This is the part most entry-level guides skip, and it is the part that actually decides whether your resume clears the first screen.
-**V5 — Comparison table** (place after the H2 “Where entry-level business analyst roles actually exist”)
-- File: `how-to-become-a-business-analyst-entry-level-india-comparison-where-entry-level-business.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Not every sector hires BAs the same way, and knowing where the volume actually is saves you from applying…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Sector | Hiring reality / Row: IT services and consulting | The single largest source… / Row: Banking and financial… | Banks and NBFCs hire BAs… / Row: Product companies and… | Fewer pure "business… / Row: E-commerce, retail, and… | Growing source of…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Comparison table for “Where entry-level business analyst roles actually exist”: Sector | Hiring reality; IT services and consulting | The…; Banking and financial… |…
-- Title attribute: Where entry-level business analyst roles actually exist
-- Caption (also keep the key point in the HTML text): Not every sector hires BAs the same way, and knowing where the volume actually is saves you from applying into the wrong pool.
+**Still open**
+1. Check the full page at 390 px and 1280 px.
+2. Verify current qualification, salary, and hiring claims against the article's linked sources.
+3. Confirm the Verify site workflow result.
 
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
-
+**Done when:** all six article visuals render at mobile and desktop widths, the route stays free of generic category/page-card references, content claims are verified, and the site workflow passes.
 ---
 
 ### /blog/career-options/how-to-become-an-operations-manager-india-career-path/
