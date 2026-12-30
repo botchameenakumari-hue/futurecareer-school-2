@@ -1823,82 +1823,22 @@ The source already contained a route-specific hero, social image, and five autho
 
 **H1:** Financial analyst career path India: the calmer, real route to good pay  
 **Category:** career-options · **Words:** 5789 · **H2 sections:** 18 · **Search priority:** P2 (1 clicks, 57 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — CUSTOM HERO AND SIX EXPLAINERS; MOBILE SOURCE OPTIONS ADDED** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Financial analyst career path India: the calmer, real route…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/financial-analyst-career-path-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The short answer”, “What a financial…”, “Entry qualifications…”, “The progression ladder…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current state checked on main**
 
-**Current images**
+The article has a route-specific hero and six authored explainers. Each explainer now selects a portrait SVG at widths up to 640 px while retaining its desktop WebP. Alt text, title attributes, captions, and the route-specific social image remain connected to the article.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 92%, 93%… of the page, i.e. after the article).
+The explainers cover the four analyst lanes, entry credentials, role progression, salary ranges, and credential choice. The salary visual uses the article's ranges and labels them as directional.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `financial-analyst-career-path-india.webp`, `financial-analyst-career-path-india-detail.webp`, `financial-analyst-career-path-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `financial-analyst-career-path-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `financial-analyst-career-path-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a family dining table in the evening. Props that belong to “Financial analyst career path India: the calmer, real route to good pay”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Financial analyst career path India: the calmer, real route to good…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `financial-analyst-career-path-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The financial analyst career path in India runs from junior analyst to senior analyst to manager in FP&A…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The short answer / What a financial analyst actually does / The 4 lanes: FP&A, equity research, corporate finance, credit / Entry qualifications: BCom, MBA, CFA / The progression ladder, title by title
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Financial analyst career path India: the calmer, real route to good…”
-- Title attribute: At a glance: Financial analyst career path India: the calmer, real…
-- Caption (also keep the key point in the HTML text): The financial analyst career path in India runs from junior analyst to senior analyst to manager in FP&A, equity research, corporate finance, or…
-**V2 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The 4 lanes: FP&A, equity research, corporate finance, credit” #four-lanes)
-- File: `financial-analyst-career-path-india-stat-lanes-equity-research-corporate.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Every "financial analyst" job posting hides one of four genuinely different daily jobs.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): FP&A (Financial Planning & Analysis) / Equity research analyst / Corporate finance analyst / Credit analyst
-- Numbers: use ONLY these facts from the article (exact values, no new ones): They are ordered here by real growth headroom, not by prestige or the alphabet: FP&A leads because it is currently the single largest and fastest-hiring function inside India's GCCs, where promotion to manager happens in 4-7 years instead of the usual 10-12 — 
-- Alt: Stat panel or bar chart (only the numbers listed) for “The 4 lanes: FP&A, equity research, corporate finance…”: FP&A (Financial Planning & Analysis); Equity…
-- Title attribute: The 4 lanes: FP&A, equity research, corporate finance, credit
-- Caption (also keep the key point in the HTML text): Every "financial analyst" job posting hides one of four genuinely different daily jobs.
-**V3 — Comparison table** (place after the H2 “Entry qualifications: BCom, MBA, CFA” #entry-qualifications)
-- File: `financial-analyst-career-path-india-comparison-entry-qualifications-bcom-mba.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The honest starting point matters more than the prestige ladder people assume you need.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Qualification | What it actually… / Row: BCom / BBA / B.Sc Finance… | The baseline entry… / Row: MBA (Finance… | Not required to enter… / Row: CFA (Chartered Financial… | Globally recognised for… / Row: NISM-Series-XV Research… | A SEBI-mandated exam… / Row: FMVA (Financial Modeling… | A practical, cheaper…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Three exam levels, roughly 300 study hours per level, and 4,000 hours of qualifying investment-decision work experience across at least 36 months before you can use the charter. | Level 1 pass rates run roughly 35-45%. | FMVA (Financial Modeling & Valuation Analyst) or similar A practical, cheaper add-on (roughly Rs 20,000-80,000 in India, 120-200 study hours) that teaches the modelling mechanics faster than self-teaching.
-- Alt: Comparison table for “Entry qualifications: BCom, MBA, CFA”: Qualification | What it actually…; BCom / BBA / B.Sc Finance… | The…; MBA (Finance… | Not required to…
-- Title attribute: Entry qualifications: BCom, MBA, CFA
-- Caption (also keep the key point in the HTML text): The honest starting point matters more than the prestige ladder people assume you need.
-**V4 — Linear process chain or roadmap** (place after the H2 “The progression ladder, title by title” #progression-ladder)
-- File: `financial-analyst-career-path-india-linear-progression-ladder-title-title.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Titles vary by company, but the shape of the climb is consistent across FP&A, corporate finance, and most…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Junior / Trainee Financial Analyst / Financial Analyst / Senior Financial Analyst / Finance Manager / FP&A Manager / Associate Director / Director of Finance
-- Numbers: use ONLY these facts from the article (exact values, no new ones): 0-2 years Junior / Trainee Financial Analyst Data collection, basic variance analysis, maintaining existing models and reports, learning the company's chart of accounts and reporting calendar under supervision. | 2-4 years Financial Analyst Owns specific reports and models end to end, builds forecasts with light supervision, starts presenting findings to department heads rather than only to the senior analyst. | 4-7 years Senior Financial Analyst Leads complex analysis and cross-functional projects, builds the financial models leadership actually uses for decisions, mentors junior analysts, and starts shaping recommendations rather than only reporting numbers.
-- Alt: Linear process chain or roadmap for “The progression ladder, title by title”: Junior / Trainee Financial Analyst; Financial Analyst; Senior Financial Analyst
-- Title attribute: The progression ladder, title by title
-- Caption (also keep the key point in the HTML text): Titles vary by company, but the shape of the climb is consistent across FP&A, corporate finance, and most in-house analyst roles.
-**V5 — Comparison table** (place after the H2 “Real salary by experience level” #salary-by-experience)
-- File: `financial-analyst-career-path-india-comparison-real-salary-experience-level.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Pay grows steadily and predictably across this path, without the extreme early-career jump some…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Experience stage | Typical total pay | Context / Row: Entry-level, under 1 year | Rs 3.5-6 LPA | Typical starting range at… / Row: Early career, 1-4 years | Rs 5.5-9 LPA | Reasonable growth range… / Row: Mid-career, 4-8 years | Rs 9-18 LPA | Senior Financial Analyst… / Row: Senior, 8-15 years | Rs 18-35 LPA | Finance Manager to… / Row: Late career, 15+ years | Rs 35-70 LPA+ | Associate Director /…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Experience stage Typical total pay Context Entry-level, under 1 year Rs 3.5-6 LPA Typical starting range at most Indian companies for a BCom/BBA/MBA fresher with strong Excel skill; can run higher with a modelling portfolio or internship on the resume. | Early career, 1-4 years Rs 5.5-9 LPA Reasonable growth range once you have owned at least one full budgeting or forecasting cycle independently. | Mid-career, 4-8 years Rs 9-18 LPA Senior Financial Analyst / early Finance Manager territory; GCCs and larger corporates commonly pay at the higher end of this band for candidates with CFA or a strong modelling record.
-- Alt: Comparison table for “Real salary by experience level”: Experience stage | Typical total pay…; Entry-level, under 1 year | Rs 3.5-6…; Early career, 1-4 years | Rs…
-- Title attribute: Real salary by experience level
-- Caption (also keep the key point in the HTML text): Pay grows steadily and predictably across this path, without the extreme early-career jump some finance-adjacent roles advertise.
-**V6 — Asymmetrical pros-and-cons comparison** (place after the H2 “CFA, FMVA, and NISM: which one, and when” #certifications)
-- File: `financial-analyst-career-path-india-asymmetrical-cfa-fmva-nism-one.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Not every financial analyst needs every certification.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Targeting equity research or asset management: CFA is the strongest signal here, and… / Targeting FP&A or corporate finance: CFA helps but is not required. An MBA in finance or… / Targeting credit analysis: CFA and formal credit-risk coursework both help, but…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): An MBA in finance or a financial-modelling certification like FMVA (roughly Rs 20,000-80,000, 120-200 study hours) teaches practical mechanics faster and is often the higher-ROI choice for this lane. | Whichever certification you pick, remember the CFA charter alone takes 3-4 years including exam levels and the mandatory 4,000 hours of qualifying work experience — plan around that timeline honestly rather than treating it as a quick credential you can add be
-- Alt: Asymmetrical pros-and-cons comparison for “CFA, FMVA, and NISM: which one, and when”: Targeting equity research or asset…; Targeting FP&A or corporate finance……
-- Title attribute: CFA, FMVA, and NISM: which one, and when
-- Caption (also keep the key point in the HTML text): Not every financial analyst needs every certification.
+**Regulatory wording reviewed**
 
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+The article describes NISM Series XV as applying to covered associated persons and directs readers to check current SEBI qualification pathways and exceptions. NISM's current guidance describes the exam for associated persons registered or employed as research analysts and partners engaged in preparing or publishing research reports or analysis. SEBI lists qualification pathways that affect initial certification requirements.
 
----
+**Remaining review**
+
+Check the rendered route at 360, 390, 768, and 1366 px. Confirm SVG text stays legible and captions wrap. Keep salary and certification guidance reviewed against current official sources.
+
 
 ### /blog/career-options/forensic-science-career-options/
 
