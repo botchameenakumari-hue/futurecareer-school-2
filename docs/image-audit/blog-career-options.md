@@ -1510,74 +1510,25 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Career options after MA in India: the 4 real doors once the degree is done  
 **Category:** career-options · **Words:** 3636 · **H2 sections:** 12 · **Search priority:** P2 (0 clicks, 55 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED ROUTE VISUALS** · og:image: route-specific social JPG
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options after MA in India: the 4 real doors once the…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-after-ma-in-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The real question after…”, “The 4 doors, compared”, “Corporate, policy, and…”, “Teaching: school…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
+- Route-specific hero and five explainers: four doors, school vs. college teaching, civil-services figures, and a four-step test-before-commit sequence.
+- Each of the five supporting explainers has a mobile SVG layout selected at 640 px and below.
+- The UPSC comparison and four-doors map are now clear SVG cards. The earlier UPSC image had body copy extending below the card; the four-doors table was crowded. The route-test timeline is also replaced because its bottom message was clipped.
+- The source has six figures, each with alt text, title and caption. All 11 image references resolve in the route asset directory; no generic category or page-card reference appears in this article source.
 
-**Current images**
+**Visual review**
+The hero, at-a-glance summary and teaching comparison remain in use. Mobile versions stack the information into readable cards. The new UPSC figure keeps the 2025 cycle figures labeled as cycle-specific and directs readers to check current official notices.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 89%, 89%, 90%… of the page, i.e. after the article).
+**Still open**
+1. Render the complete article at 390 px and 1280 px to check layout, overflow and caption wrapping. Source-level mobile selection is present, but full-page rendering has not been checked.
+2. Verify the 2025 UPSC figures and the article's other salary, stipend and hiring claims against current primary sources.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-after-ma-in-india.webp`, `career-options-after-ma-in-india-detail.webp`, `career-options-after-ma-in-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-after-ma-in-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-after-ma-in-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Wide three-quarter shot of an Indian student or adult at a home desk, a quiet public library table. Props that belong to “Career options after MA in India: the 4 real doors once the degree is done”: notebooks, a laptop and printed course or job information. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options after MA in India: the 4 real doors once the degree is…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 5 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-after-ma-in-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options after MA in India span academia via NET-JRF-PhD, civil services, teaching, and corporate roles.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The real question after an MA / The 4 doors, compared / Corporate, policy, and industry roles / Teaching: school PGT/TGT vs college / Academia and research: NET, JRF, and PhD
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options after MA in India: the 4 real doors once the degree is…”
-- Title attribute: At a glance: Career options after MA in India: the 4 real doors once…
-- Caption (also keep the key point in the HTML text): Career options after MA in India span academia via NET-JRF-PhD, civil services, teaching, and corporate roles.
-**V2 — Comparison table** (place after the H2 “The 4 doors, compared” #doors)
-- File: `career-options-after-ma-in-india-comparison-doors-compared.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Here is the full map before the detail, led by the door with the strongest real pay ceiling and fastest route…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Door | Best for | Reality check / Row: Corporate, policy, and… | People who want to start… | Entry-level pay is often… / Row: Teaching (school PGT/TGT… | People who want… | School PGT posts… / Row: Academia and research… | People who want to keep… | JRF stipend runs roughly… / Row: Civil services (UPSC… | People who want the… | The overall UPSC CSE…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Entry-level pay is often modest (roughly Rs 3-6 LPA) without a multiplier skill, but the pay ceiling and speed to first income both beat the other three doors — and that same skill layer opens a path to independent, scalable work later. | School PGT posts typically pay Rs 30,000-55,000 a month in government schools; private schools often pay less. | JRF stipend runs roughly Rs 37,000-42,000 a month; a PhD typically takes 3-6 years; a permanent assistant professor post is not guaranteed even after NET and a PhD.
-- Alt: Comparison table for “The 4 doors, compared”: Door | Best for | Reality check; Corporate, policy, and… | People who…; Teaching (school PGT/TGT… | People…
-- Title attribute: The 4 doors, compared
-- Caption (also keep the key point in the HTML text): Here is the full map before the detail, led by the door with the strongest real pay ceiling and fastest route to income rather than the most…
-**V3 — Asymmetrical pros-and-cons comparison** (place after the H2 “Teaching: school PGT/TGT vs college” #teaching)
-- File: `career-options-after-ma-in-india-asymmetrical-teaching-school-pgt-tgt.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The door that starts paying soonest among the exam-gated options, and one that rewards deliberate targeting…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): The door that starts paying soonest among the exam-gated options, and one that… / Entry route School teaching (PGT/TGT via state boards or CTET/state-TET) pays… / Reality check Government pay beats private pay by a wide margin, and it is the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reality check Government pay beats private pay by a wide margin, and it is the direct trade-off Government school PGT pay typically runs Rs 30,000-55,000 a month with allowances; many private schools pay Rs 15,000-30,000 for the same designation. | Government college assistant professor basic pay starts near Rs 57,700 (roughly Rs 90,000-1.1 lakh gross); private colleges commonly pay Rs 40,000-60,000 for the same title.
-- Alt: Asymmetrical pros-and-cons comparison for “Teaching: school PGT/TGT vs college”: The door that starts paying soonest…; Entry route School teaching (PGT/TGT……
-- Title attribute: Teaching: school PGT/TGT vs college
-- Caption (also keep the key point in the HTML text): The door that starts paying soonest among the exam-gated options, and one that rewards deliberate targeting of government hiring cycles over settling…
-**V4 — Comparison table** (place after the H2 “Civil services: UPSC and State PSC” #civil-services)
-- File: `career-options-after-ma-in-india-comparison-civil-services-upsc-state.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: The widest generalist government career available to any MA graduate, and the door most families default to…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Metric (CSE 2025… | Figure / Row: Vacancies notified | 1,087 posts / Row: Candidates who appeared | Roughly 5.77 lakh / Row: Candidates finally… | 958 / Row: Overall selection ratio | Roughly 0.1%
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Reality check The odds are the odds, regardless of how well your MA fits the syllabus The 2025 Civil Services Examination saw roughly 5.77 lakh candidates appear against 1,087 vacancies, and 958 final selections — an overall ratio near 0.1%. | Metric (CSE 2025 cycle) Figure Vacancies notified 1,087 posts Candidates who appeared Roughly 5.77 lakh Candidates finally selected 958 Overall selection ratio Roughly 0.1% Verify current vacancy numbers, age limits, and attempt rules on the official UPSC webs
-- Alt: Comparison table for “Civil services: UPSC and State PSC”: Metric (CSE 2025… | Figure; Vacancies notified | 1,087 posts; Candidates who appeared | Roughly…
-- Title attribute: Civil services: UPSC and State PSC
-- Caption (also keep the key point in the HTML text): The widest generalist government career available to any MA graduate, and the door most families default to recommending, often without checking the…
-**V5 — Chronological timeline** (place after the H2 “Test a door before you commit years to it” #test)
-- File: `career-options-after-ma-in-india-chronological-test-door-before-commit.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: You do not have to choose blind between a PhD, another UPSC attempt, and a corporate application.
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Sit one real past NET or UPSC paper under exam conditions and score it honestly, instead… / Ask one person already inside your target door — a JRF scholar, a PGT teacher, a State… / Apply for one real opening in the corporate or teaching lane even while academia or civil… / Give the test as long as it genuinely takes. Some people know within a few weeks whether…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Chronological timeline for “Test a door before you commit years to it”: Sit one real past NET or UPSC paper…; Ask one person already inside your…; Apply for one…
-- Title attribute: Test a door before you commit years to it
-- Caption (also keep the key point in the HTML text): You do not have to choose blind between a PhD, another UPSC attempt, and a corporate application.
-
-**Done when:** hero + 5 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** the old generic-fallback report does not describe the current source. Keep the route-specific hero and five supporting explainers; three clipped or crowded graphics have been replaced.
 
 ---
+
 
 ### /blog/career-options/career-options-for-average-students-india/
 
