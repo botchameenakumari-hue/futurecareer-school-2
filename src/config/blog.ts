@@ -9307,7 +9307,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   {
     categorySlug: 'skills',
     slug: 'learn-sales-without-a-sales-job',
-    title: "Learn Sales Without a Sales Job: A 90-Day Practice Plan",
+    title: "Learn Sales Without a Sales Job: A Plan for Real Practice",
     description:
       "Learn sales without a sales job by selling something small to real people. Where to practise, a 90-day plan, what to say and how to read your numbers.",
     publishedAtISO: '2026-12-29',
