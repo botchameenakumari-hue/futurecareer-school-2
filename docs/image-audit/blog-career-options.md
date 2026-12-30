@@ -1615,82 +1615,26 @@ Generic/template images present: 7 category, 3 page-card, 0 page-context (positi
 
 **H1:** Career options for creative people in India: the aptitude test before the job list  
 **Category:** career-options · **Words:** 5786 · **H2 sections:** 18 · **Search priority:** P2 (0 clicks, 51 impressions)  
-**Status: RED — GENERIC FALLBACK ONLY** · og:image: generic site SVG (not a hero, SVG is not shown by most social platforms)
+**Status: AMBER — AUTHORED ROUTE VISUALS** · article hero now uses a unique generated creative-studio image
 
-**Findings**
-1. 7 category-level stock images are injected on this page (`/images/blog/category/…`). The same files are reused on up to 202 other articles, with identical alt text and captions, so they say nothing specific about “Career options for creative people in India: the aptitude…”.
-2. They are rendered by `BlogFallbackVisual` appended at the end of `<body>` and moved into the article by an inline script in `BaseLayout.astro`; the group is `display:none` until that script runs, so crawlers, social unfurlers and no-JS visitors do not see them, and visitors get a layout shift.
-3. 3 auto-generated “page-card” images (`/images/blog/page-cards/career-options/career-options-for-creative-people-india*.webp`) are used as the supporting visuals. They are produced by `scripts/generate-blog-page-cards.cjs` from the H2 headings: the title is re-wrapped incorrectly (words re-ordered), box labels are cut with “…”, labels are only heading fragments (“The 4 real lanes for…”, “Lane 1: Visual and…”, “Lane 2: Motion…”, “Lane 4: Independent…”), and the format words (“checklist”, “matrix”, “roadmap”) are not backed by real content. They teach nothing the heading does not already say. OCR of the image heading reads “”, which does not match the article title.
-4. Their alt text/caption are templated (“<title>: <fragment>: primary explainer showing …”, “A checklist explaining … for this article.”), not human-written descriptions.
+**Current image set**
+- Six authored explainers cover the creative aptitude test, four income lanes, motion/VFX, degree vs. portfolio and common decision mistakes.
+- All six explainers now have mobile-specific SVG layouts selected at 640 px and below. The article has seven figures, each with alt text, title and caption, and all source image references resolve in the route asset folder.
+- The old hero duplicated the PR-route photo. It is replaced in the article body by a new generated image of a designer working with color swatches, storyboards, a design grid and an animation timeline.
+- The generated hero is compressed to about 123 KB and embedded in a 1600×900 SVG wrapper. This keeps the route-specific article image small while preserving the generated artwork.
 
-**Current images**
+**Visual review**
+The existing desktop explainers are legible at their source dimensions and match the article. The new phone layouts stack their content into short cards. The generated hero is distinct from the PR page and depicts creative design and motion work.
 
-Generic/template images present: 7 category, 3 page-card, 0 page-context (positions 91%, 91%, 92%… of the page, i.e. after the article).
+**Still open**
+1. The social JPG still uses the photo shared with the PR page. Replace it with a unique social crop in a supported JPG/WebP format; the GitHub text-file route used here cannot upload binary image files directly.
+2. Render the complete page at 390 px and 1280 px to check placement, overflow and caption wrapping.
+3. Verify current opening counts, pay and market-size figures against the article's linked sources.
 
-**Required actions**
-1. REMOVE the category images from this route: `career-options-editorial-cover.webp`, `career-options-context.webp`, `career-options-work.webp`, `career-options-compare.webp`, `career-options-framework.webp`, `career-options-test.webp`, `career-options-at-a-glance.webp`.
-2. REMOVE the three page-card images and delete the generated files for this route: `career-options-for-creative-people-india.webp`, `career-options-for-creative-people-india-detail.webp`, `career-options-for-creative-people-india-action.webp`.
-3. Set og:image and twitter:image to this article's own hero (JPG/WebP 1200×630). Do not use the generic `/og-image.svg`.
-4. CREATE hero:
-- Reason: no article-specific hero exists (category stock image only)
-- File: `career-options-for-creative-people-india-hero.webp`, 1600×900, WebP under 150 KB, `loading="eager"` + `fetchpriority="high"`, also export `career-options-for-creative-people-india-social.jpg` 1200×630 and set it as og:image/twitter:image
-- Scene: documentary photograph, natural light. Close desk-level detail with a partly visible person of an Indian student or adult at a home desk, a home study corner with natural window light. Props that belong to “Career options for creative people in India: the aptitude test before the job…”: sketchbook, case notes, a camera or design samples. Candid gesture, believable Indian clothing and surroundings, restrained palette (ink blue, forest green, olive, clay, saffron, cream). No readable text unless a very short title treatment genuinely helps. Do not reuse the same desk, pose or person as other articles.
-- Alt: describe what is visible and why it fits this article (not generic).
-- Title attribute: Career options for creative people in India: the aptitude test before…
-- Caption: one sentence tying the scene to the article's decision.
-5. CREATE 6 supporting visuals (new, because the page has fewer than the 5-7 target):
-**V1 — At-a-glance key-takeaways summary card** (after the intro, before the first H2)
-- File: `career-options-for-creative-people-india-at-a-glance-summary.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Career options for creative people in India, tested against real creative-aptitude research, current Indian…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Why "just be an artist" lists miss the real question / The right-brain myth: what neuroscience actually found / The Creative Aptitude Test before you pick a lane / The 4 real lanes for creative income in India / Lane 1: Visual and product design work
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Summary card listing the key points of “Career options for creative people in India: the aptitude test before…”
-- Title attribute: At a glance: Career options for creative people in India: the…
-- Caption (also keep the key point in the HTML text): Career options for creative people in India, tested against real creative-aptitude research, current Indian design and content salary data, and the…
-**V2 — Comparison table** (place after the H2 “The Creative Aptitude Test before you pick a lane” #test)
-- File: `career-options-for-creative-people-india-comparison-creative-aptitude-test-before.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Before picking any creative path, run it through The Creative Aptitude Test : Idea Generation (can you…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Columns: Checkpoint | What to actually ask… / Row: Idea generation | Can you produce many… / Row: Idea selection | Can you tell which of… / Row: Finishing power | Can you sit through the… / Row: Market fit | Is there real, current…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Before picking any creative path, run it through The Creative Aptitude Test : Idea Generation (can you produce many different ideas fast), Idea Selection (can you tell which of your own ideas is worth finishing), Finishing Power (can you sit through the boring | Finishing power Can you sit through the repetitive, unglamorous 80% of a creative project - revisions, client notes, formatting, deadlines - without abandoning it?
-- Alt: Comparison table for “The Creative Aptitude Test before you pick a lane”: Checkpoint | What to actually ask…; Idea generation | Can you produce…; Idea selection |…
-- Title attribute: The Creative Aptitude Test before you pick a lane
-- Caption (also keep the key point in the HTML text): Before picking any creative path, run it through The Creative Aptitude Test : Idea Generation (can you produce many different ideas fast), Idea…
-**V3 — Stat panel or bar chart (only the numbers listed)** (place after the H2 “The 4 real lanes for creative income in India” #four-lanes)
-- File: `career-options-for-creative-people-india-stat-real-lanes-creative-income.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Instead of one flat list of job titles, it helps to think in lanes - broad categories of creative work that…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Instead of one flat list of job titles, it helps to think in lanes - broad… / Each lane below has real current data behind it, and each rewards a different… / The order below is a judgment call, not a convention: Lane 1 leads because it…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): Naukri lists over 25,000 active UI/UX openings in India at any time, and a mid-level product designer earns roughly Rs 8-14 LPA, rising to Rs 14-25 LPA+ at senior level in product companies - well above the entry range most design aspirants expect. | portfolio-provable product-company demand remote-compatible Lane 2 Motion, animation, and VFX work India's animation, VFX, and post-production segment is projected to grow from roughly Rs 105 billion in 2025 to Rs 138 billion by 2028, built on a skilled workfo | Motion designers earn Rs 3.5-7 LPA entry, Rs 7-12 LPA mid-level, and Rs 12-20 LPA senior at agencies or OTT platforms.
-- Alt: Stat panel or bar chart (only the numbers listed) for “The 4 real lanes for creative income in India”: Instead of one flat list of job…; Each lane below has real…
-- Title attribute: The 4 real lanes for creative income in India
-- Caption (also keep the key point in the HTML text): Instead of one flat list of job titles, it helps to think in lanes - broad categories of creative work that carry genuinely different training paths…
-**V4 — Self-assessment checklist** (place after the H2 “Lane 2: Motion, animation, and VFX work” #lane-2)
-- File: `career-options-for-creative-people-india-self-lane-motion-animation-vfx.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This lane rewards a different creative strength: sequencing, timing, and visual storytelling across frames…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Motion graphics and title design for OTT platforms and agencies. / 2D/3D animation for outsourced international studio projects. / VFX compositing, cleanup, and post-production work. / Game art and environment design for India's growing gaming sector. / Deep software fluency - After Effects, Blender, Maya, or Unreal Engine, depending on the…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): India's animation, VFX, and post-production segment is projected to grow from roughly Rs 105 billion in 2025 to Rs 138 billion by 2028, and the country now has around 2,60,000 skilled professionals working in the space. | The reason global studios keep sending work here is blunt and commercial: Indian animation and VFX production costs run 40-60% lower than equivalent Western studio work, which keeps demand structurally sticky even through the industry's short-term swings - the | Motion designers earn Rs 3.5-7 LPA entry-level, Rs 7-12 LPA mid-career, and Rs 12-20 LPA at senior levels inside agencies or OTT production houses.
-- Alt: Self-assessment checklist for “Lane 2: Motion, animation, and VFX work”: Motion graphics and title design for…; 2D/3D animation for outsourced…; VFX compositing…
-- Title attribute: Lane 2: Motion, animation, and VFX work
-- Caption (also keep the key point in the HTML text): This lane rewards a different creative strength: sequencing, timing, and visual storytelling across frames rather than a single static composition.
-**V5 — Asymmetrical pros-and-cons comparison** (place after the H2 “Does your stream or degree actually matter here?” #degree)
-- File: `career-options-for-creative-people-india-asymmetrical-stream-degree-actually-matter.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: This is one of the most common practical worries, and the honest answer is: less than most families assume…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Formal design education (B.Des, NID, NIFT-style programmes) gives structured critique… / Animation and VFX pipeline roles benefit from software-specific diploma training, because… / Journalism, mass communication, or English degrees give structured practice in the… / UI/UX hiring in product companies increasingly filters by portfolio quality first - a… / Freelance and creator-economy work has almost no degree filter at all; clients and…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): none in this section, so do not put any number, salary, percentage or ranking on the image
-- Alt: Asymmetrical pros-and-cons comparison for “Does your stream or degree actually matter here?”: Formal design education (B.Des, NID…; Animation and VFX pipeline…
-- Title attribute: Does your stream or degree actually matter here?
-- Caption (also keep the key point in the HTML text): This is one of the most common practical worries, and the honest answer is: less than most families assume, more than most "just build a portfolio"…
-**V6 — Mistakes versus smarter move panel** (place after the H2 “Mistakes creative people make when picking a career” #mistakes)
-- File: `career-options-for-creative-people-india-mistakes-mistakes-creative-people-make.webp` · 1600×1000 landscape WebP (or portrait 1080×1350 if the content needs it), under 200 KB
-- Teaches: Most of the mismatch does not come from picking the "wrong" creative field - it comes from a handful of…
-- On-image text (keep to about 25-40 words in total; shorten the article wording, never add claims): Treating "I am creative" as a finished career answer. Creativity is a starting skill, not… / Believing the right-brain myth means structure will kill your creativity. The 2013… / Chasing virality instead of building a repeatable skill. Attention is not the same as… / Ignoring the AI shift inside your specific lane. The 26-36% income-loss figures for… / Waiting for inspiration before building any proof. Divergent thinking - producing many…
-- Numbers: use ONLY these facts from the article (exact values, no new ones): India's creator ecosystem has roughly 4 million active creators, but only about 150,000 earn a full-time living from it - meaning the overwhelming majority of visible creative activity online is not yet a career, no matter how many views it gets. | The 26-36% income-loss figures for illustrators and translators are real, but they are concentrated in fast, generic, low-differentiation work.
-- Alt: Mistakes versus smarter move panel for “Mistakes creative people make when picking a career”: Treating "I am creative" as a…; Believing the right-brain myth means……
-- Title attribute: Mistakes creative people make when picking a career
-- Caption (also keep the key point in the HTML text): Most of the mismatch does not come from picking the "wrong" creative field - it comes from a handful of reasoning errors that show up again and again…
-
-**Done when:** hero + 6 explanatory visuals are in the article body (spread through the page, not clustered), every image has alt + title (+ caption where it teaches), no generic category/page-card files remain for this route, `pnpm verify` passes, and the page looks right at 390 px and 1280 px.
+**Decision:** the stale generic-fallback report no longer describes the article source. Keep the route-specific generated hero and six explainers with their mobile layouts; the shared social crop and full-page rendering remain open.
 
 ---
+
 
 ### /blog/career-options/career-options-for-non-cs-engineers/
 
