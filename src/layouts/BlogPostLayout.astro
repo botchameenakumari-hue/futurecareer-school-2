@@ -512,6 +512,69 @@ const jsonLd = [
 
   /* Key-takeaways / quick-answer strip: a short scannable summary box.
      Great near the top of an article for low-attention skimming. */
+  .post-body :global(.bk-jump-label) {
+    flex-basis: 100%;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .post-body :global(.bk-stack.bk-stack) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    counter-reset: bk;
+  }
+  .post-body :global(.bk-stack.bk-stack > *) {
+    counter-increment: bk;
+    position: relative;
+    margin: 0;
+    padding-left: 4.4rem;
+  }
+  .post-body :global(.bk-stack.bk-stack > *::before) {
+    content: counter(bk, decimal-leading-zero);
+    position: absolute;
+    left: 1rem;
+    top: 0.75rem;
+    font-size: 1.7rem;
+    font-weight: 700;
+    opacity: 0.32;
+  }
+  .post-body :global(.bk-gates.bk-gates) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.8rem;
+    margin: 1.3rem 0;
+    padding: 1rem;
+    list-style: none;
+    border-radius: 18px;
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    background: rgba(45, 212, 191, 0.07);
+  }
+  .post-body :global(.bk-gates.bk-gates > *) {
+    margin: 0;
+    padding: 0.8rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  @media (max-width: 700px) {
+    .post-body :global(.bk-gates.bk-gates) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .post-body :global(.bk-stack.bk-stack > *) {
+      padding-left: 1.1rem;
+    }
+    .post-body :global(.bk-stack.bk-stack > *::before) {
+      position: static;
+      display: block;
+    }
+  }
+
   .post-body :global(.highlight-box) {
     border-radius: 18px;
     padding: 1.08rem 1.15rem;
