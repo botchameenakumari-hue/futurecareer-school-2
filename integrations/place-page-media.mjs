@@ -1824,6 +1824,10 @@ function wrapNativeArticleStructures(html) {
     const heading = headings[i];
     const title = heading.title;
     if (!title) continue;
+    // Keep the family-budget guidance in its original article copy. Turning
+    // these two sections into generated panels makes the rough tenth-share
+    // suggestion look like a factual budget benchmark.
+    if (/^(?:college spend vs skill budget: where the money should actually go|how much of your budget a degree should actually eat)$/i.test(title)) continue;
     const sectionEnd = headings[i + 1]?.start ?? html.length;
     const sectionHtml = html.slice(heading.end, sectionEnd);
     // Existing visuals can coexist with an unwrapped table or list in this section. `collect` skips content already inside figures.
@@ -2075,3 +2079,4 @@ export default function placePageMedia() {
     },
   };
 }
+
