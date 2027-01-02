@@ -72,9 +72,12 @@ const checks = [
       const names = ['price', 'direct', 'sales', 'fixed', 'cash', 'due', 'home', 'savings'];
       const v = {};
       names.forEach((n) => (v[n] = raw(n) === '' ? 0 : Number(raw(n))));
-      const bad = names.some((n) => !Number.isFinite(v[n]) || v[n] < 0 || f(n).validity.badInput);
+      const typo = names.some((n) => f(n).validity.badInput || !Number.isFinite(v[n]));
+      const bad = typo || names.some((n) => v[n] < 0);
       if (bad || !v.price || !v.home || !Number.isInteger(v.sales)) {
-        err.textContent = 'Add a price above 0 and your household costs. Sales must be a whole number, and nothing can be below 0.';
+        err.textContent = typo
+          ? 'Type amounts as plain numbers, without commas or the ₹ sign. For example: 45000.'
+          : 'Add a price above 0 and your household costs. Sales must be a whole number, and nothing can be below 0.';
         err.hidden = false;
         out.hidden = true;
         return;
@@ -84,7 +87,7 @@ const checks = [
       const free = v.cash - v.due;
       const homeMonths = v.savings / v.home;
       const lines = [`One sale leaves ${rs(each)} after its direct cost.`];
-      lines.push(`Last month, sales minus direct and fixed costs gave ${rs(month)}, before your own pay and tax.`);
+      lines.push(month >= 0 ? `Last month, sales minus direct and fixed costs left ${rs(month)}, before your own pay and tax.` : `Last month, sales did not cover direct and fixed costs. The business was short by ${rs(-month)}, before your own pay and tax.`);
       if (free < 0) lines.push(`Bills due are ${rs(-free)} more than your cash. Sort this before any new spending.`);
       else if (!v.fixed) lines.push(`You have ${rs(free)} after due bills and named no fixed monthly cost. Keep it that way while you can.`);
       else lines.push(`With no new money coming in, cash after due bills covers ${months(free / v.fixed)} month(s) of fixed costs.`);

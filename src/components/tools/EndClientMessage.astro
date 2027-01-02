@@ -41,6 +41,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     client: 'Arjun', you: 'Neha', reason: 'scope', pattern: 'again', warned: 'yes', open: 'finish',
     last: iso(plusDays(15)), handover: 'the final files and the login list', due: '6000', advance: 'no', notice: '15',
   }, (value) => {
+    if (['due', 'notice'].some((n) => document.querySelector(`#builder input[name="${n}"]`)?.validity.badInput)) return 'Type the money due and the notice days as plain numbers, without commas or the ₹ sign.';
     const client = value('client'), you = value('you'), reason = value('reason');
     const pattern = value('pattern'), warned = value('warned'), open = value('open');
     if (!client || !you) return 'Add the client name and your name.';

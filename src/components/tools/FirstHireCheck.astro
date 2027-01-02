@@ -79,8 +79,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       const front = fee * ahead;
       const todo = gates.filter(([n]) => !f(n).checked).map(([, t]) => t);
       const lines = [
-        `Left from each job after the freelancer and your costs: ${rs(left)}.`,
-        `Monthly: ${rs(left * jobs)} left before tax, after paying ${rs(fee * jobs)} in fees.`,
+        left >= 0 ? `Left from each job after the freelancer and your costs: ${rs(left)}.` : `Each job loses ${rs(-left)} after the freelancer and your costs.`,
+        left >= 0 ? `Monthly: ${rs(left * jobs)} left before tax, after paying ${rs(fee * jobs)} in fees.` : `Monthly: a loss of ${rs(-left * jobs)}, after paying ${rs(fee * jobs)} in fees.`,
         freed > 0 ? `Time freed: ${hrs(freed)} a job, ${hrs(freed * jobs)} a month.` : 'Time freed: none. Checking takes as long as doing it.',
       ];
       if (freed > 0) lines.push(`Each freed hour costs you ${rs(fee / freed)}. You value your hour at ${rs(rate)}.`);

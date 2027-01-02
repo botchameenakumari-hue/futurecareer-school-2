@@ -39,6 +39,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     work: 'the 3 page website', rounds: '2', reply: '3', extra: '1500', silence: 'pause',
     price: '12000', hours: '8', roundHours: '1.5',
   }, (value) => {
+    const badBox = [...document.querySelectorAll('#builder input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const n = (k) => (value(k) === '' ? NaN : Number(value(k)));
     const work = value('work').replace(/[.!?;,\s]+$/, '') || 'the work';
     const rounds = n('rounds'), reply = n('reply'), extra = n('extra');

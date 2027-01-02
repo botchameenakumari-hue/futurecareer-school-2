@@ -88,13 +88,13 @@ const support = [
     <fieldset>
       <legend>You and your money</legend>
       <label>Savings you can reach (Rs)
-        <input type="number" name="savings" min="0" step="1000" inputmode="numeric" />
+        <input type="text" name="savings" inputmode="numeric" />
       </label>
       <label>Money already promised from them (Rs)
-        <input type="number" name="promised" min="0" step="1000" inputmode="numeric" />
+        <input type="text" name="promised" inputmode="numeric" />
       </label>
       <label>Essential costs each month (Rs)
-        <input type="number" name="costs" min="0" step="1000" inputmode="numeric" />
+        <input type="text" name="costs" inputmode="numeric" />
       </label>
       <label>Do you want to stay in this job?
         <select name="stay">
@@ -135,8 +135,9 @@ const support = [
   const MAX_WEEKS = 26;
 
   function num(value) {
-    if (value === undefined || value === null || String(value).trim() === '') return null;
-    const n = Number(value);
+    const text = String(value ?? '').replace(/[₹,\s]/g, '').replace(/^rs\.?/i, '');
+    if (text === '') return null;
+    const n = Number(text);
     return Number.isFinite(n) && n >= 0 ? n : null;
   }
   function parseDate(value) {
@@ -251,7 +252,7 @@ const support = [
     const promised = num(data.promised) || 0;
     const months = savings === null || !costs ? null : Math.max(0, savings - promised) / costs;
     const monthsText = months === null
-      ? 'Months of money: not counted. Add savings (0 is an answer) and monthly costs above 0.'
+      ? 'Months of money: not counted. Add savings (0 is an answer) and monthly costs above 0, as plain numbers such as 150000.'
       : 'Months of money: ' + Math.floor(months * 10) / 10 + '.';
 
     let search;

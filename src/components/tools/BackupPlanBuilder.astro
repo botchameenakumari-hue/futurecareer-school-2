@@ -65,6 +65,7 @@ const checks = [
 
     <div class="bpb__actions">
       <button type="submit" class="bpb__btn bpb__btn--main">Make my backup plan</button>
+      <button type="button" class="bpb__btn" id="bpb-example">Try a made-up example</button>
       <button type="button" class="bpb__btn" id="bpb-clear">Clear my answers</button>
     </div>
   </form>
@@ -209,8 +210,10 @@ const checks = [
       e.preventDefault();
       var d = new Date();
       var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      var bad = Array.prototype.some.call(form.elements, function (el) { return el.validity && el.validity.badInput; });
-      var r = bad ? { error: 'One box has something that is not a number or a full date. Please fix it.' } : bpbPlan(read(), today);
+      var bad = Array.prototype.find.call(form.elements, function (el) { return el.validity && el.validity.badInput; });
+      var badName = bad && bad.closest('label') ? bad.closest('label').textContent.replace(/\s+/g, ' ').trim() : '';
+      if (bad) bad.focus();
+      var r = bad ? { error: 'Please fix this box: ' + (badName ? '"' + badName + '". ' : '') + 'Type a plain number without commas, or pick a full date.' } : bpbPlan(read(), today);
       status.textContent = '';
       if (r.error) { msg.textContent = r.error; box.hidden = true; return; }
       msg.textContent = '';
@@ -219,6 +222,22 @@ const checks = [
       box.focus();
     });
 
+    document.getElementById('bpb-example').addEventListener('click', function () {
+      form.reset();
+      var soon = new Date();
+      soon.setMonth(soon.getMonth() + 10);
+      var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      var ex = {
+        main: 'Clear a state civil services exam', kind: 'exam', task: 'Write clear reports and summaries for small firms',
+        skill: 'Spreadsheet basics and business writing', proof: 'Three sample monthly reports for a made-up shop',
+        buyer: 'The accountant who handles my uncle\'s shop', hours: '6', switchDate: iso(soon),
+        switchResult: 'Two paying clients for three months in a row', uses: 'yes', earns: 'unsure', noexam: 'yes', grows: 'no',
+        startDate: iso(new Date()), told: 'My elder sister'
+      };
+      Object.keys(ex).forEach(function (k) { if (form.elements[k]) form.elements[k].value = ex[k]; });
+      msg.textContent = '';
+      form.requestSubmit();
+    });
     document.getElementById('bpb-clear').addEventListener('click', function () {
       form.reset();
       try { localStorage.removeItem(KEY); } catch (e) {}

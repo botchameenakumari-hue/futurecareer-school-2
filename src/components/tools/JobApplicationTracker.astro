@@ -113,12 +113,12 @@ const statuses = [
     return list
       .filter((a) => a && typeof a.company === 'string' && a.company.trim() && typeof a.role === 'string')
       .map((a, i) => {
-        const status = Object.hasOwn(STATUS, a.status) ? a.status : 'applied';
+        const status = Object.prototype.hasOwnProperty.call(STATUS, a.status) ? a.status : 'applied';
         return {
           id: typeof a.id === 'string' && a.id ? a.id : 'old-' + i,
           company: a.company.slice(0, 80),
           role: a.role.slice(0, 80),
-          route: Object.hasOwn(ROUTE, a.route) ? a.route : 'other',
+          route: Object.prototype.hasOwnProperty.call(ROUTE, a.route) ? a.route : 'other',
           status,
           date: isDate(a.date) ? a.date : '',
           next: isDate(a.next) ? a.next : '',

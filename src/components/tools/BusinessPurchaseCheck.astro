@@ -2,15 +2,15 @@
 import FreedomToolStyles from './FreedomToolStyles.astro';
 const money = [
   ['price', 'Asking price (₹)'],
-  ['extra', 'Other money needed: rent deposit, repairs, stock, fees (₹)'],
-  ['claimed', 'Monthly sales the seller says (₹)'],
+  ['extra', 'Other money needed: rent deposit, repairs, stock, fees (₹), blank if none'],
+  ['claimed', 'Monthly sales the seller says (₹), optional'],
   ['proven', 'Monthly sales you can match to records (₹)'],
   ['costs', 'Monthly running costs, without the seller’s pay (₹)'],
   ['owner', 'Monthly pay to replace the seller’s own work (₹)'],
-  ['loan', 'Part of the money you would borrow (₹)'],
-  ['emi', 'Monthly loan repayment (₹)'],
+  ['loan', 'Part of the money you would borrow (₹), blank if none'],
+  ['emi', 'Monthly loan repayment (₹), blank if no loan'],
   ['savings', 'Your total savings today (₹)'],
-  ['home', 'Your household costs a month (₹)'],
+  ['home', 'Your household costs a month (₹), optional'],
 ];
 const checks = [
   ['records', 'I matched sales to bank statements and tax returns'],
@@ -62,6 +62,7 @@ const checks = [
     const f = (n) => form.elements.namedItem(n);
     const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
     const rs = (n) => (n < 0 ? '-₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
+    const bal = (n) => (n < 0 ? `short by ${rs(-n)}` : rs(n));
     const fail = (msg) => { err.textContent = msg; err.hidden = false; out.hidden = true; };
     form.addEventListener('input', () => { out.hidden = true; });
 
@@ -70,11 +71,16 @@ const checks = [
       err.hidden = true;
       const num = (n) => (f(n).value.trim() === '' ? NaN : Number(f(n).value));
       const names = ['price', 'extra', 'claimed', 'proven', 'costs', 'owner', 'loan', 'emi', 'savings', 'home'];
+      if (names.some((n) => f(n).validity.badInput)) { fail('Type amounts as plain numbers, without commas or the ₹ sign. For example: 600000.'); return; }
+      const need = ['price', 'proven', 'costs', 'owner', 'savings'];
       const v = Object.fromEntries(names.map((n) => [n, num(n)]));
-      if (names.some((n) => !Number.isFinite(v[n]) || v[n] < 0) || v.price <= 0) {
-        fail('Fill every money box. Use 0 where nothing applies. The price must be above 0.');
+      if (need.some((n) => !Number.isFinite(v[n])) || v.price <= 0) {
+        fail('Fill the asking price, sales you can match to records, running costs, pay to replace the seller and your savings. Use 0 where nothing applies.');
         return;
       }
+      const claimedGiven = Number.isFinite(v.claimed);
+      names.forEach((n) => { if (!Number.isFinite(v[n])) v[n] = 0; });
+      if (names.some((n) => v[n] < 0)) { fail('Amounts cannot be below 0.'); return; }
       const total = v.price + v.extra;
       if (v.loan > total) { fail('The borrowed part is more than the total money needed.'); return; }
       if (v.loan > 0 && v.emi <= 0) { fail('Add the monthly repayment for the loan.'); return; }
@@ -94,7 +100,7 @@ const checks = [
       else if (left < 0) stops.push('The profit does not cover the loan repayment, even in a normal month.');
       if (rest < 0) stops.push(`Your savings are short by ${rs(-rest)} for your own part of the money.`);
       if (v.loan > 0 && left >= 0 && slow < 0) stops.push('If sales fall by a fifth, you cannot repay the loan from the business.');
-      if (v.claimed > v.proven) flags.push(`${rs(v.claimed - v.proven)} of the claimed monthly sales has no record. Do not pay for it.`);
+      if (claimedGiven && v.claimed > v.proven) flags.push(`${rs(v.claimed - v.proven)} of the claimed monthly sales has no record. Do not pay for it.`);
       if (rest >= 0 && months !== null && months < 6) flags.push(`After paying, you keep about ${Math.floor(months * 10) / 10} months of household costs. Aim for at least six months.`);
       if (v.savings > 0 && own > v.savings / 10) flags.push('You would put in more than about a tenth of your savings. Be practically sure, not just hopeful.');
       if (!Number.isFinite(top)) flags.push('Find out what share of sales comes from the largest customer.');
@@ -109,9 +115,9 @@ const checks = [
         `Business: ${f('name').value.trim() || 'not named'}`,
         `Result: ${verdict}`,
         `Total money needed: ${rs(total)} (${rs(own)} your own, ${rs(v.loan)} borrowed)`,
-        `Owner profit a month from matched sales: ${rs(profit)}`,
-        `Left after loan repayment: ${rs(left)}`,
-        `Left if sales fall by a fifth: ${rs(slow)}`,
+        `Owner profit a month from matched sales: ${profit < 0 ? `none, a loss of ${rs(-profit)}` : rs(profit)}`,
+        `Left after loan repayment: ${bal(left)}`,
+        `Left if sales fall by a fifth: ${bal(slow)}`,
         profit > 0 ? `The total money equals ${Math.round((total / yearly) * 10) / 10} years of today’s owner profit, before tax and interest.` : 'The total money cannot be earned back from today’s profit.',
         '',
         ...(stops.length ? ['Stop reasons:', ...stops.map((s) => `- ${s}`), ''] : []),

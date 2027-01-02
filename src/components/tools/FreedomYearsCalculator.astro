@@ -7,10 +7,10 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   <noscript><p><strong>Without JavaScript:</strong> target = yearly spending you want × 30 (use ₹10 crore if that is lower). Divide what is left to save by what you save in a year for a rough count.</p></noscript>
   <form class="fy-form" novalidate hidden>
     <div class="fx-grid">
-      <label>Take-home income a month (₹)<input name="income" type="number" inputmode="numeric" min="0" /></label>
-      <label>What you spend a month now (₹)<input name="spend" type="number" inputmode="numeric" min="0" /></label>
-      <label>Monthly spending you want when free (₹)<input name="want" type="number" inputmode="numeric" min="0" /></label>
-      <label>Savings you can already use (₹)<input name="have" type="number" inputmode="numeric" min="0" /></label>
+      <label>Take-home income a month (₹)<input name="income" type="text" inputmode="numeric" autocomplete="off" /></label>
+      <label>What you spend a month now (₹)<input name="spend" type="text" inputmode="numeric" autocomplete="off" /></label>
+      <label>Monthly spending you want when free (₹), blank means the same as now<input name="want" type="text" inputmode="numeric" autocomplete="off" /></label>
+      <label>Savings you can already use (₹)<input name="have" type="text" inputmode="numeric" autocomplete="off" /></label>
       <label>Times yearly spending you want saved
         <select name="times"><option value="30">30 times (minimum)</option><option value="40">40 times</option><option value="50">50 times (safer)</option></select>
       </label>
@@ -56,7 +56,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       e.preventDefault();
       err.hidden = true;
       const d = {};
-      ['income', 'spend', 'want', 'have', 'times', 'growth', 'ret'].forEach((n) => (d[n] = Number(f(n).value || 0)));
+      ['income', 'spend', 'want', 'have', 'times', 'growth', 'ret'].forEach((n) => (d[n] = Number(String(f(n).value || '').replace(/[₹,\s]/g, '') || 0)));
+      const bad = ['income', 'spend', 'want', 'have', 'growth', 'ret'].find((n) => !Number.isFinite(d[n]) || (d[n] < 0 && !['growth', 'ret'].includes(n)));
+      if (bad) {
+        err.textContent = 'Type plain numbers only, such as 45000 or 45,000.';
+        err.hidden = false;
+        out.hidden = true;
+        f(bad).focus();
+        return;
+      }
       if (!(d.income > 0 && d.spend > 0)) {
         err.textContent = 'Add your monthly take-home income and what you spend now.';
         err.hidden = false;

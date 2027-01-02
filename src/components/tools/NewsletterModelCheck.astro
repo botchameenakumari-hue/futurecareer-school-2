@@ -27,7 +27,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <legend>A paid subscription</legend>
       <div class="fx-grid">
         <label>Price a month (₹)<input name="price" type="number" inputmode="numeric" min="0" /></label>
-        <label>Platform and payment fees (%)<input name="fee" type="number" inputmode="decimal" min="0" max="100" /></label>
+        <label>Platform and payment fees, also used for your product (%)<input name="fee" type="number" inputmode="decimal" min="0" max="100" /></label>
         <label>Share of subscribers who pay (%)<input name="paying" type="number" inputmode="decimal" min="0" max="100" /></label>
         <label>Paying members who leave each month (%)<input name="leave" type="number" inputmode="decimal" min="0" max="100" /></label>
       </div>
@@ -75,12 +75,14 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const badBox = [...form.querySelectorAll('input')].find((i) => i.validity && i.validity.badInput);
+      if (badBox) return fail(`Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`);
       const num = (n) => Math.max(0, Number(f(n).value) || 0);
       const subs = num('subs');
       const goal = num('goal');
       const cost = num('cost');
       const hours = num('hours');
-      if (!goal) return fail('Add the money you want from the newsletter in a month.');
+      if (!goal) return fail('Add the money you want from the newsletter in a month, as a number only, without commas or ₹.');
       if (['fee', 'paying', 'leave', 'buying'].some((n) => num(n) > 100)) return fail('A percentage cannot be more than 100.');
       const need = goal + cost;
       const models = [];

@@ -27,6 +27,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('profit', { clients: 'Website job, 48000, 4000, 16, 6\nLanding page, 32000, 3200, 7, 3\nMonthly posts, 15000, 1000, 18, 12', need: '60000', sellable: '80' }, (value, num) => {
+    const money = (v) => (Math.round(v) < 0 ? '-' : '') + rupees(Math.abs(v));
     const rows = value('clients').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
       const p = l.split(',').map((x) => x.trim());
       const [paid, cost, work, other] = p.slice(1).map((x) => Number(x.replace(/[₹\s]/g, '')));
@@ -43,11 +44,11 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       return r === rows[0] ? 'Your best. Find more like this.' : 'Healthy. Keep.';
     };
     const hours = rows.reduce((s, r) => s + r.hours, 0);
-    const money = rows.reduce((s, r) => s + r.paid - r.cost, 0);
+    const earned = rows.reduce((s, r) => s + r.paid - r.cost, 0);
     const blocks = [
-      { h: `${rows[0].name} pays best: ${rupees(rows[0].rate)} an hour` },
-      { table: { head: ['Client', 'Per hour', 'All hours', 'What to do'], rows: rows.map((r) => [r.name, rupees(r.rate), String(r.hours), verdict(r)]) } },
-      { p: `Across all clients you earned about ${rupees(money / hours)} an hour before tax.${floor ? ` Your floor with a 20% buffer is about ${rupees(floor)}.` : ''}` },
+      { h: rows[0].rate > 0 ? `${rows[0].name} pays best: ${rupees(rows[0].rate)} an hour` : 'None of these clients earns you money after costs' },
+      { table: { head: ['Client', 'Per hour', 'All hours', 'What to do'], rows: rows.map((r) => [r.name, money(r.rate), String(r.hours), verdict(r)]) } },
+      { p: `Across all clients you earned about ${money(earned / hours)} an hour before tax.${floor ? ` Your floor with a 20% buffer is about ${rupees(floor)}.` : ''}` },
     ];
     const big = rows.reduce((a, b) => (b.paid > a.paid ? b : a));
     if (big !== rows[0]) blocks.push({ p: `${big.name} sends the biggest amount but is not your best work per hour. Do not grow that kind of job until the hourly figure improves.` });

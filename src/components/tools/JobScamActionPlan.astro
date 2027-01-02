@@ -56,7 +56,7 @@ const done = [
         </select>
       </label>
       <label>Total paid in rupees (optional)
-        <input type="number" name="amount" min="0" step="1" inputmode="numeric" />
+        <input type="text" name="amount" inputmode="numeric" />
       </label>
     </fieldset>
 
@@ -202,7 +202,8 @@ const done = [
 
     const company = clean(d.company) || '[company name they used]';
     const role = clean(d.role) || '[job title]';
-    const amount = Number(d.amount) > 0 ? 'Rs ' + Math.round(Number(d.amount)).toLocaleString('en-IN') : 'Rs [amount]';
+    const paidRs = Number(String(d.amount || '').replace(/[₹,\s]/g, '').replace(/^rs\.?/i, ''));
+    const amount = paidRs > 0 ? 'Rs ' + Math.round(paidRs).toLocaleString('en-IN') : 'Rs [amount]';
     const opening = d.how === 'taken'
       ? amount + ' was taken without my approval'
       : d.how === 'forced' ? 'I was pressured or threatened into paying ' + amount : 'I was deceived into paying ' + amount;

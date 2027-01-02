@@ -66,6 +66,7 @@
 
     <div class="esp__actions">
       <button type="submit" class="esp__btn esp__btn--main">Make my plan</button>
+      <button type="button" class="esp__btn" id="esp-example">Try a made-up example</button>
       <button type="button" class="esp__btn" id="esp-clear">Clear my answers</button>
     </div>
   </form>
@@ -257,8 +258,10 @@
       e.preventDefault();
       var d = new Date();
       var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      var bad = Array.prototype.some.call(form.elements, function (el) { return el.validity && el.validity.badInput; });
-      var r = bad ? { error: 'One box has something that is not a number or date. Please fix it.' } : espPlan(read(), today);
+      var bad = Array.prototype.find.call(form.elements, function (el) { return el.validity && el.validity.badInput; });
+      var badName = bad && bad.closest('label') ? bad.closest('label').textContent.replace(/\s+/g, ' ').trim() : '';
+      if (bad) bad.focus();
+      var r = bad ? { error: 'Please fix this box: ' + (badName ? '"' + badName + '". ' : '') + 'Type a plain number without commas, or pick a full date.' } : espPlan(read(), today);
       status.textContent = '';
       if (r.error) { msg.textContent = r.error; box.hidden = true; return; }
       msg.textContent = '';
@@ -267,6 +270,21 @@
       box.focus();
     });
 
+    document.getElementById('esp-example').addEventListener('click', function () {
+      form.reset();
+      var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      var later = function (m) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + m); return iso(d); };
+      var ex = {
+        exam: 'State public service commission exam', used: '2', officialLimit: '6', ownLimit: '3', age: '26', ageLimit: '32',
+        s1: '92', s2: '98', s3: '104', cutoff: '110', money: '10', wait: '8', pay: '18000',
+        reason: 'Daily answer writing checked by a mentor, not only reading', would: 'unsure',
+        task: 'Write clear reports and summaries for small firms', skill: 'Spreadsheet basics', proof: 'Three sample reports',
+        buyer: 'A local accountant', hours: '6', switchDate: later(10), switchResult: 'Two paying clients', told: 'My elder brother', reviewDate: later(4)
+      };
+      Object.keys(ex).forEach(function (k) { if (form.elements[k]) form.elements[k].value = ex[k]; });
+      msg.textContent = '';
+      form.requestSubmit();
+    });
     document.getElementById('esp-clear').addEventListener('click', function () {
       form.reset();
       try { localStorage.removeItem(KEY); } catch (e) {}

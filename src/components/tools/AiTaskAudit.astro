@@ -22,6 +22,7 @@
     <p class="ata-error" role="alert" hidden></p>
     <div class="ata-actions">
       <button type="submit" class="ata-btn">Show my result</button>
+      <button type="button" class="ata-btn ata-btn--quiet" data-ata-example>Try a made-up example</button>
       <button type="button" class="ata-btn ata-btn--quiet" data-ata-reset>Clear answers</button>
     </div>
     <p class="ata-note">Answers stay in this browser. Nothing is sent anywhere.</p>
@@ -279,6 +280,17 @@
       rows()[0].querySelector('input').focus();
     });
 
+    root.querySelector('[data-ata-example]').addEventListener('click', () => {
+      holder.textContent = '';
+      [
+        { name: 'Reply to routine customer emails', hours: '8', tried: 'pass', ten: 'yes' },
+        { name: 'Prepare the monthly sales report', hours: '6', tried: 'fix', ten: 'no', own: true },
+        { name: 'Handle complaints from key customers', hours: '5', tried: 'fail', ten: 'no', judge: true, trust: true },
+        { name: 'Plan next quarter with my manager', hours: '3', tried: 'untried', ten: 'unsure', judge: true },
+      ].forEach((d) => add(d));
+      save();
+      form.requestSubmit();
+    });
     root.querySelector('[data-ata-copy]').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(lastText);

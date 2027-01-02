@@ -91,9 +91,9 @@ const proofs = [
     <fieldset>
       <legend>2. Money runway (optional)</legend>
       <div class="frp-grid">
-        <label><span>Savings you can reach, in ₹</span><input name="savings" type="number" min="0" inputmode="numeric" /></label>
-        <label><span>Part of it already promised, in ₹</span><input name="promised" type="number" min="0" inputmode="numeric" /></label>
-        <label><span>Must-pay costs each month, with EMIs, in ₹</span><input name="monthly" type="number" min="0" inputmode="numeric" /></label>
+        <label><span>Savings you can reach, in ₹</span><input name="savings" type="text" inputmode="numeric" autocomplete="off" /></label>
+        <label><span>Part of it already promised, in ₹</span><input name="promised" type="text" inputmode="numeric" autocomplete="off" /></label>
+        <label><span>Must-pay costs each month, with EMIs, in ₹</span><input name="monthly" type="text" inputmode="numeric" autocomplete="off" /></label>
       </div>
     </fieldset>
 
@@ -150,7 +150,10 @@ const proofs = [
   function judgeForced(a) {
     const need = ['said', 'deadline', 'signed', 'aim'];
     const missing = need.filter((k) => !a[k]);
-    if (missing.length) return { code: 'empty', missing: missing.length };
+    if (missing.length) {
+      const asked = { said: 'what happened', deadline: 'the deadline', signed: 'what you have signed', aim: 'what you want now' };
+      return { code: 'empty', missing: missing.length, names: missing.map((k) => asked[k]) };
+    }
 
     const clean = (v, fallback) => String(v || '').trim() || fallback;
     const me = clean(a.me, '[Your name]');
@@ -222,13 +225,16 @@ const proofs = [
       : 'Keep attending and doing your work. Ask for leave in writing if you need a day.');
     todo.push('Start your search today, from your own device: tell people who know your work what you can do.');
 
-    const num = (v) => (v === '' || v == null ? NaN : Number(v));
+    const num = (v) => {
+      const t = String(v ?? '').replace(/[₹,\s]/g, '');
+      return t === '' ? NaN : Number(t);
+    };
     const savings = num(a.savings);
-    const monthly = Number(a.monthly) || 0;
+    const monthly = num(a.monthly) || 0;
     let months = null;
-    let money = 'Money: fill in savings and monthly costs to see how many months you have.';
+    let money = 'Money: fill in savings and monthly costs, in numbers such as 150000, to see how many months you have.';
     if (!isNaN(savings) && savings >= 0 && monthly > 0) {
-      const free = Math.max(0, savings - Math.max(0, Number(a.promised) || 0));
+      const free = Math.max(0, savings - Math.max(0, num(a.promised) || 0));
       months = Math.floor((free / monthly) * 10) / 10;
       money = 'Money: your savings cover about ' + months + (months === 1 ? ' month' : ' months') + ' of must-pay costs. ';
       money += months < 3
@@ -364,7 +370,7 @@ const proofs = [
       current = judgeForced(values());
       const empty = current.code === 'empty';
       put('.frp-verdict', empty ? 'Answer the four questions in step 1 first' : current.verdict);
-      put('.frp-why', empty ? current.missing + ' still to choose. Then press the button again.' : current.why);
+      put('.frp-why', empty ? 'Still to choose: ' + current.names.join(', ') + '. Then press the button again.' : current.why);
       more.hidden = empty;
       if (!empty) {
         fill('.frp-nosign', current.nosign);

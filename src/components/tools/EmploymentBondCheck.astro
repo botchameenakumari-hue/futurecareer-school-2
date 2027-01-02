@@ -233,7 +233,8 @@
       event.preventDefault();
       const data = {};
       Array.from(form.elements).forEach((f) => { if (f.name) data[f.name] = f.value; });
-      const r = judge(data);
+      const typo = Array.from(form.elements).some((f) => f.validity && f.validity.badInput);
+      const r = typo ? { error: 'Type amounts and months as plain numbers, without commas or the Rs sign. For example: 150000.' } : judge(data);
       hide();
       box.replaceChildren();
       if (r.error) {

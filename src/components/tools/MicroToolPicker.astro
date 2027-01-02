@@ -87,6 +87,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const badBox = [...form.querySelectorAll('input')].find((i) => i.validity && i.validity.badInput);
+      if (badBox) { err.textContent = `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`; err.hidden = false; out.hidden = true; return; }
       const task = f('task').value.trim();
       const who = f('who').value.trim();
       const kind = f('out').value;
@@ -96,7 +98,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       const mins = Math.max(0, Number(f('mins').value) || 0);
       const rate = Math.max(0, Number(f('rate').value) || 0);
       if (!task || !who || !kind || !rule || !harm || !times || !mins) {
-        err.textContent = 'Add the task, who does it, what comes out, the rule, the risk, times a month and minutes saved.';
+        err.textContent = 'Add the task, who does it, what comes out, the rule, the risk, times a month and minutes saved. Type numbers only, without commas.';
         err.hidden = false;
         out.hidden = true;
         return;

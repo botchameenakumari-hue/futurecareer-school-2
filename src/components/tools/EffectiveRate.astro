@@ -45,6 +45,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('effrate', {"floor":"2500","joba":"bigger job","feea":"48000","costa":"4000","worka":"14","sella":"3","fixa":"3","chasea":"2","jobb":"smaller job","feeb":"32000","costb":"3200","workb":"7","sellb":"1","fixb":"1","chaseb":"1"}, (value, num) => {
+    const money = (v) => (Math.round(v) < 0 ? '-' : '') + rupees(Math.abs(v));
     const rows = [];
     for (const n of ['a', 'b', 'c']) {
       const hours = num('work' + n) + num('sell' + n) + num('fix' + n) + num('chase' + n);
@@ -62,8 +63,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     const fixes = { 'talks and quotes': 'Send a one page offer with the price first, so weak leads drop out early.', revisions: 'Fix the number of rounds and collect everything you need before starting.', 'admin and chasing': 'Take an advance, fix payment dates and reuse written messages.' };
     const worst = sorted[sorted.length - 1];
     return [
-      { h: `Across your jobs: ${rupees(net / hours)} an hour` },
-      { table: { head: ['Job', 'On working hours only', 'On all hours'], rows: sorted.map((r) => [r.name, r.onPaper ? rupees(r.onPaper) : 'n/a', rupees(r.rate)]) } },
+      { h: `Across your jobs: ${money(net / hours)} an hour` },
+      { table: { head: ['Job', 'On working hours only', 'On all hours'], rows: sorted.map((r) => [r.name, r.onPaper ? money(r.onPaper) : 'not entered', money(r.rate)]) } },
       ...(floor ? [{ p: worst.rate < floor ? `${worst.name} paid below your floor of ${rupees(floor)}. Reprice it or stop offering it in that form.` : `Every job cleared your floor of ${rupees(floor)}.` }] : []),
       ...(rows.length > 1 ? [{ p: `Best: ${sorted[0].name}. Ask what made it smooth and who else needs that same job.` }] : []),
       ...(worst.top[1] > 0 ? [{ h: `Biggest extra time on ${worst.name}: ${worst.top[0]}` }, { p: fixes[worst.top[0]] }] : [{ p: 'No time was entered for talks, revisions or admin. Add it and the figure will likely fall.' }]),

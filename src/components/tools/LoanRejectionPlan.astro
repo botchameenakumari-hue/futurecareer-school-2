@@ -24,7 +24,7 @@
           <option value="other">Something else</option>
         </select>
       </label>
-      <label>Loan amount you asked for, in rupees
+      <label>Loan amount you asked for, in rupees (numbers only, such as 800000)
         <input type="number" name="amount" min="1" step="1" inputmode="numeric" />
       </label>
       <label>Fee deadline
@@ -86,6 +86,7 @@
 
     <div class="erl-actions">
       <button type="submit" class="erl-btn erl-btn--main">Show my plan and letter</button>
+      <button type="button" class="erl-btn" data-erl-example>Try a made-up example</button>
       <button type="button" class="erl-btn" data-erl-clear>Clear my answers</button>
     </div>
   </form>
@@ -174,12 +175,12 @@
     const amount = Number(data.amount);
     const missing = [];
     if (!R) missing.push('the reason you were given');
-    if (!(amount > 0 && Number.isFinite(amount))) missing.push('the loan amount');
+    if (!(amount > 0 && Number.isFinite(amount))) missing.push(String(data.amount || '').trim() ? 'the loan amount as a number only, without commas or Rs' : 'the loan amount');
     if (missing.length) return { error: 'Add ' + missing.join(' and ') + '.' };
     const num = (v) => (String(v ?? '').trim() === '' ? null : Number(v));
     const salary = num(data.salary);
     const repay = num(data.repay);
-    if ((salary !== null && !(salary >= 0)) || (repay !== null && !(repay >= 0))) return { error: 'Salary and repayment cannot be negative.' };
+    if ((salary !== null && !(salary >= 0)) || (repay !== null && !(repay >= 0))) return { error: 'Type the salary and the yearly repayment as numbers of 0 or more, without commas, or leave them blank.' };
     const deadline = parse(data.deadline);
     const bank = data.lender !== 'other';
 
@@ -332,6 +333,8 @@
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(form));
+      /* a number box with commas or letters reads as empty, so mark it */
+      ['amount', 'salary', 'repay'].forEach((k) => { if (form.elements[k].validity.badInput) data[k] = 'x'; });
       const now = new Date();
       const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
       hide();
@@ -356,6 +359,18 @@
     });
 
     form.addEventListener('input', hide);
+
+    root.querySelector('[data-erl-example]').addEventListener('click', () => {
+      form.reset();
+      const soon = new Date(Date.now() + 40 * 86400000);
+      const example = {
+        reason: 'income', amount: '800000', lender: 'bank', portal: 'no', seat: 'merit', salary: '420000', repay: '120000', home: 'no', place: 'india',
+        deadline: soon.getFullYear() + '-' + String(soon.getMonth() + 1).padStart(2, '0') + '-' + String(soon.getDate()).padStart(2, '0'),
+        course: 'B.Tech, a made-up college', me: 'A made-up student',
+      };
+      Object.entries(example).forEach(([k, v]) => { form.elements[k].value = v; });
+      form.requestSubmit();
+    });
 
     root.querySelector('[data-erl-clear]').addEventListener('click', () => {
       form.reset();

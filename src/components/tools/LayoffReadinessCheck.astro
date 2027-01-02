@@ -74,7 +74,7 @@ const papers = [
       <legend>4. Money</legend>
       {money.map((field) => (
         <label>{field.label}
-          <input type="number" name={field.name} min="0" step="1" inputmode="numeric" />
+          <input type="text" name={field.name} inputmode="numeric" />
           <span class="lrc-hint">{field.hint}</span>
         </label>
       ))}
@@ -83,7 +83,7 @@ const papers = [
     <fieldset>
       <legend>5. People and proof</legend>
       <label>People who know your work that you could message today
-        <input type="number" name="people" min="0" step="1" inputmode="numeric" />
+        <input type="text" name="people" inputmode="numeric" />
       </label>
       {proofs.map((item) => (
         <label class="lrc-tick"><input type="checkbox" name={item.name} /><span>{item.label}</span></label>
@@ -126,8 +126,9 @@ const papers = [
   };
 
   function num(value) {
-    if (value === undefined || value === null || String(value).trim() === '') return null;
-    const n = Number(value);
+    const text = String(value ?? '').replace(/[₹,\s]/g, '').replace(/^rs\.?/i, '');
+    if (text === '') return null;
+    const n = Number(text);
     return Number.isFinite(n) && n >= 0 ? n : null;
   }
 
@@ -151,7 +152,7 @@ const papers = [
     const costs = num(data.costs);
     const promised = num(data.promised) || 0;
     if (savings === null || costs === null || costs === 0) {
-      return { band: 'unknown', text: 'Months of money: not counted. Add your savings (0 is an answer) and your monthly costs (above 0).' };
+      return { band: 'unknown', text: 'Months of money: not counted. Add your savings (0 is an answer) and your monthly costs (above 0), as plain numbers such as 150000.' };
     }
     const value = Math.max(0, savings - promised) / costs;
     const shown = value > 60 ? 'more than 60' : String(Math.floor(value * 10) / 10);

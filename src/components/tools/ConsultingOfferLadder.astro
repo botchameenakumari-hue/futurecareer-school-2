@@ -60,6 +60,13 @@ const offers = [
       err.hidden = true;
       const num = (n) => Math.max(0, Number(f(n).value) || 0);
       const titles = { a: 'Diagnosis', b: 'Project', c: 'Monthly support' };
+      const half = ['a', 'b', 'c'].find((id) => (num(`${id}price`) > 0) !== (num(`${id}hours`) > 0));
+      if (half) {
+        err.textContent = `${titles[half]}: add both the price and the hours, or leave both empty.`;
+        err.hidden = false;
+        out.hidden = true;
+        return;
+      }
       const rows = ['a', 'b', 'c'].map((id) => ({ name: titles[id], price: num(`${id}price`), hours: num(`${id}hours`), qty: num(`${id}qty`), cost: num(`${id}cost`) })).filter((r) => r.price > 0 && r.hours > 0);
       if (!rows.length) {
         err.textContent = 'Add the price and hours for at least one offer.';

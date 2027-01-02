@@ -78,8 +78,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       const months = cash / fixed;
       const todo = gates.filter(([n]) => !f(n).checked).map(([, t]) => t);
       const lines = [
-        `Left each month after all costs and your pay, before tax: ${rs(left)}.`,
-        `If your largest client leaves and costs stay the same: ${rs(bad)}.`,
+        left >= 0 ? `Left each month after all costs and your pay, before tax: ${rs(left)}.` : `After all costs and your pay, you would be short by ${rs(-left)} each month, before tax.`,
+        bad >= 0 ? `If your largest client leaves and costs stay the same, you still have ${rs(bad)} left a month.` : `If your largest client leaves and costs stay the same, you would be short by ${rs(-bad)} a month.`,
         largest ? `Your largest client is ${Math.round(share * 100)}% of income.` : 'No largest client figure entered.',
         `Repeat income covers ${Math.round((repeat / fixed) * 100)}% of your fixed costs, including your pay.`,
         `Cash covers ${Math.round(months * 10) / 10} months of fixed costs if no money comes in.`,

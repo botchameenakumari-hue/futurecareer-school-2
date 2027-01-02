@@ -78,6 +78,7 @@
 
     <div class="nbc-actions">
       <button type="submit" class="nbc-btn nbc-btn--main">Work out my buyout</button>
+      <button type="button" class="nbc-btn" data-nbc-example>Try a made-up example</button>
       <button type="button" class="nbc-btn" data-nbc-clear>Clear my answers</button>
     </div>
   </form>
@@ -109,6 +110,9 @@
     const served = num(data.served);
     const leaveIn = num(data.leave);
     const other = num(data.other);
+    const typed = [['basic', 'basic pay'], ['gross', 'gross pay'], ['other', 'days in a month'], ['notice', 'notice period'], ['served', 'days served'], ['leave', 'leave days']]
+      .filter(([k]) => Number.isNaN(num(data[k])) && (k !== 'basic' || basis !== 'gross') && (k !== 'gross' || basis !== 'basic') && (k !== 'other' || data.divisor === 'other'));
+    if (typed.length) return { error: 'Type numbers of 0 or more, without commas, spaces or Rs, in: ' + typed.map(([, label]) => label).join(', ') + '.' };
     const missing = [];
     const pays = [];
     if (basis !== 'gross') {
@@ -307,6 +311,14 @@
 
     form.addEventListener('input', () => { hide(); showFields(); });
     form.addEventListener('change', showFields);
+
+    root.querySelector('[data-nbc-example]').addEventListener('click', () => {
+      form.reset();
+      const example = { basis: 'basic', divisor: '30', basic: '40000', notice: '60', served: '30', leave: '5', leaveRule: 'silent', pay: 'approval', resigned: 'no', after: 'offer' };
+      Object.entries(example).forEach(([k, v]) => { form.elements[k].value = v; });
+      showFields();
+      form.requestSubmit();
+    });
 
     root.querySelector('[data-nbc-clear]').addEventListener('click', () => {
       form.reset();

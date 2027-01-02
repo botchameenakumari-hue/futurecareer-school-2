@@ -36,7 +36,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Tool and message costs you pay each month (₹)<input name="tools" type="number" inputmode="numeric" min="0" /></label>
       <label>Support hours for this client each month<input name="support" type="number" inputmode="decimal" min="0" step="0.5" /></label>
       <label>What your own hour must earn (₹)<input name="myRate" type="number" inputmode="numeric" min="0" /></label>
-      <label>WhatsApp Business Platform replies a month (0 if none)<input name="msgs" type="number" inputmode="numeric" min="0" /></label>
+      <label>WhatsApp Business Platform messages a month, optional<input name="msgs" type="number" inputmode="numeric" min="0" /></label>
       <label>Monthly amount you want left over (₹, optional)<input name="target" type="number" inputmode="numeric" min="0" /></label>
     </div>
     <div class="fx-actions">
@@ -114,7 +114,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       else lines.push(`If the automation does the whole job, the owner keeps about ${rs(worth - fee)} of time value a month. Checking time will reduce this.`);
       if (now === 'free') lines.push('Name one thing the free features miss, such as a follow-up list, a sheet update or a check on wrong replies.');
       if (now === 'paid') lines.push('Ask what they would change in the present tool. Offer one small paid job beside it.');
-      if (msgs > 1000) lines.push(`${msgs.toLocaleString('en-IN')} replies is above the 1,000 free service messages per number. Add the current Meta rate to your costs.`);
+      if (msgs > 0) lines.push(`For the ${msgs.toLocaleString('en-IN')} WhatsApp messages: replies inside a customer's 24-hour window are free, but reminders and other messages the business starts are charged per message. Check Meta's current rates and add them to your tool costs.`);
       if (target && left > 0) lines.push(`To have ${rs(target)} left each month you need ${Math.ceil(target / left)} clients paying at the same time, before tax.`);
 
       const offer = `For ${biz}: I will set up a system to ${action}. Setup ${rs(setup)}, then ${rs(fee)} a month. We both watch: ${watch}. A person still handles ${human}.`;

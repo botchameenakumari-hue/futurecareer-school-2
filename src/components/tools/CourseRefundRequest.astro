@@ -342,7 +342,10 @@
       event.preventDefault();
       const data = Object.fromEntries(new FormData(form));
       const now = new Date();
-      const r = judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+      const typo = form.elements.namedItem('amount').validity.badInput || form.elements.namedItem('wait').validity.badInput;
+      const r = typo
+        ? { error: 'Type the amount and the days as plain numbers, without commas or the ₹ sign. For example: 25000.' }
+        : judge(data, new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
       hide();
       box.replaceChildren();
       if (r.error) {

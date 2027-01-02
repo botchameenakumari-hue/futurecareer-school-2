@@ -16,7 +16,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     </div>
     <div class="fx-grid">
       <label>The small task you could do for someone, optional<input name="task" autocomplete="off" placeholder="turn one month of bills into a summary" /></label>
-      <label>Who has this problem<input name="who" autocomplete="off" placeholder="small shops" /></label>
+      <label>Who has this problem, optional<input name="who" autocomplete="off" placeholder="small shops" /></label>
     </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Check me</button>
@@ -44,6 +44,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     else { head = 'Ready: offer one small paid task'; next = 'Write the result, the price and what is not included, and offer it to the first five on your list this week.'; }
     const notes = ['Sell only what your work can pass when checked.'];
     if (value('months') === 'long') notes.push('You have been learning for a while. Set a date for your first offer, because waiting often takes longer than learning.');
+    if (!value('task') !== !value('who')) notes.push('Fill in both the small task and who has the problem to get a first offer to copy.');
     const offer = value('task') && value('who') && value('risk') === 'low' ? [{ h: value('check') === '1' ? 'Your first offer' : 'Your offer, to use once your work is checked' }, { copy: `I help ${value('who')}. I will ${value('task')}, by ____, for ₹____. Not included: ____. If it does not match your records, I will correct it once at no extra charge.`, label: 'Copy offer' }] : [];
     return [{ h: head }, { p: next }, ...offer, { list: notes }];
   });

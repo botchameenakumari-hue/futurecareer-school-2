@@ -34,8 +34,8 @@ const jobs = [
     </fieldset>
     <div class="fx-grid">
       <label>Monthly profit before any pay to you (₹)<input name="profit" type="number" step="any" inputmode="decimal" /></label>
-      <label>Extra monthly cost of covering your work, not already counted (₹)<input name="cover" type="number" min="0" step="any" inputmode="decimal" /></label>
-      <label>Share of sales from your largest customer (%)<input name="share" type="number" min="0" max="100" step="any" inputmode="decimal" /></label>
+      <label>Extra monthly cost of covering your work, not already counted (₹, leave blank if none)<input name="cover" type="number" min="0" step="any" inputmode="decimal" /></label>
+      <label>Share of sales from your largest customer (%, optional)<input name="share" type="number" min="0" max="100" step="any" inputmode="decimal" /></label>
       <label>Longest break you have taken with no work calls
         <select name="tried">
           <option value="">Choose one</option>
@@ -78,11 +78,11 @@ const jobs = [
 
   function moEvaluate(a) {
     const keys = Object.keys(MO_JOBS);
-    const blank = [...keys, 'profit', 'cover', 'share', 'tried'].find((k) => a[k] === '' || a[k] === undefined);
-    if (blank) return { ok: false, field: blank, message: 'Answer every question. Put 0 where nothing applies.' };
+    const blank = [...keys, 'profit', 'tried'].find((k) => a[k] === '' || a[k] === undefined);
+    if (blank) return { ok: false, field: blank, message: blank === 'profit' ? 'Enter your monthly profit before any pay to you. Type numbers only, without commas. A loss can be typed with a minus sign.' : 'Choose an answer in every list.' };
     const profit = Number(a.profit);
-    const cover = Number(a.cover);
-    const share = Number(a.share);
+    const cover = a.cover === '' || a.cover === undefined ? 0 : Number(a.cover);
+    const share = a.share === '' || a.share === undefined ? 0 : Number(a.share);
     if (!Number.isFinite(profit)) return { ok: false, field: 'profit', message: 'Enter your monthly profit as a number. A loss can be typed with a minus sign.' };
     if (!Number.isFinite(cover) || cover < 0) return { ok: false, field: 'cover', message: 'The cover cost must be 0 or more.' };
     if (!Number.isFinite(share) || share < 0 || share > 100) return { ok: false, field: 'share', message: 'The largest customer share must be from 0 to 100.' };
@@ -128,6 +128,14 @@ const jobs = [
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       err.hidden = true;
+      const badBox = [...form.querySelectorAll('input')].find((i) => i.validity && i.validity.badInput);
+      if (badBox) {
+        err.textContent = `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
+        err.hidden = false;
+        out.hidden = true;
+        badBox.focus();
+        return;
+      }
       const r = moEvaluate(Object.fromEntries(new FormData(form).entries()));
       if (!r.ok) {
         err.textContent = r.message;

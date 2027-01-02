@@ -58,6 +58,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     'next-offer',
     { client: 'Meena', worked: 'yes', paid: 'yes', need: 'parents still call to ask about class timings', proof: 'said', offer: 'set up an automatic message each time a timing changes', price: '4000', hours: '5', floor: '600' },
     (value, num) => {
+      const badBox = [...document.querySelectorAll('#next-offer input')].find((i) => i.validity && i.validity.badInput);
+      if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
       const hi = value('client') ? `Hi ${value('client')},` : 'Hi,';
       const need = value('need').replace(/^(i noticed )?that\s+/i, '').replace(/[.!?\s]+$/, '');
       const offer = value('offer').replace(/^(i can|i will)\s+/i, '').replace(/[.!?\s]+$/, '');
@@ -97,7 +99,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       const price = num('price');
       const hours = num('hours');
       const floor = num('floor');
-      if (!offer || !price) return 'Write what you would do and your price.';
+      if (!offer || !price) return 'Write what you would do and your price. Type the price as a number only, without commas or ₹.';
       const rate = hours ? price / hours : 0;
       if (floor && rate && rate < floor)
         return [

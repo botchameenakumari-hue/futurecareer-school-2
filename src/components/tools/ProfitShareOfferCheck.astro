@@ -9,9 +9,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     <div class="fx-grid">
       <label>Your share of profit (%)<input name="share" type="number" min="0" max="100" step="0.01" inputmode="decimal" /></label>
       <label>Last full year's profit before owner pay and interest (₹, blank if not told)<input name="profit" type="number" inputmode="decimal" /></label>
-      <label>Owner pay, interest and other amounts taken out first (₹ a year, 0 if none)<input name="taken" type="number" min="0" inputmode="decimal" /></label>
-      <label>Profit that must be crossed before your share starts (₹, 0 if none)<input name="floor" type="number" min="0" inputmode="decimal" /></label>
-      <label>Monthly pay you give up for this share (₹, 0 if none)<input name="cut" type="number" min="0" inputmode="decimal" /></label>
+      <label>Owner pay, interest and other amounts taken out first (₹ a year, blank if none)<input name="taken" type="number" min="0" inputmode="decimal" /></label>
+      <label>Profit that must be crossed before your share starts (₹, blank if none)<input name="floor" type="number" min="0" inputmode="decimal" /></label>
+      <label>Monthly pay you give up for this share (₹, blank if none)<input name="cut" type="number" min="0" inputmode="decimal" /></label>
     </div>
     <fieldset class="fx-set ps-terms">
       <legend>Tick only what is written down</legend>
@@ -47,7 +47,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     const err = root.querySelector('.fx-error');
     const f = (n) => form.elements.namedItem(n);
     const raw = (n) => f(n).value.trim();
-    const num = (n) => Number(raw(n));
+    const num = (n) => (raw(n) === '' ? 0 : Number(raw(n)));
     const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
     const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
     const asks = {
@@ -65,10 +65,10 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       reset();
-      const needed = ['share', 'taken', 'floor', 'cut'];
-      const bad = needed.some((n) => raw(n) === '' || !(num(n) >= 0)) || num('share') <= 0 || num('share') > 100 || f('profit').validity.badInput;
+      const amounts = ['taken', 'floor', 'cut', 'profit'];
+      const bad = raw('share') === '' || !(num('share') > 0 && num('share') <= 100) || amounts.some((n) => f(n).validity.badInput || (n !== 'profit' && !(num(n) >= 0)));
       if (bad) {
-        err.textContent = 'Fill in your share (above 0 and up to 100) and the three amounts, using 0 where there is none. Only last year\'s profit may be left blank.';
+        err.textContent = 'Fill in your share, above 0 and up to 100. Type amounts as numbers only, without commas or ₹, or leave them blank.';
         err.hidden = false;
         return;
       }

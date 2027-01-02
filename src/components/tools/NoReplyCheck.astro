@@ -27,6 +27,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup } from './toolKit';
   setup('noreply', { sent: '50', replies: '2', talks: '0', paid: '0' }, (value, num) => {
+    const badBox = [...document.querySelectorAll('#noreply input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const sent = num('sent'), rep = num('replies'), talks = num('talks'), paid = num('paid');
     if (!sent) return 'Enter how many messages you have sent.';
     if (rep > sent || talks > rep || paid > talks) return 'Each count should not be larger than the one before it.';

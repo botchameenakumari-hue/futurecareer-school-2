@@ -31,11 +31,13 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   import { setup, rupees } from './toolKit';
   import { estimate } from '../../scripts/presumptiveProfessionMath.mjs';
   setup('tax44ada', { work: 'listed', resident: 'yes', receipts: '3000000', cash: '0', profit: '2400000', other: '', paid: '50000' }, (value) => {
+    const badBox = [...document.querySelectorAll('#tax44ada input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const n = (k) => (value(k) === '' ? NaN : Number(value(k)));
     if (!value('work')) return 'Choose the kind of work you do.';
     if (value('resident') !== 'yes') return 'This scheme is for residents of India. Ask a chartered accountant to check your residence status first.';
     const receipts = n('receipts'), cash = n('cash');
-    if (!(receipts > 0)) return 'Enter your total professional receipts for the year, above zero.';
+    if (!(receipts > 0)) return 'Enter your total professional receipts for the year, above zero. Type numbers only, without commas or ₹.';
     if (!(cash >= 0 && cash <= 100)) return 'Enter the cash share from 0 to 100 percent. Use 0 if no money came in cash.';
     const profit = value('profit') === '' ? null : n('profit');
     const other = value('other') === '' ? 0 : n('other');

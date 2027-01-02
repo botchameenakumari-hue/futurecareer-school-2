@@ -36,6 +36,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   const span = (m) => `${Math.floor(m / 12)} years ${m % 12} months`;
   setup('homeloan', { loan: '4000000', rate: '8.5', emi: '40000', extra: '10000', spend: '70000', cash: '660000' }, (value, num) => {
     if (!num('loan') || !num('emi') || !num('spend')) return 'Add the loan, the EMI and your other spending.';
+    if (value('rate') === '') return 'Add the interest rate from your loan statement, such as 8.5. Type 0 only if the loan has no interest.';
+    if (num('rate') > 0 && num('rate') < 1) return 'Type the rate as a percent, such as 8.5 for 8.5%, not 0.085.';
+    if (num('rate') > 30) return 'Check the interest rate. Type the yearly rate as a percent, such as 8.5.';
     const r = num('rate') / 1200, base = run(num('loan'), r, num('emi'));
     if (!base) return 'This EMI does not reduce the loan at that rate. Check the figures with your lender.';
     const more = run(num('loan'), r, num('emi') + num('extra'));

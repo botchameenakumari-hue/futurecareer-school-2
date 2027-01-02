@@ -57,12 +57,12 @@ const tasks = [1, 2, 3];
   <h3>How many sales pay back the work?</h3>
   <form class="pf-math" novalidate hidden>
     <div class="fx-grid">
-      <label>Price of one copy (₹)<input name="price" type="number" inputmode="numeric" min="0" /></label>
-      <label>Fees and support per sale (₹)<input name="fees" type="number" inputmode="numeric" min="0" /></label>
-      <label>Cost to find one customer (₹)<input name="find" type="number" inputmode="numeric" min="0" /></label>
-      <label>Cash spent to make it (₹)<input name="cash" type="number" inputmode="numeric" min="0" /></label>
-      <label>Hours spent to make it<input name="hours" type="number" inputmode="decimal" min="0" /></label>
-      <label>What one of your hours is worth (₹)<input name="rate" type="number" inputmode="numeric" min="0" /></label>
+      <label>Price of one copy (₹)<input name="price" type="text" inputmode="numeric" /></label>
+      <label>Fees and support per sale (₹)<input name="fees" type="text" inputmode="numeric" /></label>
+      <label>Cost to find one customer (₹)<input name="find" type="text" inputmode="numeric" /></label>
+      <label>Cash spent to make it (₹)<input name="cash" type="text" inputmode="numeric" /></label>
+      <label>Hours spent to make it<input name="hours" type="text" inputmode="decimal" /></label>
+      <label>What one of your hours is worth (₹)<input name="rate" type="text" inputmode="numeric" /></label>
     </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Count the sales</button>
@@ -142,7 +142,7 @@ const tasks = [1, 2, 3];
     math.addEventListener('input', () => { sales.hidden = true; });
     math.addEventListener('submit', (e) => {
       e.preventDefault();
-      const num = (n) => Math.max(0, Number(math.elements.namedItem(n).value) || 0);
+      const num = (n) => Math.max(0, Number(String(math.elements.namedItem(n).value).replace(/[₹,\s]/g, '')) || 0);
       const rs = (v) => `₹${Math.round(v).toLocaleString('en-IN')}`;
       const left = num('price') - num('fees') - num('find');
       const cost = num('cash') + num('hours') * num('rate');

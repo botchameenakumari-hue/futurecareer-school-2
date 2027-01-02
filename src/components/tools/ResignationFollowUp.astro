@@ -215,7 +215,7 @@
     } else if (start === 'accept' && stance !== 'accepted') {
       count.push('Your letter starts notice on acceptance, so no last day can be fixed yet. Ask HR in writing for the acceptance date. If they will not give one, show the clause to a labour lawyer.');
     } else if (start === 'accept') {
-      count.push('Your letter starts notice on acceptance. Enter the acceptance date in the last working day calculator.');
+      count.push('Your letter starts notice on acceptance. Count your ' + noticeText + ' from the day after the acceptance date, and ask HR to confirm the last working day in writing.');
     } else {
       last = noticeEnd(from, notice, unit);
       count.push((start === 'resign' ? 'Count' : 'Provisional count') + ': ' + noticeText + ' from ' + show(from) + (sent === null ? ' (if you send it today)' : '') + ', starting the next day, ends on ' + show(last) + '.');
@@ -258,8 +258,9 @@
     };
     const lines = bodies[stage];
     const replyBy = show(stepDate + wait * DAY);
-    const message = lines
-      .filter((line, i) => line !== '' || lines[i - 1] !== '')
+    /* keep the blank lines after the subject and greeting, drop the empty optional lines in the body */
+    const message = lines.slice(0, 4)
+      .concat(lines.slice(4).filter((line) => line !== ''))
       .concat(['', 'Regards,', me])
       .join('\n')
       .replace('[date]', replyBy);

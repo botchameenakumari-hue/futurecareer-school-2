@@ -9,10 +9,10 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     <div class="fx-grid">
       <label>Client name<input name="name" autocomplete="off" placeholder="Arjun" /></label>
       <label>The work<input name="job" autocomplete="off" placeholder="the website redesign" /></label>
-      <label>Total fee in rupees<input name="fee" autocomplete="off" placeholder="40000" /></label>
-      <label>Advance (%)<input name="pct" autocomplete="off" placeholder="40" /></label>
+      <label>Total fee in rupees<input name="fee" autocomplete="off" inputmode="decimal" placeholder="40000" /></label>
+      <label>Advance, as a percentage of the fee<input name="pct" autocomplete="off" inputmode="decimal" placeholder="40" /></label>
       <label>When you will start<input name="start" autocomplete="off" placeholder="Monday" /></label>
-      <label>Your direct costs before delivery, optional<input name="costs" autocomplete="off" placeholder="6000" /></label>
+      <label>Your direct costs before delivery (₹), optional<input name="costs" autocomplete="off" inputmode="decimal" placeholder="6000" /></label>
       <label>Your situation<select name="case"><option value="">Choose one</option><option value="new">New client, before starting</option><option value="stages">A long job paid in stages</option><option value="nope">They asked to pay only at the end</option><option value="late">Advance is late</option></select></label>
     </div>
     <div class="fx-actions">
@@ -29,7 +29,10 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
 <script>
   // @ts-nocheck
   import { setup } from './toolKit';
-  setup('advance', { name: 'Arjun', job: 'the website redesign', fee: '40000', pct: '40', start: 'Monday', case: 'new', costs: '6000' }, (value, num) => {
+  setup('advance', { name: 'Arjun', job: 'the website redesign', fee: '40000', pct: '40', start: 'Monday', case: 'new', costs: '6000' }, (value) => {
+    // Text boxes, so accept 40,000 or ₹40000 or 40%.
+    const num = (k) => Math.max(0, Number(value(k).replace(/[₹,%\s]/g, '').replace(/^rs\.?/i, '')) || 0);
+    if (['fee', 'pct', 'costs'].some((k) => value(k) && !num(k) && !/^[0₹,.%\s]+$/.test(value(k)))) return 'Type the fee, the advance and costs as numbers, such as 40000 and 40.';
     const fee = num('fee'), pct = num('pct');
     if (!value('job') || !fee || !value('case')) return 'Add the work, the total fee and your situation.';
     if (pct <= 0 || pct > 100) return 'The advance must be between 1 and 100 percent.';
@@ -40,10 +43,10 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       new: ['Ask before you start', `Hello ${name}, to confirm ${job}: the fee is ${money(fee)}. An advance of ${money(adv)} (${pct}%) books the work, and I will start on ${start} once it arrives. The remaining ${money(rest)} is due on delivery. Shall I send the payment details?`],
       stages: ['Split the work into stages', `Hello ${name}, for ${job} I suggest ${money(adv)} to begin, ${money(rest / 2)} when the first version is shared and ${money(rest / 2)} on delivery. Each stage starts after its payment. Does this work for you?`],
       nope: ['Offer a smaller first step', `Hello ${name}, I understand. I do not start without an advance, but we can make the first step small: one part of ${job} for ${money(adv)}, paid in advance. If you are happy, we continue on the same terms.`],
-      late: ['Remind once and hold the start date', `Hello ${name}, the advance of ${money(adv)} for ${job} has not reached me yet. I will keep your slot until ____ . Once it arrives I will confirm the new start date.`],
+      late: ['Remind once and hold the start date', `Hello ${name}, the advance of ${money(adv)} for ${job} has not reached me yet. I will keep your slot until ____. Once it arrives I will confirm the new start date.`],
     }[value('case')];
     const costs = num('costs');
-    const notes = [...(costs ? [adv >= costs ? `The advance covers your ${money(costs)} of early costs.` : `The advance is ${money(costs - adv)} short of your early costs. Ask for at least ${Math.ceil((costs / fee) * 100)}%, or buy in stages.`] : []), 'Put scope, price, payment dates and ownership of the work in writing.', 'Start when the money is in your account, not when you see a screenshot.', 'Never send back the difference if someone overpays. It is a common fraud.'];
+    const notes = [...(costs ? [adv >= costs ? `The advance covers your ${money(costs)} of early costs.` : `The advance is ${money(costs - adv)} short of your early costs. Ask for at least ${Math.min(100, Math.ceil((costs / fee) * 100))}%, or split the job into paid stages.`] : []), 'Put scope, price, payment dates and ownership of the work in writing.', 'Start when the money is in your account, not when you see a screenshot.', 'Never send back the difference if someone overpays. It is a common fraud.'];
     return [{ h: out[0] }, { copy: out[1], label: 'Copy request' }, { table: { head: ['Part', 'Amount'], rows: [['Advance', money(adv)], ['Balance', money(rest)]] } }, { list: notes }];
   });
 </script>

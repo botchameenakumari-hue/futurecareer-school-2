@@ -10,7 +10,7 @@ const numbers = [
   ['cap', 'Hours a month you can honestly give to delivering orders'],
   ['helper', 'What one hour of trained help would cost (₹)'],
   ['replace', 'Monthly pay for someone to do your present work (₹)'],
-  ['share', 'Share of sales from your largest customer (%)'],
+  ['share', 'Share of sales from your largest customer (%), optional'],
   ['days', 'Days you usually wait to be paid after the work'],
   ['cash', 'Cash the business can spare today (₹)'],
 ];
@@ -68,10 +68,15 @@ const checks = [
     return (n < 0 ? 'minus ₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN');
   }
 
+  const BS_NAMES = { orders: 'orders a month', price: 'price of one order', direct: 'money paid out for one order', hours: 'your hours on one order', fixed: 'monthly costs that stay the same', cap: 'hours a month you can give', helper: 'cost of one hour of help', replace: 'pay for someone to do your work', days: 'days you wait to be paid', cash: 'cash you can spare', offer: 'standard offer', steps: 'written steps', others: 'trained person', channel: 'way of finding customers', engine: 'product, content or software' };
   function bsEvaluate(a) {
+    if (a.share === '' || a.share === undefined) a = { ...a, share: '0' };
     const bad = BS_NUMBERS.filter((k) => a[k] === '' || a[k] === undefined || !Number.isFinite(Number(a[k])) || Number(a[k]) < 0);
     const blank = BS_CHECKS.filter((k) => !a[k]);
-    if (bad.length || blank.length) return { ok: false, field: bad[0] || blank[0], message: 'Fill every box and choose every answer. Put 0 where nothing applies.' };
+    if (bad.length || blank.length) {
+      const missing = [...bad, ...blank].map((k) => BS_NAMES[k]);
+      return { ok: false, field: bad[0] || blank[0], message: 'Still missing: ' + missing.slice(0, 4).join(', ') + (missing.length > 4 ? ' and ' + (missing.length - 4) + ' more' : '') + '. Type numbers only, without commas, and put 0 where nothing applies.' };
+    }
     const v = Object.fromEntries(BS_NUMBERS.map((k) => [k, Number(a[k])]));
     if (!v.orders || !v.price || !v.cap) return { ok: false, field: !v.orders ? 'orders' : !v.price ? 'price' : 'cap', message: 'Orders, price and your monthly hours must be above 0.' };
     if (v.share > 100) return { ok: false, field: 'share', message: 'The largest customer share must be 100 or less.' };

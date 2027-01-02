@@ -63,10 +63,10 @@ const letter = (o: string) => o.toUpperCase();
           <div>
             <p class="joc-sub" data-joc-name={o}>Offer {letter(o)}</p>
             <label>In-hand pay a month (Rs)
-              <input type="number" name={`pay_${o}`} min="0" step="1" inputmode="numeric" />
+              <input type="text" name={`pay_${o}`} inputmode="numeric" />
             </label>
             <label>Rent, food, travel and help at home a month (Rs)
-              <input type="number" name={`cost_${o}`} min="0" step="1" inputmode="numeric" />
+              <input type="text" name={`cost_${o}`} inputmode="numeric" />
             </label>
           </div>
         ))}
@@ -115,8 +115,9 @@ const letter = (o: string) => o.toUpperCase();
   const PAY_QUESTION = 'What is the fixed in-hand pay each month, how much depends on targets, and do salaries arrive on time?';
 
   function num(value) {
-    if (value === undefined || value === null || String(value).trim() === '') return null;
-    const n = Number(value);
+    const text = String(value ?? '').replace(/[₹,\s]/g, '').replace(/^rs\.?/i, '');
+    if (text === '') return null;
+    const n = Number(text);
     return Number.isFinite(n) && n >= 0 ? n : null;
   }
 
@@ -226,11 +227,15 @@ const letter = (o: string) => o.toUpperCase();
     return { empty: false, names, verdict, next, wins, same, open, asks, warnings, traps, payOnly, left, leader };
   }
 
+  function leftText(v) {
+    const rs = 'Rs ' + Math.round(Math.abs(v)).toLocaleString('en-IN');
+    return v < 0 ? 'short by ' + rs : rs;
+  }
   function report(r) {
     const lines = ['Job offer comparison: ' + r.names[0] + ' vs ' + r.names[1], '', r.verdict, 'Next: ' + r.next, ''];
     r.names.forEach((n, i) => {
       lines.push(n + ' wins: ' + (r.wins[i].join(', ') || 'nothing yet'));
-      if (r.left[i] !== null) lines.push(n + ' money left a month: Rs ' + r.left[i].toLocaleString('en-IN'));
+      if (r.left[i] !== null) lines.push(n + ' money left a month: ' + leftText(r.left[i]));
     });
     if (r.same.length) lines.push('About the same: ' + r.same.join(', '));
     if (r.open.length) lines.push('Still unknown: ' + r.open.join(', '));
@@ -315,7 +320,7 @@ const letter = (o: string) => o.toUpperCase();
       if (!r.empty) {
         addList('What each offer wins', r.names.map((n, i) => n + ': ' + (r.wins[i].join(', ') || 'nothing yet')));
         const facts = [];
-        r.names.forEach((n, i) => { if (r.left[i] !== null) facts.push(n + ' leaves Rs ' + r.left[i].toLocaleString('en-IN') + ' a month'); });
+        r.names.forEach((n, i) => { if (r.left[i] !== null) facts.push(n + ' money left a month: ' + leftText(r.left[i])); });
         if (r.same.length) facts.push('About the same: ' + r.same.join(', '));
         if (r.open.length) facts.push('Still unknown: ' + r.open.join(', '));
         r.payOnly.forEach((n) => facts.push('Watch: ' + n + ' is ahead only on pay'));

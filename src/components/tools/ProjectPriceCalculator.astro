@@ -11,7 +11,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Hours to do the work<input name="do" type="number" inputmode="decimal" min="0" /></label>
       <label>Hours for revisions<input name="rev" type="number" inputmode="decimal" min="0" /></label>
       <label>Direct costs: tools, helpers, travel, fees (₹)<input name="costs" type="number" inputmode="decimal" min="0" /></label>
-      <label>Your floor per hour (₹)<input name="floor" type="number" inputmode="decimal" min="0" /></label>
+      <label>Least you accept per hour, your floor (₹)<input name="floor" type="number" inputmode="decimal" min="0" /></label>
       <label>Extra for surprises (%)<input name="risk" type="number" inputmode="decimal" min="0" value="20" /></label>
       <label>Optional: what the problem costs the buyer a month (₹)<input name="gain" type="number" inputmode="decimal" min="0" /></label>
       <label>Optional: what another good option would cost them (₹)<input name="alt" type="number" inputmode="decimal" min="0" /></label>
@@ -33,8 +33,11 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('project', { talk: '4', do: '18', rev: '4', costs: '2500', floor: '800', risk: '20', gain: '30000', alt: '45000', deposit: '40', revisions: '2' }, (value, num) => {
+    const badBox = [...document.querySelectorAll('#project input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const hours = num('talk') + num('do') + num('rev');
-    if (!num('do') || !num('floor')) return 'Add the hours to do the work and your floor per hour. The hourly rate calculator gives you the floor.';
+    if (!num('do') || !num('floor')) return 'Add the hours to do the work and your floor per hour: the least you accept for one hour. Type numbers only, without commas or ₹.';
+    if (num('deposit') > 100) return 'The advance cannot be more than 100% of the price.';
     const round = (v) => Math.ceil(v / 500) * 500;
     const floorPrice = round((hours * num('floor') + num('costs')) * (1 + num('risk') / 100));
     const yearly = num('gain') * 12;

@@ -56,13 +56,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const badBox = [...form.querySelectorAll('input')].find((i) => i.validity && i.validity.badInput);
+      if (badBox) { err.textContent = `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`; err.hidden = false; out.hidden = true; return; }
       const task = raw('task').replace(/[.!]+$/, '').replace(/^I can /i, '');
       const who = raw('who').replace(/[.!]+$/, '');
       const names = ['price', 'cost', 'hours', 'week', 'spend', 'loss'];
       const v = {};
       names.forEach((n) => (v[n] = raw(n) === '' ? 0 : Number(raw(n))));
       if (!task || !who || !v.price || !v.hours || names.some((n) => !Number.isFinite(v[n]) || v[n] < 0)) {
-        err.textContent = 'Add the task, who it is for, a price above 0 and the hours for one job. Other numbers cannot be below 0.';
+        err.textContent = 'Add the task, who it is for, a price above 0 and the hours for one job. Type numbers only, without commas or ₹, and none below 0.';
         err.hidden = false;
         out.hidden = true;
         return;

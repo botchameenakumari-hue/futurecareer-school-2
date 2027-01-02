@@ -11,7 +11,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Hours to produce it a month<input name="work" type="number" inputmode="decimal" min="0" /></label>
       <label>Hours for calls and messages a month<input name="comms" type="number" inputmode="decimal" min="0" /></label>
       <label>Monthly direct costs for this client (₹)<input name="costs" type="number" inputmode="decimal" min="0" /></label>
-      <label>Your floor per hour (₹)<input name="floor" type="number" inputmode="decimal" min="0" /></label>
+      <label>Least you accept per hour, your floor (₹)<input name="floor" type="number" inputmode="decimal" min="0" /></label>
       <label>Margin above the floor (%)<input name="margin" type="number" inputmode="decimal" min="0" value="30" /></label>
       <label>Extra hours if the client asks for more<input name="extra" type="number" inputmode="decimal" min="0" /></label>
       <label>Hours of one-time setup<input name="setup" type="number" inputmode="decimal" min="0" /></label>
@@ -35,7 +35,9 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('retainer', { out: '8 short videos and 1 monthly report', work: '18', comms: '4', costs: '1500', floor: '800', margin: '30', extra: '8', setup: '6', notice: '30', avail: '100' }, (value, num) => {
-    if (!value('out') || !num('work') || !num('floor')) return 'Add what you deliver, the hours to produce it and your floor per hour.';
+    const badBox = [...document.querySelectorAll('#retainer input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
+    if (!value('out') || !num('work') || !num('floor')) return 'Add what you deliver, the hours to produce it and the least you accept per hour. Type numbers only, without commas or ₹.';
     const round = (v) => Math.ceil(v / 500) * 500;
     const hours = num('work') + num('comms');
     const fee = round((hours * num('floor') + num('costs')) * (1 + num('margin') / 100));

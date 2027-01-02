@@ -56,6 +56,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     own: 'assign',
     income: '45000',
   }, (value, num) => {
+    const badBox = [...document.querySelectorAll('#retainer-agreement-builder input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const me = value('me');
     const client = value('client');
     const work = value('work').split('\n').map((l) => l.trim()).filter(Boolean);
@@ -65,7 +67,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     if (!value('start')) return 'Add the start date.';
     if (!work.length) return 'List at least one piece of monthly work.';
     if (!value('limit')) return 'Set a monthly limit. Without one, the client can keep adding work for the same fee.';
-    if (fee <= 0) return 'Add a monthly fee above zero.';
+    if (fee <= 0) return 'Add a monthly fee above zero, as a number only, without commas or ₹.';
     if (!Number.isInteger(billday) || billday < 1 || billday > 28) return 'Pick a bill day from 1 to 28, so every month has that date.';
     for (const [n, label] of [['paydays', 'the days to pay'], ['reply', 'the reply time'], ['notice', 'the notice days'], ['review', 'the review months']]) {
       if (value(n) === '' || Number(value(n)) < 0 || !Number.isInteger(Number(value(n)))) return `Add ${label} as a whole number.`;

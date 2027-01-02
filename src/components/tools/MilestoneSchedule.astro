@@ -10,7 +10,7 @@ const stageNumbers = [1, 2, 3, 4];
     <div class="fx-grid">
       <label>Client or project name<input name="client" autocomplete="off" placeholder="Sunrise Coaching Centre" /></label>
       <label>Total price (₹)<input name="total" type="number" min="1" inputmode="numeric" /></label>
-      <label>Deposit before work (%)<input name="dep" type="number" min="0" max="99" inputmode="numeric" /></label>
+      <label>Deposit before work (%, blank if none)<input name="dep" type="number" min="0" max="99" inputmode="numeric" /></label>
       <label>Days the client has to check each stage<input name="review" type="number" min="0" inputmode="numeric" /></label>
       <label>Days to pay after approval<input name="due" type="number" min="0" inputmode="numeric" /></label>
       <label>Most unpaid work you could afford to lose (₹, optional)<input name="loss" type="number" min="0" inputmode="numeric" /></label>
@@ -51,6 +51,8 @@ const stageNumbers = [1, 2, 3, 4];
     name2: 'Full setup, tested on 20 student records', pay2: '30', work2: '50',
     name3: 'Handover note and one training call', pay3: '20', work3: '20',
   }, (value) => {
+    const badBox = [...document.querySelectorAll('#milestones input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const n = (k) => (value(k) === '' ? NaN : Number(value(k)));
     const stages = [1, 2, 3, 4]
       .filter((i) => value(`name${i}`) || value(`pay${i}`) || value(`work${i}`))
@@ -59,7 +61,8 @@ const stageNumbers = [1, 2, 3, 4];
     const review = n('review'), due = n('due'), loss = n('loss');
     if (!client) return 'Add the client or project name.';
     if (!(review >= 1) || !(due >= 0)) return 'Give the client at least 1 day to check, and enter the days to pay (0 means on approval).';
-    const total = n('total'), dep = n('dep');
+    const total = n('total'), dep = value('dep') === '' ? 0 : n('dep');
+    if (!(total > 0)) return 'Enter the total price in rupees, as a number only, without commas or ₹.';
     const plan = milestonePlan({ total, dep, stages });
     if (plan.error) return plan.error;
     const lines = plan.rows.map((r, i) => `Stage ${i + 1}: ${r.name}. ${rupees(r.amount)}, ${due > 0 ? `due within ${due} ${due === 1 ? 'day' : 'days'} of approval` : 'due on approval'}.`);

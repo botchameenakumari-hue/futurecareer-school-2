@@ -3,7 +3,7 @@
 
 <section id="education-loan-check" class="elc" aria-labelledby="elc-title">
   <h2 id="elc-title">Is it worth taking your education loan? Check your numbers</h2>
-  <p>Use your lender's quote and pay figures you collected yourself. Amounts are in full rupees, such as 800000 for 8 lakh. Your answers stay in this browser.</p>
+  <p>Use your lender's quote and pay figures you collected yourself. Type amounts in full rupees, such as 800000, or as 8 lakh. Your answers stay in this browser.</p>
 
   <noscript>
     <p><strong>The calculator needs JavaScript. You can still check by hand:</strong></p>
@@ -97,9 +97,12 @@
   const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
   function parseNum(raw: unknown): number | null {
-    const s = String(raw ?? '').replace(/[₹,\s]/g, '');
+    let s = String(raw ?? '').toLowerCase().replace(/[₹,\s%]/g, '').replace(/^rs\.?/, '');
     if (s === '') return null;
-    return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e10 ? Number(s) : NaN;
+    let times = 1;
+    const unit = /^(\d+(?:\.\d+)?)(lakhs?|lacs?|l|crores?|cr)$/.exec(s);
+    if (unit) { s = unit[1]; times = unit[2].startsWith('c') ? 1e7 : 1e5; }
+    return /^\d+(\.\d+)?$/.test(s) && Number(s) * times <= 1e10 ? Number(s) * times : NaN;
   }
 
   // Loan paid out in equal parts at the start of each study year, simple interest until EMIs start.

@@ -31,10 +31,12 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('planner', { trade: 'bike service centre', problem: 'customers forget their service date', result: 'send service reminders on time', times: '10', loss: '800', price: '12000', cost: '1500', hours: '24' }, (value, num) => {
+    const badBox = [...document.querySelectorAll('#planner input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const v = (k) => value(k).trim().replace(/[.!?]+$/, '');
     const trade = v('trade'), problem = v('problem'), result = v('result');
     const price = num('price'), cost = num('cost'), hours = num('hours');
-    if (!trade || !problem || !result || !price || !hours) return 'Fill in the business, problem, result, your price and your hours.';
+    if (!trade || !problem || !result || !price || !hours) return 'Fill in the business, problem, result, your price and your hours. Type numbers only, without commas or ₹.';
     const monthly = num('times') * num('loss');
     const left = price - cost;
     let worth;

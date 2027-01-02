@@ -117,7 +117,7 @@ const groups = [
       const spent = num('cash') + num('hours') * num('rate');
       blocks.push({ h: 'Seat check' });
       if (left <= 0) {
-        blocks.push({ p: `Each sale leaves ${rupees(left)}. Raise the price or cut the cost of each sale before you make anything.` });
+        blocks.push({ p: `${left < 0 ? `Each sale loses ${rupees(-left)}` : 'Each sale leaves nothing'} after its costs. Raise the price or cut the cost of each sale before you make anything.` });
       } else if (spent) {
         const seats = Math.ceil(spent / left);
         blocks.push({ p: `Each sale leaves ${rupees(left)} before tax. You need ${seats.toLocaleString('en-IN')} ${seats === 1 ? 'sale' : 'sales'} to earn back ${rupees(spent)} of cash and time.` });

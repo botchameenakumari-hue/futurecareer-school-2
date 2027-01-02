@@ -41,6 +41,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('aiprice', { job: 'Four blog posts', price: '12000', before: '8', make: '1.5', check: '2.5', other: '2', tools: '2000', jobs: '5', cost: '0', floor: '700', alone: 'no' }, (value, num) => {
+    const money = (v) => (Math.round(v) < 0 ? '-' : '') + rupees(Math.abs(v));
     const price = num('price'), before = num('before'), make = num('make'), check = num('check'), other = num('other'), tools = num('tools'), jobs = num('jobs'), cost = num('cost'), floor = num('floor'), alone = value('alone');
     if (!price || !before || !(make + check) || !floor || !alone) return 'Fill the price, the hours without AI, the hours with AI, your lowest hourly rate and the ten-minute question.';
     if (tools && !jobs) return 'Enter how many jobs a month share your tool fees.';
@@ -67,8 +68,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       { h: head },
       { table: { head: ['Measure', 'Without AI', 'With AI'], rows: [
         ['All hours on the job', `${+oldHours.toFixed(1)}`, `${+newHours.toFixed(1)}`],
-        ['Kept after costs', rupees(price - cost), rupees(price - cost - share)],
-        ['Earned an hour', rupees(oldRate), rupees(newRate)],
+        ['Kept after costs', money(price - cost), money(price - cost - share)],
+        ['Earned an hour', money(oldRate), money(newRate)],
       ] } },
       { p: `Lowest price to take now: ${rupees(floorPrice)}. This is your lowest rate for ${+newHours.toFixed(1)} hours, plus costs and ${rupees(share)} of tool fees. It is a check, not the price to quote.` },
       ...(hourlyBill && !slower ? [{ p: `If you billed by the hour at your old earning rate, this job would now bill about ${rupees(hourlyBill)} instead of ${rupees(price)}.` }] : []),

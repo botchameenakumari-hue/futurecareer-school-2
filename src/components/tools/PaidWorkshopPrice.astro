@@ -51,6 +51,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const badBox = [...form.querySelectorAll('input')].find((i) => i.validity && i.validity.badInput);
+      if (badBox) { err.textContent = `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`; err.hidden = false; out.hidden = true; return; }
       const num = (n) => Math.max(0, Number(f(n).value) || 0);
       const hours = num('prep') + num('sell') + num('teach');
       const rate = num('rate');
@@ -60,7 +62,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       const fee = num('fee') / 100;
       const price = num('price');
       if (!hours || !rate || seats < 1 || fee > 0.5) {
-        err.textContent = 'Add your hours, your least hourly amount and at least one paid seat. Keep the payment fee at 50 or less.';
+        err.textContent = 'Add your hours, your least hourly amount and at least one paid seat. Keep the payment fee at 50 or less. Type numbers only, without commas or ₹.';
         err.hidden = false;
         out.hidden = true;
         return;

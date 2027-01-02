@@ -69,9 +69,11 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const badBox = [...form.querySelectorAll('input')].find((i) => i.validity && i.validity.badInput);
+      if (badBox) return fail(`Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`);
       const num = (n) => Math.max(0, Number(f(n).value) || 0);
       const price = num('price');
-      if (!price) return fail('Add the price of one sale.');
+      if (!price) return fail('Add the price of one sale, as a number only, without commas or ₹.');
       const reached = num('reached');
       const strangers = num('strangers');
       const friends = num('friends');

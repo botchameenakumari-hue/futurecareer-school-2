@@ -35,7 +35,7 @@ const rows = Array.from({ length: 20 }, (_, i) => i + 1);
       <div class="jlp-pair">
         {money.map((field) => (
           <label>{field.label}
-            <input type="number" name={field.name} min="0" step="1" inputmode="numeric" />
+            <input type="text" name={field.name} inputmode="numeric" />
             <span class="jlp-hint">{field.hint}</span>
           </label>
         ))}
@@ -89,8 +89,9 @@ const rows = Array.from({ length: 20 }, (_, i) => i + 1);
   // @ts-nocheck
   /* judge-start */
   function num(value) {
-    if (value === undefined || value === null || String(value).trim() === '') return null;
-    const n = Number(value);
+    const text = String(value ?? '').replace(/[₹,\s]/g, '').replace(/^rs\.?/i, '');
+    if (text === '') return null;
+    const n = Number(text);
     return Number.isFinite(n) && n >= 0 ? n : null;
   }
   const rs = (n) => 'Rs ' + Math.round(n).toLocaleString('en-IN');
@@ -105,7 +106,7 @@ const rows = Array.from({ length: 20 }, (_, i) => i + 1);
     const missing = [];
     if (savings === null && final === null) missing.push('your savings (0 is an answer)');
     if (costs === null || costs + emi === 0) missing.push('your essential monthly costs');
-    if (missing.length) return { band: 'unknown', emi, headline: 'Month count not ready. Add ' + missing.join(' and ') + '.' };
+    if (missing.length) return { band: 'unknown', emi, headline: 'Month count not ready. Add ' + missing.join(' and ') + ', as plain numbers such as 150000.' };
 
     const total = (savings || 0) + (final || 0);
     const gap = costs + emi - income;

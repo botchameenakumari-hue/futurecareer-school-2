@@ -31,7 +31,10 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   const big = (v) => (v >= 1e7 ? `₹${(v / 1e7).toFixed(1)} crore` : rupees(v));
   const years = (gap, saving) => (gap <= 0 ? 'already there' : saving <= 0 ? 'not reached at this saving' : gap / saving / 12 > 60 ? 'over 60 years' : `about ${(gap / saving / 12).toFixed(1)} years`);
   setup('parents', { spend: '90000', help: '20000', yrs: '20', med: '1500000', saved: '1000000', save: '80000' }, (value, num) => {
-    if (!num('spend') || !num('save')) return 'Add your spending and what you save each month.';
+    const badBox = [...document.querySelectorAll('#parents input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
+    if (!num('spend') || !num('save')) return 'Add your household spending and what you save each month. Type numbers only, without commas or ₹.';
+    if (num('help') && !num('yrs')) return 'Add the years you expect to support your parents, so the monthly support can be counted.';
     const own = Math.max(num('spend') * 12 * 30, 1e8), extra = num('help') * 12 * num('yrs') + num('med'), total = own + extra;
     return [
       { h: `Target with your parents included: ${big(total)}` },

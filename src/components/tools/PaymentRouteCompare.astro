@@ -44,9 +44,11 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('paycompare', { amt: '800', per: '2', ref: '95', aname: 'Bank wire', apct: '0', aflat: '25', atax: '0', arate: '93.5', ainr: '500', bname: 'Online service', bpct: '2', bflat: '0', btax: '18', brate: '95', binr: '0' }, (value) => {
+    const badBox = [...document.querySelectorAll('#paycompare input')].find((i) => i.validity && i.validity.badInput);
+    if (badBox) return `Type numbers only, without commas, spaces or ₹, in: ${badBox.closest('label')?.firstChild?.textContent?.trim() || 'a number box'}.`;
     const n = (k) => (value(k) === '' ? NaN : Number(value(k)));
     const amt = n('amt'), per = n('per'), ref = n('ref');
-    if (!(amt > 0)) return 'Enter the payment amount in US dollars.';
+    if (!(amt > 0)) return 'Enter the payment amount in US dollars, as a number only, without commas or $.';
     if (!(per >= 1)) return 'Enter how many such payments you get in a month.';
     if (value('ref') !== '' && !(ref > 0)) return 'Check the mid-market rate, or leave that box empty.';
     const routes = [];
