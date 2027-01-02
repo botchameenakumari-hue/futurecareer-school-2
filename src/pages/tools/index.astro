@@ -1,0 +1,149 @@
+---
+import BookView from '../../components/BookView.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import BusinessPerspectiveNote from '../../components/BusinessPerspectiveNote.astro';
+import { BLOG_CATEGORIES, BLOG_PUBLISHED_POSTS } from '../../config/blog';
+import { GUIDE_HELPER_PAGES, TOOL_CATALOG, TOOL_TOPICS } from '../../config/toolPages';
+
+const title = 'Free Career Tools and Calculators for India';
+const description = `${TOOL_CATALOG.length} free tools for students, parents and working professionals: course finders, CGPA and loan calculators, salary, notice period, savings and freelance pricing. Private, no sign-up.`;
+const canonical = 'https://futurecareerschool.com/tools/';
+
+const topics = TOOL_TOPICS.map((topic) => ({
+  ...topic,
+  tools: TOOL_CATALOG.filter((tool) => tool.topic === topic.id),
+})).filter((topic) => topic.tools.length > 0);
+
+const guideGroups = BLOG_CATEGORIES.map((category) => ({
+  ...category,
+  posts: BLOG_PUBLISHED_POSTS.filter((post) => GUIDE_HELPER_PAGES.includes(`${post.categorySlug}/${post.slug}`) && post.categorySlug === category.slug),
+})).filter((group) => group.posts.length > 0);
+const guideCount = guideGroups.reduce((sum, group) => sum + group.posts.length, 0);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://futurecareerschool.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Free tools', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: canonical,
+    inLanguage: 'en-IN',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: TOOL_CATALOG.length,
+      itemListElement: TOOL_CATALOG.map((tool, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: tool.name,
+        url: `https://futurecareerschool.com${tool.href}`,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout title={`${title} | Future Career School`} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <Nav activePage="tools" />
+  <BusinessPerspectiveNote />
+  <main id="main" class="th">
+    <header class="th-hero">
+      <div class="container">
+        <nav class="th-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Free tools</span></nav>
+        <h1>Free career tools and <span>calculators</span></h1>
+        <p class="th-lead">Work out a real number or a next step from your own answers: which course fits your subjects, what a loan will cost, your in-hand salary, your last working day, or the rate you should charge. Each tool is free and works in your browser. What you type stays on your device.</p>
+        <p class="th-lead th-small">Looking for a test about your interests, aptitude or skills? Try the <a href="/services/assessments/">free career and skill assessments</a>.</p>
+        <nav class="th-jump" aria-label="Tool topics">
+          {topics.map((topic) => <a href={`#${topic.id}`}>{topic.title}</a>)}
+          <a href="#inside-guides">Helpers inside our guides</a>
+        </nav>
+      </div>
+    </header>
+
+    {topics.map((topic) => (
+      <section class="th-topic" id={topic.id} aria-labelledby={`${topic.id}-title`}>
+        <div class="container">
+          <h2 id={`${topic.id}-title`}>{topic.title}</h2>
+          <p class="th-intro">{topic.intro}</p>
+          <ul class="th-grid">
+            {topic.tools.map((tool) => (
+              <li class="th-card">
+                <a href={tool.href}><strong>{tool.name}</strong></a>
+                <p>{tool.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <section class="th-topic" id="inside-guides" aria-labelledby="inside-guides-title">
+      <div class="container">
+        <h2 id="inside-guides-title">Helpers inside our guides</h2>
+        <p class="th-intro">{guideCount} guides answer one situation step by step and include a small helper, such as a message builder, a checklist or a quick check. Open a topic to find yours.</p>
+        {guideGroups.map((group) => (
+          <details class="th-guides">
+            <summary>{group.title} <span>({group.posts.length})</span></summary>
+            <ul>
+              {group.posts.map((post) => (
+                <li><a href={`/blog/${post.categorySlug}/${post.slug}/`}>{post.title}</a></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="th-topic th-help">
+      <div class="container">
+        <h2>Want a person to check your answer?</h2>
+        <p class="th-intro">A tool gives you a number. If the decision is big, such as a stream, a course, a loan or a job change, talk it through with a counsellor before you pay or sign.</p>
+        <a class="th-btn" href="/services/career-counselling-and-career-guidance/">Get career guidance</a>
+      </div>
+    </section>
+  </main>
+  <BookView />
+  <Footer />
+</BaseLayout>
+
+<style>
+  .th { color: var(--text, #f2f4f3); }
+  .th .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+  .th-hero { padding: 1.5rem 0 2rem; }
+  .th-crumbs { display: flex; gap: .55rem; flex-wrap: wrap; color: rgba(255,255,255,.7); font-size: .85rem; margin-bottom: 1.2rem; }
+  .th-crumbs a { color: #8de4d8; text-decoration: underline; text-underline-offset: 2px; }
+  .th-hero h1 { max-width: 820px; margin: 0 0 1rem; line-height: 1.15; }
+  .th-hero h1 span { color: var(--gold, #e5b84a); }
+  .th-lead { max-width: 760px; font-size: 1.1rem; line-height: 1.7; margin: 0 0 1rem; }
+  .th-small { font-size: 1rem; }
+  .th-lead a, .th-intro a { color: #8de4d8; }
+  .th-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .th-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .9rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #f5d98c; text-decoration: none; font-size: .95rem; }
+  .th-jump a:hover, .th-jump a:focus-visible { border-color: #e5b84a; }
+  .th-topic { padding: 2.25rem 0; scroll-margin-top: 90px; border-top: 1px solid rgba(255,255,255,.08); }
+  .th-topic h2 { margin: 0 0 .4rem; }
+  .th-intro { max-width: 760px; margin: 0 0 1.25rem; line-height: 1.6; color: rgba(255,255,255,.78); }
+  .th-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+  .th-card { border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 1rem 1.1rem; background: rgba(255,255,255,.03); }
+  .th-card a { color: #f5d98c; text-decoration: none; font-size: 1.05rem; line-height: 1.35; display: inline-block; min-height: 44px; }
+  .th-card a:hover, .th-card a:focus-visible { text-decoration: underline; }
+  .th-card p { margin: .2rem 0 0; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.78); overflow-wrap: anywhere; }
+  .th-guides { border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 0 1rem; margin-bottom: .75rem; }
+  .th-guides summary { cursor: pointer; padding: .9rem 0; font-weight: 700; min-height: 44px; }
+  .th-guides summary span { font-weight: 400; opacity: .7; }
+  .th-guides ul { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 1.5rem; }
+  .th-guides li a { display: block; padding: .55rem 0; color: #8de4d8; }
+  .th-btn { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem 1.2rem; border-radius: 999px; background: #e5b84a; color: #1a1405; font-weight: 700; text-decoration: none; }
+  @media (max-width: 720px) {
+    .th-lead { font-size: 1rem; }
+  }
+</style>

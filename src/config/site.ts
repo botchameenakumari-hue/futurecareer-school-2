@@ -2,6 +2,7 @@ import { SKILL_TEST_BUNDLES } from './skillTests';
 import { ASSESSMENT_PAGE_ROUTE_CONFIG } from './assessmentPages';
 import { discoverRoutes } from './discoverRoutes';
 import { BLOG_CATEGORIES, BLOG_PUBLISHED_POSTS } from './blog';
+import { MOVED_TOOL_PAGES } from './toolPages';
 
 export const SITE_NAME = 'Future Career School';
 export const SITE_URL = 'https://futurecareerschool.com';
@@ -462,6 +463,12 @@ export const LIVE_INDEXABLE_ROUTES = ([
     changefreq: 'monthly',
     priority: '0.7',
   },
+  { path: '/tools', changefreq: 'weekly', priority: '0.85' },
+  ...MOVED_TOOL_PAGES.map((page) => ({
+    path: `/tools/${page.slug}`,
+    changefreq: 'monthly' as const,
+    priority: '0.8',
+  })),
   {
     path: '/tools/career-route-finder',
     changefreq: 'monthly',

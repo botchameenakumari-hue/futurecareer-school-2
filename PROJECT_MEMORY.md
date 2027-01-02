@@ -668,3 +668,9 @@ If context is tight, remember this:
 - Fixed across 882 blog pages: audience-matched service links, page-narration removal, money-check sections, heavy paragraph splits, 88 search titles trimmed to 75, first-third service line, first FAQ open.
 - Rules were updated in BLOG_WRITING_PROMPT.md (end section) and BLOG_WRITING_PROMPT_FOLLOWUP.md so the fixes persist for future pages.
 - Who-pays sections were written per page on 298 pages. Open items for the owner: confirm struck-through prices are real; decide the four questions and three proofs wording; most rewritten pages carry no sourced figures.
+
+## Free tools parent page (2 January 2027)
+
+- `/tools/` is the parent of every calculator, planner, checker and tool-style test. The hub lists tools by topic from `src/config/toolPages.ts` and is linked from the main navigation, the mobile menu, the footer and Career resources.
+- 38 tool-first pages moved from `/blog/<category>/<slug>/` to `/tools/<slug>/` with one-hop 301s. Advice articles with a helper inside stay in the blog and are listed on the hub. Assessments stay at `/services/assessments/`.
+- Add a new tool to `TOOL_CATALOG` in `src/config/toolPages.ts`. Full reasoning: `docs/tools-parent-page-decision-2027-01-02.md`.

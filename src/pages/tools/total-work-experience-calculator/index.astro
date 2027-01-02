@@ -1,0 +1,292 @@
+---
+import WorkExperienceCalculator from '../../../components/tools/WorkExperienceCalculator.astro';
+import BlogPostLayout from '../../../layouts/BlogPostLayout.astro';
+
+const title = 'Total work experience calculator: several jobs, overlaps and gaps';
+const seoTitle = 'Total Work Experience Calculator: Several Jobs and Gaps';
+const description =
+  'Total work experience calculator for several jobs: overlapping dates count once, gaps are listed, and you get years, months, days and a resume line.';
+const canonical = 'https://futurecareerschool.com/tools/total-work-experience-calculator/';
+const publishedDateISO = '2026-12-27';
+const publishedDateLabel = '27 December 2026';
+const authorName = 'Shivanshi Sehgal';
+const authorUrl = 'https://futurecareerschool.com/about/shivanshi-sehgal/';
+const authorRole = 'Career researcher and writer';
+const salesHref = '/services/career-counselling-and-career-guidance/career-counselling-for-working-professionals/';
+const salesLabel = 'Get Career Counselling for Working Professionals';
+
+const jumpLinks = [
+  { id: 'experience-calculator', label: 'Calculate your total' },
+  { id: 'counting-rule', label: 'The counting rule' },
+  { id: 'resume-line', label: 'What goes on the resume' },
+  { id: 'proof', label: 'Check before you send it' },
+  { id: 'years', label: 'What your years are worth' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const rules = [
+  { name: 'Both ends count', text: 'The first and last working days are both included. 1 January to 31 December of one year is exactly 1 year.' },
+  { name: 'Shared days count once', text: 'Two jobs on the same dates do not give double experience. Full-time dates are taken first, then internships, then part-time or freelance work.' },
+  { name: 'Gaps are left out', text: 'Time with no job is listed separately and never added to the total.' },
+  { name: 'Spare days', text: 'Each separate stretch is measured in calendar months and days. When spare days from separate stretches are added, every 30 make one month.' },
+  { name: 'Never rounded up', text: '3 years and 11 months stays that way. It does not become 4 years.' },
+];
+
+const formRows = [
+  { asks: 'Total experience', give: 'All kinds of work you are allowed to count, with shared days once.' },
+  { asks: 'Full-time experience', give: 'The full-time figure only.' },
+  { asks: 'Relevant experience', give: 'Only the jobs that match the role. Enter just those in the calculator.' },
+  { asks: 'Experience in months', give: 'Completed months. Drop the spare days.' },
+  { asks: 'Experience as on a date', give: 'Set that date in "Count experience up to".' },
+];
+
+const faqItems = [
+  {
+    q: 'How do I calculate total work experience across several jobs?',
+    a: 'Note the first and last working day of each job, join dates that overlap, then add the separate stretches. Leave out the gaps between them.',
+  },
+  {
+    q: 'Do internships count in total work experience?',
+    a: 'It depends on who is asking. Keep them as a separate figure, and add them to the total only if the form or job notice allows it.',
+  },
+  {
+    q: 'If I had two jobs at the same time, can I add both?',
+    a: 'Not for calendar experience: six months with two jobs is still six months. You can list both roles on your resume with their real dates.',
+  },
+  {
+    q: 'Does notice period count as work experience?',
+    a: 'If you were still employed and working it, count up to your last working day, not the day you resigned. Match that date with your relieving letter.',
+  },
+  {
+    q: 'What if I only know the month I joined or left?',
+    a: 'Find the exact date in your appointment or relieving letter, or ask HR. Until then, enter the last day of your joining month and the first day of your leaving month, so the total is not overstated.',
+  },
+  {
+    q: 'Can I round 2 years 8 months to 3 years?',
+    a: 'No. Write 2 years 8 months, because an employer can check your dates and a rounded figure can look like a false claim.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BlogPostLayout
+  section="tools"
+  answerFirst
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  canonical={canonical}
+  category="job-search"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  jsonLdExtras={[faqJsonLd]}
+  salesHref={salesHref}
+  salesLabel={salesLabel}
+>
+  <p class="lead-para">
+    <strong>A total work experience calculator adds the time from each job's first working day to its last, counts overlapping dates once and leaves gaps out.</strong>
+    Enter your jobs below to get years, months and days, plus a line for your resume.
+  </p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>Keep full-time work, internships and side work as separate figures. The form decides which ones count.</li>
+      <li>Use dates from your letters, and never round the total up.</li>
+      <li><strong>Years get you past a filter. A useful skill with proof is what raises your earning power.</strong> Years alone rarely bring early financial freedom.</li>
+    </ul>
+  </div>
+
+  <p>
+    Stuck on what these years should lead to? <a href="/services/career-counselling-and-career-guidance/career-counselling-for-working-professionals/">Career counselling for working professionals</a> helps you decide which skill and move can unlock high income opportunities, and <a href="/blog/job-search/">Job Search</a> covers offers, exits and applications.
+  </p>
+
+  <WorkExperienceCalculator />
+
+
+  <nav class="we-jump" aria-label="Jump to section">
+    <p><strong>Jump to section</strong></p>
+    <ul>
+      {jumpLinks.map((item) => (
+        <li><a href={`#${item.id}`}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <h2 id="counting-rule">The counting rule behind your total work experience</h2>
+
+  <div class="we-rules">
+    {rules.map((rule) => (
+      <div class="we-card">
+        <p><strong>{rule.name}</strong></p>
+        <p>{rule.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="we-example">
+    <p><strong>An illustration with invented dates, counted up to 31 December 2024.</strong></p>
+    <ul>
+      <li>First full-time job: 1 January 2021 to 30 June 2023.</li>
+      <li>Freelance work: 1 January to 31 December 2023.</li>
+      <li>Second full-time job: 1 January to 30 September 2024.</li>
+    </ul>
+    <p>Full-time experience is 3 years 3 months. Freelance adds only 6 months, because its first 6 months sit inside the first job. So the total is 3 years 9 months, not 4 years 3 months.</p>
+  </div>
+
+  <figure class="step-visual">
+    <img src="/images/blog/job-search/total-work-experience-calculator/total-experience-keep-three-figures-apart.svg" alt="Total experience: keep three figures apart: Full-time (Dates from your letters, gaps left as gaps); Internships (Shown separately); Freelance or side work (With something that proves it); Never (Round up to clear a filter)" width="360" height="344" loading="lazy" decoding="async" />
+    <figcaption>Years pass a filter; a skill with proof sets the price. Two people with four years each can be paid very differently.</figcaption>
+  </figure>
+
+  <h2 id="resume-line">What to write on your resume or application form</h2>
+
+  <p>
+    Read the exact words of the question first. A job or recruitment notice may set its own counting date or leave out some kinds of work, and its rule beats the one above.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>The form asks for</th><th>What to give</th></tr>
+      </thead>
+      <tbody>
+        {formRows.map((row) => (
+          <tr>
+            <td data-label="The form asks for"><strong>{row.asks}</strong></td>
+            <td data-label="What to give">{row.give}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    On the resume, put the total in your summary line and show each job with its month and year. Add one result you can prove, such as "cut reply time from two days to one" (an invented example).
+  </p>
+
+  <p>
+    No full-time job yet? Lead with projects and internships, using <a href="/blog/resume/resume-tips-for-freshers-india/">resume tips for freshers</a>.
+  </p>
+
+  <h2 id="proof">Check your dates before you send the figure</h2>
+
+  <ul>
+    <li><strong>First day:</strong> take it from your appointment or joining letter.</li>
+    <li><strong>Last day:</strong> take it from your relieving or experience letter. Letter missing? See <a href="/blog/job-search/company-not-giving-relieving-letter-what-to-do/">what to do when a company will not give a relieving letter</a>.</li>
+    <li><strong>Internship or freelance work:</strong> keep a certificate, agreement, invoice or payment record.</li>
+    <li><strong>Gaps:</strong> be ready to <a href="/blog/job-search/how-to-explain-a-career-gap-in-resume-and-interview-india/">explain a career gap</a> in two plain sentences.</li>
+  </ul>
+
+  <h2 id="years">The same total can be worth very different pay</h2>
+
+  <p>
+    Two people can both show five years. One learned something harder each year, and the other repeated the first year five times.
+  </p>
+
+  <div class="we-rules">
+    <div class="we-card">
+      <p><strong>Is the job still teaching you?</strong></p>
+      <p>If you have learned almost nothing new in 6 to 12 months and nothing will change, act. Change the role, move sideways, learn a new skill or build a side business within your contract.</p>
+    </div>
+    <div class="we-card">
+      <p><strong>Many short stays?</strong></p>
+      <p>When moving between jobs, try to stay at least two years unless the job is really bad. If a workplace is harming you, put your safety first and plan an exit.</p>
+    </div>
+    <div class="we-card">
+      <p><strong>Pay stuck as years rise?</strong></p>
+      <p>A salary has limits: your hours, the company's pay band for the role and the share of value the company keeps. A skill that moves you closer to customers, revenue or bigger decisions can raise the limit, which more years alone may not.</p>
+    </div>
+  </div>
+
+  <p>
+    Comparing a next role? Weigh learning, closeness to revenue, scope of decisions, people, path upward and pay with the <a href="/blog/job-search/how-to-compare-two-job-offers/">two job offers check</a>.
+  </p>
+
+  <p>
+    Applying but hearing nothing back? Check <a href="/blog/job-search/not-getting-interview-calls-what-to-fix/">what to fix when interview calls do not come</a>.
+  </p>
+
+  <p>To cross-check your dates, sign in to the <a href="https://unifiedportal-mem.epfindia.gov.in/memberinterface/" target="_blank" rel="noopener noreferrer">EPFO member portal</a> and look at your service history, if your jobs had PF. Fix any wrong date with the employer before a background check finds it.</p>
+
+  <h2 id="faq">FAQs</h2>
+
+  {faqItems.map((item) => (
+    <details class="faq-item" open>
+      <summary>{item.q}</summary>
+      <p>{item.a}</p>
+    </details>
+  ))}
+</BlogPostLayout>
+
+<style>
+  .we-jump,
+  .we-example {
+    margin: 1.6rem 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(229, 184, 74, 0.28);
+    border-radius: 16px;
+    background: rgba(229, 184, 74, 0.05);
+  }
+  .we-jump p { margin: 0 0 0.4rem; }
+  .we-jump ul { columns: 2; margin-bottom: 0; }
+
+  .we-rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+  }
+  .we-card {
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    border-top: 3px solid #2dd4bf;
+    background: rgba(45, 212, 191, 0.05);
+  }
+  .we-card:nth-child(even) {
+    border-color: rgba(229, 184, 74, 0.34);
+    border-top-color: #e5b84a;
+    background: rgba(229, 184, 74, 0.05);
+  }
+  .we-card p { margin: 0 0 0.4rem; }
+  .we-card p:last-child { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14.5px;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  td { color: rgba(255, 255, 255, 0.74); }
+
+  .faq-item {
+    margin: 0.7rem 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .faq-item summary { font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+  .faq-item p { margin: 0.5rem 0 0; }
+
+  @media (max-width: 560px) {
+    .we-jump ul { columns: 1; }
+    .we-rules { grid-template-columns: 1fr; }
+  }
+</style>

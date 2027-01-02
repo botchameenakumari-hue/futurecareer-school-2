@@ -1983,12 +1983,28 @@ export default function placePageMedia() {
             else if (entry.name === 'index.html') handle(full);
           }
         };
+        // Tool pages that moved from /blog/<category>/<slug>/ to /tools/<slug>/ keep their article artwork,
+        // which is stored under the old category and slug (see src/config/toolPages.ts).
+        const movedTools = (() => {
+          try {
+            const src = fs.readFileSync(path.resolve('src/config/toolPages.ts'), 'utf8');
+            const block = src.split('export const MOVED_TOOL_PAGES')[1].split('\n];')[0];
+            return new Map([...block.matchAll(/categorySlug: '([^']+)',\s*slug: '([^']+)'/g)].map((m) => [m[2], m[1]]));
+          } catch {
+            return new Map();
+          }
+        })();
         const handle = (file) => {
           let html = fs.readFileSync(file, 'utf8');
           if (html.startsWith('<!doctype html><title>Redirecting')) return;
+          if (/http-equiv="refresh"/i.test(html.slice(0, 2000))) return;
           const route = '/' + path.relative(distDir, path.dirname(file)).split(path.sep).join('/') + '/';
           const original = html;
-          const isBlogPost = /^\/blog\/[^/]+\/[^/]+\/$/.test(route);
+          const movedSlug = route.match(/^\/tools\/([^/]+)\/$/)?.[1];
+          const movedCategory = movedSlug ? movedTools.get(movedSlug) : undefined;
+          // Route used for artwork lookups: the original blog address for moved tool pages.
+          const mediaRoute = movedCategory ? `/blog/${movedCategory}/${movedSlug}/` : route;
+          const isBlogPost = /^\/blog\/[^/]+\/[^/]+\/$/.test(mediaRoute);
           const isService = route.startsWith('/services/');
           const hasServiceMedia = isService && /class="[^"]*bofu-(image|context-visual|diagrams)/.test(html);
           if (isService && hasServiceMedia) {
@@ -1999,10 +2015,10 @@ export default function placePageMedia() {
               stats.service += 1;
             }
           }
-          if (isBlogPost && !route.startsWith('/blog/assessments/')) {
+          if (isBlogPost && !mediaRoute.startsWith('/blog/assessments/')) {
             const hasArticleImages = /<img\b[^>]*\ssrc="(?:https?:\/\/futurecareerschool\.com)?\/images\/blog\//i.test(html);
-            const category = route.split('/')[2];
-            const pageSlug = route.split('/')[3];
+            const category = mediaRoute.split('/')[2];
+            const pageSlug = mediaRoute.split('/')[3];
             const hasReviewedArtworkSet = /data-visual-set="authored"/i.test(html);
             const hasAuthoredCover = /<figure\b[^>]*class="[^"]*\barticle-cover\b[^"]*"[^>]*>[\s\S]*?<\/figure>/i.test(html);
             let hasValidAuthoredSocial = false;
@@ -2056,7 +2072,7 @@ export default function placePageMedia() {
           if (fixed !== html) stats.attrs += 1;
           html = enhanceMobileComparisonTables(fixed);
           if (html !== original) fs.writeFileSync(file, html);
-          if (isBlogPost && !route.startsWith('/blog/assessments/') && (html.includes('data-cover-art=') || /<figure[^>]*class="[^"]*article-live-visual/.test(html))) sequencePages.push({ file, route });
+          if (isBlogPost && !mediaRoute.startsWith('/blog/assessments/') && (html.includes('data-cover-art=') || /<figure[^>]*class="[^"]*article-live-visual/.test(html))) sequencePages.push({ file, route: mediaRoute });
         };
         walk(distDir);
         let sequences = 0;

@@ -73,6 +73,8 @@ for (const file of walk(dist)) {
   if (scope === 'services' && !isService) continue;
   const html = readFileSync(file, 'utf8');
   if (html.startsWith('<!doctype html><title>Redirecting')) continue;
+  // Redirect pages for moved URLs (meta refresh, noindex) have no content to audit.
+  if (/http-equiv="refresh"/i.test(html.slice(0, 2000))) continue;
   pages += 1;
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
   const sourceSectionHeadings = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((match) => normalizeVisibleText(match[1]));

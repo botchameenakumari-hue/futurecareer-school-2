@@ -7,7 +7,7 @@ const html = fs.readFileSync(htmlPath, 'utf8');
 
 const requiredSource = [
   'life-skills-self-assessment',
-  "value: '25'",
+  "value: '30'",
   'Self-management',
   'Everyday organisation',
   'People and boundaries',
@@ -20,7 +20,7 @@ const requiredSource = [
 const missingSource = requiredSource.filter((text) => !source.includes(text));
 const requiredHtml = [
   'Life Skills Self-Assessment | Free Life Skills Test',
-  '25 questions',
+  '30 questions',
   'Self-management',
   'Digital and civic judgement',
   'This is an original self-rating tool',
@@ -32,4 +32,4 @@ if (page.includes('SkillSelfTestPage') === false || missingSource.length || miss
   throw new Error(`Life-skills assessment contract failed. Missing source: ${missingSource.join(', ') || 'none'}; missing output: ${missingHtml.join(', ') || 'none'}.`);
 }
 
-console.log('Life-skills assessment contract passed: distinct 25-question source and built route are present.');
+console.log('Life-skills assessment contract passed: distinct 30-question source (25 statements and 5 situations) and built route are present.');

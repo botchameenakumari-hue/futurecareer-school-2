@@ -7,6 +7,7 @@ import Footer from '../../../components/Footer.astro';
 import BusinessPerspectiveNote from '../../../components/BusinessPerspectiveNote.astro';
 import LinkDirectorySection from '../../../components/LinkDirectorySection.astro';
 import { BLOG_CATEGORIES, BLOG_BASE_PATH, BLOG_PUBLISHED_POSTS } from '../../../config/blog';
+import { MOVED_TOOL_PAGES } from '../../../config/toolPages';
 
 export function getStaticPaths() {
   return BLOG_CATEGORIES.map((c) => ({ params: { category: c.slug } }));
@@ -25,6 +26,7 @@ const categoryPosts = BLOG_PUBLISHED_POSTS.filter((post) => post.categorySlug ==
   b.publishedAtISO.localeCompare(a.publishedAtISO)
 );
 const hasLivePosts = categoryPosts.length > 0;
+const categoryTools = MOVED_TOOL_PAGES.filter((page) => page.categorySlug === meta.slug);
 
 const formatDate = (isoDate: string) =>
   new Intl.DateTimeFormat('en-IN', {
@@ -215,6 +217,24 @@ const jsonLd = [
     </section>
   )}
 
+  {categoryTools.length > 0 && (
+    <section id="category-tools">
+      <div class="container">
+        <h2 class="section-title">Free Calculators for This Topic</h2>
+        <p class="section-sub">Work out your own numbers. <a href="/tools/">See all free tools</a>.</p>
+        <div class="post-grid">
+          {categoryTools.map((page) => (
+            <a class="post-item" href={`/tools/${page.slug}/`} aria-label={`Open ${page.title}`}>
+              <h3>{page.title}</h3>
+              <p>{page.description}</p>
+              <div class="post-link">Open the tool &rsaquo;</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <LinkDirectorySection
     sectionId="category-related-links"
     title="Explore Related Reads and Next Steps"
@@ -247,6 +267,8 @@ const jsonLd = [
 
   #category-intents,
   #category-posts { padding: 5.6rem 0; }
+  #category-tools { padding: 0 0 5.6rem; }
+  #category-tools .section-sub a { color: #8de4d8; }
   #category-posts { background: rgba(255,255,255,.012); }
   .section-title { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; color: #fff; margin-bottom: 1rem; text-align: center; }
   .section-sub { max-width: 820px; margin: 0 auto 2rem; color: rgba(255,255,255,.6); font-size: clamp(15px, 2vw, 17px); line-height: 1.75; text-align: center; }

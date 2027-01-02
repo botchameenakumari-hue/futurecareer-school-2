@@ -1,13 +1,15 @@
 import type { APIRoute } from 'astro';
 import { LIVE_INDEXABLE_ROUTES, SITE_URL } from '../config/site';
 import { BLOG_BASE_PATH, BLOG_PUBLISHED_POSTS, getBlogPostLastModifiedISO } from '../config/blog';
+import { MOVED_TOOL_PAGES, getToolPageLastModifiedISO } from '../config/toolPages';
 
 // Blog posts carry a real publish date and, once rewritten, an update date; use the later one as <lastmod>
 // so crawlers can prioritise recrawling.
 // Other pages have no reliable modified date, so they omit <lastmod> rather than report a wrong one.
-const blogLastmod = new Map(
-  BLOG_PUBLISHED_POSTS.map((post) => [`${BLOG_BASE_PATH}/${post.categorySlug}/${post.slug}/`, getBlogPostLastModifiedISO(post)])
-);
+const blogLastmod = new Map<string, string>([
+  ...BLOG_PUBLISHED_POSTS.map((post) => [`${BLOG_BASE_PATH}/${post.categorySlug}/${post.slug}/`, getBlogPostLastModifiedISO(post)] as const),
+  ...MOVED_TOOL_PAGES.map((page) => [`/tools/${page.slug}/`, getToolPageLastModifiedISO(page)] as const),
+]);
 
 // Every page on this site is emitted by Astro's `directory` build format, so
 // the URL that actually serves without a redirect always carries a trailing

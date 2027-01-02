@@ -8,6 +8,7 @@ import BlogBottomCta from '../components/BlogBottomCta.astro';
 import LinkDirectorySection from '../components/LinkDirectorySection.astro';
 import { BLOG_BASE_PATH, formatBlogDateLabel, getBlogCategory, getBlogPostDates } from '../config/blog';
 import { getRelatedPosts } from '../config/blogRelated';
+import { getToolPageDates } from '../config/toolPages';
 
 export interface Props {
   title: string;
@@ -35,6 +36,8 @@ export interface Props {
   jsonLdExtras?: unknown[];
   salesHref?: string;
   salesLabel?: string;
+  // 'tools' for a calculator or tool page that lives under /tools/ (see src/config/toolPages.ts).
+  section?: 'blog' | 'tools';
 }
 
 const {
@@ -59,11 +62,13 @@ const {
   jsonLdExtras = [],
   salesHref,
   salesLabel,
+  section = 'blog',
 } = Astro.props;
+const isTool = section === 'tools';
 const categoryMeta = getBlogCategory(category);
 // The update date comes from BLOG_PUBLISHED_POSTS (src/config/blog.ts), so the visible date, the schema,
 // the sitemap and the blog listings agree. A page may still pass modifiedAt; the later of the two wins.
-const registryDates = getBlogPostDates(canonical);
+const registryDates = isTool ? getToolPageDates(canonical) : getBlogPostDates(canonical);
 const latestModified = [modifiedAt, registryDates.updatedAtISO]
   .filter((d): d is string => Boolean(d))
   .sort()
@@ -142,8 +147,14 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://futurecareerschool.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `https://futurecareerschool.com${BLOG_BASE_PATH}/` },
-      ...(categoryMeta
+      ...(isTool
+        ? [
+            { '@type': 'ListItem', position: 2, name: 'Free tools', item: 'https://futurecareerschool.com/tools/' },
+            { '@type': 'ListItem', position: 3, name: title, item: canonical },
+          ]
+        : []),
+      ...(isTool ? [] : [{ '@type': 'ListItem', position: 2, name: 'Blog', item: `https://futurecareerschool.com${BLOG_BASE_PATH}/` }]),
+      ...(isTool ? [] : categoryMeta
         ? [
             {
               '@type': 'ListItem',
@@ -170,8 +181,8 @@ const jsonLd = [
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: title,
+    '@type': isTool ? 'WebPage' : 'BlogPosting',
+    ...(isTool ? { name: title } : { headline: title }),
     description,
     url: canonical,
     inLanguage: 'en-IN',
@@ -202,6 +213,22 @@ const jsonLd = [
       url: 'https://futurecareerschool.com',
     },
   },
+  ...(isTool
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: title,
+          url: canonical,
+          description,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Any',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+          inLanguage: 'en-IN',
+        },
+      ]
+    : []),
   ...jsonLdExtras,
 ];
 ---
@@ -217,7 +244,7 @@ const jsonLd = [
   jsonLd={jsonLd}
   noindex={noindex}
 >
-  <Nav activePage="blog" />
+  <Nav activePage={isTool ? 'tools' : 'blog'} />
 
   <main id="blog-post">
     <header class="post-hero">
@@ -225,8 +252,8 @@ const jsonLd = [
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">&rsaquo;</span>
-          <a href={`${BLOG_BASE_PATH}/`}>Blog</a>
-          {categoryMeta && (
+          {isTool ? <a href="/tools/">Free tools</a> : <a href={`${BLOG_BASE_PATH}/`}>Blog</a>}
+          {!isTool && categoryMeta && (
             <>
               <span aria-hidden="true">&rsaquo;</span>
               <a href={`${BLOG_BASE_PATH}/${categoryMeta.slug}/`}>{categoryMeta.title}</a>

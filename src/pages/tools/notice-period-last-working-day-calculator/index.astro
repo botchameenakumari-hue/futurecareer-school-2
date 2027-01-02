@@ -1,0 +1,271 @@
+---
+import LastWorkingDayCalculator from '../../../components/tools/LastWorkingDayCalculator.astro';
+import BlogPostLayout from '../../../layouts/BlogPostLayout.astro';
+
+const title = 'Last working day calculator: notice period in days or months';
+const description =
+  'Last working day calculator for your notice period: days or months, resignation day counted or not, leave set-off. Get your date and an email to HR.';
+const canonical = 'https://futurecareerschool.com/tools/notice-period-last-working-day-calculator/';
+const publishedDateISO = '2026-12-27';
+const publishedDateLabel = '27 December 2026';
+const authorName = 'Shivanshi Sehgal';
+const authorUrl = 'https://futurecareerschool.com/about/shivanshi-sehgal/';
+const authorRole = 'Career researcher and writer';
+const salesHref = '/services/career-counselling-and-career-guidance/career-counselling-for-working-professionals/';
+const salesLabel = 'Get Career Counselling for Working Professionals';
+
+const jumpLinks = [
+  { id: 'lwd-calculator', label: 'Find your date' },
+  { id: 'count', label: 'How days are counted' },
+  { id: 'leave', label: 'Leave during notice' },
+  { id: 'confirm', label: 'Get it confirmed' },
+  { id: 'differs', label: 'HR gives another date' },
+  { id: 'before', label: 'Before you resign' },
+  { id: 'faq', label: 'FAQs' },
+];
+
+const examples = [
+  { notice: '30 days', counts: 'No', last: 'Sunday, 14 February 2027' },
+  { notice: '30 days', counts: 'Yes', last: 'Saturday, 13 February 2027' },
+  { notice: '60 days', counts: 'No', last: 'Tuesday, 16 March 2027' },
+  { notice: '2 months', counts: 'No', last: 'Monday, 15 March 2027' },
+];
+
+const faqItems = [
+  {
+    q: 'How do I calculate my last working day after resignation?',
+    a: 'Take the date you resign, the notice period in your appointment letter and your company rule on whether that day counts. For notice in days, add the days to the resignation date, or one fewer if that date is day 1.',
+  },
+  {
+    q: 'Are weekends and holidays part of the notice period?',
+    a: 'Yes, when notice is counted in calendar days or months. If your letter says working days, weekends and holidays are left out, so ask HR to confirm the date from your company calendar.',
+  },
+  {
+    q: 'Is 2 months notice the same as 60 days?',
+    a: 'Not always. A calendar month can have 28 to 31 days, so the two dates can differ. Use the wording in your letter.',
+  },
+  {
+    q: 'What if my last working day falls on a Sunday or a holiday?',
+    a: 'Ask HR which day you hand over and whether your pay runs to the date in the count. Do not move the date yourself.',
+  },
+  {
+    q: 'Can I leave earlier than this date?',
+    a: 'Only if your employer agrees or your letter lets you pay for the days you do not serve. Get the new date and any amount in writing.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BlogPostLayout
+  section="tools"
+  answerFirst
+  title={title}
+  description={description}
+  canonical={canonical}
+  category="job-search"
+  publishedAt={publishedDateISO}
+  publishedLabel={publishedDateLabel}
+  authorName={authorName}
+  authorUrl={authorUrl}
+  authorRole={authorRole}
+  jsonLdExtras={[faqJsonLd]}
+  salesHref={salesHref}
+  salesLabel={salesLabel}
+>
+  <p class="lead-para">
+    <strong>A last working day calculator adds your notice period to the date you resign, then adjusts for leave your company lets you set off.</strong>
+    Your appointment letter decides the count, including whether the day you resign is day 1.
+  </p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways__label">The short version</p>
+    <ul>
+      <li>If notice starts the next day, resignation date + notice days = last working day.</li>
+      <li>Do not give a new employer a date until HR confirms yours in writing.</li>
+      <li><strong>Leave with a next step that builds a better paid skill</strong> and brings financial freedom closer, not only an exit date.</li>
+    </ul>
+  </div>
+
+  <p>Unsure whether the move itself is right? <a href="/services/career-counselling-and-career-guidance/career-counselling-for-working-professionals/">Career counselling for working professionals</a> can help you test it, and <a href="/blog/job-search/">Job Search</a> has more on offers and exits.</p>
+  <p>Still on probation? Use the <a href="/blog/job-search/can-i-resign-during-probation-period-india/">probation resignation check</a>.</p>
+
+  <LastWorkingDayCalculator />
+
+
+  <nav class="lw-jump" aria-label="Jump to section">
+    <p><strong>Jump to section</strong></p>
+    <ul>
+      {jumpLinks.map((item) => (
+        <li><a href={`#${item.id}`}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <h2 id="count">How the last working day in a notice period is counted</h2>
+
+  <p>Here is one resignation sent on Friday, 15 January 2027, counted four ways. The date is only an example.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Notice</th><th>Resignation day counts?</th><th>Last working day</th></tr>
+      </thead>
+      <tbody>
+        {examples.map((row) => (
+          <tr>
+            <td data-label="Notice"><strong>{row.notice}</strong></td>
+            <td data-label="Resignation day counts?">{row.counts}</td>
+            <td data-label="Last working day">{row.last}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    One day matters when a new job starts the next morning. Check your letter and HR policy for the words "from the date of" and "calendar" or "working" days. Also check whether notice starts when you send the resignation or when it is accepted.
+  </p>
+
+  <p>If it starts on acceptance, or on any other date, enter that date in the calculator as your resignation date. Then correct the resignation date in the email draft before you send it.</p>
+
+  <figure class="step-visual">
+    <img src="/images/blog/job-search/notice-period-last-working-day-calculator/how-your-last-working-day-is-fixed.svg" alt="How your last working day is fixed: Resignation date (The day your written notice reaches HR); Count rule (Does day one start the same or next day?); Add notice (Calendar months and days can differ); Confirm (Get the date from HR in writing)" width="360" height="324" loading="lazy" decoding="async" />
+    <figcaption>A notice period is a good time to finish one piece of work you can describe later, with the problem, your part and the result.</figcaption>
+  </figure>
+
+  <h2 id="leave">Leave during notice can do three different things</h2>
+
+  <div class="lw-cards">
+    <div class="lw-card">
+      <p><strong>Set off against notice</strong></p>
+      <p>Unused leave replaces notice days, so you leave earlier. Count it only after a written yes, and check that the same days are not also paid out.</p>
+    </div>
+    <div class="lw-card">
+      <p><strong>Pushes the date later</strong></p>
+      <p>Some policies add leave taken during notice to the end. Ask to see the rule before you book time off.</p>
+    </div>
+    <div class="lw-card">
+      <p><strong>Counts as notice</strong></p>
+      <p>Approved leave sits inside the notice period and the date stays. Keep the approval.</p>
+    </div>
+  </div>
+
+  <h2 id="confirm">Get your last working day confirmed</h2>
+
+  <ol>
+    <li><strong>Send the resignation in writing</strong> and keep a copy outside your work laptop.</li>
+    <li><strong>Email your counted date to HR</strong> using the draft from the calculator, and ask how they counted it.</li>
+    <li><strong>Plan the handover</strong> backwards from that date: open work, files and the person taking each item.</li>
+    <li><strong>Ask about exit papers</strong> now. If they stall later, see what to do when the <a href="/blog/job-search/company-not-giving-relieving-letter-what-to-do/">relieving letter is not given</a> or the <a href="/blog/job-search/full-and-final-settlement-not-received-india/">final settlement is late</a>.</li>
+  </ol>
+
+  <p>
+    Need to leave before the date? Work out the money with the <a href="/tools/notice-period-buyout-calculator-india/">notice period buyout calculator</a>.</p>
+  <p>Signed a bond? Check <a href="/blog/job-search/can-i-leave-job-with-employment-bond-india/">what leaving with a bond could cost</a>.
+  </p>
+
+  <h2 id="differs">If HR gives you a different date</h2>
+
+  <p>Ask which of these caused the gap, and ask for the line in the letter or policy that says so.</p>
+
+  <ul>
+    <li><strong>Start of notice:</strong> the day you sent it, the next day or the day it was accepted.</li>
+    <li><strong>Length of a month:</strong> a calendar month or a fixed 30 days.</li>
+    <li><strong>Type of days:</strong> calendar days or working days.</li>
+    <li><strong>Leave:</strong> added to the end, set off or left out.</li>
+    <li><strong>Which clause:</strong> notice during probation can differ from notice after confirmation.</li>
+  </ul>
+
+  <p>
+    Reply in writing with your count beside theirs. If money or your relieving letter depends on the gap and you cannot agree, show the letter and the emails to a labour lawyer.
+  </p>
+
+  <h2 id="before">Before you send that resignation</h2>
+
+  <div class="lw-take">
+    <p><strong>Resigning takes a day. Finding a similar job can take months.</strong> If your work is safe and you are paid, line up the next step first.</p>
+    <p>Compare a new role on what it teaches and how close it puts you to customers or revenue. Then look at what you get to decide, the people, the path up and pay.</p>
+    <p>A role that grows a skill people pay well for moves you toward earlier financial freedom faster than a small rise in salary alone. The <a href="/blog/job-search/how-to-compare-two-job-offers/">two job offers check</a> helps.</p>
+    <p>Leaving for your own business? Wait until it has paid you clearly more than your job for six months in a row. Also have at least six months of household costs saved (ideally two to three years), and see how it will keep growing.</p>
+  </div>
+
+  <p>This is general information, not legal advice.</p>
+
+  <p>Your appointment letter is the first thing to read for notice. For the wider law on employment, see the <a href="https://labour.gov.in/labour-codes" target="_blank" rel="noopener noreferrer">labour codes on the Ministry of Labour site</a>, and take legal advice if your case is disputed.</p>
+
+  <h2 id="faq">FAQs</h2>
+
+  {faqItems.map((item) => (
+    <details class="faq-item" open>
+      <summary>{item.q}</summary>
+      <p>{item.a}</p>
+    </details>
+  ))}
+</BlogPostLayout>
+
+<style>
+  .lw-jump,
+  .lw-take {
+    margin: 1.6rem 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(229, 184, 74, 0.28);
+    border-radius: 16px;
+    background: rgba(229, 184, 74, 0.05);
+  }
+  .lw-jump p { margin: 0 0 0.4rem; }
+  .lw-jump ul { columns: 2; margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14.5px;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  td { color: rgba(255, 255, 255, 0.74); }
+
+  .lw-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+  }
+  .lw-card {
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(45, 212, 191, 0.34);
+    border-top-width: 3px;
+    border-radius: 14px;
+    background: rgba(45, 212, 191, 0.05);
+  }
+  .lw-card:nth-child(2) { border-color: rgba(229, 184, 74, 0.4); background: rgba(229, 184, 74, 0.05); }
+  .lw-card:nth-child(3) { border-color: rgba(167, 139, 250, 0.4); background: rgba(167, 139, 250, 0.05); }
+  .lw-card p { margin: 0 0 0.4rem; }
+  .lw-card { transition: transform 0.15s; }
+  .lw-card:hover { transform: translateY(-2px); }
+
+  .faq-item {
+    margin: 0.7rem 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .faq-item summary { font-weight: 600; color: rgba(255, 255, 255, 0.92); }
+  .faq-item p { margin: 0.5rem 0 0; }
+
+  @media (max-width: 640px) {
+    .lw-cards { grid-template-columns: 1fr; }
+    .lw-jump ul { columns: 1; }
+  }
+</style>

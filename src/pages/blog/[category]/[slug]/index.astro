@@ -1,0 +1,30 @@
+---
+// Permanent redirects for tool pages that moved from /blog/<category>/<slug>/ to /tools/<slug>/.
+// Astro writes a small redirect page for each; integrations/htaccess-redirects.mjs turns every one
+// into a real one-hop 301 in .htaccess. Real blog articles are static files and always win over this route.
+import { MOVED_TOOL_PAGES } from '../../../../config/toolPages';
+
+export function getStaticPaths() {
+  return MOVED_TOOL_PAGES.map((page) => ({
+    params: { category: page.categorySlug, slug: page.slug },
+    props: { destination: `/tools/${page.slug}/`, title: page.title },
+  }));
+}
+
+const { destination, title } = Astro.props as { destination: string; title: string };
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="refresh" content={`0;url=${destination}`} />
+  <link rel="canonical" href={`https://futurecareerschool.com${destination}`} />
+  <title>{title} | Future Career School</title>
+</head>
+<body>
+  <p>This tool has moved to <a href={destination}>{destination}</a>.</p>
+  <script is:inline define:vars={{ destination }}>window.location.replace(destination);</script>
+</body>
+</html>

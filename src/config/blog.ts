@@ -9704,15 +9704,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'job-search',
-    slug: 'notice-period-buyout-calculator-india',
-    title: "Notice period buyout calculator India: use the formula in your own letter",
-    description:
-      "Notice period buyout calculator for India: basic or gross pay, notice days, days served and leave. See the formula and copy an early release request.",
-    publishedAtISO: '2026-12-27',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'job-search',
     slug: '30-60-90-day-plan-for-new-job-india',
     title: "30 60 90 day plan for a new job: one page your manager can check",
     description:
@@ -9874,24 +9865,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
-    categorySlug: 'job-search',
-    slug: 'job-application-tracker-free',
-    title: "Job Application Tracker: Free, Shows What to Do Today",
-    description:
-      "Free job application tracker for India: add company, role, route and dates, see what to do today and export CSV. No sign-up. Saved in your browser only.",
-    publishedAtISO: '2026-12-27',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'break-even-calculator-for-small-service-business',
-    title: "Break even calculator for small service business: jobs a month",
-    description:
-      "Break even calculator for small service business: enter costs, price, your pay and hours. See jobs needed a month, if they fit and your maximum loss.",
-    publishedAtISO: '2026-12-27',
-    readTimeMinutes: 6,
-  },
-  {
     categorySlug: 'freelancing-business',
     slug: 'not-getting-freelance-orders-on-fiverr-or-upwork',
     title: "Why am I not getting orders on Fiverr or Upwork? Find the failing step",
@@ -9942,33 +9915,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Company not giving relieving letter: your next step and what to send",
     description:
       "Company not giving your relieving letter? Ask in writing, close what is pending, then escalate. Free tool: your next dated step and a request to copy.",
-    publishedAtISO: '2026-12-27',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'job-search',
-    slug: 'notice-period-last-working-day-calculator',
-    title: "Last working day calculator: notice period in days or months",
-    description:
-      "Last working day calculator for your notice period: days or months, resignation day counted or not, leave set-off. Get your date and an email to HR.",
-    publishedAtISO: '2026-12-27',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'salary-hike-percentage-calculator',
-    title: "Salary Hike Percentage Calculator: Headline vs Fixed Pay",
-    description:
-      "Use this salary hike percentage calculator to see your headline hike, fixed-pay hike, monthly fixed difference before tax and the CTC to ask for.",
-    publishedAtISO: '2026-12-27',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'job-search',
-    slug: 'total-work-experience-calculator',
-    title: "Total work experience calculator: several jobs, overlaps and gaps",
-    description:
-      "Total work experience calculator for several jobs: overlapping dates count once, gaps are listed, and you get years, months, days and a resume line.",
     publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
@@ -10171,15 +10117,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 6,
   },
   {
-    categorySlug: 'skills',
-    slug: 'skill-return-on-time-calculator',
-    title: "Skill Return on Time Calculator: Is It Worth Your Hours?",
-    description:
-      "Free skill return on time calculator. Count learning, selling and working hours, see what each hour really returns, and compare two skills.",
-    publishedAtISO: '2026-12-29',
-    readTimeMinutes: 7,
-  },
-  {
     categorySlug: 'portfolio-proof-of-work',
     slug: 'portfolio-project-ideas-for-sales-skill',
     title: "Portfolio Project Ideas for Sales Skill: 8 Proofs to Build",
@@ -10307,28 +10244,10 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'freelancing-business',
-    slug: 'presumptive-taxation-44ada-calculator-for-freelancers',
-    title: "Presumptive Taxation 44ADA Calculator for Freelancers (2026-27)",
-    description:
-      "Presumptive taxation 44ADA calculator for freelancers, updated for section 58: check your limit, estimate tax for 2026-27 and see what to set aside.",
-    publishedAtISO: '2026-12-29',
-    readTimeMinutes: 6,
-  },
-  {
-    categorySlug: 'freelancing-business',
     slug: 'how-to-receive-international-payments-freelancer-india',
     title: "How to Receive International Payments as a Freelancer in India",
     description:
       "How to receive international payments as a freelancer in India: pick a route, compare what reaches your bank, keep proof of each payment and avoid scams.",
-    publishedAtISO: '2026-12-29',
-    readTimeMinutes: 6,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'discount-request-reply-generator',
-    title: "Discount Request Reply Generator: Trade, Do Not Just Cut",
-    description:
-      "Free discount request reply generator: see what a price cut costs you for each hour, then copy a polite reply that asks for something in return.",
     publishedAtISO: '2026-12-29',
     readTimeMinutes: 6,
   },
@@ -10442,24 +10361,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'freelancing-business',
-    slug: 'freelancer-pipeline-tracker',
-    title: "Freelancer Pipeline Tracker: Will Next Month's Money Arrive?",
-    description:
-      "Free freelancer pipeline tracker: list each job from enquiry to payment, see booked, overdue and quoted money, and your gap for the next 30 days.",
-    publishedAtISO: '2026-12-30',
-    readTimeMinutes: 7,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'freelancer-capacity-planner',
-    title: "Freelancer Capacity Planner: How Many Clients Can I Handle?",
-    description:
-      "Freelancer capacity planner: see how many clients you can handle from your real weekly hours, current work, a heavy week and a 70% planning limit.",
-    publishedAtISO: '2026-12-30',
-    readTimeMinutes: 6,
-  },
-  {
-    categorySlug: 'freelancing-business',
     slug: 'revision-limit-clause-wording',
     title: "Revision Limit Clause Wording: Free Builder and Examples",
     description:
@@ -10505,15 +10406,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'business-ownership',
-    slug: 'paid-workshop-pricing-calculator',
-    title: "Paid Workshop Pricing Calculator: Seat Price and Break-Even",
-    description:
-      "Paid workshop pricing calculator: enter your hours, costs and likely paid seats to get a lowest seat price, a group fee and your break-even point.",
-    publishedAtISO: '2026-12-30',
-    readTimeMinutes: 7,
-  },
-  {
-    categorySlug: 'business-ownership',
     slug: 'sell-templates-online-from-india',
     title: "Sell Templates Online From India: How to Test Demand First",
     description:
@@ -10545,15 +10437,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "How to Hire Your First Freelancer as a Solo Business: Test First",
     description:
       "How to hire your first freelancer as a solo business: hand over one repeat task, pay for a small test and agree it in writing. Free cost and time check.",
-    publishedAtISO: '2026-12-30',
-    readTimeMinutes: 7,
-  },
-  {
-    categorySlug: 'business-ownership',
-    slug: 'subcontracting-margin-calculator-freelance',
-    title: "Subcontracting Margin Calculator for Freelancers: Real Profit",
-    description:
-      "Subcontracting margin calculator for freelance work: count their fee, your checking hours, rework and late client payment to see what you really keep.",
     publishedAtISO: '2026-12-30',
     readTimeMinutes: 7,
   },
@@ -10628,24 +10511,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
       "Service business ideas for salaried professionals that fit after work. Rank your ideas on contract risk, demand and real hourly pay, then test one safely.",
     publishedAtISO: '2026-12-30',
     readTimeMinutes: 8,
-  },
-  {
-    categorySlug: 'business-ownership',
-    slug: 'business-scalability-test-free',
-    title: "Business Scalability Test Free: Can It Double?",
-    description:
-      "Business scalability test free: double your orders on paper and see hours, profit, cash and what breaks first. No sign-up, and figures stay with you.",
-    publishedAtISO: '2026-12-30',
-    readTimeMinutes: 6,
-  },
-  {
-    categorySlug: 'business-ownership',
-    slug: 'month-off-test-for-business-owners',
-    title: "Month Off Test for Business Owners: Can You Leave?",
-    description:
-      "Month off test for business owners: check who covers delivery, money and decisions while you are away, what pays you, and how to build up from one day.",
-    publishedAtISO: '2026-12-30',
-    readTimeMinutes: 7,
   },
   {
     categorySlug: 'business-ownership',
@@ -10756,33 +10621,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 8,
   },
   {
-    categorySlug: 'skills',
-    slug: 'skill-vs-degree-return-calculator',
-    title: "Skill vs Degree Return Calculator: Which Pays Sooner?",
-    description:
-      "Free skill vs degree return calculator for India. Compare money left after fees, loan interest and lost income, and see when a degree catches up.",
-    publishedAtISO: '2026-12-29',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'savings-rate-calculator-years-to-retire-india',
-    title: "Savings Rate Calculator: Years to Retire in India",
-    description:
-      "Find your savings rate and the years to retire in India, with PF counted properly, a ₹10 crore floor check and the rate your target date needs.",
-    publishedAtISO: '2026-12-29',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'how-many-years-to-financial-freedom-calculator-india',
-    title: "Years to Financial Freedom Calculator: India, by Your Income",
-    description:
-      "See how many years your income and spending need to reach financial freedom in India, and what earning more or spending less changes. Free, private.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 5,
-  },
-  {
     categorySlug: 'salary-growth',
     slug: 'esop-vs-higher-salary-how-to-decide-india',
     title: "ESOP vs Higher Salary: How to Decide Before You Accept",
@@ -10802,33 +10640,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'freelancing-business',
-    slug: 'client-concentration-risk-calculator',
-    title: "Client Concentration Risk Calculator: Are You Too Reliant?",
-    description:
-      "Free client concentration risk calculator for freelancers and small firms. See your biggest client share, months of cover and what it takes to fix it.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'client-profitability-calculator',
-    title: "Client Profitability Calculator: What Each Client Pays an Hour",
-    description:
-      "Free client profitability calculator. Rank clients by pay per real hour, including calls, revisions and chasing payment, and see which to keep or reprice.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'monthly-income-goal-to-clients-needed-calculator',
-    title: "Income Goal Calculator: How Many Clients Do You Need?",
-    description:
-      "Turn a monthly income goal into clients needed. Includes monthly retainers, one-off jobs, clients who leave, tax, slow months and the hours you have.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
     slug: 'how-many-people-to-contact-to-get-one-client',
     title: "How Many People to Contact to Get One Client? Calculator",
     description:
@@ -10838,91 +10649,10 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'salary-growth',
-    slug: 'hidden-salary-value-of-job-benefits-calculator',
-    title: "Job Benefits Value Calculator: The Salary You Do Not See",
-    description:
-      "Value employer PF, gratuity, health cover, leave and paid tools, then see what freelancing or a business must bill each hour to match your job.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'salary-growth-vs-saving-more-calculator',
-    title: "Salary Growth vs Saving More: Calculator to Compare Both",
-    description:
-      "Compare cutting spending with raising income, side by side. See savings per year, your freedom target and how long each plan takes in today money.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'how-long-will-my-savings-last-without-a-job-calculator',
-    title: "How Long Will My Savings Last Without a Job? Calculator",
-    description:
-      "Calculate how many months your savings cover without a salary, with EMIs, yearly bills and health cover, and what to do at your number of months.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'ai-future',
-    slug: 'ai-checking-time-calculator',
-    title: "Is AI Saving Me Time? Checking Time Calculator",
-    description:
-      "Test whether AI saves you time once briefing, checking and fixing are counted. Compare up to three real tasks and decide which to hand over.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'skills',
-    slug: 'high-income-skill-test-free',
-    title: "High Income Skill Test (Free): What Is Holding Your Pay Back",
-    description:
-      "Free high income skill test. Check one skill for reliability, proof, buyers, price, delivery time and AI risk, and get the next step that raises pay.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'salary-growth',
     slug: 'how-to-know-if-your-skill-has-a-salary-ceiling',
     title: "Salary Ceiling Check: How to Know If Your Skill Has a Limit",
     description:
       "Check if your skill or job has a salary ceiling. Compare your real pay growth with your costs and the top of your track, and see which limit binds.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'freelance-hourly-rate-calculator-india',
-    title: "Freelance Hourly Rate Calculator India: Find Your Floor",
-    description:
-      "Calculate your freelance hourly floor in rupees from living costs, business costs, tax money and sellable hours. Test a package price against it.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'how-to-price-a-project-calculator',
-    title: "How to Price a Project: Calculator With Three Quote Levels",
-    description:
-      "Price a project from all the hours, costs and risk, check it against what the result is worth, and copy a clear quote with advance and revisions.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'retainer-pricing-calculator-india',
-    title: "Retainer Pricing Calculator India: Set a Fair Monthly Fee",
-    description:
-      "Set a monthly retainer fee from real hours and costs, see what extra requests do to your hourly pay, and copy a clear agreement outline.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'emergency-fund-calculator-for-freelancers-india',
-    title: "Emergency Fund Calculator for Freelancers in India",
-    description:
-      "How big should a freelance emergency fund be? Set it from costs, income swings, client share and payment delay, and plan what to set aside.",
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
@@ -10995,42 +10725,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "When to Stop Learning and Start Selling Your Skill",
     description:
       "Check if you are ready to charge for a skill: finish one task alone, get it checked, make a sample, name buyers. Find the one gap to close.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'financial-freedom-by-age-calculator-india',
-    title: "Financial Freedom at 35 or 40: How Much Money Do You Need?",
-    description:
-      "How much money you need to be financially free at 35, 40 or any age in India, what to save each month and the income that takes.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'inflation-adjusted-retirement-calculator-india',
-    title: "Inflation Adjusted Retirement Calculator India: Future Cost",
-    description:
-      "See what ₹2 lakh a month becomes in 10, 15 or 20 years and the retirement corpus that matches, with your own price rise figure.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'coast-fire-and-barista-fire-calculator-india',
-    title: "Coast FIRE and Barista FIRE Calculator India",
-    description:
-      "Calculate your Coast FIRE and Barista FIRE numbers in rupees, compare them with full financial freedom and see how much rests on returns.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'salary-growth',
-    slug: 'lifestyle-inflation-calculator-salary-hike',
-    title: "Lifestyle Inflation Calculator: What Your Salary Hike Does",
-    description:
-      "See how spending 0, 25, 50 or 100 percent of a salary hike changes your savings and your financial freedom date. Decide before it arrives.",
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 4,
   },
@@ -11108,15 +10802,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'skills',
-    slug: 'skill-stack-generator-for-career',
-    title: "Skill Stack Generator: Build a Career Combination",
-    description:
-      "Build a skill stack in three slots: a core skill, a way to reach buyers and a multiplier. Turn it into one sentence you can test on a buyer.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 4,
-  },
-  {
-    categorySlug: 'skills',
     slug: 'which-skill-can-i-sell-in-3-months',
     title: "Which Skill Can I Sell in 3 Months? Test One Small Job",
     description:
@@ -11171,15 +10856,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   },
   {
     categorySlug: 'freelancing-business',
-    slug: 'niche-selection-test-for-freelancers',
-    title: "Niche Selection Test for Freelancers: Compare Three",
-    description:
-      "Score up to three freelance niches on pain, spending, reach, knowledge and staying power, then get a ten conversation test for the best one.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'freelancing-business',
     slug: 'how-to-offer-a-service-on-whatsapp-without-spamming',
     title: "How to Offer a Service on WhatsApp Without Spamming",
     description:
@@ -11193,24 +10869,6 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Free Trial or Paid Pilot for Your First Client?",
     description:
       "Answer six questions to see whether to offer a small free sample, a paid pilot or neither, with a message that sets the limit in writing.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'value-based-pricing-calculator-for-service',
-    title: "Value Based Pricing Calculator for a Service",
-    description:
-      "Enter what the problem costs a client, the share you can fix and your hours. See a price range above your floor and well below the value.",
-    publishedAtISO: '2026-12-28',
-    readTimeMinutes: 5,
-  },
-  {
-    categorySlug: 'freelancing-business',
-    slug: 'effective-hourly-rate-calculator-freelance',
-    title: "Effective Hourly Rate Calculator for Freelance Jobs",
-    description:
-      "Count selling, revisions, admin and payment chasing to see what each freelance job really paid an hour, and which hours to cut first.",
     publishedAtISO: '2026-12-28',
     readTimeMinutes: 5,
   },
