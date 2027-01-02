@@ -5,11 +5,14 @@ import Nav from '../../../../components/Nav.astro';
 import Footer from '../../../../components/Footer.astro';
 import BlogBottomCta from '../../../../components/BlogBottomCta.astro';
 import LinkDirectorySection from '../../../../components/LinkDirectorySection.astro';
+import { getBlogPostDates } from '../../../../config/blog';
 
 const primaryKeyword = 'is MS in USA worth it India';
 const canonical = 'https://futurecareerschool.com/blog/study-abroad/is-ms-in-usa-worth-it-india/';
 const publishedDateISO = '2026-07-20';
 const publishedDateLabel = '20 July 2026';
+// Update date lives in BLOG_PUBLISHED_POSTS (src/config/blog.ts).
+const { updatedAtISO, updatedLabel } = getBlogPostDates(canonical);
 const authorName = 'Shivanshi Sehgal';
 const authorUrl = 'https://futurecareerschool.com/about/shivanshi-sehgal/';
 const authorRole = 'Career researcher and writer';
@@ -111,7 +114,7 @@ const jsonLd = [
     description:
       'Is MS in USA worth it India: real total cost by university tier, post-MS salary and OPT earning window, honest H1B lottery odds, and a clear-headed comparison against staying in India.',
     datePublished: publishedDateISO,
-    dateModified: publishedDateISO,
+    dateModified: updatedAtISO ?? publishedDateISO,
     mainEntityOfPage: canonical,
     image: {
       '@type': 'ImageObject',
@@ -192,6 +195,7 @@ const jsonLd = [
         <div class="hero-meta">
           <span class="pill hero-pill"><span class="pill-dot"></span>Graduates weighing higher studies abroad</span>
           <span class="date-pill">Published: {publishedDateLabel}</span>
+          {updatedLabel && <span class="date-pill"><time datetime={updatedAtISO}>Updated: {updatedLabel}</time></span>}
           <a class="date-pill date-pill--link" href={authorUrl}>By {authorName}</a>
         </div>
 

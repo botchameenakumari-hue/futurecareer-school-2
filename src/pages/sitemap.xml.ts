@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import { LIVE_INDEXABLE_ROUTES, SITE_URL } from '../config/site';
-import { BLOG_BASE_PATH, BLOG_PUBLISHED_POSTS } from '../config/blog';
+import { BLOG_BASE_PATH, BLOG_PUBLISHED_POSTS, getBlogPostLastModifiedISO } from '../config/blog';
 
-// Blog posts carry a real publish date; use it as <lastmod> so crawlers can prioritise recrawling.
+// Blog posts carry a real publish date and, once rewritten, an update date; use the later one as <lastmod>
+// so crawlers can prioritise recrawling.
 // Other pages have no reliable modified date, so they omit <lastmod> rather than report a wrong one.
 const blogLastmod = new Map(
-  BLOG_PUBLISHED_POSTS.map((post) => [`${BLOG_BASE_PATH}/${post.categorySlug}/${post.slug}/`, post.publishedAtISO])
+  BLOG_PUBLISHED_POSTS.map((post) => [`${BLOG_BASE_PATH}/${post.categorySlug}/${post.slug}/`, getBlogPostLastModifiedISO(post)])
 );
 
 // Every page on this site is emitted by Astro's `directory` build format, so

@@ -6,7 +6,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import BlogBottomCta from '../components/BlogBottomCta.astro';
 import LinkDirectorySection from '../components/LinkDirectorySection.astro';
-import { BLOG_BASE_PATH, getBlogCategory } from '../config/blog';
+import { BLOG_BASE_PATH, formatBlogDateLabel, getBlogCategory, getBlogPostDates } from '../config/blog';
 import { getRelatedPosts } from '../config/blogRelated';
 
 export interface Props {
@@ -61,6 +61,15 @@ const {
   salesLabel,
 } = Astro.props;
 const categoryMeta = getBlogCategory(category);
+// The update date comes from BLOG_PUBLISHED_POSTS (src/config/blog.ts), so the visible date, the schema,
+// the sitemap and the blog listings agree. A page may still pass modifiedAt; the later of the two wins.
+const registryDates = getBlogPostDates(canonical);
+const latestModified = [modifiedAt, registryDates.updatedAtISO]
+  .filter((d): d is string => Boolean(d))
+  .sort()
+  .at(-1);
+const updatedAtISO = latestModified && publishedAt && latestModified > publishedAt ? latestModified : undefined;
+const updatedLabel = updatedAtISO ? formatBlogDateLabel(updatedAtISO) : undefined;
 const currentSlug = canonical.replace(/\/$/, '').split('/').filter(Boolean).at(-1) ?? '';
 
 const AUTHOR_AVATARS: Record<string, string> = {
@@ -167,7 +176,7 @@ const jsonLd = [
     url: canonical,
     inLanguage: 'en-IN',
     ...(publishedAt ? { datePublished: publishedAt } : {}),
-    ...(modifiedAt || publishedAt ? { dateModified: modifiedAt ?? publishedAt } : {}),
+    ...(updatedAtISO || publishedAt ? { dateModified: updatedAtISO ?? publishedAt } : {}),
     ...(ogImage
       ? {
           image: {
@@ -231,6 +240,7 @@ const jsonLd = [
         {(publishedAt || authorName) && (
           <div class="post-meta">
             {publishedAt && <span class="post-meta-pill">Published: {publishedLabel ?? publishedAt}</span>}
+            {updatedLabel && <span class="post-meta-pill"><time datetime={updatedAtISO}>Updated: {updatedLabel}</time></span>}
             {authorName && (
               <a href={authorUrl ?? '#'} class="post-meta-pill post-meta-pill--link post-meta-pill--author">
                 {authorAvatar && <img src={authorAvatar} alt={authorName} title={`${authorName}, career researcher and writer`} class="post-meta-avatar" width="96" height="96" />}

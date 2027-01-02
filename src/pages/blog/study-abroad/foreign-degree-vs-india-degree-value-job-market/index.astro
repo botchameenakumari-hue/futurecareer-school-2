@@ -5,11 +5,14 @@ import Nav from '../../../../components/Nav.astro';
 import Footer from '../../../../components/Footer.astro';
 import BlogBottomCta from '../../../../components/BlogBottomCta.astro';
 import LinkDirectorySection from '../../../../components/LinkDirectorySection.astro';
+import { getBlogPostDates } from '../../../../config/blog';
 
 const primaryKeyword = 'foreign degree vs India degree value in job market';
 const canonical = 'https://futurecareerschool.com/blog/study-abroad/foreign-degree-vs-india-degree-value-job-market/';
 const publishedDateISO = '2026-07-20';
 const publishedDateLabel = '20 July 2026';
+// Update date lives in BLOG_PUBLISHED_POSTS (src/config/blog.ts).
+const { updatedAtISO, updatedLabel } = getBlogPostDates(canonical);
 const authorName = 'Allu Vagdevi';
 const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
 const authorRole = 'Career researcher and writer';
@@ -113,7 +116,7 @@ const jsonLd = [
     description:
       'Foreign degree vs India degree value in job market, sector by sector: where a foreign degree genuinely pays off, where it barely moves the needle, and how skills-first hiring is changing the calculation.',
     datePublished: publishedDateISO,
-    dateModified: publishedDateISO,
+    dateModified: updatedAtISO ?? publishedDateISO,
     mainEntityOfPage: canonical,
     inLanguage: 'en-IN',
     author: {
@@ -187,6 +190,7 @@ const jsonLd = [
         <div class="hero-meta">
           <span class="pill hero-pill"><span class="pill-dot"></span>Students and graduates weighing a foreign degree</span>
           <span class="date-pill">Published: {publishedDateLabel}</span>
+          {updatedLabel && <span class="date-pill"><time datetime={updatedAtISO}>Updated: {updatedLabel}</time></span>}
           <a class="date-pill date-pill--link" href={authorUrl}>By {authorName}</a>
         </div>
 

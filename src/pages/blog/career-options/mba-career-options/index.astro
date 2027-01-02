@@ -1,5 +1,6 @@
 ---
 import BlogPostLayout from '../../../../layouts/BlogPostLayout.astro';
+import { getBlogPostDates } from '../../../../config/blog';
 
 const title = 'MBA career options in India: the doors your first job actually opens';
 const description =
@@ -10,6 +11,8 @@ const seoDescription =
 const canonical = 'https://futurecareerschool.com/blog/career-options/mba-career-options/';
 const publishedDateISO = '2026-09-29';
 const publishedDateLabel = '29 September 2026';
+// Update date lives in BLOG_PUBLISHED_POSTS (src/config/blog.ts).
+const { updatedAtISO, updatedLabel } = getBlogPostDates(canonical);
 const authorName = 'Allu Vagdevi';
 const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
 const authorRole = 'Career researcher and writer';
@@ -341,7 +344,7 @@ const blogJsonLd = {
   headline: title,
   description,
   datePublished: publishedDateISO,
-  dateModified: publishedDateISO,
+  dateModified: updatedAtISO ?? publishedDateISO,
   mainEntityOfPage: canonical,
   author: { '@type': 'Person', name: authorName, url: authorUrl },
   publisher: { '@type': 'Organization', name: 'Future Career School', url: 'https://futurecareerschool.com' },

@@ -6,11 +6,14 @@ import Nav from '../../../../components/Nav.astro';
 import Footer from '../../../../components/Footer.astro';
 import BlogBottomCta from '../../../../components/BlogBottomCta.astro';
 import LinkDirectorySection from '../../../../components/LinkDirectorySection.astro';
+import { getBlogPostDates } from '../../../../config/blog';
 
 const primaryKeyword = 'how to support child during career confusion';
 const canonical = 'https://futurecareerschool.com/blog/parents/how-to-support-child-during-career-confusion/';
 const publishedDateISO = '2026-07-07';
 const publishedDateLabel = '7 July 2026';
+// Update date lives in BLOG_PUBLISHED_POSTS (src/config/blog.ts).
+const { updatedAtISO, updatedLabel } = getBlogPostDates(canonical);
 const authorName = 'Allu Vagdevi';
 const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
 const authorRole = 'Career researcher and writer';
@@ -108,7 +111,7 @@ const jsonLd = [
     description:
       'How to support child during career confusion: notice the signs, name the feeling without judgment, normalize the stage, and navigate with them instead of deciding for them, backed by real adolescent psychology research.',
     datePublished: publishedDateISO,
-    dateModified: publishedDateISO,
+    dateModified: updatedAtISO ?? publishedDateISO,
     mainEntityOfPage: canonical,
     inLanguage: 'en-IN',
     author: {
@@ -186,6 +189,7 @@ const jsonLd = [
         <div class="hero-meta">
           <span class="pill hero-pill"><span class="pill-dot"></span>For parents</span>
           <span class="date-pill">Published: {publishedDateLabel}</span>
+          {updatedLabel && <span class="date-pill"><time datetime={updatedAtISO}>Updated: {updatedLabel}</time></span>}
           <a class="date-pill date-pill--link" href={authorUrl}>By {authorName}</a>
         </div>
 

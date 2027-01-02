@@ -6,11 +6,14 @@ import Nav from '../../../../components/Nav.astro';
 import Footer from '../../../../components/Footer.astro';
 import BlogBottomCta from '../../../../components/BlogBottomCta.astro';
 import LinkDirectorySection from '../../../../components/LinkDirectorySection.astro';
+import { getBlogPostDates } from '../../../../config/blog';
 
 const primaryKeyword = 'starting a business vs job India which is better';
 const canonical = 'https://futurecareerschool.com/blog/freelancing-business/starting-a-business-vs-job-india-which-is-better/';
 const publishedDateISO = '2026-07-21';
 const publishedDateLabel = '21 July 2026';
+// Update date lives in BLOG_PUBLISHED_POSTS (src/config/blog.ts).
+const { updatedAtISO, updatedLabel } = getBlogPostDates(canonical);
 const authorName = 'Allu Vagdevi';
 const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
 const authorRole = 'Career researcher and writer';
@@ -101,7 +104,7 @@ const jsonLd = [
     description:
       'Starting a business vs job India which is better: startup failure figures, the money you need, founder vs employee mindset and how it differs from freelancing.',
     datePublished: publishedDateISO,
-    dateModified: publishedDateISO,
+    dateModified: updatedAtISO ?? publishedDateISO,
     mainEntityOfPage: canonical,
     inLanguage: 'en-IN',
     author: {
@@ -175,6 +178,7 @@ const jsonLd = [
         <div class="hero-meta">
           <span class="pill hero-pill"><span class="pill-dot"></span>Capital, odds, and founder-fit decision map</span>
           <span class="date-pill">Published: {publishedDateLabel}</span>
+          {updatedLabel && <span class="date-pill"><time datetime={updatedAtISO}>Updated: {updatedLabel}</time></span>}
           <a class="date-pill date-pill--link" href={authorUrl}>By {authorName}</a>
         </div>
 

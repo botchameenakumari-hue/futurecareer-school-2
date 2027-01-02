@@ -6,11 +6,14 @@ import Nav from '../../../../components/Nav.astro';
 import Footer from '../../../../components/Footer.astro';
 import BlogBottomCta from '../../../../components/BlogBottomCta.astro';
 import LinkDirectorySection from '../../../../components/LinkDirectorySection.astro';
+import { getBlogPostDates } from '../../../../config/blog';
 
 const primaryKeyword = 'expensive coaching vs skill building which is better for child';
 const canonical = 'https://futurecareerschool.com/blog/parents/expensive-coaching-vs-skill-building-which-is-better-for-child/';
 const publishedDateISO = '2026-07-07';
 const publishedDateLabel = '7 July 2026';
+// Update date lives in BLOG_PUBLISHED_POSTS (src/config/blog.ts).
+const { updatedAtISO, updatedLabel } = getBlogPostDates(canonical);
 const authorName = 'Allu Vagdevi';
 const authorUrl = 'https://futurecareerschool.com/about/allu-vagdevi/';
 const authorRole = 'Career researcher and writer';
@@ -114,7 +117,7 @@ const jsonLd = [
     description:
       'Expensive coaching vs skill building which is better for child: real Kota fee data, JEE/NEET odds, skill-course costs, and a family decision filter for where the money should actually go.',
     datePublished: publishedDateISO,
-    dateModified: publishedDateISO,
+    dateModified: updatedAtISO ?? publishedDateISO,
     mainEntityOfPage: canonical,
     inLanguage: 'en-IN',
     author: {
@@ -191,6 +194,7 @@ const jsonLd = [
         <div class="hero-meta">
           <span class="pill hero-pill"><span class="pill-dot"></span>For parents</span>
           <span class="date-pill">Published: {publishedDateLabel}</span>
+          {updatedLabel && <span class="date-pill"><time datetime={updatedAtISO}>Updated: {updatedLabel}</time></span>}
           <a class="date-pill date-pill--link" href={authorUrl}>By {authorName}</a>
         </div>
 
