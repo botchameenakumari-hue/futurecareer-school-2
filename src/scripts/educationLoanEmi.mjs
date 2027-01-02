@@ -61,13 +61,21 @@ export const ACCRUALS = {
   monthly: 'Added to the loan every month, so unpaid interest earns interest',
 };
 
-/** Reads a typed amount: allows commas, spaces, a rupee sign or Rs. Returns { ok, empty, value }. */
+/** Reads a typed amount: allows commas, spaces, a rupee sign or Rs, a % sign, and lakh, crore or k. Returns { ok, empty, value }. */
 export function parseNumber(text) {
   const raw = String(text == null ? '' : text).trim();
   if (!raw) return { ok: false, empty: true, value: NaN };
-  const cleaned = raw.replace(/[₹,\s]/g, '').replace(/^rs\.?/i, '').replace(/^inr/i, '');
+  let cleaned = raw.replace(/[₹,\s%]/g, '').replace(/^rs\.?/i, '').replace(/^inr/i, '').replace(/\/-$/, '');
+  // People often write amounts as 10 lakh, 10L, 1.5 crore or 50k.
+  let mult = 1;
+  const unit = /(lakhs?|lacs?|l|crores?|cr|k)$/i.exec(cleaned);
+  if (unit && /\d$/.test(cleaned.slice(0, -unit[0].length))) {
+    const u = unit[0].toLowerCase();
+    mult = u.startsWith('l') ? 100000 : u.startsWith('c') ? 10000000 : 1000;
+    cleaned = cleaned.slice(0, -unit[0].length);
+  }
   if (!cleaned || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return { ok: false, empty: false, value: NaN };
-  const value = Number(cleaned);
+  const value = Math.round(Number(cleaned) * mult * 100) / 100;
   if (!Number.isFinite(value)) return { ok: false, empty: false, value: NaN };
   return { ok: true, empty: false, value };
 }

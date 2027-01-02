@@ -159,6 +159,9 @@
       result.innerHTML = out.html;
       addResultTools(result, () => lastText, 'My study abroad check');
       result.hidden = false;
+      result.setAttribute('tabindex', '-1');
+      result.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      result.focus({ preventScroll: true });
       status.textContent = 'Your plan is ready below. Nothing was sent anywhere.';
     } catch (e) {
       const err = e as { msg?: string; key?: string };
@@ -172,4 +175,5 @@
 </script>
 <style is:global>
   .sar{margin:2rem 0;padding:1.5rem;border:1px solid rgba(18,154,141,.4);border-radius:18px;background:rgba(18,154,141,.05)}.sar h2{margin:.2rem 0 .6rem}.sar>p{max-width:800px;line-height:1.65}.sar-note,.sar-status{color:rgba(255,255,255,.68);font-size:.88rem}.sar-form{display:grid;gap:1rem;margin-top:1.2rem}.sar-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.sar-form label{display:grid;gap:.4rem;font-weight:650;font-size:.95rem;align-content:start}.sar-h{font-weight:400;font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.45}.sar-box{margin:0;padding:.9rem;border:1px solid rgba(255,255,255,.2);border-radius:12px}.sar-box legend{padding:0 .4rem;font-weight:700}.sar-box>p{margin:.1rem 0 .8rem}.sar-form input,.sar-form select,.sar-form textarea{width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem;font-weight:400}.sar-form select option{color:#111}.sar-actions{display:flex;gap:.6rem;flex-wrap:wrap}.sar-actions button{min-height:44px;padding:.55rem .95rem;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:inherit;cursor:pointer}.sar-primary{background:#129a8d!important;border-color:#129a8d!important;font-weight:700}.sar-result{margin-top:1.3rem}.sar-lead{padding:1.1rem;border-left:3px solid #2dd4bf;background:rgba(45,212,191,.08)}.sar-lead span{color:#8de4d8;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;overflow-wrap:anywhere}.sar-lead h3{margin:.4rem 0;font-size:1.4rem}.sar-lead p,.sar-grid p,.sar-next li,.sar-money p{line-height:1.6;color:rgba(255,255,255,.78)}.sar-money{margin-top:.8rem;padding:.9rem;border:1px solid rgba(255,255,255,.15);border-radius:10px}.sar-money a{color:#8de4d8}.sar-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}.sar-grid article,.sar-next{padding:.9rem;border:1px solid rgba(255,255,255,.15);border-radius:10px;overflow-wrap:anywhere}.sar-next{margin-top:.8rem;border-color:rgba(229,184,74,.35);background:rgba(229,184,74,.06)}.sar-next h3{margin-top:0}.sar-small{font-size:.88rem}@media(max-width:650px){.sar{padding:1.1rem}.sar-grid,.sar-grid2{grid-template-columns:1fr}}
+  #sar-result{scroll-margin-top:5rem}#sar-result:focus{outline:none}
 </style>

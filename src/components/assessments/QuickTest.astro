@@ -72,8 +72,8 @@ const config = mode === 'aptitude'
   : { pairs: careerPairs, info: riasecInfo };
 const heading = mode === 'aptitude' ? 'Take the free aptitude test now' : 'Take the free career-fit test now';
 const intro = mode === 'aptitude'
-  ? 'Sixteen questions across four skill areas: numerical, verbal, logical and pattern thinking. Answer at a comfortable pace, then see which area is your strongest signal and which careers use it.'
-  : 'Fifteen quick choices. For each pair, pick the activity you would rather spend an afternoon on. You get your top interest areas and the careers that use them.';
+  ? 'Sixteen questions across four skill areas: numerical, verbal, logical and pattern thinking. Tap the answer you think is right and the next question appears. Use Back if you tap the wrong one. At the end you see your score, the right answers and which careers use your strongest area.'
+  : 'Fifteen quick choices. For each pair, tap the activity you would rather spend an afternoon on, even if you like both. There are no right or wrong answers. Use Back if you tap the wrong one. You get your top interest areas and the careers that use them.';
 ---
 
 <section id={sectionId} class="qt-section">
@@ -82,7 +82,7 @@ const intro = mode === 'aptitude'
       <div class="qt-kicker">Free · Works on this page · Nothing is sent anywhere</div>
       <h2>{heading}</h2>
       <p class="qt-intro">{intro}</p>
-      <div class="qt-progress" aria-hidden="true"><span class="qt-bar"></span></div>
+      <div class="qt-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="qt-bar"></span></div>
       <div class="qt-body" aria-live="polite"></div>
       <noscript><p>This test needs JavaScript. Use the full free assessment below instead.</p></noscript>
     </div>
@@ -98,6 +98,8 @@ const intro = mode === 'aptitude'
     const data = JSON.parse(dataEl.textContent || '{}');
     const body = card.querySelector<HTMLElement>('.qt-body')!;
     const bar = card.querySelector<HTMLElement>('.qt-bar')!;
+    const progress = card.querySelector<HTMLElement>('.qt-progress');
+    const setProgress = (pct: number) => { bar.style.width = `${pct}%`; progress?.setAttribute('aria-valuenow', String(Math.round(pct))); };
     const track = (name: string, extra: Record<string, unknown> = {}) => {
       try { (window as any).gtag?.('event', name, { test_mode: data.mode, ...extra }); } catch {}
     };
@@ -108,31 +110,36 @@ const intro = mode === 'aptitude'
     const total = data.mode === 'aptitude' ? data.questions.length : data.pairs.length;
     let started = false;
 
-    function renderQuestion() {
-      bar.style.width = `${(i / total) * 100}%`;
+    const backBtn = () => (i > 0 ? `<div class="qt-nav"><button type="button" class="btn-outline qt-back">Back</button></div>` : '');
+    const picked = (k: number) => (answers[i] === k ? ' aria-pressed="true"' : ' aria-pressed="false"');
+
+    function renderQuestion(focus = false) {
+      setProgress((i / total) * 100);
       if (data.mode === 'aptitude') {
         const q = data.questions[i];
-        body.innerHTML = `<div class="qt-count">Question ${i + 1} of ${total}</div><p class="qt-q">${esc(q.q)}</p><div class="qt-opts">${q.o
-          .map((o: string, k: number) => `<button type="button" class="qt-opt" data-k="${k}">${esc(o)}</button>`)
-          .join('')}</div>`;
+        body.innerHTML = `<div class="qt-count">Question ${i + 1} of ${total}</div><p class="qt-q" tabindex="-1">${esc(q.q)}</p><div class="qt-opts">${q.o
+          .map((o: string, k: number) => `<button type="button" class="qt-opt" data-k="${k}"${picked(k)}><b>${String.fromCharCode(65 + k)}.</b> ${esc(o)}</button>`)
+          .join('')}</div>${backBtn()}`;
       } else {
         const p = data.pairs[i];
-        body.innerHTML = `<div class="qt-count">Choice ${i + 1} of ${total}</div><p class="qt-q">Which would you rather spend an afternoon doing?</p><div class="qt-opts">${p
-          .map((o: string[], k: number) => `<button type="button" class="qt-opt" data-k="${k}">${esc(o[1])}</button>`)
-          .join('')}</div>`;
+        body.innerHTML = `<div class="qt-count">Choice ${i + 1} of ${total}</div><p class="qt-q" tabindex="-1">Which would you rather spend an afternoon doing?</p><div class="qt-opts">${p
+          .map((o: string[], k: number) => `<button type="button" class="qt-opt" data-k="${k}"${picked(k)}>${esc(o[1])}</button>`)
+          .join('')}</div>${backBtn()}`;
       }
       body.querySelectorAll<HTMLButtonElement>('.qt-opt').forEach((b) =>
         b.addEventListener('click', () => {
           if (!started) { started = true; track('quick_test_start'); }
           answers[i] = Number(b.dataset.k);
           i += 1;
-          if (i < total) renderQuestion(); else renderResult();
+          if (i < total) renderQuestion(true); else renderResult();
         }),
       );
+      body.querySelector('.qt-back')?.addEventListener('click', () => { i -= 1; renderQuestion(true); });
+      if (focus) body.querySelector<HTMLElement>('.qt-q')?.focus({ preventScroll: true });
     }
 
     function renderResult() {
-      bar.style.width = '100%';
+      setProgress(100);
       let rows = '';
       let headline = '';
       let explain = '';
@@ -150,7 +157,20 @@ const intro = mode === 'aptitude'
           .map((s) => `<div class="qt-row"><div class="qt-row-label">${esc(data.info[s.a].label)} <strong>${s.right}/${s.n}</strong></div><div class="qt-row-track"><span style="width:${(s.right / s.n) * 100}%"></span></div></div>`)
           .join('');
         headline = `You scored ${overall} out of ${total}.${top.length === 0 ? ' No area had a correct answer in this short sample.' : ` Highest-scoring area${top.length > 1 ? 's' : ''}: ${top.map((t) => data.info[t.a].label).join(' and ')}${top.length > 1 ? ' (tied)' : ''}.`}`;
-        explain = top.map((t) => `<p><strong>${esc(data.info[t.a].label)}</strong> had the highest score in this short quiz. These career examples are prompts for further research, not a prediction of personal fit:</p>${careerList(data.info[t.a].careers)}`).join('');
+        const reading = overall >= 13
+          ? 'You got most questions right. Your reasoning in these four areas looks steady on this short set.'
+          : overall >= 8
+            ? 'You got about half or more right. Look at the questions you missed below: most can be learned with a little practice.'
+            : 'You got fewer than half right. That is common on a first try, and it is a place to practise, not a limit. Check the right answers below and try again in a few days.';
+        const missed = data.questions
+          .map((q: any, idx: number) => ({ q, idx }))
+          .filter((x: any) => answers[x.idx] !== x.q.a);
+        const review = missed.length
+          ? `<details class="qt-review"><summary>See the ${missed.length} question${missed.length > 1 ? 's' : ''} you missed and the right answer${missed.length > 1 ? 's' : ''}</summary><ol>${missed
+              .map((x: any) => `<li><p>${esc(x.q.q)}</p><p>Your answer: ${esc(x.q.o[answers[x.idx]])}. Right answer: <strong>${esc(x.q.o[x.q.a])}</strong></p></li>`)
+              .join('')}</ol></details>`
+          : '<p>You answered every question correctly.</p>';
+        explain = `<p>${esc(reading)}</p>${review}` + top.map((t) => `<p><strong>${esc(data.info[t.a].label)}</strong> had the highest score in this short quiz. These career examples are prompts for further research, not a prediction of personal fit:</p>${careerList(data.info[t.a].careers)}`).join('');
         explain += `<p class="qt-note">${esc(data.scaleRule)}</p>`;
         explain += `<p class="qt-note">Sixteen questions give a first signal, not a diagnosis. A lower area is a place to practise, not a limit. Use the full assessment for a wider report and then compare routes before you commit money or time.</p>`;
       } else {
@@ -163,13 +183,15 @@ const intro = mode === 'aptitude'
           .map((l) => `<div class="qt-row"><div class="qt-row-label">${esc(data.info[l].label)} <strong>${tally[l]}/5</strong></div><div class="qt-row-track"><span style="width:${(tally[l] / 5) * 100}%"></span></div></div>`)
           .join('');
         headline = leaders.length === 0 ? 'This set of choices did not produce a leading interest area.' : `Your highest-scoring interest area${leaders.length > 1 ? 's' : ''}: ${leaders.map((l) => data.info[l].label).join(' + ')}${leaders.length > 1 ? ' (tied)' : ''}.`;
-        explain = leaders.map((l) => `<p><strong>${esc(data.info[l].label)}</strong> came up most often in this short choice set. These career examples are prompts for further research, not a prediction of personal fit:</p>${careerList(data.info[l].careers)}`).join('');
+        explain = '<p>Each area appeared in five of your choices, so a score of 5 out of 5 means you picked it every time it came up. Higher numbers show where your interest is strongest.</p>';
+        explain += leaders.map((l) => `<p><strong>${esc(data.info[l].label)}</strong> came up most often in this short choice set. These career examples are prompts for further research, not a prediction of personal fit:</p>${careerList(data.info[l].careers)}`).join('');
         explain += `<p class="qt-note">${esc(data.scaleRule)}</p>`;
         explain += `<p class="qt-note">Interests show where work may feel natural. They do not show whether you will earn well there. Check each direction against market demand and your own proof of work before choosing.</p>`;
       }
-      body.innerHTML = `<div class="qt-result"><h3>${esc(headline)}</h3>${rows}${explain}
+      body.innerHTML = `<div class="qt-result"><h3 tabindex="-1">${esc(headline)}</h3>${rows}${explain}
         <div class="qt-actions"><a class="btn-gold" href="${esc(data.fullTestHref)}">${esc(data.fullTestLabel)}</a><button type="button" class="btn-outline qt-again">Retake</button></div></div>`;
-      body.querySelector('.qt-again')?.addEventListener('click', () => { i = 0; answers.length = 0; renderQuestion(); });
+      body.querySelector('.qt-again')?.addEventListener('click', () => { i = 0; answers.length = 0; renderQuestion(true); });
+      body.querySelector<HTMLElement>('.qt-result h3')?.focus({ preventScroll: true });
       track('quick_test_complete');
     }
 
@@ -190,6 +212,15 @@ const intro = mode === 'aptitude'
   .qt-card :global(.qt-opts) { display: grid; gap: 10px; }
   .qt-card :global(.qt-opt) { text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #fff; font: inherit; line-height: 1.5; cursor: pointer; transition: border-color .15s, background .15s; min-height: 48px; }
   .qt-card :global(.qt-opt:hover), .qt-card :global(.qt-opt:focus-visible) { border-color: var(--gold, #e5b84a); background: rgba(229,184,74,.08); outline: none; }
+  .qt-card :global(.qt-opt[aria-pressed="true"]) { border-color: var(--gold, #e5b84a); background: rgba(229,184,74,.14); }
+  .qt-card :global(.qt-opt b) { color: var(--gold, #e5b84a); margin-right: 4px; }
+  .qt-card :global(.qt-nav) { margin-top: 14px; }
+  .qt-card :global(.qt-back) { min-height: 44px; }
+  .qt-card :global(.qt-q:focus), .qt-card :global(.qt-result h3:focus) { outline: none; }
+  .qt-card :global(.qt-review) { margin-top: 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 12px 14px; }
+  .qt-card :global(.qt-review summary) { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; color: #fff; }
+  .qt-card :global(.qt-review ol) { margin: 8px 0 0; padding-left: 1.2rem; }
+  .qt-card :global(.qt-review li p) { margin: 6px 0 0; }
   .qt-card :global(.qt-result h3) { font-size: clamp(1.1rem, 2.6vw, 1.4rem); line-height: 1.5; margin: 0 0 16px; }
   .qt-card :global(.qt-row) { margin-bottom: 12px; }
   .qt-card :global(.qt-row-label) { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 5px; color: rgba(255,255,255,.85); }

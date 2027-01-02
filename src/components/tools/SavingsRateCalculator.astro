@@ -13,8 +13,8 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       <label>Saved or invested from take-home (₹)<input name="saved" type="number" inputmode="numeric" min="0" /></label>
       <label>Of that, kept for a child, car or wedding (₹)<input name="goal" type="number" inputmode="numeric" min="0" /></label>
       <label>Savings already kept for your free years, total (₹)<input name="have" type="number" inputmode="numeric" min="0" /></label>
-      <label>Yearly return above price rise (%)<input name="ret" type="number" inputmode="decimal" min="-5" max="8" step="0.5" value="0" /></label>
-      <label>Years in which you want to retire<input name="n" type="number" inputmode="numeric" min="1" max="60" value="20" /></label>
+      <label>Yearly return above price rise (%, start at 0)<input name="ret" type="number" inputmode="decimal" min="-5" max="8" step="0.5" value="0" /></label>
+      <label>Retire in how many years from now?<input name="n" type="number" inputmode="numeric" min="1" max="60" value="20" /></label>
     </div>
     <div class="fx-actions">
       <button type="submit" class="fx-primary">Show my savings rate</button>
@@ -53,6 +53,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const unreadable = [...form.elements].find((x) => x.validity && x.validity.badInput);
+      if (unreadable) {
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        err.textContent = `Please check "${name}": type numbers only, without commas or the ₹ sign.`;
+        err.hidden = false;
+        out.hidden = true;
+        unreadable.focus();
+        return;
+      }
       const d = {};
       ['pay', 'pf', 'epf', 'saved', 'goal', 'have', 'ret', 'n'].forEach((k) => (d[k] = Number(f(k).value || 0)));
       let bad = '';

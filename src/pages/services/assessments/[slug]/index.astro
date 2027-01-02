@@ -105,7 +105,15 @@ const relevantAssessmentTargets = expandedAssessmentTargets
     isHolistic: HOLISTIC_ASSESSMENT_TARGETS.has(id),
     ...ASSESSMENT_TARGETS[id],
   }))
-  .sort((a, b) => Number(b.isHolistic) - Number(a.isHolistic));
+  // The test the page is named after comes first when it is a narrow test, so a
+  // person looking for it finds it straight away; the fuller tests follow.
+  .map((item) => ({ ...item, isOwn: item.id === page.target && !item.isHolistic }))
+  .sort((a, b) => Number(b.isOwn) - Number(a.isOwn) || Number(b.isHolistic) - Number(a.isHolistic));
+// Show a few choices at once; the rest sit behind a "more" toggle so the list
+// does not overwhelm anyone.
+const CHOICES_SHOWN = 4;
+const shownAssessmentTargets = relevantAssessmentTargets.slice(0, CHOICES_SHOWN);
+const moreAssessmentTargets = relevantAssessmentTargets.slice(CHOICES_SHOWN);
 // What each holistic assessment adds on top of the narrower test the
 // visitor actually searched for - used to confirm, by name, that whatever
 // they came here for is still covered before asking them to take a longer
@@ -117,9 +125,8 @@ const HOLISTIC_EXTRA_COPY: Partial<Record<AssessmentTargetId, string>> = {
   professionals: 'pivot feasibility, income leverage, leadership potential, AI and automation risk, and a 30-day and 90-day action plan',
 };
 const holisticConfirmationNote = (item: (typeof relevantAssessmentTargets)[number]) => {
-  const extra = HOLISTIC_EXTRA_COPY[item.id] ?? 'a lot more depth';
-  const whatTheyCameFor = item.href === target.href ? 'everything on this page' : target.title;
-  return `Yes, ${whatTheyCameFor} is included here too - 100% free, no sign-up, instant result - plus ${extra}, all in one report.`;
+  const extra = HOLISTIC_EXTRA_COPY[item.id] ?? 'several areas';
+  return `Free, no sign-up, instant result. One report covers ${extra}.`;
 };
 const plansMode = resolveAssessmentPlansMode(
   relevantAssessmentTargets.map((item) => item.guidanceMode),
@@ -642,35 +649,49 @@ const jsonLd = [
         <a href={heroSecondaryHref} class="btn-outline">{heroSecondaryLabel}</a>
       </div>
 
-      {showRelevantAssessmentChoices && (
+      {showRelevantAssessmentChoices && !quickTest && (
         <div id="hero-assessment-choices" class="hero-choice-wrap card">
           <div class="hero-choice-copy">
             <div class="hero-choice-kicker">Start here · Always free</div>
-            <h2>Get the complete picture, not just one piece of it</h2>
+            <h2>Choose the free test that fits you</h2>
             <p>
-              Every option below is 100% free with an instant result. The recommended one covers
-              everything the others check individually, plus a lot more, in a single report - so
-              most people get more value starting there.
+              Every option below is free with an instant result. The ones marked most complete look at
+              several areas in one report, so they are a good place to start if you are not sure which
+              test you need.
             </p>
           </div>
 
           <div class="hero-choice-grid">
-            {relevantAssessmentTargets.map((item) => (
+            {shownAssessmentTargets.map((item) => (
               <article class={`hero-choice-card${item.isHolistic ? ' hero-choice-card-featured' : ''}`}>
                 <div class={`hero-choice-badge${item.isHolistic ? ' hero-choice-badge-featured' : ''}`}>
-                  {item.isHolistic ? '★ Highly recommended · Most complete · 100% free' : '100% free'}
+                  {item.isHolistic ? '★ Most complete · Free' : item.isOwn ? 'Free · Closest match' : 'Free'}
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
-                {item.isHolistic && (
-                  <p class="hero-choice-holistic-note">
-                    {holisticConfirmationNote(item)}
-                  </p>
-                )}
+                {item.isHolistic && <p class="hero-choice-holistic-note">{holisticConfirmationNote(item)}</p>}
                 <a href={item.href} class="btn-gold hero-choice-cta">{item.label}</a>
               </article>
             ))}
           </div>
+          {moreAssessmentTargets.length > 0 && (
+            <details class="hero-choice-more">
+              <summary>Show {moreAssessmentTargets.length} more free {moreAssessmentTargets.length === 1 ? 'test' : 'tests'}</summary>
+              <div class="hero-choice-grid">
+                {moreAssessmentTargets.map((item) => (
+                  <article class={`hero-choice-card${item.isHolistic ? ' hero-choice-card-featured' : ''}`}>
+                    <div class={`hero-choice-badge${item.isHolistic ? ' hero-choice-badge-featured' : ''}`}>
+                      {item.isHolistic ? '★ Most complete · Free' : 'Free'}
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    {item.isHolistic && <p class="hero-choice-holistic-note">{holisticConfirmationNote(item)}</p>}
+                    <a href={item.href} class="btn-gold hero-choice-cta">{item.label}</a>
+                  </article>
+                ))}
+              </div>
+            </details>
+          )}
         </div>
       )}
     </div>
@@ -678,6 +699,54 @@ const jsonLd = [
 
   {quickTest && (
     <QuickTest mode={quickTest.mode} fullTestHref={quickTest.href} fullTestLabel={quickTest.label} />
+  )}
+
+  {showRelevantAssessmentChoices && quickTest && (
+    <section class="choice-after-quick">
+      <div class="container">
+        <div id="hero-assessment-choices" class="hero-choice-wrap card">
+          <div class="hero-choice-copy">
+            <div class="hero-choice-kicker">Want a fuller report? · Always free</div>
+            <h2>Go further with a complete free assessment</h2>
+            <p>
+              The quick test above gives a first signal. These free assessments go deeper and give a
+              full report with next steps.
+            </p>
+          </div>
+          <div class="hero-choice-grid">
+            {shownAssessmentTargets.map((item) => (
+              <article class={`hero-choice-card${item.isHolistic ? ' hero-choice-card-featured' : ''}`}>
+                <div class={`hero-choice-badge${item.isHolistic ? ' hero-choice-badge-featured' : ''}`}>
+                  {item.isHolistic ? '★ Most complete · Free' : item.isOwn ? 'Free · Closest match' : 'Free'}
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                {item.isHolistic && <p class="hero-choice-holistic-note">{holisticConfirmationNote(item)}</p>}
+                <a href={item.href} class="btn-gold hero-choice-cta">{item.label}</a>
+              </article>
+            ))}
+          </div>
+          {moreAssessmentTargets.length > 0 && (
+            <details class="hero-choice-more">
+              <summary>Show {moreAssessmentTargets.length} more free {moreAssessmentTargets.length === 1 ? 'test' : 'tests'}</summary>
+              <div class="hero-choice-grid">
+                {moreAssessmentTargets.map((item) => (
+                  <article class={`hero-choice-card${item.isHolistic ? ' hero-choice-card-featured' : ''}`}>
+                    <div class={`hero-choice-badge${item.isHolistic ? ' hero-choice-badge-featured' : ''}`}>
+                      {item.isHolistic ? '★ Most complete · Free' : 'Free'}
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    {item.isHolistic && <p class="hero-choice-holistic-note">{holisticConfirmationNote(item)}</p>}
+                    <a href={item.href} class="btn-gold hero-choice-cta">{item.label}</a>
+                  </article>
+                ))}
+              </div>
+            </details>
+          )}
+        </div>
+      </div>
+    </section>
   )}
 
   <BofuFeatureSection
@@ -954,6 +1023,23 @@ const jsonLd = [
     justify-content: center;
     min-height: 48px;
     text-align: center;
+  }
+  .hero-choice-more {
+    margin-top: 0.9rem;
+  }
+  .hero-choice-more > summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .hero-choice-more[open] > summary {
+    margin-bottom: 0.9rem;
+  }
+  .choice-after-quick {
+    padding: 1.5rem 0 1rem;
   }
 
   #best-fit {

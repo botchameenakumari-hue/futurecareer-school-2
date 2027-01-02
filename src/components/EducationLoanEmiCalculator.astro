@@ -3,7 +3,7 @@ import { LIMITS, PAYOUTS, TREATMENTS, TREATMENT_ORDER, ACCRUALS } from '../scrip
 
 const offerFields = [
   { key: 'label', label: 'Offer name or note (optional)', type: 'text', hint: 'Your own note, such as a lender name. Kept only in this browser.', max: 60 },
-  { key: 'amount', label: 'Loan amount (₹)', type: 'num', inputmode: 'numeric', hint: 'The total the lender pays out. Commas are fine.' },
+  { key: 'amount', label: 'Loan amount (₹)', type: 'num', inputmode: 'numeric', hint: 'The total the lender pays out. You can type 1000000, 10,00,000 or 10 lakh.' },
   { key: 'rate', label: 'Interest rate (% a year)', type: 'num', inputmode: 'decimal', hint: 'From the offer or sanction letter. Floating rates can change.' },
   { key: 'moratoriumMonths', label: 'Moratorium after the course ends (months)', type: 'num', inputmode: 'numeric', hint: 'Months after the course with no EMI. PM-Vidyalaxmi counts the course plus one year; others differ.' },
   { key: 'tenureYears', label: 'Repayment period after the moratorium (years)', type: 'num', inputmode: 'decimal', hint: 'Years of EMIs. The schemes checked allow up to 15.' },
@@ -185,7 +185,7 @@ const offers = [
         const amt = parseNumber(state[id].amount);
         const hint = $('#elc-' + id + '-amount-hint');
         const words = amt.ok ? amountWords(amt.value) : '';
-        hint.textContent = 'The total the lender pays out. Commas are fine.' + (words ? ' That is about ' + words + '.' : '');
+        hint.textContent = 'The total the lender pays out. You can type 1000000, 10,00,000 or 10 lakh.' + (words ? ' That is about ' + words + '.' : '');
         const t = $('#elc-' + id + '-treatment-hint');
         t.textContent = (TREATMENTS[state[id].treatment] || TREATMENTS.capitalise).detail;
       });

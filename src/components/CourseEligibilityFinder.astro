@@ -72,6 +72,7 @@ const data = {
     if (base === 'usually-closed') return { key: base, reason: 'This route is not usually open from the selected stream under the common rule.' };
     if (missing.required.length || missing.anyMissing) {
       const names = missing.required.length ? missing.required.join(', ') : 'one of ' + record.anyOfSubjects.join(', ');
+      if (!state.subjects.length) return { key: base === 'open' ? 'conditional' : base, reason: 'Tick your subjects above to check this. It needs ' + names + '.' };
       return { key: base === 'open' ? 'conditional' : base, reason: 'Subject check needed: ' + names + '.' };
     }
     return { key: base, reason: base === 'open' ? 'Passes this broad stream-and-subject screen.' : 'The broad screen fits, but the target institute can add conditions.' };
@@ -144,7 +145,7 @@ const data = {
     app.innerHTML = formHtml() +
       '<p class="cef-count" id="cef-count" aria-live="polite">' + summary + '</p>' + hiddenNote +
       nextHtml(items) +
-      (main.length ? '<div class="cef-results">' + main.map(cardHtml).join('') + '</div>' : '<p class="cef-info">No route matches that search. Clear the search or check the spelling.</p>') +
+      (main.length ? '<div class="cef-results">' + main.map(cardHtml).join('') + '</div>' : '<p class="cef-info">No route matches ' + (state.query ? 'the search "' + esc(state.query) + '"' : 'these choices') + (state.exam ? ' with the ' + esc(state.exam) + ' filter' : '') + '. Check the spelling, or start again with every route showing. <button type="button" class="cef-link" data-cef-action="clear-filters">Clear the search and exam filter</button></p>') +
       (closed.length ? '<details class="cef-closed"><summary>' + closed.length + ' route' + (closed.length === 1 ? '' : 's') + ' usually not open for ' + esc(state.stream) + '</summary><div class="cef-results">' + closed.map(cardHtml).join('') + '</div></details>' : '') +
       '<p class="cef-disclaimer">' + esc(D.meta.disclaimer) + '</p>';
     if (focusKey) {
@@ -184,6 +185,7 @@ const data = {
       state.excludeExam = state.excludeExam ? '' : 'NEET UG';
       render('[data-cef-action="toggle-excl"]');
     }
+    if (kind === 'clear-filters') { state.query = ''; state.exam = ''; render('[data-cef="query"]'); }
     if (kind === 'copy') copyText(shortlistText(lastItems), (ok) => say(ok ? 'Copied. Paste it into WhatsApp or a note.' : 'Copy did not work here. Use Open WhatsApp instead.'));
     if (kind === 'wa') {
       const win = window.open('https://wa.me/?text=' + encodeURIComponent(shortlistText(lastItems)), '_blank', 'noopener');
@@ -194,7 +196,7 @@ const data = {
     const target = event.target;
     let key = '';
     if (target.matches('[data-cef="stream"]')) { state.stream = target.value; state.preset = ''; key = '[data-cef="stream"]'; }
-    if (target.matches('[data-cef="exam"]')) { state.exam = target.value; key = '[data-cef="exam"]'; }
+    if (target.matches('[data-cef="exam"]')) { state.exam = target.value; if (state.exam && state.exam === state.excludeExam) state.excludeExam = ''; key = '[data-cef="exam"]'; }
     if (target.matches('[data-cef-subject]')) {
       state.subjects = Array.from(app.querySelectorAll('[data-cef-subject]:checked')).map((x) => x.getAttribute('data-cef-subject')); state.preset = '';
       key = '[data-cef-subject="' + target.getAttribute('data-cef-subject') + '"]';

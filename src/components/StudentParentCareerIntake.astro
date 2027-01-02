@@ -45,7 +45,14 @@
     return { title: 'Start with a broader direction check', href: 'https://futurecareerschool.com/services/assessments/graduates-and-early-professionals/', label: 'Take the graduates and early-professionals assessment', text: 'Use the result to choose one skill or role hypothesis to test with evidence.' };
   }
   function steps() {
-    const t = new Date(); const d = (n) => fmtDate(addDays(n, t)); const review = parseIso(state.reviewDate || '');
+    const t = new Date(); const d = (n) => fmtDate(addDays(n, t)); const picked = parseIso(state.reviewDate || '');
+    const tooSoon = picked && (picked.getTime() - addDays(0, t).getTime()) / 86400000 < 4;
+    const review = tooSoon ? null : picked;
+    if (tooSoon) return [
+      'By ' + d(2) + ': the student and the parent each fill in their own side first, without reading the other side.',
+      'By ' + d(9) + ': complete the evidence step: ' + (state.nextStep || 'one official page, one conversation or one small test') + '.',
+      'On ' + d(10) + ' or later: sit together for 30 minutes. The date you picked is too close or has passed, so change the review date above to give the evidence step time.',
+    ];
     return [
       'By ' + d(2) + ': the student and the parent each fill in their own side first, without reading the other side.',
       'By ' + (review ? fmtDate(addDays(-1, review)) : d(10)) + ': complete the evidence step: ' + (state.nextStep || 'one official page, one conversation or one small test') + '.',
@@ -72,7 +79,7 @@
   app.addEventListener('input', (event) => { const target = event.target; if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement)) return; const key = target.getAttribute('data-spi'); if (key) { state[key] = target.value; save(); const summary = app.querySelector('.spi-summary'); if (summary) summary.outerHTML = summaryHtml(); setStatus('Saved locally.'); } });
   app.addEventListener('click', (event) => { const target = event.target; if (!(target instanceof Element)) return; const button = target.closest('[data-spi-action]'); if (!(button instanceof HTMLButtonElement)) return; const action = button.getAttribute('data-spi-action'); if (action === 'save') { save(); setStatus('Saved in this browser.'); } if (action === 'print') { save(); try { printSheet(sheet(), 'https://futurecareerschool.com/tools/student-parent-career-intake/'); } catch (e) { window.print(); } setStatus('Opening print. Choose Save as PDF to keep a copy.'); }
     if (action === 'copy') { copyText(plainText(sheet(), 'https://futurecareerschool.com/tools/student-parent-career-intake/')).then((ok) => { setStatus(ok ? 'Copied. Paste it into WhatsApp.' : 'Copy did not work. Use Print or save as PDF.'); }); }
-    if (action === 'example') { Object.assign(state, { stage: 'after-10th', decision: 'explore', studentGoal: 'I want to test whether I would enjoy computers or design before choosing a stream.', studentQuestion: 'Which stream keeps both options open, and what will it cost?', parentConcern: 'We need to keep the total fee within what the family can plan for, and we worry about a stream with very hard entrance exams.', evidence: 'The official fee list and subject rules from two schools, and one talk with a senior who chose each stream.', nextStep: 'Visit two school offices and write down the fees and subjects in a table.' }); save(); render(); setStatus('Example filled in. Change anything you like.'); } if (action === 'clear') { state = blank(); save(); render(); setStatus('Cleared.'); } });
+    if (action === 'example') { Object.assign(state, { stage: 'after-10th', decision: 'explore', studentGoal: 'I want to test whether I would enjoy computers or design before choosing a stream.', studentQuestion: 'Which stream keeps both options open, and what will it cost?', parentConcern: 'We need to keep the total fee within what the family can plan for, and we worry about a stream with very hard entrance exams.', evidence: 'The official fee list and subject rules from two schools, and one talk with a senior who chose each stream.', nextStep: 'Visit two school offices and write down the fees and subjects in a table.' }); save(); render(); setStatus('Example filled in. Change anything you like.'); } if (action === 'clear') { if (!window.confirm('Clear everything written in this intake from this browser?')) return; state = blank(); try { localStorage.removeItem(KEY); } catch (e) {} render(); setStatus('Cleared from this browser.'); } });
   render();
 </script>
 

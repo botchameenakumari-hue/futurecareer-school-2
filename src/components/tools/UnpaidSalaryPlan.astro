@@ -33,7 +33,7 @@
           <option value="filed">A claim with the labour authority</option>
         </select>
       </label>
-      <label>Months your savings can cover
+      <label>Months your savings can cover (savings divided by must-pay monthly costs)
         <input type="number" name="savings" min="0" max="600" step="0.5" inputmode="decimal" />
       </label>
       <label class="usp-wide">How are you engaged?
@@ -318,6 +318,15 @@
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      const unreadable = Array.from(form.elements).find((f) => f.validity && f.validity.badInput);
+      if (unreadable) {
+        hide();
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        box.replaceChildren(el('p', /date|month/.test(unreadable.type) ? 'Please finish the date in "' + name + '", or clear it.' : 'Please check "' + name + '": type numbers only, without commas or the Rs sign.', 'usp-head'));
+        box.hidden = false;
+        unreadable.focus();
+        return;
+      }
       const data = {};
       Array.from(form.elements).forEach((f) => {
         if (f.name) data[f.name] = f.type === 'checkbox' ? f.checked : f.value;

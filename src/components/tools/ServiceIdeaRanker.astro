@@ -103,6 +103,12 @@ const ideas = [1, 2, 3];
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const unreadable = [...form.elements].find((x) => x.validity && x.validity.badInput);
+      if (unreadable) {
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        unreadable.focus();
+        return fail(`Please check "${name}": type numbers only, without commas or the ₹ sign.`);
+      }
       const job = f('job').value;
       const clause = f('clause').value;
       const hours = num('hours');
@@ -117,7 +123,10 @@ const ideas = [1, 2, 3];
       const list = [];
       for (const n of [1, 2, 3]) {
         const name = f(`name${n}`).value.trim();
-        if (!name) continue;
+        if (!name) {
+          if ([`price${n}`, `cost${n}`, `do${n}`, `find${n}`].some((k) => f(k).value.trim() !== '')) return fail(`Idea ${n} has numbers but no name. Name the service, or empty its boxes.`);
+          continue;
+        }
         const price = num(`price${n}`);
         const cost = num(`cost${n}`);
         const work = num(`do${n}`);

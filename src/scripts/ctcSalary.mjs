@@ -190,6 +190,19 @@ export function defaultInputs() {
   };
 }
 
+/**
+ * Reads a typed amount the way people write it in India: 1200000, 12,00,000, Rs 12,00,000, 12 lakh,
+ * 12L, 1.2 crore or 45k. A trailing % is ignored. Returns NaN for text that is not a number.
+ */
+export function parseAmount(value) {
+  const t = String(value ?? '').trim().toLowerCase().replace(/[,\s₹%]/g, '').replace(/^(rs\.?|inr)/, '').replace(/\/-$/, '');
+  const m = /^(-?\d*\.?\d+)(lakhs?|lacs?|l|crores?|cr|k)?$/.exec(t);
+  if (!m) return NaN;
+  const unit = m[2] || '';
+  const mult = /^l/.test(unit) ? 100000 : /^c/.test(unit) ? 10000000 : unit === 'k' ? 1000 : 1;
+  return Math.round(Number(m[1]) * mult * 100) / 100;
+}
+
 const MAXIMUM = 1e10;
 /** Cleans typed values and says what it changed. Never throws. */
 export function sanitize(raw) {
@@ -204,7 +217,7 @@ export function sanitize(raw) {
       if (empty === 'default' && raw && raw[key] !== undefined) notes.push(name + ' was empty, so ' + String(d[key]) + ' is used.');
       if (!raw || raw[key] === undefined) v = d[key];
     } else {
-      v = Number(String(raw[key]).replace(/,/g, ''));
+      v = parseAmount(raw[key]);
       if (!Number.isFinite(v)) { notes.push(name + ' was not a number, so ' + String(empty === 'default' ? d[key] : 0) + ' is used.'); v = empty === 'default' ? d[key] : 0; }
     }
     if (v < min) { notes.push(name + ' cannot be below ' + min + ', so ' + min + ' is used.'); v = min; }
@@ -282,7 +295,7 @@ function taxableFor(structure, inp, regime, withVariable) {
 export function computeOffer(rawInputs) {
   const { inputs: inp, notes } = sanitize(rawInputs);
   const warnings = [];
-  if (!(inp.ctc > 0)) return { ok: false, reason: 'Enter an annual CTC above zero.', inputs: inp, notes };
+  if (!(inp.ctc > 0)) return { ok: false, reason: notes.some((n) => n.startsWith('Annual CTC was not a number')) ? 'The annual CTC could not be read. Type it in numbers, for example 1200000, 12,00,000 or 12 lakh.' : 'Enter the annual CTC from your offer letter, for example 1200000 or 12 lakh.', inputs: inp, notes };
   const variableTarget = Math.min(inp.variable, inp.ctc);
   if (inp.variable > inp.ctc) warnings.push('Variable pay is more than the CTC, so it is limited to the CTC.');
   const joiningInside = inp.joiningInCtc ? Math.min(inp.joiningBonus, Math.max(0, inp.ctc - variableTarget)) : 0;

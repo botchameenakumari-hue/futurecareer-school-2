@@ -68,6 +68,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const unreadable = [...form.elements].find((x) => x.validity && x.validity.badInput);
+      if (unreadable) {
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        err.textContent = `Please check "${name}": type numbers only, without commas or the ₹ sign.`;
+        err.hidden = false;
+        out.hidden = true;
+        unreadable.focus();
+        return;
+      }
       const who = f('who').value.trim();
       const problem = f('problem').value.trim();
       const service = f('service').value.trim();
@@ -99,7 +108,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
         if (perThousand > 0) maths.push(`Views needed for one paid client: about ${Math.ceil(1000 / perThousand).toLocaleString('en-IN')}.`);
         maths.push(`Your videos cost about ${rs(cost)} a month, counting your own hours.`);
         if (clients > 0) maths.push(`Cost to win one client: about ${rs(cost / clients)}, against ${rs(n.value)} that the client leaves you.`);
-        maths.push(`Left each month after that cost: about ${rs(left)}.`);
+        maths.push(left < 0 ? `After that cost you are short by about ${rs(-left)} each month.` : `Left each month after that cost: about ${rs(left)}.`);
         if (clients === 0) head = 'No client comes out of these numbers yet. Fix the step that shows zero.';
         else if (left <= 0) head = 'These videos would cost more than they bring in. Change the offer, the topic or the time per video.';
         else if (cost && left < cost * 0.5) head = 'It pays, but only just. One weak month would wipe it out.';

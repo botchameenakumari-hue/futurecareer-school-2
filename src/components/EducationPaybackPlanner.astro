@@ -76,6 +76,7 @@
 
     let meaning: string;
     if (surplus <= 0) meaning = `At ${inr(income)} in hand and ${inr(essentials)} of essential spending, nothing is left each month, so this route cannot pay itself back on these numbers.`;
+    else if (direct <= 0) meaning = `Your confirmed aid covers the fees and living cost, so there is no spent money to earn back${opportunity > 0 ? `. The ${inr(opportunity)} of pay you give up while studying comes back in about ${payback(opportunity, surplus)} of work, with ${inr(surplus)} left each month after essentials` : ''}.`;
     else meaning = `You would spend about ${inr(direct)} on the course${opportunity > 0 ? ` and give up about ${inr(opportunity)} of pay` : ''}. With ${inr(surplus)} left each month after essentials, the ${inr(direct)} comes back in about ${payback(direct, surplus)} of work if every spare rupee goes to it.`;
 
     const steps: string[] = [];
@@ -135,8 +136,8 @@
       </div>
       <div class="mtk-steps"><h3>Your next three steps</h3><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
       <h3 class="epp-h3">Stress tests (example scenarios, direct cost only)</h3>
-      <div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">What if</th><th scope="col">Spent money comes back in</th></tr></thead><tbody>${stress.map(([l, v]) => `<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>
-      ${runs.length > 1 ? `<h3 class="epp-h3">Runs you compared this visit</h3><div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Route</th><th scope="col">Spent</th><th scope="col">Total</th><th scope="col">Left a month</th><th scope="col">Payback</th></tr></thead><tbody>${runs.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(inr(r.direct))}</td><td>${esc(inr(r.exposure))}</td><td>${esc(inr(r.surplus))}</td><td>${esc(r.pbDirect)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">What if</th><th scope="col">Spent money comes back in</th></tr></thead><tbody>${stress.map(([l, v]) => `<tr><td data-label="What if">${esc(l)}</td><td data-label="Spent money comes back in">${esc(v)}</td></tr>`).join('')}</tbody></table></div>
+      ${runs.length > 1 ? `<h3 class="epp-h3">Runs you compared this visit</h3><div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Route</th><th scope="col">Spent</th><th scope="col">Total</th><th scope="col">Left a month</th><th scope="col">Payback</th></tr></thead><tbody>${runs.map((r) => `<tr><td data-label="Route">${esc(r.name)}</td><td data-label="Spent">${esc(inr(r.direct))}</td><td data-label="Total">${esc(inr(r.exposure))}</td><td data-label="Left a month">${esc(inr(r.surplus))}</td><td data-label="Payback">${esc(r.pbDirect)}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <p class="epp-method">Spent on the course = fees + living cost × months studying − aid. Pay given up = monthly pay you would earn × months studying. Payback = money to recover ÷ monthly money left after essentials, counted from the day you start work.</p><p class="epp-method">It leaves out tax, inflation, loan interest, job gaps and family support. Not financial advice.</p>`;
     return { text: lines.join('\n'), html };
   };
@@ -150,6 +151,9 @@
       result.innerHTML = out.html;
       addResultTools(result, () => lastText, 'My education cost and payback result');
       result.hidden = false;
+      result.setAttribute('tabindex', '-1');
+      result.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      result.focus({ preventScroll: true });
     } catch (e) {
       const err = e as { msg?: string; key?: string };
       if (!err || !err.msg) throw e;
@@ -162,4 +166,5 @@
 
 <style is:global>
   .epp{margin:2.2rem 0;padding:1.4rem;border:1px solid rgba(18,154,141,.42);border-radius:18px;background:rgba(18,154,141,.06)}.epp h2{margin-top:0}.epp p{line-height:1.65}.epp-note,.epp-method{font-size:.86rem;color:rgba(255,255,255,.7)}.epp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.9rem;margin:1.1rem 0}.epp-form label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem;align-content:start}.epp-h{font-weight:400;font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.45}.epp-h a{color:#8de4d8}.epp-form input{min-height:44px;width:100%;padding:.5rem .7rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem}.epp-ex-slot,#epp-error{grid-column:1/-1}.epp-actions{display:flex;flex-wrap:wrap;gap:.6rem;grid-column:1/-1}.epp-actions button{min-height:44px;border:0;border-radius:10px;background:#e5b84a;color:#17130a;padding:.5rem .95rem;font:inherit;font-weight:800;cursor:pointer}.epp-actions .epp-secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}.epp-results{margin-top:1.2rem;padding:1rem;border-radius:14px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.14)}.epp-result-title{font-weight:800;color:#fff;overflow-wrap:anywhere}.epp-meaning{padding:.8rem;border-left:3px solid #2dd4bf;background:rgba(45,212,191,.08)}.epp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.7rem}.epp-grid>div{padding:.75rem;border:1px solid rgba(255,255,255,.13);border-radius:10px;min-width:0}.epp-grid span,.epp-grid strong{display:block}.epp-grid span{font-size:.8rem;color:rgba(255,255,255,.62)}.epp-grid strong{margin-top:.35rem;color:#9ff3e6;font-size:1.1rem}.epp-grid strong.epp-bad{color:#ffb4a8}.epp-h3{font-size:1.02rem;margin:1rem 0 .2rem}.epp-form input:focus-visible,.epp-actions button:focus-visible{outline:3px solid #e5b84a;outline-offset:2px}
+  #epp-results{scroll-margin-top:5rem}#epp-results:focus{outline:none}
 </style>

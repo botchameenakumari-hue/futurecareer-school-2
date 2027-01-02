@@ -546,6 +546,17 @@ const jsonLd = [
     window.setTimeout(positionPanel, 320);
   }
 
+  // Show answer options in a fixed mixed order so the correct answer is not usually in the same position.
+  var DISPLAY_ORDER = QUESTIONS.map(function (question, questionIndex) {
+    var seed = (questionIndex + 696) * 2654435761 % 4294967296;
+    function next() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    var order = question.options.map(function (_, index) { return index; });
+    // Keep the written order when options name items A to D, so the letters on screen do not clash with them.
+    if (question.options.some(function (option) { return /\b[A-D]\b/.test(option); })) return order;
+    for (var i = order.length - 1; i > 0; i -= 1) { var j = Math.floor(next() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+    return order;
+  });
+
   function renderQuestion() {
     var question = QUESTIONS[currentQuestion];
     var progress = Math.round(((currentQuestion + 1) / QUESTIONS.length) * 100);
@@ -558,12 +569,13 @@ const jsonLd = [
     questionText.textContent = question.q;
     optionList.innerHTML = '';
 
-    question.options.forEach(function (option, index) {
+    DISPLAY_ORDER[currentQuestion].forEach(function (index, position) {
+      var option = question.options[index];
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'answer-option' + (answers[currentQuestion] === index ? ' is-selected' : '');
       button.setAttribute('aria-pressed', answers[currentQuestion] === index ? 'true' : 'false');
-      button.innerHTML = '<span class="answer-letter">' + String.fromCharCode(65 + index) + '</span><span class="answer-copy">' + escapeHtml(option) + '</span>';
+      button.innerHTML = '<span class="answer-letter">' + String.fromCharCode(65 + position) + '</span><span class="answer-copy">' + escapeHtml(option) + '</span>';
       button.addEventListener('click', function () {
         if (!startedAt) startedAt = Date.now();
         if (!questionEnteredAt) questionEnteredAt = startedAt;
@@ -571,7 +583,7 @@ const jsonLd = [
         if (answers[currentQuestion] !== null && answers[currentQuestion] !== index) answerChanges[currentQuestion] += 1;
         answers[currentQuestion] = index;
         renderQuestion();
-        optionList.children[index].focus();
+        optionList.children[position].focus();
       });
       optionList.appendChild(button);
     });

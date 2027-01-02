@@ -350,6 +350,15 @@
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      const unreadable: any = Array.from(form.elements).find((f: any) => f.validity && f.validity.badInput);
+      if (unreadable) {
+        hide();
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        box.replaceChildren(el('p', /date|month/.test(unreadable.type) ? 'Please finish the date in "' + name + '", or clear it.' : 'Please check "' + name + '": type numbers only, without commas or a currency sign.', 'uif-head'));
+        box.hidden = false;
+        unreadable.focus();
+        return;
+      }
       const data: any = {};
       Array.from(form.elements).forEach((f: any) => {
         if (f.name) data[f.name] = f.type === 'checkbox' ? f.checked : f.value;

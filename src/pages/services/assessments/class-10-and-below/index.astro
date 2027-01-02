@@ -282,7 +282,7 @@ const jsonLd = [
       </div>
 
       <!-- RESULTS CONTAINER -->
-      <div id="results-container" class="results-box" style="display:none" aria-live="polite"></div>
+      <div id="results-container" class="results-box" tabindex="-1" style="display:none" aria-live="polite"></div>
     </div>
   </section>
   </div>
@@ -413,8 +413,6 @@ const jsonLd = [
   <BookView />
 
   <Footer />
-</BaseLayout>
-
 <!-- ═══════════════════════════════════════════
      QUIZ ENGINE
 ═══════════════════════════════════════════ -->
@@ -2927,6 +2925,7 @@ function showResults() {
   var container = document.getElementById('results-container');
   container.innerHTML = html;
   container.style.display = 'block';
+  container.focus({ preventScroll: true });
   container.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     console.error('Error in showResults:', err);
@@ -2934,7 +2933,7 @@ function showResults() {
     console.error('Error stack:', err.stack);
     var container = document.getElementById('results-container');
     if (container) {
-      container.innerHTML = '<div style="padding: 2rem; color: #ef4444; font-family: monospace;">Error displaying results:<br>' + err.message + '<br><br>Please check the browser console for more details.</div>';
+      container.innerHTML = '<div role="alert" style="padding: 2rem;"><p><strong>Sorry, your results could not be shown.</strong></p><p>Your answers are still on this page. Please reload the page and try again, or use the button below to start over.</p><button type="button" class="btn-outline" onclick="retakeQuiz()">Start the assessment again</button></div>';
       container.style.display = 'block';
     }
   }
@@ -2970,6 +2969,8 @@ globalThis.nextQuestion = nextQuestion;
 globalThis.downloadResultsAsPDF = downloadResultsAsPDF;
 globalThis.retakeQuiz = retakeQuiz;
 </script>
+</BaseLayout>
+
 
 <style is:global>
   /* ── SHARED ── */

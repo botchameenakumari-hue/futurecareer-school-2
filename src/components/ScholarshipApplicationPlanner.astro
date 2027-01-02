@@ -101,6 +101,10 @@ const docs = [
       steps.push(dateNote);
       steps.push('Collect the documents listed below so you are ready for the next round.');
       steps.push('Save the official notice with its date so you can see the next dates early.');
+    } else if (dl && daysLeft !== null && daysLeft <= 3) {
+      steps.push(`Today: open the official notice, save it with its date, and check every eligibility rule. ${daysLeft === 1 ? 'Only 1 day is left' : `Only ${daysLeft} days are left`}, so there is little spare time.`);
+      steps.push(`Today${daysLeft > 1 ? ' or tomorrow' : ''}: scan the documents you have${missing.length ? ` and ask at once for any of the ${missing.length} still missing` : ''}. If a certificate cannot be ready in time, ask the scheme helpline or your college what to do.`);
+      steps.push(`Before ${dayLabel(dl)}: fill the form, check that name, date of birth, Aadhaar and bank details match your documents letter for letter, submit, and save the acknowledgement. Portals are often slow on the last day.`);
     } else if (st) {
       steps.push(`By ${dayLabel(st.s1)}: open the official notice, save it with its date, and match every eligibility rule to a document. ${source < 2 ? 'Right now you have not saved a dated notice, so start here.' : ''}`.trim());
       steps.push(`By ${dayLabel(st.s2)}: collect and scan the documents still missing${missing.length ? ` (${missing.length} left in the list below)` : ''}. Give each file a clear name, such as marksheet-class12.pdf.`);
@@ -115,7 +119,9 @@ const docs = [
     let moneyShort = 0;
     if (cost > 0) {
       moneyShort = Math.max(0, cost - amount);
-      money = amount > 0
+      money = amount > 0 && moneyShort === 0
+        ? `The award of ${inr(amount)} is at least your yearly cost of ${inr(cost)}, so on these numbers it covers the full year. Check whether it is paid before or after the fees are due.`
+        : amount > 0
         ? `The award of ${inr(amount)} covers about ${num1(Math.min(100, (amount / cost) * 100))}% of your yearly cost of ${inr(cost)}. You still need ${inr(moneyShort)} a year from family, savings or another source.`
         : `No award amount was entered, so plan for the full yearly cost of ${inr(cost)} until the notice names an amount.`;
     }
@@ -154,6 +160,9 @@ const docs = [
       result.innerHTML = out.html;
       addResultTools(result, () => lastText, 'My scholarship application plan');
       result.hidden = false;
+      result.setAttribute('tabindex', '-1');
+      result.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      result.focus({ preventScroll: true });
       status.textContent = 'Your plan is ready below. Nothing was sent anywhere.';
     } catch (e) {
       const err = e as { msg?: string; key?: string };
@@ -167,4 +176,5 @@ const docs = [
 </script>
 <style is:global>
   .sap{margin:2rem 0;padding:1.5rem;border:1px solid rgba(18,154,141,.4);border-radius:18px;background:rgba(18,154,141,.05)}.sap h2{margin:.2rem 0 .6rem}.sap>p{max-width:800px;line-height:1.65}.sap-note,.sap-status{color:rgba(255,255,255,.68);font-size:.88rem}.sap-form{display:grid;gap:1rem;margin-top:1.2rem}.sap-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.sap-form label{display:grid;gap:.4rem;font-weight:650;font-size:.95rem;align-content:start}.sap-h{font-weight:400;font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.45}.sap-form input:not([type=checkbox]),.sap-form select,.sap-form textarea{width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem;font-weight:400}.sap-form select option{color:#111}.sap-docs{margin:0;padding:.9rem;border:1px solid rgba(255,255,255,.2);border-radius:12px;display:grid;gap:.2rem}.sap-docs legend{padding:0 .4rem;font-weight:700}.sap-form label.sap-check{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;padding:.35rem 0;font-weight:400;line-height:1.45;cursor:pointer}.sap-check input{flex:0 0 24px;width:24px;height:24px;margin-top:.1rem;accent-color:#2dd4bf}.sap-actions{display:flex;gap:.6rem;flex-wrap:wrap}.sap-actions button{min-height:44px;padding:.55rem .95rem;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:inherit;cursor:pointer}.sap-primary{background:#129a8d!important;border-color:#129a8d!important;font-weight:700}.sap-result{margin-top:1.3rem}.sap-lead{padding:1.1rem;border-left:3px solid #2dd4bf;background:rgba(45,212,191,.08)}.sap-lead span{color:#8de4d8;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;overflow-wrap:anywhere}.sap-lead h3{margin:.4rem 0;font-size:1.4rem}.sap-lead p,.sap-grid p,.sap-grid li,.sap-next li{line-height:1.6;color:rgba(255,255,255,.78)}.sap-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}.sap-grid article,.sap-next{padding:.9rem;border:1px solid rgba(255,255,255,.15);border-radius:10px;min-width:0;overflow-wrap:anywhere}.sap-grid ul{margin:.4rem 0 0;padding-left:1.1rem}.sap-grid a{color:#8de4d8}.sap-next{margin-top:.8rem;border-color:rgba(229,184,74,.35);background:rgba(229,184,74,.06)}.sap-next h3{margin-top:0}@media(max-width:650px){.sap{padding:1.1rem}.sap-grid,.sap-grid2{grid-template-columns:1fr}}
+  #sap-result{scroll-margin-top:5rem}#sap-result:focus{outline:none}
 </style>

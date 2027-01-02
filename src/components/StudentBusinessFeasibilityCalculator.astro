@@ -137,6 +137,9 @@
       result.innerHTML = out.html;
       addResultTools(result, () => lastText, 'My small business check');
       result.hidden = false;
+      result.setAttribute('tabindex', '-1');
+      result.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      result.focus({ preventScroll: true });
     } catch (e) {
       const err = e as { msg?: string; key?: string };
       if (!err || !err.msg) throw e;
@@ -149,4 +152,5 @@
 
 <style is:global>
   .sbf{margin:2rem 0;padding:clamp(1.1rem,3vw,2rem);border:1px solid rgba(229,184,74,.4);border-radius:22px;background:linear-gradient(145deg,rgba(229,184,74,.1),rgba(255,255,255,.03));color:#f8fafc}.sbf-head{display:grid;grid-template-columns:1fr minmax(210px,300px);gap:1.2rem}.sbf-kicker{margin:0;color:#f7d88c;font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.sbf h2{margin:.45rem 0 .55rem;color:#fff}.sbf p{color:rgba(255,255,255,.72);line-height:1.65}.sbf-note{padding:.85rem;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);font-size:.86rem}.sbf-form{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin:1.25rem 0}.sbf-form label{display:grid;gap:.35rem;color:#fff;font-size:.92rem;font-weight:700;align-content:start}.sbf-h{font-weight:400;font-size:.8rem;color:rgba(255,255,255,.62);line-height:1.4}.sbf-form input{min-height:44px;width:100%;padding:.55rem .7rem;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:#101927;color:#fff;font:inherit;font-size:1rem}.sbf-ex-slot,#sbf-error{grid-column:1/-1}.sbf-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;grid-column:1/-1}.sbf-actions button{min-height:44px;padding:.55rem .95rem;border:0;border-radius:10px;background:#e5b84a;color:#17130a;font:inherit;font-weight:800;cursor:pointer}.sbf-actions .sbf-secondary{border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff}.sbf-result{padding:1rem;border-radius:15px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.14)}.sbf-result h3{margin-top:0;color:#fff;overflow-wrap:anywhere}.sbf-meaning{padding:.8rem;border-left:3px solid #2dd4bf;background:rgba(45,212,191,.08)}.sbf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.65rem}.sbf-grid>div{padding:.75rem;border:1px solid rgba(255,255,255,.13);border-radius:10px;min-width:0}.sbf-grid span,.sbf-grid strong{display:block}.sbf-grid span{font-size:.8rem;color:rgba(255,255,255,.62)}.sbf-grid strong{margin-top:.35rem;color:#f7d88c;font-size:1.1rem}.sbf-grid strong.sbf-bad{color:#ffb4a8}.sbf-small{font-size:.88rem}.sbf-form input:focus-visible,.sbf-actions button:focus-visible{outline:3px solid #e5b84a;outline-offset:2px}@media(max-width:900px){.sbf-form{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.sbf-head,.sbf-form{grid-template-columns:1fr}}
+  #sbf-result{scroll-margin-top:5rem}#sbf-result:focus{outline:none}
 </style>

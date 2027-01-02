@@ -72,6 +72,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const unreadable = [...form.elements].find((x) => x.validity && x.validity.badInput);
+      if (unreadable) {
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        err.textContent = `Please check "${name}": type numbers only, without commas or the ₹ sign.`;
+        err.hidden = false;
+        out.hidden = true;
+        unreadable.focus();
+        return;
+      }
       const d = {};
       KEYS.forEach((k) => (d[k] = Number(f(k).value || 0)));
       let bad = '';

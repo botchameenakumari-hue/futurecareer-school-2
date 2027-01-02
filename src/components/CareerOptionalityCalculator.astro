@@ -85,9 +85,9 @@
     ];
 
     const html = `<div class="coc-lead"><span>${esc(path)}</span><h3>${esc(band)}: ${points} of 15 points</h3><p>${esc(bandText)}</p></div>
-      <div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Question</th><th scope="col">Your answer</th><th scope="col">Points</th></tr></thead><tbody>${FACTORS.map((f, i) => `<tr><td>${esc(f.label)}</td><td>${esc(f.answers[vals[i]])}</td><td>${vals[i]} of 3</td></tr>`).join('')}</tbody></table></div>
+      <div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Question</th><th scope="col">Your answer</th><th scope="col">Points</th></tr></thead><tbody>${FACTORS.map((f, i) => `<tr><td data-label="Question">${esc(f.label)}</td><td data-label="Your answer">${esc(f.answers[vals[i]])}</td><td data-label="Points">${vals[i]} of 3</td></tr>`).join('')}</tbody></table></div>
       <div class="mtk-steps"><h3>Your next three steps</h3><ol>${steps.slice(0, 3).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
-      ${runs.length > 1 ? `<h3 class="coc-h3">Paths you compared this visit</h3><div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Path</th><th scope="col">Points</th><th scope="col">Weakest area</th></tr></thead><tbody>${runs.map((r) => `<tr><td>${esc(r.path)}${r.points === best ? ' (highest)' : ''}</td><td>${r.points} of 15</td><td>${esc(r.weakest)}</td></tr>`).join('')}</tbody></table></div><p class="coc-small">A higher number means more room to change course. It does not mean a better career. Compare it with cost, interest and demand.</p>` : '<p class="coc-small">To compare, change the path name and the answers for a second path, then press Show my result again. Both appear in a table.</p>'}
+      ${runs.length > 1 ? `<h3 class="coc-h3">Paths you compared this visit</h3><div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Path</th><th scope="col">Points</th><th scope="col">Weakest area</th></tr></thead><tbody>${runs.map((r) => `<tr><td data-label="Path">${esc(r.path)}${r.points === best ? ' (highest)' : ''}</td><td data-label="Points">${r.points} of 15</td><td data-label="Weakest area">${esc(r.weakest)}</td></tr>`).join('')}</tbody></table></div><p class="coc-small">A higher number means more room to change course. It does not mean a better career. Compare it with cost, interest and demand.</p>` : '<p class="coc-small">To compare, change the path name and the answers for a second path, then press Show my result again. Both appear in a table.</p>'}
       <p class="coc-small">The points add your five answers (0 to 3 each, 15 at most). Up to 5 is limited, 6 to 10 is mixed and 11 or more is stronger. </p><p class="coc-small">It is a thinking aid and not a prediction. Talk to a counsellor, a teacher or someone who works in the field before a costly choice.</p>`;
     return { text: lines.join('\n'), html };
   };
@@ -101,6 +101,9 @@
       result.innerHTML = out.html;
       addResultTools(result, () => lastText, 'How easy is it to change course later?');
       result.hidden = false;
+      result.setAttribute('tabindex', '-1');
+      result.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      result.focus({ preventScroll: true });
       status.textContent = 'Your result is ready below. Nothing was sent anywhere.';
     } catch (e) {
       const err = e as { msg?: string; key?: string };
@@ -114,4 +117,5 @@
 </script>
 <style is:global>
   .coc{margin:2rem 0;padding:1.5rem;border:1px solid rgba(18,154,141,.4);border-radius:18px;background:rgba(18,154,141,.05)}.coc h2{margin:.2rem 0 .6rem}.coc>p{max-width:800px;line-height:1.65}.coc-note,.coc-status{color:rgba(255,255,255,.68);font-size:.88rem}.coc-form{display:grid;gap:1rem;margin-top:1.2rem}.coc-form label{display:grid;gap:.4rem;font-weight:650;font-size:.95rem}.coc-form input,.coc-form select{width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem;font-weight:400}.coc-form select option{color:#111}.coc-actions{display:flex;gap:.6rem;flex-wrap:wrap}.coc-actions button{min-height:44px;padding:.55rem .95rem;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:inherit;cursor:pointer}.coc-primary{background:#129a8d!important;border-color:#129a8d!important;font-weight:700}.coc-result{margin-top:1.3rem}.coc-lead{padding:1.1rem;border-left:3px solid #2dd4bf;background:rgba(45,212,191,.08);margin-bottom:.8rem}.coc-lead span{color:#8de4d8;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;overflow-wrap:anywhere}.coc-lead h3{margin:.4rem 0;font-size:1.4rem}.coc-lead p{line-height:1.6;color:rgba(255,255,255,.8)}.coc-h3{font-size:1.02rem;margin:1rem 0 .2rem}.coc-small{margin-top:.8rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.75)}@media(max-width:650px){.coc{padding:1.1rem}}
+  #coc-result{scroll-margin-top:5rem}#coc-result:focus{outline:none}
 </style>

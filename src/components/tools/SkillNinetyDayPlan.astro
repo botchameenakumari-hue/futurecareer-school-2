@@ -54,7 +54,7 @@
         <input id="snd-first" data-key="first" type="text" maxlength="80" placeholder="a stationery shop near my home" />
       </label>
       <label class="snd-field" for="snd-loss">Most money you can lose on this (₹, enter 0 for none)
-        <input id="snd-loss" data-key="loss" type="number" inputmode="numeric" min="0" step="1" />
+        <input id="snd-loss" data-key="loss" type="text" inputmode="numeric" autocomplete="off" />
       </label>
       <label class="snd-check" for="snd-minor">
         <input id="snd-minor" data-key="minor" type="checkbox" /> I am under 18
@@ -106,7 +106,7 @@
     const start = parseDate(input.start);
     const employer = input.kind === 'employer';
     const minor = !!input.minor;
-    const loss = String(input.loss ?? '').trim();
+    const loss = String(input.loss ?? '').replace(/[₹,\s]/g, '').trim();
 
     const missing = [];
     if (!skill) missing.push('the skill');

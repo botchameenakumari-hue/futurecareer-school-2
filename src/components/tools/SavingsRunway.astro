@@ -31,6 +31,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
   // @ts-nocheck
   import { setup, rupees } from './toolKit';
   setup('runway', { cash: '600000', promised: '50000', essential: '45000', emi: '12000', other: '15000', health: '24000', yearly: '60000', income: '10000' }, (value, num) => {
+    if (value('cash') === '') return 'Add the savings and deposits you can reach. Type 0 if you have none.';
     if (!num('essential')) return 'Add your essential monthly costs.';
     const money = Math.max(0, num('cash') - num('promised'));
     const yearly = (num('health') + num('yearly')) / 12;

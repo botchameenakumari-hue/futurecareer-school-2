@@ -55,6 +55,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       err.hidden = true;
+      const unreadable = [...form.elements].find((x) => x.validity && x.validity.badInput);
+      if (unreadable) {
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        err.textContent = `Please check "${name}": type numbers only, without commas or the ₹ sign.`;
+        err.hidden = false;
+        out.hidden = true;
+        unreadable.focus();
+        return;
+      }
       const v = Object.fromEntries(names.map((n) => [n, f(n).value.trim()]));
       if (!v.buyer || !v.result || !(Number(v.price) > 0) || !(Number(v.hours) > 0)) {
         err.textContent = 'Add who it is for, the result, the price and the hours for one sale.';
@@ -69,7 +78,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       if (!v.days) gaps.push('Set a delivery window.');
       if (/unlimited|all your|anything/i.test(`${v.inc} ${v.result}`)) gaps.push('Remove “unlimited” or “all”. A few demanding clients can take all your time.');
       const perHour = (Number(v.price) - Number(v.cost)) / Number(v.hours);
-      const checks = [`This package pays about ${rs(perHour)} an hour before tax.`];
+      const checks = [perHour > 0 ? `This package pays about ${rs(perHour)} an hour before tax.` : `This package loses money: the direct cost is ${perHour < 0 ? 'more than' : 'the same as'} the price. Raise the price or cut the cost.`];
       if (Number(v.need) > 0 && Number(v.sellable) > 0) {
         const floor = (Number(v.need) / Number(v.sellable)) * 1.2;
         const sales = Math.ceil(Number(v.need) / Math.max(1, Number(v.price) - Number(v.cost)));

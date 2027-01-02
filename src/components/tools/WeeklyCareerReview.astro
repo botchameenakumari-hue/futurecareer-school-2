@@ -320,7 +320,11 @@
     };
     on('new', () => {
       if (unsaved() && !window.confirm('This week has unsaved entries. Clear them?')) return;
-      fill(blank()); persist(); update(); $<HTMLInputElement>('#wcr-date').focus();
+      fill(blank()); persist(); update();
+      status.textContent = history.length
+        ? 'A fresh form for this week is ready. Your saved weeks are kept below.'
+        : 'A fresh form for this week is ready. Fill it in, then tap "Save this week".';
+      $<HTMLInputElement>('#wcr-date').focus();
     });
     on('example', () => {
       if (unsaved() && !window.confirm('Replace your unsaved entries with an invented example?')) return;

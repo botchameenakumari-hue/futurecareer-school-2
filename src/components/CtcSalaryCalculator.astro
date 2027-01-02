@@ -41,7 +41,7 @@ const offers = [
             </label>
             <label>Annual CTC (Rs)
               <input type="text" inputmode="decimal" data-k="ctc" data-money="1" aria-describedby={`ctc-${o.id}-hint-ctc`} />
-              <span class="ctc-hint" id={`ctc-${o.id}-hint-ctc`} data-hint="ctc">The total in the offer letter for one year. For 12 lakh type 1200000.</span>
+              <span class="ctc-hint" id={`ctc-${o.id}-hint-ctc`} data-hint="ctc">The total in the offer letter for one year. Type 1200000 or 12 lakh.</span>
             </label>
             <label>Variable pay inside that CTC (Rs a year)
               <input type="text" inputmode="decimal" data-k="variable" data-money="1" aria-describedby={`ctc-${o.id}-hint-var`} />
@@ -181,7 +181,7 @@ const offers = [
 
 <script>
   // @ts-nocheck
-  import { defaultInputs, STATES, inr, lakh } from '../scripts/ctcSalary.mjs';
+  import { defaultInputs, STATES, inr, lakh, parseAmount } from '../scripts/ctcSalary.mjs';
   import { resultModel, modelToHtml, modelToText } from '../scripts/ctcSalaryDoc.mjs';
   import { copyText } from '../scripts/moneyToolKit';
 
@@ -253,10 +253,10 @@ const offers = [
         const hint = $('#ctc-' + id + '-hint-ctc');
         if (!hint) return;
         const text = String(state[id].ctc ?? '').trim();
-        const n = Number(text.replace(/,/g, ''));
+        const n = parseAmount(text);
         hint.textContent = text !== '' && Number.isFinite(n) && n > 0
           ? 'You typed ' + inr(n) + ', which is ' + lakh(n) + ' a year.'
-          : 'The total in the offer letter for one year. For 12 lakh type 1200000.';
+          : 'The total in the offer letter for one year. Type 1200000 or 12 lakh.';
       });
     }
 

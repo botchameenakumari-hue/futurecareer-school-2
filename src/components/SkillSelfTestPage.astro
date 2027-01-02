@@ -101,7 +101,7 @@ const clientData = {
   depth: depthMarked,
   related: test.related,
   report: {
-    versionText: REPORT_VERSION_TEXT, name: test.breadcrumbName, url: test.pageUrl, next: TEST_NEXT[test.id] || [],
+    versionText: REPORT_VERSION_TEXT, name: test.breadcrumbName, url: canonicalUrl, next: TEST_NEXT[test.id] || [],
     focusSkill: TEST_FOCUS_SKILL[test.id] || 'proof', projects: PROJECTS, trackerPath: TRACKER_PATH,
   },
   pf: {
@@ -205,11 +205,13 @@ const jsonLd = [
               <input id="decision-input" type="text" maxlength="140" autocomplete="off" placeholder="For example: deciding what to work on first this term" />
               <small>It appears at the top of your result. Your PDF report shows English letters and numbers only. It stays on your device.</small>
             </div>
-            <button id="start-button" type="button" class="sst-btn sst-btn--primary" disabled>Choose where you are to begin</button>
+            <button id="start-button" type="button" class="sst-btn sst-btn--primary">Start the test</button>
+            <p id="start-hint" class="sst-hint" role="status" aria-live="polite"></p>
           </div>
           <div id="quiz-shell" class="sst-quiz" hidden>
             <div class="sst-topline"><span id="area-label"></span><span id="question-counter"></span></div>
             <div class="sst-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+            <p id="question-help" class="sst-help"></p>
             <p id="question-prompt" class="sst-prompt" tabindex="-1"></p>
             <div id="scale-options" class="sst-scale" role="radiogroup" aria-label="Choose how true this is for you">
               <button type="button" data-value="1" role="radio" aria-checked="false"><strong>1</strong><span>Not true</span></button>
@@ -221,8 +223,9 @@ const jsonLd = [
             <div id="scenario-options" class="sst-scenario" role="radiogroup" aria-label="Choose what you would do" hidden></div>
             <div class="sst-nav">
               <button id="back-button" type="button" class="sst-btn sst-btn--ghost" disabled>Back</button>
-              <button id="next-button" type="button" class="sst-btn sst-btn--primary" disabled>Next</button>
+              <button id="next-button" type="button" class="sst-btn sst-btn--primary" aria-disabled="true">Next</button>
             </div>
+            <p id="answer-hint" class="sst-hint" role="status" aria-live="polite"></p>
           </div>
           <div id="result-shell" class="sst-result" data-guidance-href={plansConfig.jumpHref} data-guidance-label={plansConfig.jumpLabel} hidden aria-live="polite" tabindex="-1" role="region" aria-label={test.reportTitle}></div>
         </div>
@@ -335,7 +338,10 @@ const jsonLd = [
   .sst-btn{border:0;border-radius:12px;padding:.85rem 1.4rem;font:600 1rem "DM Sans",sans-serif;cursor:pointer}
   .sst-btn--primary{background:linear-gradient(135deg,#e5b84a,#c49a2a);color:#14110a}
   .sst-btn--ghost{background:transparent;color:#fff;border:1px solid var(--border)}
-  .sst-btn:disabled{opacity:.45;cursor:not-allowed}
+  .sst-btn:disabled,.sst-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+  .sst-hint{min-height:1.2em;margin:.7rem 0 0;font-size:.92rem;color:var(--gold)}
+  .sst-help{font-size:.9rem;color:var(--teal);margin:0 0 .35rem}
+  .sst-btn{min-height:44px}
   .sst-btn:focus-visible,.sst-scale button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   .sst-stage-title{font-size:1.2rem;margin-bottom:.4rem}
   .sst-stage-note{color:rgba(255,255,255,.7);line-height:1.6;max-width:720px;margin-bottom:1rem}
@@ -359,7 +365,7 @@ const jsonLd = [
   .sst-scenario button{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:#fff;padding:.85rem 1rem;cursor:pointer;text-align:left;font-family:inherit;line-height:1.55}
   .sst-scenario button[aria-checked="true"]{background:rgba(229,184,74,.18);border-color:var(--gold)}
   .sst-scenario button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-  .sst-nav{display:flex;justify-content:space-between;margin-top:1.4rem}
+  .sst-nav{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.4rem}
   .sst-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
   .sst-domains article{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:1.2rem}
   .sst-domains h3{font-size:1.1rem;margin-bottom:.3rem}
@@ -443,6 +449,7 @@ const jsonLd = [
     }
     var startShell = document.getElementById('start-shell'), quizShell = document.getElementById('quiz-shell'), resultShell = document.getElementById('result-shell');
     var startBtn = document.getElementById('start-button'), nextBtn = document.getElementById('next-button'), backBtn = document.getElementById('back-button');
+    var startHint = document.getElementById('start-hint'), answerHint = document.getElementById('answer-hint'), help = document.getElementById('question-help');
     var prompt = document.getElementById('question-prompt'), counter = document.getElementById('question-counter'), areaLabel = document.getElementById('area-label');
     var fill = document.getElementById('progress-fill'), track = fill.parentElement, scale = document.getElementById('scale-options'), scen = document.getElementById('scenario-options');
     var guidanceHref = resultShell.dataset.guidanceHref || '#plans', guidanceLabel = resultShell.dataset.guidanceLabel || 'See guidance plans';
@@ -457,7 +464,7 @@ const jsonLd = [
     function list(items) { return '<ul>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>'; }
     function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
     function order(q) { var idx = q.opts.map(function (_, k) { return k; }), seed = hash(q.text), a = idx.slice(); for (var i = a.length - 1; i > 0; i--) { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; var j = seed % (i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-    function plain(t) { return String(t).replace(/^(Days? \d+( to \d+)?|Week \d+):\s*/i, ''); }
+    function plain(t) { return String(t).replace(/^(Days? \d+(\s*(to|-|\u2013)\s*\d+)?|Week \d+):\s*/i, ''); }
     function ping(name, extra) { try { if (window.gtag) window.gtag('event', name, Object.assign({ test_id: D.id, stage: stage }, extra || {})); } catch (e) {} }
     var DRAFT = D.storeKey + '-draft';
     function saveDraft() { try { localStorage.setItem(DRAFT, JSON.stringify({ stage: stage, answers: answers, current: current, n: TOTAL })); } catch (e) {} }
@@ -468,38 +475,42 @@ const jsonLd = [
       b.addEventListener('click', function () {
         stage = b.dataset.stage;
         document.querySelectorAll('.sst-stage').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
-        Q = activeFor(stage); TOTAL = Q.length; answers = new Array(TOTAL).fill(null);
-        startBtn.disabled = false;
+        Q = activeFor(stage); TOTAL = Q.length; answers = new Array(TOTAL).fill(null); current = 0;
+        startHint.textContent = '';
         startBtn.textContent = 'Start: ' + TOTAL + ' questions';
       });
     });
 
     function render() {
-      var q = Q[current], pct = Math.round((current + 1) / TOTAL * 100);
+      var q = Q[current], done = answers.filter(function (a) { return a !== null; }).length, pct = Math.round(done / TOTAL * 100);
       var nStat = Q.filter(function (x) { return !x.opts; }).length;
-      areaLabel.textContent = q.opts ? 'Situation ' + (current - nStat + 1) : 'Statement ' + (current + 1);
-      counter.textContent = (current + 1) + ' of ' + TOTAL;
+      areaLabel.textContent = q.opts ? 'Situation ' + (current - nStat + 1) + ' of ' + (TOTAL - nStat) : 'Statement ' + (current + 1) + ' of ' + nStat;
+      counter.textContent = 'Question ' + (current + 1) + ' of ' + TOTAL + ' (' + done + ' answered)';
+      help.textContent = q.opts ? 'What would you most likely do? Pick the option closest to what you would really do.' : 'How true is this for you most of the time?';
+      answerHint.textContent = '';
       fill.style.width = pct + '%';
       track.setAttribute('aria-valuenow', String(pct));
       prompt.textContent = q.text;
       if (q.opts) {
         scale.hidden = true; scen.hidden = false;
         scen.innerHTML = order(q).map(function (k, pos) { return '<button type="button" role="radio" data-opt="' + k + '" aria-checked="' + String(answers[current] === k) + '"><b>' + String.fromCharCode(65 + pos) + '.</b> ' + esc(q.opts[k].t) + '</button>'; }).join('');
-        scen.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { answers[current] = Number(b.dataset.opt); saveDraft(); render(); }); });
+        scen.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { var k = b.dataset.opt; answers[current] = Number(k); saveDraft(); render(); var again = scen.querySelector('button[data-opt="' + k + '"]'); if (again) again.focus({ preventScroll: true }); }); });
       } else {
         scale.hidden = false; scen.hidden = true;
         scale.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', String(Number(b.dataset.value) === answers[current])); });
       }
       backBtn.disabled = current === 0;
-      nextBtn.disabled = answers[current] === null;
+      nextBtn.setAttribute('aria-disabled', String(answers[current] === null));
       nextBtn.textContent = current === TOTAL - 1 ? 'See my result' : 'Next';
     }
 
-    startBtn.addEventListener('click', function () { if (!stage) return; ping('self_test_start', { questions: TOTAL }); startShell.hidden = true; quizShell.hidden = false; render(); reveal(quizShell, prompt); });
+    startBtn.addEventListener('click', function () {
+      if (!stage) { startHint.textContent = 'First choose the option above that describes you best, then press Start.'; var first = document.querySelector('.sst-stage'); if (first) first.focus(); return; }
+      current = 0; ping('self_test_start', { questions: TOTAL }); startShell.hidden = true; quizShell.hidden = false; render(); reveal(quizShell, prompt); });
     scale.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { answers[current] = Number(b.dataset.value); saveDraft(); render(); }); });
-    backBtn.addEventListener('click', function () { if (current > 0) { current -= 1; render(); prompt.focus({ preventScroll: true }); } });
+    backBtn.addEventListener('click', function () { if (current > 0) { current -= 1; saveDraft(); render(); prompt.focus({ preventScroll: true }); } });
     nextBtn.addEventListener('click', function () {
-      if (answers[current] === null) return;
+      if (answers[current] === null) { answerHint.textContent = Q[current].opts ? 'Choose one of the options above to go on.' : 'Choose a rating from 1 to 5 above to go on.'; return; }
       if (current < TOTAL - 1) { current += 1; saveDraft(); render(); prompt.focus({ preventScroll: true }); } else { showResult(); }
     });
 
@@ -528,10 +539,12 @@ const jsonLd = [
     // Keyboard: 1-5 (or 1-4 for situations) to answer, Enter for next, left arrow for back.
     document.addEventListener('keydown', function (e) {
       if (quizShell.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+      var ae = document.activeElement, tag = ae && ae.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ae && ae.isContentEditable)) return;
       var q = Q[current], n = Number(e.key);
       if (q && q.opts && n >= 1 && n <= q.opts.length) { var btns = scen.querySelectorAll('button'); if (btns[n - 1]) btns[n - 1].click(); }
       else if (q && !q.opts && n >= 1 && n <= 5) { answers[current] = n; saveDraft(); render(); }
-      else if (e.key === 'Enter' && document.activeElement && document.activeElement.tagName !== 'BUTTON' && !nextBtn.disabled) { nextBtn.click(); }
+      else if (e.key === 'Enter' && document.activeElement && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'A') { nextBtn.click(); }
       else if (e.key === 'ArrowLeft' && !backBtn.disabled) { backBtn.click(); }
     });
 
@@ -906,7 +919,7 @@ const jsonLd = [
       resultShell.innerHTML =
         '<div class="result-head"><div class="score-mark"><strong>' + overall + '%</strong><span>' + esc(D.scoreLabel) + '</span></div>' +
         '<div><span class="result-kicker">' + esc(D.resultKicker) + '</span><h3>' + esc(headline) + '</h3><p>' + esc(overallText) + ' ' + esc(gapText) + '</p></div></div>' +
-        '<div class="result-section"><h4>Your scores by area</h4><p>Scores come only from your own answers and are not compared with other people.</p>' + bars + '</div>' +
+        '<div class="result-section"><h4>Your scores by area</h4><p>Scores come only from your own answers and are not compared with other people. A higher score means that area is in better shape. Under 45% is a place to start, 45% to 69% is partly in place, and 70% or more is a relative strength.</p>' + bars + '</div>' +
         decisionBlock + quick + prevSection + confSection + evidSection + stageSection + stageAreaSection + lowSection + scenSection + blindSection + deep + secondSection + strongSection + talkSection + guide + careers + others + plan + weeks + experSection + plan90 + pfAll + planPrint + parentSection + counsellorSection + nextSection + related + qualitySection + retake + limits + review +
         '<div class="result-actions"><button id="download-button" type="button" class="sst-btn sst-btn--primary">Download Detailed PDF</button><a href="' + guidanceHref + '" class="btn-gold">' + esc(guidanceLabel) + '</a><button id="retake-button" type="button" class="sst-btn sst-btn--ghost">Retake</button></div>';
 
@@ -972,7 +985,7 @@ const jsonLd = [
         }
       };
       document.getElementById('retake-button').addEventListener('click', function () {
-        current = 0; answers = new Array(TOTAL).fill(null); resultShell.hidden = true; quizShell.hidden = false; render(); reveal(quizShell, prompt);
+        clearDraft(); current = 0; answers = new Array(TOTAL).fill(null); resultShell.hidden = true; quizShell.hidden = false; render(); reveal(quizShell, prompt);
       });
     }
   }

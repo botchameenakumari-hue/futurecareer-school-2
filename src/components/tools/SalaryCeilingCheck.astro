@@ -35,6 +35,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     const then = num('then'), now = num('now'), years = num('years'), top = num('top');
     if (!then || !now || !years) return 'Add your earlier pay, your pay now and the years between them.';
     if (['hours', 'band', 'share', 'own'].some((k) => value(k) === '')) return 'Answer the four choice questions.';
+    if (num('cost') > 30) return 'Keep the yearly rise in your costs at 30% or less.';
     const g = Math.pow(now / then, 1 / years) - 1;
     const c = Math.min(30, num('cost')) / 100;
     const real = (1 + g) / (1 + c) - 1;
@@ -42,7 +43,7 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     const pct = (v) => `${(v * 100).toFixed(1)}%`;
     const blocks = [
       { h: real <= 0 ? 'Your pay is not beating your costs' : `Your pay grows about ${pct(real)} a year above your costs` },
-      { table: { head: ['Measure', 'Figure'], rows: [['Yearly growth in pay', pct(g)], ['Growth after your cost rise', pct(real)], ['In ten years, in today money', rupees(later)], ...(top ? [['Strong person ten years ahead, today', rupees(top)]] : [])] } },
+      { table: { head: ['Measure', 'Figure'], rows: [['Yearly growth in pay', pct(g)], ['Growth after your cost rise', pct(real)], ['In ten years, in today\'s money', rupees(later)], ...(top ? [['Strong person ten years ahead, today', rupees(top)]] : [])] } },
     ];
     const notes = [];
     if (top) notes.push(later < top * 0.8 ? `At this pace you would reach about ${Math.round((later / top) * 100)}% of what that person earns. Something has to change, not just time.` : 'Your pace would take you near that person, if it holds. Promotions usually get fewer higher up.');

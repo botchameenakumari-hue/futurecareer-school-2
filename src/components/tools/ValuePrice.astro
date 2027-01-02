@@ -34,16 +34,17 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
     if (num('fix') > 100) return 'The share you can fix cannot be more than 100 per cent.';
     const worth = num('cost') * num('fix') / 100 * num('months');
     const floor = num('hours') * num('floor') + num('direct');
-    const low = Math.max(floor, worth * 0.1);
     let high = worth * 0.3;
     if (num('alt') && num('alt') < high) high = num('alt');
+    // A cheaper good option can pull the top below 10 per cent of the value, so the range never turns upside down.
+    const low = Math.max(floor, Math.min(worth * 0.1, high));
     const blocks = [{ table: { head: ['Figure', 'Amount'], rows: [['Value to the client', rupees(worth)], ['Your floor for this job', rupees(floor)], ...(num('alt') ? [['Another good option', rupees(num('alt'))]] : [])] } }];
     if (floor > high) return [...blocks, { h: 'The numbers do not work yet' }, { p: `Your floor of ${rupees(floor)} is above what the client should sensibly pay.` }, { list: ['Cut the hours: narrow the job or use a written process.', 'Find a client for whom the same problem costs more.', 'Do not sell it below your floor to win the job.'] }];
     return [
       ...blocks,
-      { h: `Price between ${rupees(low)} and ${rupees(high)}` },
+      { h: Math.round(low) >= Math.round(high) ? `Price at about ${rupees(high)}` : `Price between ${rupees(low)} and ${rupees(high)}` },
       { p: `At ${rupees(high)} the client keeps ${rupees(worth - high)} of the value. The 10 and 30 per cent marks are starting points chosen here, not a market rule.` },
-      { p: `That is ${rupees((low - num('direct')) / num('hours'))} to ${rupees((high - num('direct')) / num('hours'))} an hour after direct costs.` },
+      { p: Math.round(low) >= Math.round(high) ? `That is ${rupees((high - num('direct')) / num('hours'))} an hour after direct costs.` : `That is ${rupees((low - num('direct')) / num('hours'))} to ${rupees((high - num('direct')) / num('hours'))} an hour after direct costs.` },
       { copy: `You told me this costs about ${rupees(num('cost'))} a month. If my work fixes around ${num('fix')}% of it, that is ${rupees(worth)} over ${num('months')} months. My fee is ₹____. It covers ____ and does not cover ____.`, label: 'Copy price explanation' },
       { list: ['Show the client’s figure and ask whether it is right before you quote.', 'Do not promise the saving. Promise the work you control.', 'Agree what you deliver, how it counts as finished, revisions and payment dates.'] },
     ];

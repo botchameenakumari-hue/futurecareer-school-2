@@ -97,13 +97,16 @@ const flags = [
     }
 
     const key = JSON.stringify([provider, fee, budget, ...vals, flagged]);
-    if (!runs.length || runs[runs.length - 1].key !== key) {
-      runs.push({ provider, fee, ratio, score, flags: flagged.length, weakest, key });
+    const run = { provider, fee, ratio, score, flags: flagged.length, weakest, key };
+    const same = runs.findIndex((r) => r.provider.toLowerCase() === provider.toLowerCase());
+    if (same >= 0) runs[same] = run;
+    else {
+      runs.push(run);
       if (runs.length > 4) runs = runs.slice(-4);
     }
 
     const steps: string[] = [];
-    if (flagged.length) steps.push('Do not pay yet. Several things you ticked are warning signs. Pay only to the institution\'s own official account, never to a person, and get a receipt.');
+    if (flagged.length) steps.push((flagged.length === 1 ? 'Do not pay yet. What you ticked is a warning sign.' : 'Do not pay yet. Several things you ticked are warning signs.') + ' Pay only to the institution\'s own official account, never to a person, and get a receipt.');
     else steps.push('Do not pay under time pressure. A genuine provider will wait while you check the papers.');
     steps.push(missing.length ? `Ask the provider, in writing, for what is missing: ${missing.join(', ')}. Use the message below.` : 'Compare the written fee, refund rule and recognition with one other provider before you decide.');
     steps.push('Check who approves or recognises the course on that body\'s own website, for example UGC for universities, AICTE for technical courses, or the awarding body named on a skills certificate. Save the page with its date.');
@@ -131,7 +134,7 @@ const flags = [
       <div class="mtk-steps"><h3>Your next three steps</h3><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
       <div class="cpc-msg"><h3>Message to send the provider</h3><pre>${esc(messageText)}</pre><button type="button" class="mtk-btn" data-cpc-msg="copy">Copy this message</button><span class="mtk-msg" role="status" aria-live="polite" id="cpc-msg-status"></span></div>
       ${next ? `<p class="cpc-small"><b>You will check next:</b> ${esc(next)}</p>` : ''}
-      ${runs.length > 1 ? `<h3 class="cpc-h3">Providers you compared this visit</h3><div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Provider</th><th scope="col">Fee</th><th scope="col">Evidence</th><th scope="col">Warning signs</th><th scope="col">Weakest</th></tr></thead><tbody>${runs.map((r) => `<tr><td>${esc(r.provider)}</td><td>${r.fee ? esc(inr(r.fee)) : 'not entered'}</td><td>${r.score} of 12</td><td>${r.flags}</td><td>${esc(r.weakest)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="cpc-small">To compare, change the name and answers for the next provider and press the button again. Both appear in a table here.</p>'}
+      ${runs.length > 1 ? `<h3 class="cpc-h3">Providers you compared this visit</h3><div class="mtk-wrap"><table class="mtk-table"><thead><tr><th scope="col">Provider</th><th scope="col">Fee</th><th scope="col">Evidence</th><th scope="col">Warning signs</th><th scope="col">Weakest</th></tr></thead><tbody>${runs.map((r) => `<tr><td data-label="Provider">${esc(r.provider)}</td><td data-label="Fee">${r.fee ? esc(inr(r.fee)) : 'not entered'}</td><td data-label="Evidence">${r.score} of 12</td><td data-label="Warning signs">${r.flags}</td><td data-label="Weakest">${esc(r.weakest)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="cpc-small">To compare, change the name and answers for the next provider and press the button again. Both appear in a table here. Keep the same name to update a provider you already added.</p>'}
       <p class="cpc-small">Not covered: whether the teaching is good, or whether the course suits you. Ask learners who finished it recently, and for a big fee talk to a counsellor or someone who works in the field.</p>`;
     return { text: lines.join('\n'), html };
   };
@@ -148,6 +151,9 @@ const flags = [
       const ms = result.querySelector<HTMLElement>('#cpc-msg-status');
       if (mb && ms) mb.addEventListener('click', async () => { ms.textContent = (await copyText(messageText)) ? 'Message copied. Paste it into WhatsApp or email.' : 'Copy did not work. Select the text and copy it by hand.'; });
       result.hidden = false;
+      result.setAttribute('tabindex', '-1');
+      result.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      result.focus({ preventScroll: true });
       status.textContent = 'Added to your comparison. Nothing was sent anywhere.';
     } catch (e) {
       const err = e as { msg?: string; key?: string };
@@ -161,4 +167,5 @@ const flags = [
 </script>
 <style is:global>
   .cpc{margin:2rem 0;padding:1.5rem;border:1px solid rgba(18,154,141,.4);border-radius:18px;background:rgba(18,154,141,.05)}.cpc h2{margin:.2rem 0 .6rem}.cpc>p{max-width:800px;line-height:1.65}.cpc-note,.cpc-status{color:rgba(255,255,255,.68);font-size:.88rem}.cpc-form{display:grid;gap:1rem;margin-top:1.2rem}.cpc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.cpc-form label{display:grid;gap:.4rem;font-weight:650;font-size:.95rem;align-content:start}.cpc-h{font-weight:400;font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.45}.cpc-form input:not([type=checkbox]),.cpc-form select,.cpc-form textarea{width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem;font-weight:400}.cpc-form select option{color:#111}.cpc-flags{margin:0;padding:.9rem;border:1px solid rgba(255,138,128,.4);border-radius:12px;display:grid;gap:.2rem}.cpc-flags legend{padding:0 .4rem;font-weight:700}.cpc-form label.cpc-check{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;padding:.35rem 0;font-weight:400;line-height:1.45;cursor:pointer}.cpc-check input{flex:0 0 24px;width:24px;height:24px;margin-top:.1rem;accent-color:#ff8a80}.cpc-actions{display:flex;gap:.6rem;flex-wrap:wrap}.cpc-actions button{min-height:44px;padding:.55rem .95rem;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:inherit;cursor:pointer}.cpc-primary{background:#129a8d!important;border-color:#129a8d!important;font-weight:700}.cpc-result{margin-top:1.3rem}.cpc-lead{padding:1.1rem;border-left:3px solid #2dd4bf;background:rgba(45,212,191,.08)}.cpc-lead span{color:#8de4d8;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;overflow-wrap:anywhere}.cpc-lead h3{margin:.4rem 0;font-size:1.4rem}.cpc-lead p,.cpc-money p,.cpc-bad li{line-height:1.6;color:rgba(255,255,255,.78)}.cpc-bad,.cpc-money,.cpc-msg{margin-top:.8rem;padding:.9rem;border:1px solid rgba(255,255,255,.15);border-radius:10px}.cpc-bad{border-color:rgba(255,138,128,.5);background:rgba(255,138,128,.07)}.cpc-money{border-color:rgba(229,184,74,.35);background:rgba(229,184,74,.06)}.cpc-msg h3,.cpc-h3{margin:.1rem 0 .4rem;font-size:1.02rem}.cpc-msg pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 .6rem;padding:.7rem;border-radius:8px;background:rgba(0,0,0,.25);font:inherit;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.85)}.cpc-small{margin-top:.8rem;font-size:.88rem;line-height:1.6;color:rgba(255,255,255,.72)}@media(max-width:650px){.cpc{padding:1.1rem}.cpc-grid2{grid-template-columns:1fr}}
+  #cpc-result{scroll-margin-top:5rem}#cpc-result:focus{outline:none}
 </style>

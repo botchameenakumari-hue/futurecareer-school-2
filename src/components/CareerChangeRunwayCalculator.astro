@@ -147,6 +147,9 @@
       result.innerHTML = out.html;
       addResultTools(result, () => lastText, 'My career change runway');
       result.hidden = false;
+      result.setAttribute('tabindex', '-1');
+      result.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      result.focus({ preventScroll: true });
       status.textContent = 'Your runway is ready below. Nothing was sent anywhere.';
     } catch (e) {
       const err = e as { msg?: string; key?: string };
@@ -160,4 +163,5 @@
 </script>
 <style is:global>
   .crc{margin:2rem 0;padding:1.5rem;border:1px solid rgba(18,154,141,.4);border-radius:18px;background:rgba(18,154,141,.05)}.crc h2{margin:.2rem 0 .6rem}.crc>p{max-width:800px;line-height:1.65}.crc-note,.crc-status{color:rgba(255,255,255,.68);font-size:.88rem}.crc-form{display:grid;gap:1rem;margin-top:1.2rem}.crc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.crc-form label{display:grid;gap:.4rem;font-weight:650;font-size:.95rem;align-content:start}.crc-h{font-weight:400;font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.45}.crc-form input,.crc-form select,.crc-form textarea{width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem;font-weight:400}.crc-form select option{color:#111}.crc-actions{display:flex;gap:.6rem;flex-wrap:wrap}.crc-actions button{min-height:44px;padding:.55rem .95rem;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:inherit;cursor:pointer}.crc-primary{background:#129a8d!important;border-color:#129a8d!important;font-weight:700}.crc-result{margin-top:1.3rem}.crc-lead{padding:1.1rem;border-left:3px solid #2dd4bf;background:rgba(45,212,191,.08)}.crc-lead span{color:#8de4d8;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.crc-lead h3{margin:.4rem 0;font-size:1.5rem}.crc-lead p,.crc-plan{line-height:1.6;color:rgba(255,255,255,.8)}.crc-plan{margin:.8rem 0 0;padding:.8rem;border:1px solid rgba(229,184,74,.35);border-radius:10px;background:rgba(229,184,74,.06)}.crc-grid-result{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}.crc-grid-result article{display:grid;gap:.25rem;padding:.85rem;border:1px solid rgba(255,255,255,.15);border-radius:10px;min-width:0}.crc-grid-result strong{color:#f5d98c;font-size:1.25rem}.crc-grid-result small{color:rgba(255,255,255,.65);line-height:1.4}.crc-small{margin-top:.8rem;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.75);overflow-wrap:anywhere}.crc-small a{color:#8de4d8}@media(max-width:650px){.crc{padding:1.1rem}.crc-grid,.crc-grid-result{grid-template-columns:1fr}}
+  #crc-result{scroll-margin-top:5rem}#crc-result:focus{outline:none}
 </style>

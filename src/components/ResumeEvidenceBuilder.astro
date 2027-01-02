@@ -147,7 +147,7 @@
     const act = t.closest<HTMLElement>('[data-reb-act]')?.dataset.rebAct;
     if (act === 'copy') { const text = ['*Resume bullets*', ...items.map((i) => `• ${i.text}`), '', '*Proof I can show*', ...items.map((i) => `• ${i.skill || 'Skill'}: ${i.proof || 'Add proof'}`), '', `Made with the free tool at ${URL_}`].join('\n'); say((await copyText(text)) ? 'Copied. Paste it into your resume or a message.' : 'Copy did not work. Use Print or save as PDF instead.'); }
     if (act === 'print') { printSheet(sheet(), URL_); say('Opening print. Choose "Save as PDF" to keep a copy.'); }
-    if (act === 'clear') { items = []; write(Object.fromEntries(NAMES.map((n) => [n, ''])) as Fields); edited = false; try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch { /* ignore */ } showChecks(); renderList(); say('Everything was cleared from this browser.'); }
+    if (act === 'clear') { if (items.length && !window.confirm('Remove all your bullets and answers from this browser? This cannot be undone.')) return; items = []; write(Object.fromEntries(NAMES.map((n) => [n, ''])) as Fields); edited = false; try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch { /* ignore */ } showChecks(); renderList(); say('Everything was cleared from this browser.'); }
   });
 </script>
 

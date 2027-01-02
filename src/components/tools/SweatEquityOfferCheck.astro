@@ -70,6 +70,15 @@ import FreedomToolStyles from './FreedomToolStyles.astro';
       e.preventDefault();
       err.hidden = true;
       out.hidden = true;
+      const unreadable = [...form.elements].find((x) => x.validity && x.validity.badInput);
+      if (unreadable) {
+        const name = (unreadable.closest('label')?.firstChild?.textContent || 'one of the boxes').trim();
+        err.textContent = `Please check "${name}": type numbers only, without commas or the ₹ sign.`;
+        err.hidden = false;
+        out.hidden = true;
+        unreadable.focus();
+        return;
+      }
       const needed = ['market', 'pay', 'months', 'need', 'savings', 'pct', 'years', 'cliff'];
       const bad = needed.some((n) => raw(n) === '' || !(num(n) >= 0)) || num('months') < 1 || num('pct') <= 0 || num('pct') > 100;
       if (bad) {

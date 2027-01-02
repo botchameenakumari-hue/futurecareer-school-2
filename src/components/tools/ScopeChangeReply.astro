@@ -3,7 +3,7 @@
 
 <section id="scope-change-reply" class="scr" aria-labelledby="scr-title">
   <h2 id="scr-title">Extra work checker: in scope or not, what to charge, what to reply</h2>
-  <p>Paste what you agreed and what the client now wants. You get a verdict, the extra price at your rate and a reply to copy. Your entries stay in this browser.</p>
+  <p>Paste what you agreed and what the client now wants. You get a verdict, the extra price at your rate and a reply to copy. The verdict and reply below the boxes update as you type, so there is no button to press. Your entries stay in this browser.</p>
 
   <noscript>
     <p><strong>The checker needs JavaScript. Do it on paper:</strong></p>
@@ -85,7 +85,7 @@
   type Data = Record<string, string>;
 
   function num(raw: string | undefined): number | null {
-    const s = String(raw ?? '').replace(/[₹,%\s]/g, '');
+    const s = String(raw ?? '').toLowerCase().replace(/rs\.?|hours?|hrs?|days?/g, '').replace(/[₹,%\s]/g, '');
     return /^\d+(\.\d+)?$/.test(s) && Number(s) <= 1e8 ? Number(s) : null;
   }
   const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');

@@ -28,6 +28,7 @@ const visuals = {
   energyMobile: `${visualBase}/biology-check-self-assessment-energy-fit-mobile.webp`,
   energyDesktop: `${visualBase}/biology-check-self-assessment-energy-fit-desktop.webp`,
 };
+const selfScoreConfig = {"storage": "fcs-biology-check-scores", "lead": 0, "groups": [{"name": "People-facing signals (Part 1, statements 1 to 3)", "part": 0, "from": 0, "to": 2}, {"name": "Deep-focus signals (Part 1, statements 4 to 6)", "part": 0, "from": 3, "to": 5}], "leadNote": "The higher side is a clue to which kind of daily work gives you energy.", "closeNote": "Close totals usually mean you need a mix of people time and focus time in the same role.", "next": "Now compare the statements you scored 4 or 5 with the patterns in the table below. The strongest repeated theme is your best clue."};
 ---
 
 <CareerResourceLayout
@@ -210,6 +211,137 @@ const visuals = {
       </li>
     </ol>
   </section>
+
+  <section class="self-score" data-self-score data-config={JSON.stringify(selfScoreConfig)} aria-labelledby="self-score-title">
+    <h2 id="self-score-title">Your scores so far</h2>
+    <p class="self-score-intro">Tap a number from 1 to 5 under each statement above. Your totals add up here as you go, and your answers stay only in this browser.</p>
+    <div class="self-score-out" data-self-score-out aria-live="polite"></div>
+    <button type="button" class="self-score-clear" data-self-score-clear>Clear my answers</button>
+    <noscript><p>Turn on JavaScript to score yourself on this page, or add up your scores on paper using the table below.</p></noscript>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var box = document.querySelector('[data-self-score]');
+      if (!box) return;
+      var cfg = {};
+      try { cfg = JSON.parse(box.getAttribute('data-config') || '{}'); } catch (e) { return; }
+      var out = box.querySelector('[data-self-score-out]');
+      var words = ['Almost never', 'Rarely', 'Sometimes', 'Often', 'Very true'];
+      var lists = Array.prototype.slice.call(document.querySelectorAll('section')).filter(function (section) {
+        var heading = section.querySelector('h2');
+        return heading && /^Part \d/.test(heading.textContent.trim()) && section.querySelector('ol.resource-step-list');
+      }).map(function (section) { return section.querySelector('ol.resource-step-list'); });
+      if (!lists.length) return;
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(cfg.storage) || '{}') || {}; } catch (e) { saved = {}; }
+      var items = [];
+      lists.forEach(function (list, part) {
+        Array.prototype.forEach.call(list.children, function (li, index) {
+          var key = part + '-' + index;
+          var text = li.textContent.replace(/\s+/g, ' ').trim();
+          items.push({ key: key, part: part, index: index, text: text });
+          var group = document.createElement('fieldset');
+          group.className = 'self-score-scale';
+          var legend = document.createElement('legend');
+          legend.className = 'self-score-sr';
+          legend.textContent = 'How true is this for you: ' + text;
+          group.appendChild(legend);
+          for (var value = 1; value <= 5; value += 1) {
+            var label = document.createElement('label');
+            var input = document.createElement('input');
+            input.type = 'radio';
+            input.name = cfg.storage + '-' + key;
+            input.value = String(value);
+            input.checked = saved[key] === value;
+            input.setAttribute('data-key', key);
+            var number = document.createElement('b');
+            number.textContent = String(value);
+            var word = document.createElement('small');
+            word.textContent = words[value - 1];
+            label.appendChild(input);
+            label.appendChild(number);
+            label.appendChild(word);
+            group.appendChild(label);
+          }
+          li.appendChild(group);
+        });
+      });
+      function inGroup(item, group) {
+        return item.part === group.part && (group.from === undefined || (item.index >= group.from && item.index <= group.to));
+      }
+      function render() {
+        var answered = items.filter(function (item) { return saved[item.key]; }).length;
+        var totals = cfg.groups.map(function (group) {
+          var members = items.filter(function (item) { return inGroup(item, group); });
+          var sum = members.reduce(function (total, item) { return total + (saved[item.key] || 0); }, 0);
+          return { name: group.name, sum: sum, max: members.length * 5, done: members.every(function (item) { return saved[item.key]; }) };
+        });
+        var html = '<ul class="self-score-totals">' + totals.map(function (t) {
+          var width = t.max ? Math.round((t.sum / t.max) * 100) : 0;
+          return '<li><span>' + t.name + '</span><strong>' + t.sum + ' of ' + t.max + '</strong><i aria-hidden="true"><em style="width:' + width + '%"></em></i></li>';
+        }).join('') + '</ul>';
+        var left = items.length - answered;
+        var needed = cfg.groups.length ? items.filter(function (item) { return cfg.groups.some(function (group) { return inGroup(item, group); }); }) : items;
+        var neededLeft = needed.filter(function (item) { return !saved[item.key]; }).length;
+        if (neededLeft) {
+          html += '<p class="self-score-status">' + answered + ' of ' + items.length + ' statements scored. Score ' + (neededLeft === 1 ? 'one more statement' : neededLeft + ' more statements') + ' to see your result.</p>';
+        } else {
+          var ranked = totals.slice().sort(function (a, b) { return b.sum - a.sum; });
+          var gap = ranked.length > 1 ? ranked[0].sum - ranked[1].sum : 0;
+          var message = '';
+          if (cfg.lead && ranked.length > 1) {
+            if (gap >= cfg.lead) message = '<strong>' + ranked[0].name + ' leads by ' + gap + ' points.</strong> ' + (cfg.leadNote || '');
+            else if (ranked.length > 2 && ranked[0].sum - ranked[2].sum < cfg.lead) message = '<strong>All three totals are within ' + (cfg.lead - 1) + ' points of each other.</strong> ' + (cfg.allCloseNote || '');
+            else message = '<strong>Your top totals are close: ' + ranked[0].name + ' and ' + ranked[1].name + ' are ' + gap + ' point' + (gap === 1 ? '' : 's') + ' apart.</strong> ' + (cfg.closeNote || '');
+          } else if (ranked.length > 1) {
+            message = gap ? '<strong>' + ranked[0].name + ' is higher by ' + gap + ' point' + (gap === 1 ? '' : 's') + '.</strong> ' + (cfg.leadNote || '') : '<strong>Both totals are the same.</strong> ' + (cfg.closeNote || '');
+          }
+          html += '<p class="self-score-result">' + message + '</p>';
+          if (left) html += '<p class="self-score-status">You can still score the other ' + left + ' statement' + (left === 1 ? '' : 's') + ' for the fuller pattern below.</p>';
+        }
+        var strong = items.filter(function (item) { return saved[item.key] >= 4; });
+        if (strong.length) html += '<div class="self-score-strong"><p><strong>Statements you scored 4 or 5</strong></p><ul>' + strong.map(function (item) { return '<li>' + item.text.replace(/[<>&]/g, '') + '</li>'; }).join('') + '</ul></div>';
+        if (cfg.next) html += '<p class="self-score-next">' + cfg.next + '</p>';
+        out.innerHTML = html;
+        document.querySelectorAll('.self-score-scale label').forEach(function (label) { label.classList.toggle('is-on', label.querySelector('input').checked); });
+      }
+      document.addEventListener('change', function (event) {
+        var input = event.target;
+        if (!input || !input.getAttribute || !input.getAttribute('data-key')) return;
+        saved[input.getAttribute('data-key')] = Number(input.value);
+        try { localStorage.setItem(cfg.storage, JSON.stringify(saved)); } catch (e) {}
+        render();
+      });
+      box.querySelector('[data-self-score-clear]').addEventListener('click', function () {
+        saved = {};
+        try { localStorage.removeItem(cfg.storage); } catch (e) {}
+        document.querySelectorAll('.self-score-scale input').forEach(function (input) { input.checked = false; });
+        render();
+      });
+      render();
+    })();
+  </script>
+
+  <style is:global>
+    .self-score{margin:1.5rem 0;padding:1.2rem;border:1px solid rgba(229,184,74,.45);border-radius:18px;background:rgba(229,184,74,.06)}
+    .self-score-intro{margin:.2rem 0 .8rem}
+    .self-score-totals{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:.6rem}
+    .self-score-totals li{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center}
+    .self-score-totals i{grid-column:1/-1;display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+    .self-score-totals em{display:block;height:100%;background:#e5b84a}
+    .self-score-result{font-size:1.02rem}
+    .self-score-strong ul{margin:.3rem 0 0;padding-left:1.1rem}
+    .self-score-clear{min-height:44px;margin-top:.6rem;padding:.5rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;cursor:pointer}
+    .self-score-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;margin:.7rem 0 0;padding:0;border:0;min-width:0}
+    .self-score-scale label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:48px;padding:.3rem .15rem;border:1px solid rgba(255,255,255,.22);border-radius:10px;cursor:pointer;text-align:center}
+    .self-score-scale input{position:absolute;opacity:0;width:1px;height:1px}
+    .self-score-scale b{font-size:1rem;line-height:1.1}
+    .self-score-scale small{font-size:11px;line-height:1.2;opacity:.8}
+    .self-score-scale label.is-on{background:rgba(229,184,74,.22);border-color:#e5b84a}
+    .self-score-scale label:has(input:focus-visible){outline:3px solid #2dd4bf;outline-offset:2px}
+    .self-score-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  </style>
 
   <section>
     <h2>Score interpretation: what your pattern usually points toward</h2>

@@ -394,6 +394,10 @@ const sectionChoices = ALL_SECTIONS.map((s) => ({ id: s.id, label: byStage(s.tit
       else if (a === 'copy-points') copyPoints();
       else if (a === 'wa-points') openWhatsApp();
       else if (a === 'set-all') { SECTION_ORDER.concat(['parent']).forEach((id) => { state.sections[id] = DEFAULT_SECTIONS.includes(id); }); persist(); refreshAll(); say('sec', 'Every student section is on. The parent or guardian section stays off unless you tick it.'); }
+      else if (a === 'see-summary' && countAnswered(state).done === 0 && !state.name.trim() && !state.year && !String(state.focus || '').trim()) {
+        say('answer', 'No answers yet, so the summary would be empty. Answer a few questions above first, or press Try an example at the top to see a sample summary.');
+        const first = form.querySelector('input, textarea'); if (first) first.focus();
+      }
       else if (a === 'see-summary') { renderDocs(); showTab('summary'); const h = $('#cq-summary-head'); h.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); }
       else if (a === 'pdf-filled') downloadPdf('filled', 'summary');
       else if (a === 'pdf-summary') downloadPdf('summary', 'summary');

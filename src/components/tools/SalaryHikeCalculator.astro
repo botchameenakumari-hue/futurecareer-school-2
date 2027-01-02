@@ -151,7 +151,7 @@ const sides = [
       reset();
       const v: Record<string, number | null> = {};
       for (const n of names) {
-        const raw = field(n).value.replace(/[,%\s]/g, '');
+        const raw = field(n).value.replace(/[,%\s₹]/g, '').replace(/^rs\.?/i, '').replace(/(lakhs?|lacs?|l)$/i, '');
         v[n] = raw === '' ? null : Number(raw);
         if (raw === '') continue;
         const x = v[n] as number;

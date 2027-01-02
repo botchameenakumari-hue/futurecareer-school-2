@@ -298,37 +298,37 @@ function createBroadCareerDirectionPage({
       {
         title: 'You want a clearer first filter',
         body:
-          'This kind of page helps when you still need the right starting point before moving into one specific assessment.',
+          'Use this when you are not yet sure which test you need and want a sensible starting point first.',
       },
       {
         title: 'You want more than a label',
         body:
-          'The stronger version should connect fit, strengths, and direction to a sensible career decision instead of ending with vague description.',
+          'A useful result connects your interests, strengths and direction to a real career decision, not a vague description.',
       },
       {
         title: 'You want the right free test for your stage',
         body:
-          'A stronger page should still make it easier to separate student, graduate, and professional starting points honestly.',
+          'Students, graduates and working professionals each have their own free test, so you can start with the one built for where you are.',
       },
     ],
     decideTitle: `What ${phrase} should actually help you do`,
     decideSubtitle:
-      'The stronger outcome is not only a label. It is landing on the right free assessment and making the stronger direction easier to judge.',
+      'The aim is not a label. It is taking the right free test and seeing your better direction more clearly.',
     decideItems: [
       {
         title: 'Choose the right assessment first',
         body:
-          'The page should make it easier to choose the stage-appropriate test instead of forcing everyone into one generic route.',
+          'Pick the test made for your stage instead of one general test for everyone.',
       },
       {
         title: 'Reduce wasted clicks and wrong turns',
         body:
-          'A stronger page should help you avoid taking the wrong free test when the real need is a different stage or a narrower question.',
+          'Save time by skipping tests built for a different stage or a narrower question.',
       },
       {
         title: 'Know whether updated career guidance is still needed',
         body:
-          'A good free starting point should also help show whether the issue is already clearer or still needs updated, skill-first guidance to reach real clarity.',
+          'Your result also shows whether things are now clear or whether a guidance session would help you reach real clarity.',
       },
     ],
     bestFitTitle: 'Best free assessment to start with',
@@ -339,12 +339,12 @@ function createBroadCareerDirectionPage({
       {
         question: `Is ${phrase} different from a career assessment?`,
         answer:
-          'People often use these phrases loosely. The more useful question is whether the page helps you choose the right free assessment for your stage and decision.',
+          'People use these names loosely. What matters more is taking the free test that fits your stage and the decision in front of you.',
       },
       {
-        question: 'Are the linked assessment pages free?',
+        question: 'Are these tests free?',
         answer:
-          'Yes. The linked assessment pages here are fully free.',
+          'Yes. Every test linked here is fully free.',
       },
       {
         question: 'How should I choose the right test from here?',
@@ -395,12 +395,12 @@ function createStudentCareerPage({
       {
         title: 'You want a student-safe first layer',
         body:
-          'A student-first page helps when the next academic choice matters and the family wants a free first filter before going deeper.',
+          'Use this when the next study choice matters and you and your family want a free first check before going deeper.',
       },
       {
         title: 'You want the stage-relevant test',
         body:
-          'The stronger student route should separate after-10th, after-12th, and full student-direction needs instead of mixing them all together.',
+          'There are separate free tests for after Class 10, after Class 12 and full student direction, so you can start with the one that fits.',
       },
       {
         title: 'You want clearer parent-student discussion',
@@ -410,22 +410,22 @@ function createStudentCareerPage({
     ],
     decideTitle: `What ${phrase} should actually help with`,
     decideSubtitle:
-      'The stronger outcome is not only student self-description. It is getting to the right free student assessment before more time and money get wasted.',
+      'The aim is not only describing yourself. It is taking the right free student test before time and money go into the wrong choice.',
     decideItems: [
       {
         title: 'Choose the right student test first',
         body:
-          'The page should make it easier to choose between the full student assessment, stream-selection, aptitude-first, and after-12th paths.',
+          'Choose between the full student assessment, the stream selector, the aptitude test and the after-12th test.',
       },
       {
         title: 'Reduce wrong turns early',
         body:
-          'A stronger student page should narrow the field before stream, course, or degree choices harden into longer detours.',
+          'Narrow your options before a stream, course or degree choice turns into a long detour.',
       },
       {
         title: 'Make the next discussion easier',
         body:
-          'A stronger student result should give both the learner and family a clearer base for deciding what to do next.',
+          'A clear result gives both the student and the family a better base for deciding what to do next.',
       },
     ],
     bestFitTitle: 'Best free assessment to start with',
@@ -434,19 +434,19 @@ function createStudentCareerPage({
       `A strong starting point here is the ${ASSESSMENT_TARGETS[target].title} because ${BEST_FIT_REASON_BY_TARGET[target]}`,
     faqItems: [
       {
-        question: 'Are the student assessment pages really free?',
+        question: 'Are the student tests really free?',
         answer:
-          'Yes. The linked student assessment pages here are fully free.',
+          'Yes. Every student test linked here is fully free.',
       },
       {
-        question: 'Should students start with a broad page or a narrower aptitude or stream page?',
+        question: 'Should students start with a broad test or a narrower aptitude or stream test?',
         answer:
           'That depends on the stage and the question. Some students need fuller direction first, while others already need a stream or aptitude-first route.',
       },
       {
         question: 'Can this still help if parents are involved in the decision?',
         answer:
-          'Yes. A better student first layer often helps parents and students discuss the stronger direction with clearer signals and less confusion.',
+          'Yes. A free first test often helps parents and students talk about direction with clearer signals and less confusion.',
       },
     ],
   };
@@ -493,27 +493,27 @@ function createPsychometricAssessmentPage({
       {
         title: 'You want more than one narrow label',
         body:
-          'A stronger psychometric-style page should connect interests, work style, aptitude-like signals, and direction instead of stopping at one label.',
+          'A useful result connects your interests, work style, strengths and direction instead of stopping at one label.',
       },
       {
         title: 'You want career-relevant interpretation',
         body:
-          'The stronger version should help you judge the stronger direction, not only describe you in a way that still leaves the decision untouched.',
+          'Your result should help you judge which direction fits better, not only describe you.',
       },
       {
-        title: 'You want the right psychometric page for your stage',
+        title: 'You want the right test for your stage',
         body:
-          'A psychometric page should still separate school-stage, graduate, and professional starting points more honestly.',
+          'School students, graduates and working professionals each have their own free test, so you can start with the one built for you.',
       },
     ],
     decideTitle: `What ${phrase} should actually help you understand`,
     decideSubtitle:
-      'The stronger outcome is not only personality description. It is getting to the right free assessment and clearer direction faster.',
+      'The aim is not only a personality description. It is reaching the right free test and a clearer direction sooner.',
     decideItems: [
       {
         title: 'Which work patterns fit better',
         body:
-          'A stronger psychometric layer should help show what kinds of tasks, environments, and directions feel more natural for you.',
+          'See which kinds of tasks, workplaces and directions feel more natural for you.',
       },
       {
         title: 'Where your preferences and strengths support each other',
@@ -521,9 +521,9 @@ function createPsychometricAssessmentPage({
           'A better result helps you see when interests, work style, and aptitude-like signals reinforce each other instead of pulling apart.',
       },
       {
-        title: 'Which stage-specific psychometric page deserves attention',
+        title: 'Which test fits your stage',
         body:
-          'The output should help you choose the right student, graduate, or professional assessment instead of ending with a decorative label.',
+          'Choose the student, graduate or professional test that fits you, and get a result you can act on.',
       },
     ],
     bestFitTitle: 'Best free assessment to start with',
@@ -534,15 +534,15 @@ function createPsychometricAssessmentPage({
       {
         question: `Does ${phrase} only mean personality testing?`,
         answer:
-          'No. The stronger version also connects interests, work style, aptitude-like signals, and direction in a more career-relevant way.',
+          'No. A useful test also connects your interests, work style, strengths and direction to real career choices.',
       },
       {
-        question: 'Are the linked psychometric-style pages free?',
+        question: 'Are these tests free?',
         answer:
-          'Yes. The linked psychometric-style assessment pages here are fully free.',
+          'Yes. Every test linked here is fully free.',
       },
       {
-        question: 'How should I choose the right psychometric page?',
+        question: 'How should I choose the right test?',
         answer:
           'Start by matching the assessment to your stage and the decision in front of you, not only to a general term.',
       },
@@ -596,39 +596,39 @@ function createAptitudeAssessmentPage({
       {
         title: 'You want stronger evidence before choosing',
         body:
-          'An aptitude-first page helps when the decision should be shaped by natural strength patterns, not only by interest or pressure.',
+          'Use this when you want your natural strengths, not only interest or pressure from others, to shape the decision.',
       },
       {
-        title: 'You want the right aptitude page for your stage',
+        title: 'You want the right aptitude test for your stage',
         body: isAdultOnlyAptitudePage
-          ? 'The stronger route should help separate graduate and working-professional starting points instead of treating every adult situation as the same.'
-          : 'The stronger route should help separate after-10th, after-12th, and full student-fit needs instead of pushing everyone into one path.',
+          ? 'Graduates and working professionals each have their own free test, because their situations are different.'
+          : 'There are separate free tests for after Class 10, after Class 12 and full student direction, so you can start with the one that fits.',
       },
       {
         title: 'You want a free first step before heavier support',
         body:
-          'A useful aptitude page should narrow the fit question before you spend more time or money elsewhere.',
+          'Narrow down what fits you before you spend more time or money elsewhere.',
       },
     ],
     decideTitle: `What ${phrase} should actually help you understand`,
     decideSubtitle:
-      'The stronger outcome is not only a score. It is clearer strength-fit direction and a better next choice.',
+      'The aim is not only a score. It is a clearer sense of where your strengths fit and a better next choice.',
     decideItems: [
       {
         title: 'Which strength patterns matter most',
         body:
-          'The page should help narrow which natural signals deserve more weight in the next stream, course, or training decision.',
+          'See which of your strengths deserve more weight in your next stream, course or training decision.',
       },
       {
-        title: 'Which stage-specific aptitude page fits better',
+        title: 'Which aptitude test fits your stage',
         body: isAdultOnlyAptitudePage
-          ? 'A stronger path should make it easier to choose between graduate-first and working-professional-first assessment routes.'
-          : 'A stronger path should make it easier to choose between after-10th, after-12th, and fuller student-direction routes.',
+          ? 'Choose between the graduate test and the working professional test.'
+          : 'Choose between the after-10th test, the after-12th test and the full student assessment.',
       },
       {
         title: 'Whether aptitude is the whole issue',
         body:
-          'A better page should also help you see when the real problem is fuller direction, not aptitude alone.',
+          'Your result can also show when the real question is overall direction, not aptitude alone.',
       },
     ],
     bestFitTitle: 'Best free assessment to start with',
@@ -639,20 +639,20 @@ function createAptitudeAssessmentPage({
       {
         question: `Are the linked ${phrase} pages free?`,
         answer:
-          'Yes. The linked aptitude-focused assessment pages here are fully free.',
+          'Yes. Every aptitude test linked here is fully free.',
       },
       {
         question: isAdultOnlyAptitudePage
           ? 'Should graduates and working professionals use the same aptitude-focused assessment?'
-          : 'Should after-10th and after-12th students use the same aptitude page?',
+          : 'Should after-10th and after-12th students use the same aptitude test?',
         answer: isAdultOnlyAptitudePage
           ? 'Not always. Early-career employability questions and working-professional transition questions often need different starting points, which is why separate adult-first options are shown where needed.'
           : 'Not always. The stage changes the decision, which is why narrower options are shown where needed.',
       },
       {
         question: isAdultOnlyAptitudePage
-          ? 'Can an aptitude-first page still help with adult career change or stagnation decisions?'
-          : 'Can an aptitude-first page still help with real decisions?',
+          ? 'Can an aptitude test help with a career change or feeling stuck at work?'
+          : 'Can an aptitude test help with real decisions?',
         answer:
           'Yes. A strong free starting point can still reduce random choices before you pay for anything heavier.',
       },
@@ -702,37 +702,37 @@ function createCounsellingTestPage({
       {
         title: 'You want better input before guidance',
         body:
-          'A counselling-test page helps when the broader conversation should start with stronger fit signals instead of only opinions.',
+          'Use this when you want a counselling conversation to start from clear signals about you, not only opinions.',
       },
       {
         title: 'You want more than one narrow label',
         body:
-          'The stronger version should connect interests, aptitude-like signals, work style, and direction so updated guidance starts from better clarity.',
+          'A useful result connects your interests, strengths, work style and direction so any guidance starts from a clearer picture.',
       },
       {
-        title: 'You want the right page for your stage',
+        title: 'You want the right test for your stage',
         body:
-          'A counselling-test page should still separate student, graduate, and professional starting points honestly.',
+          'Students, graduates and working professionals each have their own free test, so you can start with the one built for where you are.',
       },
     ],
     decideTitle: `What ${phrase} should actually help you do`,
     decideSubtitle:
-      'The stronger outcome is not only a report. It is a stronger base for updated guidance or a stronger decision.',
+      'The aim is not only a report. It is a better base for a guidance session or for your own decision.',
     decideItems: [
       {
         title: 'Give the next guidance step better input',
         body:
-          'The page should help make the next career discussion more specific by narrowing fit and direction signals first.',
+          'Make your next career conversation more specific by knowing your fit and direction signals first.',
       },
       {
         title: 'Choose the right assessment route',
         body:
-          'The stronger path should help you land on the student, graduate, or professional page that fits the real decision better.',
+          'Start with the student, graduate or professional test that fits the decision you are facing.',
       },
       {
         title: 'Reduce guesswork before paying for more',
         body:
-          'A good free testing layer should help show what still needs the updated career guidance before you commit more time or money.',
+          'Your free result shows what still needs a guidance session before you commit more time or money.',
       },
     ],
     bestFitTitle: 'Best free assessment to start with',
@@ -743,17 +743,17 @@ function createCounsellingTestPage({
       {
         question: 'Should a test replace updated career guidance?',
         answer:
-          'No. The stronger role of a test is improving the next conversation by adding clearer fit signals, not replacing judgment entirely.',
+          'No. A test improves the next conversation by adding clearer signals about you. It does not replace good judgement.',
       },
       {
-        question: 'Are the linked assessment pages free?',
+        question: 'Are these tests free?',
         answer:
-          'Yes. The linked assessment pages here are fully free.',
+          'Yes. Every test linked here is fully free.',
       },
       {
-        question: 'Can students, graduates, and professionals all use these pages?',
+        question: 'Can students, graduates and professionals all use these tests?',
         answer:
-          'Yes. The page includes related free routes for different stages so the first layer matches the actual decision better.',
+          'Yes. There is a free test for each stage, so you can start with the one that matches your decision.',
       },
       ...extraFaqItems,
     ],
@@ -799,15 +799,15 @@ function createSkillAssessmentPage({
       {
         title: 'You want more than broad interest clarity',
         body:
-          'A skill-first page helps when the stronger question is readiness, leverage, or role-fit rather than only preferences.',
+          'Use this when your real question is whether you are ready for the role you want, not only what you like.',
       },
       {
         title: 'You need a practical reality check',
         body:
-          'The useful page should help show what is already useful, what is weak, and what deserves more deliberate building next.',
+          'See which skills are already useful, which are weak and which to build next.',
       },
       {
-        title: 'You want the right stage-based skill page',
+        title: 'You want the right skill test for your stage',
         body:
           'Graduates and working professionals often need different skill-first starting points because the decision context is different.',
       },
@@ -819,7 +819,7 @@ function createSkillAssessmentPage({
       {
         title: 'Whether the issue is readiness or positioning',
         body:
-          'A stronger skill-first page helps show whether the bigger issue is weak capability, weak translation, or weak decision logic.',
+          'Find out whether the bigger issue is a missing skill, showing your skills well, or choosing the right role.',
       },
       {
         title: 'Which skill move deserves attention first',
@@ -829,7 +829,7 @@ function createSkillAssessmentPage({
       {
         title: 'Which assessment fits your stage better',
         body:
-          'The output should make it easier to choose between graduate and professional skill-focused starting points.',
+          'Choose between the graduate test and the working professional test.',
       },
     ],
     bestFitTitle: 'Best free assessment to start with',
@@ -843,12 +843,12 @@ function createSkillAssessmentPage({
           'No. This is a fuller career-skill and readiness layer, not a narrow exam for one software tool or subject.',
       },
       {
-        question: 'Are the linked skill-focused pages free?',
+        question: 'Are these skill tests free?',
         answer:
-          'Yes. The linked skill-focused assessment pages here are fully free.',
+          'Yes. Every skill test linked here is fully free.',
       },
       {
-        question: 'Who should use a fuller skill-first page?',
+        question: 'Who should take a full skill assessment?',
         answer:
           'It is most useful for graduates, freshers, and working professionals who want clearer readiness or growth signals.',
       },
@@ -2209,7 +2209,7 @@ const EXTRA_ASSESSMENT_PAGES: AssessmentPage[] = [
     slug: 'holland-code-free-career-test',
     title: 'Holland Code Free Career Test',
     aliases: ['holland code free career test'],
-    target: 'class1112',
+    target: 'riasec',
   }),
   createBroadCareerDirectionPage({
     slug: 'how-to-test-what-career-is-right-for-me',

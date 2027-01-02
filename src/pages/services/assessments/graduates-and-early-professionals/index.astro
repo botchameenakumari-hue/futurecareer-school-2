@@ -169,7 +169,7 @@ const jsonLd = [
           <button id="btn-next" class="btn-next" disabled onclick="nextQuestion()" aria-label="Go to next question or see results"><span>Next Question</span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
-      <div id="results-container" class="results-box" style="display:none" role="main" aria-live="polite" aria-label="Assessment Results"></div>
+      <div id="results-container" class="results-box" tabindex="-1" style="display:none" role="region" aria-live="polite" aria-label="Assessment Results"></div>
     </div>
   </section>
   </div>
@@ -264,8 +264,6 @@ const jsonLd = [
   <BookView />
 
   <Footer />
-</BaseLayout>
-
 <script is:inline define:vars={{ guidanceResultsHref, guidanceResultsLabel }}>
 globalThis.guidanceResultsHref = guidanceResultsHref;
 globalThis.guidanceResultsLabel = guidanceResultsLabel;
@@ -788,12 +786,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Keyboard navigation
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' && document.getElementById('btn-next').offsetParent !== null) {
+    // Shortcuts work only while the questions are on screen and never while typing
+    // in a box or pressing a button or link (those already act on Enter).
+    var quiz = document.getElementById('quiz-container');
+    if (!quiz || quiz.offsetParent === null || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    if (tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+    if (tag === 'input' && !/^(radio|checkbox)$/i.test(t.type || '')) return;
+    if (t !== document.body && !quiz.contains(t)) return;
+    if (e.key === 'Enter' && tag !== 'button' && tag !== 'a') {
       if (!document.getElementById('btn-next').disabled) {
+        e.preventDefault();
         nextQuestion();
       }
-    } else if (e.key === 'Backspace' && document.getElementById('btn-back').offsetParent !== null) {
+    } else if (e.key === 'Backspace' && tag !== 'input') {
       if (!document.getElementById('btn-back').disabled) {
+        e.preventDefault();
         prevQuestion();
       }
     } else if (e.key >= '1' && e.key <= '6') {
@@ -886,8 +895,15 @@ function selectOption(qIdx, optIdx) {
   }
 
   renderQuestion(qIdx);
-  document.getElementById('btn-next').disabled = false;
-  document.getElementById('btn-next').focus();
+  var nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = isMultiselect && answers[qIdx].length === 0;
+  if (isMultiselect) {
+    // Keep focus on the option so several answers can be picked in a row.
+    var inputs = document.querySelectorAll('#q-opts input');
+    if (inputs[optIdx]) inputs[optIdx].focus();
+  } else {
+    nextBtn.focus();
+  }
 }
 
 function nextQuestion() {
@@ -957,7 +973,6 @@ function updateProgress() {
 globalThis.prevQuestion = prevQuestion;
 globalThis.nextQuestion = nextQuestion;
 </script>
-
 <script is:inline>
 function getDimensionInteraction(scores, riasecPrimary, detectedDomain) {
   var interaction = '';
@@ -2107,6 +2122,7 @@ function showResults() {
 
   document.getElementById('results-container').innerHTML = html;
   document.getElementById('results-container').style.display = 'block';
+  document.getElementById('results-container').focus({ preventScroll: true });
   setupResultsTabs();
   document.getElementById('results-container').scrollIntoView({behavior:'smooth',block:'start'});
   } catch (err) {
@@ -2115,7 +2131,7 @@ function showResults() {
     console.error('Error stack:', err.stack);
     var container = document.getElementById('results-container');
     if (container) {
-      container.innerHTML = '<div style="padding: 2rem; color: #ef4444; font-family: monospace;">Error displaying results:<br>' + err.message + '<br><br>Please check the browser console for more details.</div>';
+      container.innerHTML = '<div role="alert" style="padding: 2rem;"><p><strong>Sorry, your results could not be shown.</strong></p><p>Your answers are still on this page. Please reload the page and try again, or use the button below to start over.</p><button type="button" class="btn-outline" onclick="retakeQuiz()">Start the assessment again</button></div>';
       container.style.display = 'block';
     }
   }
@@ -2217,6 +2233,9 @@ function setupResultsTabs() {
   });
 }
 </script>
+</BaseLayout>
+
+
 
 <style is:global>
 :root{--gold:#e5b84a;--teal:#2dd4bf}

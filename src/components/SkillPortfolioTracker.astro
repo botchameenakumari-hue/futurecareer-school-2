@@ -84,16 +84,14 @@ const jsonLd = [
     </section>
     <section class="spt-section">
       <div class="container">
-        <noscript><p>This tool needs JavaScript to run.</p></noscript>
         <div id="spt-app"></div>
         <noscript><p>The tracker needs JavaScript to save your ratings and projects on this device. Please turn it on and reload.</p></noscript>
       </div>
     </section>
   </main>
+  <script type="application/json" id="spt-data" set:html={JSON.stringify(data)} />
   <BookView /><Footer />
 </BaseLayout>
-
-<script type="application/json" id="spt-data" set:html={JSON.stringify(data)} />
 
 <script>
   // @ts-nocheck
@@ -420,7 +418,7 @@ const jsonLd = [
     ]));
     L.push(h1('Confidence and limitations'));
     const nRated = S.ratings.filter((x) => x > 0).length;
-    L.push(...bullets(['Skills rated: ' + nRated + ' of 9. ' + (nRated < 9 ? 'Unrated skills count as zero, which makes gaps look larger.' : 'All nine skills were rated.'), 'Projects with evidence: ' + D.projects.filter((pj) => pstate(pj.id).evidence.length).length + '. The portfolio score is only meaningful once you have three.', ...STANDARD_LIMITS]));
+    L.push(...bullets(['Skills rated: ' + nRated + ' of 9. ' + (nRated < 9 ? 'Unrated skills are left out of the readiness figure but show as full gaps in the skill list.' : 'All nine skills were rated.'), 'Projects with evidence: ' + D.projects.filter((pj) => pstate(pj.id).evidence.length).length + '. The portfolio score is only meaningful once you have three.', ...STANDARD_LIMITS]));
     L.push(h1('Skill gaps'));
     L.push(...bullets(priority().map((x) => x.name + ': you ' + (x.rating || 'not rated') + ', target ' + x.need + (x.gap ? ', gap ' + x.gap : ', met'))));
     L.push(h1('Projects and evidence'));
@@ -483,8 +481,9 @@ const jsonLd = [
     else if (act === 'share') {
       const payload = { v: 1, r: S.ratings.slice(), t: S.target || '', a: S.aud, rd: readiness(), ps: portfolioScore(), done: doneCount(), hours: Math.round(totalHours() * 10) / 10 };
       const url = new URL(location.href); url.search = ''; url.searchParams.set('share', encodeShare(payload));
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url.toString()).catch(() => {});
-      const status = document.getElementById('spt-status'); if (status) status.textContent = 'Privacy-safe share link created and copied when your browser allows it.';
+      const status = document.getElementById('spt-status');
+      const showLink = (copied) => { if (status) status.textContent = (copied ? 'Share link copied. ' : 'Copy this share link: ') + url.toString() + ' It shows only your totals, not your name, notes or evidence.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url.toString()).then(() => showLink(true), () => showLink(false)); else showLink(false);
     }
     else if (act === 'ics') {
       const last = S.snaps[S.snaps.length - 1]; const day = addDaysISO(last ? last.date : todayISO(), 28); const next = addDaysISO(day, 1);
@@ -589,5 +588,6 @@ const jsonLd = [
   .spt-stats strong{display:block;font-size:1.5rem;color:var(--gold)}
   .spt-stats span{font-size:.82rem;color:rgba(255,255,255,.65)}
   .spt-log{list-style:none;padding-left:0 !important}
+  #spt-status{overflow-wrap:anywhere}
   @media (max-width:560px){.spt-card{padding:1rem}}
 </style>
