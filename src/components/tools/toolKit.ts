@@ -1,6 +1,12 @@
 // Small shared helpers for the skill and financial freedom tools. Browser only.
 
-export const rupees = (v: number) => `₹${Math.round(v).toLocaleString('en-IN')}`;
+export const rupees = (v: number) => {
+  const r = Math.round(v);
+  return `${r < 0 ? '-' : ''}₹${Math.abs(r).toLocaleString('en-IN')}`;
+};
+
+/** Reads a typed amount: accepts commas, spaces and the ₹ sign. Returns NaN for anything else. */
+export const readNumber = (raw: string) => Number(String(raw).replace(/[₹,\s]/g, '').replace(/^rs\.?/i, ''));
 
 type Block =
   | { h: string }
@@ -84,6 +90,7 @@ export function setup(
   } catch {}
   form.addEventListener('input', () => {
     out.hidden = true;
+    err.hidden = true;
     try {
       localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(fields().map((f) => [f.name, f.value]))));
     } catch {}
@@ -91,7 +98,19 @@ export function setup(
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const value = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement)?.value || '').trim();
-    const num = (n: string) => Math.max(0, Number(value(n)) || 0);
+    const num = (n: string) => Math.max(0, readNumber(value(n)) || 0);
+    // A number box the browser cannot read (for example "45,000" or "5k") reports an empty value.
+    // Say so plainly instead of asking for a box the person has already filled in.
+    const unreadable = fields().find((f) => (f as HTMLInputElement).validity?.badInput);
+    if (unreadable) {
+      const label = unreadable.closest('label');
+      const name = (label?.firstChild?.textContent || label?.textContent || 'one of the boxes').trim().replace(/\s+/g, ' ');
+      err.textContent = `Please check "${name}": type numbers only, without commas or the ₹ sign.`;
+      err.hidden = false;
+      out.hidden = true;
+      unreadable.focus();
+      return;
+    }
     const result = run(value, num);
     if (typeof result === 'string') {
       err.textContent = result;
