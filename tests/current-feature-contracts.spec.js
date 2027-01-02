@@ -121,8 +121,14 @@ test('student business calculator exposes unit economics and a 14-day test plan'
   await page.locator('[data-sbf="budget"]').fill('2000');
   await page.locator('#sbf-form button[type="submit"]').click();
   await expect(page.locator('#sbf-result')).toBeVisible();
-  await expect(page.locator('[data-sbf-out="breakEven"]')).toContainText('sale');
-  await expect(page.locator('.sbf-plan')).toContainText('14-day test');
+  // Price 500 minus cost 100 leaves 400 a sale; a weekly cost of 200 needs 1 sale to break even.
+  await expect(page.locator('#sbf-result h3').first()).toContainText(/Poster design: you would keep about/i);
+  const breakEven = page.locator('.sbf-grid > div', { hasText: 'Sales a week to break even' });
+  await expect(breakEven).toHaveCount(1);
+  await expect(breakEven.locator('strong')).toHaveText('1');
+  await expect(page.locator('#sbf-result .mtk-steps')).toContainText(/14-day test/i);
+  await expect(page.locator('#sbf-result .mtk-safe').first()).toContainText(/never pay a fee/i);
+  await expect(page.locator('#sbf-result')).toContainText(/not financial advice/i);
 });
 
 test('degree pathway planner builds a project brief without pretending to be admissions advice', async ({ page }) => {
@@ -134,7 +140,12 @@ test('degree pathway planner builds a project brief without pretending to be adm
   await page.locator('#dpp-form button[type="submit"]').click();
   await expect(page.locator('#dpp-result')).toBeVisible();
   await expect(page.locator('#dpp-result')).toContainText('30-day project');
-  await expect(page.locator('[data-dpp-out="route"]')).toContainText('admission');
+  await expect(page.locator('#dpp-result h3').first()).toContainText(/BCA/);
+  await expect(page.locator('#dpp-result .dpp-weeks article')).toHaveCount(4);
+  const routeCheck = page.locator('#dpp-result .dpp-checks');
+  await expect(routeCheck).toContainText(/check the route before you pay/i);
+  await expect(routeCheck).toContainText(/admission notice/i);
+  await expect(page.locator('#dpp-status')).toContainText(/nothing was sent/i);
 });
 
 test('career database workbench keeps verification drafts local and exportable', async ({ page }) => {
@@ -212,7 +223,8 @@ test('career decision journal saves a hypothesis locally and exports a reviewabl
 test('course cost planner separates recurring costs from the funding gap', async ({ page }) => {
   await page.goto('/tools/course-cost-planner/');
   await expect(page.locator('#ccp-form')).toBeVisible();
-  await expect(page.locator('.ccp-note')).toContainText('not a fee quote');
+  await expect(page.locator('.ccp-note')).toContainText(/not financial advice/i);
+  await expect(page.locator('.ccp-note')).toContainText(/in writing/i);
   await page.locator('[data-ccp="tuition"]').fill('180000');
   await page.locator('[data-ccp="years"]').fill('3');
   await page.locator('[data-ccp="monthly"]').fill('8000');
@@ -221,14 +233,19 @@ test('course cost planner separates recurring costs from the funding gap', async
   await page.locator('#ccp-form button[type="submit"]').click();
   await expect(page.locator('#ccp-result')).toBeVisible();
   await expect(page.locator('#ccp-result')).toContainText('₹');
-  await expect(page.locator('#ccp-result')).toContainText('Funding gap');
-  await expect(page.locator('.ccp-next')).toContainText('Verify each fee');
+  await expect(page.locator('.ccp-cards')).toContainText('Living and travel');
+  await expect(page.locator('.ccp-cards')).toContainText('Still to arrange');
+  // 10,000 a month set aside is below the ~11,611 a month needed, so the plan names the gap to close.
+  await expect(page.locator('#ccp-result .mtk-steps')).toContainText(/close the gap/i);
+  await expect(page.locator('#ccp-result .mtk-steps')).toContainText(/award letter/i);
+  await expect(page.locator('#ccp-status')).toContainText(/nothing was sent/i);
 });
 
 test('career optionality calculator exposes a transparent non-predictive signal', async ({ page }) => {
   await page.goto('/tools/career-optionality-calculator/');
   await expect(page.locator('#coc-form')).toBeVisible();
-  await expect(page.locator('.coc-note')).toContainText('not a career-fit score');
+  await expect(page.locator('.coc-note')).toContainText(/thinking aid/i);
+  await expect(page.locator('.coc-note')).toContainText(/not a score of your talent/i);
   await page.locator('[name="path"]').fill('Operations');
   await page.locator('[name="routes"]').selectOption('2');
   await page.locator('[name="skills"]').selectOption('2');
@@ -238,13 +255,18 @@ test('career optionality calculator exposes a transparent non-predictive signal'
   await page.locator('#coc-form button[type="submit"]').click();
   await expect(page.locator('#coc-result')).toBeVisible();
   await expect(page.locator('#coc-result')).toContainText('Operations');
-  await expect(page.locator('.coc-next')).toContainText('reversible');
+  // 2 + 2 + 1 + 3 + 2 = 10 points; "easy to undo" (1) is the weakest answer, so it leads the steps.
+  await expect(page.locator('#coc-result h3').first()).toContainText(/10 of 15/);
+  await expect(page.locator('#coc-result .mtk-table').first()).toContainText('Easy to undo');
+  await expect(page.locator('#coc-result .mtk-steps li').first()).toContainText(/staged route/i);
+  await expect(page.locator('#coc-result')).toContainText(/not a prediction/i);
+  await expect(page.locator('#coc-status')).toContainText(/nothing was sent/i);
 });
 
 test('portfolio quality checker turns missing proof into a 14-day action', async ({ page }) => {
   await page.goto('/tools/portfolio-quality-checker/');
   await expect(page.locator('#pqc-form')).toBeVisible();
-  await expect(page.locator('.pqc-note')).toContainText('does not validate');
+  await expect(page.locator('.pqc-note')).toContainText(/does not judge the quality of the work/i);
   await page.locator('[name="direction"]').fill('UX design');
   await page.locator('[name="projects"]').selectOption('2');
   await page.locator('[name="context"]').selectOption('1');
@@ -255,7 +277,13 @@ test('portfolio quality checker turns missing proof into a 14-day action', async
   await page.locator('#pqc-form button[type="submit"]').click();
   await expect(page.locator('#pqc-result')).toBeVisible();
   await expect(page.locator('#pqc-result')).toContainText('UX design');
-  await expect(page.locator('.pqc-next')).toContainText('confidential');
+  // 2 + 1 + 0 + 2 + 1 + 0 = 6 of 12, with process and reflection as the biggest gaps.
+  await expect(page.locator('#pqc-result')).toContainText(/6 of 12/);
+  await expect(page.locator('#pqc-result .pqc-gap')).toHaveCount(4);
+  await expect(page.locator('#pqc-result .fcs-steps li')).toHaveCount(3);
+  await expect(page.locator('#pqc-result .fcs-steps')).toContainText(/how you worked/i);
+  await expect(page.locator('#pqc-result .pqc-next')).toContainText(/not yours to share/i);
+  await expect(page.locator('#pqc-status')).toContainText(/nothing was sent/i);
 });
 
 test('course provider comparison flags evidence gaps without ranking providers', async ({ page }) => {
@@ -271,7 +299,13 @@ test('course provider comparison flags evidence gaps without ranking providers',
   await page.locator('#cpc-form button[type="submit"]').click();
   await expect(page.locator('#cpc-result')).toBeVisible();
   await expect(page.locator('#cpc-result')).toContainText('Example course');
-  await expect(page.locator('.cpc-next')).toContainText('time pressure');
+  // 1 + 2 + 1 + 0 = 4 of 12 with no warning sign ticked, which the tool marks as high risk.
+  await expect(page.locator('#cpc-result h3').first()).toContainText(/high risk/i);
+  await expect(page.locator('#cpc-result')).toContainText(/4 of 12/);
+  await expect(page.locator('#cpc-result')).toContainText(/not how good the provider is/i);
+  await expect(page.locator('#cpc-result .mtk-steps li').first()).toContainText(/time pressure/i);
+  await expect(page.locator('#cpc-result .cpc-msg pre')).toContainText(/refund rule/i);
+  await expect(page.locator('#cpc-status')).toContainText(/nothing was sent/i);
 });
 
 test('career change runway calculator shows an assumption-based transition estimate', async ({ page }) => {
@@ -286,7 +320,12 @@ test('career change runway calculator shows an assumption-based transition estim
   await page.locator('#crc-form button[type="submit"]').click();
   await expect(page.locator('#crc-result')).toBeVisible();
   await expect(page.locator('#crc-result')).toContainText('months');
-  await expect(page.locator('.crc-next')).toContainText('six months');
+  // 3,00,000 usable over a monthly gap of 30,000 + 5,000 - 10,000 = 25,000 lasts 12 months.
+  await expect(page.locator('#crc-result h3').first()).toContainText(/about 12 months/i);
+  await expect(page.locator('#crc-result .mtk-steps')).toContainText(/review date/i);
+  await expect(page.locator('#crc-result .mtk-steps')).toContainText(/notice period/i);
+  await expect(page.locator('#crc-result .crc-small', { hasText: /stop condition/i })).toContainText('six months');
+  await expect(page.locator('#crc-status')).toContainText(/nothing was sent/i);
 });
 
 test('internship readiness planner turns preparation gaps into a safe seven-day checklist', async ({ page }) => {
@@ -301,19 +340,37 @@ test('internship readiness planner turns preparation gaps into a safe seven-day 
   await page.locator('#irp-form button[type="submit"]').click();
   await expect(page.locator('#irp-result')).toBeVisible();
   await expect(page.locator('#irp-result')).toContainText('Data internship');
-  await expect(page.locator('.irp-next')).toContainText('Do not pay for access');
+  // 1 + 2 + 1 = 4 of 9 across the three checks.
+  await expect(page.locator('#irp-result')).toContainText(/4 of 9/);
+  await expect(page.locator('#irp-result .fcs-steps li')).toHaveCount(3);
+  await expect(page.locator('#irp-result .irp-msg').first()).toContainText(/internship in data internship/i);
+  await expect(page.locator('#irp-result .irp-next:not(.irp-red)')).toContainText(/terms in writing/i);
+  await expect(page.locator('#irp-result .irp-red')).toContainText(/warning signs of a scam/i);
+  await expect(page.locator('#irp-result .irp-red')).toContainText(/pay a fee/i);
+  await expect(page.locator('#irp-status')).toContainText(/nothing was sent/i);
 });
 
 test('informational interview planner turns career research into a respectful next experiment', async ({ page }) => {
   await page.goto('/tools/informational-interview-planner/');
   await expect(page.locator('#iip-form')).toBeVisible();
+  await expect(page.locator('.iip-note')).toContainText(/not a disguised request for a job/i);
   await page.locator('[name="direction"]').fill('data analysis');
-  await page.locator('[name="respect"]').selectOption('2');
+  await page.locator('[name="who"]').selectOption('senior');
+  await page.locator('[name="channel"]').selectOption('email');
+  await page.locator('[name="goal"]').selectOption('friction');
+  await page.locator('[name="time"]').selectOption('call');
   await page.locator('[name="next"]').fill('Run a small public-data task after the conversation.');
   await page.locator('#iip-form button[type="submit"]').click();
   await expect(page.locator('#iip-result')).toBeVisible();
-  await expect(page.locator('#iip-result')).toContainText('What should I verify from an official source');
-  await expect(page.locator('#iip-status')).toContainText('nothing was sent');
+  const request = page.locator('#iip-result .iip-msg').first();
+  await expect(request).toContainText(/Subject: .*data analysis/);
+  await expect(request).toContainText(/15 minute call/i);
+  await expect(request).toContainText(/completely fine to say no/i);
+  await expect(page.locator('#iip-result .iip-q li')).toHaveCount(5);
+  await expect(page.locator('#iip-result .iip-q')).toContainText(/check on an official website/i);
+  await expect(page.locator('#iip-result .iip-next', { hasText: /after the conversation/i })).toContainText('Run a small public-data task after the conversation');
+  await expect(page.locator('#iip-result .iip-next', { hasText: /good manners/i })).toContainText(/do not ask for a job/i);
+  await expect(page.locator('#iip-status')).toContainText(/nothing was sent/i);
 });
 
 test('study abroad readiness planner keeps official verification and backup routes explicit', async ({ page }) => {
@@ -327,23 +384,34 @@ test('study abroad readiness planner keeps official verification and backup rout
   await page.locator('#sar-form button[type="submit"]').click();
   await expect(page.locator('#sar-result')).toBeVisible();
   await expect(page.locator('#sar-result')).toContainText('Example MSc in Germany');
-  await expect(page.locator('.sar-next')).toContainText('visa, work, health-insurance');
-  await expect(page.locator('#sar-status')).toContainText('nothing was sent');
+  // 1 + 2 + 0 (rules after study left at "I rely on what people say") = 3 of 6.
+  await expect(page.locator('#sar-result h3').first()).toContainText(/3 of 6/);
+  await expect(page.locator('#sar-result .mtk-steps')).toContainText(/official rules for the student visa/i);
+  await expect(page.locator('#sar-result .sar-next')).toContainText(/refund rule if my visa is refused/i);
+  await expect(page.locator('#sar-result .sar-next')).toContainText(/health insurance/i);
+  await expect(page.locator('#sar-result .sar-grid')).toContainText('Return route if funding changes.');
+  await expect(page.locator('#sar-result .mtk-safe')).toContainText(/no agent can promise admission or a visa/i);
+  await expect(page.locator('#sar-status')).toContainText(/nothing was sent/i);
 });
 
 test('skill-to-service mapper turns a skill into a bounded usefulness experiment', async ({ page }) => {
   await page.goto('/tools/skill-to-service-mapper/');
   await expect(page.locator('#ssm-form')).toBeVisible();
-  await expect(page.locator('.ssm-note')).toContainText('does not promise clients');
+  await expect(page.locator('.ssm-note')).toContainText(/does not promise customers/i);
   await page.locator('[name="skill"]').fill('Spreadsheet analysis');
   await page.locator('[name="audience"]').fill('A local shop');
   await page.locator('[name="deliverable"]').fill('A one-page stock summary');
   await page.locator('[name="proof"]').fill('A dummy-data before-and-after sample');
   await page.locator('#ssm-form button[type="submit"]').click();
   await expect(page.locator('#ssm-result')).toBeVisible();
-  await expect(page.locator('#ssm-result')).toContainText('A one-page stock summary');
-  await expect(page.locator('.ssm-next')).toContainText('personal and confidential data');
-  await expect(page.locator('#ssm-status')).toContainText('nothing was sent');
+  // The tool lower-cases the first letter when it puts the answer inside a sentence.
+  await expect(page.locator('#ssm-result h3').first()).toContainText(/help a local shop with a one-page stock summary/i);
+  await expect(page.locator('#ssm-result .ssm-msg').first()).toContainText(/spreadsheet analysis/i);
+  await expect(page.locator('#ssm-result .ssm-msg').first()).toContainText(/no charge and no obligation/i);
+  await expect(page.locator('#ssm-result .fcs-steps')).toContainText(/dummy-data before-and-after sample/i);
+  await expect(page.locator('#ssm-result .ssm-next')).toContainText(/private data/i);
+  await expect(page.locator('#ssm-result .ssm-next')).toContainText(/do not promise sales/i);
+  await expect(page.locator('#ssm-status')).toContainText(/nothing was sent/i);
 });
 
 test('career experiment planner creates a bounded 30-day test and review rubric', async ({ page }) => {
@@ -359,7 +427,8 @@ test('career experiment planner creates a bounded 30-day test and review rubric'
   await expect(page.locator('#cep-result')).toContainText('A one-page recommendation');
   await expect(page.locator('.cep-grid')).toContainText('Week 4');
   await expect(page.locator('.cep-review')).toContainText('Would I choose a harder second test?');
-  await expect(page.locator('#cep-status')).toContainText('nothing was sent');
+  await expect(page.locator('#cep-result .cep-human').first()).toContainText(/signal, not a verdict/i);
+  await expect(page.locator('#cep-status')).toContainText(/nothing was sent/i);
 });
 
 test('scholarship application planner keeps funding claims and verification explicit', async ({ page }) => {
@@ -369,12 +438,24 @@ test('scholarship application planner keeps funding claims and verification expl
   await page.locator('[name="award"]').fill('Example scholarship');
   await page.locator('[name="source"]').selectOption('1');
   await page.locator('[name="eligibility"]').selectOption('2');
-  await page.locator('[name="documents"]').selectOption('1');
+  await page.locator('#sap-doc-aadhaar').check();
+  await page.locator('#sap-doc-marks').check();
+  await page.locator('#sap-doc-photo').check();
+  await page.locator('[name="cost"]').fill('120000');
+  await page.locator('[name="amount"]').fill('30000');
   await page.locator('[name="gap"]').fill('Check whether living costs remain unfunded.');
   await page.locator('#sap-form button[type="submit"]').click();
   await expect(page.locator('#sap-result')).toBeVisible();
   await expect(page.locator('#sap-result')).toContainText('Example scholarship');
-  await expect(page.locator('.sap-next')).toContainText('not guaranteed');
+  // Notice 1 + eligibility 2 + documents 1 (3 of 9 ticked) = 4 of 8.
+  await expect(page.locator('#sap-result h3').first()).toContainText(/4 of 8/);
+  await expect(page.locator('#sap-result .sap-grid')).toContainText('Documents in hand: 3 of 9');
+  await expect(page.locator('#sap-result .sap-grid')).toContainText(/income certificate/i);
+  await expect(page.locator('#sap-result .sap-grid')).toContainText(/you still need/i);
+  await expect(page.locator('#sap-result .sap-grid')).toContainText('Check whether living costs remain unfunded.');
+  await expect(page.locator('#sap-result .sap-next')).toContainText(/final only when you get the official award/i);
+  await expect(page.locator('#sap-result .sap-next')).toContainText(/official website/i);
+  await expect(page.locator('#sap-status')).toContainText(/nothing was sent/i);
 });
 
 test('parent student worksheet turns disagreement into boundaries and a review rule', async ({ page }) => {
