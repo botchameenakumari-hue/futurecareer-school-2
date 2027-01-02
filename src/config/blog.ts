@@ -562,6 +562,9 @@ export type BlogPublishedPost = {
   title: string;
   description: string;
   publishedAtISO: string;
+  // Date of the last real edit to the article's text, when it came after publishing.
+  // Maintained by `node scripts/check-blog-updated-dates.mjs --fix`; `pnpm run verify` fails when it falls behind.
+  updatedAtISO?: string;
   readTimeMinutes: number;
 };
 
@@ -573,6 +576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'What CBSE-affiliated schools actually offer as career counselling, why it exists, and the real limits of one counsellor and hundreds of students.',
     publishedAtISO: '2026-09-07',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -582,6 +586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BBA vs BCom India which to choose after 12th: compare fees, colleges, the CA/CMA/CS funnel, campus placements, and MBA-readiness so you pick by career direction, not brand names.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -591,6 +596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'An animation career India guide built around the real decision: which specialization to pick (2D, 3D, motion graphics, VFX, or game animation), the right software stack, and honest pay by track.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -600,6 +606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is dentistry a good career in India? The honest NEET-BDS-vs-MBBS cutoff gap, the real dental college oversupply, MDS competition, and what BDS graduates actually earn.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -609,6 +616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is doctor a good career in India? The honest NEET-UG cutoff math, the government-vs-private MBBS fee gap, the real 10-year timeline to a specialist income, and resident-doctor reality.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -618,6 +626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is food technology a good career in India? Real BTech vs BSc routes, FSSAI and FMCG QA pay, the honest fallback-branch reality, and who this actually fits.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -627,6 +636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is agriculture a good career in India? ICAR routes, govt and agri-MBA pay bands, agritech roles, and why a degree-holder career and land-owning farming are not the same bet.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -636,6 +646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Hotel management career India scope and salary: what front office, F&B, housekeeping, and sales actually involve, IHM vs diploma entry, the honest early-career hours, and real GM-level pay.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 15,
   },
   {
@@ -645,6 +656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is hotel management a good career in India? Real pay ceiling, attrition data, AI risk, and who this shift-heavy path actually fits, the 2026 verdict.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -654,6 +666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to get into event management in India: the real entry routes, what each event segment pays, and how to build proof without a company behind you.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -663,6 +676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is event management a good career in India? Real pay bands, event-day burnout, freelance income risk, and who this logistics-heavy path actually fits, the honest verdict.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -672,6 +686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Digital marketing career for commerce students India: why BCom/BBA numbers skills transfer into campaign ROI, what to learn beyond the degree, and how your entry compares to mass-comm and BA graduates.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -681,6 +696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The digital marketing career path in India, role by role: executive, specialist, manager, and head of marketing/CMO, with real salary jumps and how to pick your specialization.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -690,6 +706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to become a teacher trainer in India: the classroom experience you need first, the B.Ed/M.Ed and certification route, where these roles actually exist, and realistic pay.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -699,6 +716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to become an operations manager in India: what the role actually involves, the two real entry routes, which industries hire the most, the skills that get you promoted, and honest salary progression.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-11-07',
     readTimeMinutes: 15,
   },
   {
@@ -708,6 +726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Sales career growth path India: the real role ladder from SDR to VP Sales, what separates people who get promoted from those who plateau, honest base-vs-variable pay by level, and which sectors offer the strongest growth.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-23',
     readTimeMinutes: 15,
   },
   {
@@ -717,6 +736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'E-commerce operations career India, mapped role by role: inventory and warehouse work, marketplace and seller ops, catalog management, D2C fulfilment, who hires, and honest salary progression.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 16,
   },
   {
@@ -726,6 +746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A DevOps roadmap India guide built on real pipeline mechanics: Linux and networking first, then CI/CD, Terraform, Docker, Kubernetes, observability, and the honest DevOps vs SRE split.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -735,6 +756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A video editing career India guide built on real post-production workflow, software (Premiere, DaVinci, After Effects), employer types, and honest pay by lane, not generic software tutorials.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 15,
   },
   {
@@ -744,6 +766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Project manager career India, PMP certification worth it or not: what PMs actually do, which industries hire them, real PMP eligibility and cost, and CAPM/PRINCE2 alternatives.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 15,
   },
   {
@@ -753,6 +776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Teaching vs corporate career India which to choose: real income trajectories, job security, academic calendar vs corporate hours, and the honest re-entry difficulty if you leave corporate and want to switch back.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-28',
     readTimeMinutes: 15,
   },
   {
@@ -762,6 +786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A data scientist roadmap India guide built on statistics, SQL, A/B testing, and stakeholder communication, not model deployment. See how this path differs from machine learning engineering.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -771,6 +796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to become a business analyst entry-level in India: which degrees actually matter, which certification to skip until later, how to build proof with no BA job history, and how BA interviews really run.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 16,
   },
   {
@@ -780,6 +806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to become a product manager without a tech background in India: which non-technical strengths actually transfer, the technical literacy you need (not coding), and 3 real entry routes.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 14,
   },
   {
@@ -789,6 +816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A cybersecurity roadmap India guide: networking-first vs bootcamp entry, SOC analyst, pentest, GRC, and cloud tracks, and the honest Security+/CEH/OSCP/CISSP order.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 15,
   },
   {
@@ -798,6 +826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to become an independent consultant in India: the expertise depth, network, and runway check before you leave a stable paycheck for retainer clients.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -807,6 +836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Gig economy India explained: what it actually includes, how big it has grown, what the Code on Social Security changes for gig workers, and where knowledge-work freelancing fits on the spectrum.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -816,6 +846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A creator economy India overview built around career opportunities: market size, the jobs it has created beyond posting content, who is hiring, and where the industry is realistically headed.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -825,6 +856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Family business vs job vs startup India which to choose: the real trade-offs in autonomy, proving yourself, generational conflict, and financial risk across all three paths, so you decide by fit, not guilt.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -834,6 +866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Consulting as a career India how to get into consulting: entry routes through MBA vs direct hire, target firms, case-solving skills, real pay bands, and the travel-and-hours trade-off before you commit.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -843,6 +876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to become a solopreneur in India without just renaming your freelance hustle: the mindset shift, the three business models that actually scale solo, and the systems that keep you from burning out.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -852,6 +886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Content creator income in India: the six real ways creators make money, honest earnings by audience size, and why most sustainable creators diversify instead of betting on one stream.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -861,6 +896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to start freelancing in India without quitting blind: pick a sellable skill, build minimal proof, price your first projects, find real clients, and build the money runway first.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -870,6 +906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Freelancing vs job India which is better, decided honestly: income variance, health insurance and financial planning gaps, skill growth patterns, isolation vs team learning, and who is actually suited to each.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -879,6 +916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Digital marketing freelancing India how to start: which sub-skill to package first, how to land your first paying client, and whether to charge retainer, project, or performance-based.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -888,6 +926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to monetize your skills online in India: compare service, product, teaching, and audience-based income models side by side, and pick the one that actually fits your skill and situation.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -897,6 +936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Starting a business vs job India which is better: real startup failure rates, the capital you actually need, founder mindset vs employee mindset, and why business is not freelancing with a bigger name.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -906,6 +946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Foreign degree vs India degree value in job market, sector by sector: where a foreign degree genuinely pays off, where it barely moves the needle, and how skills-first hiring is changing the calculation.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 16,
   },
   {
@@ -915,6 +956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Scholarships for study abroad India, mapped honestly: government-funded awards like Fulbright, Chevening, and DAAD, university merit aid, and private scholarships, plus the real acceptance odds and how to build a genuinely competitive application.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 17,
   },
   {
@@ -924,6 +966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'NRI return to India career challenges after years abroad: rebuilding a professional network, resetting salary expectations, moving kids and a spouse, and untangling RNOR tax status.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-11-04',
     readTimeMinutes: 17,
   },
   {
@@ -933,6 +976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Education loan for study abroad India compared: secured vs unsecured loans, public-sector bank vs NBFC vs international lenders like Prodigy Finance, moratorium mechanics, and how your university choice decides who will fund you.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 16,
   },
   {
@@ -942,6 +986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MBA abroad vs MBA in India compared on real IIM and international fees, break-even time, post-study work visa reality, and honest cases for each path.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -951,6 +996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MS in Computer Science vs MBA for Indian engineers: real cost and duration, where each path leads, which background fits which, and honest cases for going deeper technical vs pivoting to business.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -960,6 +1006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'OPT after MS in USA for Indian students: 12-month OPT vs 24-month STEM extension, filing windows, the 90/150-day unemployment limit, E-Verify rules, and the real H1B bridge timeline.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -969,6 +1016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Return to India after MS abroad, done right: time your move around OPT and visa windows, target Indian employers before you land, and set real salary and relocation expectations.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 17,
   },
   {
@@ -978,6 +1026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Stay abroad vs return to India after studies, weighed honestly: salary and career trajectory, visa uncertainty, family, identity, and life-stage timing, without a right-answer script.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 15,
   },
   {
@@ -987,6 +1036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Canada vs Germany for masters India compared on real cost, PGWP vs job-seeker visa mechanics, PR timelines, and which country actually hires for your field.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -996,6 +1046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'UK vs Australia for masters India compared on real cost, the 1-year vs 2-year duration trade-off, Graduate Route vs the 485 visa, and which country hires for your field.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -1005,6 +1056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is MS in USA worth it India: real total cost by university tier, post-MS salary and OPT earning window, honest H1B lottery odds, and a clear-headed comparison against staying in India.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -1014,6 +1066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How AI is changing digital marketing careers in India: what AI now automates, which skills pay more, and how to build a career that AI cannot easily copy.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1023,6 +1076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Software developer career future with AI in India: how Copilot-style tools changed daily coding work, which skills now matter more, and the honest junior vs senior split.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1032,6 +1086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Portfolio building for freshers India: what to include by field, how to build genuine pieces from coursework, where to host them, and the mistakes that cost interviews.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -1041,6 +1096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to plan your career path after graduation India: honest self-assessment, a flexible 3-5 year direction, and judging your first job by what it teaches you, not just the salary.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1050,6 +1106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to get a job without experience in India, whether you are a fresh graduate or switching fields entirely: what counts as experience, how to frame the gap, and how to get useful before you get paid.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -1059,6 +1116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A gap year after graduation India can be built well or wasted. See honest reasons people take one, how to use the time without hurting your resume, and a decision framework before you commit.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1068,6 +1126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to stand out as a fresher in India: build real proof of skill before you apply, pick one specific story instead of a generic pitch, and know what recruiters actually notice first.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1077,6 +1136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Skills needed for first job in India go beyond your degree: clear communication, email etiquette, basic Excel, and time management. See how recruiters actually check for these, even in technical interviews.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -1086,6 +1146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best companies for freshers to work at in India are not a fixed ranking. Use a 4-signal filter, real research steps, and red flags to judge any offer before you sign it.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -1095,6 +1156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Interview preparation for freshers in India means building answers around academic projects and internships, not apologising for missing experience. HR round, technical round, GD, and calm execution, covered.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 15,
   },
   {
@@ -1104,6 +1166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'First job after graduation India: the real channel math behind campus, off-campus portals, and referrals, realistic application-to-offer ratios, and what to do in your early days once you get hired.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -1113,6 +1176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'LinkedIn profile tips for freshers India: a headline that is not "Student at X," an about section built without work experience, and how to use Open to Work without looking desperate.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -1122,6 +1186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Resume tips for freshers India who have no job history yet: what to lead with instead, ATS formatting rules that actually matter, and the mistakes that get fresher resumes rejected.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -1130,6 +1195,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Good Career Objective for Resume: Real Examples That Actually Get Read',
     description: 'A good career objective for resume writing, with real examples for freshers, experienced professionals, career switchers, and specific fields, plus the formula and mistakes to avoid.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-11-04',
     readTimeMinutes: 14,
   },
   {
@@ -1139,6 +1205,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'RBI and SBI career growth India compared: RBI Grade B vs Assistant, SBI PO vs Clerk, pay, promotion speed, and why a central bank job and a commercial bank job are not the same career at all.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -1148,6 +1215,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is government exam coaching worth it in India: real coaching fees and relocation costs, what CCPA penalties reveal about fake success claims, and a framework for deciding for your situation.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -1157,6 +1225,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'What to do after failed UPSC attempts in India: the real attempt-limit rules, how to process sunk cost, and where your prep skills genuinely transfer next.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -1166,6 +1235,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'What to do after bank exam failure in India: since IBPS and SBI run yearly with no attempt cap, the real question is which stage you failed at and whether to re-attempt, pivot to SSC, or move into BFSI.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -1175,6 +1245,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'PSU jobs after engineering India run through two doors: GATE-based recruitment and each PSU\'s own written exam. Maharatna vs Navratna vs Miniratna pay, perks, and career ladder compared.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -1184,6 +1255,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Defence services career India: compare NDA, CDS, Technical Entry, and Agnipath routes, officer vs other-ranks paths, 7th CPC pay, and the honest family trade-offs.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1193,6 +1265,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'SSC vs bank exams which to prepare India: compare SSC CGL/CHSL and IBPS/SBI PO on syllabus overlap, real competition, pay, and career ceiling before you commit a year.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -1202,6 +1275,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'State vs central government jobs India compared on real pay commission gaps, State PSC vs UPSC/SSC competition, transfer reality, and prestige, so you pick by fit, not headlines.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -1211,6 +1285,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "AI and human skills needed in India, based on WEF and India labour data: which skills are rising fastest, which are declining, and what it means for your next move.",
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -1220,6 +1295,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Jobs AI cannot replace in India, named role by role: nurses, electricians, therapists, early-years teachers, and licensed accountability roles, backed by current shortage and demand data.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -1229,6 +1305,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Data analyst vs AI engineer career India compared on entry barrier, daily work, salary ceiling, and a realistic path from one role into the other.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1238,6 +1315,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Machine learning vs data science career path India compared on daily work, math and stats depth, tools, salary bands, and career ceiling, plus a fit test for which one to pick.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1247,6 +1325,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A generative AI career path in India means LLM app development, RAG and fine-tuning work, GenAI product roles, safety evaluation, or creative-AI work, not classical machine learning. See the real roles and how to enter.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -1256,6 +1335,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Careers that will survive AI in India share four traits: physical dexterity, deep human trust, legal accountability, or genuine creative judgment. See which categories hold up and which only look safe.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -1265,6 +1345,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "AI impact on IT jobs India is real but uneven: entry-level testing, L1 support, and routine coding are shrinking, while AI oversight, systems design, and architecture roles are gaining ground. See what this means for your next move.",
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1274,6 +1355,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'What to do if your job is replaced by AI in India: financial triage first, an honest skill audit, then a real decision between staying in your field or changing it, with realistic timelines.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1283,6 +1365,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to use AI at work effectively in India: draft and analyse faster, protect company data, stay transparent with your manager, and avoid over-trusting the output.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -1292,6 +1375,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'AI tools for career growth India, by category, not brand hype: resume and interview prep, faster learning, market research, writing polish, and proof of work, plus the honest limits.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -1301,6 +1385,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Prompt engineering career India: the standalone job title is shrinking while the skill spreads into AI, product, and content roles. Here is the honest picture, and how to actually build it.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -1310,6 +1395,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Skills to work with AI instead of being replaced by it: AI literacy, judgment, domain expertise, and communication are the four layers that keep you valuable, whatever role you are in.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1319,6 +1405,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best career paths for the next 10 years span AI, cybersecurity, healthcare, clean energy, and FinTech. WEF 2025 data, India salary ranges, and what to do next.',
     publishedAtISO: '2026-05-24',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 22,
   },
   {
@@ -1328,6 +1415,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Artificial intelligence career paths run from ML engineering to AI product, governance, and non-coding roles. See which path fits, what to learn, and how to actually get in.',
     publishedAtISO: '2026-05-23',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 30,
   },
   {
@@ -1337,6 +1425,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Top careers for the future usually sit where AI, cybersecurity, healthcare, clean energy, and business systems are creating real demand. See which paths fit and what to build next.',
     publishedAtISO: '2026-05-13',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -1346,6 +1435,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BCA career options include software development, web development, QA, tech support, data roles, and MCA-led specialisation. See what fits and what to do next.',
     publishedAtISO: '2026-05-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1355,6 +1445,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BBA career options include marketing, sales, HR, operations, business analysis, and entrepreneurship. See what fits and whether MBA is worth it.',
     publishedAtISO: '2026-05-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1364,6 +1455,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best career options with high salary usually combine scarce skill, reach, regulation, or revenue ownership. See which paths fit and what to avoid.',
     publishedAtISO: '2026-05-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1373,6 +1465,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'PCB career options without NEET include nursing, physiotherapy, pharmacy, biotech, life sciences, and health-adjacent paths. See what fits next.',
     publishedAtISO: '2026-05-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1382,6 +1475,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'PCB career options with salary compared: real MBBS, nursing, physiotherapy, pharmacy, biotech, and allied-health pay - entry level, govt vs private, and true ceilings.',
     publishedAtISO: '2026-08-04',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -1391,6 +1485,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options for PCB students other than medical span engineering bridge routes, data science, non-clinical biotech research, IT, forensic science, agriculture, and more.',
     publishedAtISO: '2026-08-04',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1400,6 +1495,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best career after BSc for PCB students, in one chart: MSc routes by subject, NET/JRF research, ICAR/DRDO/CSIR jobs, private-sector roles, and the honest salary reality.',
     publishedAtISO: '2026-08-04',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -1409,6 +1505,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options in arts include law, psychology, design, media, policy, languages, and business-facing creative roles. See what fits and what to do next.',
     publishedAtISO: '2026-05-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1418,6 +1515,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BA career options in India fall into three lanes: work now, study more, or sit an exam. Real odds, pay, eligibility and a subject-wise map to pick yours today.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -1427,6 +1525,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A practical guide to science, commerce, humanities, diploma, and ITI routes after 10th with fit checks and next steps.',
     publishedAtISO: '2026-05-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1436,6 +1535,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career chart after 10th as a real chart: science, commerce, arts, diploma, ITI and open schooling, what each keeps open, years to work, and free PDF downloads.',
     publishedAtISO: '2026-10-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 12,
   },
   {
@@ -1445,6 +1545,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career chart after 12th for science, commerce and arts, plus a career chart after 10th: entry exams, seat numbers, first-job pay and the catch behind each route.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -1454,6 +1555,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A practical guide to PCB careers across MBBS, nursing, physiotherapy, pharmacy, biotech, and non-MBBS health paths.',
     publishedAtISO: '2026-05-12',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1463,6 +1565,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options in PCB with Computer Science: bioinformatics, health informatics, and data-in-healthcare roles it really unlocks, and the JEE/BTech eligibility limits it does not remove.',
     publishedAtISO: '2026-08-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -1472,6 +1575,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options for PCB with psychology split into two real routes - psychiatry (MBBS/NEET) and psychology (BA/BSc/RCI). Eligibility, cost, timeline, and pay compared.',
     publishedAtISO: '2026-08-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1481,6 +1585,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MHT-CET PCB career options include B.Pharm, Pharm.D, agriculture, and biotech degrees. See what CET actually admits you to, real cutoffs, and what NEET covers instead.',
     publishedAtISO: '2026-08-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -1490,6 +1595,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options with PCB without Maths: which exams and degrees are blocked, which stay open, and the honest bridge routes into data-adjacent work.',
     publishedAtISO: '2026-08-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1499,6 +1605,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'PCB career options in eight lanes, from MBBS and nursing to pharma and health-tech, with 2026 NEET seat maths, entry gates and what to read next.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1508,6 +1615,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A practical guide to PCM paths across engineering, software, research, architecture, and quant roles with fit and reality checks.',
     publishedAtISO: '2026-05-12',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -1517,6 +1625,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A practical guide to science careers after 12th across engineering, medicine, research, biotech, data, and hybrid paths.',
     publishedAtISO: '2026-05-12',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -1526,6 +1635,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th commerce span professional exams, corporate degrees, and skill-first paths. Here is what each track actually looks like, income, timeline, and AI risk included.',
     publishedAtISO: '2026-05-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1535,6 +1645,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options in commerce without maths, checked against real eligibility rules: CA, BBA, DU B.Com Hons, CFA, banking, law, plus the Applied Maths middle path.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -1544,6 +1655,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A practical guide to commerce careers across CA, finance, banking, analytics, sales, marketing, and ownership paths.',
     publishedAtISO: '2026-05-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1553,6 +1665,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'First job vs higher studies India comes down to opportunity cost, career fit, and money, not prestige. Real MBA/MS costs, admissions data, and a hybrid work-then-study path.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -1562,6 +1675,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A practical career choice guide with a decision scorecard, career-lane map, college ROI filter, skill-first logic, and clear next steps.',
     publishedAtISO: '2026-04-25',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 24,
   },
   {
@@ -1571,6 +1685,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th for girls in India span every stream, plus scholarships, safety-aware college choices, and family-negotiation tactics most guides skip.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1580,6 +1695,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after B.Tech other than software spans GATE-PSU jobs, UPSC ESE, MBA, product management, data analytics, and patent law. See what fits and what it pays.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -1589,6 +1705,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'What to do after 12th confused: why the freeze happens, the 3-exit protocol to break it, and a 30-day plan to choose a direction without wasting a year.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -1598,6 +1715,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best career for my child after 12th India is not one job title, it is a fit, cost, demand, and AI-risk filter. Real exam odds, salary data, and a family-conversation script inside.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -1607,6 +1725,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Which stream to choose in 11th for good career depends on fit, not fame. Compare Science, Commerce, and Arts on real income, workload, and NEP subject flexibility.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1616,6 +1735,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after 12th maths without engineering spans actuarial science, statistics, CA, economics, architecture, quant finance, and defense routes. See what fits, what it pays, and how to start.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1625,6 +1745,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best courses after 12th for high salary India, compared as full degrees: BTech CS, BA LLB, CA, BBA, BCA, BHM, nursing, BArch, and BDes on fees, duration, entrance exams, and real salary ranges.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1634,6 +1755,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best diploma courses after 12th span engineering, paramedical, design, and digital tracks. Real fees, salary ranges, lateral-entry rules, and how to pick one without wasting a year.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1643,6 +1765,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Should I take drop year after 12th depends on whether you have a real plan or just fear. See the real NEET/JEE data, mental-health reality, costs, and a 4-week test to decide.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1652,6 +1775,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A career without degree after 12th India is realistic in tech, trades, sales, and government roles, if you pick proof over hope. Real salary data, ITI to CS routes, and the honest trade-offs.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1661,6 +1785,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'CUET vs JEE which is better for career depends on whether you want engineering or a wider degree path. Compare difficulty, cost, seats, salary data, and a 4-week decision test.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -1670,6 +1795,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career switch from IT to management India: the real lanes (PM, delivery, product, business analysis), what each pays, whether you need an MBA, and a 90-day plan to test it before you quit.',
     publishedAtISO: '2026-07-04',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1679,6 +1805,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is software engineering a good career in India right now? Yes, with conditions: AI is squeezing entry-level roles, service-company pay is flat, and proof of work decides who wins.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1688,6 +1815,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after mechanical engineering in India spans GATE-PSU jobs, EV and robotics roles, design engineering, ESE, MBA, M.Tech, and data-analytics pivots. See what fits and what it pays.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1697,6 +1825,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The best MBA specialization for engineers depends on your branch, work style, and timeline. Compare operations, business analytics, product management, finance, and tech-strategy tracks with real salary data.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1706,6 +1835,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after electrical engineering in India spans GATE-PSU jobs, DISCOM and railway posts, EPC and switchgear roles, renewable energy, EV power electronics, VLSI pivots, ESE, and M.Tech. See what fits.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1715,6 +1845,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options for non-CS engineers span GATE-PSU jobs, VLSI, BIM, data analytics, MBA, product roles, and core-branch growth. See what fits your branch and what it pays.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1724,6 +1855,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Data science vs software engineering career India compared on real pay, entry difficulty, degree needs, AI risk, and who actually wins each lane in 2026.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1733,6 +1865,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is data science a good career in India? Real salaries, the 280-applicants-per-opening problem, and who should actually choose it in 2026.',
     publishedAtISO: '2026-08-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -1742,6 +1875,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is digital marketing a good career in India? Real salaries, the course-mill saturation problem, the GEO/AI shift, and who should actually choose it.',
     publishedAtISO: '2026-08-07',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -1751,6 +1885,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is marketing a good career? Real brand management, product marketing, and market research pay in India, the MBA-marketing route, and who this actually fits.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 17,
   },
   {
@@ -1760,6 +1895,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Good careers are not one ranked list. Use the 5-Axis Good-Career Test, pay, security, growth, AI-resilience, and life fit, to judge any career honestly.',
     publishedAtISO: '2026-08-09',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1769,6 +1905,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to get a product manager job after engineering: the internal-transfer shortcut, the APM route, the skill gap you actually need to close, and a portfolio plan that gets interviews.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1778,6 +1915,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after B.Tech civil engineering India spans GATE-PSU jobs, UPSC ESE, structural design, BIM, real estate, site engineering, and M.Tech. See what fits and what it pays.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1787,6 +1925,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to switch from service company to product company: the DSA and system design gap, resume rewrite, timing by experience level, and a proof plan that gets you shortlisted.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1796,6 +1935,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is a service company job worth it for freshers? Yes, as a 1-3 year runway, not a ceiling. Real TCS/Infosys pay, bench policy, and what actually gets you out.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1805,6 +1945,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Tier 2 college student career options India: real placement-gap data, off-campus and GATE-PSU routes, and a skill plan that closes the brand gap without needing a metro degree.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1814,6 +1955,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Best skills for engineers who don't want to code span product thinking, business analysis, technical communication, and client-facing skill stacks. See what to build and what it pays.",
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1823,6 +1965,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Engineering vs other streams which is better career India depends on fit, not fame. Compare real pay, seat competition, AI risk, and skill demands across engineering, commerce, arts, medicine, and design.',
     publishedAtISO: '2026-07-05',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -1832,6 +1975,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after BCom in India spans CA/CS/CMA direct entry, MBA, MCom, bank PO exams, SSC CGL, and skill-first analytics or marketing roles. Real salary data and what to pick next.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -1841,6 +1985,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best courses after BCom for high salary, ranked by real fees, duration, and pay: CA, CMA, CS, MBA, CFA, ACCA, US CPA, and analytics certifications compared.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1850,6 +1995,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best postgraduate courses for science students India, mapped by Physics, Chemistry, Biology, Maths, and Computer Science: MSc, PhD, MBA, GATE, CSIR-NET, and certifications.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 21,
   },
   {
@@ -1859,6 +2005,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The best MBA specializations in India depend on your background and goals. Compare finance, marketing, HR, operations, analytics, international business, and entrepreneurship with real salary data.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1868,6 +2015,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Lateral entry MBA India usually means direct admission into MBA year 2 for PGDM holders or working professionals, not the BTech diploma route. Real eligibility, colleges, and risks.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -1877,6 +2025,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best courses after BA for good salary India, ranked by real cost, time, and pay: MBA, law via CLAT-PG, MA Economics, public policy, journalism, digital marketing, data analytics, and UX design.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -1886,6 +2035,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is CA a good career in India? Yes, if you can survive a 5-15% pass rate and 3 years on Rs 4,000-20,000 a month. Real articleship life, Big 4 vs practice pay, and AI risk inside.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1895,6 +2045,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career in finance vs accounting India compared on real pay, entry exams, day-to-day work, and AI risk for analysts, investment bankers, CAs, and auditors.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1904,6 +2055,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MBA after BCom worth it in India depends on institute tier. Real IIM vs tier-2 vs tier-3 fees, salaries, ROI payback, CAT reality, and who should skip it.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1913,6 +2065,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MBA career options in India by lane: consulting, finance, product, sales, operations, HR, regulators. See which doors your institute tier opens.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -1922,6 +2075,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after BCom other than CA and MBA spans bank PO, SSC CGL, business analyst, digital marketing, MCom plus NET, and UPSC, with real salary data.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1931,6 +2085,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The best skills for commerce students to learn are Excel and financial modelling, GST and accounting software, data analytics, digital marketing, and business communication. See real costs, timelines, and pay.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -1940,6 +2095,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A career in investment banking India how to start guide: real entry routes, bulge bracket vs boutique pay, actual work hours, and a roadmap for people not already at a top IIM.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1949,6 +2105,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is investment banking a good career in India? Real analyst-to-MD pay, the 70-100 hour week most brochures skip, AI cutting junior grunt work, and who should choose it.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -1958,6 +2115,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is microbiology a good career in India? Real pay by sector, why the NET-JRF/PhD research route is far more competitive than it looks, and the faster industry paths that actually pay.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -1966,6 +2124,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Radiology a Good Career? Real Pay, the AI Question, Verdict',
     description: 'Radiologist vs radiology technician are two very different careers under one search term. Real salary data, NEET-PG seat competition, and an honest look at AI replacing radiologists.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1974,6 +2133,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Web Development a Good Career in 2026? Pay, AI Risk, Verdict',
     description: 'Is web development a good career with AI writing code now? Real India salary data by stack and experience, which web-dev roles AI is actually replacing, and an honest verdict.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1982,6 +2142,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is BAMS a Good Career Option? Real Pay, Scope, and Verdict',
     description: 'Is BAMS a good career option in India? Real income data for private practice, PG routes, government scope, and how BAMS compares honestly against MBBS and other allied paths.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -1990,6 +2151,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Bioinformatics a Good Career? Real Pay, AI Overlap, Verdict',
     description: 'Is bioinformatics a good career in India? Real salary data across research, industry, and pharma roles, the honest AI/automation overlap question, and a clear verdict framework.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -1998,6 +2160,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Logistics a Good Career in India? Real Pay, Growth, Verdict',
     description: 'Is logistics a good career in India? Real salary data across operations, supply chain, and management roles, honest automation risk, and how far this field can genuinely scale.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2006,6 +2169,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Supply Chain Management a Good Career in India? Real Pay, Verdict',
     description: 'Is supply chain management a good career in India? A function-by-function verdict across procurement, logistics, inventory, demand planning, and vendor management, with real automation risk and pay ceiling by function.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2014,6 +2178,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Merchant Navy a Good Career? Real Pay, Life at Sea, Verdict',
     description: 'Is merchant navy a good career in India? Real salary data by rank, the honest lifestyle trade-offs of months at sea, entry routes, and an honest verdict framework.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2022,6 +2187,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Marine Engineering a Good Career? Pay, COC Exams, Verdict',
     description: 'Is marine engineering a good career? Real pay by rank, the actual COC exam ladder from 4th Engineer to Chief Engineer, the placement-scam risk, and shore-based paths after sea time.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -2030,6 +2196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Is Product Management a Good Career? Real Pay, Entry Routes, Verdict',
     description: 'Is product management a good career in India? Real salary data by experience, the honest entry-route problem nobody talks about, AI impact on the role, and a clear verdict.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2039,6 +2206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The financial analyst career path in India runs from junior analyst to senior analyst to manager in FP&A, equity research, corporate finance, or credit analysis. Real salary, skills, and the honest ladder.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -2048,6 +2216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to guide child in career selection India: use timing, open questions, assessments as one input, and a family scorecard instead of pressure or a pre-decided answer.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -2057,6 +2226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is engineering still a good career in India? Yes, for the right branch, college tier, and skill plan. Real placement data, branch-wise pay, AI risk, and a decision test before you commit four years.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -2066,6 +2236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Safe career options for girls in India means four different things - legal workplace protection, income stability, physical/commute safety, and family approval. See real data on each before you choose.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -2075,6 +2246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'It is worth taking an education loan only if proven starting pay is at least five times the yearly repayment. Check any course or private college in India.',
     publishedAtISO: '2026-07-06',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -2084,6 +2256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Private college vs government college career outcomes in India depend on the field, not the label. Real placement, salary, and hiring data across engineering, medicine, law, and management.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2093,6 +2266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to support child during career confusion: notice the signs, name the feeling, normalize the stage, and navigate with them, a research-backed emotional support approach, not a decision script.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -2102,6 +2276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Signs of career confusion in teenager India: a research-backed way to tell normal teenage uncertainty apart from real confusion, using four behavioral signals and a simple checklist.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -2111,6 +2286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options for average students in India span government exams with no percentage cutoff, skill-first tech and digital roles, diploma and trade routes, and business paths - each with real income data and no marks-shaming.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -2120,6 +2296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to read a college placement report India: decode median vs average, spot small-sample tricks, tell CTC from in-hand, and verify claims before you trust a single number.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 17,
   },
   {
@@ -2129,6 +2306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Expensive coaching vs skill building which is better for child: real Kota fee data, JEE/NEET odds, skill-course costs, and a family decision filter for where the money should go.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -2138,6 +2316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How much to spend on child education India depends on stage, not one number. Real fee data, inflation rates, and income-percentage benchmarks for a budget that lasts to college.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -2147,6 +2326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to compare colleges for career outcome India: a real side-by-side scorecard covering placement consistency, recruiter quality, faculty ratio, dropout rate, and fee-to-outcome math.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2156,6 +2336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best careers for introverts in India go beyond a generic job list - the real filter is energy pattern, deep-work capacity, and proof style. Real research, real roles, real salary data.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -2165,6 +2346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options for creative people in India, tested against real creative-aptitude research, current Indian design and content salary data, and the neuroscience that debunks the right-brain myth.',
     publishedAtISO: '2026-07-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2174,6 +2356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best career for analytical thinkers in India, tested against real reasoning research and current Indian salary data across data, strategy, research, and systems roles - not a maths list.',
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -2183,6 +2366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Careers for people who love to teach in India go beyond the classroom - real pay data across teaching, coaching, corporate training, and edtech, tested against real teaching-aptitude research.',
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -2192,6 +2376,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options for multitaskers in India, tested against real task-switching research and current salary data across operations, events, hospital roles, startups, and executive assistant work.",
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-11-06',
     readTimeMinutes: 19,
   },
   {
@@ -2201,6 +2386,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best career if you like numbers in India depends on your number instinct, not one job title. Real 2026 Indian pay data across 5 numbers-heavy career lanes.',
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2210,6 +2396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options for people good at communication in India go beyond sales and teaching - real PR, HR, journalism, and diplomacy pay data, tested against the 4 Communication Currencies framework.',
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -2219,6 +2406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to find the right career for me: use the 4 Fit Signals - attention, feedback, friction, and market proof - instead of trusting a one-time personality quiz result.',
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 21,
   },
   {
@@ -2228,6 +2416,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Which factor is important while choosing a career: compare pay, passion, stability, growth, market demand, and family pressure honestly, then weigh what matters for you.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -2237,6 +2426,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Should people choose careers that are monetarily rewarding? Income-happiness research, burnout data, and survivorship bias say the honest answer is not a simple yes or no.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -2246,6 +2436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'What career should I choose: a 5-step decision ladder - real shortlist, hard-constraint cut, weighted scoring, one cheap test, decide-by date - instead of waiting to feel certain.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -2255,6 +2446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to choose a career as a teenager, without a resume yet: the 3-Window Plan for stream choice, family permission, peer pressure, and exam-result anxiety.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -2264,6 +2456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career for people who don't like desk jobs in India, tested against real pay data across fitness, culinary, construction, defence, and logistics - and the 4 Movement Signals framework, not a police-or-chef list.",
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2273,6 +2466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'UPSC alternative careers for humanities students India include state PSC, policy research, journalism, teaching, HR, law, and development-sector roles. Real odds, real pay, and a way to test a path before you quit prep.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-15',
     readTimeMinutes: 20,
   },
   {
@@ -2282,6 +2476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career for people who want to help others in India, tested against real pay data across nursing, counselling, social work, public health, and NGOs - and the 4 Care Signals framework, not a doctor-or-NGO list.',
     publishedAtISO: '2026-07-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -2291,6 +2486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Journalism vs content writing career India compared on real pay, entry path, job security, gig risk, and how AI is reshaping each field differently in 2026.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2300,6 +2496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is journalism a good career in India? Real pay across print, TV, and digital, the press-freedom risk field reporters carry, and who genuinely fits this path in 2026.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -2309,6 +2506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options in medical field other than doctor India span nursing, physiotherapy, pharmacy, medical coding, clinical research, and public health. Real degrees, salaries, and next steps.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2318,6 +2516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after MBBS other than clinical practice India spans healthcare management, medical writing, medical affairs, clinical research, public health, health-tech, and insurance. Real salary data inside.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-12',
     readTimeMinutes: 20,
   },
   {
@@ -2327,6 +2526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career in psychology India salary scope spans six tracks - clinical, counselling, HR, research, UX, and analytics. Real RCI rules and pay data, not hype.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2336,6 +2536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best paying jobs for humanities students India, ranked by actual salary progression: law, UX writing, policy consulting, HR and L&D, corporate communications, psychology, and media management.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2345,6 +2546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A career in public relations India spans agency and in-house paths, real salary bands by experience and city, and how digital and influencer PR are reshaping entry-level work.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -2354,6 +2556,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The UX writing career path India runs through content writing, design, or product roles into a portfolio-first product job. Real salary data, skills, tools, and a step-by-step entry plan.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -2363,6 +2566,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after BA history India spans archives, museums, archaeology, civil services, teaching, law, and heritage tourism. Real eligibility, pay, and exams inside.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -2372,6 +2576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career in social media management India spans agency, in-house, and freelance lanes with different pay and AI risk. Real salary data and a portfolio plan.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2381,6 +2586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career in content writing vs copywriting India compared on real pay, entry path, freelance vs in-house patterns, and how AI is squeezing each differently in 2026.',
     publishedAtISO: '2026-07-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2390,6 +2596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A career in research for humanities students India spans academia, policy think tanks, market research, UX research, and NGO/social-sector research. Real stipends, salaries, and entry routes.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -2399,6 +2606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The best paramedical courses in India span lab technology, radiography, OT technology, dialysis, optometry, and respiratory therapy. Real NCAHP rules, salaries, and entrance routes for 2026.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -2408,6 +2616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The clinical research career path India runs from CRC to CRA to clinical project manager, open to life sciences, pharmacy, nursing, and MBBS graduates. Real salary, CDSCO rules, and ICH-GCP certification inside.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -2417,6 +2626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A career in pharmacy in India runs from D.Pharm and B.Pharm to Pharm.D, retail, hospital, QA/QC, regulatory affairs, and pharmacovigilance. Real PCI rules, salaries, and future demand signals inside.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2426,6 +2636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Medical coding career scope salary India runs from Rs 2.5-4.5 LPA at entry to Rs 12-20 LPA for auditors and specialty coders. No MBBS needed, CPC and CCS certification explained, and how AI is changing entry-level roles.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2435,6 +2646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Physiotherapy career scope salary India, mapped honestly: BPT/MPT structure, sports/neuro/ortho/pediatric tracks, clinic vs hospital vs sports-team pay, and the home-healthcare shift.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2444,6 +2656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after BSc nursing India scope spans ICU nursing, OT nursing, nurse educator (M.Sc route), nursing administration, community health, and Gulf/UK/US nursing abroad. Real INC/NNMC rules and salary data.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2453,6 +2666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after BA English literature India spans publishing, editing, academia, civil services, law, translation, and ELT abroad. Real salary, exams, and next steps inside.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2462,6 +2676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The HR career path in India salary growth story runs from recruiter to HRBP to HR manager to CHRO, but specialisation changes the math. Real pay data by level, branch, and certification.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2471,6 +2686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is HR a good career in India? Real pay by entry route, ATS/AI risk by task, growth ceiling data, and who this people-facing path fits, the 2026 verdict.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2480,6 +2696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is veterinary a good career in India? Real NEET seat math, VCI licensing, government vs private vs own-clinic pay, and who this animal-first path genuinely fits.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2489,6 +2706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is optometry a good career in India? Real entry pay across retail, hospitals, and own practice, the new licensing shift, and who this eye-care path fits.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -2498,6 +2716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after MA in India span academia via NET-JRF-PhD, civil services, teaching, and corporate roles. Real pay, exam odds, and a decision test for each door.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -2507,6 +2726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career change after 5 years India hits a real structural moment, too senior for entry roles, not senior enough to lead. Here's how to test the move before you commit.",
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -2516,6 +2736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'IT to non-IT career switch India: teaching, government exams, HR/L&D, consulting, entrepreneurship, and non-IT finance compared on real entry routes, pay resets, and timelines.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -2525,6 +2746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career change at 30 India means EMIs, marriage timing, and family pressure enter the decision. A realistic runway and risk framework for switching at this specific age.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -2534,6 +2756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Rebuild career after layoff India: the money math, resume gap answer, and same-field-vs-pivot decision before you touch a job board or send one application.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2543,6 +2766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A health information management career in India spans EHR/EMR administration, health data analytics, HIM compliance, and hospital informatics. Real roles, degrees, salary, and ABDM/DPDP context inside.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2552,6 +2776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Second career at 40 India means leveraging 15+ years of expertise into consulting, mentoring, a business, or advisory work, not starting over. Real lanes, pay data, age-bias workarounds, and a financial-safety plan.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -2561,6 +2786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Sales to marketing career switch India: which lane fits (sales enablement, customer marketing, product marketing, growth), the skills to build first, real pay data, and how to pitch it internally vs externally.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2570,6 +2796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career switch tips for IT professionals India: audit your notice period and bond clause, handle counter-offers, prep for lateral interviews, and pick the right switch type for your situation.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -2579,6 +2806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to get promoted faster in India: the sponsor gap, calibration timing, scope expansion, and how to tell if your promotion is delayed on purpose or genuinely not ready.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -2588,6 +2816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The purpose of career counseling is to close the gap between what you know about yourself and what the job market actually rewards - not to hand you a single right answer.',
     publishedAtISO: '2026-08-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -2597,6 +2826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Why career counseling is important: the real cost of skipping it - wasted years, career mismatch, lower wellbeing - backed by India-specific data on who actually gets guidance.',
     publishedAtISO: '2026-08-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -2606,6 +2836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career counseling advice is only useful if it passes 6 checks. The filter, the red flags to skip, and what to actually do with advice once you have it.',
     publishedAtISO: '2026-08-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 12,
   },
   {
@@ -2615,6 +2846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'What is career counselling? A clear definition, what actually happens in a session, who it is for, and how it differs from career guidance and coaching.',
     publishedAtISO: '2026-09-05',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 13,
   },
   {
@@ -2624,6 +2856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How to switch to a remote-work career in India: which skills convert fastest, how to spot fake job posts, and the tax and payment rules nobody explains.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2633,6 +2866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career plateau how to break through in India: run the 3-Layer Plateau Check to find out if it's you, your manager, or the company, then fix the right one.",
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2642,6 +2876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Skills needed for career change India: how to separate transferable from role-specific skills, audit yourself against real job descriptions, and build proof before you have the job.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2651,6 +2886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Mid-career strategies in India: specialize or diversify, build visibility, pick a track, time a sabbatical, and get the money math right, one clear framework, not five separate guesses.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2660,6 +2896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best courses for working professionals India: how to verify curriculum currency, instructor credibility, and placement claims before you enroll.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2669,6 +2906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The best skills for high salary in India right now are AI/ML literacy, cloud engineering, cybersecurity, data analytics, product management, and specialist digital marketing. Real salary bands and how to pick one.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -2678,6 +2916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'High-income skills without a degree India: sales, bootcamp coding, design, video and content, digital marketing execution, and trades. Real pay, honest degree bias, and how proof of work replaces the certificate.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -2687,6 +2926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Digital marketing vs data analytics career India compared on real daily work, personality fit, entry barrier, salary, and growth ceiling, plus where the two actually overlap.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2696,6 +2936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'How long does it take to learn digital marketing in India depends on which channel you mean, SEO, paid ads, social, content, or email. Real timelines for basics vs interview-ready, per channel.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2705,6 +2946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Product manager skills roadmap India: the 6 core skills, 3 real entry paths, certifications worth doing, and a realistic sequence to get interview-ready.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2714,6 +2956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'UX design career path India: research, wireframing, prototyping, and testing, not just visuals. Real tools, portfolio rules, and entry paths inside.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2723,6 +2966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A realistic full-stack developer roadmap India: what full stack means today, the right learning order, which stack to pick, proof-of-work projects, and full stack vs specializing.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2732,6 +2976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A machine learning roadmap India guide with honest math prerequisites, Python and ML tools, engineer vs data scientist paths, and the portfolio order that gets interviews.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2741,6 +2986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Upskilling for a career change in India comes down to execution: pick the right learning format, study while employed without burning out, and turn course completion into interview proof.',
     publishedAtISO: '2026-07-16',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2750,6 +2996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Python vs Java which to learn first in India depends on your target role: Python wins for AI, data science, and scripting; Java wins for Android and enterprise backend. See the real comparison.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2759,6 +3006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Content marketing vs SEO career India compared on real daily work, personality fit, entry barrier, salary, and freelance demand, plus the overlap role that actually pays best.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2768,6 +3016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Cloud computing career skills India: real role paths (cloud engineer, DevOps, architect, security), an honest AWS vs Azure vs GCP comparison, certification costs, and a learning sequence.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2777,6 +3026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Graphic design vs UI/UX design career India compared on real daily work, skill overlap, salary, freelance viability, and growth ceiling, plus how to test your fit before you commit.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -2786,6 +3036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Supply chain management career India spans procurement, logistics, inventory, and demand planning. Real entry paths, salary data, and which certifications actually matter.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -2795,6 +3046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Which programming language to learn first in India depends on your goal: web dev, data/AI, mobile, enterprise, or systems. Use this decision framework, not a ranking chart.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2804,6 +3056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Business analyst vs data analyst career India compared on real daily work, required tools, entry qualifications, salary bands, and which senior roles each path actually opens up.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -2813,6 +3066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Executive MBA worth it India comes down to one filter: are you leading already, or trying to switch fields? Real EMBA format, fees, sponsorship data, and who should pick a regular MBA instead.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2822,6 +3076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is IIM worth the cost in India? Real fees and placements by IIM tier, CAT odds, the true 2-year opportunity cost, and honest cases where even an IIM is not the right move.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2831,6 +3086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MBA salary growth over time in India is steep early, then splits hard by tier. Real 0-15 year data, and whether the MBA premium survives non-MBA competition.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -2840,6 +3096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MBA without work experience India is normal at IIMs, FMS, and XLRI BM/HRM, but ISB and XLRI GM want 2-3 years first. Real fresher data, IPM alternatives, and an honest wait-or-go test.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -2849,6 +3106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MBA finance vs marketing India compared on real fit, placement packages, recruiter patterns, and career ceiling, CFO track vs CMO track, so you choose with data, not a coin toss.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2858,6 +3116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MSc vs MBA India is a fork between depth and generalism, not a ranking. See what MSc in Physics, Chemistry, Biotech, or Data Science actually leads to versus an MBA, with real salary and exam data.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2867,6 +3126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Distance MBA India worth it comes down to one filter: are you already employed, or chasing a first job? UGC-DEB verification, real university list, fees, and honest employer reality inside.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 19,
   },
   {
@@ -2876,6 +3136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MBA vs professional certification India compared on real cost, time, and employer signal, plus which career tracks PMP, CFA, and analytics certifications actually unlock.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -2885,6 +3146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'PhD vs industry job India compared on real CSIR-UGC stipends, faculty job odds, opportunity cost, and which industry roles actually pay for a PhD versus which ones do not.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -2894,6 +3156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       '1-year MBA India worth it depends on your work experience and money math. ISB PGP, IIM-A PGPX, and XLRI GMP fees, eligibility, and the real opportunity-cost comparison against a 2-year MBA.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2903,6 +3166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Government jobs after engineering India run through GATE-PSU, UPSC ESE, SSC JE, RRB JE/SSE, state PSC, and defence entries. Real cutoffs, pay, and prep timelines for each.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -2912,6 +3176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after UPSC CSE India span IAS, IPS, IFS, IRS, and other Group A services. See how rank and DAF preference decide your service, cadre, and career trajectory.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -2921,6 +3186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A banking sector career in India runs through IBPS or SBI exams for public banks, or direct hiring for private banks. Real pay data, the clerk-to-GM ladder, and specialization tracks inside.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -2930,6 +3196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Government job vs private job India comes down to security versus speed. Real 7th CPC pay data, UPSC prep-years odds, pension rules, and how the calculus shifts by field.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -2939,6 +3206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Government job vs startup job stability India compared on real numbers: startup failure rates, funding-winter layoff data, ESOP payout reality, and a risk-fit test before you choose either.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -2948,6 +3216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Government exam preparation while working India: real weekly study-hour math, when to quit vs stay, leave strategy, notice-period timing, and honest odds vs full-time prep.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -2957,6 +3226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Bank job vs IT job India comes down to security versus pay ceiling. Real IBPS PO and software engineer salary data, 2025 IT layoff numbers, and who genuinely fits each path.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -2966,6 +3236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Salary negotiation for freshers India: how much room really exists in an entry-level offer, how to find a fair range, and scripts that do not sound pushy or ungrateful.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -2975,6 +3246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Campus vs off-campus placement India compared on real placement-rate data, tier-wise campus quality, and when off-campus is the smarter route even for tier-1 students.',
     publishedAtISO: '2026-07-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -2984,6 +3256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Internship vs full-time job India compared on real PPO conversion rates, stipend norms, and how to tell a skill-building internship apart from an unpaid dead end.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -2993,6 +3266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'GRE vs GMAT which to take India: which programs need which exam, how GMAT Focus and the current GRE actually differ, and a fit test for verbal-strong vs quant-strong test-takers.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -3002,6 +3276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Study abroad benefits India, honestly assessed: real gains in exposure, access, and skills, real costs in money and distance, and why the outcome depends on what you do with it.',
     publishedAtISO: '2026-07-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 15,
   },
   {
@@ -3011,6 +3286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'CA vs CMA vs CFA India which is better: real pass rates, cost, duration, and what each credential actually leads to, audit and tax vs corporate finance vs investment analysis, decided by fit.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3020,6 +3296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best freelance skills in demand India, ranked honestly: writing, design, dev, digital marketing, video editing, virtual assistance, and data analytics compared on demand AND competition.',
     publishedAtISO: '2026-07-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -3029,6 +3306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BTech biotechnology career options explained: the JEE admission route, honest placement data vs CSE, bioprocess engineering roles, and real paths after graduation.',
     publishedAtISO: '2026-08-05',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 17,
   },
   {
@@ -3038,6 +3316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is biotechnology a good career in India? Real salaries, placement data vs engineering, who this path fits, and the fix for degree-alone drift.',
     publishedAtISO: '2026-08-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3047,6 +3326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Biotechnology career options span pharma, agri, industrial, food, and bioinformatics roles. See the real sector map, degree ladder, and who actually hires.',
     publishedAtISO: '2026-08-05',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -3056,6 +3336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Biotechnology careers salary in India: research, QC/QA, regulatory, bioinformatics, sales, academia, and ICAR/CSIR/DBT scientist pay - entry level to experienced.',
     publishedAtISO: '2026-08-05',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -3065,6 +3346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BSc biotechnology career options after your degree: MSc specialisations, JAM/CUET-PG/GAT-B exams, real BSc-level jobs and pay, and the honest ceiling without a master’s.',
     publishedAtISO: '2026-08-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3074,6 +3356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'MSc biotechnology career options, decided honestly: CSIR-NET/GATE/DBT-BET for a funded PhD, DBT/ICMR/ICAR scientist routes, and the industry roles your MSc unlocks that a BSc cannot.',
     publishedAtISO: '2026-08-05',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -3083,6 +3366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Plant biotechnology careers and agricultural biotechnology careers are not the same job hunt. Real roles at Mahyco, Bayer Crop Science, Syngenta, the ICAR/ASRB route, and real pay.',
     publishedAtISO: '2026-08-05',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -3091,7 +3375,8 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Career scope in biotechnology: what's actually growing through 2030",
     description:
       "Biotechnology's career scope in India is shifting fast. See which sub-sectors are hiring, which are slowing, and what drives demand through 2030.",
-    publishedAtISO: '2026-08-07',
+    publishedAtISO: '2026-08-06',
+    updatedAtISO: '2026-12-08',
     readTimeMinutes: 16,
   },
   {
@@ -3100,7 +3385,8 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Biotechnology career path: the real 10-15 year roadmap, role by role',
     description:
       'Career path in biotechnology, mapped year by year: real designations from entry to team lead, three named tracks, and the skills that unlock each stage.',
-    publishedAtISO: '2026-08-07',
+    publishedAtISO: '2026-08-06',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3110,6 +3396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Real career objective examples for a biotechnology resume, fresher, MSc, bioinformatics, and career-switcher, plus how to set real career goals in biotech.',
     publishedAtISO: '2026-08-07',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -3119,6 +3406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career in biotechnology after 12th: which stream (PCB, PCM, or PCMB) actually qualifies, BSc vs BTech, CUET/JEE prep, and how to test real interest before you commit.',
     publishedAtISO: '2026-08-07',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 16,
   },
   {
@@ -3127,7 +3415,8 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Biotechnology Career Abroad: USA, Canada, and Australia, Decided Honestly',
     description:
       'Biotechnology career abroad, decided honestly: the real USA, Canada, Australia visa-to-job route, real costs, OPT/PGWP/485 odds, and when India wins instead.',
-    publishedAtISO: '2026-08-07',
+    publishedAtISO: '2026-08-06',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -3136,7 +3425,8 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: 'Biotechnology Careers in the Medical Field: The Real Job Map',
     description:
       'Biotechnology careers in the medical field span pharma R&D, clinical trials, diagnostics, and regulatory affairs - not an MBBS path. Real roles, degrees, and pay inside.',
-    publishedAtISO: '2026-08-07',
+    publishedAtISO: '2026-08-06',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 18,
   },
   {
@@ -3146,6 +3436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is cybersecurity a good career in India? Real salaries from SOC analyst to CISO, the AI-driven entry-level squeeze, and who should actually choose it in 2026.',
     publishedAtISO: '2026-08-09',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3155,6 +3446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is mechanical engineering a good career in India? Real entry pay, EV and robotics growth, AI risk by task, and who should actually pick this branch over CS in 2026.',
     publishedAtISO: '2026-08-09',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3164,6 +3456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is civil engineering a good career in India? Real pay, infrastructure growth, BIM demand, and who should pick this branch in 2026.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -3173,6 +3466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is electrical engineering a good career in India? Real pay across GATE-PSU, EV power electronics, and VLSI, GATE-EE cutoffs, AI risk, and who should pick this branch in 2026.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -3182,6 +3476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is pharmacy a good career in India? Real pay behind the brochure, the seat-vacancy oversupply paradox, AI risk from e-pharmacy, and who this fits, the 2026 verdict.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3191,6 +3486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is physiotherapy a good career in India? Real pay ceiling, the physiotherapist\'s own injury data, AI risk by task, and who this hands-on path actually fits, the 2026 verdict.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3200,6 +3496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is nursing a good career in India? Real pay across ANM, GNM, and BSc entry routes, the honest shift and burnout reality, abroad pay gaps, AI risk, and who this path actually fits, the 2026 verdict.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3209,6 +3506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is medical coding a good career in India? Real pay, the night-shift and screen-strain reality nobody advertises, AI risk on entry-level coding, and who this desk-based path fits.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -3218,6 +3516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is psychology a good career in India? Real salaries, the RCI licensing wall, the CBSE counsellor mandate, AI risk, and who should actually choose it in 2026.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3227,6 +3526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is aeronautical engineering a good career in India? Real pay, the AME/pilot confusion cleared up, HAL hiring reality, and who should pick this branch.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -3236,6 +3536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is aerospace engineering a good career in India? ISRO pay, IIST and IIT routes, the Skyroot/Agnikul/Pixxel private-space boom, and who should actually pick this branch.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3245,6 +3546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is architecture a good career in India? Real junior-architect pay, mandatory COA registration, NATA vs JEE, AI risk, and who should actually choose it in 2026.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 23,
   },
   {
@@ -3254,6 +3556,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is chemical engineering a good career in India? Real entry pay, the PLI-driven pharma boom, AI risk, and who should pick this branch in 2026.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -3263,6 +3566,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is data analyst a good career in India? Real entry-level pay, the lowest coding bar in the data field, and the bootcamp-flooded market explained honestly.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -3272,6 +3576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is data analytics a good career in India? The field spans data analyst, BI analyst, analytics consultant, and business analytics manager roles. Real demand, certifications, and pay by role.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3281,6 +3586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is data engineer a good career? Real India salaries, why the AI boom is growing demand for this role, and who should actually choose it in 2026.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3290,6 +3596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is fashion designing a good career in India? Real NIFT vs private-college pay gaps, the oversupply problem, and the AI risk that's actually low, for 2026.",
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 22,
   },
   {
@@ -3299,6 +3606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is forensic science a good career in India? Real FSL pay, the BNSS-driven lab shortage, NFSU entry, and where digital forensics pays 30-40% more, for 2026.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 21,
   },
   {
@@ -3308,6 +3616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is graphic design a good career in India? Real entry pay by city, the no-licence oversupply trap, and which design tasks AI is actually automating, for 2026.",
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3317,6 +3626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is biomedical engineering a good career in India? Real BTech/MTech pay, device-industry and hospital roles, and how it differs from biotechnology.",
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -3326,6 +3636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is business analyst a good career in India? Real MBA vs no-MBA entry math, domain-specific pay bands, the BA-to-product-manager route, and the honest stakeholder-skill test before you commit.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3335,6 +3646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is interior design a good career in India? Real entry pay, the no-licensing-body truth, diploma vs degree, and the freelance income math for 2026.',
     publishedAtISO: '2026-08-10',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 22,
   },
   {
@@ -3344,6 +3656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is UI/UX design a good career in India? Real entry pay, the bootcamp oversupply crunch at junior level, and which design tasks AI already automates, for 2026.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -3353,6 +3666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is automobile engineering a good career in India? Real pay data, the EV transition that is making 90-100% of ICE powertrain skills obsolete, and who should still choose it.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -3362,6 +3676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is law a good career in India? Real CLAT/LLB economics, judiciary pay, corporate counsel, LPO, and policy routes, the field beyond litigation, honestly assessed for 2026.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3371,6 +3686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is being a lawyer a good career in India? Real chamber-junior pay, the AIBE and Bar Council gate, litigation vs corporate practice, and the Senior Advocate track, honestly assessed for 2026.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -3380,6 +3696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is trading a good career in India? Real SEBI F&O loss data (91-93% of traders lose money), the two very different trading careers, capital math, and honest safer paths for 2026.",
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -3389,6 +3706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Good career options in India: engineering, medicine, law, commerce, government, design, teaching, and trades, compared on real pay, demand, and catches.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3398,6 +3716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is CS a good career in India? Real JEE/GATE cutoffs, CS vs IT vs AI branch differences, and the career map beyond software engineer, honestly assessed for 2026.',
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3407,6 +3726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is pilot a good career in India? Real CPL cost (Rs 45-70L+), DGCA licensing steps, why 1 in 3 trained pilots once sat jobless, and honest safer paths for 2026.",
     publishedAtISO: '2026-08-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -3416,6 +3736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is DevOps a good career? Real fresher-to-lead pay in India, the on-call and burnout side nobody markets, AI risk on toil work, and who should actually choose it.',
     publishedAtISO: '2026-08-16',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 20,
   },
   {
@@ -3425,6 +3746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is software testing a good career? Real manual, automation, and SDET pay in India, AI\'s biggest entry-level tech risk, and who should choose it.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 21,
   },
   {
@@ -3434,6 +3756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is video editing a good career? Real fresher-to-senior pay in India, the AI auto-cut risk, the 30-day-course saturation problem, and who this path genuinely fits.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -3443,6 +3766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is sales a good career? Real fresher pay across FMCG, SaaS, BFSI, and pharma, the uncapped-upside vs high-attrition trade-off, AI risk, and who this path genuinely fits.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 18,
   },
   {
@@ -3452,6 +3776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is Salesforce a good career? Real Admin, Developer, and Consultant pay in India, the Trailhead-to-job-ready path, certification ROI, and where Agentforce genuinely changes the risk.',
     publishedAtISO: '2026-08-17',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -3461,6 +3786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Biological sciences career options and life sciences careers in India: real CSIR/DBT/ICMR pay, the PhD-to-faculty odds, biotech R&D routes, and where AI is actually changing lab work.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-28',
     readTimeMinutes: 24,
   },
   {
@@ -3470,6 +3796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Computer science career options across software, AI/ML, cybersecurity, product, quant, government tech, research, and running your own SaaS, ordered by real 2026 growth.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 24,
   },
   {
@@ -3479,6 +3806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Political science career options in India: UPSC, corporate government affairs, law, policy research, journalism, diplomacy, NGOs, academia, and political consulting, ranked by real growth.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -3488,6 +3816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Actuarial science careers in India: real multi-stage exam pass rates, the honest 7-10 year Fellowship timeline, sector pay, and whether AI is changing entry-level work.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 25,
   },
   {
@@ -3497,6 +3826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'A career in home science covers dietetics, food technology, textile design, child development, and real government and business routes. See the real pay and ownership paths.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 27,
   },
   {
@@ -3506,6 +3836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "The real data science career path in India: analyst to senior to four specialisation tracks, who's actually hiring, and where independent opportunities exist.",
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 21,
   },
   {
@@ -3515,6 +3846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Forensic science career options in India go past the FSL lab bench: DNA/biology, digital forensics, toxicology, documents, ballistics, forensic accounting, and profiling, each with its own entry route, ladder, and pay.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -3524,6 +3856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Biomedical science career options in India, and why it is a different degree from biomedical engineering and biotechnology: medical lab science, hospital diagnostics, biomedical research, and real salary by track.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -3533,6 +3866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Environmental science career options in India: EIA consulting, pollution-board regulatory roles, corporate ESG and sustainability, conservation, renewable-energy compliance, and research, with real pay by track.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -3542,6 +3876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       '"Health science" career opportunities in India are really 6 separate allied-health specialisations under one umbrella degree name, plus health administration and health informatics. See what each one actually pays and leads to.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -3551,6 +3886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       '"Information science" career opportunities split into two unrelated fields in India: Information Science Engineering (a CS-adjacent branch) and Library and Information Science (LIS). See which one your degree actually is, and what each leads to.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 12,
   },
   {
@@ -3560,6 +3896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Careers that involve math and science in India, organised by how much of each you actually want day to day: pure research, applied engineering, data/quant work, teaching, and bridge routes from non-PCM backgrounds.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -3569,6 +3906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Polymer science careers in India: plastics/rubber processing, polymer R&D, tyre technology, paints and coatings, and testing/QC, with CIPET entry routes and real pay by track.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -3578,6 +3916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after BSc Computer Science in India: the real fork between a direct job, an MCA, an MSc, or a government exam, and how a BSc CS graduate actually competes against BTech CSE for the same roles.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -3587,6 +3926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BSc career options in India by subject: which exams accept your BSc, what MSc, NET, B.Ed, MBA and government routes need, and real pay. Find your next move.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3596,6 +3936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Computer Science Engineering (CSE/B.Tech) career options in India: GATE and PSU eligibility, campus placement reality by college tier, and where a CSE degree specifically outperforms a plain BSc or BCA.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -3605,6 +3946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Real career objective examples for a computer science fresher resume: software developer, web developer, data/ML, and QA/testing, built with the Role-Proof-Direction formula, not generic filler lines.',
     publishedAtISO: '2026-09-13',
+    updatedAtISO: '2026-12-28',
     readTimeMinutes: 11,
   },
   {
@@ -3614,6 +3956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options in PCM with Computer Science: what the fourth subject really changes versus plain PCM, and how to use the coding head start it gives you.',
     publishedAtISO: '2026-09-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3623,6 +3966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'PCMB career options keep engineering and medicine both open via JEE and NEET. See the real workload cost, the paths only PCMB unlocks, and if it fits you.',
     publishedAtISO: '2026-09-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 15,
   },
   {
@@ -3632,6 +3976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th science except engineering and medical, ranked by real scalability: tech and data, design, CA and finance, law, non-clinical science, and more.',
     publishedAtISO: '2026-09-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3641,6 +3986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Library and information science career options in India go past a librarian desk: UGC-NET routes, government pay scales, corporate knowledge management, and digital archiving.',
     publishedAtISO: '2026-09-20',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 15,
   },
   {
@@ -3650,6 +3996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career in Navy after 12th science: compare NDA and the 10+2 (B.Tech) Cadet Entry Scheme, the real multi-stage SSB process, branches, pay, and honest ceiling.',
     publishedAtISO: '2026-09-20',
+    updatedAtISO: '2026-12-28',
     readTimeMinutes: 14,
   },
   {
@@ -3659,6 +4006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after PhD in political science: academia and UGC-NET/JRF hiring reality, senior think-tank research, UPSC with a research edge, international bodies, and independent consulting, ranked by growth.',
     publishedAtISO: '2026-09-20',
+    updatedAtISO: '2026-12-28',
     readTimeMinutes: 18,
   },
   {
@@ -3668,6 +4016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Medical laboratory science career options in India: DMLT vs BMLT entry, real pay by employer, NABL accreditation, and the path to owning a diagnostic lab.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3677,6 +4026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career in space science in India: ISRO and IIST entry routes, the ICRB selection process, research-institute paths via IISc/TIFR/PRL, private space-tech, and the honest scale of this field.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3686,6 +4036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Social science career options in India: economics, CSR, social work (MSW), sociology, and anthropology, ranked by real growth, not the usual NGO-or-UPSC list.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -3695,6 +4046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Is biomedical science a good career in India? The honest verdict on real pay, and how it compares to biomedical engineering, biotech, and BSc life sciences.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -3704,6 +4056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Exercise science career options in India, mapped honestly: strength and conditioning, sports biomechanics, performance analytics, LNIPE and NIS Patiala routes, real pay, and the scalable path.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3713,6 +4066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Dairy science career options in India: NDRI and B.Tech Dairy Technology entry, the cooperative-vs-private employer landscape, real pay, and the value-added-products ownership path.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3722,6 +4076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career after PhD in life sciences: the postdoc-to-faculty pipeline, CSIR/DBT/ICMR scientist posts, pharma and biotech industry R&D, regulatory affairs, medical writing, and consulting, ranked by growth.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 19,
   },
   {
@@ -3731,6 +4086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Research scientist career options in India: compare government labs (CSIR/DRDO/ISRO/ICMR), corporate R&D, and academia, the real JRF-to-Scientist ladder, pay, and honest ceiling.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 15,
   },
   {
@@ -3740,6 +4096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Commerce with computer science career options, mapped honestly: BCA, business analytics, fintech, and self-taught coding routes, and why this is a skill stack, not one labeled job.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 15,
   },
   {
@@ -3749,6 +4106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Science careers that involve travel in India: geology, marine biology, wildlife conservation, environmental fieldwork, and science journalism, mapped honestly against how much travel is real.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3758,6 +4116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Mortuary science is not a formal degree path in India. See what genuinely exists instead: forensic medicine, informal embalming roles, and the honest closest alternatives.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 13,
   },
   {
@@ -3767,6 +4126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Science museum and science centre careers in India run mostly through NCSM, the government body behind most science centres. See real roles, pay, competition, and the independent alternative.',
     publishedAtISO: '2026-09-21',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -3776,6 +4136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Courses for commerce students after 12th, compared: BCom, BBA, CA/CS/CMA foundation routes, diplomas, certificates, and online courses, with real fees and pay.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -3785,6 +4146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The best computer and data science courses for commerce students: real Excel, SQL, Power BI, and Python-for-finance courses, ranked in order, with costs.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -3794,6 +4156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'The real courses for arts students after 12th: BA majors, BA LLB, BJMC, BFA, BSW, psychology, hotel management, animation, and skill certificates, compared by cost, entry route, and pay.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -3803,6 +4166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Courses for PCB and BiPC students after 12th without NEET: real BSc, B.Tech, and paramedical options ranked by pay, plus Bio-Maths and EAMCET specifics.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -3812,6 +4176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'CUET courses for PCB students and EAMCET courses for BiPC students, mapped honestly: which BSc, pharmacy, agriculture, and biotech seats you can actually get through each exam, and which ones you cannot.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -3821,6 +4186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Courses for PCM/MPC/science students after 12th: the full degree list from BTech and BSc to BArch, actuarial science, Merchant Navy, and NDA, mapped to real entrance exams and honest trade-offs.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -3830,6 +4196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best courses for computer science and CSE students: which undergraduate path (BTech CSE, BCA, BSc CS) to pick after 12th, plus the real DSA, system design, cloud, and AI courses that get CS students hired.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -3839,6 +4206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Certificate courses for law students compared honestly: which NUJS, ILI, NLSIU, and platform courses in IPR, arbitration, corporate law, and legal tech actually move a hiring decision.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 13,
   },
   {
@@ -3848,6 +4216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Online courses for MBA students, sorted by specialization: which Coursera/edX picks, CFA, PMP, Six Sigma, and Google certs are worth your time and money, and which just pad a resume.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 15,
   },
   {
@@ -3857,6 +4226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Certificate courses for BCom students, ranked by how much weight the certificate carries: NISM, GST Practitioner, Tally, Power BI, SWAYAM credits, and what to skip. Real fees.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -3866,6 +4236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Postgraduate diploma courses in Canada for international students: real 2026 costs, PGWP eligibility rules, and whether the loan risk is worth it for your field.',
     publishedAtISO: '2026-09-27',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 16,
   },
   {
@@ -3875,6 +4246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th, mapped as six lanes with real seat numbers, deadlines, costs, and AI risk. Find your best career after 12th and take the next step.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -3884,6 +4256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th humanities, mapped by exam deadlines, maths gates and real pay: law, design, IPM, teaching, defence and media. Plan your next move.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3893,6 +4266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best courses for BBA students in India: Excel, SQL, Power BI, NISM, CS, CMA, CFA and MBA compared on cost, time and pay. Know what to add and what to skip.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -3902,6 +4276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Job-oriented courses for ECE students in India: embedded, VLSI, PLC, EV, a software bridge and GATE compared on cost, proof and real openings. Pick your track.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -3911,6 +4286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career development skills list and matrix for students and professionals: choose by blocker, check current India data and course quality, then prove one skill.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 16,
   },
   {
@@ -3920,6 +4296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Engineering career options in India as seven lanes: software, data-AI, consulting, core, MBA, M.Tech and PSU. Live exam dates, honest pay and a lane test.',
     publishedAtISO: '2026-09-29',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -3929,6 +4306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th without NEET, sorted by what still needs the exam, what a 500 or 400 score opens, and the NEET-free routes with seats, pay and dates.',
     publishedAtISO: '2026-09-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3938,6 +4316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th except engineering, filtered by Class 12 subject, entrance date, seats, crowd and age cap. Design, IISER, NDA, NATA, IPM and pilot.',
     publishedAtISO: '2026-09-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -3947,6 +4326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th except medical: NEET-gated vs open courses, marks-to-rank gaps, the real cost of a drop year, and which doors are still open now.',
     publishedAtISO: '2026-09-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3956,6 +4336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Bio student career options after 12th without NEET, checked on AP and Telangana notices: nursing, BVSc, pharmacy and agriculture rules, seats and fees.',
     publishedAtISO: '2026-09-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -3965,6 +4346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Best career options after 12th with high salary, tested on placement data, pay levels and fees: what a typical student earns, not the topper. Compare first.',
     publishedAtISO: '2026-09-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -3974,6 +4356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Biology career options after 12th on one scale: seats per 1,000 test-takers, which BSc subject opens or closes govt exams, second-stage odds and sourced pay.',
     publishedAtISO: '2026-09-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -3983,6 +4366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th PCM mapped to JEE rank bands: JoSAA seats, closing ranks, NIRF outcomes, fees and the exits that still work after a low rank.',
     publishedAtISO: '2026-10-04',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -3992,6 +4376,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th PCM other than engineering, checked against your JEE result: 20 doors, which read it, which ignore it, plus dates, seats and ranks.',
     publishedAtISO: '2026-10-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -4001,6 +4386,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th science without biology, checked rule by rule: what each course really asks for, and how to add Biology later for NEET.',
     publishedAtISO: '2026-10-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -4010,6 +4396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after 12th commerce without maths, planned around this admission cycle: DU seat data, CUET subject rules, and CA, CS, CMA, IPM and CLAT dates.',
     publishedAtISO: '2026-10-05',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -4019,6 +4406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'PCM career options with salary in India: indicative pay by route at fresher and year five, the median versus top spread, and the moves that lift you up.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4028,6 +4416,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after B.Tech in any branch: job, GATE, MBA, MS abroad, UPSC, startup, freelance or a switch to data. Choose by CGPA, college, money and time.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -4037,6 +4426,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options after NEET by rank and category: government and private MBBS, BDS, AYUSH, nursing, how counselling works, what seats cost, and a backup lane.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-28',
     readTimeMinutes: 25,
   },
   {
@@ -4046,6 +4436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options in physical education after Class 12: B.P.Ed, M.P.Ed and UGC NET routes, PE teacher and coaching jobs, fixed pay, and how to build income.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -4055,6 +4446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BSc courses after 12th PCB or BiPC, ranked by real growth room: entry gates, which are licensed, what each is good for, pay samples and the next step after the degree.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -4064,6 +4456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Career options in science fall into eight lanes. See what PCM, PCB and PCMB open or close, which lanes scale, and how to choose between them.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 24,
   },
   {
@@ -4073,6 +4466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Business analyst skills in India: the technical, domain and behavioural skills that are table stakes, which ones set you apart, and what proof to show.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 24,
   },
   {
@@ -4082,6 +4476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Skills for resume for freshers: how many to list, how to word each one with a tool, an action and proof, and what ATS really does. Examples for seven degrees.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-11-07',
     readTimeMinutes: 15,
   },
   {
@@ -4091,6 +4486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Professional courses for commerce students mapped: CA, CS, CMA, ACCA, CFA, FRM and US CPA, with entry rules, stages, real cost and who should skip each.',
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -4100,6 +4496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "No degree tops every list. Public data shows engineering and medicine start higher and grow faster than BA, BSc and BCom, but each degree's spread is wider.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 15,
   },
   {
@@ -4109,6 +4506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Commerce career options with salary in India: pay and cost by route (CA, CS, CMA, BCom, BBA, economics, banking), 2026 pass rates and the honest spread.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 25,
   },
   {
@@ -4118,6 +4516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Law career options after LLB, BA LLB or BBA LLB: ten routes with entry gate, scalability label and business layer, plus the 2026 judiciary rule change.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 24,
   },
   {
@@ -4127,6 +4526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Geography career options in India: GIS, planning, NET teaching, UPSC, surveying and more, with the entry rule for each and which routes can grow into consulting.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4136,6 +4536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Mathematics career options after BSc or MSc maths: which exams accept plain maths, which need statistics or NET, and eight routes by how far they scale.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4145,6 +4546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options after graduation in India: job, skills-first, postgraduate study, government exams, study abroad, freelancing or a gap year, with entry rules and costs.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4154,6 +4556,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Zoology career options in India: seven routes from fisheries and bees to wildlife and NET, with sourced field pay (Rs 25,000 a month) and what can scale.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4163,6 +4566,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Polytechnic diploma after 10th: which trade fits, how state entry tests work, the lateral-entry bridge to B.Tech, and when Class 11 and 12 is the smarter bet.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -4172,6 +4576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Botany career options in India: nine routes from plant data and nurseries to NET and forests, with sourced contract pay (Rs 20,000 a month) and what scales.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -4181,6 +4586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BSc physics career options in India: eight routes, with what BARC, ISRO-centre, JEST and medical physics notices ask, who pays, and which routes scale.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4190,6 +4596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BSc chemistry career options in India: ten routes from pharma QC to BARC, which ones need an MSc, sourced pay signals, lab-safety reality and what can scale.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -4199,6 +4606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "ITI career options after 8th or 10th: trades by sector, apprenticeship, railway and Agniveer routes, diploma lateral entry, and how to spot a fake ITI.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 15,
   },
   {
@@ -4208,6 +4616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BSc Agriculture career options in India: 12 routes with entry rules, sourced pay, ICAR, bank and state exams, plus FPO, input-shop and farm businesses.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -4217,6 +4626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business ideas for students in India: 12 low-cost ideas, what each one needs, which can scale, and the age, GST and scam rules to check before you start.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 24,
   },
   {
@@ -4226,6 +4636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is IT (information technology) a good career in India? Yes for some routes, not for others. Jobs grew 2.3% in FY26 while revenue grew 6.1%. Find your door.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4235,6 +4646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is SAP a good career in India? Which modules pay and scale, what the S/4HANA deadline changes, sourced 2026 pay, and the institute certificate trap.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4244,6 +4656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is BPO a good career in India? Yes as a paid first step, not as a plan. Voice vs non-voice, night-shift health, AI pressure on scripted work, and the exits.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4253,6 +4666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is aviation a good career in India? Yes for some doors. Cabin crew, AME, ATC, ground staff, drones and pilot compared on entry rules, age, medical and cost.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4262,6 +4676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is photography a good career in India? It depends on the genre. See pay by source, rent-or-buy gear rules, AI impact per genre and who should skip it.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 23,
   },
   {
@@ -4271,6 +4686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is ethical hacking a good career in India? Yes for patient builders of proof. Pentest, bug bounty, own-firm routes, CEH vs OSCP costs, IT Act rules, AI impact.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -4280,6 +4696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is network engineering a good career in India? Yes if you add cloud and automation to CCNA basics. Roles, exam costs, sourced pay and who should skip.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 12,
   },
   {
@@ -4289,6 +4706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is embedded systems a good career in India? Yes, if you add proof and pick a lane. Firmware, VLSI, robotics and mechatronics compared, with named pay sources.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4298,6 +4716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is petroleum engineering a good career in India? Few seats, a thin ONGC funnel, oil-price layoffs, a slow energy pivot. Who should choose it, who should skip.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -4307,6 +4726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is product design a good career in India? Yes for portfolio-first learners. Entry routes, junior hiring, AI task by task, named pay sources and the web design side route.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 15,
   },
   {
@@ -4316,6 +4736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is real estate a good career in India? Yes for some routes. Agent, channel partner, valuer and property management compared on RERA rules, commission and risk.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 25,
   },
   {
@@ -4325,6 +4746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is corporate law a good career in India? Yes on some routes, no on others: firm hiring gates, hours, the partner track, in-house ladders and what scales.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4334,6 +4756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is YouTube a good career in India? Yes if the channel feeds a skill, service or product. See the real odds, the 2027 Partner Programme bar and who should skip.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 25,
   },
   {
@@ -4343,6 +4766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is archaeology a good career in India? Good for committed people, thin for jobs. ASI posts, UGC NET numbers, project pay and the routes that scale.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -4352,6 +4776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is criminology a good career in India? Only with a second skill. See NFSU, TISS and RRU degrees, real job routes, the openings gap and who should skip it.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4361,6 +4786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is astronomy a good career in India? Good for the science, thin as a job plan: the PhD funnel, fellowship pay, seven exit routes and who should skip it.",
     publishedAtISO: '2026-10-14',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4370,6 +4796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options for students with disabilities in India: your rights, exam help, scholarships and nine routes, led by the ones that can grow income.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 24,
   },
   {
@@ -4379,6 +4806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options for students with dyslexia and learning disabilities in India: how the certificate works, what exams allow, and eight routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4388,6 +4816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options for deaf and hard-of-hearing students in India: sign language courses, school exam help, the 4 percent quota and eight routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -4397,6 +4826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Colour blindness and career choice in India: get tested early, see which recruiters test colour vision, what courts said, and the routes that stay open.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 20,
   },
   {
@@ -4406,6 +4836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Failed Class 12? Find out which result you have, how supplementary and NIOS work, the diploma and ITI route, and career options ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -4415,6 +4846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Failed Class 10? Find which result you have, how the second exam, supplementary and NIOS work, ITI routes and what to build while you clear it.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -4424,6 +4856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Failed first year engineering? See how backlog rules differ, when branch change works, and eight routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -4433,6 +4866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is NIOS valid in India? What NIOS, AICTE and NMC documents say about college, NEET and government jobs, and where students get stuck.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4442,6 +4876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Dropped out of college? What credits you may hold, ways back to a degree, what closes, and eight routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -4451,6 +4886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options for blind and low-vision students in India: exam facilities, scribe rules, tools, quotas and eight routes by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 18,
   },
   {
@@ -4460,6 +4896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options for locomotor disability and wheelchair users in India: access checks, exam facilities, quotas, eight routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -4469,6 +4906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is project management a good career in India? Honest verdict on who it suits, the data, growth beyond salary and AI risk.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4478,6 +4916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is teaching a good career in India? Honest verdict on entry tests, pay, the ceiling and ways to grow beyond the classroom.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4487,6 +4926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is content writing a good career in India? Honest verdict on AI pressure, the data, better alternatives and routes by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4496,6 +4936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is paramedical a good career in India? Honest verdict on the allied health rules, course length, pay limits and growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4505,6 +4946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is animation a good career in India? Honest verdict on AI pressure, sector data, better alternatives and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4514,6 +4956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career objective examples for mechanical, civil and electrical engineering freshers, with the proof each branch needs.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 12,
   },
   {
@@ -4523,6 +4966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Online certification courses for CSE students: how to find which skills pay by reading job posts, with free routes first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -4532,6 +4976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options after 12th commerce with Informatics Practices: what IP teaches and opens for B.Com, CA and data roles.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4541,6 +4986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is robotics a good career in India? Honest verdict on branches, skills, AI pressure, alternatives and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4550,6 +4996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is game development a good career in India? Honest verdict on jobs, AI pressure, alternatives and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4559,6 +5006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is fintech a good career in India? Honest verdict on jobs, AI pressure, alternatives and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4568,6 +5016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is cabin crew a good career in India? Honest verdict on airline criteria, placement claims, next steps and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4577,6 +5026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is medical lab technology a good career in India? Honest verdict on DMLT, BSc MLT, automation and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4586,6 +5036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Diploma and certificate courses for commerce students in India: official certificates, free options, AI pressure and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 14,
   },
   {
@@ -4595,6 +5046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options after an engineering diploma in India: work, lateral entry or your own service. Rules, AI pressure and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4604,6 +5056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options after MSc physics in India: data, electronics, research and teaching. Verdict, AI pressure and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4613,6 +5066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "PG courses after B.Com in India: CA, MBA, M.Com, law and skill routes compared, with AI pressure and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 14,
   },
   {
@@ -4622,6 +5076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is international business a good career in India? Honest verdict on jobs, AI pressure, fees and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4631,6 +5086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options for law graduates in India beyond litigation: company law, compliance, legal tech, IP and advisory, ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4640,6 +5096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Economics career options in India: analytics, finance, policy and research routes ranked by growth, with AI pressure and a project test.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4649,6 +5106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is web design a good career in India? Honest verdict on AI builders, code skill and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4658,6 +5116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is instructional design a good career in India? Honest verdict on AI, portfolio proof and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4667,6 +5126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Mass communication career options in India: media, PR, content, video and channels ranked by growth, with AI pressure.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4676,6 +5136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Statistics career options in India: data science, ML, actuarial, biostatistics and research ranked by growth, with AI pressure.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4685,6 +5146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Is cloud engineering a good career in India? Honest verdict on certificates, projects, AI and routes ranked by growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 13,
   },
   {
@@ -4694,6 +5156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Soft skills vs hard skills in India: examples, how employers check each, free ways to build them and how to prove them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -4703,6 +5166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to improve communication skills in India: a free four-week plan with feedback, resume proof and ways it earns income.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -4712,6 +5176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to improve English speaking at home in India: a free daily routine, weekly test, common mix-ups and income routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -4721,6 +5186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Which skills are in demand in India? A free method: read 30 live job notices, count skills, check pay and choose one to prove.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -4730,6 +5196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to learn a new skill and prove it in India: a free four-week test, one project, two people's feedback and a clear decision.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4739,6 +5206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to choose between two career options in India: a four-week test with notices, conversations and a scoring table.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4748,6 +5216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to choose a career when you have no interests: six one-week experiments, a simple log and free ways to start.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4757,6 +5226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Skills required for a data analyst in India: Excel, SQL, dashboards, statistics, explanation and how to prove them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4766,6 +5236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business communication skills in India: emails, updates, listening, meetings and follow-up, with free ways to build and prove them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4775,6 +5246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Skills for a business development executive in India: research, outreach, calls, objections, follow-up and proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4784,6 +5256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to improve problem solving and critical thinking: weekly real cases, simple habits and free practice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4793,6 +5266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to build leadership skills as a student or fresher in India: small projects, habits, feedback and free practice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4802,6 +5276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "What are life skills? Examples for students in India, why they matter and small monthly habits to build them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4811,6 +5286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Sociology career options in India: research, policy, HR, teaching and civil services compared, with skills to add.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4820,6 +5296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Philosophy career options in India: law, policy, writing, consulting and teaching routes, with skills to pair.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4829,6 +5306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options after B.Pharm in India: pharmacy, regulatory, research, quality, teaching and ownership routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4838,6 +5316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Mechatronics career options in India: automation, robotics, embedded, prototyping and maintenance routes with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4847,6 +5326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Time management skills for students and freshers in India: weekly plan, focus blocks, review and free habits.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4856,6 +5336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career objective for design freshers: two-line examples for graphic, fashion and interior design with a portfolio link.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 9,
   },
   {
@@ -4865,6 +5346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Technical skills for a fresher resume by branch in India: CSE, ECE, EEE, mechanical, civil and MBA, with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4874,6 +5356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Key skills for an HR fresher in India: communication, recruitment, records, labour law basics and Excel, with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4883,6 +5366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Skills for a teacher fresher resume in India: explanation, classroom management, assessment, tools and a demo lesson.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4892,6 +5376,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Analytical skills interview questions for freshers: estimation, data, logic and cases, with a simple answer frame.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 10,
   },
   {
@@ -4901,6 +5386,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business acumen and management skills in India: how businesses earn, plan and manage, with small experiments and proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4910,6 +5396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "PCB design career in India: what a board designer does, free tools, proof boards and growth routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4919,6 +5406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Design engineer career path in India: mechanical, machine and electrical design routes, tools, proof and growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4928,6 +5416,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Behavioural science career options in India: UX research, insight, policy and people analytics routes, with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4937,6 +5426,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Careers for MBA graduates in India: eight routes, placement reality and how to stand out.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4946,6 +5436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Furniture and packaging design careers in India: studio, store, freelance and in-house routes with prototypes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4955,6 +5446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Renewable energy engineering careers in India: solar, wind, storage and project routes, skills, proof and growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4964,6 +5456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Industrial and production engineering careers in India: operations, quality, lean and supply chain routes with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4973,6 +5466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Instrumentation engineering careers in India: control, process plant, automation and calibration routes with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -4982,6 +5476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "The 10 core life skills by WHO with examples, five pairs to practise and free activities for students in India.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 10,
   },
   {
@@ -4991,6 +5486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to ask someone for career advice: a three-line message, an email template and how to follow up.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 9,
   },
   {
@@ -5000,6 +5496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career advice for 25 year olds in India: skill, proof, cushion and ninety-day tests before a big move.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 9,
   },
   {
@@ -5009,6 +5506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career options after failing Class 12 in India: supplementary exam, repeat, open school and skill routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 9,
   },
   {
@@ -5018,6 +5516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Travel and tourism career in India: agency, corporate, guiding, airline and own-tour routes with proof of work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5027,6 +5526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Stock market career options after 12th in India: research, operations, risk, compliance and wealth roles; trading is not a job.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5036,6 +5536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Vocational courses after 12th in India: diplomas, apprenticeships and skill routes, with how to check recognition.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 10,
   },
   {
@@ -5045,6 +5546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Nutrition and dietetics career in India: clinical, sports, public health, food and practice routes with checks.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5054,6 +5556,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Sports careers other than playing in India: coaching, management, media, science and business routes with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5063,6 +5566,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Company secretary career in India: route, roles, what to verify with ICSI and routes to advisory practice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5072,6 +5576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "ACCA career in India: roles, route, how it compares with CA and CMA and what to verify before paying.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5081,6 +5586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career objective for MBA freshers: how to name a function, skill and proof, with finance, marketing, HR and operations patterns.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5090,6 +5596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "MBA in healthcare management in India: settings, roles, what to check before joining and ways to grow.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5099,6 +5606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "MBA career goals essay: a past, gap and plan structure, short and long term goals and common mistakes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5108,6 +5616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career or marriage decision in India: questions to ask, how to keep options open and build income of your own.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5117,6 +5626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Essay or speech on choosing a career: a five-part outline with points on interest, skills, money and mistakes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5126,6 +5636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "ITI and skilled trades careers in India: trades compared, what to check about courses and ways to grow.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5135,6 +5646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to assess your own skills for a career: free methods, a four-level rubric and a plan to close gaps.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5144,6 +5656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Skill India, NSDC and government skill programmes: what they are, a checklist before joining and ways to turn certificates into work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5153,6 +5666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business plan for students: a one-page format covering customer, problem, offer, cost and a first test.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5162,6 +5676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Courses for school students from class 8 to 12: how to pick free and paid options and avoid wasting study time.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5171,6 +5686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Research topics and project ideas for business and MBA students: a method to pick, narrow and finish a project.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5180,6 +5696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business management careers in India: roles by function, BBA and MBA routes and ways to grow into leadership.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5189,6 +5706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BI developer career path in India: skills, roles, work chain from data to dashboards and ways to grow.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5198,6 +5716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BSc horticulture career options in India: roles, higher study routes, and ways to start your own venture.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5207,6 +5726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to improve writing skills: a weekly drill with feedback, free practice and ways to turn it into proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5216,6 +5736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to improve public speaking skills: a practice ladder, free ways to practise and structure tips.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5225,6 +5746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Green skills and green jobs in India: sectors, skills to build and how to find real roles.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5234,6 +5756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Digital skills for jobs in India: four levels, free ways to learn and how to show proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5243,6 +5766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Self-management skills: examples, a weekly review and proof for resumes and interviews.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5252,6 +5776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Interpersonal skills and active listening: examples, a four-move practice and proof for resumes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5261,6 +5786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "How to improve math skills: a daily practice plan, fix earlier gaps first and use free resources.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5270,6 +5796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Study skills: use recall, spacing and planning, and test each method for two weeks.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5279,6 +5806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Sales and negotiation skills: practise listening, objections and clear asks, with role-play and a call log.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5288,6 +5816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Organizational skills: plan, prioritise, keep one system and follow up, then show it.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5297,6 +5826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "21st century skills: practise thinking, communication, teamwork, creativity and digital use, and keep proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5306,6 +5836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Bridge courses: they fill a subject gap when you change stream, so check recognition and try free options first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5315,6 +5846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BCA after arts or commerce: check eligibility on the official page, fill the maths and coding gap and test with free lessons first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5324,6 +5856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Short-term commerce courses: pick one skill, try free first, judge by project output and avoid paying for certificates alone.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5333,6 +5866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Computer courses for arts students: start with office and design tools, then pick one path and build proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5342,6 +5876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Online and free courses for college students: choose one, finish it, build a project and skip certificate collecting.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5351,6 +5886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Paramedical and DMLT for arts students: check eligibility and recognition officially, and test your interest with a lab visit.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5360,6 +5896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Reading skills: read daily, summarise after each section and track what you remember.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5369,6 +5906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Coding skills: build small projects weekly, read other code, debug on purpose and show your work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5378,6 +5916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Analytical skills: break problems into parts, test assumptions with data and write short case notes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5387,6 +5926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Soft skills trainer career: build experience first, teach real groups and judge offers by outcomes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5396,6 +5936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Skills on LinkedIn: list fewer, link proof and remove skills that do not fit.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5405,6 +5946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Returning after a break: refresh skills, rebuild your network, explain the gap in two sentences and start with projects.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5414,6 +5956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Explaining a gap: state it plainly, show what you did and point to recent work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5423,6 +5966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Why did you choose this career: give a trigger, a proof and a direction in under a minute.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5432,6 +5976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "MBA in IT and analytics: choose a role first, build data skills early and check alumni outcomes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5441,6 +5986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Career choice is hard for common reasons. Name yours and take the matching small step.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5450,6 +5996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "MBA in agribusiness: pick a value-chain stage, get field exposure and check alumni outcomes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5459,6 +6006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Teaching after MBA: check current qualification rules, build teaching proof and consider corporate and own-class routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5468,6 +6016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "MBA finance paths: choose a lane, build modelling skill and check alumni outcomes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5477,6 +6026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Geology careers: fieldwork-heavy roles in exploration, water and environment, with routes that need verification.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5486,6 +6036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Genetics careers: lab, diagnostics and bioinformatics routes that need higher study and honest expectations.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5495,6 +6046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Biochemistry careers: clinical, pharma, food and research routes that reward lab skill and higher study.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5504,6 +6056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BSc electronics: roles in testing, service and embedded work, with skills to add and routes beyond a degree.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5513,6 +6066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Finance business partner: bridge finance and operations, build modelling and communication, and show business impact.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5522,6 +6076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business development path: associate to head, judged on pipeline and partnerships, with a route to own ventures.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5531,6 +6086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business analyst path: junior to lead, with moves into product, data or consulting depending on strengths.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5540,6 +6096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Neuroscience careers: research, clinical-support and data routes that need higher study and honest expectations.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5549,6 +6106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Holiday courses work when one skill and one finished project replace a pile of certificates.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5558,6 +6116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Add-on skills help engineering students when each one ends in a finished project.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5567,6 +6126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Commerce students can enter health through non-clinical roles, not clinical practice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5576,6 +6136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Law students can build drafting and research skill with free lessons and prove it through samples.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5585,6 +6146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Personality development works as practised habits, not as a certificate.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5594,6 +6156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Better decisions come from a written method, small practice and review, not from certainty.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5603,6 +6166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Strong presentations rest on one message, a simple structure and repeated rehearsal.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5612,6 +6176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Transferable skills carry across jobs when you map each one to the new role with proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5621,6 +6186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Adaptability grows through small deliberate changes and honest review.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5630,6 +6196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Teamwork shows in how you share work, give feedback and handle disagreement.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5639,6 +6206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Many interests are a strength when you cluster them, test a few and combine them in one path.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5648,6 +6216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Ten honest questions across interests, strengths, values, money and market give a clearer choice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5657,6 +6226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "The best career decisions are shared: the child owns the choice and parents own the safety net.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5666,6 +6236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Whatever guidance you value, test a career with trials, notices and costs before committing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5675,6 +6246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A good answer links your real reasons, a small proof and what you will learn.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5684,6 +6256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Operations analysts grow by fixing recurring problems and proving the effect with numbers.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5693,6 +6266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Process careers reward people who simplify work and prove it with numbers.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5702,6 +6276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Strategy roles are competitive, and a written, evidence-based case is the best entry proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5711,6 +6286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Sustainability roles reward people who can measure, report and improve with credible data.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5720,6 +6296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Valuation rewards careful modelling and plain explanation of assumptions.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5729,6 +6306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A good objective names the role, one proof and what you offer in two lines.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5738,6 +6316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Forestry opens public, research and private routes, and eligibility rules must be checked officially.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5747,6 +6326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Nautical science needs course approval and sponsorship checks before any fee is paid.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5756,6 +6336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "BSc IT works best with one chosen stack and a project portfolio.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5765,6 +6346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Name the role, one proof from your lab or project and what you offer.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5774,6 +6356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Teaching eligibility rules must be verified, and tutoring and content roles add options.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5783,6 +6366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "MBA HR grows through specialising in one area and proving results in people metrics.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5792,6 +6376,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Marketing paths grow when you tie work to measured customer and revenue results.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5801,6 +6386,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Operations paths grow with measured savings, reliability and people management.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5810,6 +6396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pharma management roles reward domain knowledge, compliance care and results.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5819,6 +6406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "An MBA after a break helps only if it links to a clear role and costs fit your plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5828,6 +6416,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "An MBA does not create a startup; customers, cash and a clear problem do.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5837,6 +6426,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Industrial biotech rewards process care, scale-up understanding and documentation.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5846,6 +6436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Animal biotech needs ethics, regulation awareness and careful lab or field records.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5855,6 +6446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Environmental biotech rewards measurement, local rules awareness and practical problem solving.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5864,6 +6456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Food biotech blends biology with safety rules, taste and shelf-life thinking.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5873,6 +6466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Marine biotech is niche and research-heavy, so plan study, skills and a fallback.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5882,6 +6476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose by daily work: wet lab and process, or computers and data.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5891,6 +6486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Consulting skills show best in a short written case and a clear spoken answer.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5900,6 +6496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "STEM careers share a core of maths, method and communication, plus field tools.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5909,6 +6506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "In your 30s, add one skill that multiplies the experience you already have.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5918,6 +6516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A one-evening inventory turns vague feelings into a ranked, testable list.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5927,6 +6526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Readiness is a short list of habits you can check off before college.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5936,6 +6536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Telecom careers reward network basics, field reliability and troubleshooting.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5945,6 +6546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "3D printing rewards design for manufacture, careful testing and honest costing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5954,6 +6556,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Homemakers already use planning, budgeting and people skills that can become paid work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -5963,6 +6566,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Good guidance clarifies options, but trials, notices and your own effort decide results.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5972,6 +6576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A good session has one goal, active tasks and a follow-up that students can act on.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5981,6 +6586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "The placement cell helps most when you prepare early and ask specific questions.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -5990,6 +6596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Free guidance is useful when you can see who runs it and what happens with your data.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -5999,6 +6606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Vocabulary sticks when you meet a word in context, use it and review it.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6008,6 +6616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Creativity grows with constraints, quotas and feedback, not with waiting.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6017,6 +6626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Reasoning improves with daily puzzles, checking arguments and explaining steps aloud.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6026,6 +6636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Networking is giving help, asking small questions and following up.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6035,6 +6646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Advanced Excel shows best in a clean sheet that solves a real problem.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6044,6 +6656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Customer service is ownership of the problem delivered with calm and clarity.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6053,6 +6666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Research skill is a repeatable method: question, sources, notes and a short write-up.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6062,6 +6676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Goals work when they are specific, small steps with a weekly review.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6071,6 +6686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Social skill is built through small, repeated, kind interactions.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6080,6 +6696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Switching is possible at several points, and eligibility must be checked for each course.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6089,6 +6706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Match the computer skill to the daily work of your field.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6098,6 +6716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Low marks close some doors but leave several routes open.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6107,6 +6726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "The degree name matters less than the curriculum and the proof you build.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6116,6 +6736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A good report records what happened and what changes next.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6125,6 +6746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Teachers can notice, listen, point to facts and refer, without deciding for students.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6134,6 +6756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Give a true reason, one proof and a link to what you will learn.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6143,6 +6766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show curiosity about how things break and a habit of careful checking.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6152,6 +6776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show a true moment of explaining, patience and a wish to keep learning.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6161,6 +6786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show listening, persistence and honest dealing with customers.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6170,6 +6796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show curiosity about audiences, a small test and what you will learn.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6179,6 +6806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show interest in accuracy, rules and advising people with numbers.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6188,6 +6816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show care for people, steadiness under pressure and a wish to keep learning.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6197,6 +6826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show interest in moving things on time and solving small problems.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6206,6 +6836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show interest in people, places and honest dealing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6215,6 +6846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show curiosity about readers, clear writing and a habit of editing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6224,6 +6856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show care for safety, accuracy and helping people use medicines correctly.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6233,6 +6866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show interest in fairness, reasoning and careful reading.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6242,6 +6876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Compare the daily work, the licence rules and the roles, not just the names.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6251,6 +6886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose by the work you want to do and the path you can sustain.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6260,6 +6896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "These roles reward science fluency, clear explanation and honest dealing with clients.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6269,6 +6906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A PhD opens several paths, and each needs proof beyond the thesis.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6278,6 +6916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Little maths does not mean no numbers, so check what each role really needs.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6287,6 +6926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Awareness grows when students do small real tasks, not just listen.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6296,6 +6936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pick the course by the role you want, then prove the skill with a small project.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6305,6 +6946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Match the tool to the plant or design work you want, then show a finished part or analysis.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6314,6 +6956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Both are possible for some commerce students, but eligibility must be checked officially.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6323,6 +6966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose the specialisation by the work you want, not the degree you hold.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6332,6 +6976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A part time course works when it fits your timetable and leaves proof behind.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6341,6 +6986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Start with how systems and networks work, then add security habits and legal practice labs.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6350,6 +6996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Statistics and clear communication matter as much as tools.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6359,6 +7006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show a small tested campaign with numbers you tracked.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6368,6 +7016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Short daily practice and an error log beat long irregular study.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6377,6 +7026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Good observers separate what they see from what they assume.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6386,6 +7036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Build them by running small real tests, not by waiting for a big idea.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6395,6 +7046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Compare the outcome you want with the cost, time and proof each route gives.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6404,6 +7056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "An MBA helps a switch most when you add a bridge story and proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6413,6 +7066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that your MBA plan is a choice and that you have thought about other routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6422,6 +7076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Eligibility is strict and changes, so verify each route on the regulator page.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6431,6 +7086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A cell works when roles, a calendar and simple records are in place.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6440,6 +7096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A portfolio and site understanding matter more than the degree alone.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6449,6 +7106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Match the role to the work: design, production, maintenance or software.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6458,6 +7116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Learn the tool that matches the role, and show one worked project.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6467,6 +7126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Start with the maths and data basics, then build small projects with free tools.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6476,6 +7136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pick the skill a finance or business role asks for, and prove it with a sheet.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6485,6 +7146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Learn the business process first, then the module, and be careful with costs.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6494,6 +7156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Learn the paperwork and test one product on a small scale before anything else.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6503,6 +7166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you can understand a problem, gather facts and explain a clear recommendation.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6512,6 +7176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Fashion business rewards number sense and taste together.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6521,6 +7186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show interest in how money decisions are made and a habit of checking numbers.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6530,6 +7196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show care for accuracy, rules and clear records.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6539,6 +7206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show curiosity about patterns, care with evidence and clear explanation.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6548,6 +7216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show how you solve a communication problem with visuals.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6557,6 +7226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show care for guests, calm under pressure and teamwork.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6566,6 +7236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show comfort with customers, steady habits and a plan to grow.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6575,6 +7246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test each belief with a small fact before it shapes a big decision.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6584,6 +7256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Listen first, ask open questions and share checked facts, not your own preferences.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6593,6 +7266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Use each year for a different job: explore, build, prove and apply.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6602,6 +7276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "These roles support surgery and need steadiness, discipline and strict safety habits.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6611,6 +7286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Evidence-based coaching and clear records matter more than a famous name.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6620,6 +7296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Water quality records and farm discipline matter more than theory alone.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6629,6 +7306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Production knowledge and quality records set technologists apart.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6638,6 +7316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Routes exist, but each has its own exam, eligibility and timing, so verify everything officially.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6647,6 +7326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Global roles reward cross-border process knowledge and cultural care.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6656,6 +7336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Compare the work you want with the cost, time and proof each path gives.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6665,6 +7346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show a portfolio of tested messages and clear numbers.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6674,6 +7356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you plan, follow up and keep people informed.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6683,6 +7366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show curiosity about how machines work and a habit of testing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6692,6 +7376,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show care for safe practice, curiosity and honest limits.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6701,6 +7386,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show interest in how business processes connect and a habit of careful data entry.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6710,6 +7396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show interest in customer processes and clear, tidy records.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6719,6 +7406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Commerce knowledge plus data habits is a useful pairing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6728,6 +7416,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Domain experience is your edge. Add data habits and show them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6737,6 +7426,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pair management skills with a field you understand.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6746,6 +7436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Many scientist posts need higher degrees. Know which posts take a BSc.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6755,6 +7446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Verify each test and admission rule on the official page.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6764,6 +7456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Safety and accuracy matter more than speed in imaging work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6773,6 +7466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A pass degree can still lead to good work if you add proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6782,6 +7476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pick one direction and build proof, not a long list of certificates.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6791,6 +7486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Clear the papers first, and build one skill beside them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6800,6 +7496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose skills the lab, quality or regulatory roles actually use.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6809,6 +7506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Learn to use AI well in your own field first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6818,6 +7516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Skills can be built. Interest and proof decide where to build them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6827,6 +7526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Employers check reliability, communication and learning speed first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6836,6 +7536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Drawing skill is a start. Accuracy and domain knowledge decide growth.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6845,6 +7546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show how you see and arrange things, with real examples.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6854,6 +7556,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "You can close part of the gap yourself, with free steps and honest sources.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6863,6 +7566,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A clear run of show keeps the programme warm, short and useful.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6872,6 +7576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A questionnaire starts a conversation. It does not decide a career.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6881,6 +7586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Guidance informs. Counselling works through your own situation.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6890,6 +7596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Project follow-up and rule knowledge matter more than big promises.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6899,6 +7606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Field time and listening skill matter most in rural work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6908,6 +7616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Check an organisation carefully before joining or giving time.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6917,6 +7626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Technical literacy plus project and policy knowledge is the pairing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -6926,6 +7636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Patient safety habits come first. Everything else supports them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6935,6 +7646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Follow-up and clean data beat big titles in this field.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6944,6 +7656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Ethics and accuracy are the foundation. Speed comes later.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6953,6 +7666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Hands-on practice and safety habits set good engineers apart.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6962,6 +7676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Start with safe habits and small projects. Paid courses can wait.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -6971,6 +7686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Protect your boards and entrance time first. Add one light skill.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6980,6 +7696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Design thinking comes first. Software is the tool that carries it.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6989,6 +7706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show it with a short story, not with adjectives.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -6998,6 +7716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Leadership at your stage means taking responsibility and helping others.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7007,6 +7726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pick three skills that match the role, and prove each one.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7016,6 +7736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show a system and a result, not just that you are punctual.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7025,6 +7746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Say what you can do with the tool, not just the tool name.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7034,6 +7756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Notice, pause, choose. Small daily habits build it.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7043,6 +7766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Small routines reduce load. Serious distress needs real help.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7052,6 +7776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Ask more than you tell. Follow up more than you advise.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7061,6 +7786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Plan, track and talk. A small real project is the best teacher.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7070,6 +7796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Never pay to get work. Real work pays you.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7079,6 +7806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Compare the daily work and the study path, not just the title.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7088,6 +7816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Plan an honest attempt window and a backup, not an all-or-nothing leap.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7097,6 +7826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Explore widely. Real streams and careers are decided later.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7106,6 +7836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Your engineering habits transfer. Add software proof in a clear order.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7115,6 +7846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Travel sounds exciting. Check the trade-offs for health, family and cost.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7124,6 +7856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Plan several income streams. Few people live on performance alone at first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7133,6 +7866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Make short films and finish them. A reel opens doors.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7142,6 +7876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Safety work is about prevention and trust. Verify every course and rule.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7151,6 +7886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Use personality as a hint about fit, not as a verdict.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7160,6 +7896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Weigh all three honestly. Pay is not shameful and passion is not enough.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7169,6 +7906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Calm, structured thinking about what could go wrong is the core skill.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7178,6 +7916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Integrity and careful reading matter more than speed here.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7187,6 +7926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Honest explanation of terms builds trust. Verify licensing rules.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7196,6 +7936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Accuracy and clear explanation of numbers come before speed.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7205,6 +7946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Clear structure beats clever phrasing in business writing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7214,6 +7956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Understanding why people behave as they do at work is the core skill.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7223,6 +7966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business process understanding matters as much as tools.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7232,6 +7976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose the next step based on your interests and your budget.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7241,6 +7986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Eligibility rules are strict. Verify them before planning.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7250,6 +7996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Hygiene and consistency matter more than a big menu.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7259,6 +8006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose by the kind of problem you enjoy, not by buzzwords.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7268,6 +8016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Specific and honest beats long and flowery.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7277,6 +8026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Testers already know how products fail. That is a real advantage.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7286,6 +8036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Good questions and honest reading of answers matter most.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7295,6 +8046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Clear backlogs and honest priorities matter more than jargon.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7304,6 +8056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose the next step from the work you enjoy most.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7313,6 +8066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Daily consistency beats occasional brilliance in retail.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7322,6 +8076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Know the science well enough to explain it to buyers and teams.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7331,6 +8086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Translate between business needs and technical possibilities.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7340,6 +8096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Fair dealing and careful documentation protect borrowers and staff.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7349,6 +8106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pick two or three roles and build proof for each.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7358,6 +8116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Check evidence of demand before preparing for any trend.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7367,6 +8126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Turning model output into a decision someone can act on is the job.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7376,6 +8136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Domain knowledge often decides who gets the role.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7385,6 +8146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business understanding makes HR advice useful.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7394,6 +8156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Plan together with real numbers, not assumptions.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7403,6 +8166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Small habits shape first impressions more than expensive clothes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7412,6 +8176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Classroom skills transfer well, but the audience and goals change.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7421,6 +8186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Client trust and rule compliance come before product knowledge.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7430,6 +8196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Programmes select for potential, so show learning speed and teamwork.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7439,6 +8206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Titles are vague, so read the duties and ask questions.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7448,6 +8216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Read, record and ask early. Never rely on this page as legal advice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7457,6 +8226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Business maths is a small set of ideas used daily.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7466,6 +8236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show how your growth helps the team, and plans get approved.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7475,6 +8246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Accuracy and ethics matter more than speed in healthcare markets.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7484,6 +8256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Contracts and clear records protect artists and managers alike.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7493,6 +8266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Reliable systems and respectful communication run good schools.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7502,6 +8276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test demand before spending, and read every franchise claim twice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7511,6 +8286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Most first-year problems have simple, practical fixes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7520,6 +8296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Your training in people and systems is a real advantage.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7529,6 +8306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you clarify problems and write things down clearly.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7538,6 +8316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you research first, follow up kindly and learn from replies.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7547,6 +8326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you organise people and numbers and learn from mistakes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7556,6 +8336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you understand trade needs rules, paperwork and patience.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7565,6 +8346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Safety, honest claims and steady practice matter most.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7574,6 +8356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Fieldwork shows whether the work suits you.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7583,6 +8366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test before you quit. Many problems are about the job, not the field.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7592,6 +8376,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "A plan B should be small, cheap and ready to start.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7601,6 +8386,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Experience is an asset when it is shown as a clear, useful offer.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7610,6 +8396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose by the problems you enjoy, then build proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7619,6 +8406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Clear ideas and reliable delivery both matter in agencies.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7628,6 +8416,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Evidence, communication and ethics matter more than slogans.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7637,6 +8426,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test your fit with fieldwork before choosing a course.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7646,6 +8436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "You can start in one and move toward the other.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7655,6 +8446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test the hobby as work before it becomes your only income.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7664,6 +8456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Rules differ by state and court level, so verify first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7673,6 +8466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Accuracy and confidentiality matter more than speed.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7682,6 +8476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Careful reading and respect for the author voice are the core.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7691,6 +8486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Build a body of work and several income paths.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7700,6 +8496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test the alternative before you resign.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7709,6 +8506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Data, field work and clear communication drive this work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7718,6 +8516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Maps, data and public needs meet in this work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7727,6 +8526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Calm judgment and strict procedure matter most.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7736,6 +8536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Rules, records and clear reasoning are the core.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7745,6 +8546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show care with detail and real interest in patient safety.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7754,6 +8556,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you explain hard things in simple, accurate steps.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7763,6 +8566,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you listen, match people to roles and treat candidates fairly.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7772,6 +8576,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show that you notice how things are built and care about safety.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7781,6 +8586,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Check the course value before paying and learn the floor first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7790,6 +8596,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Service roles reward people skills; check the cost against entry pay.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7799,6 +8606,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Check role scope and pressure before choosing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7808,6 +8616,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test your interest in research before a long commitment.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7817,6 +8626,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Read each notice for eligibility; never pay for guaranteed jobs.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7826,6 +8636,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Entry rules are set officially; verify before you prepare.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7835,6 +8646,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Method and writing make these degrees employable.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7844,6 +8656,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Verify eligibility on the official pages before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7853,6 +8666,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Use theories as questions, not as verdicts.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7862,6 +8676,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Use official services as one input and verify every notice.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7871,6 +8686,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Good guidance widens options and guards against costly mistakes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7880,6 +8696,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Use results as hints and check with real tasks.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7889,6 +8706,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Verify every scheme on its official page; never pay for a seat promised free.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7898,6 +8716,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose a trade by demand near you and by hands-on proof.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -7907,6 +8726,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose skills that match a route, not a long list.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -7916,6 +8736,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Maths with economics or civics keeps many routes open.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7925,6 +8746,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Ethics and listening matter before technique.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7934,6 +8756,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Think like a careful user and write clear bug reports.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7943,6 +8766,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Build small working devices and document them.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7952,6 +8776,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Research, writing and argument are the working tools.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7961,6 +8786,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Short, clear emails with one ask build trust.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7970,6 +8796,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Practice on real questions and keep a query portfolio.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7979,6 +8806,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Honest persuasion rests on evidence and a clear structure.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7988,6 +8816,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pilot with a small batch before renting space or buying equipment.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -7997,6 +8826,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Working projects beat long lists of tools.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8006,6 +8836,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Accuracy and reconciliation come first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8015,6 +8846,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Listen, add value and keep the group on track.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8024,6 +8856,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Reliability and clear scope win and keep clients.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8033,6 +8866,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Planning is yours; development is shared with the employer.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8042,6 +8876,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Diagnose first, then test one option at a time.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8051,6 +8886,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test your interest in management before paying for an MBA.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8060,6 +8896,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Show problems solved before you pay for a certificate.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8069,6 +8906,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Free courses work when you finish them and show what you made.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8078,6 +8916,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Start early and verify every scheme on its official portal.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8087,6 +8926,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Biology with maths opens science, data and some health routes.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8096,6 +8936,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Learn free first and pay for an exam only when a notice asks.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8105,6 +8946,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Check recognition and set a realistic first step.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8114,6 +8956,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Fit study into your life and check cost and recognition.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8123,6 +8966,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose by goal and proof, not by the length of a list.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8132,6 +8976,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Decide by goal and cost, not by what friends do.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8141,6 +8986,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Marks matter for some routes only; skill proof opens others.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8150,6 +8996,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Write a specific, honest objective tied to a role.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8159,6 +9006,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test two or three options in small ways before choosing.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8168,6 +9016,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Match the degree to a role and add proof of skill.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8177,6 +9026,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Eligibility, licences and rules vary by state and employer. Verify on official pages before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8186,6 +9036,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Licences, hygiene rules and course recognition vary. Verify on official pages before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8195,6 +9046,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Certification quality and rules vary. Verify on official pages and avoid expensive programmes before you test the work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8204,6 +9056,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Course recognition, registration and rules vary by state and council. Verify on official pages before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8213,6 +9066,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Courses, tools and rates vary. Verify on official pages and in current listings before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8222,6 +9076,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Eligibility, statutory rules and certification differ. Verify on official notices before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8231,6 +9086,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Licensing, approvals and fees are set by the aviation regulator and change. Verify on official pages before you pay for any course.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8240,6 +9096,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Pay, shifts and growth differ widely by employer. Verify with current notices and ask people in similar roles.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8249,6 +9106,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Course quality, tools and openings vary. Verify with current notices and ask people in the field.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8258,6 +9116,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Course quality and brand choices vary. Verify with employers and avoid expensive programmes before testing the work.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8267,6 +9126,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Standards, software and rates vary. Verify with employers and use current notices.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8276,6 +9136,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Exam rules, eligibility and rotation policy differ. Verify on official notices before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8285,6 +9146,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test finance work with a small project before switching.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8294,6 +9156,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test customer conversations before choosing technical sales.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8303,6 +9166,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose between the manager track and the specialist track on evidence.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8312,6 +9176,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Clear backlogs or move sideways with proof of skill.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8321,6 +9186,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Selection rules, quotas and fees change. Verify on official federation and recruiter pages before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8330,6 +9196,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Course recognition, registration and scope of practice differ. Verify on official council and ministry pages before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8339,6 +9206,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Course quality, licences and hygiene rules differ. Verify on official pages and in person before you pay.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8348,6 +9216,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Course quality, hallmark rules and trade practice differ. Verify on official pages and with employers.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8357,6 +9226,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Course recognition, registration and scope of practice differ. Verify on official council pages before you plan.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8366,6 +9236,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Subsidies, certification and market prices change. Verify on official pages and local markets before you invest.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8375,6 +9246,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Rates, auditions and course quality vary. Verify with current listings and avoid paying for guaranteed placement.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8384,6 +9256,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Schemes, platform terms and export rules change. Verify on official portals and platform pages before you commit.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8393,6 +9266,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Test every piece of advice against evidence and your own situation.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8402,6 +9276,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Choose on skill and fit, and check safety and flexibility honestly.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8411,6 +9286,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Plan around care duties with small steps and honest limits.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8420,6 +9296,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Decide whether to deepen, modernise or shift on evidence.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8429,6 +9306,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Translate service skills into civilian terms and test routes small.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8438,6 +9316,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Map transferable skills and test one move before leaving.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8447,6 +9326,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Do the right small thing each year instead of everything at the end.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8456,6 +9336,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Check service rules and benefits before moving, and test the new work first.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8465,6 +9346,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Match the qualification to a role and check registration rules.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8474,6 +9356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Plan the PhD, teaching or other route before the result arrives.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 11,
   },
   {
@@ -8483,6 +9366,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Use them to build depth and curiosity, not as a guarantee.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 11,
   },
   {
@@ -8492,6 +9376,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Check what is legal and ethical before taking any case.",
     publishedAtISO: '2026-10-30',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 11,
   },
   {
@@ -8501,6 +9386,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Coding vs PCM for future engineers: PCM opens the engineering seat and coding builds proof. See how to split your effort from Class 8 to 12 and what it costs.",
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-11-23',
     readTimeMinutes: 19,
   },
   {
@@ -8510,6 +9396,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Data analyst vs software engineer salary in India: engineers average about 40% more on Indeed (Rs 8.79 vs 6.28 lakh), but city and employer shift the gap.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 24,
   },
   {
@@ -8519,6 +9406,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Data scientist vs software engineer salary in India: both reach Rs 12 to 22 LPA at 3 to 5 years. Employer type and one skill decide the real gap.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-11-23',
     readTimeMinutes: 21,
   },
   {
@@ -8528,6 +9416,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "An education loan is secured or unsecured by size: no security to ₹4 lakh, a guarantor to ₹7.5 lakh, property above. See what each band puts at risk.",
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 17,
   },
   {
@@ -8537,6 +9426,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Government psychologist salary in India per month runs from Rs 25,000 on entry contract posts to about Rs 91,000 (basic plus DA) at Level 10. See each post.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-29',
     readTimeMinutes: 19,
   },
   {
@@ -8546,6 +9436,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "Highest package is one student's best offer; median CTC is the middle salary of the batch. See what each means in placements, with a worked example.",
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-11-23',
     readTimeMinutes: 13,
   },
   {
@@ -8555,6 +9446,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Java or Python, which is better for future in India? Python grows faster with AI and data, Java is steadier in enterprise. See the data and the verdict by role.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 20,
   },
   {
@@ -8564,6 +9456,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Medical coders in India report about Rs 1.6-5 lakh a year, and a BSc nursing degree does not raise the first offer. See pay by year, CPC-A and AI risk.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-11-23',
     readTimeMinutes: 16,
   },
   {
@@ -8573,6 +9466,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       "MPT salary per month in India has no official survey. One lecturer notice pays Rs 55,000 and a contract physio post Rs 35,000. See what the MPT changes.",
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 17,
   },
   {
@@ -8582,6 +9476,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BBA scope in future depends on the role you build, not the degree. Sales and analytics roles are growing, clerical work is shrinking. See pay and next steps.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 22,
   },
   {
@@ -8591,6 +9486,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'BSc nursing scope abroad: UK joiners from India fell 54% in 2025-26, US green card dates run years behind, Gulf pay can be higher. Five routes compared.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -8600,6 +9496,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Government jobs after BA history run through UPSC, SSC CGL, bank PO, railways, state PSC and teaching. See degree rules, age limits, pay and post counts.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -8609,6 +9506,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'High salary career options in medical without NEET: nine routes with sourced pay (top reports Rs 7 to 16 lakh a year) and the 2026 NEET rules.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 22,
   },
   {
@@ -8618,6 +9516,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'High salary courses for BiPC students ranked by how pay really grows: pharmacy, data, dentistry, MBBS, nursing and physio, with sourced pay ranges.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-11-23',
     readTimeMinutes: 28,
   },
 {
@@ -8627,6 +9526,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
   description:
     'Confused about your career after 10th? You do not need a career yet, only one route for Class 11 and 12 that keeps doors open. Here is how to pick it.',
   publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-30',
   readTimeMinutes: 20,
 },
   {
@@ -8636,6 +9536,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Top freelance skills for earning lakhs per month in India: which eight can pass Rs 1 lakh, the billable hours it takes at each rate, and which skills stall.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-30',
     readTimeMinutes: 22,
   },
   {
@@ -8645,6 +9546,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     description:
       'Which diploma course is best for future? No name is safe. Test approval, hands-on work, who pays and the step up, then compare six diploma families.',
     publishedAtISO: '2026-11-15',
+    updatedAtISO: '2026-12-27',
     readTimeMinutes: 16,
   },
   {
@@ -9049,7 +9951,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Last working day calculator: notice period in days or months",
     description:
       "Last working day calculator for your notice period: days or months, resignation day counted or not, leave set-off. Get your date and an email to HR.",
-    publishedAtISO: '2026-12-28',
+    publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
   {
@@ -9058,7 +9960,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Salary Hike Percentage Calculator: Headline vs Fixed Pay",
     description:
       "Use this salary hike percentage calculator to see your headline hike, fixed-pay hike, monthly fixed difference before tax and the CTC to ask for.",
-    publishedAtISO: '2026-12-28',
+    publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
   {
@@ -9067,7 +9969,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Total work experience calculator: several jobs, overlaps and gaps",
     description:
       "Total work experience calculator for several jobs: overlapping dates count once, gaps are listed, and you get years, months, days and a resume line.",
-    publishedAtISO: '2026-12-28',
+    publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
   {
@@ -9103,7 +10005,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Paid money for a fake job offer? How to get it back, in order",
     description:
       "Paid money for a fake job offer and want it back? Call your bank and 1930 first, then file at cybercrime.gov.in. Free tool: action order and complaint text.",
-    publishedAtISO: '2026-12-28',
+    publishedAtISO: '2026-12-27',
     readTimeMinutes: 5,
   },
   {
@@ -9202,7 +10104,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Company not giving Form 16: what to do and how to file anyway",
     description:
       "Company not giving Form 16? Ask HR in writing and file from payslips, AIS and Form 26AS. Free tool: your deadline, next step and request to copy.",
-    publishedAtISO: '2026-12-28',
+    publishedAtISO: '2026-12-27',
     readTimeMinutes: 6,
   },
   {
@@ -9445,7 +10347,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "Scope of Work Template India: Free Builder and Example",
     description:
       "Scope of work template India freelancers can copy: what is in, what is out, how you both know it is done, and a free builder that flags vague lines.",
-    publishedAtISO: '2026-12-30',
+    publishedAtISO: '2026-12-29',
     readTimeMinutes: 6,
   },
   {
@@ -9454,7 +10356,7 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     title: "How to Turn a One-Time Client Into a Retainer (With Builder)",
     description:
       "How to turn a one-time client into a retainer: check that the need repeats, offer a short monthly trial and keep them. Free offer message builder.",
-    publishedAtISO: '2026-12-30',
+    publishedAtISO: '2026-12-29',
     readTimeMinutes: 6,
   },
   {
@@ -10421,3 +11323,49 @@ export const BLOG_PUBLISHED_POSTS: BlogPublishedPost[] = [
     readTimeMinutes: 4,
   },
 ];
+
+// ---------- article dates ----------
+
+const BLOG_DATE_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** "2026-12-30" -> "30 December 2026", the format article pages use for their published date. */
+export function formatBlogDateLabel(isoDate: string): string {
+  return BLOG_DATE_FORMAT.format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+/** The date an article last changed: its update date when it has one, otherwise its publish date. */
+export function getBlogPostLastModifiedISO(post: BlogPublishedPost): string {
+  return post.updatedAtISO && post.updatedAtISO > post.publishedAtISO ? post.updatedAtISO : post.publishedAtISO;
+}
+
+export type BlogPostDates = {
+  publishedAtISO?: string;
+  /** Set only when the article was updated after it was published. */
+  updatedAtISO?: string;
+  updatedLabel?: string;
+};
+
+/**
+ * Looks up an article's dates from BLOG_PUBLISHED_POSTS by its canonical URL or path,
+ * so article pages, the sitemap and listing pages all show the same dates.
+ */
+export function getBlogPostDates(canonicalOrPath: string): BlogPostDates {
+  const parts = canonicalOrPath.replace(/^https?:\/\/[^/]+/, '').split('/').filter(Boolean);
+  const blogIndex = parts.indexOf(BLOG_BASE_PATH.replace(/^\//, ''));
+  const categorySlug = blogIndex >= 0 ? parts[blogIndex + 1] : undefined;
+  const slug = blogIndex >= 0 ? parts[blogIndex + 2] : undefined;
+  const post = BLOG_PUBLISHED_POSTS.find((p) => p.categorySlug === categorySlug && p.slug === slug);
+  if (!post) return {};
+  const lastModified = getBlogPostLastModifiedISO(post);
+  const updated = lastModified !== post.publishedAtISO ? lastModified : undefined;
+  return {
+    publishedAtISO: post.publishedAtISO,
+    updatedAtISO: updated,
+    updatedLabel: updated ? formatBlogDateLabel(updated) : undefined,
+  };
+}

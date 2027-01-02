@@ -259,6 +259,12 @@ Evergreen narrative rule:
 - allowed: visible publish date, metadata date, schema date, or updated date for the article itself
 - avoid putting year-based topic framing into evergreen titles, headings, slugs, or marketing copy unless the page is intentionally date-bound
 
+Article update date rule:
+- an article's dates live in `BLOG_PUBLISHED_POSTS` in `src/config/blog.ts`: `publishedAtISO`, plus `updatedAtISO` once the article is rewritten after publishing
+- the article page's `Updated:` line, its BlogPosting `dateModified`, the sitemap `<lastmod>` and the blog listing cards all read from there
+- after editing the text of an older article, run `node scripts/check-blog-updated-dates.mjs --fix`; it sets `updatedAtISO` for every article whose words changed (25 or more words added or removed, ignoring markup, image paths and the first week after publishing)
+- `pnpm run verify` runs the same check and fails when an article's update date is behind its last real edit, or when the page's publish date and the registry disagree
+
 Important content rule:
 - never put internal agent explanations, architecture notes, or chat-style answers into public website copy
 - website pages should read as client-facing marketing/service content, not a conversation with the developer
