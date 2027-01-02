@@ -129,3 +129,13 @@ The GitHub Verify site run for commit e18b4da completed the production build and
 - Strict image audit across 1,494 pages with zero issues, including all 1,096 rendered blog articles.
 
 The full Verify site gate should be rerun after this count refresh; the figures above are build output, not a claim that the entire gate passed.
+
+## Current count refresh — 2 January 2027
+
+Free tools hub work: `/tools/` is now a hub page, and 38 calculator pages moved from `/blog/<category>/<slug>/` to `/tools/<slug>/` with redirect pages at the old addresses (see `docs/tools-parent-page-decision-2027-01-02.md`). A local production build of this commit recorded 1,840 HTML files, 1,464 sitemap locations and 1,462 page entry files in the source tree (including 52 assessment entries and 37 tool-page entries; the 38 moved pages live in their own folders and are not counted as tool-page entries).
+
+- Internal URL check across 1,839 pages.
+- Page-media check across 1,532 pages.
+- Strict image audit across 1,486 pages with zero issues (redirect pages are skipped).
+
+The remote `origin/main` SHA matched the checked-out `main` branch when these counts were taken. The browser-based checks (Playwright) were not run locally because no browser was available; the GitHub Verify site run covers them.
