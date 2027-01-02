@@ -106,6 +106,25 @@ export function changedWords(a, b) {
   return n;
 }
 
+// The publish date on the page and in the registry (listings, sitemap) must agree.
+function publishDateMismatches(posts) {
+  const out = [];
+  for (const post of posts) {
+    const abs = path.join(ROOT, post.file);
+    if (!fs.existsSync(abs)) continue;
+    const text = fs.readFileSync(abs, 'utf8');
+    const pageDate = (text.match(/publishedDateISO\s*=\s*["'](\d{4}-\d{2}-\d{2})/) || text.match(/publishedAt=["'](\d{4}-\d{2}-\d{2})/) || [])[1];
+    if (pageDate && pageDate !== post.publishedAtISO) out.push(`${post.categorySlug}/${post.slug}: page ${pageDate}, src/config/blog.ts ${post.publishedAtISO}`);
+  }
+  return out;
+}
+
+function failMismatches(list) {
+  console.error(`check-blog-updated-dates: ${list.length} articles show a different publish date on the page than in src/config/blog.ts:`);
+  for (const m of list) console.error(`  ${m}`);
+  process.exit(1);
+}
+
 // ---------- git history ----------
 
 function readHistory() {
@@ -184,12 +203,14 @@ async function main() {
     console.log('check-blog-updated-dates: no git history here, skipping.');
     return;
   }
+  const { src, posts } = readRegistry();
   if (git(['rev-parse', '--is-shallow-repository']).trim() === 'true') {
-    console.log('check-blog-updated-dates: shallow clone, history incomplete, skipping.');
+    // CI checks out one commit, so only the publish-date agreement can be checked there.
+    const mismatches = publishDateMismatches(posts);
+    if (mismatches.length) failMismatches(mismatches);
+    console.log('check-blog-updated-dates: shallow clone, publish dates agree; edit history not available, update dates not checked.');
     return;
   }
-
-  const { src, posts } = readRegistry();
   const history = readHistory();
   const reader = new BlobReader();
   const headBlobs = new Map(
@@ -201,14 +222,11 @@ async function main() {
 
   const stale = [];
   const edited = [];
-  const dateMismatches = [];
+  const dateMismatches = publishDateMismatches(posts);
   for (const post of posts) {
     const abs = path.join(ROOT, post.file);
     if (!fs.existsSync(abs)) continue;
     const text = fs.readFileSync(abs, 'utf8');
-    // the publish date on the page and in the registry (listings, sitemap) must agree
-    const pageDate = (text.match(/publishedDateISO\s*=\s*["'](\d{4}-\d{2}-\d{2})/) || text.match(/publishedAt=["'](\d{4}-\d{2}-\d{2})/) || [])[1];
-    if (pageDate && pageDate !== post.publishedAtISO) dateMismatches.push(`${post.categorySlug}/${post.slug}: page ${pageDate}, src/config/blog.ts ${post.publishedAtISO}`);
     const headBlob = headBlobs.get(post.file);
     let wt = null;
     if (!headBlob) wt = text;
@@ -233,11 +251,7 @@ async function main() {
     console.log(`\n${edited.length} articles have a real edit after their publish date; ${stale.length} have no matching updated date.`);
   }
 
-  if (dateMismatches.length) {
-    console.error(`check-blog-updated-dates: ${dateMismatches.length} articles show a different publish date on the page than in src/config/blog.ts:`);
-    for (const m of dateMismatches) console.error(`  ${m}`);
-    process.exit(1);
-  }
+  if (dateMismatches.length) failMismatches(dateMismatches);
 
   if (!stale.length) {
     console.log(`check-blog-updated-dates: ok (${posts.length} articles, ${edited.length} updated after publishing).`);
